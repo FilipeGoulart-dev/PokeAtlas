@@ -1,0 +1,128 @@
+import { test, expect } from '@playwright/test';
+
+for (const width of [1440, 1024, 768, 390]) {
+  test(`placas do mapa ficam distribuídas e legíveis na largura ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 950 });
+    await page.addInitScript(() => localStorage.setItem('pokeatlas-onboarded', 'true'));
+    await page.goto('/#map-pba');
+    await expect(page.locator('.pue-map-marker').first()).toBeAttached();
+    await page.evaluate(() => document.fonts.ready);
+    const collisions = await page.locator('.pue-map-marker').evaluateAll((markers) => {
+      const boxes = markers.map((marker) => ({
+        name: marker.getAttribute('aria-label'),
+        rect: marker.getBoundingClientRect(),
+      }));
+      return boxes.flatMap((a, i) =>
+        boxes
+          .slice(i + 1)
+          .filter(
+            (b) =>
+              a.rect.left < b.rect.right &&
+              b.rect.left < a.rect.right &&
+              a.rect.top < b.rect.bottom &&
+              b.rect.top < a.rect.bottom,
+          )
+          .map((b) => `${a.name} / ${b.name}`),
+      );
+    });
+    expect(collisions).toEqual([]);
+    await expect(page.locator('.pue-map-marker.city .pue-plaque-emblem svg')).toHaveCount(
+      await page.locator('.pue-map-marker.city').count(),
+    );
+    await expect(page.locator('.pue-map-leaders line')).toHaveCount(4);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  });
+}
+
+test('mapa no celular pode ser arrastado e revela destinos focados pelo teclado', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => localStorage.setItem('pokeatlas-onboarded', 'true'));
+  await page.goto('/#map-pba');
+  const canvas = page.locator('.map-canvas');
+  await canvas.scrollIntoViewIfNeeded();
+  const rect = await canvas.boundingBox();
+  const stage = page.locator('.map-transform');
+  const initial = await stage.evaluate((el) => getComputedStyle(el).transform);
+  await page.mouse.move(rect.x + rect.width * 0.7, rect.y + rect.height * 0.65);
+  await page.mouse.down();
+  await page.mouse.move(rect.x + rect.width * 0.3, rect.y + rect.height * 0.65, { steps: 6 });
+  await page.mouse.up();
+  await expect.poll(() => stage.evaluate((el) => getComputedStyle(el).transform)).not.toBe(initial);
+  await page.getByRole('button', { name: 'Abrir LAVENDER TOWN' }).click();
+  await expect(page.locator('.destination-panel h2')).toHaveText('Lavender Town');
+  const pewter = page.getByRole('button', { name: 'Abrir PEWTER CITY' });
+  await pewter.focus();
+  await expect(pewter).toBeFocused();
+  await expect
+    .poll(async () => {
+      const marker = await pewter.boundingBox();
+      const view = await canvas.boundingBox();
+      return (
+        marker.x >= view.x &&
+        marker.x + marker.width <= view.x + view.width &&
+        marker.y >= view.y &&
+        marker.y + marker.height <= view.y + view.height
+      );
+    })
+    .toBe(true);
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.destination-panel h2')).toHaveText('Pewter City');
+  await page.getByRole('button', { name: 'Ver mapa inteiro' }).click();
+  await expect
+    .poll(async () => {
+      const map = await page.locator('.pue-map-stage').boundingBox();
+      const view = await canvas.boundingBox();
+      return map.width <= view.width + 1 && map.height <= view.height + 1;
+    })
+    .toBe(true);
+  await page.getByRole('button', { name: 'Restaurar visão' }).click();
+
+  for (let i = 0; i < 8; i++) await page.getByRole('button', { name: 'Aproximar mapa' }).click();
+  const edge = page.getByRole('button', { name: 'Abrir LAVENDER TOWN' });
+  await edge.focus();
+  await expect
+    .poll(async () => {
+      const marker = await edge.boundingBox();
+      const view = await canvas.boundingBox();
+      return (
+        marker.x >= view.x &&
+        marker.x + marker.width <= view.x + view.width &&
+        marker.y >= view.y &&
+        marker.y + marker.height <= view.y + view.height
+      );
+    })
+    .toBe(true);
+});
+
+test('mapa usa toda a largura e mantém detalhes e filtros acessíveis', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 950 });
+  await page.addInitScript(() => localStorage.setItem('pokeatlas-onboarded', 'true'));
+  await page.goto('/#map-pba');
+  const workspace = page.locator('.map-workspace');
+  const map = page.locator('.map-canvas');
+  const details = page.getByRole('complementary', { name: 'Detalhes do destino' });
+  await expect(map).toBeVisible();
+  const workBox = await workspace.boundingBox();
+  const mapBox = await map.boundingBox();
+  const detailsBox = await details.boundingBox();
+  expect(mapBox.width / workBox.width).toBeGreaterThan(0.95);
+  expect(mapBox.width).toBeGreaterThan(1000);
+  expect(detailsBox.y).toBeGreaterThan(mapBox.y + mapBox.height);
+
+  await page.getByRole('button', { name: 'Abrir CERULEAN CITY' }).click();
+  await expect(page.locator('.map-selected-destination')).toContainText('Cerulean City');
+  await page.getByRole('button', { name: 'Ver Pokémon e detalhes', exact: true }).click();
+  await expect(details.locator('h2')).toHaveText('Cerulean City');
+  await expect(details).toBeInViewport();
+  await expect(details.getByRole('button', { name: 'Ver esta etapa do guia' })).toBeVisible();
+
+  await page.getByLabel('Filtrar pontos do mapa').selectOption('routes');
+  await expect(page.locator('.pue-map-marker.city')).toHaveCount(0);
+  await expect(page.locator('.pue-map-marker.route')).not.toHaveCount(0);
+  await page.getByLabel('Buscar no mapa').fill('Rota 24 (água)');
+  await expect(details.locator('h2')).toHaveText('Rota 24');
+  await page.getByLabel('Área de encontro no destino').selectOption('Rota 24 (água)');
+  await expect(details.locator('.map-encounter').first()).toContainText('Rota 24 (água)');
+});

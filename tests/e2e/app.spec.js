@@ -48,28 +48,20 @@ test('151 local animations and static sprites resolve', async ({ page, request }
     expect((await request.get(`/sprites/${id}.png`)).status()).toBe(200);
   }
 });
-test('map modes, destinations and related guide', async ({ page, request }) => {
-  expect((await request.get('/art/kanto-map.webp')).status()).toBe(200);
+test('map destinations and related guide', async ({ page, request }) => {
+  expect((await request.get('/maps/pue_world_pokeatlas_3d.jpg')).status()).toBe(200);
   await page.goto('/#map-pba');
-  await expect(page.locator('.map-main .kanto-svg image')).toHaveAttribute(
-    'href',
-    '/art/kanto-map.webp',
-  );
-  await expect(page.locator('.map-main .city-plaque').first()).toContainText('CIDADE');
-  await expect(page.locator('.map-main .route-marker').first()).toContainText('ROTA');
-  await page.getByRole('button', { name: 'Visão 3D' }).click();
-  await expect(page.locator('.map-canvas')).toHaveClass(/isometric/);
-  await page
-    .locator('.map-main')
-    .getByRole('button', { name: 'Cerulean City', exact: true })
-    .click();
+  await expect(
+    page.getByRole('img', { name: 'Mapa 3D de Kanto do Pokémon Ultimate Evolved' }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Abrir CERULEAN CITY' }).click();
   await expect(page.locator('.destination-panel h2')).toHaveText('Cerulean City');
   await page.getByRole('button', { name: 'Aproximar mapa' }).click();
   await page.getByRole('button', { name: 'Ver esta etapa do guia' }).click();
-  await expect(page.locator('.chapter-content')).toContainText('Fósseis e uma nova rivalidade');
+  await expect(page.locator('.chapter-content')).toContainText('O Gyarados do cabo');
   await page.getByRole('button', { name: 'Marcar etapa como concluída' }).click();
   await page.reload();
-  await expect(page.locator('.guide-intro')).toContainText('1 de 12 etapas');
+  await expect(page.locator('.guide-intro')).toContainText('1 de 7 etapas');
 });
 test('gym leaders, league, rival and original sprites', async ({ page }) => {
   await page.goto('/#leaders');
@@ -82,9 +74,11 @@ test('gym leaders, league, rival and original sprites', async ({ page }) => {
   await page.getByRole('button', { name: 'Preferências' }).click();
   await page.getByRole('checkbox', { name: 'Usar sprites estáticos' }).check();
   await page.keyboard.press('Escape');
-  await page.route('https://assets.pokestats.gg/**', (route) => route.abort());
   await page.getByRole('button', { name: 'Pokédex 1025' }).click();
-  await expect(page.locator('.pokemon-card img').first()).toHaveAttribute('src', '/sprites/1.png');
+  await expect(page.locator('.pokemon-card img').first()).toHaveAttribute(
+    'src',
+    'https://assets.pokestats.gg/pokeapi/v1/pokemon/versions/generation-ix/scarlet-violet/1.webp',
+  );
 });
 test('mobile menu, no horizontal overflow and theme', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -444,4 +438,27 @@ test('Coop Gible is discoverable on the map without attributing its estimated en
   await encounter.click();
   await expect(page.getByRole('dialog')).toContainText('não é uma taxa confirmada do mod');
   await expect(page.getByRole('dialog').getByRole('link', { name: 'PBA Wiki' })).toHaveCount(0);
+});
+
+test('novo guia mantém o progresso antigo separado e percorre as cenas do PDF', async ({
+  page,
+}) => {
+  await page.addInitScript(() => localStorage.setItem('pokeatlas-progress', '[1,2,12]'));
+  await page.goto('/#guide');
+  await expect(page.locator('.guide-intro')).toContainText('0 de 7 etapas');
+  await expect(page.locator('.chapter-content')).toContainText('pue_historia');
+  await page.getByRole('button', { name: 'Marcar etapa como concluída' }).click();
+  await page.getByRole('button', { name: 'Próxima etapa' }).click();
+  await expect(page.locator('.chapter-content')).toContainText('Daisy');
+  await page.getByRole('button', { name: /O museu de Pewter/ }).click();
+  await expect(page.locator('.chapter-pokemon')).toHaveAttribute(
+    'src',
+    'https://assets.pokestats.gg/pokeapi/v1/pokemon/versions/generation-ix/scarlet-violet/208.webp',
+  );
+  await page.getByRole('button', { name: /O caminho para a Silph/ }).click();
+  await expect(page.locator('.chapter-content')).toContainText('não detalha a venda');
+  await expect(page.getByRole('button', { name: 'Próxima etapa' })).toBeDisabled();
+  await page.reload();
+  await expect(page.locator('.guide-intro')).toContainText('1 de 7 etapas');
+  expect(await page.evaluate(() => localStorage.getItem('pokeatlas-progress'))).toBe('[1,2,12]');
 });

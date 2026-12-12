@@ -2,7 +2,6 @@ import { pokemonById } from '../pokedex.js';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import { BASE } from '../assetPath.js';
 import { chapters } from '../data/guide';
-import { pbaStoryMoments } from '../data/pba-story.js';
 import { pad } from '../lib';
 import Pokeball from '../components/Pokeball.jsx';
 import {
@@ -34,27 +33,17 @@ export default function GuidePage({
     <section>
       <div className="page-title">
         <div>
-          <div className="eyebrow">GUIA DE REFERÊNCIA</div>
+          <div className="eyebrow">GUIA DA JORNADA</div>
           <h1>Jornada por Kanto.</h1>
-          <p>Confira o enredo dos arquivos de Pokémon Ultimate Evolved e consulte o roteiro de FireRed/LeafGreen abaixo.</p>
+          <p>
+            Um passo a passo da nova história de Pokémon Ultimate Evolved, adaptado das cenas do
+            jogo.
+          </p>
         </div>
         <span className="reference-chip">
-          <BookOpen size={14} /> Roteiro de referência · FR/LG
+          <BookOpen size={14} /> Nova história · PUE
         </span>
       </div>
-      <details className="pba-story-summary">
-        <summary>Enredo encontrado nos arquivos de Pokémon Ultimate Evolved <span>{pbaStoryMoments.length} momentos</span></summary>
-        <ol>
-          {pbaStoryMoments.map((moment) => (
-            <li key={moment.title}>
-              <strong>{moment.title}</strong>
-              <small>{moment.area}</small>
-              <p>{moment.text}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="fine-print">Resumo em português de falas e eventos dos scripts e dados do projeto Godot. A ordem de alguns eventos depende de flags e progresso da história.</p>
-      </details>
       <div className="guide-intro">
         <div>
           <span className="round-icon">
@@ -62,7 +51,10 @@ export default function GuidePage({
           </span>
           <div>
             <strong>Cada conquista conta.</strong>
-            <p>Marque as etapas concluídas e continue de onde parou.</p>
+            <p>
+              Marque as etapas concluídas e continue de onde parou. O progresso do roteiro antigo
+              permanece salvo separadamente.
+            </p>
           </div>
         </div>
         <span>
@@ -103,11 +95,20 @@ export default function GuidePage({
                 {current.area}
               </p>
             </div>
-            <img
-              className="chapter-trainer"
-              src={`${BASE}trainers/${current.trainer}.png`}
-              alt={current.trainer.replaceAll('_', ' ')}
-            />
+            {current.trainerSheet ? (
+              <span
+                className="chapter-trainer chapter-trainer-sheet"
+                role="img"
+                aria-label="Recruta da Equipe Rocket"
+                style={{ backgroundImage: `url("${BASE}trainers/pue/${current.trainer}.png")` }}
+              />
+            ) : (
+              <img
+                className="chapter-trainer"
+                src={`${BASE}trainers/${current.trainer}.png`}
+                alt={current.trainer.replaceAll('_', ' ')}
+              />
+            )}
             <PokemonSprite
               className="chapter-pokemon"
               id={current.pokemon}
@@ -161,8 +162,8 @@ export default function GuidePage({
             </div>
             <p className="source-note">
               <Info size={14} />
-              Este roteiro segue FireRed/LeafGreen. A ordem de eventos e os requisitos de Battle
-              Advanced precisam ser confirmados na versão que você joga.
+              Baseado em 01_historia.pdf, extraído dos arquivos do jogo. As cenas podem depender de
+              escolhas, flags e progresso; a fonte não detalha todas as ações ou a continuação.
             </p>
           </div>
         </article>

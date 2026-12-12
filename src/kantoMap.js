@@ -41,8 +41,16 @@ export function mapNodeForArea(name) {
   const route = normalized.match(/\b(?:rota|route) (\d+)\b/);
   if (route && Number(route[1]) >= 1 && Number(route[1]) <= 25) return `route-${Number(route[1])}`;
   if (aliases.has(normalized)) return aliases.get(normalized);
+  // Nomes atuais das tabelas Godot: só associar áreas que identificam o lugar
+  // explicitamente. Clareiras e campos sem referência de região ficam sem posição.
+  if (/^(?:vila pallet|bosque de pallet)(?:\b|$)/.test(normalized)) return 'pallet';
+  if (/^(?:cidade de viridian|lago da cidade de viridian)(?:\b|$)/.test(normalized))
+    return 'viridian';
+  if (/^cidade de pewter(?:\b|$)/.test(normalized)) return 'pewter';
+  if (/^(?:cidade de cerulean|lago de cerulean|profundezas de cerulean)(?:\b|$)/.test(normalized))
+    return 'cerulean';
   if (
-    /^floresta viridian/.test(normalized) ||
+    /^floresta (?:de )?viridian/.test(normalized) ||
     normalized === 'parte interna da floresta de viridian' ||
     normalized === 'arredores da floresta de viridian'
   )

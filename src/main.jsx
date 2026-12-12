@@ -98,6 +98,11 @@ const PAGES = [
   'favorites',
 ];
 
+const sanitizeStoryProgress = (value) =>
+  Array.isArray(value)
+    ? [...new Set(value.filter((id) => chapters.some((chapter) => chapter.id === id)))]
+    : [];
+
 function PageLoading() {
   return (
     <div className="page-loading" role="status">
@@ -140,7 +145,7 @@ function App() {
   const profile = resolveTrainerProfile(trainerName, trainerAvatar);
   const [caught, setCaught] = useSaved('pokeatlas-caught', [], sanitizePokemonIds),
     [favorites, setFavorites] = useSaved('pokeatlas-favorites', [], sanitizePokemonIds),
-    [progress, setProgress] = useSaved('pokeatlas-progress', []),
+    [progress, setProgress] = useSaved('pokeatlas-story-progress', [], sanitizeStoryProgress),
     [dark, setDark] = useSaved(
       'pokeatlas-dark',
       window.matchMedia('(prefers-color-scheme: dark)').matches,
@@ -565,7 +570,8 @@ function App() {
               <a href="https://github.com/FilipeGoulart-dev" target="_blank" rel="noreferrer">
                 Filipe Goulart
               </a>{' '}
-              · <a href="https://discord.gg/7wTQdDPst" target="_blank" rel="noreferrer">
+              ·{' '}
+              <a href="https://discord.gg/7wTQdDPst" target="_blank" rel="noreferrer">
                 Discord de Pokémon Ultimate Evolved <ArrowUpRight size={12} />
               </a>
             </span>

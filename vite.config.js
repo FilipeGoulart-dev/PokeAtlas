@@ -62,6 +62,7 @@ export default defineConfig(({ command, isPreview }) => ({
           'sprites/*.png',
           'items/*.png',
           'trainers/*.png',
+          'trainers/pue/*.png',
           'icons/*.png',
           'art/kanto-map.webp',
         ],

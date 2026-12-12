@@ -16,8 +16,8 @@ O **PokéAtlas** combina o guia de Kanto com ferramentas para as **1.025 espéci
 | :---------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Boas-Vindas & Perfil**      | Tela inicial em 2 etapas exibida apenas no primeiro acesso: personalização do nome (até 24 caracteres) + 17 avatares clássicos de Kanto, seguida de tour explicativo das seções do guia.                                                                                                                                          |
 | **Pokédex nacional**          | Gerações I–IX, incluindo uma única entrada por espécie da linha Coop (`#0443`–`#0445`). Busca por nome ou número, filtros de geração, tipo e coleção, atributos, evolução, golpes, builds, fraquezas e registros de encontros quando disponíveis.                                                                                 |
-| **Mapa de encontros**         | Jogos oficiais: regiões, versões, locais e filtro pela Pokédex nacional. Kanto e Coop: mapa de Kanto em 2D/3D, busca de Pokémon e destinos, progresso de captura, zoom e filtros de horário.                                                                                                                            |
-| **Guia da Jornada**           | Roteiro passo a passo em **12 capítulos** de Pallet Town até o pós-jogo, com marcação de etapas concluídas e dicas para iniciantes.                                                                                                                                                                                               |
+| **Mapa de encontros**         | Jogos oficiais: regiões, versões, locais e filtro pela Pokédex nacional. Kanto e Coop: mapa 3D ampliado, busca de Pokémon e destinos, progresso de captura, zoom e filtros de horário.                                                                                                                            |
+| **Guia da Jornada**           | Roteiro passo a passo da nova história em **7 etapas**, baseado em `01_historia.pdf`, de Pallet até a abertura do caminho para a Silph, com marcação de progresso.                                                                                                                                                                                               |
 | **Líderes e Adversários**     | Equipes dos 8 líderes extraídas do jogo Godot; Liga, rival e Giovanni como referência FireRed/LeafGreen; catálogo pesquisável de 79 treinadores adversários Rocket/Galáctica do projeto.                                                                                                                                                                           |
 | **Catálogo de Golpes**        | Referência PBA Wiki da 1ª geração e **607 golpes** registrados no combate em tempo real do projeto Godot (não equivalem ao balanceamento oficial). “Quem aprende” pesquisa na Pokédex nacional, indicando o jogo de referência de cada Pokémon.                                                                                                                                                                                  |
 | **Catálogo de Itens**         | Referência PBA Wiki com 78 itens e catálogo de **216 itens** do projeto Godot, com categoria, preço e efeitos; o registro não informa onde obter cada item.                                                                                                                                                                                                       |
@@ -83,7 +83,7 @@ Os testes E2E utilizam o Chromium empacotado em `@sparticuz/chromium` (Linux), e
 ### 2. PokeCriação — Simulador e Guia de Criação (`#breeding`)
 
 - **Pokédex nacional**: os grupos de ovos, ciclos e movimentos de ovo vêm de `kanto-breeding.json` (`pret/pokefirered`) e `national-breeding.json` (PokeAPI). A família segue a linha evolutiva da Pokédex, mesmo entre gerações: por exemplo, Pikachu com Ditto gera Pichu, e Sylveon com Ditto gera Eevee.
-- **Idioma e imagens**: nomes das espécies como na Pokédex; habilidades e movimentos de ovo traduzidos para português pelo projeto. As miniaturas estáticas usam os PNGs locais quando disponíveis e as fontes da Pokédex nos demais casos.
+- **Idioma e imagens**: nomes das espécies como na Pokédex; habilidades e movimentos de ovo traduzidos para português pelo projeto. As miniaturas estáticas de todas as gerações seguem a ordem de fontes da Pokédex; PNGs locais são usados como reserva quando disponíveis.
 - **Regras simuladas da 2ª à 9ª geração** (padrão: 3ª geração, Kanto). A seleção de geração altera os cálculos, não filtra as espécies nem comprova que possam cruzar em um jogo específico. Não são simulados incensos nem formas regionais.
   - Compatibilidade direta, via `Ditto`, escolha de qual parceiro é a fêmea (`♀`), taxas por ciclo de 256 passos e falas originais do senhor da creche traduzidas.
   - Casos especiais: Nidoran, Volbeat e Illumise, Manaphy e Phione, espécies sem gênero, bebês e grupo _Sem Ovos Descobertos_.
@@ -92,18 +92,17 @@ Os testes E2E utilizam o Chromium empacotado em `@sparticuz/chromium` (Linux), e
 
 ### 3. Mapa de encontros (`#map` e `#map-pba`)
 
-A aba **Jogos oficiais** filtra os registros de referência por região, versão e Pokémon. A aba **Kanto e Coop** separa os dados de encontro do projeto Godot dos jogos oficiais:
+O mapa de Kanto e Coop exibe os registros de encontro do projeto Godot:
 
-- Plano de fundo em alta definição (`public/art/kanto-map.webp`) combinado a **46 plaquinhas SVG em estilo 3D** diferenciadas por categoria:
-  - **Cidades** (terracota), **25 Rotas numeradas** (verde-sálvia) e **Cavernas / Pontos de Interesse** (azul-ardósia).
-- Suporta alternância entre **Visão 2D** e **Visão 3D** em perspectiva isométrica, zoom, arraste por ponteiro, navegação por teclado (`Tab`, `Enter`, `Espaço`) e busca em português ou inglês (ex.: `Cidade de Pallet`, `Rota 1`, ` Monte Lua`, `Cerulean City`).
-- Clicar em qualquer plaquinha abre imediatamente o painel lateral com os registros de aparição extraídos das tabelas do projeto Godot e atalhos para o Guia da Jornada.
+- A ilustração 3D (`public/maps/pue_world_pokeatlas_3d.jpg`) ocupa toda a largura disponível, com marcadores para cidades, rotas e pontos de interesse. Linhas discretas ligam os marcadores deslocados às posições aproximadas.
+- Use zoom, arraste ou **Ver mapa inteiro** para explorar. Os marcadores também podem ser acessados pelo teclado (`Tab`, `Enter`, `Espaço`), e a busca e os filtros continuam disponíveis.
+- Selecione uma plaquinha para abrir uma prévia dos Pokémon registrados. **Ver lista completa** leva ao painel abaixo do mapa, com espécies sem repetição, encontros, filtros de área e atalhos para o guia. Os valores de peso são os slots das tabelas do jogo, não porcentagens. Áreas sem localização identificável continuam em **Sem posição definida**.
 
 ### Líderes e enredo de Pokémon Ultimate Evolved
 
 - A aba **Líderes de ginásio** usa as equipes, níveis e insígnias base de `data/trainers.json` do projeto Godot. Os perfis também resumem o contexto narrativo encontrado nas falas dos líderes.
 - A seção **Jornada** inclui um resumo em português de eventos encontrados nos scripts e dados do jogo, incluindo Misty e o Gyarados da Rota 25, o pedido de Erika, Koga na Torre Pokémon, o selo de Sabrina na Silph Co. e o plano de Giovanni com os pássaros lendários.
-- Variantes condicionais e rematches podem alterar equipes ou falas; os cartões identificam variantes conhecidas. A Liga e o roteiro detalhado de 12 capítulos continuam identificados como referência de FireRed/LeafGreen, não como conteúdo confirmado de Battle Advanced.
+- Variantes condicionais e rematches podem alterar equipes ou falas; os cartões identificam variantes conhecidas. A Liga continua identificada como referência de FireRed/LeafGreen. O guia da jornada adapta as cenas de `01_historia.pdf`: a nova história depende da flag `pue_historia`, e o PDF não detalha todas as ações nem os eventos após a abertura de Saffron. O progresso do guia antigo permanece salvo separadamente e não é transferido automaticamente para as novas etapas.
 
 ### 4. Tema Escuro, Acessibilidade e Persistência Offline
 
@@ -196,14 +195,14 @@ src/
     pba_golpes_pokemon.md    Fonte dos 155 golpes da 1ª geração
     pba_itens_pokemon.md     Fonte dos 78 itens da 1ª geração
     kanto-map.js             Coordenadas e rótulos das 46 plaquinhas do mapa de Kanto
-    guide.js                 12 capítulos do guia, Líderes de Ginásio e Liga Pokémon
+    guide.js                 7 etapas do guia, Líderes de Ginásio e Liga Pokémon
     item-images.json         Mapeamento das 78 imagens locais de itens
     generation-one.json      Identificadores de referência da 1ª geração
 public/
   art/                       Ilustração do herói e mapa isométrico de Kanto (kanto-map.webp)
   art/                       Artes locais dos 10 destaques e mapa de Kanto
   pokemon/                   154 sprites animados (GIF); manifesto em src/data/sprite-manifest.json
-  sprites/                   151 sprites estáticos de FireRed/LeafGreen e 3 de HeartGold/SoulSilver
+  sprites/                   151 sprites estáticos de FireRed/LeafGreen, 3 de HeartGold/SoulSilver e Steelix da PokeAPI
   trainers/                  17 sprites originais de treinadores e líderes de Kanto
   items/                     78 artes e sprites locais de itens e Pokébolas
   fonts/                     Fontes locais DM Sans e Outfit (OFL)
