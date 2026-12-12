@@ -1,0 +1,63 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { chapters } from '../src/data/guide.js';
+import { mapNodes } from '../src/data/kanto-map.js';
+import { localSprite } from '../src/pokemonSprites.js';
+import { createBackup, describeBackup, parseBackup } from '../src/backup.js';
+
+test('o roteiro acompanha os arcos documentados e preserva sprites locais', () => {
+  assert.deepEqual(
+    chapters.map((c) => c.id),
+    [1, 2, 3, 4, 5, 6, 7],
+  );
+  for (const chapter of chapters) {
+    assert.ok(chapter.steps.length >= 3);
+    assert.ok(
+      existsSync(`public/trainers/${chapter.trainerSheet ? 'pue/' : ''}${chapter.trainer}.png`),
+    );
+    assert.ok(localSprite(chapter.pokemon));
+    assert.ok(existsSync(`public/sprites/${chapter.pokemon}.png`));
+  }
+  assert.equal(readFileSync('public/sprites/208.png').subarray(1, 4).toString(), 'PNG');
+  const text = chapters.flatMap((c) => [...c.steps, c.tip]).join(' ');
+  for (const clue of [
+    'pue_historia',
+    'Daisy',
+    'Galáctica',
+    'Looker',
+    'Gyarados',
+    'TM28',
+    'Blaine',
+    'Silph',
+  ]) {
+    assert.ok(text.includes(clue), clue);
+  }
+  assert.match(chapters.at(-1).tip, /não detalha/);
+});
+
+test('links do mapa apontam somente para etapas relacionadas disponíveis', () => {
+  const chapter = (id) => mapNodes.find((node) => node.id === id).chapter;
+  assert.equal(chapter('pewter'), 3);
+  assert.equal(chapter('moon'), 4);
+  assert.equal(chapter('cerulean'), 5);
+  assert.equal(chapter('fuchsia'), 6);
+  assert.equal(chapter('saffron'), 7);
+  assert.equal(chapter('indigo'), undefined);
+  assert.equal(chapter('tower'), undefined);
+  assert.ok(mapNodes.every((node) => !node.chapter || chapters.some((c) => c.id === node.chapter)));
+});
+
+test('backup preserva o progresso antigo sem confundi-lo com a nova história', () => {
+  const storage = {
+    length: 2,
+    key: (i) => ['pokeatlas-progress', 'pokeatlas-story-progress'][i],
+    getItem: (key) => (key === 'pokeatlas-progress' ? '[1,2,12]' : '[1,3]'),
+  };
+  const backup = parseBackup(createBackup(storage));
+  assert.deepEqual(backup.data['pokeatlas-progress'], [1, 2, 12]);
+  assert.deepEqual(backup.data['pokeatlas-story-progress'], [1, 3]);
+  assert.equal(describeBackup(backup).progress, 2);
+  delete backup.data['pokeatlas-story-progress'];
+  assert.equal(describeBackup(backup).progress, 0);
+});

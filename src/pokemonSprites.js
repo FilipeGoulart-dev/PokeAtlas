@@ -12,7 +12,9 @@ const GAME_SPRITES = [
 // Só estes PNGs fazem parte do pacote local; os IDs nacionais não implicam
 // que exista um arquivo correspondente em public/sprites.
 export function localSprite(id) {
-  return (id >= 1 && id <= 151) || (id >= 443 && id <= 445) ? `${BASE}sprites/${id}.png` : null;
+  return (id >= 1 && id <= 151) || id === 208 || (id >= 443 && id <= 445)
+    ? `${BASE}sprites/${id}.png`
+    : null;
 }
 
 /** Fontes em ordem de preferência; nunca substitui Shiny/fêmea por outra variante. */

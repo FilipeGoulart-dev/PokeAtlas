@@ -3,6 +3,7 @@ import {
   MapPin,
   Plus,
   Minus,
+  Maximize2,
   RotateCcw,
   ArrowUpRight,
   Mountain,
@@ -22,10 +23,14 @@ import {
 import mapPlaces from './data/pue-world-map.json';
 import { BASE } from './assetPath.js';
 import PokemonSprite from './components/PokemonSprite.jsx';
+import Pokeball from './components/Pokeball.jsx';
 import locations from './data/pba-locations.js';
 import { normalizeMapText, searchMapGroups, filterMapRecords, missingByGroup } from './kantoMap.js';
 import { formatChance, periodLabels } from './locations.js';
 import { region } from './mapRegion.js';
+
+// Espaço mínimo do mapa para manter as placas legíveis e separadas em telas menores.
+const MIN_MAP_WIDTH = 1000;
 
 const categoryNames = {
   city: 'Cidade',
@@ -53,12 +58,16 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [drag, setDrag] = useState(null);
   const dragMoved = useRef(false);
+  const canvasRef = useRef(null);
+  const destinationRef = useRef(null);
   const [query, setQuery] = useState('');
   const [layer, setLayer] = useState('all');
   const [period, setPeriod] = useState('all');
   const [area, setArea] = useState('all');
   const [limit, setLimit] = useState(6);
+  const [speciesLimit, setSpeciesLimit] = useState(24);
   const [missingOnly, setMissingOnly] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
   const missing = missingByGroup(region.groups, caught, period);
   const owned = new Set(caught);
   const results = searchMapGroups(region.groups, { query, layer, period }).filter(
@@ -76,25 +85,66 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
     area,
     query: nameMatches ? '' : query,
   }).filter((record) => !missingOnly || !owned.has(record.pokemonId));
-  const speciesCount = new Set(records.map((e) => e.pokemonId)).size;
+  const previewSpecies = [...new Map(records.map((record) => [record.pokemonId, record])).values()];
+  const speciesCount = previewSpecies.length;
   const townSpecies = new Set(filterMapRecords(town.records, { period }).map((e) => e.pokemonId));
   const townMissing = missing[town.id] || 0;
 
-  function selectDestination(id) {
+  function clampPan(x, y, scale = zoom) {
+    const canvas = canvasRef.current;
+    if (!canvas) return { x, y };
+    const width = Math.max(canvas.clientWidth, MIN_MAP_WIDTH) * scale;
+    const height = (width * 941) / 1672;
+    const maxX = Math.max(0, (width - canvas.clientWidth) / 2);
+    const maxY = Math.max(0, (height - canvas.clientHeight) / 2);
+    return { x: Math.max(-maxX, Math.min(maxX, x)), y: Math.max(-maxY, Math.min(maxY, y)) };
+  }
+
+  function selectDestination(id, { preview = false } = {}) {
     if (dragMoved.current) {
       dragMoved.current = false;
       return;
     }
     setSelected(id);
+    setPreviewOpen(preview);
     setArea('all');
     setLimit(6);
+    setSpeciesLimit(24);
+  }
+  // Keep keyboard-focused markers visible inside the clipped, pannable viewport.
+  function revealFocusedMarker(event) {
+    const marker = event.currentTarget.getBoundingClientRect();
+    const canvas = event.currentTarget.closest('.map-canvas').getBoundingClientRect();
+    const margin = 12;
+    const dx =
+      marker.left < canvas.left + margin
+        ? canvas.left + margin - marker.left
+        : marker.right > canvas.right - margin
+          ? canvas.right - margin - marker.right
+          : 0;
+    const dy =
+      marker.top < canvas.top + margin
+        ? canvas.top + margin - marker.top
+        : marker.bottom > canvas.bottom - margin
+          ? canvas.bottom - margin - marker.bottom
+          : 0;
+    if (dx || dy) {
+      setPan(({ x, y }) => clampPan(x + dx, y + dy));
+    }
   }
   useEffect(() => {
     if (results.length && !results.some((t) => t.id === selected)) selectDestination(results[0].id);
   }, [query, layer, period, selected, missingOnly]);
   useEffect(() => {
     setLimit(6);
+    setSpeciesLimit(24);
   }, [query, period, area, missingOnly]);
+  useEffect(() => {
+    const keepMapInBounds = () => setPan(({ x, y }) => clampPan(x, y));
+    keepMapInBounds();
+    window.addEventListener('resize', keepMapInBounds);
+    return () => window.removeEventListener('resize', keepMapInBounds);
+  }, [zoom]);
   function clearFilters() {
     setQuery('');
     setLayer('all');
@@ -104,6 +154,14 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
   }
   function resetView() {
     setZoom(1);
+    setPan({ x: 0, y: 0 });
+  }
+  function fitView() {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const width = Math.max(canvas.clientWidth, MIN_MAP_WIDTH);
+    const height = (width * 941) / 1672;
+    setZoom(Math.min(1, canvas.clientWidth / width, canvas.clientHeight / height));
     setPan({ x: 0, y: 0 });
   }
 
@@ -116,7 +174,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
           <p>Explore Kanto e encontre seus parceiros, incluindo a adição do mod Coop.</p>
         </div>
         <span className="reference-chip">
-          <Compass size={14} /> Encontros · PBA Wiki e Coop
+          <Compass size={14} /> Encontros · dados do jogo
         </span>
       </div>
       <div className="region-overview">
@@ -188,10 +246,13 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
       <div className="map-workspace">
         <div className="map-main">
           <div className="map-toolbar">
-            <span className="map-drag-hint"><Layers size={14} /> Mapa 3D de Kanto · arraste para explorar</span>
+            <span className="map-drag-hint">
+              <Layers size={14} /> Mapa 3D de Kanto · arraste para explorar os destinos
+            </span>
           </div>
           <div
             className={`map-canvas ${drag?.captured ? 'dragging' : ''}`}
+            ref={canvasRef}
             onPointerDown={(e) => {
               if (e.button !== 0 || e.target.closest('button')) return;
               dragMoved.current = false;
@@ -207,10 +268,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
                 setDrag((d) => (d ? { ...d, captured: true } : null));
               }
               if (drag.captured || Math.hypot(dx, dy) > 4) {
-                setPan({
-                  x: Math.max(-520, Math.min(520, drag.pan.x + dx)),
-                  y: Math.max(-520, Math.min(520, drag.pan.y + dy)),
-                });
+                setPan(clampPan(drag.pan.x + dx, drag.pan.y + dy));
               }
             }}
             onPointerUp={() => {
@@ -229,7 +287,34 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
               style={{ '--zoom': zoom, '--pan-x': `${pan.x}px`, '--pan-y': `${pan.y}px` }}
             >
               <div className="pue-map-stage">
-                <img src={BASE + 'maps/pue_world_pokeatlas_3d.jpg'} alt="Mapa 3D de Kanto do Pokémon Ultimate Evolved" draggable="false" />
+                <img
+                  src={BASE + 'maps/pue_world_pokeatlas_3d.jpg'}
+                  alt="Mapa 3D de Kanto do Pokémon Ultimate Evolved"
+                  draggable="false"
+                />
+                <svg
+                  className="pue-map-leaders"
+                  viewBox="0 0 1000 1000"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  {mapPlaces
+                    .filter(
+                      (place) =>
+                        place.anchorX != null && results.some((node) => node.id === place.mapId),
+                    )
+                    .map((place) => (
+                      <g key={place.id}>
+                        <line
+                          x1={place.anchorX * 1000}
+                          y1={place.anchorY * 1000}
+                          x2={place.x * 1000}
+                          y2={place.y * 1000}
+                        />
+                        <circle cx={place.anchorX * 1000} cy={place.anchorY * 1000} r="3" />
+                      </g>
+                    ))}
+                </svg>
                 {mapPlaces.map((place) => {
                   if (!results.some((node) => node.id === place.mapId)) return null;
                   const city = place.kind === 'city' || place.kind === 'town';
@@ -238,24 +323,47 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
                     <button
                       key={place.id}
                       type="button"
-                      className={`pue-map-marker ${city ? 'city' : route ? 'route' : 'poi'} ${town.id === place.mapId ? 'selected' : ''}`}
+                      className={`pue-map-marker ${city ? 'city' : route ? 'route' : 'poi'} ${town.id === place.mapId && place.mapId !== 'unmapped' ? 'selected' : ''}`}
                       style={{ left: `${place.x * 100}%`, top: `${place.y * 100}%` }}
-                      title={place.display}
+                      title={
+                        place.mapId === 'unmapped'
+                          ? `${place.display}: sem encontros associados a este ponto`
+                          : place.display
+                      }
                       aria-label={`Abrir ${place.display}`}
-                      aria-pressed={town.id === place.mapId}
-                      onClick={() => selectDestination(place.mapId)}
+                      aria-pressed={town.id === place.mapId && place.mapId !== 'unmapped'}
+                      disabled={place.mapId === 'unmapped'}
+                      onFocus={revealFocusedMarker}
+                      onClick={() => selectDestination(place.mapId, { preview: true })}
                     >
                       {city ? (
-                        <span className="pue-map-plaque"><small>{place.kind === 'town' ? 'VILA' : 'CIDADE'}</small><strong>{place.plaque}</strong></span>
+                        <span className="pue-map-plaque">
+                          <span className="pue-plaque-emblem">
+                            <Pokeball size={15} />
+                          </span>
+                          <span className="pue-plaque-label">
+                            <small>
+                              {place.kind === 'town'
+                                ? 'VILA'
+                                : place.mapId === 'indigo'
+                                  ? 'PLANALTO'
+                                  : 'CIDADE'}
+                            </small>
+                            <strong>{place.plaque}</strong>
+                          </span>
+                        </span>
                       ) : route ? (
                         <span className="pue-route-pin">{place.plaque}</span>
                       ) : (
-                        <span className="pue-poi-pin"><MapPin size={12} /></span>
+                        <span className="pue-poi-pin">
+                          <MapPin size={12} />
+                        </span>
                       )}
                     </button>
                   );
                 })}
-              </div>           </div>
+              </div>{' '}
+            </div>
             {!results.length && (
               <div className="map-no-results">
                 <Search size={22} />
@@ -263,9 +371,63 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
                 <button onClick={clearFilters}>Limpar filtros</button>
               </div>
             )}
+            {previewOpen && (
+              <section
+                className="map-encounter-preview"
+                aria-label={`Pokémon em ${town.name}`}
+                onPointerDown={(event) => event.stopPropagation()}
+              >
+                <div className="map-preview-heading">
+                  <div>
+                    <span>POKÉMON NO LOCAL</span>
+                    <strong>{town.name}</strong>
+                  </div>
+                  <button
+                    aria-label="Fechar lista de Pokémon"
+                    onClick={() => setPreviewOpen(false)}
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+                {previewSpecies.length ? (
+                  <>
+                    <p>
+                      {speciesCount}{' '}
+                      {speciesCount === 1 ? 'espécie registrada' : 'espécies registradas'}
+                    </p>
+                    <div className="map-preview-species">
+                      {previewSpecies.slice(0, 6).map((entry) => (
+                        <button
+                          key={entry.pokemonId}
+                          onClick={() => onPokemon?.(entry.pokemonId)}
+                          aria-label={`Ver captura de ${entry.pokemonName}`}
+                        >
+                          <PokemonSprite id={entry.pokemonId} alt="" />
+                          <span>{entry.pokemonName}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <p>
+                    {town.records.length
+                      ? 'Nenhum encontro corresponde aos filtros.'
+                      : 'Sem encontros registrados para este local.'}
+                  </p>
+                )}
+                <button
+                  className="map-preview-more"
+                  onClick={() => {
+                    setPreviewOpen(false);
+                    destinationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                >
+                  Ver lista completa <ArrowRight size={14} />
+                </button>
+              </section>
+            )}
             <span className="map-corner">
-              <span className="live-dot" /> KANTO ·{' '}
-              MAPA 3D · PUE
+              <span className="live-dot" /> KANTO · MAPA 3D · PUE
             </span>
             <div className="map-zoom">
               <button
@@ -277,10 +439,13 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
               </button>
               <button
                 aria-label="Afastar mapa"
-                disabled={zoom <= 0.7}
-                onClick={() => setZoom((z) => Math.max(0.7, +(z - 0.15).toFixed(2)))}
+                disabled={zoom <= 0.3}
+                onClick={() => setZoom((z) => Math.max(0.3, +(z - 0.15).toFixed(2)))}
               >
                 <Minus size={17} />
+              </button>
+              <button aria-label="Ver mapa inteiro" title="Ver mapa inteiro" onClick={fitView}>
+                <Maximize2 size={15} />
               </button>
               <button aria-label="Restaurar visão" onClick={resetView}>
                 <RotateCcw size={15} />
@@ -298,148 +463,212 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
               <i className="legend-poi" /> Pontos de interesse
             </span>
           </div>
+          <div className="map-selected-destination">
+            <div>
+              <span>DESTINO SELECIONADO</span>
+              <strong>{town.name}</strong>
+              <small>
+                {speciesCount} {speciesCount === 1 ? 'espécie registrada' : 'espécies registradas'}{' '}
+                · {records.length} {records.length === 1 ? 'encontro' : 'encontros'}
+              </small>
+            </div>
+            <button
+              onClick={() =>
+                destinationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }
+            >
+              Ver Pokémon e detalhes <ArrowRight size={15} />
+            </button>
+          </div>
           <p className="map-disclaimer">
-            Mapa 3D do Pokémon Ultimate Evolved, sem escala. Selecione uma plaquinha ou ponto para consultar os Pokémon registrados neste destino.
+            Mapa 3D sem escala. Arraste para explorar; linhas indicam a posição aproximada dos
+            marcadores deslocados.
           </p>
         </div>
-        <aside className="destination-panel" aria-label="Detalhes do destino">
-          <div className="destination-heading">
-            <MapPin size={17} />
-            <span>{categoryNames[town.kind].toUpperCase()}</span>
-          </div>
-          <h2>{town.name}</h2>
-          <span className="subtle">{town.pt}</span>
-          <p className="destination-description">
-            {town.kind === 'unmapped'
-              ? town.desc
-              : `${town.areas.length} ${town.areas.length === 1 ? 'área registrada' : 'áreas registradas'} nas fontes.`}
-          </p>
-          {town.areas.length > 1 && (
-            <label className="destination-area-select">
-              Área de encontro
-              <select
-                aria-label="Área de encontro no destino"
-                value={area}
-                onChange={(e) => setArea(e.target.value)}
-              >
-                <option value="all">Todas as áreas deste destino</option>
-                {town.areas.map((a) => (
-                  <option key={a.name} value={a.name}>
-                    {a.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
-          {townSpecies.size > 0 && (
-            <div className={`destination-missing ${townMissing ? '' : 'complete'}`}>
-              <span>
-                {townMissing
-                  ? `Faltam ${townMissing} de ${townSpecies.size} espécies aqui`
-                  : `Você já capturou todas as ${townSpecies.size} espécies daqui!`}
-              </span>
-              <span className="progress-track" aria-hidden="true">
-                <i
-                  style={{
-                    width: `${((townSpecies.size - townMissing) / townSpecies.size) * 100}%`,
-                  }}
-                />
-              </span>
+        <aside className="destination-panel" aria-label="Detalhes do destino" ref={destinationRef}>
+          <div className="destination-summary">
+            <div className="destination-heading">
+              <MapPin size={17} />
+              <span>{categoryNames[town.kind].toUpperCase()}</span>
             </div>
-          )}
-          <div className="destination-encounter-heading">
-            <h4>{missingOnly ? 'Ainda não capturados' : 'Pokémon registrados'}</h4>
-            <span>{speciesCount} espécies</span>
+            <h2>{town.name}</h2>
+            <span className="subtle">{town.pt}</span>
+            <p className="destination-description">
+              {town.kind === 'unmapped'
+                ? town.desc
+                : `${town.areas.length} ${town.areas.length === 1 ? 'área registrada' : 'áreas registradas'} nas fontes.`}
+            </p>
+            {town.areas.length > 1 && (
+              <label className="destination-area-select">
+                Área de encontro
+                <select
+                  aria-label="Área de encontro no destino"
+                  value={area}
+                  onChange={(e) => setArea(e.target.value)}
+                >
+                  <option value="all">Todas as áreas deste destino</option>
+                  {town.areas.map((a) => (
+                    <option key={a.name} value={a.name}>
+                      {a.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {townSpecies.size > 0 && (
+              <div className={`destination-missing ${townMissing ? '' : 'complete'}`}>
+                <span>
+                  {townMissing
+                    ? `Faltam ${townMissing} de ${townSpecies.size} espécies aqui`
+                    : `Você já capturou todas as ${townSpecies.size} espécies daqui!`}
+                </span>
+                <span className="progress-track" aria-hidden="true">
+                  <i
+                    style={{
+                      width: `${((townSpecies.size - townMissing) / townSpecies.size) * 100}%`,
+                    }}
+                  />
+                </span>
+              </div>
+            )}
+            {town.pois?.length > 0 && (
+              <details className="map-reference-pois">
+                <summary>Pontos de interesse · guia de referência</summary>
+                <ul>
+                  {town.pois.map((poi) => (
+                    <li key={poi}>{poi}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
+            {town.chapter && (
+              <button
+                className="primary-button map-guide-button"
+                title="Etapa no guia da jornada"
+                onClick={() => onGuide(town.chapter)}
+              >
+                Ver esta etapa do guia <ArrowUpRight size={15} />
+              </button>
+            )}
+            {locations.source.url ? (
+              <a
+                className="map-source-link"
+                href={locations.source.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Fonte dos encontros <ArrowUpRight size={11} />
+              </a>
+            ) : (
+              <p className="map-source-link">Fonte: tabelas do projeto Godot</p>
+            )}
           </div>
-          {records.length ? (
-            <>
-              <div className="destination-encounters">
-                {records.slice(0, limit).map((e, i) => {
-                  const PeriodIcon = e.period === 'dia' ? Sun : e.period === 'noite' ? Moon : Clock;
-                  return (
+          <div className="destination-results">
+            <div className="destination-encounter-heading">
+              <h4>{missingOnly ? 'Ainda não capturados' : 'Pokémon do local'}</h4>
+              <span>{speciesCount} espécies</span>
+            </div>
+            {records.length ? (
+              <>
+                <div
+                  className="destination-species-grid"
+                  aria-label={`Pokémon registrados em ${town.name}`}
+                >
+                  {previewSpecies.slice(0, speciesLimit).map((entry) => (
                     <button
-                      className="map-encounter"
-                      key={`${e.pokemonId}-${e.location}-${e.period}-${i}`}
-                      onClick={() => onPokemon?.(e.pokemonId)}
-                      aria-label={`Ver captura de ${e.pokemonName} em ${e.location}`}
+                      key={entry.pokemonId}
+                      onClick={() => onPokemon?.(entry.pokemonId)}
+                      aria-label={`Ver captura de ${entry.pokemonName}`}
                     >
-                      <PokemonSprite id={e.pokemonId} alt={e.pokemonName} />
-                      <span className="map-encounter-copy">
-                        <strong>
-                          {e.pokemonName}
-                          {owned.has(e.pokemonId) && (
-                            <span className="map-caught-tag">Capturado</span>
-                          )}
-                          <ArrowUpRight size={12} />
-                        </strong>
-                        <small>{e.location}</small>
-                        <span className="map-encounter-values">
-                          <span>
-                            {e.min == null
-                              ? 'Nível não informado'
-                              : `Nv. ${e.min}${e.min !== e.max ? `–${e.max}` : ''}`}
-                          </span>
-                          <b>
-                            {formatChance(e.chance)}
-                            {e.estimated ? ' estimada · Coop' : ''}
-                          </b>
-                          <span title={periodLabels[e.period]}>
-                            <PeriodIcon size={10} />
-                            {e.period === 'sempre'
-                              ? 'Sempre'
-                              : periodLabels[e.period] || 'Horário não informado'}
+                      <PokemonSprite id={entry.pokemonId} alt="" />
+                      <span>{entry.pokemonName}</span>
+                      {owned.has(entry.pokemonId) && <small>Capturado</small>}
+                    </button>
+                  ))}
+                </div>
+                {speciesLimit < speciesCount && (
+                  <button
+                    className="map-more-records"
+                    onClick={() => setSpeciesLimit(speciesCount)}
+                  >
+                    Mostrar todos os {speciesCount} Pokémon <Plus size={13} />
+                  </button>
+                )}
+                <div className="destination-encounter-heading map-records-heading">
+                  <h4>Registros de encontro</h4>
+                  <span>
+                    {records.length} {records.length === 1 ? 'registro' : 'registros'}
+                  </span>
+                </div>
+                <div className="destination-encounters">
+                  {records.slice(0, limit).map((e, i) => {
+                    const PeriodIcon =
+                      e.period === 'dia' ? Sun : e.period === 'noite' ? Moon : Clock;
+                    return (
+                      <button
+                        className="map-encounter"
+                        key={`${e.pokemonId}-${e.location}-${e.period}-${i}`}
+                        onClick={() => onPokemon?.(e.pokemonId)}
+                        aria-label={`Ver captura de ${e.pokemonName} em ${e.location}`}
+                      >
+                        <PokemonSprite id={e.pokemonId} alt={e.pokemonName} />
+                        <span className="map-encounter-copy">
+                          <strong>
+                            {e.pokemonName}
+                            {owned.has(e.pokemonId) && (
+                              <span className="map-caught-tag">Capturado</span>
+                            )}
+                            <ArrowUpRight size={12} />
+                          </strong>
+                          <small>{e.location}</small>
+                          <span className="map-encounter-values">
+                            <span>
+                              {e.min == null
+                                ? 'Nível não informado'
+                                : `Nv. ${e.min}${e.min !== e.max ? `–${e.max}` : ''}`}
+                            </span>
+                            <b>
+                              {Number.isFinite(e.weight)
+                                ? `Peso ${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(e.weight)}`
+                                : `${formatChance(e.chance)}${e.estimated ? ' estimada · Coop' : ''}`}
+                            </b>
+                            <span title={periodLabels[e.period]}>
+                              <PeriodIcon size={10} />
+                              {e.period === 'sempre'
+                                ? 'Sempre'
+                                : periodLabels[e.period] || 'Horário não informado'}
+                            </span>
                           </span>
                         </span>
-                      </span>
-                    </button>
-                  );
-                })}
+                      </button>
+                    );
+                  })}
+                </div>
+                {limit < records.length && (
+                  <button className="map-more-records" onClick={() => setLimit((n) => n + 8)}>
+                    Mostrar mais encontros ({Math.min(limit, records.length)} de {records.length}){' '}
+                    <Plus size={13} />
+                  </button>
+                )}
+              </>
+            ) : (
+              <div className="map-encounter-empty">
+                <Leaf size={20} />
+                <p>
+                  {missingOnly && town.records.length
+                    ? 'Tudo capturado por aqui com estes filtros. Parabéns!'
+                    : town.records.length
+                      ? 'Nenhum registro corresponde aos filtros.'
+                      : 'Nenhum encontro registrado para este destino nas fontes.'}
+                </p>
               </div>
-              {limit < records.length && (
-                <button className="map-more-records" onClick={() => setLimit((n) => n + 8)}>
-                  Mostrar mais <Plus size={13} />
-                </button>
-              )}
-            </>
-          ) : (
-            <div className="map-encounter-empty">
-              <Leaf size={20} />
-              <p>
-                {missingOnly && town.records.length
-                  ? 'Tudo capturado por aqui com estes filtros. Parabéns!'
-                  : town.records.length
-                    ? 'Nenhum registro corresponde aos filtros.'
-                    : 'Nenhum encontro registrado para este destino nas fontes.'}
+            )}
+            {records.some((record) => Number.isFinite(record.weight)) && (
+              <p className="map-weight-note">
+                Peso é o valor do slot de encontro, não uma porcentagem de chance.
               </p>
-            </div>
-          )}
-          {town.pois?.length > 0 && (
-            <details className="map-reference-pois">
-              <summary>Pontos de interesse · guia de referência</summary>
-              <ul>
-                {town.pois.map((poi) => (
-                  <li key={poi}>{poi}</li>
-                ))}
-              </ul>
-            </details>
-          )}
-          {town.chapter && (
-            <button
-              className="primary-button map-guide-button"
-              title="Etapa no roteiro de referência de FireRed/LeafGreen"
-              onClick={() => onGuide(town.chapter)}
-            >
-              Ver esta etapa do guia <ArrowUpRight size={15} />
-            </button>
-          )}
-          <a
-            className="map-source-link"
-            href={locations.source.url}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Dados do Markdown · PBA Wiki <ArrowUpRight size={11} />
-          </a>
+            )}
+          </div>
         </aside>
       </div>
       <div className="destinations-list">
@@ -465,9 +694,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
                 key={t.id}
                 onClick={() => {
                   selectDestination(t.id);
-                  document
-                    .querySelector('.map-workspace')
-                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  destinationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }}
               >
                 <Icon size={18} />

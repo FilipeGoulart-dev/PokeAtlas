@@ -220,8 +220,8 @@ export default function LeadersPage({ onPokemon, onGuideChapter }) {
                 cuidado também com Kangaskhan. Veja o último ginásio na aba de líderes.
               </p>
             </div>
-            <button className="secondary-button" onClick={() => onGuideChapter(8)}>
-              Ver a etapa da Silph Co.
+            <button className="secondary-button" onClick={() => onGuideChapter(7)}>
+              Ver o caminho para a Silph Co.
               <ArrowRight size={16} />
             </button>
           </article>

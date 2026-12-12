@@ -12,9 +12,7 @@ export default function AboutModal({ onClose }) {
       </span>
       <div className="eyebrow">FEITO POR FÃS, PARA TREINADORES</div>
       <h2>Um atlas. Muitas descobertas.</h2>
-      <p>
-        O PokéAtlas é uma wiki independente feita por fãs de Pokémon Ultimate Evolved.
-      </p>
+      <p>O PokéAtlas é uma wiki independente feita por fãs de Pokémon Ultimate Evolved.</p>
       <div className="author-credit-card">
         <div className="eyebrow">IDEALIZAÇÃO E DESENVOLVIMENTO</div>
         <strong>Filipe Goularte de Andrade Resende</strong>
@@ -27,11 +25,7 @@ export default function AboutModal({ onClose }) {
           <a href="https://github.com/FilipeGoulart-dev" target="_blank" rel="noreferrer">
             GitHub · @FilipeGoulart-dev <ExternalLink size={12} />
           </a>
-          <a
-            href="https://github.com/FilipeGoulart-dev/PokeAtlas"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a href="https://github.com/FilipeGoulart-dev/PokeAtlas" target="_blank" rel="noreferrer">
             Repositório do Projeto <ExternalLink size={12} />
           </a>
         </div>
@@ -111,8 +105,8 @@ export default function AboutModal({ onClose }) {
             PokeStats · imagens da Pokédex <ExternalLink size={14} />
           </a>
           <span>
-            As ferramentas usam miniaturas locais quando disponíveis. Outras imagens da Pokédex
-            podem precisar de conexão.
+            As miniaturas usam as mesmas imagens estáticas da Pokédex. Sprites locais são reservas
+            quando disponíveis; imagens externas podem precisar de conexão.
           </span>
         </li>
         <li>
@@ -120,9 +114,8 @@ export default function AboutModal({ onClose }) {
             PokéAPI / sprites <ExternalLink size={14} />
           </a>
           <span>
-            Sprites animados de Black/White, sprites estáticos de FR/LG usados na PokeCriação e nos
-            guias, ilustrações oficiais e imagens de itens (artes Dream World e sprites de
-            inventário).
+            Sprites animados de Black/White, reservas estáticas de FR/LG, ilustrações oficiais e
+            imagens de itens (artes Dream World e sprites de inventário).
           </span>
         </li>
         <li>

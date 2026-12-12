@@ -11,6 +11,7 @@ const NUMBER_LIST_KEYS = [
   'pokeatlas-caught',
   'pokeatlas-favorites',
   'pokeatlas-progress',
+  'pokeatlas-story-progress',
   'pokeatlas-team',
 ];
 
@@ -60,7 +61,7 @@ export function parseBackup(input) {
     if (!key.startsWith(STORAGE_PREFIX) || key.length > 64) continue;
     if (NUMBER_LIST_KEYS.includes(key)) {
       if (!Array.isArray(item)) continue;
-      if (key === 'pokeatlas-progress') {
+      if (key === 'pokeatlas-progress' || key === 'pokeatlas-story-progress') {
         data[key] = [
           ...new Set(item.map(Number).filter((n) => Number.isInteger(n) && n > 0 && n < 10000)),
         ];
@@ -95,7 +96,7 @@ export function describeBackup(backup) {
   return {
     caught: count('pokeatlas-caught'),
     favorites: count('pokeatlas-favorites'),
-    progress: count('pokeatlas-progress'),
+    progress: count('pokeatlas-story-progress'),
     team: count('pokeatlas-team'),
     trainer: typeof d['pokeatlas-trainer-name'] === 'string' ? d['pokeatlas-trainer-name'] : null,
   };

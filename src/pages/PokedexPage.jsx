@@ -362,7 +362,7 @@ export default function PokedexPage({
             <p>
               {progress.length
                 ? `Continue sua aventura: ${activeChapter.title.toLowerCase()}.`
-                : 'Do primeiro Pokémon à Liga. Um guia para não perder nenhum passo.'}
+                : 'Do primeiro Pokémon ao caminho para a Silph. Acompanhe as cenas disponíveis da nova história.'}
             </p>
             <div className="journey-progress-label">
               <span>Seu progresso</span>

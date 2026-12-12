@@ -192,10 +192,12 @@
     "display": "Rota 4",
     "kind": "route",
     "mapId": "route-4",
-    "x": 0.547,
+    "x": 0.538,
     "y": 0.228,
     "badge": null,
-    "plaque": "R4"
+    "plaque": "R4",
+    "anchorX": 0.547,
+    "anchorY": 0.228
   },
   {
     "id": "rt_5",
@@ -225,10 +227,12 @@
     "display": "Rota 7",
     "kind": "route",
     "mapId": "route-7",
-    "x": 0.547,
-    "y": 0.385,
+    "x": 0.55,
+    "y": 0.443,
     "badge": null,
-    "plaque": "R7"
+    "plaque": "R7",
+    "anchorX": 0.547,
+    "anchorY": 0.385
   },
   {
     "id": "rt_8",
@@ -324,10 +328,12 @@
     "display": "Rota 16",
     "kind": "route",
     "mapId": "route-16",
-    "x": 0.445,
-    "y": 0.352,
+    "x": 0.414,
+    "y": 0.35,
     "badge": null,
-    "plaque": "R16"
+    "plaque": "R16",
+    "anchorX": 0.445,
+    "anchorY": 0.352
   },
   {
     "id": "rt_17",
@@ -390,10 +396,12 @@
     "display": "Rota 22",
     "kind": "route",
     "mapId": "route-22",
-    "x": 0.273,
+    "x": 0.248,
     "y": 0.479,
     "badge": null,
-    "plaque": "R22"
+    "plaque": "R22",
+    "anchorX": 0.273,
+    "anchorY": 0.479
   },
   {
     "id": "rt_23",

@@ -22,34 +22,49 @@ const plaqueByTown = {
   rock: ['TÚNEL DE', 'PEDRA'],
 };
 
+// Apenas locais cobertos pelo PDF recebem links para o novo roteiro.
+const storyChapterByNode = {
+  pallet: 1,
+  viridian: 2,
+  pewter: 3,
+  moon: 4,
+  cerulean: 5,
+  fuchsia: 6,
+  cinnabar: 7,
+  saffron: 7,
+  'route-1': 2,
+  'route-5': 5,
+  'route-25': 5,
+};
+
 // Curated positions over the illustrated 1509×1042 isometric Kanto artwork.
 const routes = [
-  [1, 246, 578, 1],
-  [2, 232, 352, 2],
-  [3, 512, 178, 3],
-  [4, 738, 178, 3],
-  [5, 795, 238, 4],
-  [6, 826, 376, 4],
-  [7, 752, 308, 6],
-  [8, 1085, 338, 6],
-  [9, 1042, 212, 5],
-  [10, 1384, 310, 5],
-  [11, 1172, 508, 4],
-  [12, 1290, 456, 6],
-  [13, 1295, 588, 7],
-  [14, 1225, 678, 7],
-  [15, 1075, 752, 7],
-  [16, 488, 345, 6],
-  [17, 492, 495, 7],
-  [18, 612, 688, 7],
-  [19, 792, 888, 9],
-  [20, 525, 925, 9],
-  [21, 265, 785, 9],
-  [22, 158, 392, 10],
-  [23, 145, 268, 11],
-  [24, 998, 122, 3],
-  [25, 1072, 68, 3],
-].map(([number, x, y, chapter]) => ({
+  [1, 246, 578],
+  [2, 232, 352],
+  [3, 512, 178],
+  [4, 738, 178],
+  [5, 795, 238],
+  [6, 826, 376],
+  [7, 752, 308],
+  [8, 1085, 338],
+  [9, 1042, 212],
+  [10, 1384, 310],
+  [11, 1172, 508],
+  [12, 1290, 456],
+  [13, 1295, 588],
+  [14, 1225, 678],
+  [15, 1075, 752],
+  [16, 488, 345],
+  [17, 492, 495],
+  [18, 612, 688],
+  [19, 792, 888],
+  [20, 525, 925],
+  [21, 265, 785],
+  [22, 158, 392],
+  [23, 145, 268],
+  [24, 998, 122],
+  [25, 1072, 68],
+].map(([number, x, y]) => ({
   id: `route-${number}`,
   name: `Rota ${number}`,
   pt: 'Rota de Kanto',
@@ -58,13 +73,14 @@ const routes = [
   number,
   x,
   y,
-  chapter,
+  chapter: storyChapterByNode[`route-${number}`],
   desc: 'Os encontros abaixo correspondem às áreas desta rota registradas no Markdown.',
 }));
 
 export const mapNodes = [
   ...towns.map(({ pokemon, pois = [], ...town }) => ({
     ...town,
+    chapter: storyChapterByNode[town.id],
     plaque: plaqueByTown[town.id] || [town.pt.toUpperCase()],
     // Keep landmarks separate from reference-game gifts and legendary encounters.
     pois: pois
@@ -80,7 +96,6 @@ export const mapNodes = [
     kind: 'forest',
     x: 935,
     y: 668,
-    chapter: 7,
     desc: 'Explore os registros das áreas Norte, Leste, Oeste e Centro da Zona Safari.',
   },
   {
@@ -91,7 +106,6 @@ export const mapNodes = [
     kind: 'poi',
     x: 1240,
     y: 296,
-    chapter: 6,
     desc: 'Consulte os encontros dos diferentes andares da Torre Pokémon.',
   },
   {
@@ -102,7 +116,6 @@ export const mapNodes = [
     kind: 'cave',
     x: 1090,
     y: 434,
-    chapter: 4,
     desc: 'Consulte a caverna e suas áreas de cogumelos, conforme o Markdown.',
   },
   {
@@ -113,7 +126,6 @@ export const mapNodes = [
     kind: 'cave',
     x: 115,
     y: 178,
-    chapter: 11,
     desc: 'Encontros dos três andares da Estrada da Vitória registrados no documento.',
   },
   {
@@ -124,7 +136,6 @@ export const mapNodes = [
     kind: 'cave',
     x: 418,
     y: 814,
-    chapter: 9,
     desc: 'Os andares, as tocas e a câmara de lava do vulcão descritos no Markdown.',
   },
   {
