@@ -4,6 +4,7 @@ import PokemonSprite from '../components/PokemonSprite.jsx';
 import { BASE } from '../assetPath.js';
 import { pbaLeaders as leaders } from '../data/pba-leaders.js';
 import battles from '../data/pue-battle-rosters.json' with { type: 'json' };
+import versusPortraits from '../data/pue-versus-portraits.json' with { type: 'json' };
 import { typeColors, normalizeSearch } from '../lib';
 import gameCatalogues from '../data/pba-game-catalogues.json' with { type: 'json' };
 import TypeBadge from '../TypeBadge.jsx';
@@ -87,16 +88,33 @@ const gameMoveById = new Map(gameCatalogues.moves.map((move) => [move.id, move])
 function BattleCard({ record, onPokemon }) {
   const [teamIndex, setTeamIndex] = useState(0);
   const party = record.teams?.[teamIndex]?.party ?? record.party ?? [];
+  const portrait = versusPortraits[record.id];
+  const levels = party.map(({ level }) => level);
+  const minLevel = Math.min(...levels);
+  const maxLevel = Math.max(...levels);
+  const levelLabel = minLevel === maxLevel ? minLevel : `${minLevel}–${maxLevel}`;
+  const hasMoves = party.some(({ moves }) => moves.length > 0);
   return (
-    <article className="enemy-roster-card">
-      <div className="enemy-roster-heading battle-roster-heading">
-        {record.sprite && <SpriteSheet file={record.sprite} alt={record.name} className="enemy-npc-sprite" />}
+    <article className="trainer-card battle-trainer-card">
+      <div className="trainer-overview">
+        {(portrait || record.sprite) && (
+          <div className={`trainer-portrait ${portrait ? 'battle-versus-portrait' : 'trainer-portrait-pue'}`}>
+            {portrait ? (
+              <img
+                src={BASE + 'trainers/pue/versus/' + portrait}
+                alt={`Retrato de confronto de ${record.name}`}
+                loading="lazy"
+              />
+            ) : <SpriteSheet file={record.sprite} alt={record.name} />}
+          </div>
+        )}
         <div>
           {record.faction && <span className="eyebrow">{battles.factionLabels[record.faction]}</span>}
           <h3>{record.name}</h3>
+          {(record.area || record.faction) && <p>{record.area || enemyLocations(record.id)}</p>}
         </div>
+        {party.length > 0 && <span className="trainer-level">Nv. {levelLabel}</span>}
       </div>
-      {(record.area || record.faction) && <p className="enemy-location">{record.area || enemyLocations(record.id)}</p>}
       {record.teams && (
         <label className="battle-starter">
           Inicial do rival
@@ -105,33 +123,39 @@ function BattleCard({ record, onPokemon }) {
           </select>
         </label>
       )}
-      <div className="enemy-party">
-        {party.map(({ species, level, moves, id, sprite }, index) => (
-          <div className="enemy-pokemon-row" key={species + index}>
-            {id ? (
-              <button onClick={() => onPokemon(id)} aria-label={'Ver ' + species}>
-                {sprite
-                  ? <img src={BASE + 'trainers/pue/battles/pokemon/' + sprite} alt="" loading="lazy" />
-                  : <PokemonSprite id={id} alt="" />}
-              </button>
-            ) : <span className="enemy-sprite-fallback">{species.slice(0, 1)}</span>}
-            <div>
+      {party.length > 0 && (
+        <div className="trainer-team">
+          {party.map(({ species, level, id, sprite }, index) => (
+            <button key={species + index} onClick={() => onPokemon(id)} disabled={!id} title={`Ver ${species}`}>
+              {sprite
+                ? <img src={BASE + 'trainers/pue/battles/pokemon/' + sprite} alt="" loading="lazy" />
+                : id ? <PokemonSprite id={id} alt="" /> : null}
               <strong>{species}</strong>
               <small>Nv. {level}</small>
-              {moves.length > 0 && <div className="enemy-moves">
+            </button>
+          ))}
+        </div>
+      )}
+      {hasMoves && (
+        <details className="battle-move-details">
+          <summary>Golpes registrados</summary>
+          {party.map(({ species, moves }, index) => moves.length > 0 && (
+            <div key={species + index}>
+              <strong>{species}</strong>
+              <div className="enemy-moves">
                 {moves.map((move) => <span key={move}>{gameMoveById.get(move)?.name || move.replaceAll('_', ' ')}</span>)}
-              </div>}
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </details>
+      )}
       {record.note && <p className="fine-print">{record.note}</p>}
     </article>
   );
 }
 
 function BattleGrid({ records, onPokemon }) {
-  return <div className="enemy-roster-grid">
+  return <div className="trainers-grid">
     {records.map((record) => <BattleCard key={record.id} record={record} onPokemon={onPokemon} />)}
   </div>;
 }
