@@ -16,11 +16,28 @@ function SpriteSheet({ file, alt, className = '' }) {
   return <span className={'pue-sprite-sheet ' + className} role="img" aria-label={alt}
     style={{ '--npc-sheet': 'url("' + BASE + 'trainers/pue/' + file + '")' }} />;
 }
+
+function TrainerPortrait({ portrait, sprite, name, color, fallback }) {
+  const style = portrait ? 'battle-versus-portrait' : sprite ? 'trainer-portrait-pue' : '';
+  return (
+    <div className={`trainer-portrait ${style}`} style={{ '--poke-color': color }}>
+      {portrait ? (
+        <img
+          src={BASE + 'trainers/pue/versus/' + portrait}
+          alt={`Retrato de confronto de ${name}`}
+          loading="lazy"
+        />
+      ) : sprite ? <SpriteSheet file={sprite} alt={name} /> : fallback}
+    </div>
+  );
+}
+
 function TrainerCard({ trainer, onPokemon, storyMode }) {
   const storyTeam = storyMode && trainer.pueStoryTeam;
   const team = storyTeam || trainer.team;
   const shownName = storyTeam ? trainer.pueStoryTrainerName || trainer.name : trainer.name;
   const sprite = storyTeam ? trainer.pueStorySprite || pueTrainerSprites[trainer.id] : pueTrainerSprites[trainer.id];
+  const portrait = storyTeam ? trainer.pueStoryPortrait : trainer.portrait;
   const shownStory = storyTeam && trainer.pueStoryStory ? trainer.pueStoryStory : trainer.story;
   const shownTip = storyTeam && trainer.pueStoryTip ? trainer.pueStoryTip : trainer.tip;
   const levels = team.map(([, level]) => level);
@@ -28,9 +45,13 @@ function TrainerCard({ trainer, onPokemon, storyMode }) {
   return (
     <article className="trainer-card">
       <div className="trainer-overview">
-        <div className={'trainer-portrait ' + (sprite ? 'trainer-portrait-pue' : '')} style={{ '--poke-color': typeColors[trainer.type] }}>
-          {sprite ? <SpriteSheet file={sprite} alt={shownName} /> : <img src={`${BASE}trainers/${trainer.id}.png`} alt={shownName} />}
-        </div>
+        <TrainerPortrait
+          portrait={portrait}
+          sprite={sprite}
+          name={shownName}
+          color={typeColors[trainer.type]}
+          fallback={<img src={`${BASE}trainers/${trainer.id}.png`} alt={shownName} />}
+        />
         <div>
           <span className="eyebrow">
             {storyTeam ? `PUE HISTÓRIA · INSÍGNIA ${trainer.badge.toUpperCase()}` : trainer.badge ? `INSÍGNIA ${trainer.badge.toUpperCase()}` : trainer.city.toUpperCase()}
@@ -98,15 +119,7 @@ function BattleCard({ record, onPokemon }) {
     <article className="trainer-card battle-trainer-card">
       <div className="trainer-overview">
         {(portrait || record.sprite) && (
-          <div className={`trainer-portrait ${portrait ? 'battle-versus-portrait' : 'trainer-portrait-pue'}`}>
-            {portrait ? (
-              <img
-                src={BASE + 'trainers/pue/versus/' + portrait}
-                alt={`Retrato de confronto de ${record.name}`}
-                loading="lazy"
-              />
-            ) : <SpriteSheet file={record.sprite} alt={record.name} />}
-          </div>
+          <TrainerPortrait portrait={portrait} sprite={record.sprite} name={record.name} />
         )}
         <div>
           {record.faction && <span className="eyebrow">{battles.factionLabels[record.faction]}</span>}
