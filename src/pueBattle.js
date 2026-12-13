@@ -50,7 +50,8 @@ const boostTypes = {
 };
 export const pueHeldItems = catalogue.items.filter(
   ({ id }) =>
-    Object.hasOwn(boostTypes, id) || ['air_balloon', 'thick_club', 'metal_powder'].includes(id),
+    Object.hasOwn(boostTypes, id) ||
+    ['air_balloon', 'thick_club', 'metal_powder', 'quick_claw'].includes(id),
 );
 const pinchTypes = { overgrow: 'grass', blaze: 'fire', torrent: 'water', swarm: 'bug' };
 const absorbTypes = {
@@ -85,6 +86,8 @@ const critChances = [1 / 24, 1 / 8, 0.5, 1];
 const hitFloor = (amount) => Math.max(1, Math.trunc(amount));
 const stageMultiplier = (stage) => (stage >= 0 ? (2 + stage) / 2 : 2 / (2 - stage));
 const accuracyMultiplier = (stage) => (stage >= 0 ? (3 + stage) / 3 : 3 / (3 - stage));
+const accuracyFactor = (side) =>
+  accuracyMultiplier(Math.max(-6, Math.min(6, (side.accuracyStage ?? 0) - (side.smoke ? 2 : 0))));
 const missableKinds = new Set([
   'dash',
   'arc',
@@ -105,10 +108,6 @@ export function estimatePueHitChance({ attacker, defender, move, sandstorm = fal
   const identified = defender.foresight;
   const missable = !move.counter && missableKinds.has(move.kind);
   const arenaCloud = move.kind === 'aoe_self' && move.arena;
-  const accuracyStage = Math.max(
-    -6,
-    Math.min(6, (attacker.accuracyStage ?? 0) - (attacker.smoke ? 2 : 0)),
-  );
   const evasionStage = identified ? 0 : (defender.evasionStage ?? 0);
   const levelDiff = (attacker.level ?? 50) - (defender.level ?? 50);
   if (move.ohko && levelDiff < 0) return { chance: 0, tooLowLevel: true };
@@ -123,7 +122,7 @@ export function estimatePueHitChance({ attacker, defender, move, sandstorm = fal
   const cast = usesAccuracy
     ? Math.min(
         1,
-        (baseAccuracy * ability * accuracyMultiplier(accuracyStage)) /
+        (baseAccuracy * ability * accuracyFactor(attacker)) /
           accuracyMultiplier(evasionStage) /
           100,
       )
@@ -178,9 +177,18 @@ export function pueEffectiveness(type, defendingTypes) {
   return defendingTypes.reduce((mult, defend) => mult * (data.chart[type]?.[defend] ?? 1), 1);
 }
 
-function resolveMove(move, user, target) {
-  let { type, category, power } = move;
-  const { id, dynamic } = move;
+// Dex.move_for and Moves.resolve_dynamic run before the cooldown is recorded.
+function resolveMoveForUse(move, user) {
+  let { type, category, power, kind, range } = move;
+  let windup = move.species_windup?.[user.species.name] ?? move.windup;
+  const { dynamic } = move;
+  if (
+    ['bind', 'wrap'].includes(move.id) &&
+    !['Onix', 'Ekans', 'Arbok', 'Dratini', 'Dragonair'].includes(user.species.name)
+  ) {
+    kind = 'whip';
+    range = 6;
+  }
   if (dynamic === 'hidden_power') {
     const bits = (bit) =>
       hiddenPowerOrder.reduce(
@@ -192,11 +200,25 @@ function resolveMove(move, user, target) {
     category = 'special';
   }
   if (dynamic === 'user_type') type = user.species.types[0];
-  if (dynamic === 'facade' && ['burn', 'poison', 'paralysis'].includes(user.status)) power = 140;
+  if (dynamic === 'facade') {
+    const boosted = ['burn', 'poison', 'paralysis'].includes(user.status);
+    power = boosted ? 140 : 70;
+    windup = boosted ? 0.6 : 0.1;
+  }
   if (dynamic === 'return' || dynamic === 'frustration') {
     const friend = user.friendship ?? 70;
     power = hitFloor((10 * (dynamic === 'return' ? friend : 255 - friend)) / 25);
+    if (dynamic === 'frustration') {
+      windup = friend <= 30 ? 0.52 : friend <= 200 ? 0.26 : 0.1;
+    }
   }
+  return { ...move, type, category, power, kind, range, windup };
+}
+
+function resolveMove(move, user, target) {
+  const resolved = resolveMoveForUse(move, user);
+  let { power } = resolved;
+  const { id } = resolved;
   if (move.hp_power) {
     const side = move.hp_power === 'target' ? target : user;
     power = hitFloor((power * side.hp) / side.stats.hp);
@@ -216,7 +238,121 @@ function resolveMove(move, user, target) {
       [48, 20],
     ].find(([limit]) => fraction <= limit)[1];
   }
-  return { ...move, type, category, power };
+  return { ...resolved, power };
+}
+
+const prepareByKind = {
+  dash: 0.18,
+  arc: 0.15,
+  multi_arc: 0.15,
+  whip: 0.15,
+  projectile: 0.15,
+  homing: 0.15,
+  stream: 0.2,
+  self_buff: 0.2,
+  debuff_aoe: 0.2,
+  clones: 0.2,
+  zone: 0.2,
+};
+const meleeCooldownKinds = ['dash', 'arc', 'multi_arc', 'whip'];
+const formulaCooldownKinds = [...meleeCooldownKinds, 'stream', 'aoe_self', 'aoe_target', 'zone'];
+const snapHalfSecond = (seconds) => Math.round(seconds * 2) / 2;
+
+// Dex.cooldown for the simulator's damaging moves, before the launch accuracy adjustment.
+function baseMoveCooldown(move) {
+  const { id, kind, power, cooldown, windup, accuracy = 100 } = move;
+  const min = move.min_cd ?? 0;
+  if (['bind', 'wrap', 'clamp'].includes(id)) return Math.max(3, min);
+  if (cooldown === undefined && kind === 'stream' && !move.once && power > 0) {
+    return Math.max(snapHalfSecond(Math.max(2, 3 + (power - 65) / 22.5)), min);
+  }
+  if (cooldown === undefined && kind === 'projectile' && power > 0) {
+    const projectile =
+      2.5 * (Math.max(power, 1) / 40) ** 0.3 * (100 / Math.max(accuracy, 1)) ** 0.2;
+    return Math.max(snapHalfSecond(Math.max(projectile, 1.5)), min);
+  }
+  let seconds;
+  if (formulaCooldownKinds.includes(kind)) {
+    const melee = meleeCooldownKinds.includes(kind);
+    const reach = Math.max(move.range ?? move.radius ?? 4, 0.1);
+    const weightedPower = Math.max(move.cost_power ?? power, 1);
+    const speed = move.speed ?? 10;
+    seconds =
+      (melee ? 1 : 2.5) *
+      (weightedPower / 35) ** 0.5 *
+      (speed / 10) ** 1.1 *
+      (reach / 4) ** 0.3 *
+      (95 / Math.max(accuracy, 1)) ** 0.2;
+    seconds = Math.max(seconds, melee ? 0.6 : 1.6);
+  } else if (cooldown !== undefined) {
+    seconds = Math.max(cooldown, 1.6);
+  } else {
+    const basePp =
+      move.pp_cost ??
+      (move.uses
+        ? 100 / move.uses
+        : Math.max(1, Math.min(12, Math.ceil((power * Math.max(1, move.count ?? 1)) / 20))));
+    const weight = move.fatigue ?? Math.max(Math.round(basePp), 1) * 5;
+    seconds = Math.max(1.6, ((windup ?? 0) + (move.duration ?? 0) + weight / 40) * 2.5);
+  }
+  if (cooldown === undefined) {
+    const tell = (kind === 'dash' ? move.cd_tell : windup) ?? 0.3;
+    seconds *= 1.4 * Math.max(0.3 / Math.max(tell, 0.15), 1) ** 0.75;
+  }
+  return Math.max(snapHalfSecond(seconds), min);
+}
+
+// Combatant.speed_factor, recovery_factor and begin_move_cooldown.
+export function estimatePueMoveTiming({ attacker, defender, move, sun = false, rain = false }) {
+  const mv = resolveMoveForUse(move, attacker);
+  const effectiveSpeed = (side) => {
+    const climateBoost =
+      (sun && side.ability === 'chlorophyll') || (rain && side.ability === 'swift_swim');
+    return (
+      pueStats(side.species, side).spe *
+      stageMultiplier(side.stages?.spe ?? 0) *
+      (climateBoost ? 1.5 : 1) *
+      (side.tailwind ? 1.5 : 1)
+    );
+  };
+  const attackerSpeed = effectiveSpeed(attacker);
+  const defenderSpeed = effectiveSpeed(defender);
+  const advantage = Math.max(0, Math.min(1, attackerSpeed / Math.max(defenderSpeed, 1) - 1));
+  const speedBonus = 0.15 * advantage ** 2 * (3 - 2 * advantage);
+  const paralyzed = attacker.status === 'paralysis';
+  const prepareSpeed = (1 + speedBonus) * (paralyzed ? 0.6 : 1);
+  const cooldownFactor = (attacker.item === 'quick_claw' ? 0.8 : 1) / (paralyzed ? 0.8 : 1);
+  const precision = mv.acc_base ?? mv.accuracy;
+  const scaledPrecision =
+    (precision ?? 0) * accuracyFactor(attacker) * (attacker.ability === 'compound_eyes' ? 1.3 : 1);
+  const usePrecision =
+    precision > 0 &&
+    !mv.skill_shot &&
+    !['self_buff', 'clones', 'transform', 'aoe_self'].includes(mv.kind);
+  const precisionDelay =
+    usePrecision && scaledPrecision < 99.9 ? (100 / Math.max(30, scaledPrecision)) ** 0.8 : 1;
+  const area = ['aoe_self', 'aoe_target'].includes(mv.kind);
+  let areaWarning;
+  if (mv.kind === 'aoe_target') areaWarning = [(mv.windup ?? 1) * precisionDelay];
+  if (mv.kind === 'aoe_self' && !mv.style_a?.petal_storm) {
+    areaWarning = mv.fx === 'quake' ? (mv.magnitude ? [0.2, 0.4] : [0.3]) : [mv.windup ?? 0.4];
+  }
+  const truantLock = attacker.ability === 'truant' ? 7 : 0;
+  return {
+    prepare: area
+      ? 0
+      : ((mv.windup ?? prepareByKind[mv.kind] ?? 0.15) * precisionDelay) / prepareSpeed,
+    areaWarning,
+    attackerSpeed,
+    defenderSpeed,
+    speedBonus,
+    precisionDelay,
+    cooldown: Math.max(baseMoveCooldown(mv) * cooldownFactor, truantLock),
+    globalCooldown: 0.5 * cooldownFactor,
+    postMoveLock: mv.recharge ?? 0,
+    truantLock,
+    rainBlocked: rain && mv.no_rain,
+  };
 }
 
 function combatStat(side, key, crit, attacking) {

@@ -9,6 +9,7 @@ import { effectivenessLabel } from '../battleTools.js';
 import {
   estimatePueDamage,
   estimatePueHitChance,
+  estimatePueMoveTiming,
   pueBattle,
   pueBattleMoves,
   pueHeldItems,
@@ -51,6 +52,7 @@ const flags = {
   minimized: 'Minimize',
   foresight: 'Identificado (Foresight)',
   smoke: 'Dentro de Smokescreen (−2 de precisão)',
+  tailwind: 'Tailwind ativo',
 };
 const aimModes = {
   target: 'Mira no alvo',
@@ -397,7 +399,48 @@ function HitChance({ chance }) {
   );
 }
 
-function DamageBlock({ attacker, defender, moves, move, onMove, sun, field, sandstorm }) {
+function MoveTiming({ timing }) {
+  const seconds = (value) => number(value) + ' s';
+  const area = timing.areaWarning;
+  return (
+    <div className="pue-move-timing" aria-live="polite">
+      <dl>
+        <div>
+          <dt>{area ? 'Aviso de área' : 'Preparo'}</dt>
+          <dd>{area ? area.map(number).join('–') + ' s' : seconds(timing.prepare)}</dd>
+        </div>
+        <div>
+          <dt>Recarga do golpe</dt>
+          <dd>{seconds(timing.cooldown)}</dd>
+        </div>
+        <div>
+          <dt>Recarga global</dt>
+          <dd>{seconds(timing.globalCooldown)}</dd>
+        </div>
+      </dl>
+      <span>
+        Velocidade efetiva {number(timing.attackerSpeed)} × {number(timing.defenderSpeed)}
+        {!area &&
+          timing.prepare > 0 &&
+          timing.speedBonus > 0 &&
+          ' · Velocidade de preparo +' + number(timing.speedBonus * 100) + '%'}
+        {timing.precisionDelay > 1 &&
+          ' · Tempo ' + multiplier(timing.precisionDelay) + ' pela precisão'}
+      </span>
+      {timing.postMoveLock > 0 && (
+        <span>Trava de ação após a emissão {seconds(timing.postMoveLock)}</span>
+      )}
+      {timing.truantLock > 0 && (
+        <span>
+          Truant impõe uma pausa de {seconds(timing.truantLock)} ao usar um golpe na arena.
+        </span>
+      )}
+      {timing.rainBlocked && <span>A chuva impede o uso deste golpe.</span>}
+    </div>
+  );
+}
+
+function DamageBlock({ attacker, defender, moves, move, onMove, sun, rain, field, sandstorm }) {
   const [critical, setCritical] = useState(false);
   const a = attacker.species?.name ?? pokemonById[attacker.id].name;
   const b = defender.species?.name ?? pokemonById[defender.id].name;
@@ -417,6 +460,7 @@ function DamageBlock({ attacker, defender, moves, move, onMove, sun, field, sand
     });
   const label = result && effectivenessLabel(result.effectiveness);
   const type = result?.type ?? move?.type;
+  const timing = result && estimatePueMoveTiming({ attacker, defender, move, sun, rain });
   const chances =
     result &&
     new Map(
@@ -455,19 +499,20 @@ function DamageBlock({ attacker, defender, moves, move, onMove, sun, field, sand
               ))}
             </select>
           </label>
-          <HitChance chance={chances.get(move.id)} />
+          {!timing.rainBlocked && <HitChance chance={chances.get(move.id)} />}
+          <MoveTiming timing={timing} />
           <div className="pue-battle-flags">
             <label>
               <input
                 type="checkbox"
                 checked={Boolean(result?.crit)}
-                disabled={!result?.critChance || result.critChance === 1}
+                disabled={timing.rainBlocked || !result?.critChance || result.critChance === 1}
                 onChange={(e) => setCritical(e.target.checked)}
               />{' '}
               Simular acerto crítico
             </label>
           </div>
-          {result.unavailable ? (
+          {timing.rainBlocked ? null : result.unavailable ? (
             <p className="muted">{result.unavailable}</p>
           ) : (
             <div
@@ -541,6 +586,7 @@ export default function PueBattleSimulator() {
   const [sides, setSides] = useState([initialSide(6), initialSide(9)]);
   const [picks, setPicks] = useState([null, null]);
   const [sun, setSun] = useState(false);
+  const [rain, setRain] = useState(false);
   const [field, setField] = useState('');
   const [sandstorm, setSandstorm] = useState(false);
   const combatants = sides.map((side) => {
@@ -611,8 +657,26 @@ export default function PueBattleSimulator() {
         </label>
         <div className="pue-battle-flags">
           <label>
-            <input type="checkbox" checked={sun} onChange={(e) => setSun(e.target.checked)} /> Sol
-            ativo
+            <input
+              type="checkbox"
+              checked={sun}
+              onChange={(e) => {
+                setSun(e.target.checked);
+                if (e.target.checked) setRain(false);
+              }}
+            />{' '}
+            Sol ativo
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={rain}
+              onChange={(e) => {
+                setRain(e.target.checked);
+                if (e.target.checked) setSun(false);
+              }}
+            />{' '}
+            Chuva ativa
           </label>
           <label>
             <input
@@ -682,6 +746,7 @@ export default function PueBattleSimulator() {
             field={field}
             sandstorm={sandstorm}
             sun={sun}
+            rain={rain}
             onMove={(id) =>
               setPicks((previous) => previous.map((pick, index) => (i === index ? id : pick)))
             }
@@ -693,6 +758,12 @@ export default function PueBattleSimulator() {
         referência o HP atual do alvo. O cálculo considera os golpes cadastrados por nível,
         evolução, TM e tutor. A chance de acerto considera as rolagens até o primeiro contato.
         Alcance, esquiva ativa e interrupções dependem da luta em tempo real.
+      </p>
+      <p className="fine-print">
+        A Velocidade relativa acelera o preparo comum em até 15%. O aviso de área indica o tempo
+        programado antes do impacto, que pode incluir outras animações. A recarga do golpe corre
+        após a execução e a recarga global limita o uso de outro golpe. Paralisia e Quick Claw
+        alteram a recarga.
       </p>
     </div>
   );
