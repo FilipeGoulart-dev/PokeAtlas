@@ -190,8 +190,8 @@ export const elite = [
     tip: 'A equipe final varia com seu inicial. Pidgeot, Alakazam e Rhydon são fixos; os outros incluem o inicial com vantagem sobre o seu. Monte cobertura de Água, Elétrico, Gelo e ataques físicos fortes.',
   },
 ];
-// Roteiro adaptado de 01_historia.pdf, não uma transcrição das falas.
-// A fonte organiza cenas por arco; ela não confirma todos os gatilhos ou trajetos.
+// Roteiro baseado em historia.gd, historia_falas.json e nas equipes de data/trainers.json.
+// Os IDs dos capítulos identificam etapas salvas e independem da ordem de exibição.
 export const chapters = [
   {
     id: 1,
@@ -217,13 +217,13 @@ export const chapters = [
     pokemon: 25,
     trainer: 'oak',
     steps: [
-      'O rival segue para treinar na Rota 1. Quando estiver com a encomenda de Oak, volte ao laboratório em Pallet e entregue-a ao professor.',
+      'Atravesse a Rota 1 e retire a encomenda de Oak no Poké Mart de Viridian. Volte ao laboratório em Pallet.',
       'No laboratório, entregue a encomenda. Oak chama você e o rival para receber a Pokédex e ferramentas para capturar Pokémon selvagens.',
       'Escute o pedido do professor: registrar Pokémon, conquistar insígnias e escrever sua própria história. Red desapareceu sem devolver sua Pokédex; Blue devolveu a dele completa.',
       'Converse com Daisy para receber seu mapa. Ela também conta que seu irmão Blue, líder do ginásio de Viridian, está viajando à procura de Red.',
       'Em Viridian, o relato do morador reforça que o ginásio está fechado porque Blue está ausente.',
     ],
-    tip: 'O PDF não explica onde obter a encomenda nem especifica quantidades dos itens recebidos ou todos os gatilhos dessas cenas.',
+    tip: 'A encomenda do Poké Mart é o que inicia a entrega da Pokédex por Oak.',
   },
   {
     id: 3,
@@ -233,13 +233,12 @@ export const chapters = [
     pokemon: 208,
     trainer: 'brock',
     steps: [
-      'Em Pewter, procure o museu e acompanhe a cena dos visitantes de uniforme estranho. Eles tentaram comprar a amostra de Pedra da Lua da exposição.',
-      'A Equipe Galáctica menciona o Comandante Saturn e diz que procurará uma amostra em Mt. Moon. A funcionária do museu explica que o acervo não está à venda.',
-      'Encontre Looker, da Polícia Internacional. Ele investiga equipes criminosas de outras regiões que estão vindo para Kanto.',
-      'No ginásio de Brock, observe o Steelix que vigia o campo: segundo a cena, ele não luta contra quem busca a primeira insígnia. Prepare-se para o desafio do ginásio.',
+      'Na chegada a Pewter, enfrente a recruta da Equipe Galáctica. Depois da batalha, encontre Looker, da Polícia Internacional.',
+      'Visite o Museu e fale com Clara. A Galáctica tentou comprar uma amostra de Pedra da Lua e está investigando Mt. Moon.',
+      'Desafie Brock: Geodude, Rhyhorn e Onix. Os níveis variam de 12–17, 13–18 e 14–19 conforme o Pokémon mais forte da sua equipe. O Steelix que vigia o campo fica fora do combate.',
       'Continue para Mt. Moon, destino mencionado pela Equipe Galáctica.',
     ],
-    tip: 'O documento reúne falas por arco; não especifica a ordem exata entre todas as cenas do museu e do ginásio.',
+    tip: 'A batalha com a recruta é separada do desafio pela Insígnia da Rocha.',
   },
   {
     id: 4,
@@ -255,7 +254,7 @@ export const chapters = [
       'Acompanhe a saída do chefe Rocket: ele diz que um comprador o espera em Cerulean e avisa para não segui-lo.',
       'Na câmara leste, a Equipe Galáctica fala de uma amostra do núcleo que vibra como a pedra do museu. Segundo eles, algo semelhante caiu ali dez anos antes, na noite em que o campeão passou.',
     ],
-    tip: 'O PDF não descreve o caminho interno, as batalhas nem uma escolha de fóssil. Explore a caverna conforme os eventos da sua versão.',
+    tip: 'Procure a Equipe Galáctica na câmara leste para acompanhar a pista sobre a Pedra da Lua.',
   },
   {
     id: 5,
@@ -267,38 +266,129 @@ export const chapters = [
     steps: [
       'No cabo, encontre Bill e acompanhe a situação do Gyarados. Bill explica que uma coleira criada pela Rocket obriga o Pokémon a obedecer e está falhando; Misty tentou acalmá-lo.',
       'Ouça a pista de Bill sobre Red: a caixa de armazenamento dele não é aberta em um Centro Pokémon há sete anos, mas ainda é acessada de algum lugar bem a oeste.',
-      'Depois da resolução do incidente, converse com Misty em Cerulean. Ela relaciona a Rocket à coleira, ao assalto e à TM, e entrega a TM28.',
+      'Depois do incidente no cabo, vença os treinadores do ginásio e desafie Misty: Staryu 19, Quagsire 20 e Starmie 22.',
+      'Mostre a Insígnia da Cascata ao policial da casa arrombada e investigue o recanto atrás da casa. Após o confronto com Proton, acompanhe a chegada de Looker e receba a TM28 do morador.',
       'Com o caminho ao sul aberto, siga pela Rota 5 e use a Passagem Subterrânea para Vermilion. Misty avisa que os quatro portões de Saffron estão fechados e menciona uma venda na Silph.',
     ],
-    tip: 'O PDF não detalha como vencer ou resolver o encontro com Gyarados, nem quando ocorre a batalha do ginásio de Misty.',
+    tip: 'A batalha do cabo e o desafio pela Insígnia da Cascata são encontros diferentes.',
+  },
+  {
+    id: 8,
+    title: "O cais e o farol de Vermilion",
+    area: "Vermilion · S.S. Anne · Farol",
+    tag: "Lia e a Insígnia do Trovão",
+    pokemon: 181,
+    trainer: "lia",
+    trainerName: "Lia",
+    trainerSheet: true,
+    steps: [
+      "Com o bilhete do S.S. Anne, vá à passarela do cais. Encontre o rival e Lia, vença o estivador e embarque.",
+      "No porão, examine a etiqueta do carrinho e inspecione as caixas. Siga a investigação até a prancha de desembarque.",
+      "Depois de desembarcar, procure Lia e Lt. Surge no farol. Acompanhe a conversa com Looker e receba a cópia do registro de Surge e as etiquetas do navio.",
+      "Desafie Lia no ginásio. Ela usa Elekid 25, Pikachu 26, Electabuzz 29 e Ampharos 30. Com a Insígnia do Trovão, siga pelo posto leste de Cerulean, pelas Rotas 9 e 10 e pelo Túnel de Pedra."
+    ],
+    tip: "A cena do farol libera o ginásio de Vermilion."
+  },
+  {
+    id: 9,
+    title: "A Torre Pokémon e o catálogo",
+    area: "Lavender · Celadon",
+    tag: "O convite para o leilão",
+    pokemon: 114,
+    trainer: "erika",
+    trainerName: "Erika",
+    trainerSheet: true,
+    steps: [
+      "Em Lavender, procure Fuji na Casa dos Voluntários e mostre as etiquetas do navio. Examine a lamparina do memorial na Torre Pokémon para ver o eco. Volte a Fuji para receber a Poké Flauta.",
+      "Com a flauta, vá ao ginásio de Celadon e encontre Erika na entrada. Siga a pista dela até a porta de serviço nos fundos do Cassino.",
+      "No depósito de serviço, enfrente o encarregado e examine a mesa de expedição para obter o Catálogo do Leilão. Na saída, converse com Looker.",
+      "Volte ao ginásio e enfrente Erika: Tangela 31, Roselia 32, Bellossom 33 e Vileplume 35. Volte por Lavender e siga ao sul pela Rota 12."
+    ],
+    tip: "Guarde o Catálogo do Leilão. A recepção da Silph vai pedir esse item."
   },
   {
     id: 6,
-    title: 'Looker em Fuchsia',
-    area: 'Fuchsia City',
-    tag: 'As equipes seguem para Saffron',
-    pokemon: 110,
-    trainer: 'koga',
+    title: "O arquivo de Fuchsia",
+    area: "Rota 12 · Fuchsia · Rota 19",
+    tag: "Janine e a Insígnia da Alma",
+    pokemon: 169,
+    trainer: "janine",
+    trainerName: "Janine",
+    trainerSheet: true,
     steps: [
-      'Quando chegar a Fuchsia, converse com Looker novamente. Ele conta que acompanha as equipes desde Pewter e que todas estão seguindo para Saffron.',
-      'Os portões continuam fechados; segundo Looker, algo será vendido na Silph e cada equipe quer participar.',
-      'Enquanto aguarda a abertura, treine sua equipe. Looker sugere o ginásio de Fuchsia como um bom lugar para isso.',
+      "Na Rota 12, use a flauta para despertar Snorlax e liberar a passagem. Continue até Fuchsia.",
+      "Com a Insígnia Arco-íris de Erika, vá ao escritório da Zona Safari e fale com Koga e Janine. Examine o livro azul para receber a folha com instruções sobre o transmissor.",
+      "Desafie Janine no ginásio. A equipe dela é Ariados 38, Weezing 39, Venomoth 40 e Crobat 42.",
+      "Com a Insígnia da Alma e a folha de instruções, vá à praia da Rota 19, fale com o piloto e embarque na lancha para Cinnabar."
     ],
-    tip: 'A fala apresentada se refere ao encontro anterior com Looker em Pewter. O PDF não explica o trajeto até Fuchsia nem os requisitos para chegar lá.',
+    tip: "A folha de instruções conecta a investigação de Fuchsia ao laboratório de Cinnabar."
   },
   {
     id: 7,
-    title: 'O caminho para a Silph',
-    area: 'Cinnabar Island → Saffron City',
-    tag: 'A venda está para começar',
-    pokemon: 126,
-    trainer: 'blaine',
+    title: "Nádia e o calibrador",
+    area: "Cinnabar · Laboratório e ginásio",
+    tag: "A abertura de Saffron",
+    pokemon: 59,
+    trainer: "looker",
+    trainerName: "Looker",
+    trainerSheet: true,
     steps: [
-      'Em Cinnabar, após o desafio de Blaine, procure Looker. Ele reconhece seu feito e traz notícias de Saffron.',
-      'Looker informa que os guardas deixaram os quatro portões e que as equipes entraram no prédio da Silph. A venda está para começar.',
-      'Com o caminho aberto, siga para Saffron e dirija-se à Silph, mantendo atenção ao aviso de Looker.',
+      "Leve a folha de instruções ao laboratório de Cinnabar. Encontre Nádia e vença o técnico da Equipe Magma.",
+      "Interaja com os Receptores de teste do laboratório para fazer o ensaio com Nádia. Escolha o intervalo de silêncio para receber o Calibrador Portátil.",
+      "Desafie Nádia no ginásio. Ela usa Magcargo 41, Ninetales 42, Magmar 43 e Arcanine 45.",
+      "Depois de ganhar a Insígnia do Vulcão, passe pela saída do ginásio para encontrar Looker. A conversa abre os quatro portões de Saffron."
     ],
-    tip: 'Aqui termina o conteúdo de 01_historia.pdf. O documento não detalha a venda, os eventos dentro da Silph ou o restante da jornada; não há instruções confirmadas para essas partes.',
+    tip: "Leve o Calibrador Portátil e o Catálogo do Leilão para a Silph Co."
+  },
+  {
+    id: 10,
+    title: "O leilão e Giovanni",
+    area: "Saffron · Silph Co. · Recepção e 11º andar",
+    tag: "O transmissor do leilão",
+    pokemon: 53,
+    trainer: "battles/NPC_190_Rocket_Boss_Giovanni",
+    trainerName: "Giovanni",
+    trainerSheet: true,
+    steps: [
+      "Com Saffron aberta, vá à recepção da Silph Co. Apresente o Catálogo do Leilão e aceite o convite para o andar executivo.",
+      "Use o elevador para subir ao 11º andar. Acompanhe Ariana demonstrar o transmissor diante dos compradores da Galáctica, da Aqua e da Magma.",
+      "Enfrente Giovanni: Persian 43, Dugtrio 44, Nidoqueen 45 e Nidoking 46. Se perder, volte ao salão e fale com ele para tentar de novo.",
+      "Após a vitória e a chegada de Looker, encontre o rival e siga pela porta corta-fogo recém-destravada até o terraço."
+    ],
+    tip: "No ramo História PUE, a recepção libera o andar executivo pelo convite."
+  },
+  {
+    id: 11,
+    title: "Liberte as três aves",
+    area: "Silph Co. · Terraço",
+    tag: "Articuno, Zapdos e Moltres",
+    pokemon: 144,
+    trainer: "sabrina",
+    trainerName: "Sabrina",
+    trainerSheet: true,
+    steps: [
+      "Encontre Blue, Sabrina e o rival no terraço. A equipe recebe cura no patamar e Blue pode curá-la de novo se precisar.",
+      "Interaja com o ponto indicado para enfrentar as aves em ordem: Articuno, Zapdos e Moltres.",
+      "Depois de cada vitória, confirme o uso do Calibrador Portátil para soltar a ave e liberar a próxima. Se adiar, volte ao ponto da ave para soltá-la.",
+      "Quando as três estiverem livres, desça à recepção da Silph para acompanhar a apreensão com Looker. Saturn aparece na cena."
+    ],
+    tip: "Os confrontos do terraço não permitem captura. Cada ave volta ao seu habitat depois de ser solta."
+  },
+  {
+    id: 12,
+    title: "Sabrina depois da Silph",
+    area: "Saffron · Ginásio → Viridian",
+    tag: "A Insígnia do Pântano",
+    pokemon: 65,
+    trainer: "sabrina",
+    trainerName: "Sabrina",
+    trainerSheet: true,
+    steps: [
+      "Conclua a cena da apreensão na recepção para liberar Sabrina no ginásio de Saffron.",
+      "Desafie Sabrina. Ela usa Xatu 44, Mr. Mime 45, Slowking 46, Espeon 47 e Alakazam 48.",
+      "Receba a Insígnia do Pântano e a TM04. Ao sair da arena, encontre Blue e escolha se quer aceitar a carona para Viridian ou continuar em Saffron."
+    ],
+    tip: "A carona é opcional. Este passo a passo acompanha a história até o convite de Blue."
   },
 ];
 export const towns = [
