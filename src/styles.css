@@ -6087,3 +6087,12 @@ input[type='checkbox'] {
 .destination-species-grid small { color: var(--accent-strong); font-size: 9px; }
 .map-records-heading { margin-top: 22px; }
 @media (max-width: 600px) { .destination-species-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); } }
+
+.leader-mode-control { display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel) }
+.leader-mode-control>div:first-child { display:grid;gap:3px }
+.leader-mode-control strong { font-size:12px }
+.leader-mode-control small { color:var(--muted);font-size:10px;line-height:1.5 }
+.leader-mode-switch { display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--bg) }
+.leader-mode-switch button { padding:7px 10px;border-radius:6px;color:var(--muted);font-size:10px;font-weight:700;white-space:nowrap }
+.leader-mode-switch button.active { background:var(--green);color:white }
+@media (max-width:600px) { .leader-mode-control { align-items:stretch;flex-direction:column }.leader-mode-switch button { flex:1 } }

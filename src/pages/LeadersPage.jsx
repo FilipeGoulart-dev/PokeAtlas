@@ -17,25 +17,33 @@ function SpriteSheet({ file, alt, className = '' }) {
   return <span className={'pue-sprite-sheet ' + className} role="img" aria-label={alt}
     style={{ '--npc-sheet': 'url("' + BASE + 'trainers/pue/' + file + '")' }} />;
 }
-function TrainerCard({ trainer, onPokemon }) {
+function TrainerCard({ trainer, onPokemon, storyMode }) {
+  const storyTeam = storyMode && trainer.pueStoryTeam;
+  const team = storyTeam || trainer.team;
+  const shownName = storyTeam ? trainer.pueStoryTrainerName || trainer.name : trainer.name;
+  const sprite = storyTeam ? trainer.pueStorySprite || pueTrainerSprites[trainer.id] : pueTrainerSprites[trainer.id];
+  const shownStory = storyTeam && trainer.pueStoryStory ? trainer.pueStoryStory : trainer.story;
+  const shownTip = storyTeam && trainer.pueStoryTip ? trainer.pueStoryTip : trainer.tip;
+  const levels = team.map(([, level]) => level);
+  const levelLabel = `${Math.min(...levels)}–${Math.max(...levels)}`;
   return (
     <article className="trainer-card">
       <div className="trainer-overview">
-        <div className={'trainer-portrait ' + (pueTrainerSprites[trainer.id] ? 'trainer-portrait-pue' : '')} style={{ '--poke-color': typeColors[trainer.type] }}>
-          {pueTrainerSprites[trainer.id] ? <SpriteSheet file={pueTrainerSprites[trainer.id]} alt={trainer.name} /> : <img src={`${BASE}trainers/${trainer.id}.png`} alt={trainer.name} />}
+        <div className={'trainer-portrait ' + (sprite ? 'trainer-portrait-pue' : '')} style={{ '--poke-color': typeColors[trainer.type] }}>
+          {sprite ? <SpriteSheet file={sprite} alt={shownName} /> : <img src={`${BASE}trainers/${trainer.id}.png`} alt={shownName} />}
         </div>
         <div>
           <span className="eyebrow">
-            {trainer.badge ? `INSÍGNIA ${trainer.badge.toUpperCase()}` : trainer.city.toUpperCase()}
+            {storyTeam ? `PUE HISTÓRIA · INSÍGNIA ${trainer.badge.toUpperCase()}` : trainer.badge ? `INSÍGNIA ${trainer.badge.toUpperCase()}` : trainer.city.toUpperCase()}
           </span>
-          <h3>{trainer.name}</h3>
+          <h3>{shownName}</h3>
           <p>{trainer.badge ? trainer.city : 'Liga Pokémon'}</p>
           <TypeBadge type={trainer.type} />
         </div>
-        <span className="trainer-level">Nv. {trainer.level}</span>
+        <span className="trainer-level">Nv. {storyTeam ? levelLabel : trainer.level}</span>
       </div>
       <div className="trainer-team">
-        {trainer.team.map(([id, level], i) => (
+        {team.map(([id, level], i) => (
           <button
             key={`${id}-${i}`}
             onClick={() => onPokemon(id)}
@@ -49,13 +57,14 @@ function TrainerCard({ trainer, onPokemon }) {
       </div>
       <div className="trainer-tip">
         <Sparkles size={17} />
-        <p>{trainer.tip}</p>
+        <p>{shownTip}</p>
       </div>
       <div className="trainer-story">
         <strong>CONTEXTO NA HISTÓRIA</strong>
-        <p>{trainer.story}</p>
+        <p>{shownStory}</p>
       </div>
       {trainer.variantNote && <p className="fine-print">{trainer.variantNote}</p>}
+      {storyTeam && trainer.pueStorySpriteNote && <p className="fine-print">{trainer.pueStorySpriteNote}</p>}
       {trainer.id === 'champion_rival' && (
         <p className="fine-print">
           Acima: três membros fixos. A equipe completa depende da escolha do inicial.
@@ -115,6 +124,7 @@ function EnemyRoster({ onPokemon }) {
 
 export default function LeadersPage({ onPokemon, onGuideChapter }) {
   const [trainerTab, setTrainerTab] = useState('gyms');
+  const [storyMode, setStoryMode] = useState(true);
   return (
     <section>
       <div className="page-title">
@@ -124,7 +134,7 @@ export default function LeadersPage({ onPokemon, onGuideChapter }) {
           <p>{trainerTab === 'gyms' ? 'Equipes do jogo, insígnias e o papel de cada líder na história.' : trainerTab === 'enemies' ? 'Treinadores Rocket e Galácticos registrados no projeto Godot.' : 'Confrontos da Liga e rivais como referência de FireRed/LeafGreen.'}</p>
         </div>
         <span className="reference-chip">
-          <Shield size={14} /> {trainerTab === 'gyms' || trainerTab === 'enemies' ? 'Dados do jogo Godot · PBA' : 'Referência · FR/LG'}
+          <Shield size={14} /> {trainerTab === 'gyms' || trainerTab === 'enemies' ? 'Dados do jogo · PUE' : 'Referência · FR/LG'}
         </span>
       </div>
       <div className="leaders-banner">
@@ -227,16 +237,26 @@ export default function LeadersPage({ onPokemon, onGuideChapter }) {
           </article>
         </div>
       ) : (
-        <div className="trainers-grid">
-          {(trainerTab === 'gyms' ? leaders : elite).map((t) => (
-            <TrainerCard trainer={t} key={t.id} onPokemon={onPokemon} />
-          ))}
-        </div>
+        <>
+          {trainerTab === 'gyms' && <div className="leader-mode-control">
+            <div><strong>Equipes dos líderes</strong><small>PUE História corresponde a saves com a flag pue_historia; em saves antigos, selecione Equipe padrão.</small></div>
+            <div className="leader-mode-switch" role="group" aria-label="Versão das equipes">
+              <button className={!storyMode ? 'active' : ''} onClick={() => setStoryMode(false)}>Equipe padrão</button>
+              <button className={storyMode ? 'active' : ''} onClick={() => setStoryMode(true)}>PUE História</button>
+            </div>
+          </div>}
+          <div className="trainers-grid">
+            {(trainerTab === 'gyms' ? leaders : elite).map((t) => (
+              <TrainerCard trainer={t} key={t.id} onPokemon={onPokemon} storyMode={trainerTab === 'gyms' && storyMode} />
+            ))}
+          </div>
+        </>
       )}
       <p className="source-note">
         <Info size={14} />
-        Referência: primeiras batalhas de FireRed/LeafGreen, sem rematches. Battle Advanced possui
-        combate e balanceamento próprios; equipes e níveis precisam de confirmação.
+        {trainerTab === 'gyms'
+          ? 'Equipes padrão e variantes do ramo pue_historia extraídas dos dados de treinadores do PUE. As revanches usam regras próprias.'
+          : 'Referência da Liga: equipes de FireRed/LeafGreen. Battle Advanced tem combate e balanceamento próprios.'}
       </p>
     </section>
   );
