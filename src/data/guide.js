@@ -248,6 +248,8 @@ export const chapters = [
     tag: 'Rocket e Galáctica',
     pokemon: 35,
     trainer: 'rocket_m',
+    trainerName: 'Recruta da Equipe Rocket',
+    battleTrainerId: 'rocket_1',
     trainerSheet: true,
     steps: [
       'Entre em Mt. Moon e acompanhe a movimentação ligada à escavação. Uma fala menciona compradores interessados nos Pokémon cor-de-rosa.',
@@ -354,6 +356,7 @@ export const chapters = [
     pokemon: 53,
     trainer: "battles/NPC_190_Rocket_Boss_Giovanni",
     trainerName: "Giovanni",
+    battleTrainerId: 'pue_giovanni_silph',
     trainerSheet: true,
     steps: [
       "Com Saffron aberta, vá à recepção da Silph Co. Apresente o Catálogo do Leilão e aceite o convite para o andar executivo.",
