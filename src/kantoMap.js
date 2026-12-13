@@ -47,6 +47,7 @@ export function mapNodeForArea(name) {
   if (/^(?:cidade de viridian|lago da cidade de viridian)(?:\b|$)/.test(normalized))
     return 'viridian';
   if (/^cidade de pewter(?:\b|$)/.test(normalized)) return 'pewter';
+  if (/^cidade de vermilion(?:\b|$)/.test(normalized)) return 'vermilion';
   if (/^(?:cidade de cerulean|lago de cerulean|profundezas de cerulean)(?:\b|$)/.test(normalized))
     return 'cerulean';
   if (

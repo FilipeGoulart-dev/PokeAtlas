@@ -4,6 +4,7 @@ import PokemonSprite from '../components/PokemonSprite.jsx';
 import { BASE } from '../assetPath.js';
 import { pbaLeaders as leaders } from '../data/pba-leaders.js';
 import battles from '../data/pue-battle-rosters.json' with { type: 'json' };
+import demo from '../data/pue-demo.json' with { type: 'json' };
 import versusPortraits from '../data/pue-versus-portraits.json' with { type: 'json' };
 import { typeColors, normalizeSearch } from '../lib';
 import gameCatalogues from '../data/pba-game-catalogues.json' with { type: 'json' };
@@ -328,6 +329,10 @@ export default function LeadersPage({ onPokemon }) {
           </div>
         </>
       )}
+      <p className="info-note">
+        A demo {demo.version} termina em Vermilion após o desafio de Lia. As equipes da Liga
+        e dos capítulos posteriores estão documentadas nos arquivos do jogo.
+      </p>
       <p className="source-note">
         <Info size={14} />
         {trainerTab === 'gyms'

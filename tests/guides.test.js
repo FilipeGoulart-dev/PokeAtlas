@@ -86,9 +86,9 @@ test('all in-game move and item descriptions resolve to Portuguese and cover the
   });
 
   assert.equal(gameCatalogues.moves.length, 607);
-  assert.equal(gameCatalogues.items.length, 216);
+  assert.equal(gameCatalogues.items.length, 224);
   assert.equal(Object.keys(gameMoveManualDescriptionsPt).length, 479);
-  assert.equal(Object.keys(gameItemDescriptionsPt).length, 106);
+  assert.equal(Object.keys(gameItemDescriptionsPt).length, 114);
   const manualMoveIds = gameMoveDescriptionPartsPt.flatMap((part) => Object.keys(part));
   assert.equal(new Set(manualMoveIds).size, manualMoveIds.length, 'sem IDs de golpes repetidos');
   for (const [index, [start, end]] of [
