@@ -106,54 +106,16 @@ test('batalha compara qualquer espécie da Pokédex e considera Fada', async ({ 
   await expect(page.locator('.damage-block').first()).toContainText('Nenhum golpe de Cosmog');
 });
 
-test('criação nacional distingue uma evolução, um bebê e uma espécie sem ovos', async ({
-  page,
-}) => {
+test('creche mostra a forma base cadastrada no PUE e permite abrir a ficha', async ({ page }) => {
   await page.goto('/#breeding');
-  async function choose(slot, id) {
-    await page.getByRole('button', { name: `Selecionar Parceiro ${slot}` }).click();
-    await page.getByLabel(`Buscar Pokémon para Parceiro ${slot}`).fill(`#${id}`);
-    await page.getByTestId(`parent-card-${slot}`).locator('.parent-picker-option').click();
-  }
-  await choose('A', 700);
-  await choose('B', 132);
-  await expect(page.locator('.offspring-item')).toContainText('Eevee');
-  await choose('A', 445);
-  await expect(page.locator('.offspring-item')).toContainText('Gible');
-  await choose('A', 25);
-  await expect(page.locator('.offspring-item')).toContainText('Pichu');
-  await page.locator('.offspring-item').click();
+  const parent = page.getByRole('combobox', { name: 'Pokémon depositado', exact: true });
+  await parent.selectOption('700');
+  const egg = page.locator('.daycare-egg');
+  await expect(egg).toContainText('Eevee');
+  await parent.selectOption('25');
+  await expect(egg).toContainText('Pichu');
+  await egg.click();
   await expect(page.getByRole('dialog')).toContainText('Pichu');
-  await page.keyboard.press('Escape');
-  await choose('B', 1025);
-  await expect(page.locator('.compatibility-status-title')).toContainText('Incompatíveis');
-  await expect(page.locator('.offspring-item')).toHaveCount(0);
-});
-
-test('atalhos de criação respeitam as habilidades do novo parceiro e não duplicam Ditto', async ({
-  page,
-}) => {
-  await page.goto('/#breeding');
-  await page.getByLabel('Geração das regras').selectOption('gen9');
-  const parentB = page.getByTestId('parent-card-B');
-  await parentB.locator('summary').click();
-  const ability = parentB.getByLabel('Habilidade');
-  await ability.selectOption('ha');
-  await expect(page.locator('.inheritance-list')).toContainText('Habilidade Oculta');
-  await page.getByLabel('Buscar parceiro compatível').fill('#330');
-  await page.getByRole('button', { name: /Flygon/ }).click();
-  await expect(page.locator('.offspring-item')).toContainText('Trapinch');
-  await expect(page.locator('.inheritance-list')).not.toContainText('Habilidade Oculta');
-  await expect(ability).toHaveValue('0');
-
-  const shortcut = page.getByRole('button', { name: 'Usar Ditto como parceiro' });
-  await shortcut.click();
-  await expect(shortcut).toBeDisabled();
-  await expect(parentB.locator('h3')).toHaveText('Ditto');
-  await page.getByRole('button', { name: 'Inverter parceiros' }).click();
-  await expect(shortcut).toBeDisabled();
-  await expect(parentB.locator('h3')).toHaveText('Charizard');
-  await expect(page.locator('.offspring-item')).toContainText('Charmander');
 });
 
 test('quiz usa só capturados nacionais ou a geração selecionada, mesmo sem imagens', async ({

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { mockSprites, isSpriteRequest } from './sprites.js';
+import { mockSprites } from './sprites.js';
 
 test.beforeEach(async ({ page }) => {
   await mockSprites(page);
@@ -51,130 +51,28 @@ async function expectReadable(page, selectors) {
   }
 }
 
-test('menu lateral exibe a PokeCriação com os dados locais da Pokédex nacional e sprites estáticos', async ({
-  page,
-}) => {
-  const externalUrls = [];
-  page.on('request', (req) => {
-    if (isSpriteRequest(req)) return;
-    const url = new URL(req.url());
-    if (!['localhost', '127.0.0.1'].includes(url.hostname) && url.protocol.startsWith('http')) {
-      externalUrls.push(req.url());
-    }
-  });
-
+test('PokeCriação usa um Pokémon e calcula a herança da Creche', async ({ page }) => {
   await page.goto('/');
-  const navBtn = page
-    .locator('.sidebar nav')
-    .getByRole('button', { name: 'PokeCriação', exact: true });
-  await expect(navBtn).toBeVisible();
-  await navBtn.click();
-
+  await page.locator('.sidebar nav').getByRole('button', { name: 'PokeCriação', exact: true }).click();
   await expect(page).toHaveURL(/#breeding$/);
-  await expect(page.locator('.breadcrumb strong')).toHaveText('PokeCriação');
   await expect(page.getByRole('heading', { name: 'Simulador de PokeCriação.' })).toBeVisible();
+  const parent = page.getByRole('combobox', { name: 'Pokémon depositado', exact: true });
+  await expect(parent).toHaveCount(1);
+  await expect(page.locator('.daycare-egg')).toContainText('Charmander');
+  await page.getByLabel('Buscar Pokémon').fill('Pikachu');
+  await parent.selectOption('25');
+  await expect(page.locator('.daycare-egg')).toContainText('Pichu');
 
-  // O seletor segue a ordem da Pokédex e não duplica a linha Coop.
-  await page.getByRole('button', { name: 'Selecionar Parceiro A' }).click();
-  const options = page.locator('[data-testid="parent-card-A"] .parent-picker-option');
-  await expect(options).toHaveCount(1025);
-  await expect(options.first()).toContainText('#001 Bulbasaur');
-  await expect(options.last()).toContainText('#1025 Pecharunt');
-
-  const searchInput = page.getByLabel('Buscar Pokémon para Parceiro A');
-  await searchInput.fill('Pichu');
-  await expect(options).toHaveCount(1);
-  await expect(options.first()).toContainText('#0172 Pichu');
-  await searchInput.fill('#0443');
-  await expect(options).toHaveCount(1);
-  await expect(options.first()).toContainText('Gible');
-  await searchInput.fill('');
-  await page.getByRole('button', { name: 'Selecionar Parceiro A' }).click();
-
-  // As imagens locais e as do catálogo nacional devem ser estáticas
-  const imgReport = await page.evaluate(() => {
-    const imgs = Array.from(document.querySelectorAll('.breeding-page img'));
-    return imgs.map((img) => ({
-      src: img.getAttribute('src'),
-      complete: img.complete,
-      naturalWidth: img.naturalWidth,
-    }));
-  });
-  expect(imgReport.length).toBeGreaterThan(5);
-  for (const img of imgReport) {
-    expect(img.src).not.toContain('.gif');
-    expect(img.src).not.toContain('/anim/');
-    expect(img.src).toMatch(/\.(png|webp)$/);
-    if (img.complete) {
-      expect(img.naturalWidth).toBeGreaterThan(0);
-    }
-  }
-  expect(externalUrls).toEqual([]);
-});
-
-test('simulador calcula compatibilidade, troca de fêmea, opções avançadas, Ditto e caminhos em cadeia', async ({
-  page,
-}) => {
-  await page.goto('/#breeding');
-
-  // Par inicial: Charizard (A) + Lapras (B, fêmea)
-  const banner = page.getByTestId('compatibility-banner');
-  await expect(banner).toContainText('Compatíveis para criação');
-  await expect(banner).toContainText('Monstro');
-
-  const results = page.getByTestId('breeding-results');
-  await expect(results).toContainText('#131 Lapras');
-  await expect(results).toContainText('10.496 passos');
-
-  // Troca a fêmea para Charizard -> filhote passa a ser #004 Charmander (5.376 passos)
-  await page
-    .getByTestId('female-selector')
-    .getByRole('button', { name: /Charizard \(Parceiro A\)/ })
-    .click();
-  await expect(results).toContainText('#004 Charmander');
-  await expect(results).toContainText('5.376 passos');
-
-  // Seleciona Lapras no Parceiro A e Gyarados no Parceiro B -> Incompatíveis + Cadeia de 1 ponte
-  await page.getByRole('button', { name: 'Selecionar Parceiro A' }).click();
-  await page.getByLabel('Buscar Pokémon para Parceiro A').fill('Lapras');
-  await page.locator('[data-testid="parent-card-A"] .parent-picker-option').first().click();
-
-  await page.getByRole('button', { name: 'Selecionar Parceiro B' }).click();
-  await page.getByLabel('Buscar Pokémon para Parceiro B').fill('Gyarados');
-  await page.locator('[data-testid="parent-card-B"] .parent-picker-option').first().click();
-
-  await expect(banner).toContainText('Incompatíveis para cruzamento direto');
-  const pathsSection = page.getByTestId('breeding-paths-section');
-  await expect(pathsSection).toContainText('Cadeia de 1 ponte');
-
-  // Clica na primeira ponte intermediária para tornar o cruzamento compatível
-  await pathsSection.locator('.chain-node-chip.is-bridge').first().click();
-  await expect(banner).toContainText('Compatíveis para criação');
-
-  // Testa 8ª Geração + Laço do Destino + Pedra Eterna + Masuda + Amuleto Brilhante
-  await page.getByLabel('Geração das regras').selectOption('gen8');
-  await page.getByText('Método Masuda (idiomas diferentes)').click();
-  await page.getByText('Amuleto Brilhante').click();
-
-  const advA = page.locator('[data-testid="parent-card-A"] .parent-advanced');
-  await advA.locator('summary').click();
-  await advA.getByLabel('Item segurado').selectOption('destiny-knot');
-  await advA.getByLabel('Natureza').selectOption('modest');
-
-  const advB = page.locator('[data-testid="parent-card-B"] .parent-advanced');
-  await advB.locator('summary').click();
-  await advB.getByLabel('Item segurado').selectOption('everstone');
-  await advB.getByLabel('Natureza').selectOption('timid');
-
-  await expect(results).toContainText('~1 em 32 ovos');
-  await expect(results).toContainText('~1 / 512');
-  await expect(results).toContainText('100% garantida: Tímida');
-
-  // Atalho "Usar Ditto" funciona e clicar no filhote abre a ficha da Pokédex
-  await page.getByRole('button', { name: 'Usar Ditto como parceiro' }).click();
-  await expect(banner).toContainText('Compatíveis para criação (via Ditto)');
-  await results.locator('.offspring-item').first().click();
-  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.getByLabel('IV de HP', { exact: true }).fill('30');
+  await page.getByLabel('Nível de Criador').selectOption('5');
+  await expect(page.getByRole('status')).toContainText('IVs garantidos em 31: 1');
+  await expect(page.locator('.daycare-stat').first()).toContainText('100%');
+  await page.getByLabel('IV de HP', { exact: true }).fill('32');
+  await expect(page.getByRole('status')).toContainText('Preencha os seis IVs');
+  await page.getByRole('button', { name: 'Restaurar exemplo' }).click();
+  await expect(parent).toHaveValue('6');
+  await expect(page.getByLabel('Nível de Criador')).toHaveValue('1');
+  await expect(page.locator('.daycare-stat').first()).toContainText('40%');
 });
 
 test('PokeCriação mantém contraste WCAG >= 4.5 no tema claro/escuro e layout sem overflow em 390x844', async ({
@@ -188,10 +86,10 @@ test('PokeCriação mantém contraste WCAG >= 4.5 no tema claro/escuro e layout 
     '.breeding-page h1',
     '.breeding-page h2',
     '.breeding-page h3',
-    '.egg-group-pill',
-    '.compatibility-status-title',
-    '.parent-role-badge',
-    '.breeding-guide-card p',
+    '.daycare-panel p',
+    '.daycare-stat-title span',
+    '.daycare-odds dd',
+    '.daycare-stat summary',
   ];
 
   await expectReadable(page, selectors);
