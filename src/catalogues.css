@@ -491,20 +491,130 @@
   margin-block: 24px;
 }
 
-.battle-trainer-card .trainer-portrait {
-  --poke-color: var(--muted);
+.battle-poster {
+  --poster-tone: var(--poster-accent, #82a5d3);
+  color-scheme: dark;
+  color: #f7f5ef;
+  background: #14201d;
+  border: 1px solid color-mix(in srgb, var(--poster-tone) 65%, #23352f);
+  border-radius: 12px;
+  overflow: hidden;
 }
 
-.trainer-portrait.battle-versus-portrait img {
+.battle-poster .trainer-overview {
+  display: block;
+  min-height: clamp(165px, 25vw, 254px);
+  isolation: isolate;
+  background:
+    linear-gradient(121deg, #14211e 0 39%, transparent 39.4%),
+    repeating-linear-gradient(131deg, #ffffff14 0 1px, transparent 1px 15px),
+    radial-gradient(ellipse at 77% 20%, var(--poster-tone), #17231e 73%);
+}
+
+.battle-poster .trainer-portrait {
+  position: absolute;
+  inset: 6px 0 0 auto;
+  z-index: -1;
+  width: 62%;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+}
+
+.battle-poster .trainer-portrait.battle-versus-portrait img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
+  object-fit: contain;
+  object-position: center top;
   image-rendering: auto;
 }
 
-.battle-trainer-card .trainer-overview h3 {
+.battle-poster .trainer-portrait-pue > .pue-sprite-sheet {
+  width: clamp(82px, 14vw, 132px);
+  height: clamp(82px, 14vw, 132px);
+}
+
+.battle-poster .battle-poster-info {
+  width: 57%;
+  min-height: inherit;
+  padding: clamp(12px, 2vw, 25px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background: linear-gradient(90deg, #14211e 60%, transparent);
+}
+
+.battle-poster .trainer-overview .eyebrow {
+  color: #ffdabf;
+  font-size: clamp(7px, 0.8vw, 10px);
+}
+
+.battle-poster .trainer-overview h3 {
+  font-size: clamp(1.22rem, 3vw, 2.6rem);
+  font-weight: 750;
+  line-height: 1.05;
   overflow-wrap: anywhere;
+}
+
+.battle-poster .trainer-overview p {
+  margin-block: 6px;
+  font-size: clamp(10px, 1vw, 13px);
+  color: #d5e0db;
+}
+
+.battle-poster-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.battle-poster .trainer-level {
+  margin: 0;
+  align-self: center;
+  color: #e0eae4;
+  font-size: 10px;
+}
+
+.battle-poster .trainer-team {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+  gap: 4px;
+  margin: 0 8px 8px;
+  padding: 6px;
+  background: #101a16;
+  border: 1px solid #4c6358;
+  border-radius: 8px;
+}
+
+.battle-poster .trainer-team > button:hover {
+  background: #253b30;
+}
+
+.battle-poster .trainer-team img {
+  width: min(100%, 52px);
+  height: 43px;
+}
+
+.battle-poster .trainer-team strong,
+.battle-poster .trainer-team small {
+  color: #e0eae4;
+  overflow-wrap: anywhere;
+}
+
+.battle-poster .battle-starter {
+  margin-inline: 10px;
+}
+
+.battle-poster .battle-starter select {
+  color: #f7f5ef;
+  background: #172b23;
+  border-color: #566f62;
+}
+
+.battle-poster .battle-starter:last-child {
+  margin-bottom: 10px;
 }
 
 .battle-move-details {
