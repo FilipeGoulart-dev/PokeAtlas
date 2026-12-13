@@ -84,6 +84,66 @@ const hiddenPowerOrder = ['hp', 'atk', 'def', 'spe', 'spa', 'spd'];
 const critChances = [1 / 24, 1 / 8, 0.5, 1];
 const hitFloor = (amount) => Math.max(1, Math.trunc(amount));
 const stageMultiplier = (stage) => (stage >= 0 ? (2 + stage) / 2 : 2 / (2 - stage));
+const accuracyMultiplier = (stage) => (stage >= 0 ? (3 + stage) / 3 : 3 / (3 - stage));
+const missableKinds = new Set([
+  'dash',
+  'arc',
+  'multi_arc',
+  'whip',
+  'projectile',
+  'aoe_target',
+  'zone',
+  'orbs',
+]);
+const missableStreams = new Set(['heat_wave', 'dragon_breath', 'twister']);
+
+// Moves._execute and Moves.hit in a one-on-one battle. Geometry and active dodges
+// are resolved in real time, so this measures the rolls up to the first contact.
+export function estimatePueHitChance({ attacker, defender, move, sandstorm = false }) {
+  const manualAim = attacker.aim === 'manual';
+  const locked = attacker.aim === 'lock-on' && !move.skill_shot;
+  const identified = defender.foresight;
+  const missable = !move.counter && missableKinds.has(move.kind);
+  const arenaCloud = move.kind === 'aoe_self' && move.arena;
+  const accuracyStage = Math.max(
+    -6,
+    Math.min(6, (attacker.accuracyStage ?? 0) - (attacker.smoke ? 2 : 0)),
+  );
+  const evasionStage = identified ? 0 : (defender.evasionStage ?? 0);
+  const levelDiff = (attacker.level ?? 50) - (defender.level ?? 50);
+  if (move.ohko && levelDiff < 0) return { chance: 0, tooLowLevel: true };
+  const baseAccuracy =
+    move.ohko && !manualAim ? Math.min(100, 30 + levelDiff) : (move.accuracy ?? 0);
+  const usesAccuracy =
+    baseAccuracy > 0 &&
+    (arenaCloud ||
+      (!manualAim && !locked && !move.spore_bomb && (missable || missableStreams.has(move.id))));
+  // Smog rolls per target in _arena_cloud, without the Compound Eyes multiplier.
+  const ability = !arenaCloud && attacker.ability === 'compound_eyes' ? 1.3 : 1;
+  const cast = usesAccuracy
+    ? Math.min(
+        1,
+        (baseAccuracy * ability * accuracyMultiplier(accuracyStage)) /
+          accuracyMultiplier(evasionStage) /
+          100,
+      )
+    : 1;
+  const decoys = !manualAim && !identified && missable ? (defender.decoys ?? 0) : 0;
+  const bypassEvasion = locked || identified || ['vital_throw', 'future_sight'].includes(move.id);
+  const minimize = !bypassEvasion && defender.minimized ? 0.3 : 0;
+  const sandVeil =
+    !bypassEvasion && sandstorm && defender.ability === 'sand_veil' && baseAccuracy > 0 ? 0.2 : 0;
+
+  return {
+    chance: (cast / (decoys + 1)) * (1 - minimize) * (1 - sandVeil),
+    baseAccuracy,
+    usesAccuracy,
+    manualAim,
+    decoys,
+    minimize,
+    sandVeil,
+  };
+}
 
 export function pueBattleMoves(species, level) {
   const levelMoves = species.learnset.filter(([at]) => at <= level).map(([, id]) => id);

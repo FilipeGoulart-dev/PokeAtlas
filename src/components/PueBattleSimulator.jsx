@@ -8,6 +8,7 @@ import { typeColors, typeNames } from '../lib';
 import { effectivenessLabel } from '../battleTools.js';
 import {
   estimatePueDamage,
+  estimatePueHitChance,
   pueBattle,
   pueBattleMoves,
   pueHeldItems,
@@ -49,11 +50,18 @@ const flags = {
   muddy: 'Coberto de lama',
   minimized: 'Minimize',
   foresight: 'Identificado (Foresight)',
+  smoke: 'Dentro de Smokescreen (−2 de precisão)',
+};
+const aimModes = {
+  target: 'Mira no alvo',
+  manual: 'Mira manual',
+  'lock-on': 'Lock-On / Mind Reader ativo',
 };
 const initialSide = (id) => ({ id, level: 50, hpPercent: 100 });
 const titleCase = (text) => text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
 const multiplier = (value) => '×' + value.toLocaleString('pt-BR');
 const number = (value) => value.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+const stageOptions = Array.from({ length: 13 }, (_, i) => i - 6);
 
 function NumberField({ label, value, max, min = 0, onChange }) {
   return (
@@ -82,7 +90,6 @@ function ScenarioSide({ side, species, onChange, label, move }) {
   const select = (key) => (e) => set(key)(e.target.value);
   const setStat = (group, stat, value) =>
     onChange({ ...side, [group]: { ...side[group], [stat]: value } });
-  const stageOptions = Array.from({ length: 13 }, (_, i) => i - 6);
   return (
     <article className="pue-battle-side" aria-label={'Configuração do Pokémon ' + label}>
       <div className="pue-battle-inputs">
@@ -211,6 +218,54 @@ function ScenarioSide({ side, species, onChange, label, move }) {
             )}
           </div>
           <div className="pue-battle-inputs">
+            {[
+              ['accuracyStage', 'Estágio de precisão'],
+              ['evasionStage', 'Estágio de esquiva'],
+            ].map(([key, text]) => (
+              <label key={key} className="tool-select">
+                <span>{text}</span>
+                <select
+                  aria-label={text}
+                  value={side[key] ?? 0}
+                  onChange={(e) => set(key)(Number(e.target.value))}
+                >
+                  {stageOptions.map((stage) => (
+                    <option key={stage} value={stage}>
+                      {stage > 0 ? '+' : ''}
+                      {stage}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+            <label className="tool-select">
+              <span>Modo de mira</span>
+              <select
+                aria-label="Modo de mira"
+                value={side.aim ?? 'target'}
+                onChange={select('aim')}
+              >
+                {Object.entries(aimModes).map(([key, text]) => (
+                  <option key={key} value={key}>
+                    {text}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="tool-select">
+              <span>Cópias de Double Team</span>
+              <select
+                aria-label="Cópias de Double Team"
+                value={side.decoys ?? 0}
+                onChange={(e) => set('decoys')(Number(e.target.value))}
+              >
+                {[0, 1, 2, 3].map((count) => (
+                  <option key={count} value={count}>
+                    {count}
+                  </option>
+                ))}
+              </select>
+            </label>
             {['return', 'frustration'].includes(move?.id) && (
               <NumberField
                 label="Amizade"
@@ -324,7 +379,25 @@ function ScenarioSide({ side, species, onChange, label, move }) {
   );
 }
 
-function DamageBlock({ attacker, defender, moves, move, onMove, sun, field }) {
+function HitChance({ chance }) {
+  const details = [
+    chance.usesAccuracy
+      ? 'Precisão base ' + number(chance.baseAccuracy) + '%'
+      : 'Sem rolagem de precisão',
+    chance.decoys > 0 && 'Double Team',
+    chance.minimize > 0 && 'Minimize',
+    chance.sandVeil > 0 && 'Sand Veil',
+  ].filter(Boolean);
+  return (
+    <div className="pue-hit-chance" role="status">
+      <strong>Chance de acerto {number(chance.chance * 100)}%</strong>
+      <span>{chance.tooLowLevel ? 'O alvo está em um nível maior.' : details.join(' · ')}</span>
+      {chance.manualAim && <span>Na mira manual, ainda é preciso alcançar o alvo.</span>}
+    </div>
+  );
+}
+
+function DamageBlock({ attacker, defender, moves, move, onMove, sun, field, sandstorm }) {
   const [critical, setCritical] = useState(false);
   const a = attacker.species?.name ?? pokemonById[attacker.id].name;
   const b = defender.species?.name ?? pokemonById[defender.id].name;
@@ -344,6 +417,14 @@ function DamageBlock({ attacker, defender, moves, move, onMove, sun, field }) {
     });
   const label = result && effectivenessLabel(result.effectiveness);
   const type = result?.type ?? move?.type;
+  const chances =
+    result &&
+    new Map(
+      moves.map((entry) => [
+        entry.id,
+        estimatePueHitChance({ attacker, defender, move: entry, sandstorm }),
+      ]),
+    );
   return (
     <article className="damage-block">
       <h4>
@@ -369,11 +450,12 @@ function DamageBlock({ attacker, defender, moves, move, onMove, sun, field }) {
             >
               {moves.map((entry) => (
                 <option key={entry.id} value={entry.id}>
-                  {entry.name}
+                  {entry.name} · {number(chances.get(entry.id).chance * 100)}%
                 </option>
               ))}
             </select>
           </label>
+          <HitChance chance={chances.get(move.id)} />
           <div className="pue-battle-flags">
             <label>
               <input
@@ -460,6 +542,7 @@ export default function PueBattleSimulator() {
   const [picks, setPicks] = useState([null, null]);
   const [sun, setSun] = useState(false);
   const [field, setField] = useState('');
+  const [sandstorm, setSandstorm] = useState(false);
   const combatants = sides.map((side) => {
     const species =
       pueBattle.forms[side.id]?.find(({ name }) => name === side.form) ??
@@ -531,6 +614,14 @@ export default function PueBattleSimulator() {
             <input type="checkbox" checked={sun} onChange={(e) => setSun(e.target.checked)} /> Sol
             ativo
           </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={sandstorm}
+              onChange={(e) => setSandstorm(e.target.checked)}
+            />{' '}
+            Tempestade de areia
+          </label>
         </div>
       </div>
       <div className="compare-heads">
@@ -589,6 +680,7 @@ export default function PueBattleSimulator() {
             moves={moves[i]}
             move={selected[i]}
             field={field}
+            sandstorm={sandstorm}
             sun={sun}
             onMove={(id) =>
               setPicks((previous) => previous.map((pick, index) => (i === index ? id : pick)))
@@ -599,8 +691,8 @@ export default function PueBattleSimulator() {
       <p className="fine-print">
         Demo PUE {pueBattle.version}. A faixa usa a variação de 85% a 100% do jogo e toma como
         referência o HP atual do alvo. O cálculo considera os golpes cadastrados por nível,
-        evolução, TM e tutor. Alcance, esquiva, interrupções, efeitos posteriores e bônus de arenas
-        específicas dependem da luta em tempo real.
+        evolução, TM e tutor. A chance de acerto considera as rolagens até o primeiro contato.
+        Alcance, esquiva ativa e interrupções dependem da luta em tempo real.
       </p>
     </div>
   );

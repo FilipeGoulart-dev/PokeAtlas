@@ -126,6 +126,29 @@ test('ferramentas: calculadora de tipos e estimativa de dano', async ({ page }) 
   expect(pageWidth).toBeLessThanOrEqual(390);
 });
 
+test('simulador PUE mostra a chance por golpe e combina precisão e esquiva', async ({ page }) => {
+  await page.goto('/#tools');
+  await page.getByRole('tab', { name: /Comparar/ }).click();
+  const left = page.getByRole('article', { name: 'Configuração do Pokémon A' });
+  const right = page.getByRole('article', { name: 'Configuração do Pokémon B' });
+  const move = page.getByLabel('Golpe de Charizard');
+  const chance = page.locator('.pue-hit-chance').first();
+  await expect(move.locator('option[value="fire_blast"]')).toHaveText('Fire Blast · 93%');
+  await move.selectOption('fire_blast');
+  await expect(chance).toContainText('Chance de acerto 93%');
+  await left.getByText('Ajustes de Charizard').click();
+  await right.getByText('Ajustes de Blastoise').click();
+  await left.getByLabel('Estágio de precisão').selectOption('-1');
+  await right.getByLabel('Estágio de esquiva').selectOption('1');
+  await expect(chance).toContainText('Chance de acerto 52,31%');
+  await right.getByLabel('Minimize', { exact: true }).check();
+  await expect(chance).toContainText('Chance de acerto 36,62%');
+  await left.getByLabel('Modo de mira').selectOption('manual');
+  await expect(chance).toContainText('Chance de acerto 70%');
+  await right.getByLabel('Identificado (Foresight)', { exact: true }).check();
+  await expect(chance).toContainText('Chance de acerto 100%');
+});
+
 test('quiz revela a resposta e conta a sequência', async ({ page }) => {
   await page.goto('/#quiz');
   const answer = await page.locator('.quiz-stage img').getAttribute('src');
@@ -225,6 +248,7 @@ for (const theme of ['light', 'dark']) {
       '.compare-heads small',
       '.compare-table td b',
       '.pue-battle-flags label',
+      '.pue-hit-chance span',
       '.damage-result span',
     ]);
     await page.goto('/#quiz');
