@@ -108,9 +108,22 @@ test('ferramentas: calculadora de tipos e estimativa de dano', async ({ page }) 
   await page.getByLabel('Tipo do golpe').selectOption('Ground');
   await expect(page.locator('.type-result')).toContainText('×0');
   await page.getByRole('tab', { name: /Comparar/ }).click();
-  await expect(page.locator('.compare-table')).toContainText('534');
-  await expect(page.locator('.damage-block').first()).toContainText('Fire Blast');
-  await expect(page.locator('.compare-insights')).toContainText('Charizard age primeiro');
+  await expect(page.locator('.compare-table')).toContainText('129');
+  await expect(page.getByLabel('Golpe de Charizard')).toHaveValue('flamethrower');
+  const damage = page.locator('.damage-result').first();
+  await expect(damage).toContainText('27–32 de 154 HP');
+  await page.getByLabel('Sol ativo').check();
+  await expect(damage).toContainText('40–48 de 154 HP');
+  await page.getByLabel('Sol ativo').uncheck();
+  await page.getByLabel('Simular acerto crítico').first().check();
+  await expect(damage).toContainText('40–48 de 154 HP');
+  await page.getByLabel('HP atual (%) B').fill('50');
+  await expect(damage).toContainText('40–48 de 77 HP atual (154 máx.)');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByText('Ajustes de Charizard').click();
+  await expect(page.getByLabel('IV de HP').first()).toBeVisible();
+  const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(pageWidth).toBeLessThanOrEqual(390);
 });
 
 test('quiz revela a resposta e conta a sequência', async ({ page }) => {
@@ -211,7 +224,7 @@ for (const theme of ['light', 'dark']) {
       '.compare-heads strong',
       '.compare-heads small',
       '.compare-table td b',
-      '.compare-insights p',
+      '.pue-battle-flags label',
       '.damage-result span',
     ]);
     await page.goto('/#quiz');
