@@ -1,0 +1,607 @@
+import { useState } from 'react';
+import { ArrowLeftRight } from 'lucide-react';
+import { pokemonById } from '../pokedex.js';
+import PokemonOptions from './PokemonOptions.jsx';
+import PokemonSprite from './PokemonSprite.jsx';
+import TypeBadge from '../TypeBadge.jsx';
+import { typeColors, typeNames } from '../lib';
+import { effectivenessLabel } from '../battleTools.js';
+import {
+  estimatePueDamage,
+  pueBattle,
+  pueBattleMoves,
+  pueHeldItems,
+  pueNatures,
+  pueStatKeys,
+  pueStats,
+} from '../pueBattle.js';
+
+const statLabels = {
+  hp: 'HP',
+  atk: 'Ataque',
+  def: 'Defesa',
+  spa: 'Atq. Especial',
+  spd: 'Def. Especial',
+  spe: 'Velocidade',
+};
+const nationalKeys = ['HP', 'Attack', 'Defense', 'Sp. Attack', 'Sp. Defense', 'Speed'];
+const statuses = {
+  '': 'Sem condição',
+  burn: 'Queimadura',
+  poison: 'Veneno',
+  paralysis: 'Paralisia',
+  sleep: 'Sono',
+  freeze: 'Congelamento',
+};
+const fields = {
+  '': 'Sem terreno especial',
+  tall_grass: 'Grama alta',
+  rock: 'Rochas',
+  frozen_lake: 'Lago congelado',
+  training_pit: 'Área de treino',
+  haunted_altar: 'Altar assombrado',
+  dragon_pond: 'Lago dos dragões',
+};
+const flags = {
+  reflect: 'Reflect',
+  lightScreen: 'Light Screen',
+  wet: 'Molhado',
+  muddy: 'Coberto de lama',
+  minimized: 'Minimize',
+  foresight: 'Identificado (Foresight)',
+};
+const initialSide = (id) => ({ id, level: 50, hpPercent: 100 });
+const titleCase = (text) => text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+const multiplier = (value) => '×' + value.toLocaleString('pt-BR');
+const number = (value) => value.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+
+function NumberField({ label, value, max, min = 0, onChange }) {
+  return (
+    <label className="tool-select">
+      <span>{label}</span>
+      <input
+        type="number"
+        min={min}
+        max={max}
+        value={value}
+        onChange={(e) => {
+          const value = e.target.value;
+          onChange(value === '' ? '' : Math.min(max, Math.max(0, Math.trunc(Number(value)))));
+        }}
+        onBlur={() => {
+          if (value === '' || value < min) onChange(min);
+        }}
+      />
+    </label>
+  );
+}
+
+function ScenarioSide({ side, species, onChange, label, move }) {
+  const forms = pueBattle.forms[side.id];
+  const set = (key) => (value) => onChange({ ...side, [key]: value });
+  const select = (key) => (e) => set(key)(e.target.value);
+  const setStat = (group, stat, value) =>
+    onChange({ ...side, [group]: { ...side[group], [stat]: value } });
+  const stageOptions = Array.from({ length: 13 }, (_, i) => i - 6);
+  return (
+    <article className="pue-battle-side" aria-label={'Configuração do Pokémon ' + label}>
+      <div className="pue-battle-inputs">
+        <label className="tool-select">
+          <span>Pokémon {label}</span>
+          <select
+            aria-label={'Pokémon ' + label}
+            value={side.id}
+            onChange={(e) => onChange(initialSide(Number(e.target.value)))}
+          >
+            <PokemonOptions />
+          </select>
+        </label>
+        {forms?.length > 0 && (
+          <label className="tool-select">
+            <span>Forma {label}</span>
+            <select
+              value={side.form ?? ''}
+              onChange={(e) => onChange({ ...side, form: e.target.value, ability: undefined })}
+            >
+              <option value="">{pueBattle.species[side.id].name}</option>
+              {forms.map(({ name }) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        <NumberField
+          label={'Nível ' + label}
+          min={1}
+          max={100}
+          value={side.level}
+          onChange={set('level')}
+        />
+        <NumberField
+          label={'HP atual (%) ' + label}
+          min={1}
+          max={100}
+          value={side.hpPercent}
+          onChange={set('hpPercent')}
+        />
+      </div>
+      {species && (
+        <details className="pue-battle-settings">
+          <summary>Ajustes de {pokemonById[side.id].name}</summary>
+          <div className="pue-battle-inputs">
+            <label className="tool-select">
+              <span>Habilidade</span>
+              <select
+                value={side.ability ?? species.abilities[0] ?? ''}
+                onChange={select('ability')}
+              >
+                <option value="">Sem habilidade</option>
+                {species.abilities.map((ability) => (
+                  <option key={ability} value={ability}>
+                    {pueBattle.abilities[ability] ?? ability}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="tool-select">
+              <span>Item segurado</span>
+              <select value={side.item ?? ''} onChange={select('item')}>
+                <option value="">Sem item</option>
+                <option value="other">Outro item (efeito fora do cálculo)</option>
+                {pueHeldItems.map(({ id, name }) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="tool-select">
+              <span>Condição</span>
+              <select value={side.status ?? ''} onChange={select('status')}>
+                {Object.entries(statuses).map(([id, text]) => (
+                  <option key={id} value={id}>
+                    {text}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="tool-select">
+              <span>Natureza</span>
+              <select value={side.nature ?? 'hardy'} onChange={select('nature')}>
+                {pueNatures.map((nature) => (
+                  <option key={nature} value={nature}>
+                    {titleCase(nature)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div className="pue-battle-flags">
+            {Object.entries(flags).map(([key, text]) => (
+              <label key={key}>
+                <input
+                  type="checkbox"
+                  checked={side[key] ?? false}
+                  onChange={(e) => set(key)(e.target.checked)}
+                />{' '}
+                {text}
+              </label>
+            ))}
+            {(side.ability ?? species.abilities[0]) === 'flash_fire' && (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={side.flashFire ?? false}
+                  onChange={(e) => set('flashFire')(e.target.checked)}
+                />{' '}
+                Flash Fire ativado
+              </label>
+            )}
+            {move?.id === 'revenge' && (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={side.revenge ?? false}
+                  onChange={(e) => set('revenge')(e.target.checked)}
+                />{' '}
+                Atingido durante a preparação de Revenge
+              </label>
+            )}
+          </div>
+          <div className="pue-battle-inputs">
+            {['return', 'frustration'].includes(move?.id) && (
+              <NumberField
+                label="Amizade"
+                max={255}
+                value={side.friendship ?? 70}
+                onChange={set('friendship')}
+              />
+            )}
+            {move?.rage_fist && (
+              <NumberField
+                label="Golpes recebidos (até o teto)"
+                max={10}
+                value={side.hitsTaken ?? 0}
+                onChange={set('hitsTaken')}
+              />
+            )}
+            {move?.id === 'fury_cutter' && (
+              <NumberField
+                label="Acertos consecutivos (janela de 6 s)"
+                max={4}
+                value={side.furyStreak ?? 0}
+                onChange={set('furyStreak')}
+              />
+            )}
+            {move?.spit_up && (
+              <NumberField
+                label="Cargas de Stockpile"
+                max={3}
+                value={side.stockpile ?? 0}
+                onChange={set('stockpile')}
+              />
+            )}
+            <label className="tool-select">
+              <span>Bônus de crítico</span>
+              <select
+                value={side.critStage ?? 0}
+                onChange={(e) => set('critStage')(Number(e.target.value))}
+              >
+                {[0, 1, 2, 3].map((stage) => (
+                  <option key={stage} value={stage}>
+                    +{stage}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div className="matrix-wrap">
+            <table className="pue-battle-stats">
+              <caption className="sr-only">
+                IVs, EVs e estágios de {pokemonById[side.id].name}
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Atributo</th>
+                  <th scope="col">IV</th>
+                  <th scope="col">EV</th>
+                  <th scope="col">Estágio</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pueStatKeys.map((key) => (
+                  <tr key={key}>
+                    <th scope="row">{statLabels[key]}</th>
+                    <td>
+                      <NumberField
+                        label={'IV de ' + statLabels[key]}
+                        max={31}
+                        value={side.ivs?.[key] ?? 31}
+                        onChange={(value) => setStat('ivs', key, value)}
+                      />
+                    </td>
+                    <td>
+                      <NumberField
+                        label={'EV de ' + statLabels[key]}
+                        max={Math.min(
+                          252,
+                          510 -
+                            pueStatKeys.reduce(
+                              (sum, k) => sum + (k === key ? 0 : Number(side.evs?.[k] ?? 0)),
+                              0,
+                            ),
+                        )}
+                        value={side.evs?.[key] ?? 0}
+                        onChange={(value) => setStat('evs', key, value)}
+                      />
+                    </td>
+                    <td>
+                      {key !== 'hp' && (
+                        <select
+                          aria-label={'Estágio de ' + statLabels[key]}
+                          value={side.stages?.[key] ?? 0}
+                          onChange={(e) => setStat('stages', key, Number(e.target.value))}
+                        >
+                          {stageOptions.map((stage) => (
+                            <option key={stage} value={stage}>
+                              {stage > 0 ? '+' : ''}
+                              {stage}
+                            </option>
+                          ))}
+                        </select>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      )}
+    </article>
+  );
+}
+
+function DamageBlock({ attacker, defender, moves, move, onMove, sun, field }) {
+  const [critical, setCritical] = useState(false);
+  const a = attacker.species?.name ?? pokemonById[attacker.id].name;
+  const b = defender.species?.name ?? pokemonById[defender.id].name;
+  const missing = [attacker, defender]
+    .filter((side) => !side.species)
+    .map((side) => pokemonById[side.id].name);
+  const result =
+    !missing.length &&
+    move &&
+    estimatePueDamage({
+      attacker,
+      defender,
+      move,
+      sun,
+      field,
+      crit: critical,
+    });
+  const label = result && effectivenessLabel(result.effectiveness);
+  const type = result?.type ?? move?.type;
+  return (
+    <article className="damage-block">
+      <h4>
+        {a} ataca {b}
+      </h4>
+      {missing.length > 0 ? (
+        <p className="muted">
+          Dano indisponível. O PUE não tem dados de batalha para {[...new Set(missing)].join(' e ')}
+          .
+        </p>
+      ) : !move ? (
+        <p className="muted">
+          Nenhum golpe de {a} causa dano e está cadastrado para esta seleção no PUE.
+        </p>
+      ) : (
+        <>
+          <label className="tool-select">
+            <span>Golpe de {a}</span>
+            <select
+              aria-label={'Golpe de ' + a}
+              value={move.id}
+              onChange={(e) => onMove(e.target.value)}
+            >
+              {moves.map((entry) => (
+                <option key={entry.id} value={entry.id}>
+                  {entry.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="pue-battle-flags">
+            <label>
+              <input
+                type="checkbox"
+                checked={Boolean(result?.crit)}
+                disabled={!result?.critChance || result.critChance === 1}
+                onChange={(e) => setCritical(e.target.checked)}
+              />{' '}
+              Simular acerto crítico
+            </label>
+          </div>
+          {result.unavailable ? (
+            <p className="muted">{result.unavailable}</p>
+          ) : (
+            <div
+              className={'damage-result tone-' + (result.max === 0 ? 'immune' : label.tone)}
+              aria-live="polite"
+            >
+              <strong>
+                {number(result.minPercent)}%–{number(result.maxPercent)}%
+              </strong>
+              <span>
+                {result.min}–{result.max} de {result.hp} HP atual
+                {result.hp !== result.maxHp ? ' (' + result.maxHp + ' máx.)' : ''}
+                {' · '}
+                {typeNames[titleCase(type)] ?? type}
+                {' · '}
+                {result.category === 'physical' ? 'Físico' : 'Especial'}
+              </span>
+              <span className="damage-bar" aria-hidden="true">
+                <i style={{ width: Math.min(100, result.maxPercent) + '%' }} />
+                <b style={{ width: Math.min(100, result.minPercent) + '%' }} />
+              </span>
+              {result.reason ? (
+                <em>{result.reason}</em>
+              ) : (
+                <>
+                  <span>
+                    Tipo {multiplier(result.effectiveness)}
+                    {result.fixed
+                      ? ' · Dano fixo no cenário'
+                      : ' · STAB ' + multiplier(result.stab)}
+                    {result.attack !== undefined &&
+                      !result.fixed &&
+                      ' · Poder ' +
+                        number(result.power) +
+                        (result.power !== result.maxPower ? '–' + number(result.maxPower) : '')}
+                  </span>
+                  <span>
+                    {result.perHit
+                      ? 'Dano por contato'
+                      : result.split
+                        ? 'Dano total com todos os contatos'
+                        : 'Dano se acertar'}
+                    {result.hitCounts &&
+                      ' (' +
+                        Math.min(...result.hitCounts) +
+                        '–' +
+                        Math.max(...result.hitCounts) +
+                        ' contatos por uso)'}
+                    {result.critChance > 0 &&
+                      ' · Chance de crítico ' + number(result.critChance * 100) + '%'}
+                  </span>
+                  {result.sturdy && (
+                    <span>Sturdy protege contra um acerto fatal com HP cheio.</span>
+                  )}
+                  {result.max >= result.hp && !result.sturdy && (
+                    <em>
+                      {result.min >= result.hp ? 'Nocaute ao acertar' : 'Pode nocautear ao acertar'}
+                    </em>
+                  )}
+                </>
+              )}
+            </div>
+          )}
+        </>
+      )}
+    </article>
+  );
+}
+
+export default function PueBattleSimulator() {
+  const [sides, setSides] = useState([initialSide(6), initialSide(9)]);
+  const [picks, setPicks] = useState([null, null]);
+  const [sun, setSun] = useState(false);
+  const [field, setField] = useState('');
+  const combatants = sides.map((side) => {
+    const species =
+      pueBattle.forms[side.id]?.find(({ name }) => name === side.form) ??
+      pueBattle.species[side.id];
+    return {
+      ...side,
+      level: Math.max(1, side.level),
+      hpPercent: Math.max(1, side.hpPercent),
+      species,
+      ability: side.ability ?? species?.abilities[0],
+    };
+  });
+  const moves = combatants.map(({ species, level }) =>
+    species ? pueBattleMoves(species, level) : [],
+  );
+  const selected = moves.map(
+    (list, i) =>
+      list.find(({ id }) => id === picks[i]) ??
+      list.find(({ id }) => id === ['flamethrower', 'water_pulse'][i]) ??
+      list[0],
+  );
+  const values = combatants.map((side) => {
+    if (side.species) return pueStats(side.species, side);
+    const { stats } = pokemonById[side.id];
+    return Object.fromEntries(pueStatKeys.map((key, i) => [key, stats[nationalKeys[i]]]));
+  });
+
+  return (
+    <div className="tool-panel pue-battle">
+      <div className="pue-battle-grid">
+        {sides.map((side, index) => (
+          <ScenarioSide
+            key={index}
+            side={side}
+            species={combatants[index].species}
+            move={selected[index]}
+            label={index === 0 ? 'A' : 'B'}
+            onChange={(next) => {
+              setSides((previous) => previous.map((value, i) => (i === index ? next : value)));
+              if (side.id !== next.id)
+                setPicks((previous) => previous.map((pick, i) => (i === index ? null : pick)));
+            }}
+          />
+        ))}
+      </div>
+      <div className="tool-controls pue-battle-field">
+        <button
+          className="icon-button swap-button"
+          aria-label="Trocar Pokémon A e B"
+          onClick={() => {
+            setSides(([a, b]) => [b, a]);
+            setPicks([selected[1]?.id, selected[0]?.id]);
+          }}
+        >
+          <ArrowLeftRight size={17} />
+        </button>
+        <label className="tool-select">
+          <span>Terreno do atacante</span>
+          <select value={field} onChange={(e) => setField(e.target.value)}>
+            {Object.entries(fields).map(([id, text]) => (
+              <option key={id} value={id}>
+                {text}
+              </option>
+            ))}
+          </select>
+        </label>
+        <div className="pue-battle-flags">
+          <label>
+            <input type="checkbox" checked={sun} onChange={(e) => setSun(e.target.checked)} /> Sol
+            ativo
+          </label>
+        </div>
+      </div>
+      <div className="compare-heads">
+        {combatants.map(({ id, species }, index) => {
+          const pokemon = pokemonById[id];
+          const types = species ? species.types.map(titleCase) : pokemon.types;
+          return (
+            <article key={index} style={{ '--poke-color': typeColors[types[0]] }}>
+              <PokemonSprite id={id} alt={pokemon.name} />
+              <div>
+                <strong>{species?.name ?? pokemon.name}</strong>
+                <span className="type-row">
+                  {types.map((type) => (
+                    <TypeBadge key={type} type={type} />
+                  ))}
+                </span>
+                <small>
+                  {species ? 'Atributos da demo PUE' : 'Atributos base da Pokédex nacional'}
+                </small>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <table className="compare-table">
+        <caption className="sr-only">
+          Atributos calculados, antes dos modificadores temporários de batalha
+        </caption>
+        <thead>
+          <tr>
+            <th>{pokemonById[sides[0].id].name}</th>
+            <th>Atributo</th>
+            <th>{pokemonById[sides[1].id].name}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {pueStatKeys.map((key) => (
+            <tr key={key}>
+              <td>
+                <b>{values[0][key]}</b>
+              </td>
+              <th scope="row">{statLabels[key]}</th>
+              <td>
+                <b>{values[1][key]}</b>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="damage-grid">
+        {combatants.map((attacker, i) => (
+          <DamageBlock
+            key={i + '-' + attacker.id}
+            attacker={attacker}
+            defender={combatants[1 - i]}
+            moves={moves[i]}
+            move={selected[i]}
+            field={field}
+            sun={sun}
+            onMove={(id) =>
+              setPicks((previous) => previous.map((pick, index) => (i === index ? id : pick)))
+            }
+          />
+        ))}
+      </div>
+      <p className="fine-print">
+        Demo PUE {pueBattle.version}. A faixa usa a variação de 85% a 100% do jogo e toma como
+        referência o HP atual do alvo. O cálculo considera os golpes cadastrados por nível,
+        evolução, TM e tutor. Alcance, esquiva, interrupções, efeitos posteriores e bônus de arenas
+        específicas dependem da luta em tempo real.
+      </p>
+    </div>
+  );
+}

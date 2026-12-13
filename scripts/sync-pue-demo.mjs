@@ -156,6 +156,41 @@ const info = {
   mounts: { cost: demo.emprestimo_preco, minutes: demo.emprestimo_minutos, providers: demo.emprestimo.map(({ zona, nome }) => ({ zone: zona, name: nome })) },
 };
 const gameSpecies = read(join(root, 'data', 'species.json'));
+const moveIds = new Set(catalogue.moves.map(({ id }) => id));
+const tmMoves = new Set(catalogue.items.map(({ effect }) => effect?.teach).filter(Boolean));
+const tutorMoves = new Map();
+for (const tutor of Object.values(read(join(root, 'data', 'move_tutors.json')))) {
+  for (const name of tutor.eligible ?? []) {
+    if (!tutorMoves.has(name)) tutorMoves.set(name, []);
+    tutorMoves.get(name).push(tutor.move);
+  }
+}
+const battleSpecies = {};
+const battleForms = {};
+for (const [name, data] of Object.entries(gameSpecies)) {
+  const id = nationalId.get(normalize(name));
+  if (!data.dex_no || !data.base || !data.types?.length) continue;
+  const entry = {
+    name, types: data.types, base: data.base, abilities: data.abilities ?? [],
+    learnset: (data.learnset ?? []).filter(([, move]) => moveIds.has(move)),
+    defaults: (data.moves ?? []).filter((move) => moveIds.has(move)),
+    extraMoves: [...new Set([
+      ...(data.evo_moves ?? []), ...(data.tm ?? []).filter((move) => tmMoves.has(move)),
+      ...(tutorMoves.get(name) ?? []),
+    ])].filter((move) => moveIds.has(move)),
+  };
+  if (id) battleSpecies[id] = entry;
+  else (battleForms[data.dex_no] ??= []).push(entry);
+}
+const battleFields = read(join(root, 'data', 'fields.json'));
+const battle = {
+  version, species: battleSpecies, forms: battleForms, chart: read(join(root, 'data', 'types.json')).chart,
+  fields: Object.fromEntries(Object.entries(battleFields)
+    .filter(([, field]) => field.buffs).map(([id, field]) => [id, field.buffs])),
+  wet: battleFields.wet_body, mud: battleFields.mud_body.in,
+  abilities: Object.fromEntries(Object.entries(read(join(root, 'data', 'abilities.json')))
+    .filter(([, ability]) => ability.name).map(([id, ability]) => [id, ability.name])),
+};
 const effects = read(join(root, 'data', 'pue_habilidades.json'));
 const abilityBySpecies = {};
 for (const [name, data] of Object.entries(gameSpecies)) {
@@ -183,7 +218,7 @@ for (const name of Object.keys(gameSpecies)) {
 }
 const breeder = read(join(root, 'data', 'breeder_level.json'));
 const daycare = { version, eggSpecies, plans: breeder.egg_ivs, inheritance: breeder.egg_inherit, aboveAverageMin: breeder.above_avg_min };
-for (const [name, data] of Object.entries({ 'game-locations': locations, 'pba-game-catalogues': catalogue, 'pue-demo': info, 'pue-abilities': abilities, 'pue-daycare': daycare })) {
+for (const [name, data] of Object.entries({ 'game-locations': locations, 'pba-game-catalogues': catalogue, 'pue-demo': info, 'pue-abilities': abilities, 'pue-daycare': daycare, 'pue-battle': battle })) {
   writeFileSync(new URL(name + '.json', out), JSON.stringify(data) + '\n');
 }
 console.log(locations.coverage);

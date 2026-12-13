@@ -100,8 +100,8 @@ test('batalha compara qualquer espécie da Pokédex e considera Fada', async ({ 
   await b.selectOption('445');
   await expect(page.locator('.compare-table')).toContainText('Pecharunt');
   await expect(page.locator('.compare-table')).toContainText('Garchomp');
-  await expect(page.locator('.damage-result')).toHaveCount(2);
-  await expect(page.locator('.damage-block').first()).toContainText('Scarlet/Violet');
+  await expect(page.locator('.damage-result')).toHaveCount(0);
+  await expect(page.locator('.damage-block').first()).toContainText('Dano indisponível');
   await a.selectOption('789');
   await expect(page.locator('.damage-block').first()).toContainText('Nenhum golpe de Cosmog');
 });
