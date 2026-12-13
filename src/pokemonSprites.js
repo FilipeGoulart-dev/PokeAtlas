@@ -9,10 +9,12 @@ const GAME_SPRITES = [
   ['generation-viii', 'sword-shield'],
 ];
 
+const EXTRA_LOCAL_SPRITE_IDS = new Set([169, 178, 181, 182, 195, 196, 199, 208, 219, 239, 315]);
+
 // Só estes PNGs fazem parte do pacote local; os IDs nacionais não implicam
 // que exista um arquivo correspondente em public/sprites.
 export function localSprite(id) {
-  return (id >= 1 && id <= 151) || id === 208 || (id >= 443 && id <= 445)
+  return (id >= 1 && id <= 151) || EXTRA_LOCAL_SPRITE_IDS.has(id) || (id >= 443 && id <= 445)
     ? `${BASE}sprites/${id}.png`
     : null;
 }

@@ -3,39 +3,45 @@ import { pokemonById } from '../pokedex.js';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import { BASE } from '../assetPath.js';
 import { pbaLeaders as leaders } from '../data/pba-leaders.js';
-import { elite } from '../data/guide';
+import battles from '../data/pue-battle-rosters.json' with { type: 'json' };
 import { typeColors, normalizeSearch } from '../lib';
 import gameCatalogues from '../data/pba-game-catalogues.json' with { type: 'json' };
 import TypeBadge from '../TypeBadge.jsx';
-import { ArrowRight, Shield, Sparkles, Info, Trophy, Search } from 'lucide-react';
+import { Shield, Sparkles, Info, Trophy, Search } from 'lucide-react';
+import '../catalogues.css';
 
 const pueTrainerSprites = { brock: 'brock.png', misty: 'misty.png', lt_surge: 'lt_surge.png', erika: 'erika.png', koga: 'koga.png', sabrina: 'sabrina.png', blaine: 'blaine.png', giovanni: 'giovanni.png' };
-const enemySpriteFile = (trainer) => trainer.faction === 'rocket_executive'
-  ? ({ ariana: 'ariana.png', archer: 'archer.png', proton: 'proton.png' }[normalizeSearch(trainer.name)] || 'rocket_m.png')
-  : trainer.faction === 'team_rocket' ? 'rocket_m.png' : null;
 function SpriteSheet({ file, alt, className = '' }) {
   return <span className={'pue-sprite-sheet ' + className} role="img" aria-label={alt}
     style={{ '--npc-sheet': 'url("' + BASE + 'trainers/pue/' + file + '")' }} />;
 }
-function TrainerCard({ trainer, onPokemon }) {
+function TrainerCard({ trainer, onPokemon, storyMode }) {
+  const storyTeam = storyMode && trainer.pueStoryTeam;
+  const team = storyTeam || trainer.team;
+  const shownName = storyTeam ? trainer.pueStoryTrainerName || trainer.name : trainer.name;
+  const sprite = storyTeam ? trainer.pueStorySprite || pueTrainerSprites[trainer.id] : pueTrainerSprites[trainer.id];
+  const shownStory = storyTeam && trainer.pueStoryStory ? trainer.pueStoryStory : trainer.story;
+  const shownTip = storyTeam && trainer.pueStoryTip ? trainer.pueStoryTip : trainer.tip;
+  const levels = team.map(([, level]) => level);
+  const levelLabel = `${Math.min(...levels)}–${Math.max(...levels)}`;
   return (
     <article className="trainer-card">
       <div className="trainer-overview">
-        <div className={'trainer-portrait ' + (pueTrainerSprites[trainer.id] ? 'trainer-portrait-pue' : '')} style={{ '--poke-color': typeColors[trainer.type] }}>
-          {pueTrainerSprites[trainer.id] ? <SpriteSheet file={pueTrainerSprites[trainer.id]} alt={trainer.name} /> : <img src={`${BASE}trainers/${trainer.id}.png`} alt={trainer.name} />}
+        <div className={'trainer-portrait ' + (sprite ? 'trainer-portrait-pue' : '')} style={{ '--poke-color': typeColors[trainer.type] }}>
+          {sprite ? <SpriteSheet file={sprite} alt={shownName} /> : <img src={`${BASE}trainers/${trainer.id}.png`} alt={shownName} />}
         </div>
         <div>
           <span className="eyebrow">
-            {trainer.badge ? `INSÍGNIA ${trainer.badge.toUpperCase()}` : trainer.city.toUpperCase()}
+            {storyTeam ? `PUE HISTÓRIA · INSÍGNIA ${trainer.badge.toUpperCase()}` : trainer.badge ? `INSÍGNIA ${trainer.badge.toUpperCase()}` : trainer.city.toUpperCase()}
           </span>
-          <h3>{trainer.name}</h3>
+          <h3>{shownName}</h3>
           <p>{trainer.badge ? trainer.city : 'Liga Pokémon'}</p>
           <TypeBadge type={trainer.type} />
         </div>
-        <span className="trainer-level">Nv. {trainer.level}</span>
+        <span className="trainer-level">Nv. {storyTeam ? levelLabel : trainer.level}</span>
       </div>
       <div className="trainer-team">
-        {trainer.team.map(([id, level], i) => (
+        {team.map(([id, level], i) => (
           <button
             key={`${id}-${i}`}
             onClick={() => onPokemon(id)}
@@ -49,82 +55,171 @@ function TrainerCard({ trainer, onPokemon }) {
       </div>
       <div className="trainer-tip">
         <Sparkles size={17} />
-        <p>{trainer.tip}</p>
+        <p>{shownTip}</p>
       </div>
       <div className="trainer-story">
         <strong>CONTEXTO NA HISTÓRIA</strong>
-        <p>{trainer.story}</p>
+        <p>{shownStory}</p>
       </div>
       {trainer.variantNote && <p className="fine-print">{trainer.variantNote}</p>}
-      {trainer.id === 'champion_rival' && (
-        <p className="fine-print">
-          Acima: três membros fixos. A equipe completa depende da escolha do inicial.
-        </p>
-      )}
+      {storyTeam && trainer.pueStorySpriteNote && <p className="fine-print">{trainer.pueStorySpriteNote}</p>}
     </article>
   );
 }
 
 
 const enemyLocations = (id) => {
-  if (id.startsWith('rocket_') || id.startsWith('rocket_proton')) return 'Monte Lua';
+  if (id === 'route24_rocket') return 'Rota 24';
   if (id.startsWith('rh_')) return 'Esconderijo Rocket · Celadon';
   if (id.startsWith('cgc_grunt')) return 'Game Corner · Celadon';
   if (id.startsWith('rocket_pocket_')) return 'Cerulean · evento Rocket';
   if (id.startsWith('rocket_grunt_tower_')) return 'Torre Pokémon · Lavender';
   if (id.startsWith('rocket_ship_')) return 'S.S. Anne · Vermilion';
+  if (/^rocket_(\d+|proton)$/.test(id)) return 'Monte Lua';
   if (id.startsWith('silph_')) return 'Silph Co. · Saffron';
   if (id.startsWith('rb_')) return 'Celadon · área Rocket';
   if (id.startsWith('pue_dive_')) return 'Profundezas de Cerulean';
   if (id === 'pue_galactic_pewter') return 'Pewter · história alternativa';
   return 'Localização específica não mapeada';
 };
-const pokemonIdByName = new Map(Object.values(pokemonById).map((p) => [normalizeSearch(p.name), p.id]));
 const gameMoveById = new Map(gameCatalogues.moves.map((move) => [move.id, move]));
-function EnemyRoster({ onPokemon }) {
-  const [query, setQuery] = useState('');
-  const [faction, setFaction] = useState('all');
-  const trainers = useMemo(() => gameCatalogues.adversaries.filter((trainer) => {
-    if (faction !== 'all' && trainer.faction !== faction) return false;
-    const haystack = normalizeSearch([trainer.id, trainer.name, trainer.faction, enemyLocations(trainer.id),
-      ...trainer.party.flatMap((member) => [member.species, ...member.moves.map((id) => gameMoveById.get(id)?.name || id)])].join(' '));
-    return haystack.includes(normalizeSearch(query));
-  }), [query, faction]);
-  return <div className="enemy-roster">
-    <div className="catalogue-filters">
-      <label className="search-box"><Search size={16}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar treinador, local, Pokémon ou golpe"/></label>
-      <select value={faction} onChange={(e) => setFaction(e.target.value)} aria-label="Filtrar facção">
-        <option value="all">Todas as facções</option><option value="team_rocket">Equipe Rocket · 72</option>
-        <option value="rocket_executive">Executivos Rocket · 6</option><option value="galactic_grunt">Equipe Galáctica · 1</option>
-      </select>
-    </div>
-    <p className="catalogue-results">{trainers.length} de {gameCatalogues.adversaryCount} registros de batalha</p>
-    <div className="enemy-roster-grid">{trainers.map((trainer) => <article className="enemy-roster-card" key={trainer.id}>
-      <div className="enemy-roster-heading">{enemySpriteFile(trainer) && <SpriteSheet file={enemySpriteFile(trainer)} alt={trainer.name} className="enemy-npc-sprite" />}<div><span className="eyebrow">{trainer.faction === 'team_rocket' ? 'EQUIPE ROCKET' : trainer.faction === 'rocket_executive' ? 'EXECUTIVO ROCKET' : 'EQUIPE GALÁCTICA'}</span>
-      <h3>{trainer.name}</h3></div><small>{trainer.id}</small></div>
-      <p className="enemy-location">{enemyLocations(trainer.id)}</p>
-      <div className="enemy-party">{trainer.party.map((member, i) => { const id = pokemonIdByName.get(normalizeSearch(member.species)); return <div className="enemy-pokemon-row" key={trainer.id + member.species + i}>
-        {id ? <button onClick={() => onPokemon(id)}><PokemonSprite id={id} alt={member.species}/></button> : <span className="enemy-sprite-fallback">{member.species.slice(0,1)}</span>}
-        <div><strong>{member.species}</strong><small>Nv. {member.level}</small><div className="enemy-moves">{member.moves.filter(Boolean).map((moveId) => <span key={moveId}>{gameMoveById.get(moveId)?.name || moveId}</span>)}</div></div>
-      </div>;})}</div>
-    </article>)}</div>
-    {trainers.length === 0 && <p className="empty-state">Nenhum treinador encontrado.</p>}
-    <p className="info-note">A base contém 72 membros Rocket, 6 registros de executivos e 1 batalha Galáctica. A Galáctica aparece no ramo opcional pue_historia; nomes em artes ou diálogos não foram contados como batalhas. Os locais são agrupados pelos prefixos dos IDs; entradas sem correspondência ficam marcadas como não mapeadas.</p>
+
+function BattleCard({ record, onPokemon }) {
+  const [teamIndex, setTeamIndex] = useState(0);
+  const party = record.teams?.[teamIndex]?.party ?? record.party ?? [];
+  return (
+    <article className="enemy-roster-card">
+      <div className="enemy-roster-heading battle-roster-heading">
+        {record.sprite && <SpriteSheet file={record.sprite} alt={record.name} className="enemy-npc-sprite" />}
+        <div>
+          {record.faction && <span className="eyebrow">{battles.factionLabels[record.faction]}</span>}
+          <h3>{record.name}</h3>
+        </div>
+      </div>
+      {(record.area || record.faction) && <p className="enemy-location">{record.area || enemyLocations(record.id)}</p>}
+      {record.teams && (
+        <label className="battle-starter">
+          Inicial do rival
+          <select value={teamIndex} onChange={(event) => setTeamIndex(Number(event.target.value))}>
+            {record.teams.map(({ label }, index) => <option key={label} value={index}>{label}</option>)}
+          </select>
+        </label>
+      )}
+      <div className="enemy-party">
+        {party.map(({ species, level, moves, id, sprite }, index) => (
+          <div className="enemy-pokemon-row" key={species + index}>
+            {id ? (
+              <button onClick={() => onPokemon(id)} aria-label={'Ver ' + species}>
+                {sprite
+                  ? <img src={BASE + 'trainers/pue/battles/pokemon/' + sprite} alt="" loading="lazy" />
+                  : <PokemonSprite id={id} alt="" />}
+              </button>
+            ) : <span className="enemy-sprite-fallback">{species.slice(0, 1)}</span>}
+            <div>
+              <strong>{species}</strong>
+              <small>Nv. {level}</small>
+              {moves.length > 0 && <div className="enemy-moves">
+                {moves.map((move) => <span key={move}>{gameMoveById.get(move)?.name || move.replaceAll('_', ' ')}</span>)}
+              </div>}
+            </div>
+          </div>
+        ))}
+      </div>
+      {record.note && <p className="fine-print">{record.note}</p>}
+    </article>
+  );
+}
+
+function BattleGrid({ records, onPokemon }) {
+  return <div className="enemy-roster-grid">
+    {records.map((record) => <BattleCard key={record.id} record={record} onPokemon={onPokemon} />)}
   </div>;
 }
 
-export default function LeadersPage({ onPokemon, onGuideChapter }) {
+function EnemyRoster({ onPokemon }) {
+  const [query, setQuery] = useState('');
+  const [faction, setFaction] = useState('all');
+  const trainers = useMemo(() => battles.enemies.filter((trainer) => {
+    if (faction !== 'all' && trainer.faction !== faction) return false;
+    const haystack = normalizeSearch([trainer.id, trainer.name, battles.factionLabels[trainer.faction],
+      trainer.area || enemyLocations(trainer.id),
+      ...trainer.party.flatMap(({species, moves}) => [species, ...moves.map((move) => gameMoveById.get(move)?.name || move)])
+    ].join(' '));
+    return haystack.includes(normalizeSearch(query));
+  }), [query, faction]);
+  const appearances = faction === 'all' || faction === 'galactic_grunt'
+    ? battles.appearances.filter(({ name, area }) =>
+      normalizeSearch(`${name} ${area} Equipe Galáctica`).includes(normalizeSearch(query)))
+    : [];
+  return <div className="enemy-roster">
+    <div className="catalogue-filters">
+      <label className="search-box"><Search size={16}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar treinador, local, Pokémon ou golpe" /></label>
+      <select value={faction} onChange={(event) => setFaction(event.target.value)} aria-label="Filtrar facção">
+        <option value="all">Todas as facções</option>
+        {Object.entries(battles.factionLabels).map(([id, label]) => (
+          <option key={id} value={id}>{label} · {battles.enemies.filter((trainer) => trainer.faction === id).length}</option>
+        ))}
+      </select>
+    </div>
+    <p className="catalogue-results">{trainers.length} de {battles.enemies.length} registros de batalha</p>
+    <BattleGrid records={trainers} onPokemon={onPokemon} />
+    {trainers.length === 0 && appearances.length === 0 && <p className="empty-state">Nenhum treinador encontrado.</p>}
+    {appearances.length > 0 && <section className="battle-section">
+      <h2>Aparições da Equipe Galáctica</h2>
+      <p className="info-note">Estes NPCs aparecem em cenas sem equipe de batalha registrada.</p>
+      <BattleGrid records={appearances.map((record) => ({ ...record, id: record.name }))} onPokemon={onPokemon} />
+    </section>}
+  </div>;
+}
+
+function LeagueRoster({ onPokemon }) {
+  return <>
+    <p className="info-note">O torneio tem 16 participantes. Você enfrenta um adversário por fase e disputa a final após três vitórias.</p>
+    {battles.league.rounds.map(({ title, level, entrants }) => (
+      <section key={title} className="battle-section">
+        <h2>{title} · Nv. {level}</h2>
+        <BattleGrid records={entrants} onPokemon={onPokemon} />
+      </section>
+    ))}
+    <section className="battle-section">
+      <h2>Final</h2>
+      <BattleGrid records={battles.league.final} onPokemon={onPokemon} />
+    </section>
+    <details className="battle-section">
+      <summary>Elite dos Quatro · equipes registradas no PUE</summary>
+      <p className="info-note">Estas equipes estão nos dados de treinadores. As fases do torneio usam as equipes acima.</p>
+      <BattleGrid records={battles.league.elite} onPokemon={onPokemon} />
+    </details>
+  </>;
+}
+
+function RivalRoster({ onPokemon }) {
+  const [mode, setMode] = useState('story');
+  return <>
+    <div className="leader-mode-control">
+      <div><strong>Encontros com o rival</strong><small>O nome do rival pode ser escolhido no jogo.</small></div>
+      <div className="leader-mode-switch" role="group" aria-label="Roteiro do rival">
+        <button aria-pressed={mode === 'story'} className={mode === 'story' ? 'active' : ''} onClick={() => setMode('story')}>História PUE</button>
+        <button aria-pressed={mode === 'original'} className={mode === 'original' ? 'active' : ''} onClick={() => setMode('original')}>Roteiro original</button>
+      </div>
+    </div>
+    <BattleGrid records={battles.rivals[mode]} onPokemon={onPokemon} />
+  </>;
+}
+
+export default function LeadersPage({ onPokemon }) {
   const [trainerTab, setTrainerTab] = useState('gyms');
+  const [storyMode, setStoryMode] = useState(true);
   return (
     <section>
       <div className="page-title">
         <div>
           <div className="eyebrow">CONHEÇA O PRÓXIMO DESAFIO</div>
           <h1>Prepare-se para a batalha.</h1>
-          <p>{trainerTab === 'gyms' ? 'Equipes do jogo, insígnias e o papel de cada líder na história.' : trainerTab === 'enemies' ? 'Treinadores Rocket e Galácticos registrados no projeto Godot.' : 'Confrontos da Liga e rivais como referência de FireRed/LeafGreen.'}</p>
+          <p>{trainerTab === 'gyms' ? 'Equipes do jogo, insígnias e o papel de cada líder na história.' : trainerTab === 'enemies' ? 'Batalhas e aparições da Equipe Rocket e da Equipe Galáctica.' : trainerTab === 'elite' ? 'Fases do torneio da Liga Pokémon e equipes da Elite dos Quatro.' : 'Equipes do rival ao longo da jornada.'}</p>
         </div>
         <span className="reference-chip">
-          <Shield size={14} /> {trainerTab === 'gyms' || trainerTab === 'enemies' ? 'Dados do jogo Godot · PBA' : 'Referência · FR/LG'}
+          <Shield size={14} /> Dados do jogo · PUE
         </span>
       </div>
       <div className="leaders-banner">
@@ -146,97 +241,44 @@ export default function LeadersPage({ onPokemon, onGuideChapter }) {
           className={trainerTab === 'elite' ? 'active' : ''}
           onClick={() => setTrainerTab('elite')}
         >
-          Liga Pokémon · FR/LG <span>5</span>
+          Liga Pokémon
         </button>
         <button
           className={trainerTab === 'enemies' ? 'active' : ''}
           onClick={() => setTrainerTab('enemies')}
         >
-          Rocket / Galáctica <span>79</span>
+          Rocket / Galáctica <span>{battles.enemies.length}</span>
         </button>
         <button
           className={trainerTab === 'rivals' ? 'active' : ''}
           onClick={() => setTrainerTab('rivals')}
         >
-          Rival e Equipe Rocket (FR/LG)
+          Rival
         </button>
       </div>
-      {trainerTab === 'enemies' ? <EnemyRoster onPokemon={onPokemon} /> : trainerTab === 'rivals' ? (
-        <div className="rival-grid">
-          <article className="story-card">
-            <SpriteSheet file="blue.png" alt="Blue, seu rival" className="story-npc-sprite" />
-            <h2>Blue, seu rival</h2>
-            <p>
-              Escolhe o inicial com vantagem sobre o seu. Os encontros importantes acontecem no
-              laboratório, na Rota 22, em Cerulean, no S.S. Anne, na Pokémon Tower, na Silph Co. e
-              antes da Liga.
-            </p>
-            <h4>Seu inicial → inicial do rival</h4>
-            <div className="rival-starters">
-              {[
-                [1, 4],
-                [4, 7],
-                [7, 1],
-              ].map(([a, b]) => (
-                <div key={a}>
-                  <button onClick={() => onPokemon(a)}>
-                    <PokemonSprite id={a} alt={pokemonById[a].name} />
-                    {pokemonById[a].name}
-                  </button>
-                  <ArrowRight size={15} />
-                  <button onClick={() => onPokemon(b)}>
-                    <PokemonSprite id={b} alt={pokemonById[b].name} />
-                    {pokemonById[b].name}
-                  </button>
-                </div>
-              ))}
+      {trainerTab === 'enemies' ? <EnemyRoster onPokemon={onPokemon} />
+        : trainerTab === 'rivals' ? <RivalRoster onPokemon={onPokemon} />
+        : trainerTab === 'elite' ? <LeagueRoster onPokemon={onPokemon} /> : (
+        <>
+          {trainerTab === 'gyms' && <div className="leader-mode-control">
+            <div><strong>Equipes dos líderes</strong><small>PUE História corresponde a saves com a flag pue_historia; em saves antigos, selecione Equipe padrão.</small></div>
+            <div className="leader-mode-switch" role="group" aria-label="Versão das equipes">
+              <button className={!storyMode ? 'active' : ''} onClick={() => setStoryMode(false)}>Equipe padrão</button>
+              <button className={storyMode ? 'active' : ''} onClick={() => setStoryMode(true)}>PUE História</button>
             </div>
-            <p className="info-note">
-              A equipe muda durante a história. As imagens mostram os iniciais; nas fases seguintes
-              eles evoluem.
-            </p>
-          </article>
-          <article className="story-card">
-            <SpriteSheet file="giovanni.png" alt="Giovanni" className="story-npc-sprite" />
-            <h2>Giovanni e a Equipe Rocket</h2>
-            <p>
-              Os confrontos principais com Giovanni acontecem no Rocket Hideout de Celadon, na Silph
-              Co. e no ginásio de Viridian.
-            </p>
-            <div className="story-pokemon">
-              {[95, 111, 31, 34].map((id) => (
-                <button onClick={() => onPokemon(id)} key={id}>
-                  <PokemonSprite id={id} alt={pokemonById[id].name} />
-                  <span>{pokemonById[id].name}</span>
-                </button>
-              ))}
-            </div>
-            <div className="beginner-tip">
-              <span>
-                <Sparkles size={16} /> PLANEJE SUA EQUIPE
-              </span>
-              <p>
-                Água e Planta ajudam contra a base de Pedra e Terra de Giovanni. Na Silph Co.,
-                cuidado também com Kangaskhan. Veja o último ginásio na aba de líderes.
-              </p>
-            </div>
-            <button className="secondary-button" onClick={() => onGuideChapter(7)}>
-              Ver o caminho para a Silph Co.
-              <ArrowRight size={16} />
-            </button>
-          </article>
-        </div>
-      ) : (
-        <div className="trainers-grid">
-          {(trainerTab === 'gyms' ? leaders : elite).map((t) => (
-            <TrainerCard trainer={t} key={t.id} onPokemon={onPokemon} />
-          ))}
-        </div>
+          </div>}
+          <div className="trainers-grid">
+            {leaders.map((t) => (
+              <TrainerCard trainer={t} key={t.id} onPokemon={onPokemon} storyMode={trainerTab === 'gyms' && storyMode} />
+            ))}
+          </div>
+        </>
       )}
       <p className="source-note">
         <Info size={14} />
-        Referência: primeiras batalhas de FireRed/LeafGreen, sem rematches. Battle Advanced possui
-        combate e balanceamento próprios; equipes e níveis precisam de confirmação.
+        {trainerTab === 'gyms'
+          ? 'Equipes padrão e variantes do ramo pue_historia extraídas dos dados de treinadores do PUE. As revanches usam regras próprias.'
+          : 'Fonte: dados de treinadores, torneio e cenas do Pokémon Ultimate Evolved.'}
       </p>
     </section>
   );
