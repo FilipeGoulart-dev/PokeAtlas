@@ -1,0 +1,169 @@
+// Usage: node scripts/sync-pue-demo.mjs "<Godot project directory>" YYYY-MM-DD
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const [root, extractedAt] = process.argv.slice(2);
+if (!root || !/^\d{4}-\d{2}-\d{2}$/.test(extractedAt || '')) {
+  process.exitCode = 1;
+  throw new Error('Informe a pasta do projeto Godot e a data da extração (AAAA-MM-DD).');
+}
+
+const out = new URL('../src/data/', import.meta.url);
+const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
+const project = readFileSync(join(root, 'project.godot'), 'utf8');
+const version = project.match(/^config\/version="([^"]+)"/m)?.[1];
+const isDemo = /^config\/name="[^"]*Demo"$/m.test(project);
+if (!version || !isDemo) throw new Error('A extração precisa ser identificada como Demo do PUE.');
+
+const labels = {
+  cerulean_canal: 'Cidade de Cerulean (Canal dos Barcos)',
+  cerulean_city: 'Cidade de Cerulean (gramados e jardins à beira-rio)',
+  cerulean_grove: 'Cidade de Cerulean (Bosque do Leste)',
+  cerulean_jardim_mares: 'Cidade de Cerulean (Jardim das Marés)',
+  cerulean_juncos: 'Cidade de Cerulean (Margem dos Juncos)',
+  cerulean_juncos_horda: 'Cidade de Cerulean (Margem dos Juncos · hordas)',
+  cerulean_lake: 'Lago de Cerulean',
+  mt_moon_1f: 'Monte Lua (1º andar)',
+  mt_moon_b1f: 'Monte Lua (1º subsolo)',
+  mt_moon_b2f: 'Monte Lua (2º subsolo)',
+  mt_moon_den: 'Monte Lua (Covil de Onix)',
+  mt_moon_zubat: 'Monte Lua (abrigo dos Zubat)',
+  old_woods: 'Floresta de Viridian (Bosque Antigo)',
+  old_woods_horda: 'Floresta de Viridian (Clareira dos Cervos)',
+  old_woods_tronco: 'Floresta de Viridian (Gigante Caído)',
+  pallet_grove: 'Vila Pallet (bosques)',
+  pallet_town: 'Vila Pallet',
+  pallet_woods: 'Bosque de Pallet',
+  pewter_city: 'Cidade de Pewter',
+  pewter_grove: 'Cidade de Pewter (arvoredo e jardim de flores)',
+  pewter_pedreira: 'Cidade de Pewter (Pedreira Antiga)',
+  pewter_pedreira_horda: 'Cidade de Pewter (Piso da Pedreira)',
+  pond_swim: 'Pokémon aquáticos dos lagos',
+  pue_dive_deposito: 'Profundezas de Cerulean (Depósito da Rocket)',
+  pue_dive_fossa: 'Profundezas de Cerulean (A Fossa)',
+  pue_dive_jardim: 'Profundezas de Cerulean (Jardim de Algas)',
+  pue_dive_vale: 'Profundezas de Cerulean (Vale Rochoso)',
+  route_1_east: 'Rota 1 (lado leste)',
+  route_1_grove: 'Rota 1 (bosques)',
+  route_1_gruta: 'Rota 1 (Clareira Secreta)',
+  route_1_horda: 'Rota 1 (Prado das Hordas)',
+  route_2_grove: 'Rota 2 (bosques)',
+  route_2_nascente: 'Rota 2 (Nascente Secreta)',
+  route_2_prado: 'Rota 2 (Prado do Riacho)',
+  route_2_prado_horda: 'Rota 2 (Rebanhos do Prado)',
+  route_2_riacho: 'Rota 2 (Riacho do Viajante)',
+  route_22_grove: 'Rota 22 (bosque)',
+  route_22_lake: 'Lago da Rota 22',
+  route_24_water: 'Águas da Rota 24',
+  route_25_cove: 'Enseada da Rota 25',
+  route_25_enseada: 'Rota 25 (Enseada Secreta)',
+  route_25_pocas: 'Rota 25 (Poças de Maré)',
+  route_25_promontorio: 'Rota 25 (Promontório do Cabo)',
+  route_25_promontorio_horda: 'Rota 25 (Campo dos Ventos)',
+  route_25_water: 'Águas da Rota 25',
+  route_3_entrance: 'Rota 3 (entrada do Monte Lua)',
+  route_3_prado_lua: 'Rota 3 (Prado da Lua)',
+  route_3_rocks: 'Rota 3 (formações rochosas)',
+  route_3_sope: 'Rota 3 (Trilha do Sopé)',
+  route_3_sope_horda: 'Rota 3 (Campo do Sopé)',
+  route_4_cratera: 'Rota 4 (Pequena Cratera)',
+  route_4_entrance: 'Rota 4 (entrada do Monte Lua)',
+  route_4_lagoa: 'Rota 4 (Lagoa do Vale)',
+  route_4_rocks: 'Rota 4 (formações rochosas)',
+  route_4_vale: 'Rota 4 (Vale Inferior)',
+  route_4_vale_horda: 'Rota 4 (Campo do Vale)',
+  route_4_water: 'Lagoa da Rota 4',
+  route_5_grove: 'Bosques da Rota 5',
+  route_5_ninhal: 'Rota 5 (O Ninho)',
+  route_5_pasto: 'Rota 5 (Pastagens da Creche Pokémon)',
+  route_5_pasto_horda: 'Rota 5 (Campo das Ovelhas)',
+  route_5_water: 'Canal e lagoa da Rota 5',
+  route_6_bug: 'Rota 6 (bosques)',
+  route_6_water: 'Águas da Rota 6',
+  vermilion_bay_water: 'Cidade de Vermilion (Baía Oeste)',
+  vermilion_harbor_water: 'Cidade de Vermilion (porto)',
+  vermilion_shore: 'Cidade de Vermilion (orla)',
+  vermilion_wood: 'Cidade de Vermilion (bosque leste)',
+  vf_beedrill_inner: 'Floresta de Viridian (interior do enxame de Beedrill)',
+  vf_beedrill_outer: 'Floresta de Viridian (exterior do enxame de Beedrill)',
+  vf_butterfree_inner: 'Floresta de Viridian (interior do enxame de Butterfree)',
+  vf_butterfree_outer: 'Floresta de Viridian (exterior do enxame de Butterfree)',
+  viridian_city: 'Cidade de Viridian',
+  viridian_forest: 'Floresta de Viridian',
+  viridian_forest_carvalho: 'Floresta de Viridian (Covil do Carvalho Antigo)',
+  viridian_forest_cogumelos: 'Floresta de Viridian (Anel dos Cogumelos)',
+  viridian_forest_enxame: 'Floresta de Viridian (Clareira do Enxame)',
+  viridian_forest_west: 'Floresta de Viridian (Bosque Oeste)',
+  viridian_grove: 'Cidade de Viridian (parque do lago e bosque noroeste)',
+  viridian_pond: 'Lago da Cidade de Viridian',
+};
+const normalize = (name) => name.toLowerCase().replaceAll('♀', 'f').replaceAll('♂', 'm').replace(/[^a-z0-9]/g, '');
+const pokemon = read(new URL('pokemon.json', out));
+const nationalId = new Map(pokemon.map(({ id, name }) => [normalize(name), id]));
+const species = Object.fromEntries(pokemon.map(({ id }) => [id, { status: 'game', encounters: [] }]));
+const timeLabels = { day: 'dia', night: 'noite', any: 'sempre' };
+const modeLabels = { both: 'todos os modos de encontro', visible: 'encontros visíveis', water: 'água', swim: 'nado', grass: 'grama alta' };
+const methods = { Surf: 'Surfe', 'Fish Old': 'Vara Velha', 'Fish Good': 'Vara Boa', 'Fish Super': 'Super Vara' };
+const weatherLabels = { rain: 'chuva' };
+const directory = join(root, 'data', 'encounters');
+const tables = readdirSync(directory).filter((name) => name.endsWith('.json')).sort();
+let encounterRecords = 0;
+for (const file of tables) {
+  const tableId = file.slice(0, -5);
+  const table = read(join(directory, file));
+  const route = tableId.match(/^route_(\d+)$/)?.[1];
+  const name = labels[tableId] || (route && 'Rota ' + route);
+  if (!name) throw new Error('Local sem tradução: ' + file);
+  for (const entry of table.entries) {
+    const id = nationalId.get(normalize(entry.species));
+    const mode = modeLabels[entry.mode];
+    const period = timeLabels[entry.time];
+    const method = entry.method && methods[entry.method];
+    const weather = entry.weather && weatherLabels[entry.weather];
+    if (!id || !mode || !period || (entry.method && !method) || (entry.weather && !weather)) {
+      throw new Error('Encontro sem correspondência: ' + file + ' ' + JSON.stringify(entry));
+    }
+    const [min, max] = entry.level_range;
+    const conditions = [mode, method, weather].filter(Boolean);
+    species[id].encounters.push({
+      location: name + ' (' + conditions.join('; ') + ')',
+      min, max, weight: entry.pue_weight ?? entry.weight, period,
+      ...(table.pue_scale ? { scalesWithParty: true, ...(entry.pue_band ? { partyLevelRange: entry.pue_band } : {}) } : {}),
+    });
+    encounterRecords++;
+  }
+}
+const locations = {
+  source: { name: 'Pokémon Ultimate Evolved Demo ' + version, format: 'json', fileName: 'game-locations.json', extractedAt },
+  coverage: { catalogueSpecies: pokemon.length, speciesWithEncounters: Object.values(species).filter((entry) => entry.encounters.length).length, encounterRecords, encounterTables: tables.length },
+  species,
+};
+const catalogue = read(new URL('pba-game-catalogues.json', out));
+for (const name of ['moves', 'items']) {
+  const file = read(join(root, 'data', name + '.json'));
+  const next = name === 'items'
+    ? [...new Map([...file.items, ...file.balls].map((entry) => [entry.id, entry])).values()]
+    : file.moves;
+  const previous = new Map(catalogue[name].map((entry) => [entry.id, JSON.stringify(entry)]));
+  console.log(name + ': ' + next.length + ' registros, ' + next.filter((entry) => previous.get(entry.id) !== JSON.stringify(entry)).length + ' novos ou alterados');
+  catalogue[name] = next;
+}
+const demo = read(join(root, 'arena_advanced', 'demo.json'));
+if (demo.versao !== version || demo.fim?.insignia !== 'thunder') throw new Error('Confirme o final da demo antes de atualizar o Guia.');
+const info = {
+  version,
+  articuno: { place: demo.articuno.lugar[0], min: demo.articuno.nivel_min, max: demo.articuno.nivel_max, offset: demo.articuno.nivel_rel },
+  mounts: { cost: demo.emprestimo_preco, minutes: demo.emprestimo_minutos, providers: demo.emprestimo.map(({ zona, nome }) => ({ zone: zona, name: nome })) },
+};
+const gameSpecies = read(join(root, 'data', 'species.json'));
+const effects = read(join(root, 'data', 'pue_habilidades.json'));
+const abilityBySpecies = {};
+for (const [name, data] of Object.entries(gameSpecies)) {
+  const id = nationalId.get(normalize(name));
+  if (id && Array.isArray(data.abilities) && data.abilities.length) abilityBySpecies[id] = data.abilities;
+}
+const abilities = { effects: Object.fromEntries(Object.entries(effects).filter(([, value]) => value?.pt).map(([id, value]) => [id, value.pt])), species: abilityBySpecies };
+for (const [name, data] of Object.entries({ 'game-locations': locations, 'pba-game-catalogues': catalogue, 'pue-demo': info, 'pue-abilities': abilities })) {
+  writeFileSync(new URL(name + '.json', out), JSON.stringify(data) + '\n');
+}
+console.log(locations.coverage);

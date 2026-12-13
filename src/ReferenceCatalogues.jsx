@@ -31,6 +31,7 @@ import { formatSourceDate } from './locations.js';
 import { learnersOf, levelLabel, referenceGame } from './learnsets.js';
 import { pokemonById } from './pokedex.js';
 import gameCatalogues from './data/pba-game-catalogues.json' with { type: 'json' };
+import pueMoveDescriptionsPt from './data/pue-move-descriptions-ptbr.json' with { type: 'json' };
 import gameMoveDescriptionsPt1 from './data/pba-game-move-descriptions-ptbr-1.json' with { type: 'json' };
 import gameMoveDescriptionsPt2 from './data/pba-game-move-descriptions-ptbr-2.json' with { type: 'json' };
 import gameMoveDescriptionsPt3 from './data/pba-game-move-descriptions-ptbr-3.json' with { type: 'json' };
@@ -55,7 +56,7 @@ const guideMoveDescriptionsPt = new Map(movesGuide.entries
 const guideItemDescriptionsPt = new Map(itemsGuide.entries
   .filter((item) => item.description)
   .map((item) => [normalizeGuideText(item.name), item.description]));
-const gameMoveDescriptionPt = (move) => manualMoveDescriptionsPt[move.id]
+const gameMoveDescriptionPt = (move) => pueMoveDescriptionsPt[move.id] || manualMoveDescriptionsPt[move.id]
   || guideMoveDescriptionsPt.get(normalizeGuideText(move.name)) || '';
 const gameItemDescriptionPt = (item, taught) => {
   if (item.effect?.teach) {

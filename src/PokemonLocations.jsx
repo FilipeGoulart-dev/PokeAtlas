@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { MapPin, Info, Sun, Moon, Clock } from 'lucide-react';
 import locations from './data/pba-locations.js';
-import { filterWikiEncounters, formatSourceDate, periodLabels } from './locations';
+import { encounterLevelLabel, filterWikiEncounters, formatSourceDate, periodLabels } from './locations';
+import demo from './data/pue-demo.json' with { type: 'json' };
 
 function formatWeight(value) {
   return new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(value);
 }
 
 function EncounterRow({ encounter }) {
-  const { location, min, max, weight, period } = encounter;
+  const { location, weight, period } = encounter;
   const PeriodIcon = period === 'dia' ? Sun : period === 'noite' ? Moon : Clock;
   return (
     <article className="wiki-encounter">
@@ -19,7 +20,7 @@ function EncounterRow({ encounter }) {
         <strong>{location}</strong>
       </div>
       <span className="wiki-level">
-        {min == null ? 'Nível não informado' : `Nv. ${min}${min !== max ? `–${max}` : ''}`}
+        {encounterLevelLabel(encounter)}
       </span>
       <span className="wiki-chance" aria-label={`Peso do slot: ${weight}`}>
         Peso {formatWeight(weight)}
@@ -56,6 +57,11 @@ export default function PokemonLocations({ p }) {
           </select>
         )}
       </div>
+      {p.id === 144 && <p className="info-note">
+        <strong>Encontro bônus da demo {demo.version}.</strong> Depois da cena de encerramento em
+        Vermilion, procure Articuno {demo.articuno.place}. O nível é o do Pokémon mais forte da
+        equipe mais {demo.articuno.offset}, entre {demo.articuno.min} e {demo.articuno.max}.
+      </p>}
       {!entry ? (
         <div className="wiki-pending location-empty">
           <MapPin size={20} />
@@ -94,7 +100,9 @@ export default function PokemonLocations({ p }) {
       )}
       <p className="fine-print">
         O peso é o valor do slot na tabela de encontros, não uma porcentagem de chance. Os locais,
-        níveis, horários e condições vêm dos dados do projeto Godot.
+        níveis, horários e condições vêm dos arquivos do PUE. Nas Profundezas de Cerulean,
+        os níveis selvagens variam do nível mais alto da equipe menos três até o nível mais alto,
+        com mínimo de 2. A faixa entre parênteses indica quando cada espécie aparece.
       </p>
       <footer className="wiki-location-footer">
         <span className="wiki-original-link" title={locations.source.name}>

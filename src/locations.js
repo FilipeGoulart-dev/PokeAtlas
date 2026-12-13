@@ -2,6 +2,16 @@ export const WIKI_ORIGIN = 'https://pbawiki.server.tec.br';
 export const WIKI_POKEDEX = `${WIKI_ORIGIN}/pt/pokedex`;
 export const periodLabels = { dia: 'Dia', noite: 'Noite', sempre: 'Qualquer horário' };
 
+export function encounterLevelLabel({ min, max, scalesWithParty, partyLevelRange }) {
+  if (scalesWithParty) {
+    const [from, to] = partyLevelRange || [0, 100];
+    return from > 0 || to < 100
+      ? `Escala com a equipe (${Math.max(1, from)}–${to})`
+      : 'Escala com a equipe';
+  }
+  return min == null ? 'Nível não informado' : `Nv. ${min}${min !== max ? `–${max}` : ''}`;
+}
+
 export function wikiPokemonUrl(pokemon) {
   // Grafias conferidas no sitemap público da PBA Wiki.
   const name = { 29: 'Nidoran F', 32: 'Nidoran M' }[pokemon.id] || pokemon.name;

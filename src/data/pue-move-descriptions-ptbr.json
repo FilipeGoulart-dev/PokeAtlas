@@ -1,0 +1,20 @@
+{
+  "aerial_ace": "Ataca um único alvo tão rápido que ele não pode se esquivar. Ao acertar, quebra a trava de mira do alvo.",
+  "curse": "Aumenta o Ataque e a Defesa do usuário, mas reduz sua Velocidade.",
+  "dig": "O usuário se enterra, faz o alvo perder a trava de mira e ataca por baixo. Também pode servir para sair de cavernas.",
+  "disable": "Impede o alvo de usar o último golpe que executou por 6 segundos.",
+  "sucker_punch": "Atinge o alvo de surpresa antes que ele reaja. Ao acertar, quebra a trava de mira do alvo.",
+  "torment": "Impede o alvo de repetir o mesmo golpe consecutivamente por 8 segundos.",
+  "teleport": "O usuário desaparece e reaparece ao lado. Fica protegido enquanto está ausente e quebra a trava de mira do alvo.",
+  "feint_attack": "O usuário se aproxima sem alertar o alvo e acerta sem falhar. O golpe quebra a trava de mira do alvo.",
+  "extreme_speed": "Investida duas vezes mais rápida que Quick Attack. Ao acertar, quebra a trava de mira do alvo.",
+  "attract": "Faz adversários próximos do sexo oposto se apaixonarem por 6 segundos. Cada tentativa de golpe tem 50% de chance de falhar. A falha consome o tempo de recarga, sem gastar PP ou fadiga.",
+  "mind_reader": "Prevê os movimentos do alvo. O alvo fica imóvel e sem poder se esquivar até o próximo ataque, que acerta. Até lá, o usuário mantém a trava de mira.",
+  "lock_on": "Trava a mira no alvo. O alvo fica imóvel e sem poder se esquivar até o próximo ataque, que acerta. Até lá, o usuário mantém a trava de mira.",
+  "charm": "O usuário encanta o alvo, fazendo-o baixar a guarda e reduzindo bastante seu Ataque.",
+  "tailwind": "Cria uma corrente de vento que aumenta a Velocidade do usuário e dos aliados por 8 segundos.",
+  "phantom_force": "O usuário desaparece e depois ataca. O golpe atravessa a proteção e quebra a trava de mira do alvo quando acerta.",
+  "shadow_sneak": "O usuário estende sua sombra para atacar por trás. O golpe tem prioridade e quebra a trava de mira do alvo quando acerta.",
+  "false_surrender": "O usuário finge se curvar e ataca com o cabelo. O golpe não erra e quebra a trava de mira do alvo.",
+  "shadow_force": "O usuário desaparece por um instante e então ataca. O golpe atravessa Protect e Detect e quebra a trava de mira do alvo quando acerta."
+}

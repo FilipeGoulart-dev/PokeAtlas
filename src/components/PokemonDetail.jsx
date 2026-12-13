@@ -5,6 +5,7 @@ import { pokemon, pokemonById } from '../pokedex.js';
 import { typeColors, pad, descriptions } from '../lib';
 import { defenseMatchups } from '../typeChart';
 import PokemonLocations from '../PokemonLocations';
+import pueAbilities from '../data/pue-abilities.json' with { type: 'json' };
 import TypeBadge from '../TypeBadge.jsx';
 import Modal from './Modal.jsx';
 import Pokeball from './Pokeball.jsx';
@@ -23,6 +24,37 @@ import {
   Sparkles,
   Info,
 } from 'lucide-react';
+
+function AbilityDetails({ pokemon }) {
+  const gameIds = pueAbilities.species[pokemon.id];
+  const referenceNames = new Map(
+    pokemon.abilities.map((name) => [name.toLowerCase().replace(/[^a-z0-9]/g, ''), name]),
+  );
+  const abilities = gameIds?.map((id) => ({
+    name: referenceNames.get(id.replaceAll('_', '')) || id.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()),
+    effect: pueAbilities.effects[id],
+  })) ?? pokemon.abilities.map((name) => ({ name }));
+  return (
+    <section>
+      <div className="detail-section-label">
+        {gameIds ? 'Habilidades cadastradas no PUE' : 'Habilidades de referência'}
+      </div>
+      <div className="abilities">
+        {abilities.map(({ name }) => <span key={name}><Sparkles size={14} />{name}</span>)}
+      </div>
+      {abilities.some(({ effect }) => effect) && (
+        <details className="battle-move-details">
+          <summary>Efeitos no combate do PUE</summary>
+          <ul>
+            {abilities.filter(({ effect }) => effect).map(({ name, effect }) => (
+              <li key={name}><strong>{name}.</strong> {effect}</li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
+  );
+}
 
 // A mesma condição é exibida ao navegar nos dois sentidos da linha evolutiva.
 const evolutionConditions = {
@@ -159,19 +191,7 @@ export default function PokemonDetail({
                   ? `${p.name} integra a Pokédex nacional. Sua disponibilidade em Pokémon Battle Advanced não foi confirmada.`
                   : `${p.name} faz parte dos 151 Pokémon originais de Kanto. Consulte os atributos de FireRed/LeafGreen e os locais de encontro nas outras abas para planejar sua equipe.`)}
             </p>
-            <div className="detail-section-label">
-              {p.special || p.referenceOnly
-                ? 'HABILIDADES DE REFERÊNCIA'
-                : 'HABILIDADES DA GERAÇÃO III'}
-            </div>
-            <div className="abilities">
-              {p.abilities.map((a) => (
-                <span key={a}>
-                  <Sparkles size={14} />
-                  {a}
-                </span>
-              ))}
-            </div>
+            <AbilityDetails pokemon={p} />
             <h3>
               Atributos base <span>{p.special || p.referenceOnly ? 'Referência' : 'FR / LG'}</span>
             </h3>

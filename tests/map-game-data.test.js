@@ -11,12 +11,14 @@ test('áreas identificadas dos dados atuais aparecem nos destinos corretos do ma
     ['Vila Pallet (bosques) (todos os modos de encontro)', 'pallet'],
     ['Bosque de Pallet (todos os modos de encontro; chuva)', 'pallet'],
     ['Cidade de Viridian (parque do lago e bosque noroeste) (encontros visíveis)', 'viridian'],
-    ['Lago da Cidade de Viridian (nado)', 'viridian'],
+    ['Lago da Cidade de Viridian (nado; Vara Boa)', 'viridian'],
     ['Cidade de Pewter (arvoredo e jardim de flores) (todos os modos de encontro)', 'pewter'],
     ['Cidade de Cerulean (Canal dos Barcos) (nado)', 'cerulean'],
-    ['Profundezas de Cerulean - A Fossa (todos os modos de encontro)', 'cerulean'],
-    ['Floresta de Viridian - interior do enxame de Butterfree (encontros visíveis)', 'forest'],
+    ['Profundezas de Cerulean (A Fossa) (todos os modos de encontro)', 'cerulean'],
+    ['Floresta de Viridian (interior do enxame de Butterfree) (encontros visíveis)', 'forest'],
     ['Rota 24 (água)', 'route-24'],
+    ['Cidade de Vermilion (porto) (nado)', 'vermilion'],
+    ['Monte Lua (1º andar) (encontros visíveis)', 'moon'],
   ]) {
     assert.equal(mapNodeForArea(area), node, area);
     assert.ok(
@@ -26,10 +28,9 @@ test('áreas identificadas dos dados atuais aparecem nos destinos corretos do ma
   }
   assert.ok(group('pallet').records.some((r) => r.pokemonName === 'Pidgey' && r.weight === 20));
   assert.ok(group('forest').records.some((r) => r.pokemonName === 'Bulbasaur'));
-  assert.equal(mapNodeForArea('Bosque Antigo (todos os modos de encontro)'), 'unmapped');
-  assert.equal(mapNodeForArea('Pokémon aquáticos dos lagos (nado)'), 'unmapped');
+  assert.equal(mapNodeForArea('Pokémon aquáticos dos lagos (nado; Vara Boa)'), 'unmapped');
   assert.ok(
-    group('unmapped').areas.some((a) => a.name === 'Bosque Antigo (todos os modos de encontro)'),
+    group('unmapped').areas.some((a) => a.name === 'Pokémon aquáticos dos lagos (nado; Vara Boa)'),
   );
 });
 

@@ -3,6 +3,7 @@ import PokemonSprite from '../components/PokemonSprite.jsx';
 import { BASE } from '../assetPath.js';
 import { chapters } from '../data/guide';
 import { pbaLeaders } from '../data/pba-leaders.js';
+import demo from '../data/pue-demo.json' with { type: 'json' };
 import versusPortraits from '../data/pue-versus-portraits.json' with { type: 'json' };
 import { pad } from '../lib';
 import Pokeball from '../components/Pokeball.jsx';
@@ -33,6 +34,7 @@ export default function GuidePage({
   const gymLeader = pbaLeaders.find(({ id }) => id === current.gymLeaderId);
   const portrait = gymLeader?.pueStoryPortrait ?? versusPortraits[current.battleTrainerId];
   const portraitName = gymLeader?.pueStoryTrainerName || gymLeader?.name || current.trainerName;
+  const demoEndIndex = chapters.findIndex(({ id }) => id === 8);
   const previous = chapters[currentIndex - 1];
   const next = chapters[currentIndex + 1];
   const toggle = (id) =>
@@ -52,6 +54,11 @@ export default function GuidePage({
           <BookOpen size={14} /> Nova história · PUE
         </span>
       </div>
+      <p className="info-note">
+        A história principal jogável na demo {demo.version} termina em Vermilion, após a
+        Insígnia do Trovão. As etapas seguintes descrevem a continuação presente nos scripts
+        do jogo.
+      </p>
       <div className="guide-intro">
         <div>
           <span className="round-icon">
@@ -130,6 +137,9 @@ export default function GuidePage({
             />
           </div>
           <div className="chapter-body">
+            {currentIndex > demoEndIndex && (
+              <p className="info-note">Continuação nos arquivos do jogo, após o encerramento da demo {demo.version}.</p>
+            )}
             <h3>O que fazer nesta etapa</h3>
             <ol className="step-list">
               {current.steps.map((s, i) => (
@@ -145,6 +155,21 @@ export default function GuidePage({
               </span>
               <p>{current.tip}</p>
             </div>
+            {current.id === 8 && (
+              <div className="beginner-tip">
+                <span><Sparkles size={18} /> BÔNUS DA DEMO {demo.version}</span>
+                <p>
+                  Ao sair do ginásio depois de vencer Lia, acompanhe a cena de encerramento.
+                  Depois, procure Articuno {demo.articuno.place}.
+                </p>
+                <p>
+                  Lapras e Dragonite podem ser emprestados por ₽{demo.mounts.cost}, durante
+                  {' '}{demo.mounts.minutes} minutos. Procure Davi em Pallet, Bia em Pewter ou Marina
+                  em Cerulean. Acima de uma mancha escura no lago de Cerulean, use a interação
+                  de mergulho com Lapras.
+                </p>
+              </div>
+            )}
             <div className="chapter-related">
               <button className="secondary-button" onClick={() => onPokemon(current.pokemon)}>
                 <Pokeball size={18} /> Conhecer {pokemonById[current.pokemon].name}

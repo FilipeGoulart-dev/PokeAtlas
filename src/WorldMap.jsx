@@ -26,7 +26,7 @@ import PokemonSprite from './components/PokemonSprite.jsx';
 import Pokeball from './components/Pokeball.jsx';
 import locations from './data/pba-locations.js';
 import { normalizeMapText, searchMapGroups, filterMapRecords, missingByGroup } from './kantoMap.js';
-import { formatChance, periodLabels } from './locations.js';
+import { encounterLevelLabel, formatChance, periodLabels } from './locations.js';
 import { region } from './mapRegion.js';
 
 // Espaço mínimo do mapa para manter as placas legíveis e separadas em telas menores.
@@ -623,9 +623,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
                           <small>{e.location}</small>
                           <span className="map-encounter-values">
                             <span>
-                              {e.min == null
-                                ? 'Nível não informado'
-                                : `Nv. ${e.min}${e.min !== e.max ? `–${e.max}` : ''}`}
+                              {encounterLevelLabel(e)}
                             </span>
                             <b>
                               {Number.isFinite(e.weight)

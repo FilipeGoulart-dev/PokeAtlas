@@ -1,5 +1,6 @@
 import { dexCount } from '../pokedex.js';
 import wikiLocations from '../data/pba-locations.js';
+import demo from '../data/pue-demo.json' with { type: 'json' };
 import Modal from './Modal.jsx';
 import Pokeball from './Pokeball.jsx';
 import { Shield, ExternalLink } from 'lucide-react';
@@ -34,19 +35,15 @@ export default function AboutModal({ onClose }) {
         <Shield size={21} />
         <p>
           <strong>Cada informação tem sua fonte.</strong>
-          <br />A Pokédex e as ferramentas incluem espécies de referência sem disponibilidade
-          confirmada no jogo. As localizações de Battle Advanced vêm do Markdown da PBA Wiki. A
-          linha de Gible é uma adição do mod Pokémon Battle Advanced Coop, com localização informada
-          e chance estimada separadamente. A ausência de encontro registrado não significa
-          impossibilidade de obtenção. Este não é um guia oficial do fangame.
+          <br />O mapa, os encontros da Pokédex e os catálogos usam os arquivos do PUE Demo
+          {' '}{demo.version}. A Pokédex nacional também inclui espécies de referência. A ausência
+          de encontro selvagem não exclui obtenção por presente, evolução ou evento.
         </p>
       </div>
       <h3>Fontes e créditos</h3>
       <ul className="sources-list">
         <li>
-          <a href={wikiLocations.source.url} target="_blank" rel="noreferrer">
-            PBA Wiki · localizações de Battle Advanced <ExternalLink size={14} />
-          </a>
+          <strong>{wikiLocations.source.name} · tabelas de encontros extraídas do jogo</strong>
           <span>
             Dados do arquivo {wikiLocations.source.fileName}:{' '}
             {wikiLocations.coverage.includedSpecies} espécies, incluindo as 151 de Kanto, e{' '}
