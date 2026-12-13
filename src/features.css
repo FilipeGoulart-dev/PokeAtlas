@@ -1597,7 +1597,8 @@
 .damage-block .tool-select {
   min-width: 0;
 }
-.pue-hit-chance {
+.pue-hit-chance,
+.pue-move-timing {
   display: grid;
   gap: 3px;
   padding: 8px 10px;
@@ -1605,9 +1606,24 @@
   border-radius: 8px;
   color: var(--text);
 }
-.pue-hit-chance span {
+.pue-hit-chance span,
+.pue-move-timing span {
   color: var(--ink-soft);
   font-size: 0.82rem;
+}
+.pue-move-timing dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.pue-move-timing dt {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+.pue-move-timing dd {
+  margin: 0;
+  font-weight: 700;
 }
 .damage-result {
   display: grid;

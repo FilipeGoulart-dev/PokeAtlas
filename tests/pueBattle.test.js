@@ -4,6 +4,7 @@ import catalogue from '../src/data/pba-game-catalogues.json' with { type: 'json'
 import {
   estimatePueDamage,
   estimatePueHitChance,
+  estimatePueMoveTiming,
   pueBattle,
   pueBattleMoves,
   pueStats,
@@ -14,6 +15,60 @@ const side = (id, overrides) => ({ species: pueBattle.species[id], level: 50, ..
 const calc = (attacker, defender, moveId, options) =>
   estimatePueDamage({ attacker, defender, move: findMove(moveId), ...options });
 const range = ({ min, max }) => [min, max];
+const timing = (moveId, attacker = side(6), defender = side(6), options) =>
+  estimatePueMoveTiming({ attacker, defender, move: findMove(moveId), ...options });
+const roundSeconds = (n) => Math.round(n * 1000) / 1000;
+
+test('relative Speed accelerates standard preparation without changing the cooldown', () => {
+  const equal = timing('flamethrower');
+  const fast = timing('flamethrower', side(6, { stages: { spe: 2 } }));
+  const slower = timing('flamethrower', side(6), side(6, { stages: { spe: 2 } }));
+  assert.equal(equal.prepare, 0.3);
+  assert.equal(fast.speedBonus, 0.15);
+  assert.equal(roundSeconds(fast.prepare), 0.261);
+  assert.equal(slower.prepare, equal.prepare);
+  assert.equal(fast.cooldown, equal.cooldown);
+  assert.equal(equal.cooldown, 4);
+  assert.equal(equal.globalCooldown, 0.5);
+  const tailwind = timing('flamethrower', side(6, { tailwind: true }));
+  const sun = timing('flamethrower', side(6, { ability: 'chlorophyll' }), side(6), { sun: true });
+  const rain = timing('flamethrower', side(6, { ability: 'swift_swim' }), side(6), { rain: true });
+  assert.equal(tailwind.attackerSpeed, 180);
+  assert.equal(sun.prepare, tailwind.prepare);
+  assert.equal(rain.prepare, tailwind.prepare);
+});
+
+test('uses acc_base for launch timing, with move-specific area warnings and exceptions', () => {
+  const fire = timing('fire_blast');
+  const strained = timing('fire_blast', side(6, { accuracyStage: -1 }));
+  assert.equal(roundSeconds(fire.prepare), 0.569);
+  assert.equal(roundSeconds(strained.prepare), 0.717);
+  assert.equal(strained.cooldown, fire.cooldown);
+  assert.equal(fire.cooldown, 3.5);
+  const fast = side(6, { stages: { spe: 2 } });
+  assert.equal(timing('thunder', fast).prepare, 0);
+  assert.deepEqual(timing('thunder', fast).areaWarning, [0.5]);
+  assert.deepEqual(timing('magnitude').areaWarning, [0.2, 0.4]);
+  assert.deepEqual(timing('fissure', side(6, { accuracyStage: -6 })).areaWarning, [0.4]);
+  assert.equal(timing('petal_dance').areaWarning, undefined);
+});
+
+test('paralysis and Quick Claw affect cooldowns, and special moves keep their separate locks', () => {
+  const claw = timing('flamethrower', side(6, { item: 'quick_claw' }));
+  const paralysis = timing('flamethrower', side(6, { status: 'paralysis' }));
+  assert.equal(claw.cooldown, 3.2);
+  assert.equal(claw.globalCooldown, 0.4);
+  assert.equal(claw.prepare, 0.3);
+  assert.equal(paralysis.prepare, 0.5);
+  assert.equal(paralysis.cooldown, 5);
+  assert.equal(paralysis.globalCooldown, 0.625);
+  assert.equal(timing('flamethrower', side(6, { ability: 'truant' })).cooldown, 7);
+  assert.equal(timing('hyper_beam').postMoveLock, 1.2);
+  assert.equal(timing('hyper_beam').cooldown, 7);
+  assert.equal(timing('facade', side(6, { status: 'burn' })).prepare, 0.6);
+  assert.equal(timing('frustration', side(6, { friendship: 30 })).prepare, 0.52);
+  assert.equal(timing('solar_beam', side(6), side(6), { rain: true }).rainBlocked, true);
+});
 const hitPercent = (moveId, attacker = {}, defender = {}, options) => {
   const { chance } = estimatePueHitChance({
     attacker,

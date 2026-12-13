@@ -149,6 +149,26 @@ test('simulador PUE mostra a chance por golpe e combina precisão e esquiva', as
   await expect(chance).toContainText('Chance de acerto 100%');
 });
 
+test('simulador PUE distingue preparo, aviso de área e recarga', async ({ page }) => {
+  await page.goto('/#tools');
+  await page.getByRole('tab', { name: /Comparar/ }).click();
+  const attacker = page.getByRole('article', { name: 'Configuração do Pokémon A' });
+  const move = page.getByLabel('Golpe de Charizard');
+  const times = page.locator('.pue-move-timing').first();
+  await expect(times.locator('dd')).toHaveText(['0,29 s', '4 s', '0,5 s']);
+  await attacker.getByText('Ajustes de Charizard').click();
+  await attacker.getByLabel('Estágio de Velocidade').selectOption('2');
+  await expect(times.locator('dd')).toHaveText(['0,26 s', '4 s', '0,5 s']);
+  await attacker.getByLabel('Item segurado').selectOption('quick_claw');
+  await expect(times.locator('dd')).toHaveText(['0,26 s', '3,2 s', '0,4 s']);
+  await move.selectOption('earthquake');
+  await expect(times).toContainText('Aviso de área');
+  await expect(times.locator('dd')).toHaveText(['0,3 s', '5,6 s', '0,4 s']);
+  await move.selectOption('solar_beam');
+  await page.getByLabel('Chuva ativa').check();
+  await expect(times).toContainText('A chuva impede o uso deste golpe.');
+});
+
 test('quiz revela a resposta e conta a sequência', async ({ page }) => {
   await page.goto('/#quiz');
   const answer = await page.locator('.quiz-stage img').getAttribute('src');
@@ -249,6 +269,7 @@ for (const theme of ['light', 'dark']) {
       '.compare-table td b',
       '.pue-battle-flags label',
       '.pue-hit-chance span',
+      '.pue-move-timing dt',
       '.damage-result span',
     ]);
     await page.goto('/#quiz');
