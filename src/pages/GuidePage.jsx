@@ -3,6 +3,7 @@ import PokemonSprite from '../components/PokemonSprite.jsx';
 import { BASE } from '../assetPath.js';
 import { chapters } from '../data/guide';
 import { pbaLeaders } from '../data/pba-leaders.js';
+import versusPortraits from '../data/pue-versus-portraits.json' with { type: 'json' };
 import { pad } from '../lib';
 import Pokeball from '../components/Pokeball.jsx';
 import {
@@ -30,7 +31,8 @@ export default function GuidePage({
   const currentIndex = Math.max(0, chapters.findIndex((c) => c.id === chapter));
   const current = chapters[currentIndex];
   const gymLeader = pbaLeaders.find(({ id }) => id === current.gymLeaderId);
-  const portrait = gymLeader?.pueStoryPortrait;
+  const portrait = gymLeader?.pueStoryPortrait ?? versusPortraits[current.battleTrainerId];
+  const portraitName = gymLeader?.pueStoryTrainerName || gymLeader?.name || current.trainerName;
   const previous = chapters[currentIndex - 1];
   const next = chapters[currentIndex + 1];
   const toggle = (id) =>
@@ -105,7 +107,7 @@ export default function GuidePage({
               <img
                 className="chapter-trainer chapter-trainer-portrait"
                 src={`${BASE}trainers/pue/versus/${portrait}`}
-                alt={`Retrato de confronto de ${gymLeader.pueStoryTrainerName || gymLeader.name}`}
+                alt={`Retrato de confronto de ${portraitName}`}
               />
             ) : current.trainerSheet ? (
               <span
