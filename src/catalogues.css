@@ -487,3 +487,40 @@
 .moves-page .catalogue-category-tabs[aria-label="Filtrar tipo elemental"] button{padding:6px 9px}
 .moves-page .catalogue-category-tabs[aria-label="Filtrar tipo elemental"] button .type-badge{font-size:8px}
 .moves-page .catalogue-category-tabs[aria-label="Filtrar tipo elemental"] button small{font-size:9px;color:var(--catalogue-muted)}
+.battle-section {
+  margin-block: 24px;
+}
+
+.battle-roster-heading {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.battle-section > h2,
+.battle-section > summary {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.battle-section > summary {
+  cursor: pointer;
+}
+
+.battle-starter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 10px;
+  font-size: 12px;
+}
+
+.battle-starter select {
+  max-width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--bg);
+}
