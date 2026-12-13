@@ -22,7 +22,7 @@ const plaqueByTown = {
   rock: ['TÚNEL DE', 'PEDRA'],
 };
 
-// Apenas locais cobertos pelo PDF recebem links para o novo roteiro.
+// IDs das etapas correspondentes no Guia da Jornada.
 const storyChapterByNode = {
   pallet: 1,
   viridian: 2,
@@ -31,9 +31,17 @@ const storyChapterByNode = {
   cerulean: 5,
   fuchsia: 6,
   cinnabar: 7,
-  saffron: 7,
+  vermilion: 8,
+  rock: 8,
+  lavender: 9,
+  celadon: 9,
+  saffron: 10,
   'route-1': 2,
   'route-5': 5,
+  'route-9': 8,
+  'route-10': 8,
+  'route-12': 6,
+  'route-19': 6,
   'route-25': 5,
 };
 

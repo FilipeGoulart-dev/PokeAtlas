@@ -9,7 +9,7 @@ import { createBackup, describeBackup, parseBackup } from '../src/backup.js';
 test('o roteiro acompanha os arcos documentados e preserva sprites locais', () => {
   assert.deepEqual(
     chapters.map((c) => c.id),
-    [1, 2, 3, 4, 5, 6, 7],
+    [1, 2, 3, 4, 5, 8, 9, 6, 7, 10, 11, 12],
   );
   for (const chapter of chapters) {
     assert.ok(chapter.steps.length >= 3);
@@ -28,12 +28,19 @@ test('o roteiro acompanha os arcos documentados e preserva sprites locais', () =
     'Looker',
     'Gyarados',
     'TM28',
-    'Blaine',
+    'Rhyhorn',
+    'Lia',
+    'Janine',
+    'Nádia',
+    'Sabrina',
+    'Catálogo do Leilão',
+    'Calibrador Portátil',
+    'Articuno, Zapdos e Moltres',
     'Silph',
   ]) {
     assert.ok(text.includes(clue), clue);
   }
-  assert.match(chapters.at(-1).tip, /não detalha/);
+  assert.match(chapters.at(-1).tip, /carona.*opcional/);
 });
 
 test('links do mapa apontam somente para etapas relacionadas disponíveis', () => {
@@ -42,7 +49,9 @@ test('links do mapa apontam somente para etapas relacionadas disponíveis', () =
   assert.equal(chapter('moon'), 4);
   assert.equal(chapter('cerulean'), 5);
   assert.equal(chapter('fuchsia'), 6);
-  assert.equal(chapter('saffron'), 7);
+  assert.equal(chapter('vermilion'), 8);
+  assert.equal(chapter('celadon'), 9);
+  assert.equal(chapter('saffron'), 10);
   assert.equal(chapter('indigo'), undefined);
   assert.equal(chapter('tower'), undefined);
   assert.ok(mapNodes.every((node) => !node.chapter || chapters.some((c) => c.id === node.chapter)));

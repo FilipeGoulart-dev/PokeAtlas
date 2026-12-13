@@ -26,7 +26,10 @@ export default function GuidePage({
   onPokemon,
   onLeaders,
 }) {
-  const current = chapters.find((c) => c.id === chapter) || chapters[0];
+  const currentIndex = Math.max(0, chapters.findIndex((c) => c.id === chapter));
+  const current = chapters[currentIndex];
+  const previous = chapters[currentIndex - 1];
+  const next = chapters[currentIndex + 1];
   const toggle = (id) =>
     setProgress((old) => (old.includes(id) ? old.filter((x) => x !== id) : [...old, id]));
   return (
@@ -66,14 +69,14 @@ export default function GuidePage({
       </div>
       <div className="guide-layout">
         <aside className="chapter-list">
-          {chapters.map((c) => (
+          {chapters.map((c, index) => (
             <button
               className={`${chapter === c.id ? 'active' : ''} ${progress.includes(c.id) ? 'completed' : ''}`}
               key={c.id}
               onClick={() => setChapter(c.id)}
             >
               <span className="chapter-number">
-                {progress.includes(c.id) ? <Check size={15} /> : String(c.id).padStart(2, '0')}
+                {progress.includes(c.id) ? <Check size={15} /> : pad(index + 1)}
               </span>
               <span>
                 <strong>{c.title}</strong>
@@ -87,7 +90,7 @@ export default function GuidePage({
           <div className="chapter-art">
             <div>
               <span className="eyebrow">
-                ETAPA {pad(current.id)} · {current.tag.toUpperCase()}
+                ETAPA {pad(currentIndex + 1)} · {current.tag.toUpperCase()}
               </span>
               <h2>{current.title}</h2>
               <p>
@@ -99,7 +102,7 @@ export default function GuidePage({
               <span
                 className="chapter-trainer chapter-trainer-sheet"
                 role="img"
-                aria-label="Recruta da Equipe Rocket"
+                aria-label={current.trainerName || 'Recruta da Equipe Rocket'}
                 style={{ backgroundImage: `url("${BASE}trainers/pue/${current.trainer}.png")` }}
               />
             ) : (
@@ -150,20 +153,20 @@ export default function GuidePage({
                 : 'Marcar etapa como concluída'}
             </button>
             <div className="chapter-navigation">
-              <button disabled={chapter === 1} onClick={() => setChapter((c) => c - 1)}>
+              <button disabled={!previous} onClick={() => previous && setChapter(previous.id)}>
                 <ChevronLeft size={16} /> Etapa anterior
               </button>
               <button
-                disabled={chapter === chapters.length}
-                onClick={() => setChapter((c) => c + 1)}
+                disabled={!next}
+                onClick={() => next && setChapter(next.id)}
               >
                 Próxima etapa <ChevronRight size={16} />
               </button>
             </div>
             <p className="source-note">
               <Info size={14} />
-              Baseado em 01_historia.pdf, extraído dos arquivos do jogo. As cenas podem depender de
-              escolhas, flags e progresso; a fonte não detalha todas as ações ou a continuação.
+              Baseado nos eventos e dados de batalha da versão atual do PUE. As etapas seguem a
+              História PUE, disponível em jogos novos.
             </p>
           </div>
         </article>
