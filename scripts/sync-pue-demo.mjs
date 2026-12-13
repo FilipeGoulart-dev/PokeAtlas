@@ -163,7 +163,27 @@ for (const [name, data] of Object.entries(gameSpecies)) {
   if (id && Array.isArray(data.abilities) && data.abilities.length) abilityBySpecies[id] = data.abilities;
 }
 const abilities = { effects: Object.fromEntries(Object.entries(effects).filter(([, value]) => value?.pt).map(([id, value]) => [id, value.pt])), species: abilityBySpecies };
-for (const [name, data] of Object.entries({ 'game-locations': locations, 'pba-game-catalogues': catalogue, 'pue-demo': info, 'pue-abilities': abilities })) {
+// Daycare.base_form uses the first predecessor in Dex order and follows at most four links.
+const predecessor = new Map();
+for (const [name, data] of Object.entries(gameSpecies)) {
+  if (name === '_doc') continue;
+  const evolutions = data.evolutions ?? (data.evolution ? [data.evolution] : []);
+  for (const { into } of evolutions) {
+    if (into && !predecessor.has(into)) predecessor.set(into, name);
+  }
+}
+const eggSpecies = {};
+for (const name of Object.keys(gameSpecies)) {
+  const id = nationalId.get(normalize(name));
+  if (!id) continue;
+  let base = name;
+  for (let step = 0; step < 4 && predecessor.has(base); step++) base = predecessor.get(base);
+  const eggId = nationalId.get(normalize(base));
+  eggSpecies[id] = { id: eggId ?? null, name: base };
+}
+const breeder = read(join(root, 'data', 'breeder_level.json'));
+const daycare = { version, eggSpecies, plans: breeder.egg_ivs, inheritance: breeder.egg_inherit, aboveAverageMin: breeder.above_avg_min };
+for (const [name, data] of Object.entries({ 'game-locations': locations, 'pba-game-catalogues': catalogue, 'pue-demo': info, 'pue-abilities': abilities, 'pue-daycare': daycare })) {
   writeFileSync(new URL(name + '.json', out), JSON.stringify(data) + '\n');
 }
 console.log(locations.coverage);

@@ -81,7 +81,7 @@ const GUIDE_FEATURES = [
     id: 'breeding',
     title: 'Simulador de PokeCriação',
     description:
-      'Verifique compatibilidade de grupos de ovos na creche, passos para chocar, probabilidades de IVs, Brilhante e Natureza e cadeias de cruzamento.',
+      'Escolha o Pokémon que vai para a Creche do PUE e confira a espécie do ovo e as chances de herdar cada IV.',
     cta: 'Testar a PokeCriação',
     Icon: Egg,
   },

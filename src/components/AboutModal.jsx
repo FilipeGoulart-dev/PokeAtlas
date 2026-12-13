@@ -79,7 +79,7 @@ export default function AboutModal({ onClose }) {
         </li>
         <li>
           <a href="https://github.com/pret/pokefirered" target="_blank" rel="noreferrer">
-            pret/pokefirered · dados e PokeCriação <ExternalLink size={14} />
+            pret/pokefirered · dados de referência <ExternalLink size={14} />
           </a>
           <span>
             Atributos, tipos, habilidades, grupos de ovos, ciclos de eclosão e movimentos de ovo da

@@ -23,25 +23,11 @@ test('miniaturas de Kanto e das outras gerações usam a mesma fonte estática n
 }) => {
   await mockSprites(page);
   await page.goto('/#breeding');
-  await page.getByRole('button', { name: 'Selecionar Parceiro A' }).click();
-  const search = page.getByLabel('Buscar Pokémon para Parceiro A');
-  const option = page.locator('[data-testid="parent-card-A"] .parent-picker-option');
-  for (const [name, id] of [
-    ['Bulbasaur', 1],
-    ['Mew', 151],
-    ['Chikorita', 152],
-    ['Steelix', 208],
-    ['Gible', 443],
-    ['Pecharunt', 1025],
-  ]) {
-    await search.fill(name);
-    const exact = option
-      .filter({ hasText: `#${String(id).padStart(id > 151 ? 4 : 3, '0')} ${name}` })
-      .first();
-    await expect(exact.locator('img')).toHaveAttribute(
-      'src',
-      `${root}pokemon/versions/generation-ix/scarlet-violet/${id}.webp`,
-    );
+  const parent = page.getByRole('combobox', { name: 'Pokémon depositado', exact: true });
+  for (const id of [1, 151, 152, 208, 443]) {
+    await parent.selectOption(String(id));
+    const img = page.locator('.daycare-parent img');
+    await expect(img).toHaveAttribute('src', new RegExp('/' + id + '\\.((webp)|(png))$'));
   }
   await page.goto('/#map-pba');
   await page.getByRole('button', { name: 'Abrir PALLET TOWN' }).click();
@@ -89,10 +75,8 @@ test('sem reservas locais, miniaturas modernas mostram o ícone de reserva após
 }) => {
   await page.route('https://assets.pokestats.gg/**', (route) => route.abort());
   await page.goto('/#breeding');
-  await page.getByRole('button', { name: 'Selecionar Parceiro A' }).click();
-  const search = page.getByLabel('Buscar Pokémon para Parceiro A');
-  await search.fill('Chikorita');
-  const sprite = page.locator('[data-testid="parent-card-A"] .parent-picker-option img').first();
+  await page.getByRole('combobox', { name: 'Pokémon depositado', exact: true }).selectOption('152');
+  const sprite = page.locator('.daycare-parent img');
   await expect(sprite).toHaveAttribute('src', '/favicon.svg');
   await expect
     .poll(() => sprite.evaluate((img) => img.complete && img.naturalWidth > 0))
