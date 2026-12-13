@@ -17,17 +17,37 @@ function SpriteSheet({ file, alt, className = '' }) {
     style={{ '--npc-sheet': 'url("' + BASE + 'trainers/pue/' + file + '")' }} />;
 }
 
-function TrainerPortrait({ portrait, sprite, name, color, fallback }) {
+function TrainerPortrait({ portrait, sprite, name }) {
   const style = portrait ? 'battle-versus-portrait' : sprite ? 'trainer-portrait-pue' : '';
   return (
-    <div className={`trainer-portrait ${style}`} style={{ '--poke-color': color }}>
+    <div className={`trainer-portrait ${style}`}>
       {portrait ? (
         <img
           src={BASE + 'trainers/pue/versus/' + portrait}
           alt={`Retrato de confronto de ${name}`}
           loading="lazy"
         />
-      ) : sprite ? <SpriteSheet file={sprite} alt={name} /> : fallback}
+      ) : sprite ? <SpriteSheet file={sprite} alt={name} /> : null}
+    </div>
+  );
+}
+
+function BattlePoster({ name, label, area, level, portrait, sprite, accent, details, children }) {
+  return (
+    <div className="battle-poster" style={{ '--poster-accent': accent }}>
+      <div className="trainer-overview">
+        {(portrait || sprite) && <TrainerPortrait portrait={portrait} sprite={sprite} name={name} />}
+        <div className="battle-poster-info">
+          {label && <span className="eyebrow">{label}</span>}
+          <h3>{name}</h3>
+          {area && <p>{area}</p>}
+          <div className="battle-poster-meta">
+            {details}
+            {level && <span className="trainer-level">Nv. {level}</span>}
+          </div>
+        </div>
+      </div>
+      {children}
     </div>
   );
 }
@@ -43,38 +63,31 @@ function TrainerCard({ trainer, onPokemon, storyMode }) {
   const levels = team.map(([, level]) => level);
   const levelLabel = `${Math.min(...levels)}–${Math.max(...levels)}`;
   return (
-    <article className="trainer-card">
-      <div className="trainer-overview">
-        <TrainerPortrait
-          portrait={portrait}
-          sprite={sprite}
-          name={shownName}
-          color={typeColors[trainer.type]}
-          fallback={<img src={`${BASE}trainers/${trainer.id}.png`} alt={shownName} />}
-        />
-        <div>
-          <span className="eyebrow">
-            {storyTeam ? `PUE HISTÓRIA · INSÍGNIA ${trainer.badge.toUpperCase()}` : trainer.badge ? `INSÍGNIA ${trainer.badge.toUpperCase()}` : trainer.city.toUpperCase()}
-          </span>
-          <h3>{shownName}</h3>
-          <p>{trainer.badge ? trainer.city : 'Liga Pokémon'}</p>
-          <TypeBadge type={trainer.type} />
+    <article className="trainer-card battle-trainer-card">
+      <BattlePoster
+        name={shownName}
+        label={`${storyTeam ? 'PUE História · ' : ''}Insígnia ${trainer.badge}`}
+        area={trainer.city}
+        level={storyTeam ? levelLabel : trainer.level}
+        portrait={portrait}
+        sprite={sprite}
+        accent={typeColors[trainer.type]}
+        details={<TypeBadge type={trainer.type} />}
+      >
+        <div className="trainer-team">
+          {team.map(([id, level], i) => (
+            <button
+              key={`${id}-${i}`}
+              onClick={() => onPokemon(id)}
+              title={`Ver ${pokemonById[id].name}`}
+            >
+              <PokemonSprite id={id} alt={pokemonById[id].name} />
+              <strong>{pokemonById[id].name}</strong>
+              <small>Nv. {level}</small>
+            </button>
+          ))}
         </div>
-        <span className="trainer-level">Nv. {storyTeam ? levelLabel : trainer.level}</span>
-      </div>
-      <div className="trainer-team">
-        {team.map(([id, level], i) => (
-          <button
-            key={`${id}-${i}`}
-            onClick={() => onPokemon(id)}
-            title={`Ver ${pokemonById[id].name}`}
-          >
-            <PokemonSprite id={id} alt={pokemonById[id].name} />
-            <strong>{pokemonById[id].name}</strong>
-            <small>Nv. {level}</small>
-          </button>
-        ))}
-      </div>
+      </BattlePoster>
       <div className="trainer-tip">
         <Sparkles size={17} />
         <p>{shownTip}</p>
@@ -105,6 +118,11 @@ const enemyLocations = (id) => {
   return 'Localização específica não mapeada';
 };
 const gameMoveById = new Map(gameCatalogues.moves.map((move) => [move.id, move]));
+const factionAccent = {
+  team_rocket: '#e98678',
+  rocket_executive: '#e98678',
+  galactic_grunt: '#ac9de4',
+};
 
 function BattleCard({ record, onPokemon }) {
   const [teamIndex, setTeamIndex] = useState(0);
@@ -117,38 +135,37 @@ function BattleCard({ record, onPokemon }) {
   const hasMoves = party.some(({ moves }) => moves.length > 0);
   return (
     <article className="trainer-card battle-trainer-card">
-      <div className="trainer-overview">
-        {(portrait || record.sprite) && (
-          <TrainerPortrait portrait={portrait} sprite={record.sprite} name={record.name} />
+      <BattlePoster
+        name={record.name}
+        label={battles.factionLabels[record.faction]}
+        area={record.area || (record.faction ? enemyLocations(record.id) : undefined)}
+        level={party.length > 0 ? levelLabel : undefined}
+        portrait={portrait}
+        sprite={record.sprite}
+        accent={factionAccent[record.faction]}
+      >
+        {record.teams && (
+          <label className="battle-starter">
+            Inicial do rival
+            <select value={teamIndex} onChange={(event) => setTeamIndex(Number(event.target.value))}>
+              {record.teams.map(({ label }, index) => <option key={label} value={index}>{label}</option>)}
+            </select>
+          </label>
         )}
-        <div>
-          {record.faction && <span className="eyebrow">{battles.factionLabels[record.faction]}</span>}
-          <h3>{record.name}</h3>
-          {(record.area || record.faction) && <p>{record.area || enemyLocations(record.id)}</p>}
-        </div>
-        {party.length > 0 && <span className="trainer-level">Nv. {levelLabel}</span>}
-      </div>
-      {record.teams && (
-        <label className="battle-starter">
-          Inicial do rival
-          <select value={teamIndex} onChange={(event) => setTeamIndex(Number(event.target.value))}>
-            {record.teams.map(({ label }, index) => <option key={label} value={index}>{label}</option>)}
-          </select>
-        </label>
-      )}
-      {party.length > 0 && (
-        <div className="trainer-team">
-          {party.map(({ species, level, id, sprite }, index) => (
-            <button key={species + index} onClick={() => onPokemon(id)} disabled={!id} title={`Ver ${species}`}>
-              {sprite
-                ? <img src={BASE + 'trainers/pue/battles/pokemon/' + sprite} alt="" loading="lazy" />
-                : id ? <PokemonSprite id={id} alt="" /> : null}
-              <strong>{species}</strong>
-              <small>Nv. {level}</small>
-            </button>
-          ))}
-        </div>
-      )}
+        {party.length > 0 && (
+          <div className="trainer-team">
+            {party.map(({ species, level, id, sprite }, index) => (
+              <button key={species + index} onClick={() => onPokemon(id)} disabled={!id} title={`Ver ${species}`}>
+                {sprite
+                  ? <img src={BASE + 'trainers/pue/battles/pokemon/' + sprite} alt="" loading="lazy" />
+                  : id ? <PokemonSprite id={id} alt="" /> : null}
+                <strong>{species}</strong>
+                <small>Nv. {level}</small>
+              </button>
+            ))}
+          </div>
+        )}
+      </BattlePoster>
       {hasMoves && (
         <details className="battle-move-details">
           <summary>Golpes registrados</summary>
