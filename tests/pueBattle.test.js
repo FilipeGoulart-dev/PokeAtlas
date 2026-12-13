@@ -1,13 +1,61 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import catalogue from '../src/data/pba-game-catalogues.json' with { type: 'json' };
-import { estimatePueDamage, pueBattle, pueBattleMoves, pueStats } from '../src/pueBattle.js';
+import {
+  estimatePueDamage,
+  estimatePueHitChance,
+  pueBattle,
+  pueBattleMoves,
+  pueStats,
+} from '../src/pueBattle.js';
 
 const findMove = (id) => catalogue.moves.find((move) => move.id === id);
 const side = (id, overrides) => ({ species: pueBattle.species[id], level: 50, ...overrides });
 const calc = (attacker, defender, moveId, options) =>
   estimatePueDamage({ attacker, defender, move: findMove(moveId), ...options });
 const range = ({ min, max }) => [min, max];
+const hitPercent = (moveId, attacker = {}, defender = {}, options) => {
+  const { chance } = estimatePueHitChance({
+    attacker,
+    defender,
+    move: findMove(moveId),
+    ...options,
+  });
+  return Math.round(chance * 10000) / 100;
+};
+
+test('uses current move accuracy, separate accuracy and evasion stages, smoke and Compound Eyes', () => {
+  assert.equal(hitPercent('fire_blast'), 93);
+  assert.equal(hitPercent('fire_blast', { accuracyStage: -1 }, { evasionStage: 1 }), 52.31);
+  assert.equal(
+    hitPercent('fire_blast', { accuracyStage: -1, smoke: true }, { evasionStage: 1 }),
+    34.88,
+  );
+  assert.equal(hitPercent('fire_blast', { accuracyStage: -6, smoke: true }), 31);
+  assert.equal(hitPercent('fire_blast', { ability: 'compound_eyes' }), 100);
+  assert.equal(hitPercent('fire_blast', { ability: 'compound_eyes' }, { evasionStage: 1 }), 90.68);
+  assert.equal(hitPercent('smog', { ability: 'compound_eyes', aim: 'manual' }), 85);
+});
+
+test('applies the release roll only where the targeted move uses it', () => {
+  assert.equal(hitPercent('flamethrower', { accuracyStage: -3 }, { evasionStage: 3 }), 100);
+  assert.equal(hitPercent('heat_wave', { accuracyStage: -3 }, { evasionStage: 3 }), 23.75);
+  assert.equal(hitPercent('fire_blast', { aim: 'manual' }, { evasionStage: 6 }), 100);
+  assert.equal(hitPercent('fissure', { aim: 'lock-on' }), 20);
+  assert.equal(hitPercent('swift', { accuracyStage: -6 }), 100);
+});
+
+test('models the first contact through decoys, Minimize, Sand Veil and Foresight', () => {
+  const defender = { decoys: 3, minimized: true, ability: 'sand_veil', evasionStage: 2 };
+  const weather = { sandstorm: true };
+  assert.equal(hitPercent('fire_blast', {}, defender, weather), 7.81);
+  assert.equal(hitPercent('fire_blast', { aim: 'manual' }, defender, weather), 56);
+  assert.equal(hitPercent('fire_blast', { aim: 'lock-on' }, defender, weather), 25);
+  assert.equal(hitPercent('fire_blast', {}, { ...defender, foresight: true }, weather), 93);
+  assert.equal(hitPercent('swift', {}, { ...defender, minimized: false }, weather), 100);
+  assert.equal(hitPercent('swift', {}, defender, weather), 70);
+  assert.equal(hitPercent('vital_throw', {}, defender, weather), 25);
+});
 
 test('uses the PUE stats, dex forms and moves rather than the national game data', () => {
   assert.equal(pueBattle.version, '0.2.0h');
