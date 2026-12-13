@@ -2296,6 +2296,10 @@ option {
   background-size: 300% 400%;
   background-position: 0 0;
 }
+.chapter-trainer.chapter-trainer-portrait {
+  image-rendering: auto;
+  opacity: 1;
+}
 .chapter-pokemon {
   position: absolute;
   right: 90px;

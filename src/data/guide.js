@@ -232,6 +232,7 @@ export const chapters = [
     tag: 'Pedra da Lua',
     pokemon: 208,
     trainer: 'brock',
+    gymLeaderId: 'brock',
     steps: [
       'Na chegada a Pewter, enfrente a recruta da Equipe Galáctica. Depois da batalha, encontre Looker, da Polícia Internacional.',
       'Visite o Museu e fale com Clara. A Galáctica tentou comprar uma amostra de Pedra da Lua e está investigando Mt. Moon.',
@@ -263,6 +264,7 @@ export const chapters = [
     tag: 'Bill e Misty',
     pokemon: 130,
     trainer: 'misty',
+    gymLeaderId: 'misty',
     steps: [
       'No cabo, encontre Bill e acompanhe a situação do Gyarados. Bill explica que uma coleira criada pela Rocket obriga o Pokémon a obedecer e está falhando; Misty tentou acalmá-lo.',
       'Ouça a pista de Bill sobre Red: a caixa de armazenamento dele não é aberta em um Centro Pokémon há sete anos, mas ainda é acessada de algum lugar bem a oeste.',
@@ -279,6 +281,7 @@ export const chapters = [
     tag: "Lia e a Insígnia do Trovão",
     pokemon: 181,
     trainer: "lia",
+    gymLeaderId: 'lt_surge',
     trainerName: "Lia",
     trainerSheet: true,
     steps: [
@@ -296,6 +299,7 @@ export const chapters = [
     tag: "O convite para o leilão",
     pokemon: 114,
     trainer: "erika",
+    gymLeaderId: 'erika',
     trainerName: "Erika",
     trainerSheet: true,
     steps: [
@@ -313,6 +317,7 @@ export const chapters = [
     tag: "Janine e a Insígnia da Alma",
     pokemon: 169,
     trainer: "janine",
+    gymLeaderId: 'koga',
     trainerName: "Janine",
     trainerSheet: true,
     steps: [
@@ -330,6 +335,7 @@ export const chapters = [
     tag: "A abertura de Saffron",
     pokemon: 59,
     trainer: "looker",
+    gymLeaderId: 'blaine',
     trainerName: "Looker",
     trainerSheet: true,
     steps: [
@@ -381,6 +387,7 @@ export const chapters = [
     tag: "A Insígnia do Pântano",
     pokemon: 65,
     trainer: "sabrina",
+    gymLeaderId: 'sabrina',
     trainerName: "Sabrina",
     trainerSheet: true,
     steps: [
