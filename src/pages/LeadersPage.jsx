@@ -136,7 +136,7 @@ function BattleCard({ record, onPokemon }) {
   const scalingParty = record.scaling?.map(({ line, gap }) => {
     const level = Math.max(2, Math.min(100, (Number(partyLevel) || 2) - gap));
     const slot = line.findLast(({ at }) => at <= level) ?? line[0];
-    return { species: slot.name, id: slot.id, level, moves: [] };
+    return { species: slot.name, id: slot.id, level, moves: [], sprite: slot.sprite };
   });
   const party = scalingParty ?? record.teams?.[teamIndex]?.party ?? record.party ?? [];
   const portrait = versusPortraits[record.id];

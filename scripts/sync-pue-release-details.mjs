@@ -87,7 +87,9 @@ for (const [id, area, faction] of extraEnemies) {
   if (existing) Object.assign(existing, { area, faction });
   else if (trainers[id]) rosters.enemies.push({ id, area, faction, name: trainers[id].name });
 }
-rosters.enemies = rosters.enemies.map(refreshBattle);
+rosters.enemies = rosters.enemies.map((entry) =>
+  Object.hasOwn(regions.trainers, entry.id) ? entry : refreshBattle(entry),
+);
 for (const [id, slots] of Object.entries(regions.trainers)) {
   const trainer = trainers[id];
   const record = {
@@ -95,12 +97,15 @@ for (const [id, slots] of Object.entries(regions.trainers)) {
     area: id.startsWith('pue_r26_') ? 'Rota 26' : 'New Bark Town',
     note: 'Os níveis e as evoluções acompanham o Pokémon de maior nível da sua equipe.',
     scaling: slots.map(({ line, gap }) => ({
-      gap, line: line.map(([name, at]) => ({ name, at, id: species[name].dex_no })),
+      gap,
+      line: party(line).map(({ species: name, level: at, id, sprite }) => ({
+        name, at, id, ...(sprite && { sprite }),
+      })),
     })),
   };
   const index = rosters.enemies.findIndex((entry) => entry.id === id);
   if (index < 0) rosters.enemies.push(record);
-  else rosters.enemies[index] = { ...rosters.enemies[index], ...record };
+  else rosters.enemies[index] = record;
 }
 for (const [id, rec] of Object.entries(rosters.rivals)) rosters.rivals[id] = rec.map(refreshBattle);
 rosters.league.elite = rosters.league.elite.map(refreshBattle);

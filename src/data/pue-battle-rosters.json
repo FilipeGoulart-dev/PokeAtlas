@@ -2099,12 +2099,14 @@
             {
               "name": "Sentret",
               "at": 0,
-              "id": 161
+              "id": 161,
+              "sprite": "161.png"
             },
             {
               "name": "Furret",
               "at": 15,
-              "id": 162
+              "id": 162,
+              "sprite": "162.png"
             }
           ]
         },
@@ -2114,12 +2116,14 @@
             {
               "name": "Hoothoot",
               "at": 0,
-              "id": 163
+              "id": 163,
+              "sprite": "163.png"
             },
             {
               "name": "Noctowl",
               "at": 20,
-              "id": 164
+              "id": 164,
+              "sprite": "164.png"
             }
           ]
         }
@@ -2139,17 +2143,20 @@
             {
               "name": "Hoppip",
               "at": 0,
-              "id": 187
+              "id": 187,
+              "sprite": "187.png"
             },
             {
               "name": "Skiploom",
               "at": 18,
-              "id": 188
+              "id": 188,
+              "sprite": "188.png"
             },
             {
               "name": "Jumpluff",
               "at": 27,
-              "id": 189
+              "id": 189,
+              "sprite": "189.png"
             }
           ]
         },
@@ -2159,12 +2166,14 @@
             {
               "name": "Marill",
               "at": 0,
-              "id": 183
+              "id": 183,
+              "sprite": "183.png"
             },
             {
               "name": "Azumarill",
               "at": 18,
-              "id": 184
+              "id": 184,
+              "sprite": "184.png"
             }
           ]
         }
@@ -2184,12 +2193,14 @@
             {
               "name": "Phanpy",
               "at": 0,
-              "id": 231
+              "id": 231,
+              "sprite": "231.png"
             },
             {
               "name": "Donphan",
               "at": 25,
-              "id": 232
+              "id": 232,
+              "sprite": "232.png"
             }
           ]
         },
@@ -2199,7 +2210,8 @@
             {
               "name": "Sudowoodo",
               "at": 0,
-              "id": 185
+              "id": 185,
+              "sprite": "185.png"
             }
           ]
         },
@@ -2209,12 +2221,14 @@
             {
               "name": "Teddiursa",
               "at": 0,
-              "id": 216
+              "id": 216,
+              "sprite": "216.png"
             },
             {
               "name": "Ursaring",
               "at": 30,
-              "id": 217
+              "id": 217,
+              "sprite": "217.png"
             }
           ]
         }
@@ -2234,12 +2248,14 @@
             {
               "name": "Natu",
               "at": 0,
-              "id": 177
+              "id": 177,
+              "sprite": "177.png"
             },
             {
               "name": "Xatu",
               "at": 25,
-              "id": 178
+              "id": 178,
+              "sprite": "178.png"
             }
           ]
         },
@@ -2249,7 +2265,8 @@
             {
               "name": "Murkrow",
               "at": 0,
-              "id": 198
+              "id": 198,
+              "sprite": "198.png"
             }
           ]
         },
@@ -2259,7 +2276,8 @@
             {
               "name": "Yanma",
               "at": 0,
-              "id": 193
+              "id": 193,
+              "sprite": "193.png"
             }
           ]
         }
@@ -2279,17 +2297,20 @@
             {
               "name": "Mareep",
               "at": 0,
-              "id": 179
+              "id": 179,
+              "sprite": "179.png"
             },
             {
               "name": "Flaaffy",
               "at": 15,
-              "id": 180
+              "id": 180,
+              "sprite": "180.png"
             },
             {
               "name": "Ampharos",
               "at": 30,
-              "id": 181
+              "id": 181,
+              "sprite": "181.png"
             }
           ]
         },
@@ -2299,12 +2320,14 @@
             {
               "name": "Snubbull",
               "at": 0,
-              "id": 209
+              "id": 209,
+              "sprite": "209.png"
             },
             {
               "name": "Granbull",
               "at": 23,
-              "id": 210
+              "id": 210,
+              "sprite": "210.png"
             }
           ]
         }
@@ -2324,7 +2347,8 @@
             {
               "name": "Girafarig",
               "at": 0,
-              "id": 203
+              "id": 203,
+              "sprite": "203.png"
             }
           ]
         },
@@ -2334,7 +2358,8 @@
             {
               "name": "Stantler",
               "at": 0,
-              "id": 234
+              "id": 234,
+              "sprite": "234.png"
             }
           ]
         },
@@ -2344,7 +2369,8 @@
             {
               "name": "Aipom",
               "at": 0,
-              "id": 190
+              "id": 190,
+              "sprite": "190.png"
             }
           ]
         },
@@ -2354,7 +2380,8 @@
             {
               "name": "Skarmory",
               "at": 0,
-              "id": 227
+              "id": 227,
+              "sprite": "227.png"
             }
           ]
         }
@@ -2374,7 +2401,8 @@
             {
               "name": "Heracross",
               "at": 0,
-              "id": 214
+              "id": 214,
+              "sprite": "214.png"
             }
           ]
         },
@@ -2384,12 +2412,14 @@
             {
               "name": "Houndour",
               "at": 0,
-              "id": 228
+              "id": 228,
+              "sprite": "228.png"
             },
             {
               "name": "Houndoom",
               "at": 24,
-              "id": 229
+              "id": 229,
+              "sprite": "229.png"
             }
           ]
         },
@@ -2399,7 +2429,8 @@
             {
               "name": "Sneasel",
               "at": 0,
-              "id": 215
+              "id": 215,
+              "sprite": "215.png"
             }
           ]
         },
@@ -2409,17 +2440,20 @@
             {
               "name": "Larvitar",
               "at": 0,
-              "id": 246
+              "id": 246,
+              "sprite": "246.png"
             },
             {
               "name": "Pupitar",
               "at": 30,
-              "id": 247
+              "id": 247,
+              "sprite": "247.png"
             },
             {
               "name": "Tyranitar",
               "at": 55,
-              "id": 248
+              "id": 248,
+              "sprite": "248.png"
             }
           ]
         }
