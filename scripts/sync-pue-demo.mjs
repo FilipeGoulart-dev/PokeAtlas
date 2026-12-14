@@ -12,10 +12,48 @@ const out = new URL('../src/data/', import.meta.url);
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const project = readFileSync(join(root, 'project.godot'), 'utf8');
 const version = project.match(/^config\/version="([^"]+)"/m)?.[1];
-const isDemo = /^config\/name="[^"]*Demo"$/m.test(project);
-if (!version || !isDemo) throw new Error('A extração precisa ser identificada como Demo do PUE.');
+const title = project.match(/^config\/name="([^"]+)"/m)?.[1];
+const isDemo = /PUE.*Demo|Pokémon Ultimate Evolved Demo/i.test(title ?? '');
+if (!version || (!isDemo && title !== 'Project Ultimate Evolved')) {
+  throw new Error('A extração precisa ser identificada como Project Ultimate Evolved.');
+}
 
 const labels = {
+  celadon_city: 'Cidade de Celadon',
+  celadon_garden: 'Cidade de Celadon (Jardim de Erika)',
+  celadon_pond: 'Cidade de Celadon (lagoa)',
+  cinnabar_beach: 'Ilha de Cinnabar (praia)',
+  cinnabar_ring: 'Ilha de Cinnabar (arredores)',
+  cinnabar_water: 'Ilha de Cinnabar (águas)',
+  dc_paras: 'Caverna de Diglett (covil dos Paras)',
+  digletts_cave: 'Caverna de Diglett',
+  fuchsia_beach: 'Cidade de Fuchsia (praia)',
+  fuchsia_ring: 'Cidade de Fuchsia (arredores)',
+  fuchsia_water: 'Cidade de Fuchsia (águas)',
+  galeford_gardens: 'New Bark Town (jardins)',
+  galeford_hill: 'New Bark Town (colina)',
+  galeford_reeds: 'New Bark Town (juncos)',
+  galeford_river: 'New Bark Town (rio)',
+  lavender_grove: 'Cidade de Lavender (bosque)',
+  lavender_tower_yard: 'Torre Pokémon (pátio)',
+  mt_moon_grove: 'Monte Lua (bosque)',
+  power_plant: 'Usina de Energia',
+  power_plant_lot: 'Usina de Energia (pátio)',
+  rock_tunnel: 'Túnel de Pedra (1º andar)',
+  rock_tunnel_b1f: 'Túnel de Pedra (1º subsolo)',
+  rock_tunnel_water: 'Túnel de Pedra (águas)',
+  rt_cutting: 'Túnel de Pedra (Corte)',
+  rt_hearth: 'Túnel de Pedra (Lareira)',
+  rt_roost: 'Túnel de Pedra (Poleiro)',
+  safari_center: 'Zona Safari (centro)',
+  safari_east: 'Zona Safari (leste)',
+  safari_north: 'Zona Safari (norte)',
+  safari_west: 'Zona Safari (oeste)',
+  saffron_city: 'Cidade de Saffron',
+  seafoam_water: 'Ilhas Seafoam (águas externas)',
+  vermilion_power: 'Cidade de Vermilion (zona de energia)',
+  volcano_den: 'Vulcão de Cinnabar (covil)',
+  volcano_lava: 'Vulcão de Cinnabar (lava)',
   cerulean_canal: 'Cidade de Cerulean (Canal dos Barcos)',
   cerulean_city: 'Cidade de Cerulean (gramados e jardins à beira-rio)',
   cerulean_grove: 'Cidade de Cerulean (Bosque do Leste)',
@@ -97,9 +135,30 @@ const labels = {
   viridian_grove: 'Cidade de Viridian (parque do lago e bosque noroeste)',
   viridian_pond: 'Lago da Cidade de Viridian',
 };
+const floorAreas = {
+  cerulean_cave: 'Caverna de Cerulean', pokemon_tower: 'Torre Pokémon',
+  seafoam: 'Ilhas Seafoam', victory_road: 'Estrada da Vitória', volcano: 'Vulcão de Cinnabar',
+};
+const routeAreas = {
+  crag: 'rochedos', grass: 'gramado', grove: 'bosque', lake: 'lago',
+  ridge: 'crista', river: 'rio', thicket: 'matagal', water: 'águas',
+};
+function encounterPlace(id) {
+  if (labels[id]) return labels[id];
+  const route = id.match(/^route_(\d+)(?:_([a-z]+))?$/);
+  if (route && (!route[2] || routeAreas[route[2]])) {
+    return 'Rota ' + route[1] + (route[2] ? ' (' + routeAreas[route[2]] + ')' : '');
+  }
+  const floor = id.match(/^(.+?)_(b?)(\d+)f(_water)?$/);
+  if (floor && floorAreas[floor[1]]) {
+    return floorAreas[floor[1]] + ' (' + floor[3] + 'º ' + (floor[2] ? 'subsolo' : 'andar') +
+      (floor[4] ? ' · águas' : '') + ')';
+  }
+}
 const normalize = (name) => name.toLowerCase().replaceAll('♀', 'f').replaceAll('♂', 'm').replace(/[^a-z0-9]/g, '');
 const pokemon = read(new URL('pokemon.json', out));
 const nationalId = new Map(pokemon.map(({ id, name }) => [normalize(name), id]));
+const gameSpecies = read(join(root, 'data', 'species.json'));
 const species = Object.fromEntries(pokemon.map(({ id }) => [id, { status: 'game', encounters: [] }]));
 const timeLabels = { day: 'dia', night: 'noite', any: 'sempre' };
 const modeLabels = { both: 'todos os modos de encontro', visible: 'encontros visíveis', water: 'água', swim: 'nado', grass: 'grama alta' };
@@ -111,11 +170,10 @@ let encounterRecords = 0;
 for (const file of tables) {
   const tableId = file.slice(0, -5);
   const table = read(join(directory, file));
-  const route = tableId.match(/^route_(\d+)$/)?.[1];
-  const name = labels[tableId] || (route && 'Rota ' + route);
+  const name = encounterPlace(tableId);
   if (!name) throw new Error('Local sem tradução: ' + file);
   for (const entry of table.entries) {
-    const id = nationalId.get(normalize(entry.species));
+    const id = nationalId.get(normalize(entry.species)) ?? gameSpecies[entry.species]?.dex_no;
     const mode = modeLabels[entry.mode];
     const period = timeLabels[entry.time];
     const method = entry.method && methods[entry.method];
@@ -128,13 +186,14 @@ for (const file of tables) {
     species[id].encounters.push({
       location: name + ' (' + conditions.join('; ') + ')',
       min, max, weight: entry.pue_weight ?? entry.weight, period,
+      ...(!nationalId.has(normalize(entry.species)) ? { form: entry.species } : {}),
       ...(table.pue_scale ? { scalesWithParty: true, ...(entry.pue_band ? { partyLevelRange: entry.pue_band } : {}) } : {}),
     });
     encounterRecords++;
   }
 }
 const locations = {
-  source: { name: 'Pokémon Ultimate Evolved Demo ' + version, format: 'json', fileName: 'game-locations.json', extractedAt },
+  source: { name: title + ' ' + version, format: 'json', fileName: 'game-locations.json', extractedAt },
   coverage: { catalogueSpecies: pokemon.length, speciesWithEncounters: Object.values(species).filter((entry) => entry.encounters.length).length, encounterRecords, encounterTables: tables.length },
   species,
 };
@@ -148,14 +207,7 @@ for (const name of ['moves', 'items']) {
   console.log(name + ': ' + next.length + ' registros, ' + next.filter((entry) => previous.get(entry.id) !== JSON.stringify(entry)).length + ' novos ou alterados');
   catalogue[name] = next;
 }
-const demo = read(join(root, 'arena_advanced', 'demo.json'));
-if (demo.versao !== version || demo.fim?.insignia !== 'thunder') throw new Error('Confirme o final da demo antes de atualizar o Guia.');
-const info = {
-  version,
-  articuno: { place: demo.articuno.lugar[0], min: demo.articuno.nivel_min, max: demo.articuno.nivel_max, offset: demo.articuno.nivel_rel },
-  mounts: { cost: demo.emprestimo_preco, minutes: demo.emprestimo_minutos, providers: demo.emprestimo.map(({ zona, nome }) => ({ zone: zona, name: nome })) },
-};
-const gameSpecies = read(join(root, 'data', 'species.json'));
+const info = { title, version, isDemo, extractedAt };
 const moveIds = new Set(catalogue.moves.map(({ id }) => id));
 const tmMoves = new Set(catalogue.items.map(({ effect }) => effect?.teach).filter(Boolean));
 const tutorMoves = new Map();
@@ -172,6 +224,8 @@ for (const [name, data] of Object.entries(gameSpecies)) {
   if (!data.dex_no || !data.base || !data.types?.length) continue;
   const entry = {
     name, types: data.types, base: data.base, pp: data.pp ?? 100, abilities: data.abilities ?? [],
+    ...(!isDemo ? { evolution: (data.evolutions ?? (data.evolution ? [data.evolution] : []))
+      .filter((entry) => entry.into).map((entry) => ({ ...entry, id: gameSpecies[entry.into]?.dex_no ?? null })) } : {}),
     learnset: (data.learnset ?? []).filter(([, move]) => moveIds.has(move)),
     defaults: (data.moves ?? []).filter((move) => moveIds.has(move)),
     extraMoves: [...new Set([
@@ -218,7 +272,9 @@ for (const name of Object.keys(gameSpecies)) {
 }
 const breeder = read(join(root, 'data', 'breeder_level.json'));
 const daycare = { version, eggSpecies, plans: breeder.egg_ivs, inheritance: breeder.egg_inherit, aboveAverageMin: breeder.above_avg_min };
-for (const [name, data] of Object.entries({ 'game-locations': locations, 'pba-game-catalogues': catalogue, 'pue-demo': info, 'pue-abilities': abilities, 'pue-daycare': daycare, 'pue-battle': battle })) {
+const pokedex = { version, species: Object.fromEntries(Object.entries(battleSpecies)
+  .map(([id, { types, base, evolution }]) => [id, { types, base, evolution }])) };
+for (const [name, data] of Object.entries({ 'game-locations': locations, 'pba-game-catalogues': catalogue, 'pue-release': info, 'pue-abilities': abilities, 'pue-daycare': daycare, 'pue-battle': battle, 'pue-pokedex': pokedex, 'pue-type-chart': battle.chart })) {
   writeFileSync(new URL(name + '.json', out), JSON.stringify(data) + '\n');
 }
 console.log(locations.coverage);

@@ -97,7 +97,7 @@ test('uses acc_base for launch timing, with move-specific area warnings and exce
   assert.equal(fire.cooldown, 3.5);
   const fast = side(6, { stages: { spe: 2 } });
   assert.equal(timing('thunder', fast).prepare, 0);
-  assert.deepEqual(timing('thunder', fast).areaWarning, [0.5]);
+  assert.deepEqual(timing('thunder', fast).areaWarning.map(roundSeconds), [0.665]);
   assert.deepEqual(timing('magnitude').areaWarning, [0.2, 0.4]);
   assert.deepEqual(timing('fissure', side(6, { accuracyStage: -6 })).areaWarning, [0.4]);
   assert.equal(timing('petal_dance').areaWarning, undefined);
@@ -163,7 +163,7 @@ test('models the first contact through decoys, Minimize, Sand Veil and Foresight
 });
 
 test('uses the PUE stats, dex forms and moves rather than the national game data', () => {
-  assert.equal(pueBattle.version, '0.2.0h');
+  assert.equal(pueBattle.version, '1.0.0');
   assert.deepEqual(
     pueBattle.forms[745].map(({ name }) => name),
     ['Lycanroc Midnight', 'Lycanroc Dusk'],
@@ -190,6 +190,31 @@ test('uses the PUE stats, dex forms and moves rather than the national game data
   );
   assert.ok(pueBattleMoves(pueBattle.species[6], 62).some(({ id }) => id === 'flare_blitz'));
   assert.deepEqual(pueBattleMoves(pueBattle.species[789], 50), []);
+});
+
+test('PUE 1.0 models fixed Sonic Boom, Freeze-Dry and new effectiveness abilities', () => {
+  assert.deepEqual(range(calc(side(81), side(9), 'sonic_boom')), [20, 20]);
+  assert.equal(calc(side(131), side(130), 'freeze_dry').effectiveness, 4);
+  assert.equal(calc(side(718), side(6), 'thousand_arrows').effectiveness, 1);
+  assert.equal(calc(side(6), side(94, { ability: 'levitate' }), 'earthquake').max, 0);
+  assert.ok(
+    calc(side(6, { ability: 'mold_breaker' }), side(94, { ability: 'levitate' }), 'earthquake')
+      .max > 0,
+  );
+  const regular = calc(side(6), side(9), 'flamethrower');
+  assert.ok(calc(side(6, { ability: 'tinted_lens' }), side(9), 'flamethrower').max > regular.max);
+  assert.ok(calc(side(6), side(9, { ability: 'multiscale' }), 'flamethrower').max < regular.max);
+});
+
+test('PUE 1.0 Thunder skips the accuracy roll under rain, with Cloud Nine and decoys respected', () => {
+  assert.ok(hitPercent('thunder') < 100);
+  assert.equal(hitPercent('thunder', {}, {}, { rain: true }), 100);
+  assert.equal(
+    hitPercent('thunder', {}, { ability: 'cloud_nine' }, { rain: true }),
+    hitPercent('thunder'),
+  );
+  assert.equal(hitPercent('fire_blast', {}, { ability: 'no_guard', minimized: true }), 100);
+  assert.equal(hitPercent('fire_blast', { ability: 'no_guard' }, { decoys: 1 }), 50);
 });
 
 test('truncates at the end of the PUE damage roll and uses the defender’s own level', () => {

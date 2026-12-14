@@ -72,7 +72,7 @@ export function BreedingSimulatorPage({ onPokemon }) {
           <h1>Simulador de PokeCriação.</h1>
           <p>Escolha o Pokémon depositado e veja o filhote e as chances de herança dos IVs.</p>
         </div>
-        <span className="reference-chip"><Egg size={14} /> PUE Demo {daycareVersion}</span>
+        <span className="reference-chip"><Egg size={14} /> PUE {daycareVersion}</span>
       </div>
 
       <div className="daycare-layout">

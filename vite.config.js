@@ -22,10 +22,10 @@ export default defineConfig(({ command, isPreview }) => ({
       injectRegister: false,
       includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'PokéAtlas · Battle Advanced',
+        name: 'PokéAtlas · Project Ultimate Evolved',
         short_name: 'PokéAtlas',
         description:
-          'Pokédex nacional, mapas, guia, montador de equipe e ferramentas de batalha para Pokémon Battle Advanced.',
+          'Pokédex, mapa de encontros, Guia da Jornada e simuladores de Project Ultimate Evolved.',
         lang: 'pt-BR',
         theme_color: '#f8f9f6',
         background_color: '#f8f9f6',

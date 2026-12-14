@@ -55,6 +55,8 @@ const flags = {
   foresight: 'Identificado (Foresight)',
   smoke: 'Dentro de Smokescreen (−2 de precisão)',
   tailwind: 'Tailwind ativo',
+  grounded: 'Pousado por Smack Down ou Thousand Arrows',
+  attacking: 'Executando ou preparando um golpe (Sucker Punch)',
 };
 const aimModes = {
   target: 'Mira no alvo',
@@ -590,7 +592,7 @@ function DamageBlock({ attacker, defender, moves, move, onMove, sun, rain, field
         .filter((entry) => entry.category !== 'status')
         .map((entry) => [
           entry.id,
-          estimatePueHitChance({ attacker, defender, move: entry, sandstorm }),
+          estimatePueHitChance({ attacker, defender, move: entry, sandstorm, rain }),
         ]),
     );
   return (
@@ -846,7 +848,7 @@ export default function PueBattleSimulator() {
                   ))}
                 </span>
                 <small>
-                  {species ? 'Atributos da demo PUE' : 'Atributos base da Pokédex nacional'}
+                  {species ? 'Atributos do PUE' : 'Atributos base da Pokédex nacional'}
                 </small>
               </div>
             </article>
@@ -919,7 +921,7 @@ export default function PueBattleSimulator() {
         </ul>
       </details>
       <p className="fine-print">
-        Demo PUE {pueBattle.version}. A faixa usa a variação de 85% a 100% do jogo e toma como
+        PUE {pueBattle.version}. A faixa usa a variação de 85% a 100% do jogo e toma como
         referência o HP atual do alvo. O cálculo considera os golpes cadastrados por nível,
         evolução, TM e tutor. A chance de acerto considera as rolagens até o primeiro contato.
         Alcance, esquiva ativa e interrupções dependem da luta em tempo real.

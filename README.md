@@ -302,9 +302,9 @@ O contador de caça Shiny sugere nomes da Pokédex, aceita números nacionais e 
 
 ### Dados do Pokémon Ultimate Evolved
 
-O arquivo `src/data/pba-game-catalogues.json` reúne 216 itens, 607 golpes e 79 treinadores adversários extraídos do jogo. As páginas de golpes e itens exibem somente esse catálogo; golpes ficam agrupados e filtráveis por tipo elemental. Os usos e atributos refletem o combate próprio do projeto, não o balanceamento oficial de outros títulos.
+Os catálogos de Project Ultimate Evolved 1.0.0 reúnem 228 itens e 607 golpes. O Guia da Jornada tem 19 etapas até os créditos e a página de adversários inclui os 31 inscritos da Liga da História PUE, as quatro provas e Lance. [Cobertura e instruções de importação](docs/integracao-pue-1-0.md)
 
-A Pokédex e o mapa usam a mesma fonte `src/data/game-locations.json`: 219 espécies com encontros selvagens registrados em 682 registros de localização. Assim, a lista exibida em cada destino do mapa acompanha a localização, o nível e o horário mostrados na ficha do Pokémon.
+A Pokédex e o mapa usam os mesmos 1.408 registros de encontro em 189 tabelas, com 267 espécies. As fichas exibem os tipos, atributos, evoluções e golpes cadastrados no PUE para as espécies cobertas.
 
-Os sprites de itens disponíveis são do repositório [PokeAPI/sprites](https://github.com/PokeAPI/sprites); quando uma imagem não existe na coleção, o PokéAtlas mostra o ícone genérico. Sprites dos NPCs foram encontrados no projeto do jogo em `assets/sprites/hd2d` e incluídos no PokéAtlas para os líderes de Kanto, Blue, Giovanni, executivos e recrutas Rocket. A Galáctica possui apenas uma batalha estruturada no conteúdo opcional `pue_historia`; nomes em diálogos ou artes não foram tratados como equipes confirmadas.
+Os retratos e sprites dos adversários vêm dos arquivos do PUE. Os itens usam imagens disponíveis em [PokeAPI/sprites](https://github.com/PokeAPI/sprites) e o catálogo mostra um ícone genérico quando falta arte correspondente.
 

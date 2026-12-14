@@ -4,7 +4,8 @@ import PokemonSprite from '../components/PokemonSprite.jsx';
 import { BASE } from '../assetPath.js';
 import { pbaLeaders as leaders } from '../data/pba-leaders.js';
 import battles from '../data/pue-battle-rosters.json' with { type: 'json' };
-import demo from '../data/pue-demo.json' with { type: 'json' };
+import release from '../data/pue-release.json' with { type: 'json' };
+import gymTeams from '../data/pue-gym-teams.json' with { type: 'json' };
 import versusPortraits from '../data/pue-versus-portraits.json' with { type: 'json' };
 import { typeColors, normalizeSearch } from '../lib';
 import gameCatalogues from '../data/pba-game-catalogues.json' with { type: 'json' };
@@ -54,13 +55,18 @@ function BattlePoster({ name, label, area, level, portrait, sprite, accent, deta
 }
 
 function TrainerCard({ trainer, onPokemon, storyMode }) {
-  const storyTeam = storyMode && trainer.pueStoryTeam;
-  const team = storyTeam || trainer.team;
-  const shownName = storyTeam ? trainer.pueStoryTrainerName || trainer.name : trainer.name;
-  const sprite = storyTeam ? trainer.pueStorySprite || pueTrainerSprites[trainer.id] : pueTrainerSprites[trainer.id];
-  const portrait = storyTeam ? trainer.pueStoryPortrait : trainer.portrait;
-  const shownStory = storyTeam && trainer.pueStoryStory ? trainer.pueStoryStory : trainer.story;
-  const shownTip = storyTeam && trainer.pueStoryTip ? trainer.pueStoryTip : trainer.tip;
+  const source = gymTeams[{ lt_surge: 'surge', giovanni: 'giovanni_gym' }[trainer.id] ?? trainer.id];
+  const storyTeam = storyMode && source?.storyParty;
+  const team = (storyTeam || source?.party)?.map(({ id, level }) => [id, level]) ?? trainer.team;
+  const shownName = storyTeam ? source.storyName : trainer.name;
+  const sprite = storyTeam ? source.storySprite || pueTrainerSprites[trainer.id] : pueTrainerSprites[trainer.id];
+  const portrait = storyTeam ? source.storyPortrait || trainer.pueStoryPortrait : trainer.portrait;
+  const shownStory = storyTeam && trainer.id === 'giovanni'
+    ? 'Blue reabre o ginásio após a Silph Co. e entrega a Insígnia da Terra ao final do desafio.'
+    : storyTeam && trainer.pueStoryStory ? trainer.pueStoryStory : trainer.story;
+  const shownTip = storyTeam && trainer.id === 'giovanni'
+    ? 'Blue usa seis Pokémon do tipo Terra. Confira as tipagens secundárias ao escolher seus golpes.'
+    : storyTeam && trainer.pueStoryTip ? trainer.pueStoryTip : trainer.tip;
   const levels = team.map(([, level]) => level);
   const levelLabel = `${Math.min(...levels)}–${Math.max(...levels)}`;
   return (
@@ -69,7 +75,7 @@ function TrainerCard({ trainer, onPokemon, storyMode }) {
         name={shownName}
         label={`${storyTeam ? 'PUE História · ' : ''}Insígnia ${trainer.badge}`}
         area={trainer.city}
-        level={storyTeam ? levelLabel : trainer.level}
+        level={levelLabel}
         portrait={portrait}
         sprite={sprite}
         accent={typeColors[trainer.type]}
@@ -98,7 +104,6 @@ function TrainerCard({ trainer, onPokemon, storyMode }) {
         <p>{shownStory}</p>
       </div>
       {trainer.variantNote && <p className="fine-print">{trainer.variantNote}</p>}
-      {storyTeam && trainer.pueStorySpriteNote && <p className="fine-print">{trainer.pueStorySpriteNote}</p>}
     </article>
   );
 }
@@ -127,7 +132,13 @@ const factionAccent = {
 
 function BattleCard({ record, onPokemon }) {
   const [teamIndex, setTeamIndex] = useState(0);
-  const party = record.teams?.[teamIndex]?.party ?? record.party ?? [];
+  const [partyLevel, setPartyLevel] = useState(30);
+  const scalingParty = record.scaling?.map(({ line, gap }) => {
+    const level = Math.max(2, Math.min(100, (Number(partyLevel) || 2) - gap));
+    const slot = line.findLast(({ at }) => at <= level) ?? line[0];
+    return { species: slot.name, id: slot.id, level, moves: [] };
+  });
+  const party = scalingParty ?? record.teams?.[teamIndex]?.party ?? record.party ?? [];
   const portrait = versusPortraits[record.id];
   const levels = party.map(({ level }) => level);
   const minLevel = Math.min(...levels);
@@ -145,6 +156,11 @@ function BattleCard({ record, onPokemon }) {
         sprite={record.sprite}
         accent={factionAccent[record.faction]}
       >
+        {record.scaling && <label>
+          Nível mais alto da sua equipe{' '}
+          <input type="number" min="2" max="100" value={partyLevel}
+            onChange={(e) => setPartyLevel(e.target.value === '' ? '' : Math.max(2, Math.min(100, Math.trunc(Number(e.target.value)))))} />
+        </label>}
         {record.teams && (
           <label className="battle-starter">
             Inicial do rival
@@ -198,7 +214,8 @@ function EnemyRoster({ onPokemon }) {
     if (faction !== 'all' && trainer.faction !== faction) return false;
     const haystack = normalizeSearch([trainer.id, trainer.name, battles.factionLabels[trainer.faction],
       trainer.area || enemyLocations(trainer.id),
-      ...trainer.party.flatMap(({species, moves}) => [species, ...moves.map((move) => gameMoveById.get(move)?.name || move)])
+      ...(trainer.party ?? []).flatMap(({species, moves}) => [species, ...moves.map((move) => gameMoveById.get(move)?.name || move)]),
+      ...(trainer.scaling ?? []).flatMap(({ line }) => line.map(({ name }) => name)),
     ].join(' '));
     return haystack.includes(normalizeSearch(query));
   }), [query, faction]);
@@ -229,7 +246,20 @@ function EnemyRoster({ onPokemon }) {
 
 function LeagueRoster({ onPokemon }) {
   return <>
-    <p className="info-note">O torneio tem 16 participantes. Você enfrenta um adversário por fase e disputa a final após três vitórias.</p>
+    <p className="info-note">
+      Na História PUE, quatro vitórias nos grupos classificam para a chave. Oitavas e grupos usam
+      três Pokémon. A partir das quartas, use seis. Depois da final com Kai, as quatro provas liberam Lance.
+    </p>
+    <section className="battle-section">
+      <h2>Inscritos da História PUE · Nv. 60</h2>
+      <BattleGrid records={battles.league.story.entrants} onPokemon={onPokemon} />
+    </section>
+    <section className="battle-section">
+      <h2>Provas e disputa do título · Nv. 60</h2>
+      <BattleGrid records={[...battles.league.story.exams, battles.league.story.champion]} onPokemon={onPokemon} />
+    </section>
+    <details className="battle-section">
+      <summary>Liga do roteiro clássico</summary>
     {battles.league.rounds.map(({ title, level, entrants }) => (
       <section key={title} className="battle-section">
         <h2>{title} · Nv. {level}</h2>
@@ -244,6 +274,7 @@ function LeagueRoster({ onPokemon }) {
       <summary>Elite dos Quatro · equipes registradas no PUE</summary>
       <p className="info-note">Estas equipes estão nos dados de treinadores. As fases do torneio usam as equipes acima.</p>
       <BattleGrid records={battles.league.elite} onPokemon={onPokemon} />
+    </details>
     </details>
   </>;
 }
@@ -271,7 +302,7 @@ export default function LeadersPage({ onPokemon }) {
         <div>
           <div className="eyebrow">CONHEÇA O PRÓXIMO DESAFIO</div>
           <h1>Prepare-se para a batalha.</h1>
-          <p>{trainerTab === 'gyms' ? 'Equipes do jogo, insígnias e o papel de cada líder na história.' : trainerTab === 'enemies' ? 'Batalhas e aparições da Equipe Rocket e da Equipe Galáctica.' : trainerTab === 'elite' ? 'Fases do torneio da Liga Pokémon e equipes da Elite dos Quatro.' : 'Equipes do rival ao longo da jornada.'}</p>
+          <p>{trainerTab === 'gyms' ? 'Equipes do jogo, insígnias e o papel de cada líder na história.' : trainerTab === 'enemies' ? 'Batalhas da história e treinadores das novas áreas.' : trainerTab === 'elite' ? 'Fases do torneio da Liga Pokémon e equipes da Elite dos Quatro.' : 'Equipes do rival ao longo da jornada.'}</p>
         </div>
         <span className="reference-chip">
           <Shield size={14} /> Dados do jogo · PUE
@@ -302,7 +333,7 @@ export default function LeadersPage({ onPokemon }) {
           className={trainerTab === 'enemies' ? 'active' : ''}
           onClick={() => setTrainerTab('enemies')}
         >
-          Rocket / Galáctica <span>{battles.enemies.length}</span>
+          Adversários <span>{battles.enemies.length}</span>
         </button>
         <button
           className={trainerTab === 'rivals' ? 'active' : ''}
@@ -330,8 +361,7 @@ export default function LeadersPage({ onPokemon }) {
         </>
       )}
       <p className="info-note">
-        A demo {demo.version} termina em Vermilion após o desafio de Lia. As equipes da Liga
-        e dos capítulos posteriores estão documentadas nos arquivos do jogo.
+        Equipes e retratos extraídos de {release.title} {release.version}.
       </p>
       <p className="source-note">
         <Info size={14} />

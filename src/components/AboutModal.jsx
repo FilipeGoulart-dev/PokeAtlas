@@ -1,6 +1,6 @@
 import { dexCount } from '../pokedex.js';
 import wikiLocations from '../data/pba-locations.js';
-import demo from '../data/pue-demo.json' with { type: 'json' };
+import release from '../data/pue-release.json' with { type: 'json' };
 import Modal from './Modal.jsx';
 import Pokeball from './Pokeball.jsx';
 import { Shield, ExternalLink } from 'lucide-react';
@@ -35,8 +35,8 @@ export default function AboutModal({ onClose }) {
         <Shield size={21} />
         <p>
           <strong>Cada informação tem sua fonte.</strong>
-          <br />O mapa, os encontros da Pokédex e os catálogos usam os arquivos do PUE Demo
-          {' '}{demo.version}. A Pokédex nacional também inclui espécies de referência. A ausência
+          <br />O mapa, os encontros da Pokédex e os catálogos usam os arquivos de {release.title}
+          {' '}{release.version}. A Pokédex nacional também inclui espécies de referência. A ausência
           de encontro selvagem não exclui obtenção por presente, evolução ou evento.
         </p>
       </div>
@@ -49,7 +49,7 @@ export default function AboutModal({ onClose }) {
             {wikiLocations.coverage.includedSpecies} espécies, incluindo as 151 de Kanto, e{' '}
             {wikiLocations.coverage.includedRecords.toLocaleString('pt-BR')} registros de aparição.
             O arquivo é lido localmente, sem consultas à rede. Nomes, níveis, chances e horários são
-            preservados conforme o Markdown.
+            registrados nas tabelas do jogo.
           </span>
         </li>
         <li>

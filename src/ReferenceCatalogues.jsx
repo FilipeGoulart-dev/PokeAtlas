@@ -31,6 +31,9 @@ import { formatSourceDate } from './locations.js';
 import { learnersOf, levelLabel, referenceGame } from './learnsets.js';
 import { pokemonById } from './pokedex.js';
 import gameCatalogues from './data/pba-game-catalogues.json' with { type: 'json' };
+import pueShops from './data/pue-shops.json' with { type: 'json' };
+import release from './data/pue-release.json' with { type: 'json' };
+import { pueMoveCost } from './pueBattle.js';
 import pueMoveDescriptionsPt from './data/pue-move-descriptions-ptbr.json' with { type: 'json' };
 import gameMoveDescriptionsPt1 from './data/pba-game-move-descriptions-ptbr-1.json' with { type: 'json' };
 import gameMoveDescriptionsPt2 from './data/pba-game-move-descriptions-ptbr-2.json' with { type: 'json' };
@@ -44,6 +47,29 @@ const categories = { Físico: Crosshair, Especial: Sparkles, Status: Shield };
 const gameMoveNames = new Map(movesGuide.entries.map((move) => [normalizeGuideText(move.name), move.portugueseName]));
 const gameItemNames = new Map(itemsGuide.entries.map((item) => [normalizeGuideText(item.name), item.portugueseName]));
 const moveByGameId = new Map(gameCatalogues.moves.map((move) => [move.id, move]));
+const townNames = {
+  cerulean: 'Cerulean', celadon: 'Celadon', cinnabar: 'Cinnabar', fuchsia: 'Fuchsia',
+  galeford: 'New Bark Town', indigo: 'Planalto Índigo', lavender: 'Lavender',
+  pewter: 'Pewter', saffron: 'Saffron', vermilion: 'Vermilion', viridian: 'Viridian',
+};
+const shopDepartments = {
+  items: 'itens', tms: 'TMs', gifts: 'presentes', x_items: 'itens de batalha',
+  vitamins: 'vitaminas', balls: 'Poké Bolas', mart: 'Poké Mart', battle: 'batalha',
+  stones: 'pedras', berries: 'frutas', ingredients: 'ingredientes',
+  trinkets: 'acessórios', cafe: 'café', leste_feira: 'feira leste', oeste_banca: 'banca oeste',
+};
+const namedShops = {
+  floresta_pousada: 'Pousada da floresta', rota4_parada: 'Parada da Rota 4',
+  rota5_laticinio: 'Laticínio da Rota 5', pue_caixeiro_1: 'Caixeiro itinerante 1',
+  pue_caixeiro_2: 'Caixeiro itinerante 2', bike_shop: 'Loja de bicicletas',
+};
+function shopLabel(id) {
+  if (namedShops[id]) return namedShops[id];
+  const [town, ...parts] = id.split('_');
+  const floor = parts[0]?.match(/^(\d+)f$/)?.[1];
+  const area = shopDepartments[parts.slice(floor ? 1 : 0).join('_')];
+  return [townNames[town] ?? town, floor && floor + 'º andar', area].filter(Boolean).join(' · ');
+}
 const manualMoveDescriptionsPt = {
   ...gameMoveDescriptionsPt1,
   ...gameMoveDescriptionsPt2,
@@ -77,7 +103,7 @@ const gameMoves = gameCatalogues.moves.map((move) => ({
   portugueseName: gameMoveNames.get(normalizeGuideText(move.name)) || '',
   category: { physical: 'Físico', special: 'Especial', status: 'Status' }[move.category] || 'Status',
   accuracy: move.accuracy ?? -1,
-  pp: move.uses,
+  ...pueMoveCost(move),
   tm: null,
   gameSource: true,
 }));
@@ -280,7 +306,7 @@ export function MovesPage() {
         <h2>{move.name}</h2><span className="reference-portuguese-name">{portugueseGuideText(move.portugueseName) || 'Tradução não cadastrada'}</span>
         <p className="reference-description">{portugueseGuideText(move.descriptionPt || move.description) || 'Descrição não informada no arquivo.'}</p>
         <div className="move-game-mechanics"><span>Execução: {moveKindNames[move.kind] || 'não informada'}</span>{move.range != null && <span>Alcance: {move.range} m</span>}{move.windup != null && <span>Preparação: {move.windup} s</span>}</div>
-        <dl className="move-attributes"><div><dt>Poder</dt><dd>{move.power === 0 ? '—' : move.power}</dd></div><div><dt>Precisão</dt><dd>{move.accuracy === -1 ? '—' : `${move.accuracy}%`}</dd></div><div><dt>Usos</dt><dd>{move.pp}</dd></div><div><dt>MT / TM</dt><dd>—</dd></div></dl>
+        <dl className="move-attributes"><div><dt>Poder</dt><dd>{move.power === 0 ? '—' : move.power}</dd></div><div><dt>Precisão</dt><dd>{move.accuracy === -1 ? '—' : `${move.accuracy}%`}</dd></div><div><dt>PP base</dt><dd>{move.pp.toLocaleString('pt-BR')}</dd></div><div><dt>Fôlego</dt><dd>{move.stamina}</dd></div></dl>
       </article>;})}</div></section>)}<LoadMore count={limit} total={results.length} onClick={() => setLimit((n) => n + 24)} /></> : <Empty onClear={reset} />}
     <GameSourceNote /></section>;
 }
@@ -350,10 +376,13 @@ function ItemCard({ item, gameSource = false }) {
         <strong><span aria-hidden="true">₽</span> {new Intl.NumberFormat('pt-BR').format(item.price)}</strong>
       </div>
       <details className="item-obtain">
-        <summary><ShoppingBag size={13} />{gameSource ? 'Efeito definido no jogo' : 'Como obter'}</summary>
+        <summary><ShoppingBag size={13} />{gameSource ? 'Efeito e lojas do PUE ' + release.version : 'Como obter'}</summary>
         <p>{gameSource
           ? gameEffectText(item)
           : portugueseGuideText(item.obtain) || 'Obtenção não informada no guia.'}</p>
+        {gameSource && pueShops[item.id]?.length > 0 && (
+          <ul>{pueShops[item.id].map((place) => <li key={place}>{shopLabel(place)}</li>)}</ul>
+        )}
       </details>
     </article>
   );
