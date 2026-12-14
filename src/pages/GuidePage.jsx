@@ -7,6 +7,7 @@ import { pbaLeaders } from '../data/pba-leaders.js';
 import release from '../data/pue-release.json' with { type: 'json' };
 import gymTeams from '../data/pue-gym-teams.json' with { type: 'json' };
 import exploration from '../data/pue-exploration.json' with { type: 'json' };
+import battles from '../data/pue-battle-rosters.json' with { type: 'json' };
 import versusPortraits from '../data/pue-versus-portraits.json' with { type: 'json' };
 import { pad } from '../lib';
 import Pokeball from '../components/Pokeball.jsx';
@@ -23,6 +24,55 @@ import {
   Flag,
   MapPin,
 } from 'lucide-react';
+
+const storyBattles = new Map([
+  ...battles.enemies,
+  ...battles.rivals.story,
+  ...battles.league.story.entrants,
+  ...battles.league.story.exams,
+  battles.league.story.champion,
+].map((trainer) => [trainer.id, trainer]));
+
+function GuideTrainerArt({ portrait, name, sheet, fallback, className, loading }) {
+  const [failedPortrait, setFailedPortrait] = useState(null);
+  if (portrait && portrait !== failedPortrait) {
+    return <img
+      className={className + ' chapter-trainer-portrait'}
+      src={`${BASE}trainers/pue/versus/${portrait}`}
+      alt={`Retrato de confronto de ${name}`}
+      onError={() => setFailedPortrait(portrait)}
+      loading={loading}
+    />;
+  }
+  if (sheet) {
+    return <span
+      className={className + ' chapter-trainer-sheet'}
+      role="img"
+      aria-label={name}
+      style={{ backgroundImage: `url("${BASE}trainers/pue/${sheet}")` }}
+    />;
+  }
+  return fallback ? <img className={className} src={fallback} alt={name} /> : null;
+}
+
+function GuideStepArt({ figures }) {
+  return <div className="chapter-step-art">
+    {figures.map(({ id, name, sprite }) => {
+      const trainer = storyBattles.get(id);
+      const label = name ?? trainer?.name;
+      return <figure key={id ?? label}>
+        <GuideTrainerArt
+          portrait={versusPortraits[id]}
+          name={label}
+          sheet={sprite ?? trainer?.sprite}
+          className="chapter-step-image"
+          loading="lazy"
+        />
+        <figcaption>{label}</figcaption>
+      </figure>;
+    })}
+  </div>;
+}
 
 function ExplorationGuide() {
   const locations = new Map();
@@ -77,10 +127,12 @@ export default function GuidePage({
   const current = chapters[currentIndex];
   const gymLeader = pbaLeaders.find(({ id }) => id === current.gymLeaderId);
   const gym = gymTeams[{ lt_surge: 'surge', giovanni: 'giovanni_gym' }[gymLeader?.id] ?? gymLeader?.id];
+  const battle = storyBattles.get(current.battleTrainerId);
   const portrait = gym?.storyPortrait ?? gymLeader?.pueStoryPortrait ?? versusPortraits[current.battleTrainerId];
-  const portraitName = gym?.storyName || gymLeader?.pueStoryTrainerName || gymLeader?.name || current.trainerName;
-  const trainerSheet = gym?.storySprite ?? gymLeader?.pueStorySprite ?? (current.trainerSheet ? current.trainer + '.png' : null);
-  const [failedPortrait, setFailedPortrait] = useState(null);
+  const portraitName = gym?.storyName ?? gymLeader?.pueStoryTrainerName ?? gymLeader?.name
+    ?? current.trainerName ?? battle?.name ?? current.trainer.replaceAll('_', ' ');
+  const trainerSheet = gym?.storySprite ?? gymLeader?.pueStorySprite ?? battle?.sprite
+    ?? (current.trainerSheet ? current.trainer + '.png' : null);
   const previous = chapters[currentIndex - 1];
   const next = chapters[currentIndex + 1];
   const toggle = (id) =>
@@ -156,27 +208,14 @@ export default function GuidePage({
                 {current.area}
               </p>
             </div>
-            {portrait && portrait !== failedPortrait ? (
-              <img
-                className="chapter-trainer chapter-trainer-portrait"
-                src={`${BASE}trainers/pue/versus/${portrait}`}
-                alt={`Retrato de confronto de ${portraitName}`}
-                onError={() => setFailedPortrait(portrait)}
-              />
-            ) : trainerSheet ? (
-              <span
-                className="chapter-trainer chapter-trainer-sheet"
-                role="img"
-                aria-label={portraitName || current.trainer.replaceAll('_', ' ')}
-                style={{ backgroundImage: `url("${BASE}trainers/pue/${trainerSheet}")` }}
-              />
-            ) : (
-              <img
-                className="chapter-trainer"
-                src={`${BASE}trainers/${current.trainer}.png`}
-                alt={current.trainer.replaceAll('_', ' ')}
-              />
-            )}
+            <GuideTrainerArt
+              key={current.id}
+              portrait={portrait}
+              name={portraitName}
+              sheet={trainerSheet}
+              fallback={`${BASE}trainers/${current.trainer}.png`}
+              className="chapter-trainer"
+            />
             <PokemonSprite
               className="chapter-pokemon"
               id={current.pokemon}
@@ -189,7 +228,10 @@ export default function GuidePage({
               {current.steps.map((s, i) => (
                 <li key={s}>
                   <span>{i + 1}</span>
-                  <p>{s}</p>
+                  <div className="chapter-step">
+                    <p>{s}</p>
+                    {current.stepArt?.[i + 1] && <GuideStepArt figures={current.stepArt[i + 1]} />}
+                  </div>
                 </li>
               ))}
             </ol>

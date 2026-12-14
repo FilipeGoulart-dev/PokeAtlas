@@ -2296,9 +2296,34 @@ option {
   background-size: 300% 400%;
   background-position: 0 0;
 }
-.chapter-trainer.chapter-trainer-portrait {
+.chapter-trainer-portrait {
   image-rendering: auto;
   opacity: 1;
+}
+.chapter-step {
+  min-width: 0;
+}
+.chapter-step-art {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+.chapter-step-art figure {
+  width: 70px;
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.chapter-step-image {
+  display: block;
+  width: 100%;
+  height: 82px;
+  object-fit: contain;
+}
+.chapter-step-image.chapter-trainer-sheet {
+  image-rendering: pixelated;
 }
 .chapter-scene {
   display: flex;

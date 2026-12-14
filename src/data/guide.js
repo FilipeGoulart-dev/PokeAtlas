@@ -200,6 +200,7 @@ export const chapters = [
     tag: 'Abertura e primeiro Pokémon',
     pokemon: 1,
     trainer: 'oak',
+    battleTrainerId: 'lab_story',
     steps: [
       'Na abertura, observe a luz verde sobre Pallet e a visão de um garoto de boné vermelho saindo da cidade. A luz desaparece na direção da floresta antiga.',
       'Converse com o rival recém-chegado de Hoenn. Ele conta que os dois receberão seu primeiro Pokémon no laboratório na manhã seguinte.',
@@ -216,12 +217,14 @@ export const chapters = [
     tag: 'Pokédex e mapa',
     pokemon: 25,
     trainer: 'oak',
+    stepArt: { 6: [{ id: 'pue_rival_route22' }] },
     steps: [
       'Atravesse a Rota 1 e retire a encomenda de Oak no Poké Mart de Viridian. Volte ao laboratório em Pallet.',
       'No laboratório, entregue a encomenda. Oak chama você e o rival para receber a Pokédex e ferramentas para capturar Pokémon selvagens.',
       'Escute o pedido do professor: registrar Pokémon, conquistar insígnias e escrever sua própria história. Red desapareceu sem devolver sua Pokédex; Blue devolveu a dele completa.',
       'Converse com Daisy para receber seu mapa. Ela também conta que seu irmão Blue, líder do ginásio de Viridian, está viajando à procura de Red.',
       'Em Viridian, o relato do morador reforça que o ginásio está fechado porque Blue está ausente.',
+      'Com a Pokédex, siga para oeste de Viridian se quiser enfrentar Kai na Rota 22 antes de continuar a viagem.',
     ],
     tip: 'A encomenda do Poké Mart é o que inicia a entrega da Pokédex por Oak.',
   },
@@ -247,14 +250,14 @@ export const chapters = [
     area: 'Mt. Moon',
     tag: 'Rocket e Galáctica',
     pokemon: 35,
-    trainer: 'rocket_m',
-    trainerName: 'Recruta da Equipe Rocket',
-    battleTrainerId: 'rocket_1',
+    trainer: 'battles/proton_10',
+    battleTrainerId: 'rocket_proton',
     trainerSheet: true,
+    stepArt: { 2: [{ id: 'rocket_1', name: 'Recruta da Equipe Rocket' }] },
     steps: [
       'Entre em Mt. Moon e acompanhe a movimentação ligada à escavação. Uma fala menciona compradores interessados nos Pokémon cor-de-rosa.',
       'Encontre os remanescentes da Equipe Rocket. Eles dizem vender principalmente fósseis, mencionam um chefe nas profundezas e afirmam que o grupo prateado do lado leste não é aliado deles.',
-      'Acompanhe a saída do chefe Rocket: ele diz que um comprador o espera em Cerulean e avisa para não segui-lo.',
+      'Enfrente Proton nas profundezas de Mt. Moon. Ao sair, ele diz que um comprador o espera em Cerulean e avisa para não segui-lo.',
       'Na câmara leste, a Equipe Galáctica fala de uma amostra do núcleo que vibra como a pedra do museu. Segundo eles, algo semelhante caiu ali dez anos antes, na noite em que o campeão passou.',
     ],
     tip: 'Procure a Equipe Galáctica na câmara leste para acompanhar a pista sobre a Pedra da Lua.',
@@ -267,7 +270,12 @@ export const chapters = [
     pokemon: 130,
     trainer: 'misty',
     gymLeaderId: 'misty',
+    stepArt: {
+      1: [{ id: 'pue_rival_cerulean' }],
+      5: [{ id: 'rocket_pocket_boss', sprite: 'battles/proton_10.png' }],
+    },
     steps: [
+      'Enfrente Kai perto da ponte em Cerulean. Depois do duelo, siga em direção ao cabo.',
       'No cabo, encontre Bill e acompanhe a situação do Gyarados. Bill explica que uma coleira criada pela Rocket obriga o Pokémon a obedecer e está falhando; Misty tentou acalmá-lo.',
       'Ouça a pista de Bill sobre Red: a caixa de armazenamento dele não é aberta em um Centro Pokémon há sete anos, mas ainda é acessada de algum lugar bem a oeste.',
       'Depois do incidente no cabo, vença os treinadores do ginásio e desafie Misty: Staryu 19, Quagsire 20 e Starmie 22.',
@@ -287,9 +295,10 @@ export const chapters = [
     trainerName: "Lia",
     trainerSheet: true,
     scenePortrait: { file: 'pue_v1_surge_10.png', name: 'Lt. Surge', location: 'Farol de Vermilion' },
+    stepArt: { 2: [{ id: 'pue_rival_vermilion' }] },
     steps: [
       "Com o bilhete do S.S. Anne, vá à passarela do cais. Encontre o rival e Lia, vença o estivador e embarque.",
-      "No porão, examine a etiqueta do carrinho e inspecione as caixas. Siga a investigação até a prancha de desembarque.",
+      "No porão, examine a etiqueta do carrinho e inspecione as caixas. Siga a investigação até a prancha de desembarque e enfrente Kai no cais.",
       "Depois de desembarcar, procure Lia e Lt. Surge no farol. Acompanhe a conversa com Looker e receba a cópia do registro de Surge e as etiquetas do navio.",
       "Desafie Lia no ginásio. Ela usa Elekid 25, Pikachu 26, Electabuzz 29 e Ampharos 30. Com a Insígnia do Trovão, siga pelo posto leste de Cerulean, pelas Rotas 9 e 10 e pelo Túnel de Pedra."
     ],
@@ -355,10 +364,11 @@ export const chapters = [
     area: "Saffron · Silph Co. · Recepção e 11º andar",
     tag: "O transmissor do leilão",
     pokemon: 53,
-    trainer: "battles/NPC_190_Rocket_Boss_Giovanni",
+    trainer: "battles/giovanni_10",
     trainerName: "Giovanni",
     battleTrainerId: 'pue_giovanni_silph',
     trainerSheet: true,
+    stepArt: { 2: [{ name: 'Ariana', sprite: 'ariana_10.png' }] },
     steps: [
       "Com Saffron aberta, vá à recepção da Silph Co. Apresente o Catálogo do Leilão e aceite o convite para o andar executivo.",
       "Use o elevador para subir ao 11º andar. Acompanhe Ariana demonstrar o transmissor diante dos compradores da Galáctica, da Aqua e da Magma.",
@@ -429,8 +439,15 @@ export const chapters = [
     id: 15, title: 'Da fase de grupos à final com Kai', tag: 'Liga Pokémon',
     area: 'Planalto Índigo · Campos e arena', trainer: 'rival_early',
     battleTrainerId: 'liga-kai', trainerName: 'Kai', pokemon: 277,
+    stepArt: {
+      1: [
+        { id: 'liga-bia' }, { id: 'liga-rui' }, { id: 'liga-iara' }, { id: 'liga-nilo' },
+        { id: 'liga-rael' }, { id: 'liga-marcos' }, { id: 'liga-vitor' }, { id: 'liga-paula' },
+      ],
+      2: [{ id: 'liga-dora' }, { id: 'liga-celso' }],
+    },
     steps: [
-      'Leia a ficha do adversário e escolha três dos Pokémon inscritos para cada luta de grupos. Quatro vitórias classificam e quatro derrotas encerram a campanha.',
+      'Leia a ficha do adversário e escolha três Pokémon para cada luta de grupos. Sem derrotas, a sequência prevista é Bia, Rui, Iara e Nilo. Os oponentes podem variar conforme a campanha. Quatro vitórias classificam e quatro derrotas encerram a campanha.',
       'Enfrente Dora nas oitavas, ainda com três Pokémon, e Celso nas quartas, com a equipe de seis.',
       'Passe pela semifinal contra um dos examinadores e derrote Kai na final da chave.',
     ],
@@ -440,6 +457,9 @@ export const chapters = [
     id: 16, title: 'As quatro assinaturas e Lance', tag: 'Título de Kanto',
     area: 'Planalto Índigo · Examinadores e arena', trainer: 'lance',
     battleTrainerId: 'liga-lance', trainerName: 'Lance', pokemon: 149,
+    stepArt: {
+      1: [{ id: 'liga-lorelei-prova' }, { id: 'liga-bruno-prova' }, { id: 'liga-agatha-prova' }, { id: 'liga-will-prova' }],
+    },
     steps: [
       'Depois da final com Kai, vença as provas de Lorelei, Bruno, Agatha e Will para obter as quatro assinaturas.',
       'Entregue a ficha no portão e desafie Lance pelo título. A equipe dele termina com Dragonite.',
