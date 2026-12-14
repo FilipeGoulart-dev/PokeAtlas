@@ -214,6 +214,7 @@ if (redPage) images['pagina-red'] = redPage;
 portrait('assets/ui/portraits/trainers/pue_v1_surge_10.png');
 portrait('assets/ui/portraits/trainers/rocket_boss.png');
 asset('assets/sprites/pue_v1/dario.png', 'trainers/pue');
+asset('assets/sprites/pue_v1/ariana_10.png', 'trainers/pue');
 for (const name of ['Gligar', 'Swellow', 'Celebi']) {
   asset('assets/pokemon/' + slug(name) + '/icon.png', 'sprites', species[name].dex_no + '.png');
 }

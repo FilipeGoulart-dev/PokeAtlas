@@ -129,3 +129,49 @@ test('PUE 1.0 shows Kai’s final portrait in Rival and restores the Rocket and 
   await expect(page.getByRole('img', { name: 'Saturn', exact: true }))
     .toHaveAttribute('style', /NPC_195_Galactic_Commander_Saturn\.png/);
 });
+
+test('PUE 1.0 illustrates the League rounds and exams in the journey guide', async ({ page }) => {
+  await page.goto('/#guide');
+  await page.getByRole('button', { name: /Da fase de grupos à final com Kai/ }).click();
+  await expect(page.getByRole('img', { name: 'Retrato de confronto de Kai' }))
+    .toHaveAttribute('src', /pue_v1_kai_liga_luta\.png$/);
+  const groups = page.locator('.step-list > li').nth(0);
+  for (const name of ['Iara', 'Rael', 'Marcos', 'Vítor', 'Paula']) {
+    await expect(groups.getByRole('img', { name: `Retrato de confronto de ${name}` })).toBeVisible();
+  }
+  const bracket = page.locator('.step-list > li').nth(1);
+  const dora = bracket.getByRole('img', { name: 'Retrato de confronto de Dora' });
+  await dora.scrollIntoViewIfNeeded();
+  await expect.poll(() => dora.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(bracket.getByRole('img', { name: 'Celso', exact: true }))
+    .toHaveAttribute('style', /NPC_109\.png/);
+
+  await page.getByRole('button', { name: /As quatro assinaturas e Lance/ }).click();
+  for (const name of ['Lorelei', 'Bruno', 'Agatha', 'Will', 'Lance']) {
+    await expect(page.getByRole('img', { name: `Retrato de confronto de ${name}` })).toBeVisible();
+  }
+});
+
+test('PUE 1.0 uses the Rocket and Kai art for their own guide encounters', async ({ page }) => {
+  await page.route('**/pue_v1_giovanni_10_luta.png', (route) => route.abort());
+  await page.goto('/#guide');
+  const chapter = page.locator('.chapter-content');
+  await expect(chapter.getByRole('img', { name: 'Retrato de confronto de Kai' }))
+    .toHaveAttribute('src', /pue_v1_kai_luta\.png$/);
+
+  await page.getByRole('button', { name: /Escavação em Mt. Moon/ }).click();
+  await expect(chapter.getByRole('img', { name: 'Retrato de confronto de Proton' }))
+    .toHaveAttribute('src', /pue_v1_proton_10_luta\.png$/);
+  await expect(chapter.getByRole('img', { name: 'Retrato de confronto de Recruta da Equipe Rocket' })).toBeVisible();
+
+  await page.getByRole('button', { name: /O Gyarados do cabo/ }).click();
+  await expect(chapter.getByRole('img', { name: 'Retrato de confronto de Kai' })).toBeVisible();
+  await expect(chapter.getByRole('img', { name: 'Retrato de confronto de Proton' }))
+    .toHaveAttribute('src', /\/proton\.png$/);
+
+  await page.getByRole('button', { name: /O leilão e Giovanni/ }).click();
+  await expect(chapter.getByRole('img', { name: 'Giovanni', exact: true }))
+    .toHaveAttribute('style', /giovanni_10\.png/);
+  await expect(chapter.getByRole('img', { name: 'Ariana', exact: true }))
+    .toHaveAttribute('style', /ariana_10\.png/);
+});
