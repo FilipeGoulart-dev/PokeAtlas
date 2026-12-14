@@ -51,6 +51,9 @@ function asset(path, folder, name = basename(path)) {
 function portrait(path) {
   return path && asset(path, 'trainers/pue/versus');
 }
+function namedPortraitPath(entry) {
+  return entry?.path ?? (entry?.file && 'assets/ui/portraits/trainers/' + entry.file + '.png');
+}
 function refreshBattle(record) {
   const entry = trainers[record.id];
   if (!entry) return record;
@@ -117,7 +120,7 @@ const gyms = Object.fromEntries(
     const path =
       id === 'giovanni_gym'
         ? 'res://assets/ui/portraits/trainers/pue_v1_blue_10_luta.png'
-        : portraits[id]?.path;
+        : namedPortraitPath(portraits[id]);
     const storySheet = id === 'misty' ? 'pue_v1/misty_10.png' : variant?.sprite;
     const fallback = storySheet && asset('assets/sprites/' + storySheet, 'trainers/pue');
     return [
@@ -132,28 +135,35 @@ const gyms = Object.fromEntries(
     ];
   }),
 );
+const leagueVersus = readFileSync(join(root, 'arena_advanced/trecho8b.gd'), 'utf8');
+// These Godot constants are JSON literals and govern the League's versus screen.
+const classPortraitLiteral = leagueVersus.match(/const RETRATOS\s*:?=\s*(\{[^}]*\})/);
+const spriteOnlyLiteral = leagueVersus.match(/const SEM_RETRATO\s*:?=\s*(\[[^\]]*\])/);
+if (!classPortraitLiteral || !spriteOnlyLiteral) {
+  throw new Error('As tabelas de retratos da Liga não foram encontradas em trecho8b.gd.');
+}
+const classPortraits = JSON.parse(classPortraitLiteral[1]);
+const spriteOnlyEntrants = new Set(JSON.parse(spriteOnlyLiteral[1]));
 const leaguePortraits = {
-  kai: 'pue_v1_kai_liga_luta.png',
+  ...Object.fromEntries(Object.entries(classPortraits)
+    .filter(([id]) => !spriteOnlyEntrants.has(id))
+    .map(([id, file]) => [id, file + '.png'])),
+  kai: existsSync(join(root, 'assets/ui/portraits/trainers/pue_v1_kai_liga_luta.png'))
+    ? 'pue_v1_kai_liga_luta.png'
+    : basename(namedPortraitPath(portraits.pue_rival_route22) ?? ''),
   lorelei: 'pue_v1_lorelei_10_luta.png',
   bruno: 'pue_v1_bruno_10_luta.png',
   agatha: 'pue_v1_agatha_10_luta.png',
   will: 'pue_v1_will_10_luta.png',
   lance: 'pue_v1_lance_10_luta.png',
-  bia: 'picnicker_1.png',
-  rui: 'fisherman_1.png',
-  nilo: 'hiker_2.png',
-  caio: 'bug_catcher_2.png',
-  tais: 'swimmer_f_1.png',
-  beto: 'super_nerd_1.png',
-  nanda: 'lass_2.png',
-  duda: 'camper_1.png',
 };
-const leagueRecord = (id, entry, rows = entry.luta) => {
-  const key = 'liga-' + id;
+const leagueRecord = (id, entry, rows = entry.luta, suffix = '') => {
+  const key = 'liga-' + id + suffix;
   const image =
     leaguePortraits[id] && portrait('assets/ui/portraits/trainers/' + leaguePortraits[id]);
   const sheet = entry.folha && asset('assets/sprites/' + entry.folha, 'trainers/pue/battles');
   if (image) images[key] = image;
+  else delete images[key];
   return {
     id: key,
     name: entry.nome,
@@ -173,25 +183,30 @@ rosters.league.story = {
     }),
   })),
   exams: Object.entries(league.provas).map(([id, rows]) =>
-    leagueRecord(id + '-prova', league.inscritos[id], rows),
+    leagueRecord(id, league.inscritos[id], rows, '-prova'),
   ),
   champion: leagueRecord('lance', league.campeao),
 };
 for (const [id, value] of Object.entries(portraits)) {
-  const file = portrait(value.path);
+  const file = portrait(namedPortraitPath(value));
   if (file) images[id] = file;
 }
+const rocketStorySheets = {
+  rocket_proton: 'pue_v1/proton_10.png',
+  pue_giovanni_silph: trainers.pue_giovanni_silph?.sprite,
+};
 for (const records of [rosters.enemies, ...Object.values(rosters.rivals)]) {
   for (const value of records) {
+    const storySheet = rocketStorySheets[value.id];
+    if (storySheet) {
+      const file = asset('assets/sprites/' + storySheet, 'trainers/pue/battles');
+      if (file) value.sprite = 'battles/' + file;
+    }
     if (!value.sprite && trainers[value.id]?.sprite) {
       const file = asset('assets/sprites/' + trainers[value.id].sprite, 'trainers/pue/battles');
       if (file) value.sprite = 'battles/' + file;
     }
   }
-}
-for (const id of Object.keys(league.provas)) {
-  const key = 'liga-' + id;
-  if (images[key]) images[key + '-prova'] = images[key];
 }
 if (gyms.giovanni_gym.storyPortrait) images.giovanni_gym = gyms.giovanni_gym.storyPortrait;
 const redPage = portrait('assets/ui/portraits/trainers/pue_v1_pagina_red_imagem.png');

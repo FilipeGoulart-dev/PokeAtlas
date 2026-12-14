@@ -286,6 +286,10 @@ function LeagueRoster({ onPokemon }) {
 
 function RivalRoster({ onPokemon }) {
   const [mode, setMode] = useState('story');
+  const final = battles.league.story.entrants.find(({ id }) => id === 'liga-kai');
+  const records = mode === 'story' && final
+    ? [...battles.rivals.story, { ...final, area: 'Final da Liga Pokémon · Planalto Índigo' }]
+    : battles.rivals[mode];
   return <>
     <div className="leader-mode-control">
       <div><strong>Encontros com o rival</strong><small>O nome do rival pode ser escolhido no jogo.</small></div>
@@ -294,7 +298,7 @@ function RivalRoster({ onPokemon }) {
         <button aria-pressed={mode === 'original'} className={mode === 'original' ? 'active' : ''} onClick={() => setMode('original')}>Roteiro original</button>
       </div>
     </div>
-    <BattleGrid records={battles.rivals[mode]} onPokemon={onPokemon} />
+    <BattleGrid records={records} onPokemon={onPokemon} />
   </>;
 }
 
