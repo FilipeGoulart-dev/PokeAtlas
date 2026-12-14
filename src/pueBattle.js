@@ -144,12 +144,16 @@ export function estimatePueHitChance({ attacker, defender, move, sandstorm = fal
   };
 }
 
-export function pueBattleMoves(species, level) {
+export function pueBattleMoves(species, level, { includeStatus = false } = {}) {
   const levelMoves = species.learnset.filter(([at]) => at <= level).map(([, id]) => id);
   const available = levelMoves.length ? levelMoves : species.defaults;
   return [...new Set([...available, ...species.extraMoves])]
     .map((id) => movesById.get(id))
-    .filter((move) => move.power > 0 && ['physical', 'special'].includes(move.category))
+    .filter((move) =>
+      move.category === 'status'
+        ? includeStatus
+        : move.power > 0 && ['physical', 'special'].includes(move.category),
+    )
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -257,6 +261,85 @@ const prepareByKind = {
 const meleeCooldownKinds = ['dash', 'arc', 'multi_arc', 'whip'];
 const formulaCooldownKinds = [...meleeCooldownKinds, 'stream', 'aoe_self', 'aoe_target', 'zone'];
 const snapHalfSecond = (seconds) => Math.round(seconds * 2) / 2;
+const usesMoveCostFormula = ({ kind, power }) =>
+  ['dash', 'arc', 'multi_arc'].includes(kind) || (power > 0 && formulaCooldownKinds.includes(kind));
+const recoveryFactor = (side) => (side.status === 'paralysis' ? 0.8 : 1);
+const fatigueAnchors = [
+  [5, 20],
+  [10, 17],
+  [40, 10],
+];
+
+// Dex._pp_cost_base rounds before applying the shared PP_COST_MULT.
+function baseMovePpCost(move) {
+  let cost = move.pp_cost;
+  if (cost === undefined) {
+    if (usesMoveCostFormula(move)) {
+      const power = Math.max(move.cost_power ?? move.power, 1);
+      const speed = move.speed ?? 10;
+      const accuracy = Math.max(move.accuracy ?? 100, 1);
+      cost = 4 * (power / 35) * (speed / 10) ** 1.5 * (95 / accuracy) ** 0.5;
+    } else if (move.uses !== undefined) {
+      cost = 100 / Math.max(1, move.uses);
+    } else if (move.category === 'status') {
+      cost = 3;
+    } else {
+      cost = Math.min(12, Math.ceil((move.power * Math.max(1, move.count ?? 1)) / 20));
+    }
+  }
+  return Math.max(1, Math.round(cost));
+}
+
+function moveFatigue(move) {
+  if (move.fatigue !== undefined) return Math.floor(move.fatigue);
+  if (move.uses === undefined) return baseMovePpCost(move) * 10;
+  const uses = Math.max(1, move.uses);
+  if (uses <= fatigueAnchors[0][0]) return fatigueAnchors[0][1];
+  for (let i = 1; i < fatigueAnchors.length; i++) {
+    const [lowUses, lowCost] = fatigueAnchors[i - 1];
+    const [highUses, highCost] = fatigueAnchors[i];
+    if (uses <= highUses) {
+      const ratio = (Math.log(uses) - Math.log(lowUses)) / (Math.log(highUses) - Math.log(lowUses));
+      return Math.floor(lowCost + (highCost - lowCost) * ratio);
+    }
+  }
+  return fatigueAnchors.at(-1)[1];
+}
+
+export function puePpCapacity(side) {
+  return ((side.species.pp ?? 100) * (5 + (side.ppUps ?? 0))) / 5;
+}
+
+// Moves.use spends the two resources up front. Combatant regenerates stamina
+// against the shrinking PP pool; spending all PP does not create passive PP recovery.
+export function estimatePueMoveResources({ attacker, defender, move }) {
+  const mv = resolveMoveForUse(move, attacker);
+  const hasPressure = defender.ability === 'pressure';
+  const pp = baseMovePpCost(mv) * 0.5 * (hasPressure ? 1.5 : 1);
+  const stamina = moveFatigue(mv);
+  const maxPp = puePpCapacity(attacker);
+  const currentPp = Math.max(0, Math.min(maxPp, attacker.currentPp ?? maxPp));
+  const currentStamina = Math.max(0, Math.min(currentPp, attacker.currentStamina ?? currentPp));
+  const canPay = currentPp >= pp;
+  const ppAfter = canPay ? currentPp - pp : currentPp;
+  const exhausted = canPay && currentStamina < stamina;
+  const staminaAfter = canPay
+    ? Math.max(0, Math.min(currentStamina - stamina, ppAfter))
+    : currentStamina;
+  const regenPerSecond = ppAfter * 0.1 * recoveryFactor(attacker);
+  return {
+    pp,
+    stamina,
+    hasPressure,
+    maxPp,
+    ppAfter,
+    staminaAfter,
+    canPay,
+    exhausted,
+    regenPerSecond,
+    recoverySeconds: regenPerSecond > 0 ? (ppAfter - staminaAfter) / regenPerSecond : 0,
+  };
+}
 
 // Dex.cooldown for the simulator's damaging moves, before the launch accuracy adjustment.
 function baseMoveCooldown(move) {
@@ -272,7 +355,7 @@ function baseMoveCooldown(move) {
     return Math.max(snapHalfSecond(Math.max(projectile, 1.5)), min);
   }
   let seconds;
-  if (formulaCooldownKinds.includes(kind)) {
+  if (usesMoveCostFormula(move)) {
     const melee = meleeCooldownKinds.includes(kind);
     const reach = Math.max(move.range ?? move.radius ?? 4, 0.1);
     const weightedPower = Math.max(move.cost_power ?? power, 1);
@@ -287,12 +370,7 @@ function baseMoveCooldown(move) {
   } else if (cooldown !== undefined) {
     seconds = Math.max(cooldown, 1.6);
   } else {
-    const basePp =
-      move.pp_cost ??
-      (move.uses
-        ? 100 / move.uses
-        : Math.max(1, Math.min(12, Math.ceil((power * Math.max(1, move.count ?? 1)) / 20))));
-    const weight = move.fatigue ?? Math.max(Math.round(basePp), 1) * 5;
+    const weight = move.fatigue ?? baseMovePpCost(move) * 5;
     seconds = Math.max(1.6, ((windup ?? 0) + (move.duration ?? 0) + weight / 40) * 2.5);
   }
   if (cooldown === undefined) {
@@ -321,7 +399,7 @@ export function estimatePueMoveTiming({ attacker, defender, move, sun = false, r
   const speedBonus = 0.15 * advantage ** 2 * (3 - 2 * advantage);
   const paralyzed = attacker.status === 'paralysis';
   const prepareSpeed = (1 + speedBonus) * (paralyzed ? 0.6 : 1);
-  const cooldownFactor = (attacker.item === 'quick_claw' ? 0.8 : 1) / (paralyzed ? 0.8 : 1);
+  const cooldownFactor = (attacker.item === 'quick_claw' ? 0.8 : 1) / recoveryFactor(attacker);
   const precision = mv.acc_base ?? mv.accuracy;
   const scaledPrecision =
     (precision ?? 0) * accuracyFactor(attacker) * (attacker.ability === 'compound_eyes' ? 1.3 : 1);

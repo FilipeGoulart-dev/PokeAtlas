@@ -171,7 +171,7 @@ for (const [name, data] of Object.entries(gameSpecies)) {
   const id = nationalId.get(normalize(name));
   if (!data.dex_no || !data.base || !data.types?.length) continue;
   const entry = {
-    name, types: data.types, base: data.base, abilities: data.abilities ?? [],
+    name, types: data.types, base: data.base, pp: data.pp ?? 100, abilities: data.abilities ?? [],
     learnset: (data.learnset ?? []).filter(([, move]) => moveIds.has(move)),
     defaults: (data.moves ?? []).filter((move) => moveIds.has(move)),
     extraMoves: [...new Set([

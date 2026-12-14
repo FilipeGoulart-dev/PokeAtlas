@@ -4,6 +4,7 @@ import catalogue from '../src/data/pba-game-catalogues.json' with { type: 'json'
 import {
   estimatePueDamage,
   estimatePueHitChance,
+  estimatePueMoveResources,
   estimatePueMoveTiming,
   pueBattle,
   pueBattleMoves,
@@ -15,6 +16,55 @@ const side = (id, overrides) => ({ species: pueBattle.species[id], level: 50, ..
 const calc = (attacker, defender, moveId, options) =>
   estimatePueDamage({ attacker, defender, move: findMove(moveId), ...options });
 const range = ({ min, max }) => [min, max];
+const resources = (moveId, attacker = side(6), defender = side(9)) =>
+  estimatePueMoveResources({ attacker, defender, move: findMove(moveId) });
+
+test('calculates the PUE PP and stamina costs, including move overrides and status moves', () => {
+  const flamethrower = resources('flamethrower');
+  assert.equal(flamethrower.maxPp, 125);
+  assert.deepEqual([flamethrower.pp, flamethrower.stamina], [5, 14]);
+  const cost = (id) => {
+    const { pp, stamina } = resources(id);
+    return [pp, stamina];
+  };
+  assert.deepEqual(cost('tackle'), [2, 10]);
+  assert.deepEqual(cost('dragon_breath'), [2.5, 13]);
+  assert.deepEqual(cost('hyper_beam'), [8.5, 100]);
+  assert.deepEqual(cost('protect'), [5, 17]);
+  assert.deepEqual(cost('fury_swipes'), [3, 14]);
+  assert.deepEqual(
+    pueBattleMoves(pueBattle.species[789], 50, { includeStatus: true }).map(({ id }) => id),
+    ['splash', 'teleport'],
+  );
+});
+
+test('deducts from shared PP, caps stamina regeneration and keeps Pressure separate from stamina', () => {
+  const exhausted = resources(
+    'flamethrower',
+    side(6, { currentPp: 60, currentStamina: 10, ppUps: 3, status: 'paralysis' }),
+    side(150, { ability: 'pressure' }),
+  );
+  assert.equal(exhausted.maxPp, 200);
+  assert.equal(exhausted.pp, 7.5);
+  assert.equal(exhausted.stamina, 14);
+  assert.equal(exhausted.ppAfter, 52.5);
+  assert.equal(exhausted.exhausted, true);
+  assert.equal(exhausted.staminaAfter, 0);
+  assert.equal(exhausted.regenPerSecond, 4.2);
+  assert.equal(exhausted.recoverySeconds, 12.5);
+  const noPp = resources('flamethrower', side(6, { currentPp: 4, currentStamina: 8 }));
+  assert.equal(noPp.canPay, false);
+  assert.equal(noPp.ppAfter, 4);
+  assert.equal(noPp.staminaAfter, 4);
+  const empty = resources('flamethrower', side(6, { currentPp: 5 }));
+  assert.equal(empty.canPay, true);
+  assert.equal(empty.ppAfter, 0);
+  assert.equal(empty.regenPerSecond, 0);
+  assert.equal(
+    resources('flamethrower', side(6, { currentPp: 50, currentStamina: 14 })).exhausted,
+    false,
+  );
+});
 const timing = (moveId, attacker = side(6), defender = side(6), options) =>
   estimatePueMoveTiming({ attacker, defender, move: findMove(moveId), ...options });
 const roundSeconds = (n) => Math.round(n * 1000) / 1000;
