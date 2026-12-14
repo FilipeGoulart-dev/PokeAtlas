@@ -286,6 +286,7 @@ export const chapters = [
     gymLeaderId: 'lt_surge',
     trainerName: "Lia",
     trainerSheet: true,
+    scenePortrait: { file: 'pue_v1_surge_10.png', name: 'Lt. Surge', location: 'Farol de Vermilion' },
     steps: [
       "Com o bilhete do S.S. Anne, vá à passarela do cais. Encontre o rival e Lia, vença o estivador e embarque.",
       "No porão, examine a etiqueta do carrinho e inspecione as caixas. Siga a investigação até a prancha de desembarque.",
@@ -372,7 +373,7 @@ export const chapters = [
     area: "Silph Co. · Terraço",
     tag: "Articuno, Zapdos e Moltres",
     pokemon: 144,
-    trainer: "sabrina",
+    trainer: "sabrina_10",
     trainerName: "Sabrina",
     trainerSheet: true,
     steps: [

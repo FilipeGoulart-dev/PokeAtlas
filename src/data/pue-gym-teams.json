@@ -132,7 +132,7 @@
     ],
     "storyName": "Misty",
     "storyPortrait": "pue_v1_misty_10_luta.png",
-    "storySprite": null
+    "storySprite": "misty_10.png"
   },
   "surge": {
     "party": [

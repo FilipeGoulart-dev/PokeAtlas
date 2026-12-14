@@ -2300,6 +2300,18 @@ option {
   image-rendering: auto;
   opacity: 1;
 }
+.chapter-scene {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  color: var(--text);
+}
+.chapter-scene img {
+  width: 80px;
+  height: 100px;
+  object-fit: contain;
+}
 .chapter-pokemon {
   position: absolute;
   right: 90px;

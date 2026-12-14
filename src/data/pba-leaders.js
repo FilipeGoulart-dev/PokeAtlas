@@ -69,9 +69,8 @@ export const pbaLeaders = [
     level: '42–47', team: [[126, 42], [78, 42], [59, 47]],
     pueStoryTeam: [[219, 41], [38, 42], [126, 43], [59, 45]],
     pueStoryTrainerName: 'Nádia',
-    pueStorySprite: 'blaine.png',
+    pueStorySprite: 'nadia.png',
     portrait: 'blaine.png',
-    pueStorySpriteNote: 'O arquivo do jogo aponta para um sprite de Nádia que não veio na extração; exibindo o sprite de Blaine disponível como referência.',
     story: 'Depois da batalha, Blaine revela que a Equipe Rocket quer usar os três pássaros lendários como armas e parte para procurar Mewtwo, nascido na ilha.',
     pueStoryStory: 'No ramo PUE História, a líder de Cinnabar é Nádia. Seu diálogo menciona um calibrador recuperado pela brigada e orienta consultar a sala de fósseis do laboratório.',
     tip: 'A equipe do ginásio é do tipo Fogo; ataques de Água, Terra ou Pedra são boas opções.',
@@ -79,6 +78,7 @@ export const pbaLeaders = [
   {
     id: 'giovanni', name: 'Giovanni', city: 'Cidade de Viridian', type: 'Ground', badge: 'Terra',
     level: '42–50', team: [[111, 45], [51, 42], [31, 44], [34, 45], [112, 50]],
+    portrait: 'rocket_boss.png',
     story: 'No clímax da Silph Co., Giovanni usa as insígnias dos líderes em um plano envolvendo os três pássaros lendários. Depois, desafia o jogador no Ginásio de Viridian.',
     tip: 'Equipe registrada: Rhyhorn, Dugtrio, Nidoqueen, Nidoking e Rhydon. Ao perder, Giovanni declara o fim da Equipe Rocket.',
   },
