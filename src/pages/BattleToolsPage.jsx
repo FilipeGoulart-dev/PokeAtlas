@@ -179,7 +179,7 @@ export default function BattleToolsPage() {
           <p>Calcule vantagens de tipo, compare Pokémon e estime o dano antes de atacar.</p>
         </div>
         <span className="reference-chip">
-          <Calculator size={14} /> Dano da demo PUE {pueBattle.version}
+          <Calculator size={14} /> Dano do PUE {pueBattle.version}
         </span>
       </div>
       <div className="team-tabs" role="tablist" aria-label="Ferramentas">
@@ -204,7 +204,7 @@ export default function BattleToolsPage() {
       {tab === 'types' && (
         <p className="source-note">
           <Info size={14} />
-          Tabela de referência FR/LG + Fada. O simulador de dano usa a tabela da demo PUE.
+          Tabela de referência FR/LG + Fada. O simulador de dano usa a tabela do PUE.
         </p>
       )}
     </section>

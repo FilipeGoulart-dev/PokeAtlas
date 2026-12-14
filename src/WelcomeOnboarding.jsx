@@ -49,7 +49,7 @@ const GUIDE_FEATURES = [
     id: 'map',
     title: 'Mapa Interativo em 2D e 3D',
     description:
-      'Consulte os encontros dos jogos oficiais por Pokémon e região ou veja o mapa de Kanto com os dados separados de Battle Advanced e Coop.',
+      'Consulte os encontros de Project Ultimate Evolved no mapa e filtre as áreas por Pokémon e horário.',
     cta: 'Abrir o mapa de encontros',
     Icon: Map,
   },
@@ -173,7 +173,7 @@ export default function WelcomeOnboarding({
                 <h1 id={`${uid}-welcome-heading`}>Boas-vindas ao PokéAtlas!</h1>
                 <p className="onboarding-lead">
                   Este é o seu atlas interativo para explorar cada cidade, rota, captura, ginásio e
-                  cruzamento de Pokémon Battle Advanced. Antes de começar, personalize seu nome e
+                  cruzamento de Project Ultimate Evolved. Antes de começar, personalize seu nome e
                   escolha o avatar que acompanhará a sua jornada.
                 </p>
               </div>

@@ -99,15 +99,43 @@ const missableKinds = new Set([
   'orbs',
 ]);
 const missableStreams = new Set(['heat_wave', 'dragon_breath', 'twister']);
+const soundMoves = new Set([
+  'snore',
+  'uproar',
+  'hyper_voice',
+  'bug_buzz',
+  'snarl',
+  'round',
+  'echoed_voice',
+  'disarming_voice',
+  'alluring_voice',
+  'relic_song',
+  'sparkling_aria',
+  'clanging_scales',
+  'clangorous_soul',
+  'overdrive',
+  'torch_song',
+]);
+const hasCloudNine = (attacker, defender) =>
+  attacker.ability === 'cloud_nine' || defender.ability === 'cloud_nine';
 
 // Moves._execute and Moves.hit in a one-on-one battle. Geometry and active dodges
 // are resolved in real time, so this measures the rolls up to the first contact.
-export function estimatePueHitChance({ attacker, defender, move, sandstorm = false }) {
+export function estimatePueHitChance({
+  attacker,
+  defender,
+  move,
+  sandstorm = false,
+  rain = false,
+}) {
   const manualAim = attacker.aim === 'manual';
   const locked = attacker.aim === 'lock-on' && !move.skill_shot;
   const identified = defender.foresight;
   const missable = !move.counter && missableKinds.has(move.kind);
   const arenaCloud = move.kind === 'aoe_self' && move.arena;
+  const noGuard = attacker.ability === 'no_guard' || defender.ability === 'no_guard';
+  const skipsTargetRoll =
+    noGuard || (move.id === 'thunder' && rain && !hasCloudNine(attacker, defender));
   const evasionStage = identified ? 0 : (defender.evasionStage ?? 0);
   const levelDiff = (attacker.level ?? 50) - (defender.level ?? 50);
   if (move.ohko && levelDiff < 0) return { chance: 0, tooLowLevel: true };
@@ -116,7 +144,11 @@ export function estimatePueHitChance({ attacker, defender, move, sandstorm = fal
   const usesAccuracy =
     baseAccuracy > 0 &&
     (arenaCloud ||
-      (!manualAim && !locked && !move.spore_bomb && (missable || missableStreams.has(move.id))));
+      (!skipsTargetRoll &&
+        !manualAim &&
+        !locked &&
+        !move.spore_bomb &&
+        (missable || missableStreams.has(move.id))));
   // Smog rolls per target in _arena_cloud, without the Compound Eyes multiplier.
   const ability = !arenaCloud && attacker.ability === 'compound_eyes' ? 1.3 : 1;
   const cast = usesAccuracy
@@ -128,7 +160,8 @@ export function estimatePueHitChance({ attacker, defender, move, sandstorm = fal
       )
     : 1;
   const decoys = !manualAim && !identified && missable ? (defender.decoys ?? 0) : 0;
-  const bypassEvasion = locked || identified || ['vital_throw', 'future_sight'].includes(move.id);
+  const bypassEvasion =
+    noGuard || locked || identified || ['vital_throw', 'future_sight'].includes(move.id);
   const minimize = !bypassEvasion && defender.minimized ? 0.3 : 0;
   const sandVeil =
     !bypassEvasion && sandstorm && defender.ability === 'sand_veil' && baseAccuracy > 0 ? 0.2 : 0;
@@ -230,6 +263,7 @@ function resolveMove(move, user, target) {
   if (move.rage_fist) power = Math.min(200, power + 15 * (user.hitsTaken ?? 0));
   if (id === 'fury_cutter') power *= 2 ** (user.furyStreak ?? 0);
   if (id === 'revenge' && user.revenge) power *= 2;
+  if (move.sucker_punch && !target.attacking) power = Math.floor(power * 0.55);
   if (move.spit_up) power *= user.stockpile ?? 0;
   if (id === 'flail' || id === 'reversal') {
     const fraction = hitFloor((user.hp * 48) / user.stats.hp);
@@ -310,13 +344,18 @@ export function puePpCapacity(side) {
   return ((side.species.pp ?? 100) * (5 + (side.ppUps ?? 0))) / 5;
 }
 
+export function pueMoveCost(move) {
+  return { pp: baseMovePpCost(move) * 0.5, stamina: moveFatigue(move) };
+}
+
 // Moves.use spends the two resources up front. Combatant regenerates stamina
 // against the shrinking PP pool; spending all PP does not create passive PP recovery.
 export function estimatePueMoveResources({ attacker, defender, move }) {
   const mv = resolveMoveForUse(move, attacker);
   const hasPressure = defender.ability === 'pressure';
-  const pp = baseMovePpCost(mv) * 0.5 * (hasPressure ? 1.5 : 1);
-  const stamina = moveFatigue(mv);
+  const cost = pueMoveCost(mv);
+  const pp = cost.pp * (hasPressure ? 1.5 : 1);
+  const { stamina } = cost;
   const maxPp = puePpCapacity(attacker);
   const currentPp = Math.max(0, Math.min(maxPp, attacker.currentPp ?? maxPp));
   const currentStamina = Math.max(0, Math.min(currentPp, attacker.currentStamina ?? currentPp));
@@ -465,11 +504,23 @@ export function estimatePueDamage({
   const mv = resolveMove(move, user, target);
   const { id, type, category } = mv;
   const isPhysical = category === 'physical';
-  const defendingTypes =
-    target.foresight && ['normal', 'fighting'].includes(type)
-      ? target.species.types.filter((t) => t !== 'ghost')
-      : target.species.types;
-  const effectiveness = pueEffectiveness(type, defendingTypes);
+  const moldBreaker = user.ability === 'mold_breaker';
+  const defendingTypes = target.species.types.filter(
+    (t) =>
+      !(target.foresight && ['normal', 'fighting'].includes(type) && t === 'ghost') &&
+      !(target.grounded && type === 'ground' && t === 'flying'),
+  );
+  let effectiveness = pueEffectiveness(type, defendingTypes);
+  if (id === 'thousand_arrows' && defendingTypes.includes('flying')) effectiveness = 1;
+  if (id === 'flying_press') effectiveness *= pueEffectiveness('flying', defendingTypes);
+  if (id === 'freeze_dry' && defendingTypes.includes('water')) {
+    effectiveness =
+      2 *
+      pueEffectiveness(
+        type,
+        defendingTypes.filter((t) => t !== 'water'),
+      );
+  }
   const stab = user.species.types.includes(type) ? (user.ability === 'adaptability' ? 2 : 1.5) : 1;
   const { hp } = target;
   const baseResult = { hp, maxHp: target.stats.hp, type, category, effectiveness, stab };
@@ -496,15 +547,25 @@ export function estimatePueDamage({
     return noDamage('O alvo precisa estar segurando um item.');
   if (mv.asleep_only && user.status !== 'sleep')
     return noDamage('O atacante precisa estar dormindo.');
-  if (mv.ohko && (target.ability === 'sturdy' || target.level > user.level)) {
-    return noDamage(
-      target.ability === 'sturdy' ? 'Sturdy bloqueia o golpe.' : 'O alvo está em um nível maior.',
-    );
+  if (
+    (mv.self_destruct || id === 'mind_blown') &&
+    !moldBreaker &&
+    (user.ability === 'damp' || target.ability === 'damp')
+  )
+    return noDamage('Damp impede este golpe.');
+  if (id === 'sheer_cold' && defendingTypes.includes('ice'))
+    return noDamage('O tipo Gelo bloqueia Sheer Cold.');
+  const sturdyBlocks = !moldBreaker && target.ability === 'sturdy';
+  if (mv.ohko && (sturdyBlocks || target.level > user.level)) {
+    return noDamage(sturdyBlocks ? 'Sturdy bloqueia o golpe.' : 'O alvo está em um nível maior.');
   }
   if (effectiveness === 0) return noDamage('Imunidade de tipo.');
+  const arrowsBypass = id === 'thousand_arrows' && target.ability !== 'earth_eater';
+  const levitateGrounded = target.grounded && target.ability === 'levitate';
+  const balloon = type === 'ground' && target.item === 'air_balloon';
   if (
-    type === absorbTypes[target.ability] ||
-    (type === 'ground' && target.item === 'air_balloon')
+    !arrowsBypass &&
+    (balloon || (!moldBreaker && !levitateGrounded && type === absorbTypes[target.ability]))
   ) {
     return noDamage(
       target.item === 'air_balloon' && type === 'ground'
@@ -512,15 +573,16 @@ export function estimatePueDamage({
         : (data.abilities[target.ability] ?? target.ability) + ' bloqueia o dano.',
     );
   }
-  if (target.ability === 'soundproof' && ['snore', 'uproar'].includes(id)) {
+  if (!moldBreaker && target.ability === 'soundproof' && soundMoves.has(id)) {
     return noDamage('Soundproof bloqueia o golpe.');
   }
-  if (target.ability === 'wonder_guard' && effectiveness < 1.5)
+  if (!moldBreaker && id !== 'struggle' && target.ability === 'wonder_guard' && effectiveness < 1.5)
     return noDamage('Wonder Guard bloqueia o golpe.');
   if (mv.power <= 0) return noDamage('O golpe precisa de uma carga de Stockpile.');
 
   let fixed;
   if (id === 'dragon_rage') fixed = 40;
+  if (id === 'sonic_boom') fixed = 20;
   if (['seismic_toss', 'night_shade'].includes(id)) fixed = user.level;
   if (id === 'super_fang' || mv.half_hp) fixed = Math.max(1, Math.trunc(hp / 2));
   if (mv.ohko) fixed = hp;
@@ -530,7 +592,8 @@ export function estimatePueDamage({
   }
 
   const critChance =
-    fixed !== undefined || ['shell_armor', 'battle_armor'].includes(target.ability)
+    fixed !== undefined ||
+    (!moldBreaker && ['shell_armor', 'battle_armor'].includes(target.ability))
       ? 0
       : critChances[Math.max(0, Math.min(3, (mv.crit ?? 0) + (user.critStage ?? 0)))];
   const critical = critChance > 0 && (crit || critChance === 1);
@@ -541,13 +604,22 @@ export function estimatePueDamage({
   if (pinchTypes[user.ability] === type && user.hp * 3 <= user.stats.hp) powerMult *= 1.5;
   if (user.ability === 'flash_fire' && user.flashFire && type === 'fire') powerMult *= 1.5;
   if (id === 'acrobatics' && !user.item) powerMult *= 2;
+  if (id === 'knock_off' && target.item && target.ability !== 'sticky_hold') powerMult *= 1.5;
+  const castPower = resolveMoveForUse(move, user).power;
+  if (user.ability === 'technician' && castPower > 0 && castPower <= 60) powerMult *= 1.5;
+  if (user.ability === 'sheer_force' && castPower > 0 && mv.effect && !mv.effect.self)
+    powerMult *= 1.3;
   const powers = mv.magnitude
     ? mv.magnitude.map(([, power]) => power * powerMult)
     : [mv.power * powerMult];
   let damageMult = stab * effectiveness * (critical ? 1.5 : 1);
-  if (target.ability === 'thick_fat' && ['fire', 'ice'].includes(type)) damageMult *= 0.5;
-  if (sun && type === 'fire') damageMult *= 1.5;
-  if (sun && type === 'water') damageMult *= 0.5;
+  if (!moldBreaker && target.ability === 'thick_fat' && ['fire', 'ice'].includes(type))
+    damageMult *= 0.5;
+  if (!moldBreaker && target.ability === 'multiscale' && target.hp === target.stats.hp)
+    damageMult *= 0.5;
+  if (user.ability === 'tinted_lens' && effectiveness < 1) damageMult *= 2;
+  if (sun && !hasCloudNine(user, target) && type === 'fire') damageMult *= 1.5;
+  if (sun && !hasCloudNine(user, target) && type === 'water') damageMult *= 0.5;
   if (user.wet) damageMult *= data.wet.out[type] ?? 1;
   if (target.wet) damageMult *= data.wet.in[type] ?? 1;
   if (target.muddy) damageMult *= data.mud[type] ?? 1;
@@ -562,7 +634,7 @@ export function estimatePueDamage({
         random,
     );
   const split = !mv.power_per_hit && ((mv.hits ?? 1) > 1 || mv.kind === 'stream');
-  const sturdy = target.ability === 'sturdy' && hp === target.stats.hp && hp > 1;
+  const sturdy = sturdyBlocks && hp === target.stats.hp && hp > 1;
   const cap = (damage) => (mv.leave_one || (sturdy && !split) ? Math.min(damage, hp - 1) : damage);
   return format(
     cap(fixed ?? roll(Math.min(...powers), 0.85)),

@@ -1,0 +1,594 @@
+{
+  "poke_ball": [
+    "viridian",
+    "pewter",
+    "cerulean",
+    "vermilion",
+    "indigo_balls",
+    "floresta_pousada",
+    "rota4_parada"
+  ],
+  "potion": [
+    "viridian",
+    "pewter",
+    "cerulean",
+    "floresta_pousada",
+    "rota4_parada"
+  ],
+  "antidote": [
+    "viridian",
+    "pewter",
+    "cerulean",
+    "vermilion",
+    "lavender",
+    "celadon_2f_items",
+    "floresta_pousada",
+    "rota4_parada"
+  ],
+  "paralyze_heal": [
+    "viridian",
+    "pewter",
+    "cerulean",
+    "vermilion",
+    "lavender",
+    "celadon_2f_items",
+    "floresta_pousada",
+    "rota4_parada"
+  ],
+  "burn_heal": [
+    "viridian",
+    "pewter",
+    "cerulean",
+    "lavender",
+    "celadon_2f_items"
+  ],
+  "awakening": [
+    "pewter",
+    "cerulean",
+    "vermilion",
+    "celadon_2f_items",
+    "floresta_pousada"
+  ],
+  "escape_rope": [
+    "pewter",
+    "cerulean",
+    "lavender",
+    "cinnabar",
+    "saffron",
+    "indigo_mart",
+    "galeford",
+    "viridian_leste_feira",
+    "floresta_pousada",
+    "rota4_parada"
+  ],
+  "repel": [
+    "pewter",
+    "cerulean",
+    "vermilion",
+    "viridian_leste_feira",
+    "floresta_pousada",
+    "rota4_parada",
+    "cerulean_oeste_banca"
+  ],
+  "super_potion": [
+    "cerulean",
+    "vermilion",
+    "lavender",
+    "celadon_2f_items",
+    "fuchsia",
+    "galeford",
+    "rota4_parada",
+    "cerulean_oeste_banca",
+    "pue_caixeiro_1"
+  ],
+  "ice_heal": [
+    "vermilion",
+    "lavender",
+    "celadon_2f_items"
+  ],
+  "great_ball": [
+    "lavender",
+    "celadon_2f_items",
+    "fuchsia",
+    "cinnabar",
+    "saffron",
+    "indigo_balls",
+    "galeford",
+    "rota4_parada",
+    "cerulean_oeste_banca",
+    "pue_caixeiro_1"
+  ],
+  "revive": [
+    "lavender",
+    "celadon_2f_items",
+    "fuchsia",
+    "cinnabar",
+    "saffron",
+    "indigo_mart",
+    "galeford"
+  ],
+  "super_repel": [
+    "lavender",
+    "celadon_2f_items",
+    "galeford"
+  ],
+  "tm05_roar": [
+    "celadon_2f_tms"
+  ],
+  "tm28": [
+    "celadon_2f_tms"
+  ],
+  "tm43": [
+    "celadon_2f_tms"
+  ],
+  "tm45": [
+    "celadon_2f_tms"
+  ],
+  "tm10": [
+    "celadon_2f_tms"
+  ],
+  "tm01": [
+    "celadon_2f_tms"
+  ],
+  "tm07": [
+    "celadon_2f_tms"
+  ],
+  "tm12": [
+    "celadon_2f_tms"
+  ],
+  "tm41": [
+    "celadon_2f_tms"
+  ],
+  "tm49": [
+    "celadon_2f_tms"
+  ],
+  "tm37": [
+    "celadon_2f_tms"
+  ],
+  "tm09": [
+    "celadon_2f_tms"
+  ],
+  "tm17": [
+    "celadon_2f_tms"
+  ],
+  "tm21": [
+    "celadon_2f_tms"
+  ],
+  "tm27": [
+    "celadon_2f_tms"
+  ],
+  "tm42": [
+    "celadon_2f_tms"
+  ],
+  "tm44": [
+    "celadon_2f_tms"
+  ],
+  "tm46": [
+    "celadon_2f_tms"
+  ],
+  "tm08": [
+    "celadon_2f_tms"
+  ],
+  "poke_doll": [
+    "celadon_4f_gifts",
+    "galeford_trinkets",
+    "viridian_leste_feira"
+  ],
+  "fire_stone": [
+    "celadon_4f_gifts",
+    "indigo_stones"
+  ],
+  "thunder_stone": [
+    "celadon_4f_gifts",
+    "indigo_stones"
+  ],
+  "water_stone": [
+    "celadon_4f_gifts",
+    "indigo_stones"
+  ],
+  "leaf_stone": [
+    "celadon_4f_gifts",
+    "indigo_stones"
+  ],
+  "moon_stone": [
+    "celadon_4f_gifts"
+  ],
+  "linking_cord": [
+    "celadon_4f_gifts"
+  ],
+  "up_grade": [
+    "celadon_4f_gifts"
+  ],
+  "air_balloon": [
+    "celadon_4f_gifts"
+  ],
+  "x_attack": [
+    "celadon_5f_x_items",
+    "indigo_battle"
+  ],
+  "x_defense": [
+    "celadon_5f_x_items",
+    "indigo_battle"
+  ],
+  "x_speed": [
+    "celadon_5f_x_items",
+    "indigo_battle"
+  ],
+  "x_special": [
+    "celadon_5f_x_items",
+    "indigo_battle"
+  ],
+  "x_accuracy": [
+    "celadon_5f_x_items",
+    "indigo_battle"
+  ],
+  "guard_spec": [
+    "celadon_5f_x_items",
+    "indigo_battle"
+  ],
+  "dire_hit": [
+    "celadon_5f_x_items",
+    "indigo_battle"
+  ],
+  "hp_up": [
+    "celadon_5f_vitamins",
+    "indigo_battle"
+  ],
+  "protein": [
+    "celadon_5f_vitamins",
+    "indigo_battle"
+  ],
+  "iron": [
+    "celadon_5f_vitamins",
+    "indigo_battle"
+  ],
+  "calcium": [
+    "celadon_5f_vitamins",
+    "indigo_battle"
+  ],
+  "zinc": [
+    "celadon_5f_vitamins",
+    "indigo_battle"
+  ],
+  "carbos": [
+    "celadon_5f_vitamins",
+    "indigo_battle"
+  ],
+  "ultra_ball": [
+    "fuchsia",
+    "cinnabar",
+    "indigo_balls",
+    "galeford",
+    "pue_caixeiro_2"
+  ],
+  "full_heal": [
+    "fuchsia",
+    "cinnabar",
+    "saffron",
+    "indigo_mart",
+    "galeford",
+    "cerulean_oeste_banca"
+  ],
+  "max_repel": [
+    "fuchsia",
+    "cinnabar",
+    "saffron",
+    "indigo_mart",
+    "galeford"
+  ],
+  "hyper_potion": [
+    "cinnabar",
+    "saffron",
+    "indigo_mart",
+    "galeford",
+    "pue_caixeiro_2"
+  ],
+  "full_restore": [
+    "indigo_mart"
+  ],
+  "max_potion": [
+    "indigo_mart"
+  ],
+  "max_revive": [
+    "indigo_mart"
+  ],
+  "max_ether": [
+    "indigo_mart"
+  ],
+  "max_elixir": [
+    "indigo_mart"
+  ],
+  "tm15": [
+    "indigo_tms"
+  ],
+  "tm31": [
+    "indigo_tms"
+  ],
+  "tm02": [
+    "indigo_tms"
+  ],
+  "tm23": [
+    "indigo_tms"
+  ],
+  "tm35": [
+    "indigo_tms"
+  ],
+  "tm50": [
+    "indigo_tms"
+  ],
+  "tm13": [
+    "indigo_tms"
+  ],
+  "tm22": [
+    "indigo_tms"
+  ],
+  "tm24": [
+    "indigo_tms"
+  ],
+  "tm30": [
+    "indigo_tms"
+  ],
+  "tm14": [
+    "indigo_tms"
+  ],
+  "tm36": [
+    "indigo_tms"
+  ],
+  "tm25": [
+    "indigo_tms"
+  ],
+  "oran_berry": [
+    "indigo_berries",
+    "viridian_berries",
+    "cerulean_berries",
+    "vermilion_berries",
+    "lavender_berries",
+    "celadon_berries",
+    "saffron_berries",
+    "fuchsia_berries",
+    "cinnabar_berries",
+    "pewter_berries",
+    "galeford_berries",
+    "rota5_laticinio"
+  ],
+  "sitrus_berry": [
+    "indigo_berries",
+    "viridian_berries",
+    "vermilion_berries",
+    "celadon_berries",
+    "saffron_berries",
+    "pewter_berries",
+    "pue_caixeiro_1",
+    "pue_caixeiro_2"
+  ],
+  "pecha_berry": [
+    "indigo_berries",
+    "viridian_berries",
+    "cerulean_berries",
+    "vermilion_berries",
+    "lavender_berries",
+    "celadon_berries",
+    "saffron_berries",
+    "fuchsia_berries",
+    "cinnabar_berries",
+    "pewter_berries",
+    "galeford_berries",
+    "rota5_laticinio"
+  ],
+  "persim_berry": [
+    "indigo_berries",
+    "vermilion_berries",
+    "lavender_berries",
+    "celadon_berries",
+    "saffron_berries"
+  ],
+  "razz_berry": [
+    "indigo_berries",
+    "vermilion_berries",
+    "celadon_berries",
+    "saffron_berries"
+  ],
+  "bluk_berry": [
+    "indigo_berries",
+    "vermilion_berries",
+    "celadon_berries",
+    "saffron_berries"
+  ],
+  "cheri_berry": [
+    "indigo_berries",
+    "viridian_berries",
+    "cerulean_berries",
+    "vermilion_berries",
+    "lavender_berries",
+    "celadon_berries",
+    "saffron_berries",
+    "fuchsia_berries",
+    "cinnabar_berries",
+    "pewter_berries",
+    "galeford_berries"
+  ],
+  "nanab_berry": [
+    "indigo_berries",
+    "vermilion_berries",
+    "celadon_berries",
+    "saffron_berries"
+  ],
+  "chesto_berry": [
+    "indigo_berries",
+    "viridian_berries",
+    "cerulean_berries",
+    "vermilion_berries",
+    "lavender_berries",
+    "celadon_berries",
+    "saffron_berries",
+    "fuchsia_berries",
+    "cinnabar_berries",
+    "pewter_berries",
+    "galeford_berries"
+  ],
+  "rawst_berry": [
+    "indigo_berries",
+    "cerulean_berries",
+    "vermilion_berries",
+    "celadon_berries",
+    "saffron_berries"
+  ],
+  "lum_berry": [
+    "indigo_berries",
+    "vermilion_berries",
+    "celadon_berries",
+    "saffron_berries",
+    "cinnabar_berries",
+    "pue_caixeiro_2"
+  ],
+  "leppa_berry": [
+    "indigo_berries",
+    "vermilion_berries",
+    "celadon_berries",
+    "saffron_berries",
+    "galeford_berries",
+    "pue_caixeiro_1",
+    "pue_caixeiro_2"
+  ],
+  "pinap_berry": [
+    "indigo_berries",
+    "vermilion_berries",
+    "celadon_berries",
+    "saffron_berries",
+    "fuchsia_berries"
+  ],
+  "rice": [
+    "indigo_ingredients",
+    "viridian_ingredients",
+    "cerulean_ingredients",
+    "vermilion_ingredients",
+    "lavender_ingredients",
+    "celadon_ingredients",
+    "saffron_ingredients",
+    "fuchsia_ingredients",
+    "cinnabar_ingredients",
+    "pewter_ingredients",
+    "galeford_ingredients"
+  ],
+  "milk": [
+    "indigo_ingredients",
+    "viridian_ingredients",
+    "cerulean_ingredients",
+    "vermilion_ingredients",
+    "lavender_ingredients",
+    "celadon_ingredients",
+    "saffron_ingredients",
+    "fuchsia_ingredients",
+    "cinnabar_ingredients",
+    "pewter_ingredients",
+    "galeford_ingredients",
+    "viridian_cafe",
+    "rota5_laticinio"
+  ],
+  "honey": [
+    "indigo_ingredients",
+    "viridian_ingredients",
+    "cerulean_ingredients",
+    "vermilion_ingredients",
+    "lavender_ingredients",
+    "celadon_ingredients",
+    "saffron_ingredients",
+    "fuchsia_ingredients",
+    "cinnabar_ingredients",
+    "pewter_ingredients",
+    "galeford_ingredients",
+    "viridian_cafe",
+    "rota5_laticinio",
+    "pue_caixeiro_1",
+    "pue_caixeiro_2"
+  ],
+  "salt": [
+    "indigo_ingredients",
+    "viridian_ingredients",
+    "cerulean_ingredients",
+    "vermilion_ingredients",
+    "lavender_ingredients",
+    "celadon_ingredients",
+    "saffron_ingredients",
+    "fuchsia_ingredients",
+    "cinnabar_ingredients",
+    "pewter_ingredients",
+    "galeford_ingredients"
+  ],
+  "spices": [
+    "indigo_ingredients",
+    "viridian_ingredients",
+    "cerulean_ingredients",
+    "vermilion_ingredients",
+    "lavender_ingredients",
+    "celadon_ingredients",
+    "saffron_ingredients",
+    "fuchsia_ingredients",
+    "cinnabar_ingredients",
+    "pewter_ingredients",
+    "galeford_ingredients"
+  ],
+  "bitter_herbs": [
+    "indigo_ingredients",
+    "viridian_ingredients",
+    "cerulean_ingredients",
+    "vermilion_ingredients",
+    "lavender_ingredients",
+    "celadon_ingredients",
+    "saffron_ingredients",
+    "fuchsia_ingredients",
+    "cinnabar_ingredients",
+    "pewter_ingredients",
+    "galeford_ingredients"
+  ],
+  "bicycle": [
+    "bike_shop"
+  ],
+  "sharp_beak": [
+    "galeford_trinkets"
+  ],
+  "soothe_bell": [
+    "galeford_trinkets",
+    "viridian_leste_feira"
+  ],
+  "everstone": [
+    "galeford_trinkets",
+    "viridian_leste_feira",
+    "pue_caixeiro_1",
+    "pue_caixeiro_2"
+  ],
+  "quick_claw": [
+    "galeford_trinkets"
+  ],
+  "smoke_ball": [
+    "galeford_trinkets"
+  ],
+  "fresh_water": [
+    "viridian_leste_feira",
+    "viridian_cafe",
+    "rota4_parada",
+    "cerulean_oeste_banca",
+    "rota5_laticinio"
+  ],
+  "soda_pop": [
+    "viridian_cafe",
+    "cerulean_oeste_banca"
+  ],
+  "lemonade": [
+    "viridian_cafe",
+    "cerulean_oeste_banca",
+    "rota5_laticinio"
+  ],
+  "net_ball": [
+    "cerulean_oeste_banca",
+    "pue_caixeiro_1",
+    "pue_caixeiro_2"
+  ],
+  "nest_ball": [
+    "pue_caixeiro_1",
+    "pue_caixeiro_2"
+  ],
+  "pp_up": [
+    "pue_caixeiro_2"
+  ]
+}

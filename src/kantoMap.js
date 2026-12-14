@@ -39,7 +39,7 @@ const aliases = new Map(
 export function mapNodeForArea(name) {
   const normalized = normalizeMapText(name);
   const route = normalized.match(/\b(?:rota|route) (\d+)\b/);
-  if (route && Number(route[1]) >= 1 && Number(route[1]) <= 25) return `route-${Number(route[1])}`;
+  if (route && Number(route[1]) >= 1 && Number(route[1]) <= 26) return `route-${Number(route[1])}`;
   if (aliases.has(normalized)) return aliases.get(normalized);
   // Nomes atuais das tabelas Godot: só associar áreas que identificam o lugar
   // explicitamente. Clareiras e campos sem referência de região ficam sem posição.
@@ -48,6 +48,14 @@ export function mapNodeForArea(name) {
     return 'viridian';
   if (/^cidade de pewter(?:\b|$)/.test(normalized)) return 'pewter';
   if (/^cidade de vermilion(?:\b|$)/.test(normalized)) return 'vermilion';
+  if (normalized.startsWith('cidade de galeford') || normalized.startsWith('new bark town')) return 'galeford';
+  if (normalized.startsWith('caverna de cerulean')) return 'cerulean-cave';
+  if (normalized.startsWith('cidade de celadon')) return 'celadon';
+  if (normalized.startsWith('cidade de lavender')) return 'lavender';
+  if (normalized.startsWith('cidade de saffron')) return 'saffron';
+  if (normalized.startsWith('cidade de fuchsia')) return 'fuchsia';
+  if (normalized.startsWith('ilha de cinnabar')) return 'cinnabar';
+  if (normalized.startsWith('usina de energia')) return 'power';
   if (/^(?:cidade de cerulean|lago de cerulean|profundezas de cerulean)(?:\b|$)/.test(normalized))
     return 'cerulean';
   if (
@@ -60,11 +68,11 @@ export function mapNodeForArea(name) {
   if (normalized.startsWith('monte lua')) return 'moon';
   if (normalized.startsWith('torre pokemon')) return 'tower';
   if (normalized.startsWith('estrada da vitoria')) return 'victory';
-  if (normalized.startsWith('tunel de rocha') || normalized.startsWith('rock tunnel'))
+  if (/^(tunel de (rocha|pedra)|rock tunnel)/.test(normalized))
     return 'rock';
   if (normalized.startsWith('ilhas seafoam')) return 'seafoam';
   if (normalized.startsWith('caverna de diglett')) return 'diglett';
-  if (normalized.startsWith('vulcao cin')) return 'volcano';
+  if (/^vulcao (?:de )?cinnabar/.test(normalized)) return 'volcano';
   // No invented coordinates for ambiguous translated place names.
   return 'unmapped';
 }

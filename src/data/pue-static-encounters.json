@@ -1,0 +1,26 @@
+{
+  "144": {
+    "place": "Ilhas Seafoam · ninho subterrâneo",
+    "level": 65,
+    "flag": "silph_finale_won",
+    "scripted": false
+  },
+  "145": {
+    "place": "Rota 10 · arena da Usina de Energia",
+    "level": 65,
+    "flag": "silph_finale_won",
+    "scripted": false
+  },
+  "146": {
+    "place": "Vulcão de Cinnabar · câmara de Moltres",
+    "level": 65,
+    "flag": "silph_finale_won",
+    "scripted": false
+  },
+  "150": {
+    "place": "Caverna de Cerulean · covil",
+    "level": 90,
+    "flag": "league_champion",
+    "scripted": true
+  }
+}

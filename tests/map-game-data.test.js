@@ -10,15 +10,22 @@ test('áreas identificadas dos dados atuais aparecem nos destinos corretos do ma
   for (const [area, node] of [
     ['Vila Pallet (bosques) (todos os modos de encontro)', 'pallet'],
     ['Bosque de Pallet (todos os modos de encontro; chuva)', 'pallet'],
-    ['Cidade de Viridian (parque do lago e bosque noroeste) (encontros visíveis)', 'viridian'],
-    ['Lago da Cidade de Viridian (nado; Vara Boa)', 'viridian'],
+    [
+      'Cidade de Viridian (parque do lago e bosque noroeste) (todos os modos de encontro)',
+      'viridian',
+    ],
+    ['Lago da Cidade de Viridian (nado)', 'viridian'],
     ['Cidade de Pewter (arvoredo e jardim de flores) (todos os modos de encontro)', 'pewter'],
     ['Cidade de Cerulean (Canal dos Barcos) (nado)', 'cerulean'],
     ['Profundezas de Cerulean (A Fossa) (todos os modos de encontro)', 'cerulean'],
     ['Floresta de Viridian (interior do enxame de Butterfree) (encontros visíveis)', 'forest'],
-    ['Rota 24 (água)', 'route-24'],
+    ['Águas da Rota 24 (nado)', 'route-24'],
     ['Cidade de Vermilion (porto) (nado)', 'vermilion'],
     ['Monte Lua (1º andar) (encontros visíveis)', 'moon'],
+    ['New Bark Town (jardins) (encontros visíveis)', 'galeford'],
+    ['Rota 26 (lago) (nado)', 'route-26'],
+    ['Caverna de Cerulean (1º andar · águas) (nado)', 'cerulean-cave'],
+    ['Vulcão de Cinnabar (lava) (encontros visíveis)', 'volcano'],
   ]) {
     assert.equal(mapNodeForArea(area), node, area);
     assert.ok(

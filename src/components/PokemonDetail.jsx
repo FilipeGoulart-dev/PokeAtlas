@@ -2,10 +2,12 @@ import PokemonSprite from './PokemonSprite.jsx';
 import React, { Suspense, lazy, useState } from 'react';
 import PokemonVariant from './PokemonVariant.jsx';
 import { pokemon, pokemonById } from '../pokedex.js';
-import { typeColors, pad, descriptions } from '../lib';
+import { typeColors, typeNames, pad, descriptions } from '../lib';
 import { defenseMatchups } from '../typeChart';
 import PokemonLocations from '../PokemonLocations';
 import pueAbilities from '../data/pue-abilities.json' with { type: 'json' };
+import puePokedex from '../data/pue-pokedex.json' with { type: 'json' };
+import pueTypeChart from '../data/pue-type-chart.json' with { type: 'json' };
 import TypeBadge from '../TypeBadge.jsx';
 import Modal from './Modal.jsx';
 import Pokeball from './Pokeball.jsx';
@@ -30,25 +32,37 @@ function AbilityDetails({ pokemon }) {
   const referenceNames = new Map(
     pokemon.abilities.map((name) => [name.toLowerCase().replace(/[^a-z0-9]/g, ''), name]),
   );
-  const abilities = gameIds?.map((id) => ({
-    name: referenceNames.get(id.replaceAll('_', '')) || id.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()),
-    effect: pueAbilities.effects[id],
-  })) ?? pokemon.abilities.map((name) => ({ name }));
+  const abilities =
+    gameIds?.map((id) => ({
+      name:
+        referenceNames.get(id.replaceAll('_', '')) ||
+        id.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()),
+      effect: pueAbilities.effects[id],
+    })) ?? pokemon.abilities.map((name) => ({ name }));
   return (
     <section>
       <div className="detail-section-label">
         {gameIds ? 'Habilidades cadastradas no PUE' : 'Habilidades de referência'}
       </div>
       <div className="abilities">
-        {abilities.map(({ name }) => <span key={name}><Sparkles size={14} />{name}</span>)}
+        {abilities.map(({ name }) => (
+          <span key={name}>
+            <Sparkles size={14} />
+            {name}
+          </span>
+        ))}
       </div>
       {abilities.some(({ effect }) => effect) && (
         <details className="battle-move-details">
           <summary>Efeitos no combate do PUE</summary>
           <ul>
-            {abilities.filter(({ effect }) => effect).map(({ name, effect }) => (
-              <li key={name}><strong>{name}.</strong> {effect}</li>
-            ))}
+            {abilities
+              .filter(({ effect }) => effect)
+              .map(({ name, effect }) => (
+                <li key={name}>
+                  <strong>{name}.</strong> {effect}
+                </li>
+              ))}
           </ul>
         </details>
       )}
@@ -82,6 +96,68 @@ function evolutionLabel(method = '') {
   );
 }
 
+const displayId = (id) =>
+  String(id)
+    .replaceAll('_', ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+function pueEvolutionLabel({ method, item, level, pue }) {
+  const rules = pue ?? {};
+  const stage = rules.nivel ?? (!pue && (!method || method === 'level') ? level : undefined);
+  const labels = {
+    hora: (value) => (value === 'noite' ? 'À noite' : value === 'dia' ? 'De dia' : value),
+    amizade: (value) => 'Amizade ≥ ' + value,
+    segura: (value) => 'Segurando ' + displayId(value),
+    genero: (value) => (value === 'male' ? 'Macho' : value === 'female' ? 'Fêmea' : value),
+    golpe: (value) => 'Conhecer ' + displayId(value),
+    golpe_tipo: (value) => 'Golpe do tipo ' + (typeNames[displayId(value)] ?? value),
+    time_especie: (value) => value + ' na equipe',
+    time_tipo: (value) => 'Pokémon ' + (typeNames[displayId(value)] ?? value) + ' na equipe',
+    chuva: () => 'Sob chuva',
+    atq_def: (value) =>
+      value > 0
+        ? 'Ataque maior que Defesa'
+        : value < 0
+          ? 'Ataque menor que Defesa'
+          : 'Ataque igual à Defesa',
+    usos: (value) =>
+      Object.entries(value)
+        .map(([move, count]) => displayId(move) + ' ×' + count)
+        .join(', '),
+    sorteio: () => 'Resultado individual do Pokémon',
+  };
+  const action =
+    method === 'item'
+      ? 'Usar ' + displayId(item)
+      : method === 'trade'
+        ? 'Trocar'
+        : method === 'shed'
+          ? 'Ao evoluir para Ninjask, com vaga e Poké Bola'
+          : method === 'moonlight'
+            ? 'Sob a luz da lua'
+            : 'Subir de nível';
+  return [
+    action,
+    stage && 'Nv. ' + stage,
+    ...Object.entries(rules)
+      .filter(([key]) => labels[key])
+      .map(([key, value]) => labels[key](value)),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
+const pueEvolutionParents = new Map();
+for (const [id, entry] of Object.entries(puePokedex.species)) {
+  for (const evolution of entry.evolution ?? []) {
+    if (evolution.id && !pueEvolutionParents.has(evolution.id)) {
+      pueEvolutionParents.set(evolution.id, {
+        id: Number(id),
+        method: pueEvolutionLabel(evolution),
+      });
+    }
+  }
+}
+
 export default function PokemonDetail({
   p,
   onClose,
@@ -99,26 +175,46 @@ export default function PokemonDetail({
 }) {
   const [tab, setTab] = useState(initialTab);
   const position = pokemon.findIndex((entry) => entry.id === p.id);
-  const prev = p.evolution.prev && pokemonById[p.evolution.prev[0]];
-  const next = (p.evolution.next || [])
+  const game = puePokedex.species[p.id];
+  const types = game ? game.types.map(displayId) : p.types;
+  const stats = game
+    ? ['hp', 'atk', 'def', 'spa', 'spd', 'spe'].map((key) => [key, game.base[key]])
+    : Object.entries(p.stats);
+  const parent = game
+    ? pueEvolutionParents.get(p.id)
+    : p.evolution.prev && { id: p.evolution.prev[0], method: evolutionLabel(p.evolution.prev[1]) };
+  const prev = parent && pokemonById[parent.id];
+  const next = (
+    game
+      ? game.evolution.map((entry) => [entry.id, pueEvolutionLabel(entry)])
+      : (p.evolution.next || []).map(([id, method]) => [id, evolutionLabel(method)])
+  )
     .map(([id, method]) => ({ p: pokemonById[id], method }))
     .filter((x) => x.p);
+  const matchups = game
+    ? Object.keys(pueTypeChart).map((type) => ({
+        type: displayId(type),
+        multiplier: game.types.reduce((mult, def) => mult * (pueTypeChart[type][def] ?? 1), 1),
+      }))
+    : defenseMatchups(p.types);
   return (
     <Modal onClose={onClose} className="pokemon-modal" label={`Detalhes de ${p.name}`}>
-      <div className="detail-hero" style={{ '--poke-color': typeColors[p.types[0]] }}>
+      <div className="detail-hero" style={{ '--poke-color': typeColors[types[0]] }}>
         <span className="eyebrow">
-          {p.special
-            ? 'POKÉMON BATTLE ADVANCED COOP'
-            : p.referenceOnly
-              ? 'POKÉDEX NACIONAL · REFERÊNCIA'
-              : 'POKÉDEX DE KANTO'}{' '}
+          {game
+            ? 'POKÉDEX DO PUE'
+            : p.special
+              ? 'POKÉMON BATTLE ADVANCED COOP'
+              : p.referenceOnly
+                ? 'POKÉDEX NACIONAL · REFERÊNCIA'
+                : 'POKÉDEX DE KANTO'}{' '}
           <span>· Nº {pad(p.id)}</span>
         </span>
         <div className="detail-hero-row">
           <div>
             <h1>{p.name}</h1>
             <div className="type-row">
-              {p.types.map((t) => (
+              {types.map((t) => (
                 <TypeBadge key={t} type={t} />
               ))}
             </div>
@@ -193,10 +289,10 @@ export default function PokemonDetail({
             </p>
             <AbilityDetails pokemon={p} />
             <h3>
-              Atributos base <span>{p.special || p.referenceOnly ? 'Referência' : 'FR / LG'}</span>
+              Atributos base <span>{game ? 'PUE ' + puePokedex.version : 'Referência'}</span>
             </h3>
             <div className="stat-list">
-              {Object.entries(p.stats).map(([name, value], i) => (
+              {stats.map(([name, value], i) => (
                 <div className="stat" key={name}>
                   <span>
                     {['HP', 'Ataque', 'Defesa', 'Atq. especial', 'Def. especial', 'Velocidade'][i]}
@@ -206,7 +302,7 @@ export default function PokemonDetail({
                     <i
                       style={{
                         width: `${(value / 255) * 100}%`,
-                        background: typeColors[p.types[0]],
+                        background: typeColors[types[0]],
                       }}
                     />
                   </div>
@@ -214,12 +310,12 @@ export default function PokemonDetail({
               ))}
             </div>
             <div className="stat-total">
-              Total <strong>{Object.values(p.stats).reduce((a, b) => a + b, 0)}</strong>
+              Total <strong>{stats.reduce((sum, [, value]) => sum + value, 0)}</strong>
             </div>
             <div className="matchup-section">
               <h3>Fraquezas de tipo</h3>
               <div className="matchup-list">
-                {defenseMatchups(p.types)
+                {matchups
                   .filter((x) => x.multiplier > 1)
                   .map((x) => (
                     <span key={x.type}>
@@ -229,8 +325,8 @@ export default function PokemonDetail({
                   ))}
               </div>
               <p className="fine-print">
-                Tabela de FR/LG com o tipo Fada. Habilidades como Levitate podem alterar as
-                imunidades.
+                {game ? 'Tabela de tipos do PUE.' : 'Tabela de referência com o tipo Fada.'}{' '}
+                Habilidades como Levitate podem alterar as imunidades.
               </p>
             </div>
           </>
@@ -255,7 +351,7 @@ export default function PokemonDetail({
                   <button onClick={() => onSelect(prev.id)}>
                     <PokemonSprite id={prev.id} alt={prev.name} />
                     <strong>{prev.name}</strong>
-                    <small>{evolutionLabel(p.evolution.prev[1])}</small>
+                    <small>{parent.method}</small>
                   </button>
                   <ArrowRight size={19} />
                 </>
@@ -266,12 +362,12 @@ export default function PokemonDetail({
                 <small>Você está aqui</small>
               </button>
               {next.map(({ p: np, method }) => (
-                <React.Fragment key={np.id}>
+                <React.Fragment key={np.id + '-' + method}>
                   <ArrowRight size={19} />
                   <button onClick={() => onSelect(np.id)}>
                     <PokemonSprite id={np.id} alt={np.name} />
                     <strong>{np.name}</strong>
-                    <small>{evolutionLabel(method)}</small>
+                    <small>{method}</small>
                   </button>
                 </React.Fragment>
               ))}
@@ -287,11 +383,15 @@ export default function PokemonDetail({
         {['about', 'evolution'].includes(tab) && (
           <p className="source-note">
             <Info size={13} />
-            {p.referenceOnly
-              ? 'Dados de referência: PokeAPI. A disponibilidade e as regras no Pokémon Battle Advanced não foram confirmadas. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.'
-              : p.special
-                ? 'Pokémon adicionado com o mod Pokémon Battle Advanced Coop. Atributos, habilidades e evoluções usam dados oficiais de referência; a implementação do mod pode variar. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.'
-                : 'Localizações: PBA Wiki, a partir do Markdown fornecido. Atributos de FireRed/LeafGreen; a linha evolutiva inclui as gerações posteriores. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.'}
+            {game
+              ? 'Tipos, atributos e evoluções do PUE ' +
+                puePokedex.version +
+                '. Consulte Onde encontrar para verificar os encontros.'
+              : p.referenceOnly
+                ? 'Dados de referência: PokeAPI. A disponibilidade e as regras no Pokémon Battle Advanced não foram confirmadas. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.'
+                : p.special
+                  ? 'Pokémon adicionado com o mod Pokémon Battle Advanced Coop. Atributos, habilidades e evoluções usam dados oficiais de referência; a implementação do mod pode variar. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.'
+                  : 'Localizações: PBA Wiki, a partir do Markdown fornecido. Atributos de FireRed/LeafGreen; a linha evolutiva inclui as gerações posteriores. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.'}
           </p>
         )}
       </div>

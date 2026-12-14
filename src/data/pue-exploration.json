@@ -1,0 +1,859 @@
+{
+  "requests": [
+    {
+      "id": "pallet_frutas_mara",
+      "title": "Frutas para a barraca",
+      "npc": "Mara",
+      "area": "PALLET",
+      "summary": "Leve 5 ORAN BERRY para a MARA, na barraca de frutas do leste de PALLET. Os arbustos da cidade dão.",
+      "prize": {
+        "dinheiro": 400,
+        "itens": [
+          [
+            "poke_ball",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pallet_potro_fujao",
+      "title": "O potro fujão",
+      "npc": "Téo do rancho",
+      "area": "RANCHO DO OAK",
+      "summary": "Um PONYTA novo escapou do RANCHO DO OAK. O TÉO acha que ele foi para o lado do píer. Encontre e avise.",
+      "prize": {
+        "itens": [
+          [
+            "potion",
+            2
+          ],
+          [
+            "sitrus_berry",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pallet_pescador_agua",
+      "title": "Alguma coisa da água",
+      "npc": "Velho Finn",
+      "area": "PÍER DE PALLET",
+      "summary": "O VELHO FINN, pescador do píer de PALLET, quer ver de perto um POKÉMON do tipo Água. Leve um no time.",
+      "prize": {
+        "itens": [
+          [
+            "net_ball",
+            3
+          ],
+          [
+            "fresh_water",
+            1
+          ],
+          [
+            "water_stone",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pallet_pesquisa_oak",
+      "title": "Dados de campo para o laboratório",
+      "npc": "Assistente Lena",
+      "area": "LABORATÓRIO DO OAK",
+      "summary": "A ASSISTENTE LENA precisa dos dados de 5 POKÉMON capturados a partir de hoje. Qualquer espécie vale.",
+      "prize": {
+        "dinheiro": 600,
+        "itens": [
+          [
+            "great_ball",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pallet_cha_daisy",
+      "title": "Chá para uma velha amiga",
+      "npc": "Dona Celeste",
+      "area": "CHALÉ DAS ERVAS, PALLET",
+      "summary": "A DONA CELESTE, do CHALÉ DAS ERVAS no leste de PALLET, pediu que você leve uma lata de chá à VOVÓ ROSA, que mora no lado leste de VIRIDIAN.",
+      "prize": {
+        "dinheiro": 300,
+        "itens": [
+          [
+            "lum_berry",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "rota1_lanche_roubado",
+      "title": "Ladrões de lanche",
+      "npc": "Garoto Tom",
+      "area": "ROTA 1",
+      "summary": "PIDGEY e RATTATA selvagens vivem roubando o lanche do TOM na ROTA 1. Derrote 6 deles.",
+      "prize": {
+        "itens": [
+          [
+            "potion",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "rota1_colheita",
+      "title": "Cesta cheia",
+      "npc": "Colhedora Nara",
+      "area": "ROTA 1",
+      "summary": "A NARA está enchendo cestas no bosque de frutas a leste da ROTA 1. Colha 10 frutas de qualquer arbusto, onde for.",
+      "prize": {
+        "dinheiro": 500,
+        "itens": [
+          [
+            "sitrus_berry",
+            2
+          ],
+          [
+            "pecha_berry",
+            2
+          ],
+          [
+            "leaf_stone",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "rota1_espantalho",
+      "title": "Serviço de espantalho",
+      "npc": "Fazendeiro Olavo",
+      "area": "SÍTIO SOL NASCENTE",
+      "summary": "SPEAROW estão atacando a plantação do sítio a leste da ROTA 1. Derrote 4 SPEAROW para o FAZENDEIRO OLAVO.",
+      "prize": {
+        "itens": [
+          [
+            "miracle_seed",
+            1
+          ],
+          [
+            "oran_berry",
+            5
+          ],
+          [
+            "sun_stone",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "viridian_aula_insetos",
+      "title": "Aula prática: Inseto",
+      "npc": "Professora Inês",
+      "area": "ESCOLA DE TREINADORES DE VIRIDIAN",
+      "summary": "A PROFESSORA INÊS quer um POKÉMON do tipo Inseto para a aula. Leve um no time até a ESCOLA DE TREINADORES.",
+      "prize": {
+        "itens": [
+          [
+            "tm09",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "viridian_gato_sumido",
+      "title": "Cadê o Mimo?",
+      "npc": "Pequena Bia",
+      "area": "PARQUE DE VIRIDIAN",
+      "summary": "O MEOWTH da BIA, o MIMO, está escondido em algum canto do lado leste de VIRIDIAN. Ache e avise.",
+      "prize": {
+        "itens": [
+          [
+            "nugget",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "viridian_entrega_museu",
+      "title": "Frágil, este lado para cima",
+      "npc": "Balconista Davi",
+      "area": "MERCADO DE VIRIDIAN",
+      "summary": "Leve a caixa acolchoada do mercado de VIRIDIAN até o porteiro, na porta do MUSEU DE PEWTER.",
+      "prize": {
+        "dinheiro": 800,
+        "itens": [
+          [
+            "escape_rope",
+            1
+          ],
+          [
+            "linking_cord",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "rota2_ave_escoteiros",
+      "title": "O distintivo do pássaro",
+      "npc": "Chefe Cora",
+      "area": "ACAMPAMENTO DO RIACHO, ROTA 2",
+      "summary": "A CHEFE CORA, no ACAMPAMENTO DO RIACHO a oeste da ROTA 2, quer que os lobinhos vejam de perto um POKÉMON do tipo Voador. Leve um no time.",
+      "prize": {
+        "dinheiro": 350,
+        "itens": [
+          [
+            "great_ball",
+            2
+          ],
+          [
+            "potion",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "rota2_peixe_riacho",
+      "title": "O que nada no riacho",
+      "npc": "Pescador Noel",
+      "area": "RIACHO DO VIAJANTE, ROTA 2",
+      "summary": "O PESCADOR NOEL, na beira do riacho a oeste da ROTA 2, nunca conseguiu pegar o que nada ali. Capture 2 POKÉMON do riacho: POLIWAG, MAGIKARP, GOLDEEN, PSYDUCK ou WOOPER.",
+      "prize": {
+        "dinheiro": 300,
+        "itens": [
+          [
+            "net_ball",
+            4
+          ],
+          [
+            "dragon_scale",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "floresta_colecao",
+      "title": "Três para a coleção",
+      "npc": "Maníaco por Insetos Otto",
+      "area": "POUSADA DA FLORESTA",
+      "summary": "O OTTO, da pousada da floresta, quer prova de que você sabe pegar inseto. Capture 3 POKÉMON do tipo Inseto.",
+      "prize": {
+        "itens": [
+          [
+            "silver_powder",
+            1
+          ],
+          [
+            "net_ball",
+            5
+          ],
+          [
+            "shiny_stone",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "floresta_bussola",
+      "title": "A bússola da guarda",
+      "npc": "Guarda Lia",
+      "area": "FLORESTA DE VIRIDIAN",
+      "summary": "A GUARDA LIA deixou cair a bússola na ronda pela mata do oeste da FLORESTA DE VIRIDIAN, em algum ponto da volta da pousada. Encontre.",
+      "prize": {
+        "itens": [
+          [
+            "antidote",
+            3
+          ],
+          [
+            "super_potion",
+            1
+          ],
+          [
+            "dusk_stone",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pewter_feira_pecha",
+      "title": "As cor-de-rosa para a feira",
+      "npc": "Ajudante Nina",
+      "area": "FEIRA DE PEWTER",
+      "summary": "A NINA, que ajuda na barraca de frutas do MILO em PEWTER, precisa de 6 PECHA BERRY. A mata do oeste da floresta tem arbustos delas.",
+      "prize": {
+        "dinheiro": 500,
+        "itens": [
+          [
+            "sitrus_berry",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pewter_desenho_pedra",
+      "title": "Modelo para a exposição",
+      "npc": "Guia Rui",
+      "area": "MUSEU DE PEWTER",
+      "summary": "O GUIA RUI está desenhando POKÉMON vivos do tipo Pedra para o museu. Leve um no time.",
+      "prize": {
+        "dinheiro": 700,
+        "itens": [
+          [
+            "hard_stone",
+            1
+          ],
+          [
+            "fire_stone",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pewter_pedras_mestre",
+      "title": "Pedra para o mestre",
+      "npc": "Mestre Baltazar",
+      "area": "PEDREIRA VELHA, PEWTER",
+      "summary": "O MESTRE BALTAZAR, na PEDREIRA VELHA ao norte de PEWTER, precisa de 3 HARD STONE para o monumento que está esculpindo. Os veios da pedreira dão uma de vez em quando.",
+      "prize": {
+        "dinheiro": 600,
+        "itens": [
+          [
+            "everstone",
+            1
+          ],
+          [
+            "great_ball",
+            3
+          ],
+          [
+            "metal_coat",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pewter_caco_estrela",
+      "title": "O que caiu na pedreira",
+      "npc": "Dra. Estela",
+      "area": "OBSERVATÓRIO DE PEWTER",
+      "summary": "A DRA. ESTELA, no OBSERVATÓRIO DE PEWTER, viu uma coisa pequena e brilhante cair na PEDREIRA VELHA. Encontre e avise.",
+      "prize": {
+        "dinheiro": 400,
+        "itens": [
+          [
+            "stardust",
+            2
+          ],
+          [
+            "star_piece",
+            1
+          ],
+          [
+            "moon_stone",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pewter_trilha_limpa",
+      "title": "Trilha limpa",
+      "npc": "Montanhista Bruno",
+      "area": "PEWTER",
+      "summary": "O MONTANHISTA BRUNO quer a trilha a leste de PEWTER mais segura para os escoteiros. Derrote 8 POKÉMON selvagens, onde for.",
+      "prize": {
+        "itens": [
+          [
+            "escape_rope",
+            1
+          ],
+          [
+            "super_potion",
+            2
+          ],
+          [
+            "protector",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "rota3_sais_banho",
+      "title": "Sais de banho",
+      "npc": "Dona Zuza das Termas",
+      "area": "TERMAS DO SOPÉ, ROTA 3",
+      "summary": "A DONA ZUZA, das TERMAS ao sul da ROTA 3, faz sais de banho com TINY MUSHROOM. Leve 3 para ela.",
+      "prize": {
+        "dinheiro": 350,
+        "itens": [
+          [
+            "super_potion",
+            2
+          ],
+          [
+            "sitrus_berry",
+            2
+          ],
+          [
+            "oval_stone",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "rota3_farnel_mineiro",
+      "title": "Farnel do turno da noite",
+      "npc": "Chefe Ramiro",
+      "area": "POUSO DOS MINEIROS, ROTA 3",
+      "summary": "O CHEFE RAMIRO, no POUSO DOS MINEIROS ao sul da ROTA 3, pediu que você leve um farnel ao MINEIRO TONHO, que fica de vigia na boca do MT. MOON.",
+      "prize": {
+        "dinheiro": 450,
+        "itens": [
+          [
+            "escape_rope",
+            1
+          ],
+          [
+            "repel",
+            2
+          ],
+          [
+            "dawn_stone",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "rota4_poeira_estrela",
+      "title": "O que caiu em cima dos ossos",
+      "npc": "Abel, Caçador de Fósseis",
+      "area": "SÍTIO DOS FÓSSEIS, ROTA 4",
+      "summary": "O ABEL, CAÇADOR DE FÓSSEIS, no sítio do VALE BAIXO da ROTA 4, está mapeando onde o céu bateu na montanha. Leve 2 STARDUST para ele. Os veios da encosta dão.",
+      "prize": {
+        "dinheiro": 700,
+        "itens": [
+          [
+            "super_potion",
+            2
+          ],
+          [
+            "everstone",
+            1
+          ],
+          [
+            "peat_block",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "rota4_bando_horta",
+      "title": "Os ladrões de alface",
+      "npc": "Dona Íris",
+      "area": "PARADA DO VALE, ROTA 4",
+      "summary": "A DONA ÍRIS, na PARADA DO VALE da ROTA 4, está perdendo a horta para os bandos do CAMPO DO VALE. Derrote 6 RATTATA, SENTRET, PIDGEY ou ZIGZAGOON selvagens (ou EKANS e HOOTHOOT de noite).",
+      "prize": {
+        "dinheiro": 600,
+        "itens": [
+          [
+            "great_ball",
+            3
+          ],
+          [
+            "sitrus_berry",
+            2
+          ],
+          [
+            "razor_claw",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cerulean_remo_perdido",
+      "title": "O quinto remo",
+      "npc": "Treinadora Sol",
+      "area": "MARGEM OESTE, CERULEAN",
+      "summary": "A TREINADORA SOL, do CLUBE DE REMO DA MARGEM, perdeu um remo no CANAL DAS BARCAS. Encontre e avise.",
+      "prize": {
+        "dinheiro": 500,
+        "itens": [
+          [
+            "net_ball",
+            3
+          ],
+          [
+            "fresh_water",
+            2
+          ],
+          [
+            "ice_stone",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cerulean_tempero_peixaria",
+      "title": "O segredo da sopa",
+      "npc": "Peixeiro Amaro",
+      "area": "PEIXARIA, MARGEM OESTE",
+      "summary": "O PEIXEIRO AMARO, na PEIXARIA da MARGEM OESTE, ficou sem o tempero da sopa. Leve 4 RAWST BERRY para ele. Os arbustos ao lado do LARGO DO CAIS dão.",
+      "prize": {
+        "dinheiro": 600,
+        "itens": [
+          [
+            "mystic_water",
+            1
+          ],
+          [
+            "kings_rock",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cerulean_pokemon_lua",
+      "title": "Um POKÉMON da lua",
+      "npc": "Lia",
+      "area": "MARGEM OESTE, CERULEAN",
+      "summary": "A LIA, filha do mergulhador da MARGEM OESTE, quer ver um POKÉMON da lua. Leve um CLEFAIRY, CLEFFA ou LUNATONE no time. Eles vivem no MT. MOON e na CRATERA PEQUENA da ROTA 4.",
+      "prize": {
+        "itens": [
+          [
+            "rare_candy",
+            1
+          ],
+          [
+            "great_ball",
+            3
+          ],
+          [
+            "moon_stone",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cabo_gaivota_correio",
+      "title": "O correio atrasado",
+      "npc": "Faroleiro Amadeu",
+      "area": "FAROL DO CABO, ROTA 25",
+      "summary": "O FAROLEIRO AMADEU, no FAROL DO CABO ao norte da ROTA 25, está sem a gaivota do correio. Ela gosta das POÇAS DE MARÉ. Encontre e avise.",
+      "prize": {
+        "dinheiro": 600,
+        "itens": [
+          [
+            "great_ball",
+            3
+          ],
+          [
+            "leppa_berry",
+            2
+          ],
+          [
+            "thunder_stone",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cabo_pocas_mare",
+      "title": "O censo das poças",
+      "npc": "Bióloga Coral",
+      "area": "POÇAS DE MARÉ, ROTA 25",
+      "summary": "A BIÓLOGA CORAL, nas POÇAS DE MARÉ ao norte da ROTA 25, está contando o que mora ali. Capture 2 POKÉMON das poças: STARYU, SHELLDER, KRABBY, CORPHISH ou HORSEA.",
+      "prize": {
+        "dinheiro": 500,
+        "itens": [
+          [
+            "net_ball",
+            4
+          ],
+          [
+            "super_potion",
+            2
+          ],
+          [
+            "deep_sea_tooth",
+            1
+          ],
+          [
+            "deep_sea_scale",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cabo_estrela_mar",
+      "title": "Uma estrela que cabe na mão",
+      "npc": "Astrônoma Vega",
+      "area": "ACAMPAMENTO DOS OBSERVADORES, ROTA 25",
+      "summary": "A ASTRÔNOMA VEGA, no ACAMPAMENTO DOS OBSERVADORES ao norte da ROTA 25, quer comparar uma estrela do mar com a do céu. Leve um STARYU ou STARMIE no time.",
+      "prize": {
+        "dinheiro": 400,
+        "itens": [
+          [
+            "star_piece",
+            1
+          ],
+          [
+            "ether",
+            1
+          ],
+          [
+            "prism_scale",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "rota5_leite_creche",
+      "title": "A entrega do leite",
+      "npc": "Tratador Joca",
+      "area": "PASTOS DA CRECHE, ROTA 5",
+      "summary": "O TRATADOR JOCA, no LARGO DO RANCHO a leste da ROTA 5, precisa que o leite de hoje chegue ao ENTREGADOR RUI, que espera ao lado da placa da CRECHE.",
+      "prize": {
+        "dinheiro": 500,
+        "itens": [
+          [
+            "milk",
+            2
+          ],
+          [
+            "great_ball",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "rota5_ovelha_desgarrada",
+      "title": "A décima segunda ovelha",
+      "npc": "Pastora Lina",
+      "area": "CAMPO DAS OVELHAS, ROTA 5",
+      "summary": "A PASTORA LINA, no CAMPO DAS OVELHAS a leste da ROTA 5, está com um MAREEP a menos. Ele usa uma fita vermelha e gosta de pedra. Encontre e avise.",
+      "prize": {
+        "dinheiro": 450,
+        "itens": [
+          [
+            "super_potion",
+            2
+          ],
+          [
+            "cheri_berry",
+            3
+          ],
+          [
+            "black_augurite",
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "diving": [
+    "Lapras",
+    "Gyarados",
+    "Seaking",
+    "Seadra",
+    "Kingdra",
+    "Blastoise",
+    "Poliwrath"
+  ],
+  "mealsPerDay": 3,
+  "mounts": [
+    {
+      "name": "Arcanine",
+      "type": "terrestre"
+    },
+    {
+      "name": "Rapidash",
+      "type": "terrestre"
+    },
+    {
+      "name": "Tauros",
+      "type": "terrestre"
+    },
+    {
+      "name": "Dodrio",
+      "type": "terrestre"
+    },
+    {
+      "name": "Kangaskhan",
+      "type": "terrestre"
+    },
+    {
+      "name": "Ninetales",
+      "type": "terrestre"
+    },
+    {
+      "name": "Ponyta",
+      "type": "terrestre"
+    },
+    {
+      "name": "Nidoking",
+      "type": "terrestre e aquática"
+    },
+    {
+      "name": "Venusaur",
+      "type": "terrestre"
+    },
+    {
+      "name": "Doduo",
+      "type": "terrestre"
+    },
+    {
+      "name": "Nidoqueen",
+      "type": "terrestre"
+    },
+    {
+      "name": "Blastoise",
+      "type": "terrestre e aquática"
+    },
+    {
+      "name": "Persian",
+      "type": "terrestre"
+    },
+    {
+      "name": "Rhydon",
+      "type": "terrestre"
+    },
+    {
+      "name": "Machamp",
+      "type": "terrestre"
+    },
+    {
+      "name": "Rhyhorn",
+      "type": "terrestre"
+    },
+    {
+      "name": "Golem",
+      "type": "terrestre"
+    },
+    {
+      "name": "Snorlax",
+      "type": "terrestre"
+    },
+    {
+      "name": "Aerodactyl",
+      "type": "aérea"
+    },
+    {
+      "name": "Dragonite",
+      "type": "aérea"
+    },
+    {
+      "name": "Charizard",
+      "type": "aérea"
+    },
+    {
+      "name": "Pidgeot",
+      "type": "aérea"
+    },
+    {
+      "name": "Fearow",
+      "type": "aérea"
+    },
+    {
+      "name": "Golbat",
+      "type": "aérea"
+    },
+    {
+      "name": "Pidgeotto",
+      "type": "aérea"
+    },
+    {
+      "name": "Venomoth",
+      "type": "aérea"
+    },
+    {
+      "name": "Butterfree",
+      "type": "aérea"
+    },
+    {
+      "name": "Seaking",
+      "type": "aquática"
+    },
+    {
+      "name": "Gyarados",
+      "type": "aquática"
+    },
+    {
+      "name": "Lapras",
+      "type": "aquática"
+    },
+    {
+      "name": "Tentacruel",
+      "type": "aquática"
+    },
+    {
+      "name": "Poliwhirl",
+      "type": "aquática"
+    },
+    {
+      "name": "Poliwrath",
+      "type": "terrestre e aquática"
+    },
+    {
+      "name": "Seadra",
+      "type": "aquática"
+    },
+    {
+      "name": "Kingdra",
+      "type": "aquática"
+    },
+    {
+      "name": "Slowbro",
+      "type": "terrestre e aquática"
+    },
+    {
+      "name": "Articuno",
+      "type": "aérea"
+    },
+    {
+      "name": "Zapdos",
+      "type": "aérea"
+    },
+    {
+      "name": "Moltres",
+      "type": "aérea"
+    },
+    {
+      "name": "Mewtwo",
+      "type": "aérea"
+    },
+    {
+      "name": "Entei",
+      "type": "terrestre"
+    }
+  ],
+  "westernBadges": 4
+}

@@ -482,21 +482,21 @@
   },
   {
     "id": "galeford_city",
-    "name": "GALEFORD CITY",
-    "display": "GaleFord",
+    "name": "NEW BARK TOWN",
+    "display": "NEW BARK TOWN",
     "kind": "city",
-    "mapId": "unmapped",
+    "mapId": "galeford",
     "x": 0.072,
     "y": 0.488,
     "badge": null,
-    "plaque": "GALEFORD"
+    "plaque": "NEW BARK TOWN"
   },
   {
     "id": "rt_26",
     "name": "Rota 26",
     "display": "Rota 26",
     "kind": "route",
-    "mapId": "unmapped",
+    "mapId": "route-26",
     "x": 0.16,
     "y": 0.47,
     "badge": null,

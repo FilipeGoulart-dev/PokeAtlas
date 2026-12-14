@@ -2,7 +2,10 @@
   "factionLabels": {
     "team_rocket": "Equipe Rocket",
     "rocket_executive": "Executivos Rocket",
-    "galactic_grunt": "Equipe Galáctica"
+    "galactic_grunt": "Equipe Galáctica",
+    "team_magma": "Equipe Magma",
+    "story_adversary": "Adversários da história",
+    "regional_trainer": "Treinadores de New Bark e Rota 26"
   },
   "enemies": [
     {
@@ -2022,6 +2025,440 @@
         }
       ],
       "note": "Batalha do ramo História PUE."
+    },
+    {
+      "id": "pue_encarregado_celadon",
+      "area": "Depósito de Celadon",
+      "faction": "story_adversary",
+      "name": "Foreman",
+      "party": [
+        {
+          "species": "Arbok",
+          "level": 32,
+          "moves": [],
+          "id": 24,
+          "sprite": "24.png"
+        },
+        {
+          "species": "Gloom",
+          "level": 32,
+          "moves": [],
+          "id": 44,
+          "sprite": "44.png"
+        },
+        {
+          "species": "Weezing",
+          "level": 34,
+          "moves": [],
+          "id": 110,
+          "sprite": "110.png"
+        }
+      ],
+      "sprite": "battles/encarregado.png"
+    },
+    {
+      "id": "pue_tecnico_magma",
+      "area": "Ilha de Cinnabar · câmara do calibrador",
+      "faction": "team_magma",
+      "name": "Magma Technician",
+      "party": [
+        {
+          "species": "Numel",
+          "level": 40,
+          "moves": [],
+          "id": 322,
+          "sprite": "322.png"
+        },
+        {
+          "species": "Golbat",
+          "level": 41,
+          "moves": [],
+          "id": 42,
+          "sprite": "42.png"
+        },
+        {
+          "species": "Camerupt",
+          "level": 43,
+          "moves": [],
+          "id": 323,
+          "sprite": "323.png"
+        }
+      ],
+      "sprite": "battles/tecnico_magma.png"
+    },
+    {
+      "id": "pue_r26_camper_davi",
+      "name": "Davi",
+      "faction": "regional_trainer",
+      "area": "Rota 26",
+      "note": "Os níveis e as evoluções acompanham o Pokémon de maior nível da sua equipe.",
+      "scaling": [
+        {
+          "gap": 2,
+          "line": [
+            {
+              "name": "Sentret",
+              "at": 0,
+              "id": 161,
+              "sprite": "161.png"
+            },
+            {
+              "name": "Furret",
+              "at": 15,
+              "id": 162,
+              "sprite": "162.png"
+            }
+          ]
+        },
+        {
+          "gap": 0,
+          "line": [
+            {
+              "name": "Hoothoot",
+              "at": 0,
+              "id": 163,
+              "sprite": "163.png"
+            },
+            {
+              "name": "Noctowl",
+              "at": 20,
+              "id": 164,
+              "sprite": "164.png"
+            }
+          ]
+        }
+      ],
+      "sprite": "battles/npc_camper.png"
+    },
+    {
+      "id": "pue_r26_lass_lia",
+      "name": "Lia",
+      "faction": "regional_trainer",
+      "area": "Rota 26",
+      "note": "Os níveis e as evoluções acompanham o Pokémon de maior nível da sua equipe.",
+      "scaling": [
+        {
+          "gap": 1,
+          "line": [
+            {
+              "name": "Hoppip",
+              "at": 0,
+              "id": 187,
+              "sprite": "187.png"
+            },
+            {
+              "name": "Skiploom",
+              "at": 18,
+              "id": 188,
+              "sprite": "188.png"
+            },
+            {
+              "name": "Jumpluff",
+              "at": 27,
+              "id": 189,
+              "sprite": "189.png"
+            }
+          ]
+        },
+        {
+          "gap": 0,
+          "line": [
+            {
+              "name": "Marill",
+              "at": 0,
+              "id": 183,
+              "sprite": "183.png"
+            },
+            {
+              "name": "Azumarill",
+              "at": 18,
+              "id": 184,
+              "sprite": "184.png"
+            }
+          ]
+        }
+      ],
+      "sprite": "battles/npc_lass.png"
+    },
+    {
+      "id": "pue_r26_hiker_bento",
+      "name": "Bento",
+      "faction": "regional_trainer",
+      "area": "Rota 26",
+      "note": "Os níveis e as evoluções acompanham o Pokémon de maior nível da sua equipe.",
+      "scaling": [
+        {
+          "gap": 0,
+          "line": [
+            {
+              "name": "Phanpy",
+              "at": 0,
+              "id": 231,
+              "sprite": "231.png"
+            },
+            {
+              "name": "Donphan",
+              "at": 25,
+              "id": 232,
+              "sprite": "232.png"
+            }
+          ]
+        },
+        {
+          "gap": 2,
+          "line": [
+            {
+              "name": "Sudowoodo",
+              "at": 0,
+              "id": 185,
+              "sprite": "185.png"
+            }
+          ]
+        },
+        {
+          "gap": 3,
+          "line": [
+            {
+              "name": "Teddiursa",
+              "at": 0,
+              "id": 216,
+              "sprite": "216.png"
+            },
+            {
+              "name": "Ursaring",
+              "at": 30,
+              "id": 217,
+              "sprite": "217.png"
+            }
+          ]
+        }
+      ],
+      "sprite": "battles/npc_hiker.png"
+    },
+    {
+      "id": "pue_r26_bird_keeper_rafa",
+      "name": "Rafa",
+      "faction": "regional_trainer",
+      "area": "Rota 26",
+      "note": "Os níveis e as evoluções acompanham o Pokémon de maior nível da sua equipe.",
+      "scaling": [
+        {
+          "gap": 1,
+          "line": [
+            {
+              "name": "Natu",
+              "at": 0,
+              "id": 177,
+              "sprite": "177.png"
+            },
+            {
+              "name": "Xatu",
+              "at": 25,
+              "id": 178,
+              "sprite": "178.png"
+            }
+          ]
+        },
+        {
+          "gap": 2,
+          "line": [
+            {
+              "name": "Murkrow",
+              "at": 0,
+              "id": 198,
+              "sprite": "198.png"
+            }
+          ]
+        },
+        {
+          "gap": 0,
+          "line": [
+            {
+              "name": "Yanma",
+              "at": 0,
+              "id": 193,
+              "sprite": "193.png"
+            }
+          ]
+        }
+      ],
+      "sprite": "battles/NPC_089.png"
+    },
+    {
+      "id": "pue_r26_picnicker_mel",
+      "name": "Mel",
+      "faction": "regional_trainer",
+      "area": "Rota 26",
+      "note": "Os níveis e as evoluções acompanham o Pokémon de maior nível da sua equipe.",
+      "scaling": [
+        {
+          "gap": 0,
+          "line": [
+            {
+              "name": "Mareep",
+              "at": 0,
+              "id": 179,
+              "sprite": "179.png"
+            },
+            {
+              "name": "Flaaffy",
+              "at": 15,
+              "id": 180,
+              "sprite": "180.png"
+            },
+            {
+              "name": "Ampharos",
+              "at": 30,
+              "id": 181,
+              "sprite": "181.png"
+            }
+          ]
+        },
+        {
+          "gap": 2,
+          "line": [
+            {
+              "name": "Snubbull",
+              "at": 0,
+              "id": 209,
+              "sprite": "209.png"
+            },
+            {
+              "name": "Granbull",
+              "at": 23,
+              "id": 210,
+              "sprite": "210.png"
+            }
+          ]
+        }
+      ],
+      "sprite": "battles/npc_lass.png"
+    },
+    {
+      "id": "pue_r26_cooltrainer_iris",
+      "name": "Iris",
+      "faction": "regional_trainer",
+      "area": "Rota 26",
+      "note": "Os níveis e as evoluções acompanham o Pokémon de maior nível da sua equipe.",
+      "scaling": [
+        {
+          "gap": 2,
+          "line": [
+            {
+              "name": "Girafarig",
+              "at": 0,
+              "id": 203,
+              "sprite": "203.png"
+            }
+          ]
+        },
+        {
+          "gap": 1,
+          "line": [
+            {
+              "name": "Stantler",
+              "at": 0,
+              "id": 234,
+              "sprite": "234.png"
+            }
+          ]
+        },
+        {
+          "gap": 3,
+          "line": [
+            {
+              "name": "Aipom",
+              "at": 0,
+              "id": 190,
+              "sprite": "190.png"
+            }
+          ]
+        },
+        {
+          "gap": 0,
+          "line": [
+            {
+              "name": "Skarmory",
+              "at": 0,
+              "id": 227,
+              "sprite": "227.png"
+            }
+          ]
+        }
+      ],
+      "sprite": "battles/npc_cooltrainer_f.png"
+    },
+    {
+      "id": "pue_gf_ace_caio",
+      "name": "Caio",
+      "faction": "regional_trainer",
+      "area": "New Bark Town",
+      "note": "Os níveis e as evoluções acompanham o Pokémon de maior nível da sua equipe.",
+      "scaling": [
+        {
+          "gap": 0,
+          "line": [
+            {
+              "name": "Heracross",
+              "at": 0,
+              "id": 214,
+              "sprite": "214.png"
+            }
+          ]
+        },
+        {
+          "gap": 1,
+          "line": [
+            {
+              "name": "Houndour",
+              "at": 0,
+              "id": 228,
+              "sprite": "228.png"
+            },
+            {
+              "name": "Houndoom",
+              "at": 24,
+              "id": 229,
+              "sprite": "229.png"
+            }
+          ]
+        },
+        {
+          "gap": 2,
+          "line": [
+            {
+              "name": "Sneasel",
+              "at": 0,
+              "id": 215,
+              "sprite": "215.png"
+            }
+          ]
+        },
+        {
+          "gap": 3,
+          "line": [
+            {
+              "name": "Larvitar",
+              "at": 0,
+              "id": 246,
+              "sprite": "246.png"
+            },
+            {
+              "name": "Pupitar",
+              "at": 30,
+              "id": 247,
+              "sprite": "247.png"
+            },
+            {
+              "name": "Tyranitar",
+              "at": 55,
+              "id": 248,
+              "sprite": "248.png"
+            }
+          ]
+        }
+      ],
+      "sprite": "battles/npc_cooltrainer_m.png"
     }
   ],
   "rivals": {
@@ -2144,6 +2581,164 @@
                 "sprite": "7.png"
               }
             ]
+          },
+          {
+            "label": "Chikorita",
+            "party": [
+              {
+                "species": "Taillow",
+                "level": 9,
+                "moves": [
+                  "peck",
+                  "growl",
+                  "quick_attack"
+                ],
+                "id": 276,
+                "sprite": "276.png"
+              },
+              {
+                "species": "Chikorita",
+                "level": 9,
+                "moves": [],
+                "id": 152,
+                "sprite": "152.png"
+              }
+            ]
+          },
+          {
+            "label": "Cyndaquil",
+            "party": [
+              {
+                "species": "Taillow",
+                "level": 9,
+                "moves": [
+                  "peck",
+                  "growl",
+                  "quick_attack"
+                ],
+                "id": 276,
+                "sprite": "276.png"
+              },
+              {
+                "species": "Cyndaquil",
+                "level": 9,
+                "moves": [],
+                "id": 155,
+                "sprite": "155.png"
+              }
+            ]
+          },
+          {
+            "label": "Totodile",
+            "party": [
+              {
+                "species": "Taillow",
+                "level": 9,
+                "moves": [
+                  "peck",
+                  "growl",
+                  "quick_attack"
+                ],
+                "id": 276,
+                "sprite": "276.png"
+              },
+              {
+                "species": "Totodile",
+                "level": 9,
+                "moves": [],
+                "id": 158,
+                "sprite": "158.png"
+              }
+            ]
+          },
+          {
+            "label": "Treecko",
+            "party": [
+              {
+                "species": "Taillow",
+                "level": 9,
+                "moves": [
+                  "peck",
+                  "growl",
+                  "quick_attack"
+                ],
+                "id": 276,
+                "sprite": "276.png"
+              },
+              {
+                "species": "Treecko",
+                "level": 9,
+                "moves": [],
+                "id": 252,
+                "sprite": "252.png"
+              }
+            ]
+          },
+          {
+            "label": "Torchic",
+            "party": [
+              {
+                "species": "Taillow",
+                "level": 9,
+                "moves": [
+                  "peck",
+                  "growl",
+                  "quick_attack"
+                ],
+                "id": 276,
+                "sprite": "276.png"
+              },
+              {
+                "species": "Torchic",
+                "level": 9,
+                "moves": [],
+                "id": 255,
+                "sprite": "255.png"
+              }
+            ]
+          },
+          {
+            "label": "Mudkip",
+            "party": [
+              {
+                "species": "Taillow",
+                "level": 9,
+                "moves": [
+                  "peck",
+                  "growl",
+                  "quick_attack"
+                ],
+                "id": 276,
+                "sprite": "276.png"
+              },
+              {
+                "species": "Mudkip",
+                "level": 9,
+                "moves": [],
+                "id": 258,
+                "sprite": "258.png"
+              }
+            ]
+          }
+        ],
+        "party": [
+          {
+            "species": "Taillow",
+            "level": 9,
+            "moves": [
+              "peck",
+              "growl",
+              "quick_attack"
+            ],
+            "id": 276,
+            "sprite": "276.png"
+          },
+          {
+            "species": "Bulbasaur",
+            "level": 9,
+            "moves": [],
+            "id": 1,
+            "sprite": "1.png"
           }
         ]
       },
@@ -2266,6 +2861,239 @@
                 "sprite": "4.png"
               }
             ]
+          },
+          {
+            "label": "Chikorita",
+            "party": [
+              {
+                "species": "Taillow",
+                "level": 17,
+                "moves": [],
+                "id": 276,
+                "sprite": "276.png"
+              },
+              {
+                "species": "Electrike",
+                "level": 16,
+                "moves": [],
+                "id": 309,
+                "sprite": "309.png"
+              },
+              {
+                "species": "Wingull",
+                "level": 15,
+                "moves": [],
+                "id": 278,
+                "sprite": "278.png"
+              },
+              {
+                "species": "Chikorita",
+                "level": 18,
+                "moves": [],
+                "id": 152,
+                "sprite": "152.png"
+              }
+            ]
+          },
+          {
+            "label": "Cyndaquil",
+            "party": [
+              {
+                "species": "Taillow",
+                "level": 17,
+                "moves": [],
+                "id": 276,
+                "sprite": "276.png"
+              },
+              {
+                "species": "Electrike",
+                "level": 16,
+                "moves": [],
+                "id": 309,
+                "sprite": "309.png"
+              },
+              {
+                "species": "Wingull",
+                "level": 15,
+                "moves": [],
+                "id": 278,
+                "sprite": "278.png"
+              },
+              {
+                "species": "Cyndaquil",
+                "level": 18,
+                "moves": [],
+                "id": 155,
+                "sprite": "155.png"
+              }
+            ]
+          },
+          {
+            "label": "Totodile",
+            "party": [
+              {
+                "species": "Taillow",
+                "level": 17,
+                "moves": [],
+                "id": 276,
+                "sprite": "276.png"
+              },
+              {
+                "species": "Electrike",
+                "level": 16,
+                "moves": [],
+                "id": 309,
+                "sprite": "309.png"
+              },
+              {
+                "species": "Wingull",
+                "level": 15,
+                "moves": [],
+                "id": 278,
+                "sprite": "278.png"
+              },
+              {
+                "species": "Totodile",
+                "level": 18,
+                "moves": [],
+                "id": 158,
+                "sprite": "158.png"
+              }
+            ]
+          },
+          {
+            "label": "Treecko",
+            "party": [
+              {
+                "species": "Taillow",
+                "level": 17,
+                "moves": [],
+                "id": 276,
+                "sprite": "276.png"
+              },
+              {
+                "species": "Electrike",
+                "level": 16,
+                "moves": [],
+                "id": 309,
+                "sprite": "309.png"
+              },
+              {
+                "species": "Wingull",
+                "level": 15,
+                "moves": [],
+                "id": 278,
+                "sprite": "278.png"
+              },
+              {
+                "species": "Treecko",
+                "level": 18,
+                "moves": [],
+                "id": 252,
+                "sprite": "252.png"
+              }
+            ]
+          },
+          {
+            "label": "Torchic",
+            "party": [
+              {
+                "species": "Taillow",
+                "level": 17,
+                "moves": [],
+                "id": 276,
+                "sprite": "276.png"
+              },
+              {
+                "species": "Electrike",
+                "level": 16,
+                "moves": [],
+                "id": 309,
+                "sprite": "309.png"
+              },
+              {
+                "species": "Wingull",
+                "level": 15,
+                "moves": [],
+                "id": 278,
+                "sprite": "278.png"
+              },
+              {
+                "species": "Torchic",
+                "level": 18,
+                "moves": [],
+                "id": 255,
+                "sprite": "255.png"
+              }
+            ]
+          },
+          {
+            "label": "Mudkip",
+            "party": [
+              {
+                "species": "Taillow",
+                "level": 17,
+                "moves": [],
+                "id": 276,
+                "sprite": "276.png"
+              },
+              {
+                "species": "Electrike",
+                "level": 16,
+                "moves": [],
+                "id": 309,
+                "sprite": "309.png"
+              },
+              {
+                "species": "Wingull",
+                "level": 15,
+                "moves": [],
+                "id": 278,
+                "sprite": "278.png"
+              },
+              {
+                "species": "Mudkip",
+                "level": 18,
+                "moves": [],
+                "id": 258,
+                "sprite": "258.png"
+              }
+            ]
+          }
+        ],
+        "party": [
+          {
+            "species": "Taillow",
+            "level": 17,
+            "moves": [],
+            "id": 276,
+            "sprite": "276.png"
+          },
+          {
+            "species": "Electrike",
+            "level": 16,
+            "moves": [],
+            "id": 309,
+            "sprite": "309.png"
+          },
+          {
+            "species": "Wingull",
+            "level": 15,
+            "moves": [],
+            "id": 278,
+            "sprite": "278.png"
+          },
+          {
+            "species": "Squirtle",
+            "level": 18,
+            "moves": [
+              "tackle",
+              "tail_whip",
+              "withdraw",
+              "water_gun"
+            ],
+            "id": 7,
+            "sprite": "7.png"
           }
         ]
       },
@@ -2373,12 +3201,240 @@
                 "sprite": "8.png"
               }
             ]
+          },
+          {
+            "label": "Chikorita",
+            "party": [
+              {
+                "species": "Swellow",
+                "level": 23,
+                "moves": [],
+                "id": 277,
+                "sprite": "277.png"
+              },
+              {
+                "species": "Electrike",
+                "level": 21,
+                "moves": [],
+                "id": 309,
+                "sprite": "309.png"
+              },
+              {
+                "species": "Wingull",
+                "level": 21,
+                "moves": [],
+                "id": 278,
+                "sprite": "278.png"
+              },
+              {
+                "species": "Bayleef",
+                "level": 24,
+                "moves": [],
+                "id": 153,
+                "sprite": "153.png"
+              }
+            ]
+          },
+          {
+            "label": "Cyndaquil",
+            "party": [
+              {
+                "species": "Swellow",
+                "level": 23,
+                "moves": [],
+                "id": 277,
+                "sprite": "277.png"
+              },
+              {
+                "species": "Electrike",
+                "level": 21,
+                "moves": [],
+                "id": 309,
+                "sprite": "309.png"
+              },
+              {
+                "species": "Wingull",
+                "level": 21,
+                "moves": [],
+                "id": 278,
+                "sprite": "278.png"
+              },
+              {
+                "species": "Quilava",
+                "level": 24,
+                "moves": [],
+                "id": 156,
+                "sprite": "156.png"
+              }
+            ]
+          },
+          {
+            "label": "Totodile",
+            "party": [
+              {
+                "species": "Swellow",
+                "level": 23,
+                "moves": [],
+                "id": 277,
+                "sprite": "277.png"
+              },
+              {
+                "species": "Electrike",
+                "level": 21,
+                "moves": [],
+                "id": 309,
+                "sprite": "309.png"
+              },
+              {
+                "species": "Wingull",
+                "level": 21,
+                "moves": [],
+                "id": 278,
+                "sprite": "278.png"
+              },
+              {
+                "species": "Croconaw",
+                "level": 24,
+                "moves": [],
+                "id": 159,
+                "sprite": "159.png"
+              }
+            ]
+          },
+          {
+            "label": "Treecko",
+            "party": [
+              {
+                "species": "Swellow",
+                "level": 23,
+                "moves": [],
+                "id": 277,
+                "sprite": "277.png"
+              },
+              {
+                "species": "Electrike",
+                "level": 21,
+                "moves": [],
+                "id": 309,
+                "sprite": "309.png"
+              },
+              {
+                "species": "Wingull",
+                "level": 21,
+                "moves": [],
+                "id": 278,
+                "sprite": "278.png"
+              },
+              {
+                "species": "Grovyle",
+                "level": 24,
+                "moves": [],
+                "id": 253,
+                "sprite": "253.png"
+              }
+            ]
+          },
+          {
+            "label": "Torchic",
+            "party": [
+              {
+                "species": "Swellow",
+                "level": 23,
+                "moves": [],
+                "id": 277,
+                "sprite": "277.png"
+              },
+              {
+                "species": "Electrike",
+                "level": 21,
+                "moves": [],
+                "id": 309,
+                "sprite": "309.png"
+              },
+              {
+                "species": "Wingull",
+                "level": 21,
+                "moves": [],
+                "id": 278,
+                "sprite": "278.png"
+              },
+              {
+                "species": "Combusken",
+                "level": 24,
+                "moves": [],
+                "id": 256,
+                "sprite": "256.png"
+              }
+            ]
+          },
+          {
+            "label": "Mudkip",
+            "party": [
+              {
+                "species": "Swellow",
+                "level": 23,
+                "moves": [],
+                "id": 277,
+                "sprite": "277.png"
+              },
+              {
+                "species": "Electrike",
+                "level": 21,
+                "moves": [],
+                "id": 309,
+                "sprite": "309.png"
+              },
+              {
+                "species": "Wingull",
+                "level": 21,
+                "moves": [],
+                "id": 278,
+                "sprite": "278.png"
+              },
+              {
+                "species": "Marshtomp",
+                "level": 24,
+                "moves": [],
+                "id": 259,
+                "sprite": "259.png"
+              }
+            ]
+          }
+        ],
+        "party": [
+          {
+            "species": "Swellow",
+            "level": 23,
+            "moves": [],
+            "id": 277,
+            "sprite": "277.png"
+          },
+          {
+            "species": "Electrike",
+            "level": 21,
+            "moves": [],
+            "id": 309,
+            "sprite": "309.png"
+          },
+          {
+            "species": "Wingull",
+            "level": 21,
+            "moves": [],
+            "id": 278,
+            "sprite": "278.png"
+          },
+          {
+            "species": "Ivysaur",
+            "level": 24,
+            "moves": [],
+            "id": 2,
+            "sprite": "2.png"
           }
         ]
       },
       {
         "id": "rival_blue_tower",
-        "name": "Kai",
+        "name": "Blue",
         "sprite": "battles/kai.png",
         "area": "Torre Pokémon",
         "teams": [
@@ -2502,6 +3558,43 @@
               }
             ]
           }
+        ],
+        "party": [
+          {
+            "species": "Pidgeotto",
+            "level": 25,
+            "moves": [],
+            "id": 17,
+            "sprite": "17.png"
+          },
+          {
+            "species": "Growlithe",
+            "level": 23,
+            "moves": [],
+            "id": 58,
+            "sprite": "58.png"
+          },
+          {
+            "species": "Exeggcute",
+            "level": 22,
+            "moves": [],
+            "id": 102,
+            "sprite": "102.png"
+          },
+          {
+            "species": "Kadabra",
+            "level": 20,
+            "moves": [],
+            "id": 64,
+            "sprite": "64.png"
+          },
+          {
+            "species": "Wartortle",
+            "level": 25,
+            "moves": [],
+            "id": 8,
+            "sprite": "8.png"
+          }
         ]
       }
     ],
@@ -2612,6 +3705,136 @@
                 "sprite": "7.png"
               }
             ]
+          },
+          {
+            "label": "Chikorita",
+            "party": [
+              {
+                "species": "Pidgey",
+                "level": 9,
+                "moves": [],
+                "id": 16,
+                "sprite": "16.png"
+              },
+              {
+                "species": "Chikorita",
+                "level": 9,
+                "moves": [],
+                "id": 152,
+                "sprite": "152.png"
+              }
+            ]
+          },
+          {
+            "label": "Cyndaquil",
+            "party": [
+              {
+                "species": "Pidgey",
+                "level": 9,
+                "moves": [],
+                "id": 16,
+                "sprite": "16.png"
+              },
+              {
+                "species": "Cyndaquil",
+                "level": 9,
+                "moves": [],
+                "id": 155,
+                "sprite": "155.png"
+              }
+            ]
+          },
+          {
+            "label": "Totodile",
+            "party": [
+              {
+                "species": "Pidgey",
+                "level": 9,
+                "moves": [],
+                "id": 16,
+                "sprite": "16.png"
+              },
+              {
+                "species": "Totodile",
+                "level": 9,
+                "moves": [],
+                "id": 158,
+                "sprite": "158.png"
+              }
+            ]
+          },
+          {
+            "label": "Treecko",
+            "party": [
+              {
+                "species": "Pidgey",
+                "level": 9,
+                "moves": [],
+                "id": 16,
+                "sprite": "16.png"
+              },
+              {
+                "species": "Treecko",
+                "level": 9,
+                "moves": [],
+                "id": 252,
+                "sprite": "252.png"
+              }
+            ]
+          },
+          {
+            "label": "Torchic",
+            "party": [
+              {
+                "species": "Pidgey",
+                "level": 9,
+                "moves": [],
+                "id": 16,
+                "sprite": "16.png"
+              },
+              {
+                "species": "Torchic",
+                "level": 9,
+                "moves": [],
+                "id": 255,
+                "sprite": "255.png"
+              }
+            ]
+          },
+          {
+            "label": "Mudkip",
+            "party": [
+              {
+                "species": "Pidgey",
+                "level": 9,
+                "moves": [],
+                "id": 16,
+                "sprite": "16.png"
+              },
+              {
+                "species": "Mudkip",
+                "level": 9,
+                "moves": [],
+                "id": 258,
+                "sprite": "258.png"
+              }
+            ]
+          }
+        ],
+        "party": [
+          {
+            "species": "Pidgey",
+            "level": 9,
+            "moves": [],
+            "id": 16,
+            "sprite": "16.png"
+          },
+          {
+            "species": "Bulbasaur",
+            "level": 9,
+            "moves": [],
+            "id": 1,
+            "sprite": "1.png"
           }
         ]
       },
@@ -2771,6 +3994,53 @@
               }
             ]
           }
+        ],
+        "party": [
+          {
+            "species": "Pidgeotto",
+            "level": 17,
+            "moves": [
+              "tackle",
+              "sand_attack",
+              "gust",
+              "quick_attack"
+            ],
+            "id": 17,
+            "sprite": "17.png"
+          },
+          {
+            "species": "Abra",
+            "level": 16,
+            "moves": [
+              "confusion",
+              "teleport"
+            ],
+            "id": 63,
+            "sprite": "63.png"
+          },
+          {
+            "species": "Rattata",
+            "level": 15,
+            "moves": [
+              "tackle",
+              "tail_whip",
+              "quick_attack"
+            ],
+            "id": 19,
+            "sprite": "19.png"
+          },
+          {
+            "species": "Charmander",
+            "level": 18,
+            "moves": [
+              "metal_claw",
+              "ember",
+              "growl",
+              "scratch"
+            ],
+            "id": 4,
+            "sprite": "4.png"
+          }
         ]
       },
       {
@@ -2877,6 +4147,234 @@
                 "sprite": "7.png"
               }
             ]
+          },
+          {
+            "label": "Chikorita",
+            "party": [
+              {
+                "species": "Pidgeotto",
+                "level": 19,
+                "moves": [],
+                "id": 17,
+                "sprite": "17.png"
+              },
+              {
+                "species": "Raticate",
+                "level": 16,
+                "moves": [],
+                "id": 20,
+                "sprite": "20.png"
+              },
+              {
+                "species": "Kadabra",
+                "level": 18,
+                "moves": [],
+                "id": 64,
+                "sprite": "64.png"
+              },
+              {
+                "species": "Chikorita",
+                "level": 20,
+                "moves": [],
+                "id": 152,
+                "sprite": "152.png"
+              }
+            ]
+          },
+          {
+            "label": "Cyndaquil",
+            "party": [
+              {
+                "species": "Pidgeotto",
+                "level": 19,
+                "moves": [],
+                "id": 17,
+                "sprite": "17.png"
+              },
+              {
+                "species": "Raticate",
+                "level": 16,
+                "moves": [],
+                "id": 20,
+                "sprite": "20.png"
+              },
+              {
+                "species": "Kadabra",
+                "level": 18,
+                "moves": [],
+                "id": 64,
+                "sprite": "64.png"
+              },
+              {
+                "species": "Cyndaquil",
+                "level": 20,
+                "moves": [],
+                "id": 155,
+                "sprite": "155.png"
+              }
+            ]
+          },
+          {
+            "label": "Totodile",
+            "party": [
+              {
+                "species": "Pidgeotto",
+                "level": 19,
+                "moves": [],
+                "id": 17,
+                "sprite": "17.png"
+              },
+              {
+                "species": "Raticate",
+                "level": 16,
+                "moves": [],
+                "id": 20,
+                "sprite": "20.png"
+              },
+              {
+                "species": "Kadabra",
+                "level": 18,
+                "moves": [],
+                "id": 64,
+                "sprite": "64.png"
+              },
+              {
+                "species": "Totodile",
+                "level": 20,
+                "moves": [],
+                "id": 158,
+                "sprite": "158.png"
+              }
+            ]
+          },
+          {
+            "label": "Treecko",
+            "party": [
+              {
+                "species": "Pidgeotto",
+                "level": 19,
+                "moves": [],
+                "id": 17,
+                "sprite": "17.png"
+              },
+              {
+                "species": "Raticate",
+                "level": 16,
+                "moves": [],
+                "id": 20,
+                "sprite": "20.png"
+              },
+              {
+                "species": "Kadabra",
+                "level": 18,
+                "moves": [],
+                "id": 64,
+                "sprite": "64.png"
+              },
+              {
+                "species": "Treecko",
+                "level": 20,
+                "moves": [],
+                "id": 252,
+                "sprite": "252.png"
+              }
+            ]
+          },
+          {
+            "label": "Torchic",
+            "party": [
+              {
+                "species": "Pidgeotto",
+                "level": 19,
+                "moves": [],
+                "id": 17,
+                "sprite": "17.png"
+              },
+              {
+                "species": "Raticate",
+                "level": 16,
+                "moves": [],
+                "id": 20,
+                "sprite": "20.png"
+              },
+              {
+                "species": "Kadabra",
+                "level": 18,
+                "moves": [],
+                "id": 64,
+                "sprite": "64.png"
+              },
+              {
+                "species": "Torchic",
+                "level": 20,
+                "moves": [],
+                "id": 255,
+                "sprite": "255.png"
+              }
+            ]
+          },
+          {
+            "label": "Mudkip",
+            "party": [
+              {
+                "species": "Pidgeotto",
+                "level": 19,
+                "moves": [],
+                "id": 17,
+                "sprite": "17.png"
+              },
+              {
+                "species": "Raticate",
+                "level": 16,
+                "moves": [],
+                "id": 20,
+                "sprite": "20.png"
+              },
+              {
+                "species": "Kadabra",
+                "level": 18,
+                "moves": [],
+                "id": 64,
+                "sprite": "64.png"
+              },
+              {
+                "species": "Mudkip",
+                "level": 20,
+                "moves": [],
+                "id": 258,
+                "sprite": "258.png"
+              }
+            ]
+          }
+        ],
+        "party": [
+          {
+            "species": "Pidgeotto",
+            "level": 19,
+            "moves": [],
+            "id": 17,
+            "sprite": "17.png"
+          },
+          {
+            "species": "Raticate",
+            "level": 16,
+            "moves": [],
+            "id": 20,
+            "sprite": "20.png"
+          },
+          {
+            "species": "Kadabra",
+            "level": 18,
+            "moves": [],
+            "id": 64,
+            "sprite": "64.png"
+          },
+          {
+            "species": "Bulbasaur",
+            "level": 20,
+            "moves": [],
+            "id": 1,
+            "sprite": "1.png"
           }
         ]
       },
@@ -3005,6 +4503,43 @@
                 "sprite": "5.png"
               }
             ]
+          }
+        ],
+        "party": [
+          {
+            "species": "Pidgeotto",
+            "level": 25,
+            "moves": [],
+            "id": 17,
+            "sprite": "17.png"
+          },
+          {
+            "species": "Growlithe",
+            "level": 23,
+            "moves": [],
+            "id": 58,
+            "sprite": "58.png"
+          },
+          {
+            "species": "Exeggcute",
+            "level": 22,
+            "moves": [],
+            "id": 102,
+            "sprite": "102.png"
+          },
+          {
+            "species": "Kadabra",
+            "level": 20,
+            "moves": [],
+            "id": 64,
+            "sprite": "64.png"
+          },
+          {
+            "species": "Wartortle",
+            "level": 25,
+            "moves": [],
+            "id": 8,
+            "sprite": "8.png"
           }
         ]
       }
@@ -3940,7 +5475,7 @@
               "scary_face"
             ],
             "id": 142,
-            "sprite": null
+            "sprite": "142.png"
           },
           {
             "species": "Dragonite",
@@ -3956,7 +5491,3588 @@
           }
         ]
       }
-    ]
+    ],
+    "story": {
+      "entrants": [
+        {
+          "id": "liga-kai",
+          "name": "Kai",
+          "area": "Desafiante",
+          "party": [
+            {
+              "species": "Swellow",
+              "level": 60,
+              "moves": [
+                "aerial_ace",
+                "facade",
+                "quick_attack",
+                "steel_wing"
+              ],
+              "id": 277,
+              "sprite": "277.png"
+            },
+            {
+              "species": "Manectric",
+              "level": 60,
+              "moves": [
+                "thunderbolt",
+                "bite",
+                "quick_attack",
+                "thunder_wave"
+              ],
+              "id": 310,
+              "sprite": "310.png"
+            },
+            {
+              "species": "Pelipper",
+              "level": 60,
+              "moves": [
+                "surf",
+                "air_slash",
+                "ice_beam",
+                "protect"
+              ],
+              "id": 279,
+              "sprite": "279.png"
+            },
+            {
+              "species": "Breloom",
+              "level": 60,
+              "moves": [
+                "sky_uppercut",
+                "seed_bomb",
+                "mach_punch",
+                "spore"
+              ],
+              "id": 286,
+              "sprite": "286.png"
+            },
+            {
+              "species": "Aggron",
+              "level": 60,
+              "moves": [
+                "iron_tail",
+                "rock_slide",
+                "earthquake",
+                "dragon_claw"
+              ],
+              "id": 306,
+              "sprite": "306.png"
+            },
+            {
+              "species": "Blastoise",
+              "level": 60,
+              "moves": [
+                "hydro_pump",
+                "ice_beam",
+                "bite",
+                "surf"
+              ],
+              "id": 9,
+              "sprite": "9.png"
+            }
+          ],
+          "sprite": "battles/kai_liga.png",
+          "teams": [
+            {
+              "label": "Bulbasaur",
+              "party": [
+                {
+                  "species": "Swellow",
+                  "level": 60,
+                  "moves": [
+                    "aerial_ace",
+                    "facade",
+                    "quick_attack",
+                    "steel_wing"
+                  ],
+                  "id": 277,
+                  "sprite": "277.png"
+                },
+                {
+                  "species": "Manectric",
+                  "level": 60,
+                  "moves": [
+                    "thunderbolt",
+                    "bite",
+                    "quick_attack",
+                    "thunder_wave"
+                  ],
+                  "id": 310,
+                  "sprite": "310.png"
+                },
+                {
+                  "species": "Pelipper",
+                  "level": 60,
+                  "moves": [
+                    "surf",
+                    "air_slash",
+                    "ice_beam",
+                    "protect"
+                  ],
+                  "id": 279,
+                  "sprite": "279.png"
+                },
+                {
+                  "species": "Breloom",
+                  "level": 60,
+                  "moves": [
+                    "sky_uppercut",
+                    "seed_bomb",
+                    "mach_punch",
+                    "spore"
+                  ],
+                  "id": 286,
+                  "sprite": "286.png"
+                },
+                {
+                  "species": "Aggron",
+                  "level": 60,
+                  "moves": [
+                    "iron_tail",
+                    "rock_slide",
+                    "earthquake",
+                    "dragon_claw"
+                  ],
+                  "id": 306,
+                  "sprite": "306.png"
+                },
+                {
+                  "species": "Venusaur",
+                  "level": 60,
+                  "moves": [
+                    "giga_drain",
+                    "sludge_bomb",
+                    "sleep_powder",
+                    "petal_dance"
+                  ],
+                  "id": 3,
+                  "sprite": "3.png"
+                }
+              ]
+            },
+            {
+              "label": "Charmander",
+              "party": [
+                {
+                  "species": "Swellow",
+                  "level": 60,
+                  "moves": [
+                    "aerial_ace",
+                    "facade",
+                    "quick_attack",
+                    "steel_wing"
+                  ],
+                  "id": 277,
+                  "sprite": "277.png"
+                },
+                {
+                  "species": "Manectric",
+                  "level": 60,
+                  "moves": [
+                    "thunderbolt",
+                    "bite",
+                    "quick_attack",
+                    "thunder_wave"
+                  ],
+                  "id": 310,
+                  "sprite": "310.png"
+                },
+                {
+                  "species": "Pelipper",
+                  "level": 60,
+                  "moves": [
+                    "surf",
+                    "air_slash",
+                    "ice_beam",
+                    "protect"
+                  ],
+                  "id": 279,
+                  "sprite": "279.png"
+                },
+                {
+                  "species": "Breloom",
+                  "level": 60,
+                  "moves": [
+                    "sky_uppercut",
+                    "seed_bomb",
+                    "mach_punch",
+                    "spore"
+                  ],
+                  "id": 286,
+                  "sprite": "286.png"
+                },
+                {
+                  "species": "Aggron",
+                  "level": 60,
+                  "moves": [
+                    "iron_tail",
+                    "rock_slide",
+                    "earthquake",
+                    "dragon_claw"
+                  ],
+                  "id": 306,
+                  "sprite": "306.png"
+                },
+                {
+                  "species": "Charizard",
+                  "level": 60,
+                  "moves": [
+                    "flamethrower",
+                    "air_slash",
+                    "dragon_claw",
+                    "slash"
+                  ],
+                  "id": 6,
+                  "sprite": "6.png"
+                }
+              ]
+            },
+            {
+              "label": "Squirtle",
+              "party": [
+                {
+                  "species": "Swellow",
+                  "level": 60,
+                  "moves": [
+                    "aerial_ace",
+                    "facade",
+                    "quick_attack",
+                    "steel_wing"
+                  ],
+                  "id": 277,
+                  "sprite": "277.png"
+                },
+                {
+                  "species": "Manectric",
+                  "level": 60,
+                  "moves": [
+                    "thunderbolt",
+                    "bite",
+                    "quick_attack",
+                    "thunder_wave"
+                  ],
+                  "id": 310,
+                  "sprite": "310.png"
+                },
+                {
+                  "species": "Pelipper",
+                  "level": 60,
+                  "moves": [
+                    "surf",
+                    "air_slash",
+                    "ice_beam",
+                    "protect"
+                  ],
+                  "id": 279,
+                  "sprite": "279.png"
+                },
+                {
+                  "species": "Breloom",
+                  "level": 60,
+                  "moves": [
+                    "sky_uppercut",
+                    "seed_bomb",
+                    "mach_punch",
+                    "spore"
+                  ],
+                  "id": 286,
+                  "sprite": "286.png"
+                },
+                {
+                  "species": "Aggron",
+                  "level": 60,
+                  "moves": [
+                    "iron_tail",
+                    "rock_slide",
+                    "earthquake",
+                    "dragon_claw"
+                  ],
+                  "id": 306,
+                  "sprite": "306.png"
+                },
+                {
+                  "species": "Blastoise",
+                  "level": 60,
+                  "moves": [
+                    "hydro_pump",
+                    "ice_beam",
+                    "bite",
+                    "surf"
+                  ],
+                  "id": 9,
+                  "sprite": "9.png"
+                }
+              ]
+            },
+            {
+              "label": "Chikorita",
+              "party": [
+                {
+                  "species": "Swellow",
+                  "level": 60,
+                  "moves": [
+                    "aerial_ace",
+                    "facade",
+                    "quick_attack",
+                    "steel_wing"
+                  ],
+                  "id": 277,
+                  "sprite": "277.png"
+                },
+                {
+                  "species": "Manectric",
+                  "level": 60,
+                  "moves": [
+                    "thunderbolt",
+                    "bite",
+                    "quick_attack",
+                    "thunder_wave"
+                  ],
+                  "id": 310,
+                  "sprite": "310.png"
+                },
+                {
+                  "species": "Pelipper",
+                  "level": 60,
+                  "moves": [
+                    "surf",
+                    "air_slash",
+                    "ice_beam",
+                    "protect"
+                  ],
+                  "id": 279,
+                  "sprite": "279.png"
+                },
+                {
+                  "species": "Breloom",
+                  "level": 60,
+                  "moves": [
+                    "sky_uppercut",
+                    "seed_bomb",
+                    "mach_punch",
+                    "spore"
+                  ],
+                  "id": 286,
+                  "sprite": "286.png"
+                },
+                {
+                  "species": "Aggron",
+                  "level": 60,
+                  "moves": [
+                    "iron_tail",
+                    "rock_slide",
+                    "earthquake",
+                    "dragon_claw"
+                  ],
+                  "id": 306,
+                  "sprite": "306.png"
+                },
+                {
+                  "species": "Meganium",
+                  "level": 60,
+                  "moves": [
+                    "energy_ball",
+                    "body_slam",
+                    "earthquake",
+                    "synthesis"
+                  ],
+                  "id": 154,
+                  "sprite": "154.png"
+                }
+              ]
+            },
+            {
+              "label": "Cyndaquil",
+              "party": [
+                {
+                  "species": "Swellow",
+                  "level": 60,
+                  "moves": [
+                    "aerial_ace",
+                    "facade",
+                    "quick_attack",
+                    "steel_wing"
+                  ],
+                  "id": 277,
+                  "sprite": "277.png"
+                },
+                {
+                  "species": "Manectric",
+                  "level": 60,
+                  "moves": [
+                    "thunderbolt",
+                    "bite",
+                    "quick_attack",
+                    "thunder_wave"
+                  ],
+                  "id": 310,
+                  "sprite": "310.png"
+                },
+                {
+                  "species": "Pelipper",
+                  "level": 60,
+                  "moves": [
+                    "surf",
+                    "air_slash",
+                    "ice_beam",
+                    "protect"
+                  ],
+                  "id": 279,
+                  "sprite": "279.png"
+                },
+                {
+                  "species": "Breloom",
+                  "level": 60,
+                  "moves": [
+                    "sky_uppercut",
+                    "seed_bomb",
+                    "mach_punch",
+                    "spore"
+                  ],
+                  "id": 286,
+                  "sprite": "286.png"
+                },
+                {
+                  "species": "Aggron",
+                  "level": 60,
+                  "moves": [
+                    "iron_tail",
+                    "rock_slide",
+                    "earthquake",
+                    "dragon_claw"
+                  ],
+                  "id": 306,
+                  "sprite": "306.png"
+                },
+                {
+                  "species": "Typhlosion",
+                  "level": 60,
+                  "moves": [
+                    "flamethrower",
+                    "shadow_ball",
+                    "earthquake",
+                    "quick_attack"
+                  ],
+                  "id": 157,
+                  "sprite": "157.png"
+                }
+              ]
+            },
+            {
+              "label": "Totodile",
+              "party": [
+                {
+                  "species": "Swellow",
+                  "level": 60,
+                  "moves": [
+                    "aerial_ace",
+                    "facade",
+                    "quick_attack",
+                    "steel_wing"
+                  ],
+                  "id": 277,
+                  "sprite": "277.png"
+                },
+                {
+                  "species": "Manectric",
+                  "level": 60,
+                  "moves": [
+                    "thunderbolt",
+                    "bite",
+                    "quick_attack",
+                    "thunder_wave"
+                  ],
+                  "id": 310,
+                  "sprite": "310.png"
+                },
+                {
+                  "species": "Pelipper",
+                  "level": 60,
+                  "moves": [
+                    "surf",
+                    "air_slash",
+                    "ice_beam",
+                    "protect"
+                  ],
+                  "id": 279,
+                  "sprite": "279.png"
+                },
+                {
+                  "species": "Breloom",
+                  "level": 60,
+                  "moves": [
+                    "sky_uppercut",
+                    "seed_bomb",
+                    "mach_punch",
+                    "spore"
+                  ],
+                  "id": 286,
+                  "sprite": "286.png"
+                },
+                {
+                  "species": "Aggron",
+                  "level": 60,
+                  "moves": [
+                    "iron_tail",
+                    "rock_slide",
+                    "earthquake",
+                    "dragon_claw"
+                  ],
+                  "id": 306,
+                  "sprite": "306.png"
+                },
+                {
+                  "species": "Feraligatr",
+                  "level": 60,
+                  "moves": [
+                    "liquidation",
+                    "crunch",
+                    "ice_punch",
+                    "dragon_dance"
+                  ],
+                  "id": 160,
+                  "sprite": "160.png"
+                }
+              ]
+            },
+            {
+              "label": "Treecko",
+              "party": [
+                {
+                  "species": "Swellow",
+                  "level": 60,
+                  "moves": [
+                    "aerial_ace",
+                    "facade",
+                    "quick_attack",
+                    "steel_wing"
+                  ],
+                  "id": 277,
+                  "sprite": "277.png"
+                },
+                {
+                  "species": "Manectric",
+                  "level": 60,
+                  "moves": [
+                    "thunderbolt",
+                    "bite",
+                    "quick_attack",
+                    "thunder_wave"
+                  ],
+                  "id": 310,
+                  "sprite": "310.png"
+                },
+                {
+                  "species": "Pelipper",
+                  "level": 60,
+                  "moves": [
+                    "surf",
+                    "air_slash",
+                    "ice_beam",
+                    "protect"
+                  ],
+                  "id": 279,
+                  "sprite": "279.png"
+                },
+                {
+                  "species": "Breloom",
+                  "level": 60,
+                  "moves": [
+                    "sky_uppercut",
+                    "seed_bomb",
+                    "mach_punch",
+                    "spore"
+                  ],
+                  "id": 286,
+                  "sprite": "286.png"
+                },
+                {
+                  "species": "Aggron",
+                  "level": 60,
+                  "moves": [
+                    "iron_tail",
+                    "rock_slide",
+                    "earthquake",
+                    "dragon_claw"
+                  ],
+                  "id": 306,
+                  "sprite": "306.png"
+                },
+                {
+                  "species": "Sceptile",
+                  "level": 60,
+                  "moves": [
+                    "giga_drain",
+                    "dragon_pulse",
+                    "x_scissor",
+                    "quick_attack"
+                  ],
+                  "id": 254,
+                  "sprite": "254.png"
+                }
+              ]
+            },
+            {
+              "label": "Torchic",
+              "party": [
+                {
+                  "species": "Swellow",
+                  "level": 60,
+                  "moves": [
+                    "aerial_ace",
+                    "facade",
+                    "quick_attack",
+                    "steel_wing"
+                  ],
+                  "id": 277,
+                  "sprite": "277.png"
+                },
+                {
+                  "species": "Manectric",
+                  "level": 60,
+                  "moves": [
+                    "thunderbolt",
+                    "bite",
+                    "quick_attack",
+                    "thunder_wave"
+                  ],
+                  "id": 310,
+                  "sprite": "310.png"
+                },
+                {
+                  "species": "Pelipper",
+                  "level": 60,
+                  "moves": [
+                    "surf",
+                    "air_slash",
+                    "ice_beam",
+                    "protect"
+                  ],
+                  "id": 279,
+                  "sprite": "279.png"
+                },
+                {
+                  "species": "Breloom",
+                  "level": 60,
+                  "moves": [
+                    "sky_uppercut",
+                    "seed_bomb",
+                    "mach_punch",
+                    "spore"
+                  ],
+                  "id": 286,
+                  "sprite": "286.png"
+                },
+                {
+                  "species": "Aggron",
+                  "level": 60,
+                  "moves": [
+                    "iron_tail",
+                    "rock_slide",
+                    "earthquake",
+                    "dragon_claw"
+                  ],
+                  "id": 306,
+                  "sprite": "306.png"
+                },
+                {
+                  "species": "Blaziken",
+                  "level": 60,
+                  "moves": [
+                    "fire_punch",
+                    "brick_break",
+                    "aerial_ace",
+                    "bulk_up"
+                  ],
+                  "id": 257,
+                  "sprite": "257.png"
+                }
+              ]
+            },
+            {
+              "label": "Mudkip",
+              "party": [
+                {
+                  "species": "Swellow",
+                  "level": 60,
+                  "moves": [
+                    "aerial_ace",
+                    "facade",
+                    "quick_attack",
+                    "steel_wing"
+                  ],
+                  "id": 277,
+                  "sprite": "277.png"
+                },
+                {
+                  "species": "Manectric",
+                  "level": 60,
+                  "moves": [
+                    "thunderbolt",
+                    "bite",
+                    "quick_attack",
+                    "thunder_wave"
+                  ],
+                  "id": 310,
+                  "sprite": "310.png"
+                },
+                {
+                  "species": "Pelipper",
+                  "level": 60,
+                  "moves": [
+                    "surf",
+                    "air_slash",
+                    "ice_beam",
+                    "protect"
+                  ],
+                  "id": 279,
+                  "sprite": "279.png"
+                },
+                {
+                  "species": "Breloom",
+                  "level": 60,
+                  "moves": [
+                    "sky_uppercut",
+                    "seed_bomb",
+                    "mach_punch",
+                    "spore"
+                  ],
+                  "id": 286,
+                  "sprite": "286.png"
+                },
+                {
+                  "species": "Aggron",
+                  "level": 60,
+                  "moves": [
+                    "iron_tail",
+                    "rock_slide",
+                    "earthquake",
+                    "dragon_claw"
+                  ],
+                  "id": 306,
+                  "sprite": "306.png"
+                },
+                {
+                  "species": "Swampert",
+                  "level": 60,
+                  "moves": [
+                    "liquidation",
+                    "earthquake",
+                    "ice_punch",
+                    "rock_slide"
+                  ],
+                  "id": 260,
+                  "sprite": "260.png"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "liga-lorelei",
+          "name": "Lorelei",
+          "area": "Elite Four",
+          "party": [
+            {
+              "species": "Dewgong",
+              "level": 60,
+              "moves": [
+                "surf",
+                "ice_beam",
+                "play_rough",
+                "charm"
+              ],
+              "id": 87,
+              "sprite": "87.png"
+            },
+            {
+              "species": "Cloyster",
+              "level": 60,
+              "moves": [
+                "liquidation",
+                "ice_beam",
+                "body_slam",
+                "iron_defense"
+              ],
+              "id": 91,
+              "sprite": "91.png"
+            },
+            {
+              "species": "Starmie",
+              "level": 60,
+              "moves": [
+                "surf",
+                "psychic",
+                "ice_beam",
+                "recover"
+              ],
+              "id": 121,
+              "sprite": "121.png"
+            },
+            {
+              "species": "Jynx",
+              "level": 60,
+              "moves": [
+                "ice_beam",
+                "psychic",
+                "energy_ball",
+                "calm_mind"
+              ],
+              "id": 124,
+              "sprite": "124.png"
+            },
+            {
+              "species": "Glalie",
+              "level": 60,
+              "moves": [
+                "ice_beam",
+                "earthquake",
+                "foul_play",
+                "scary_face"
+              ],
+              "id": 362,
+              "sprite": "362.png"
+            },
+            {
+              "species": "Walrein",
+              "level": 60,
+              "moves": [
+                "ice_beam",
+                "surf",
+                "earthquake",
+                "swords_dance"
+              ],
+              "id": 365,
+              "sprite": "365.png"
+            }
+          ],
+          "sprite": "battles/lorelei_10.png"
+        },
+        {
+          "id": "liga-bruno",
+          "name": "Bruno",
+          "area": "Elite Four",
+          "party": [
+            {
+              "species": "Hitmontop",
+              "level": 60,
+              "moves": [
+                "close_combat",
+                "earthquake",
+                "body_slam",
+                "bulk_up"
+              ],
+              "id": 237,
+              "sprite": "237.png"
+            },
+            {
+              "species": "Hariyama",
+              "level": 60,
+              "moves": [
+                "close_combat",
+                "earthquake",
+                "body_slam",
+                "bulk_up"
+              ],
+              "id": 297,
+              "sprite": "297.png"
+            },
+            {
+              "species": "Heracross",
+              "level": 60,
+              "moves": [
+                "megahorn",
+                "close_combat",
+                "bullet_seed",
+                "swords_dance"
+              ],
+              "id": 214,
+              "sprite": "214.png"
+            },
+            {
+              "species": "Hitmonchan",
+              "level": 60,
+              "moves": [
+                "close_combat",
+                "earthquake",
+                "body_slam",
+                "swords_dance"
+              ],
+              "id": 107,
+              "sprite": "107.png"
+            },
+            {
+              "species": "Steelix",
+              "level": 60,
+              "moves": [
+                "iron_tail",
+                "earthquake",
+                "body_slam",
+                "dragon_dance"
+              ],
+              "id": 208,
+              "sprite": "208.png"
+            },
+            {
+              "species": "Poliwrath",
+              "level": 60,
+              "moves": [
+                "liquidation",
+                "close_combat",
+                "earthquake",
+                "bulk_up"
+              ],
+              "id": 62,
+              "sprite": "62.png"
+            }
+          ],
+          "sprite": "battles/bruno_10.png"
+        },
+        {
+          "id": "liga-agatha",
+          "name": "Agatha",
+          "area": "Elite Four",
+          "party": [
+            {
+              "species": "Gengar",
+              "level": 60,
+              "moves": [
+                "shadow_ball",
+                "sludge_wave",
+                "thunderbolt",
+                "nasty_plot"
+              ],
+              "id": 94,
+              "sprite": "94.png"
+            },
+            {
+              "species": "Arbok",
+              "level": 60,
+              "moves": [
+                "poison_jab",
+                "earthquake",
+                "body_slam",
+                "toxic"
+              ],
+              "id": 24,
+              "sprite": "24.png"
+            },
+            {
+              "species": "Banette",
+              "level": 60,
+              "moves": [
+                "shadow_claw",
+                "foul_play",
+                "gunk_shot",
+                "swords_dance"
+              ],
+              "id": 354,
+              "sprite": "354.png"
+            },
+            {
+              "species": "Weezing",
+              "level": 60,
+              "moves": [
+                "sludge_wave",
+                "heat_wave",
+                "thunderbolt",
+                "will_o_wisp"
+              ],
+              "id": 110,
+              "sprite": "110.png"
+            },
+            {
+              "species": "Crobat",
+              "level": 60,
+              "moves": [
+                "cross_poison",
+                "brave_bird",
+                "crunch",
+                "toxic"
+              ],
+              "id": 169,
+              "sprite": "169.png"
+            },
+            {
+              "species": "Mismagius",
+              "level": 60,
+              "moves": [
+                "shadow_ball",
+                "thunderbolt",
+                "energy_ball",
+                "calm_mind"
+              ],
+              "id": 429,
+              "sprite": "429.png"
+            }
+          ],
+          "sprite": "battles/agatha_10.png"
+        },
+        {
+          "id": "liga-will",
+          "name": "Will",
+          "area": "Elite Four",
+          "party": [
+            {
+              "species": "Xatu",
+              "level": 60,
+              "moves": [
+                "psychic",
+                "air_slash",
+                "heat_wave",
+                "calm_mind"
+              ],
+              "id": 178,
+              "sprite": "178.png"
+            },
+            {
+              "species": "Alakazam",
+              "level": 60,
+              "moves": [
+                "psychic",
+                "energy_ball",
+                "dazzling_gleam",
+                "calm_mind"
+              ],
+              "id": 65,
+              "sprite": "65.png"
+            },
+            {
+              "species": "Bronzong",
+              "level": 60,
+              "moves": [
+                "iron_head",
+                "psychic",
+                "earthquake",
+                "confuse_ray"
+              ],
+              "id": 437,
+              "sprite": "437.png"
+            },
+            {
+              "species": "Girafarig",
+              "level": 60,
+              "moves": [
+                "hyper_voice",
+                "psychic",
+                "thunderbolt",
+                "calm_mind"
+              ],
+              "id": 203,
+              "sprite": "203.png"
+            },
+            {
+              "species": "Gardevoir",
+              "level": 60,
+              "moves": [
+                "psychic",
+                "moonblast",
+                "thunderbolt",
+                "calm_mind"
+              ],
+              "id": 282,
+              "sprite": "282.png"
+            },
+            {
+              "species": "Slowking",
+              "level": 60,
+              "moves": [
+                "surf",
+                "psychic",
+                "ice_beam",
+                "calm_mind"
+              ],
+              "id": 199,
+              "sprite": "199.png"
+            }
+          ],
+          "sprite": "battles/will_10.png"
+        },
+        {
+          "id": "liga-bia",
+          "name": "Bia",
+          "area": "Campista",
+          "party": [
+            {
+              "species": "Persian",
+              "level": 60,
+              "moves": [
+                "body_slam",
+                "foul_play",
+                "thunderbolt",
+                "thunder_wave"
+              ],
+              "id": 53,
+              "sprite": "53.png"
+            },
+            {
+              "species": "Sandslash",
+              "level": 60,
+              "moves": [
+                "earthquake",
+                "body_slam",
+                "poison_jab",
+                "swords_dance"
+              ],
+              "id": 28,
+              "sprite": "28.png"
+            },
+            {
+              "species": "Golduck",
+              "level": 60,
+              "moves": [
+                "surf",
+                "ice_beam",
+                "psychic",
+                "calm_mind"
+              ],
+              "id": 55,
+              "sprite": "55.png"
+            },
+            {
+              "species": "Vileplume",
+              "level": 60,
+              "moves": [
+                "petal_dance",
+                "sludge_wave",
+                "moonblast",
+                "sleep_powder"
+              ],
+              "id": 45,
+              "sprite": "45.png"
+            },
+            {
+              "species": "Primeape",
+              "level": 60,
+              "moves": [
+                "close_combat",
+                "earthquake",
+                "thrash",
+                "bulk_up"
+              ],
+              "id": 57,
+              "sprite": "57.png"
+            },
+            {
+              "species": "Noctowl",
+              "level": 60,
+              "moves": [
+                "hyper_voice",
+                "hurricane",
+                "heat_wave",
+                "calm_mind"
+              ],
+              "id": 164,
+              "sprite": "164.png"
+            }
+          ],
+          "sprite": "battles/NPC_016_Picnicker.png"
+        },
+        {
+          "id": "liga-rui",
+          "name": "Rui",
+          "area": "Pescador",
+          "party": [
+            {
+              "species": "Seaking",
+              "level": 60,
+              "moves": [
+                "waterfall",
+                "megahorn",
+                "body_slam",
+                "swords_dance"
+              ],
+              "id": 119,
+              "sprite": "119.png"
+            },
+            {
+              "species": "Quagsire",
+              "level": 60,
+              "moves": [
+                "aqua_tail",
+                "earthquake",
+                "body_slam",
+                "toxic"
+              ],
+              "id": 195,
+              "sprite": "195.png"
+            },
+            {
+              "species": "Tentacruel",
+              "level": 60,
+              "moves": [
+                "surf",
+                "sludge_wave",
+                "ice_beam",
+                "toxic"
+              ],
+              "id": 73,
+              "sprite": "73.png"
+            },
+            {
+              "species": "Kingler",
+              "level": 60,
+              "moves": [
+                "liquidation",
+                "hammer_arm",
+                "high_horsepower",
+                "swords_dance"
+              ],
+              "id": 99,
+              "sprite": "99.png"
+            },
+            {
+              "species": "Mantine",
+              "level": 60,
+              "moves": [
+                "surf",
+                "hurricane",
+                "ice_beam",
+                "agility"
+              ],
+              "id": 226,
+              "sprite": "226.png"
+            },
+            {
+              "species": "Lanturn",
+              "level": 60,
+              "moves": [
+                "surf",
+                "thunderbolt",
+                "ice_beam",
+                "thunder_wave"
+              ],
+              "id": 171,
+              "sprite": "171.png"
+            }
+          ],
+          "sprite": "battles/NPC_068_Fisherman.png"
+        },
+        {
+          "id": "liga-iara",
+          "name": "Iara",
+          "area": "Ciclista",
+          "party": [
+            {
+              "species": "Dodrio",
+              "level": 60,
+              "moves": [
+                "thrash",
+                "brave_bird",
+                "lunge",
+                "swords_dance"
+              ],
+              "id": 85,
+              "sprite": "85.png"
+            },
+            {
+              "species": "Donphan",
+              "level": 60,
+              "moves": [
+                "earthquake",
+                "play_rough",
+                "body_slam",
+                "curse"
+              ],
+              "id": 232,
+              "sprite": "232.png"
+            },
+            {
+              "species": "Rapidash",
+              "level": 60,
+              "moves": [
+                "flare_blitz",
+                "megahorn",
+                "high_horsepower",
+                "swords_dance"
+              ],
+              "id": 78,
+              "sprite": "78.png"
+            },
+            {
+              "species": "Electrode",
+              "level": 60,
+              "moves": [
+                "thunderbolt",
+                "foul_play",
+                "facade",
+                "thunder_wave"
+              ],
+              "id": 101,
+              "sprite": "101.png"
+            },
+            {
+              "species": "Scyther",
+              "level": 60,
+              "moves": [
+                "lunge",
+                "dual_wingbeat",
+                "close_combat",
+                "swords_dance"
+              ],
+              "id": 123,
+              "sprite": "123.png"
+            },
+            {
+              "species": "Furret",
+              "level": 60,
+              "moves": [
+                "body_slam",
+                "play_rough",
+                "seed_bomb",
+                "agility"
+              ],
+              "id": 162,
+              "sprite": "162.png"
+            }
+          ],
+          "sprite": "battles/NPC_004_Ace_Trainer_F.png"
+        },
+        {
+          "id": "liga-nilo",
+          "name": "Nilo",
+          "area": "Montanhista",
+          "party": [
+            {
+              "species": "Graveler",
+              "level": 60,
+              "moves": [
+                "stone_edge",
+                "earthquake",
+                "body_slam",
+                "curse"
+              ],
+              "id": 75,
+              "sprite": "75.png"
+            },
+            {
+              "species": "Skarmory",
+              "level": 60,
+              "moves": [
+                "iron_head",
+                "brave_bird",
+                "body_press",
+                "swords_dance"
+              ],
+              "id": 227,
+              "sprite": "227.png"
+            },
+            {
+              "species": "Poliwrath",
+              "level": 60,
+              "moves": [
+                "liquidation",
+                "close_combat",
+                "earthquake",
+                "bulk_up"
+              ],
+              "id": 62,
+              "sprite": "62.png"
+            },
+            {
+              "species": "Onix",
+              "level": 60,
+              "moves": [
+                "stone_edge",
+                "earthquake",
+                "iron_tail",
+                "dragon_dance"
+              ],
+              "id": 95,
+              "sprite": "95.png"
+            },
+            {
+              "species": "Machoke",
+              "level": 60,
+              "moves": [
+                "close_combat",
+                "earthquake",
+                "body_slam",
+                "bulk_up"
+              ],
+              "id": 67,
+              "sprite": "67.png"
+            },
+            {
+              "species": "Magcargo",
+              "level": 60,
+              "moves": [
+                "heat_wave",
+                "power_gem",
+                "earth_power",
+                "recover"
+              ],
+              "id": 219,
+              "sprite": "219.png"
+            }
+          ],
+          "sprite": "battles/NPC_046_Hiker.png"
+        },
+        {
+          "id": "liga-dora",
+          "name": "Dora",
+          "area": "Criadora",
+          "party": [
+            {
+              "species": "Clefable",
+              "level": 60,
+              "moves": [
+                "moonblast",
+                "ice_beam",
+                "thunderbolt",
+                "calm_mind"
+              ],
+              "id": 36,
+              "sprite": "36.png"
+            },
+            {
+              "species": "Hitmontop",
+              "level": 60,
+              "moves": [
+                "close_combat",
+                "earthquake",
+                "body_slam",
+                "bulk_up"
+              ],
+              "id": 237,
+              "sprite": "237.png"
+            },
+            {
+              "species": "Starmie",
+              "level": 60,
+              "moves": [
+                "surf",
+                "psychic",
+                "ice_beam",
+                "recover"
+              ],
+              "id": 121,
+              "sprite": "121.png"
+            },
+            {
+              "species": "Nidoqueen",
+              "level": 60,
+              "moves": [
+                "sludge_wave",
+                "earthquake",
+                "iron_tail",
+                "toxic"
+              ],
+              "id": 31,
+              "sprite": "31.png"
+            },
+            {
+              "species": "Ampharos",
+              "level": 60,
+              "moves": [
+                "thunderbolt",
+                "dragon_pulse",
+                "dazzling_gleam",
+                "thunder_wave"
+              ],
+              "id": 181,
+              "sprite": "181.png"
+            },
+            {
+              "species": "Flareon",
+              "level": 60,
+              "moves": [
+                "flare_blitz",
+                "body_slam",
+                "bite",
+                "will_o_wisp"
+              ],
+              "id": 136,
+              "sprite": "136.png"
+            }
+          ],
+          "sprite": "battles/NPC_006_Ace_Trainer_F.png"
+        },
+        {
+          "id": "liga-celso",
+          "name": "Celso",
+          "area": "Guarda Florestal",
+          "party": [
+            {
+              "species": "Heracross",
+              "level": 60,
+              "moves": [
+                "megahorn",
+                "close_combat",
+                "bullet_seed",
+                "swords_dance"
+              ],
+              "id": 214,
+              "sprite": "214.png"
+            },
+            {
+              "species": "Fearow",
+              "level": 60,
+              "moves": [
+                "facade",
+                "drill_peck",
+                "drill_run",
+                "agility"
+              ],
+              "id": 22,
+              "sprite": "22.png"
+            },
+            {
+              "species": "Arcanine",
+              "level": 60,
+              "moves": [
+                "flare_blitz",
+                "close_combat",
+                "wild_charge",
+                "will_o_wisp"
+              ],
+              "id": 59,
+              "sprite": "59.png"
+            },
+            {
+              "species": "Lanturn",
+              "level": 60,
+              "moves": [
+                "surf",
+                "thunderbolt",
+                "ice_beam",
+                "thunder_wave"
+              ],
+              "id": 171,
+              "sprite": "171.png"
+            },
+            {
+              "species": "Exeggutor",
+              "level": 60,
+              "moves": [
+                "bullet_seed",
+                "psychic",
+                "sludge_bomb",
+                "calm_mind"
+              ],
+              "id": 103,
+              "sprite": "103.png"
+            },
+            {
+              "species": "Steelix",
+              "level": 60,
+              "moves": [
+                "iron_tail",
+                "earthquake",
+                "body_slam",
+                "dragon_dance"
+              ],
+              "id": 208,
+              "sprite": "208.png"
+            }
+          ],
+          "sprite": "battles/NPC_109.png"
+        },
+        {
+          "id": "liga-mel",
+          "name": "Mel",
+          "area": "Perfumista",
+          "party": [
+            {
+              "species": "Roserade",
+              "level": 60,
+              "moves": [
+                "petal_dance",
+                "sludge_bomb",
+                "dazzling_gleam",
+                "synthesis"
+              ],
+              "id": 407,
+              "sprite": "407.png"
+            },
+            {
+              "species": "Bellossom",
+              "level": 60,
+              "moves": [
+                "petal_dance",
+                "moonblast",
+                "pollen_puff",
+                "quiver_dance"
+              ],
+              "id": 182,
+              "sprite": "182.png"
+            },
+            {
+              "species": "Tangrowth",
+              "level": 60,
+              "moves": [
+                "bullet_seed",
+                "earthquake",
+                "sludge_bomb",
+                "swords_dance"
+              ],
+              "id": 465,
+              "sprite": "465.png"
+            },
+            {
+              "species": "Vileplume",
+              "level": 60,
+              "moves": [
+                "petal_dance",
+                "sludge_wave",
+                "moonblast",
+                "sleep_powder"
+              ],
+              "id": 45,
+              "sprite": "45.png"
+            },
+            {
+              "species": "Sunflora",
+              "level": 60,
+              "moves": [
+                "petal_dance",
+                "earth_power",
+                "sludge_bomb",
+                "leech_seed"
+              ],
+              "id": 192,
+              "sprite": "192.png"
+            },
+            {
+              "species": "Meganium",
+              "level": 60,
+              "moves": [
+                "bullet_seed",
+                "earthquake",
+                "body_slam",
+                "swords_dance"
+              ],
+              "id": 154,
+              "sprite": "154.png"
+            }
+          ],
+          "sprite": "battles/NPC_051_Aroma_Lady.png"
+        },
+        {
+          "id": "liga-caio",
+          "name": "Caio",
+          "area": "Caçador de Insetos",
+          "party": [
+            {
+              "species": "Scizor",
+              "level": 60,
+              "moves": [
+                "lunge",
+                "iron_head",
+                "close_combat",
+                "swords_dance"
+              ],
+              "id": 212,
+              "sprite": "212.png"
+            },
+            {
+              "species": "Yanmega",
+              "level": 60,
+              "moves": [
+                "bug_buzz",
+                "air_cutter",
+                "psychic",
+                "scary_face"
+              ],
+              "id": 469,
+              "sprite": "469.png"
+            },
+            {
+              "species": "Pinsir",
+              "level": 60,
+              "moves": [
+                "x_scissor",
+                "close_combat",
+                "earthquake",
+                "swords_dance"
+              ],
+              "id": 127,
+              "sprite": "127.png"
+            },
+            {
+              "species": "Beedrill",
+              "level": 60,
+              "moves": [
+                "x_scissor",
+                "poison_jab",
+                "brick_break",
+                "swords_dance"
+              ],
+              "id": 15,
+              "sprite": "15.png"
+            },
+            {
+              "species": "Butterfree",
+              "level": 60,
+              "moves": [
+                "bug_buzz",
+                "hurricane",
+                "energy_ball",
+                "quiver_dance"
+              ],
+              "id": 12,
+              "sprite": "12.png"
+            },
+            {
+              "species": "Ariados",
+              "level": 60,
+              "moves": [
+                "lunge",
+                "poison_jab",
+                "foul_play",
+                "swords_dance"
+              ],
+              "id": 168,
+              "sprite": "168.png"
+            }
+          ],
+          "sprite": "battles/NPC_013_Bug_Catcher.png"
+        },
+        {
+          "id": "liga-tais",
+          "name": "Taís",
+          "area": "Nadadora",
+          "party": [
+            {
+              "species": "Milotic",
+              "level": 60,
+              "moves": [
+                "surf",
+                "ice_beam",
+                "dragon_pulse",
+                "dragon_dance"
+              ],
+              "id": 350,
+              "sprite": "350.png"
+            },
+            {
+              "species": "Azumarill",
+              "level": 60,
+              "moves": [
+                "surf",
+                "alluring_voice",
+                "ice_beam",
+                "amnesia"
+              ],
+              "id": 184,
+              "sprite": "184.png"
+            },
+            {
+              "species": "Corsola",
+              "level": 60,
+              "moves": [
+                "surf",
+                "power_gem",
+                "ice_beam",
+                "calm_mind"
+              ],
+              "id": 222,
+              "sprite": "222.png"
+            },
+            {
+              "species": "Vaporeon",
+              "level": 60,
+              "moves": [
+                "surf",
+                "ice_beam",
+                "hyper_voice",
+                "calm_mind"
+              ],
+              "id": 134,
+              "sprite": "134.png"
+            },
+            {
+              "species": "Dewgong",
+              "level": 60,
+              "moves": [
+                "surf",
+                "ice_beam",
+                "play_rough",
+                "charm"
+              ],
+              "id": 87,
+              "sprite": "87.png"
+            },
+            {
+              "species": "Mantine",
+              "level": 60,
+              "moves": [
+                "surf",
+                "hurricane",
+                "ice_beam",
+                "agility"
+              ],
+              "id": 226,
+              "sprite": "226.png"
+            }
+          ],
+          "sprite": "battles/NPC_029_Swimmer_F.png"
+        },
+        {
+          "id": "liga-guto",
+          "name": "Guto",
+          "area": "Faixa Preta",
+          "party": [
+            {
+              "species": "Machamp",
+              "level": 60,
+              "moves": [
+                "close_combat",
+                "earthquake",
+                "body_slam",
+                "bulk_up"
+              ],
+              "id": 68,
+              "sprite": "68.png"
+            },
+            {
+              "species": "Medicham",
+              "level": 60,
+              "moves": [
+                "close_combat",
+                "psychic",
+                "energy_ball",
+                "calm_mind"
+              ],
+              "id": 308,
+              "sprite": "308.png"
+            },
+            {
+              "species": "Primeape",
+              "level": 60,
+              "moves": [
+                "close_combat",
+                "earthquake",
+                "thrash",
+                "bulk_up"
+              ],
+              "id": 57,
+              "sprite": "57.png"
+            },
+            {
+              "species": "Hitmonlee",
+              "level": 60,
+              "moves": [
+                "close_combat",
+                "earthquake",
+                "body_slam",
+                "swords_dance"
+              ],
+              "id": 106,
+              "sprite": "106.png"
+            },
+            {
+              "species": "Hariyama",
+              "level": 60,
+              "moves": [
+                "close_combat",
+                "earthquake",
+                "body_slam",
+                "bulk_up"
+              ],
+              "id": 297,
+              "sprite": "297.png"
+            },
+            {
+              "species": "Hitmonchan",
+              "level": 60,
+              "moves": [
+                "close_combat",
+                "earthquake",
+                "body_slam",
+                "swords_dance"
+              ],
+              "id": 107,
+              "sprite": "107.png"
+            }
+          ],
+          "sprite": "battles/NPC_007_Black_Belt.png"
+        },
+        {
+          "id": "liga-sonia",
+          "name": "Sônia",
+          "area": "Médium",
+          "party": [
+            {
+              "species": "Dusknoir",
+              "level": 60,
+              "moves": [
+                "shadow_punch",
+                "earthquake",
+                "body_slam",
+                "will_o_wisp"
+              ],
+              "id": 477,
+              "sprite": "477.png"
+            },
+            {
+              "species": "Banette",
+              "level": 60,
+              "moves": [
+                "shadow_claw",
+                "foul_play",
+                "gunk_shot",
+                "swords_dance"
+              ],
+              "id": 354,
+              "sprite": "354.png"
+            },
+            {
+              "species": "Froslass",
+              "level": 60,
+              "moves": [
+                "ice_beam",
+                "shadow_ball",
+                "thunderbolt",
+                "will_o_wisp"
+              ],
+              "id": 478,
+              "sprite": "478.png"
+            },
+            {
+              "species": "Haunter",
+              "level": 60,
+              "moves": [
+                "shadow_ball",
+                "sludge_wave",
+                "thunderbolt",
+                "nasty_plot"
+              ],
+              "id": 93,
+              "sprite": "93.png"
+            },
+            {
+              "species": "Sableye",
+              "level": 60,
+              "moves": [
+                "foul_play",
+                "shadow_claw",
+                "body_slam",
+                "bulk_up"
+              ],
+              "id": 302,
+              "sprite": "302.png"
+            },
+            {
+              "species": "Drifblim",
+              "level": 60,
+              "moves": [
+                "shadow_ball",
+                "air_cutter",
+                "thunderbolt",
+                "calm_mind"
+              ],
+              "id": 426,
+              "sprite": "426.png"
+            }
+          ],
+          "sprite": "battles/NPC_078_Medium.png"
+        },
+        {
+          "id": "liga-hugo",
+          "name": "Hugo",
+          "area": "Cuspidor de Fogo",
+          "party": [
+            {
+              "species": "Magmortar",
+              "level": 60,
+              "moves": [
+                "heat_wave",
+                "thunderbolt",
+                "hyper_voice",
+                "will_o_wisp"
+              ],
+              "id": 467,
+              "sprite": "467.png"
+            },
+            {
+              "species": "Houndoom",
+              "level": 60,
+              "moves": [
+                "dark_pulse",
+                "heat_wave",
+                "hyper_voice",
+                "nasty_plot"
+              ],
+              "id": 229,
+              "sprite": "229.png"
+            },
+            {
+              "species": "Torkoal",
+              "level": 60,
+              "moves": [
+                "heat_wave",
+                "earthquake",
+                "sludge_bomb",
+                "will_o_wisp"
+              ],
+              "id": 324,
+              "sprite": "324.png"
+            },
+            {
+              "species": "Rapidash",
+              "level": 60,
+              "moves": [
+                "flare_blitz",
+                "megahorn",
+                "high_horsepower",
+                "swords_dance"
+              ],
+              "id": 78,
+              "sprite": "78.png"
+            },
+            {
+              "species": "Typhlosion",
+              "level": 60,
+              "moves": [
+                "heat_wave",
+                "shadow_ball",
+                "earthquake",
+                "will_o_wisp"
+              ],
+              "id": 157,
+              "sprite": "157.png"
+            },
+            {
+              "species": "Magcargo",
+              "level": 60,
+              "moves": [
+                "heat_wave",
+                "power_gem",
+                "earth_power",
+                "recover"
+              ],
+              "id": 219,
+              "sprite": "219.png"
+            }
+          ],
+          "sprite": "battles/NPC_048_Firebreather.png"
+        },
+        {
+          "id": "liga-renata",
+          "name": "Renata",
+          "area": "Esquiadora",
+          "party": [
+            {
+              "species": "Mamoswine",
+              "level": 60,
+              "moves": [
+                "icicle_spear",
+                "earthquake",
+                "body_slam",
+                "curse"
+              ],
+              "id": 473,
+              "sprite": "473.png"
+            },
+            {
+              "species": "Weavile",
+              "level": 60,
+              "moves": [
+                "foul_play",
+                "ice_punch",
+                "fury_swipes",
+                "swords_dance"
+              ],
+              "id": 461,
+              "sprite": "461.png"
+            },
+            {
+              "species": "Abomasnow",
+              "level": 60,
+              "moves": [
+                "bullet_seed",
+                "ice_beam",
+                "earthquake",
+                "swords_dance"
+              ],
+              "id": 460,
+              "sprite": "460.png"
+            },
+            {
+              "species": "Glaceon",
+              "level": 60,
+              "moves": [
+                "ice_beam",
+                "hyper_voice",
+                "alluring_voice",
+                "calm_mind"
+              ],
+              "id": 471,
+              "sprite": "471.png"
+            },
+            {
+              "species": "Walrein",
+              "level": 60,
+              "moves": [
+                "ice_beam",
+                "surf",
+                "earthquake",
+                "swords_dance"
+              ],
+              "id": 365,
+              "sprite": "365.png"
+            },
+            {
+              "species": "Froslass",
+              "level": 60,
+              "moves": [
+                "ice_beam",
+                "shadow_ball",
+                "thunderbolt",
+                "will_o_wisp"
+              ],
+              "id": 478,
+              "sprite": "478.png"
+            }
+          ],
+          "sprite": "battles/NPC_012_Skier_F.png"
+        },
+        {
+          "id": "liga-beto",
+          "name": "Beto",
+          "area": "Nerd",
+          "party": [
+            {
+              "species": "Magnezone",
+              "level": 60,
+              "moves": [
+                "thunderbolt",
+                "flash_cannon",
+                "tri_attack",
+                "thunder_wave"
+              ],
+              "id": 462,
+              "sprite": "462.png"
+            },
+            {
+              "species": "Porygon2",
+              "level": 60,
+              "moves": [
+                "tri_attack",
+                "ice_beam",
+                "thunderbolt",
+                "recover"
+              ],
+              "id": 233,
+              "sprite": "233.png"
+            },
+            {
+              "species": "Electrode",
+              "level": 60,
+              "moves": [
+                "thunderbolt",
+                "foul_play",
+                "facade",
+                "thunder_wave"
+              ],
+              "id": 101,
+              "sprite": "101.png"
+            },
+            {
+              "species": "Raichu",
+              "level": 60,
+              "moves": [
+                "thunderbolt",
+                "surf",
+                "iron_tail",
+                "nasty_plot"
+              ],
+              "id": 26,
+              "sprite": "26.png"
+            },
+            {
+              "species": "Ampharos",
+              "level": 60,
+              "moves": [
+                "thunderbolt",
+                "dragon_pulse",
+                "dazzling_gleam",
+                "thunder_wave"
+              ],
+              "id": 181,
+              "sprite": "181.png"
+            },
+            {
+              "species": "Muk",
+              "level": 60,
+              "moves": [
+                "poison_jab",
+                "body_slam",
+                "lunge",
+                "toxic"
+              ],
+              "id": 89,
+              "sprite": "89.png"
+            }
+          ],
+          "sprite": "battles/NPC_053_Super_Nerd.png"
+        },
+        {
+          "id": "liga-ari",
+          "name": "Ari",
+          "area": "Ancião",
+          "party": [
+            {
+              "species": "Snorlax",
+              "level": 60,
+              "moves": [
+                "body_slam",
+                "earthquake",
+                "hammer_arm",
+                "curse"
+              ],
+              "id": 143,
+              "sprite": "143.png"
+            },
+            {
+              "species": "Torterra",
+              "level": 60,
+              "moves": [
+                "bullet_seed",
+                "earthquake",
+                "body_slam",
+                "swords_dance"
+              ],
+              "id": 389,
+              "sprite": "389.png"
+            },
+            {
+              "species": "Ursaring",
+              "level": 60,
+              "moves": [
+                "thrash",
+                "close_combat",
+                "earthquake",
+                "swords_dance"
+              ],
+              "id": 217,
+              "sprite": "217.png"
+            },
+            {
+              "species": "Tauros",
+              "level": 60,
+              "moves": [
+                "raging_bull",
+                "close_combat",
+                "earthquake",
+                "curse"
+              ],
+              "id": 128,
+              "sprite": "128.png"
+            },
+            {
+              "species": "Stantler",
+              "level": 60,
+              "moves": [
+                "body_slam",
+                "earthquake",
+                "wild_charge",
+                "thunder_wave"
+              ],
+              "id": 234,
+              "sprite": "234.png"
+            },
+            {
+              "species": "Miltank",
+              "level": 60,
+              "moves": [
+                "body_slam",
+                "earthquake",
+                "iron_tail",
+                "milk_drink"
+              ],
+              "id": 241,
+              "sprite": "241.png"
+            }
+          ],
+          "sprite": "battles/NPC_073_Elder.png"
+        },
+        {
+          "id": "liga-nanda",
+          "name": "Nanda",
+          "area": "Menina",
+          "party": [
+            {
+              "species": "Togekiss",
+              "level": 60,
+              "moves": [
+                "dazzling_gleam",
+                "air_slash",
+                "heat_wave",
+                "nasty_plot"
+              ],
+              "id": 468,
+              "sprite": "468.png"
+            },
+            {
+              "species": "Granbull",
+              "level": 60,
+              "moves": [
+                "play_rough",
+                "close_combat",
+                "earthquake",
+                "bulk_up"
+              ],
+              "id": 210,
+              "sprite": "210.png"
+            },
+            {
+              "species": "Wigglytuff",
+              "level": 60,
+              "moves": [
+                "hyper_voice",
+                "alluring_voice",
+                "ice_beam",
+                "calm_mind"
+              ],
+              "id": 40,
+              "sprite": "40.png"
+            },
+            {
+              "species": "Clefable",
+              "level": 60,
+              "moves": [
+                "moonblast",
+                "ice_beam",
+                "thunderbolt",
+                "calm_mind"
+              ],
+              "id": 36,
+              "sprite": "36.png"
+            },
+            {
+              "species": "Delcatty",
+              "level": 60,
+              "moves": [
+                "fury_swipes",
+                "iron_tail",
+                "play_rough",
+                "thunder_wave"
+              ],
+              "id": 301,
+              "sprite": "301.png"
+            },
+            {
+              "species": "Blissey",
+              "level": 60,
+              "moves": [
+                "hyper_voice",
+                "ice_beam",
+                "thunderbolt",
+                "calm_mind"
+              ],
+              "id": 242,
+              "sprite": "242.png"
+            }
+          ],
+          "sprite": "battles/NPC_025_Lass.png"
+        },
+        {
+          "id": "liga-duda",
+          "name": "Duda",
+          "area": "Acampante",
+          "party": [
+            {
+              "species": "Nidoking",
+              "level": 60,
+              "moves": [
+                "sludge_wave",
+                "earthquake",
+                "megahorn",
+                "toxic"
+              ],
+              "id": 34,
+              "sprite": "34.png"
+            },
+            {
+              "species": "Pidgeot",
+              "level": 60,
+              "moves": [
+                "facade",
+                "hurricane",
+                "u_turn",
+                "agility"
+              ],
+              "id": 18,
+              "sprite": "18.png"
+            },
+            {
+              "species": "Victreebel",
+              "level": 60,
+              "moves": [
+                "bullet_seed",
+                "sludge_wave",
+                "body_slam",
+                "swords_dance"
+              ],
+              "id": 71,
+              "sprite": "71.png"
+            },
+            {
+              "species": "Marowak",
+              "level": 60,
+              "moves": [
+                "bone_rush",
+                "thrash",
+                "iron_tail",
+                "swords_dance"
+              ],
+              "id": 105,
+              "sprite": "105.png"
+            },
+            {
+              "species": "Poliwrath",
+              "level": 60,
+              "moves": [
+                "liquidation",
+                "close_combat",
+                "earthquake",
+                "bulk_up"
+              ],
+              "id": 62,
+              "sprite": "62.png"
+            },
+            {
+              "species": "Sandslash",
+              "level": 60,
+              "moves": [
+                "earthquake",
+                "body_slam",
+                "poison_jab",
+                "swords_dance"
+              ],
+              "id": 28,
+              "sprite": "28.png"
+            }
+          ],
+          "sprite": "battles/NPC_015_Camper.png"
+        },
+        {
+          "id": "liga-rael",
+          "name": "Rael",
+          "area": "Motoqueiro",
+          "party": [
+            {
+              "species": "Toxicroak",
+              "level": 60,
+              "moves": [
+                "poison_jab",
+                "close_combat",
+                "earthquake",
+                "swords_dance"
+              ],
+              "id": 454,
+              "sprite": "454.png"
+            },
+            {
+              "species": "Weezing",
+              "level": 60,
+              "moves": [
+                "sludge_wave",
+                "heat_wave",
+                "thunderbolt",
+                "will_o_wisp"
+              ],
+              "id": 110,
+              "sprite": "110.png"
+            },
+            {
+              "species": "Drapion",
+              "level": 60,
+              "moves": [
+                "poison_jab",
+                "crunch",
+                "earthquake",
+                "swords_dance"
+              ],
+              "id": 452,
+              "sprite": "452.png"
+            },
+            {
+              "species": "Crobat",
+              "level": 60,
+              "moves": [
+                "cross_poison",
+                "brave_bird",
+                "crunch",
+                "toxic"
+              ],
+              "id": 169,
+              "sprite": "169.png"
+            },
+            {
+              "species": "Arbok",
+              "level": 60,
+              "moves": [
+                "poison_jab",
+                "earthquake",
+                "body_slam",
+                "toxic"
+              ],
+              "id": 24,
+              "sprite": "24.png"
+            },
+            {
+              "species": "Muk",
+              "level": 60,
+              "moves": [
+                "poison_jab",
+                "body_slam",
+                "lunge",
+                "toxic"
+              ],
+              "id": 89,
+              "sprite": "89.png"
+            }
+          ],
+          "sprite": "battles/NPC_018_Biker.png"
+        },
+        {
+          "id": "liga-elisa",
+          "name": "Elisa",
+          "area": "Cientista",
+          "party": [
+            {
+              "species": "Kabutops",
+              "level": 60,
+              "moves": [
+                "stone_edge",
+                "liquidation",
+                "body_slam",
+                "swords_dance"
+              ],
+              "id": 141,
+              "sprite": "141.png"
+            },
+            {
+              "species": "Cradily",
+              "level": 60,
+              "moves": [
+                "stone_edge",
+                "bullet_seed",
+                "earthquake",
+                "swords_dance"
+              ],
+              "id": 346,
+              "sprite": "346.png"
+            },
+            {
+              "species": "Aerodactyl",
+              "level": 60,
+              "moves": [
+                "stone_edge",
+                "wing_attack",
+                "earthquake",
+                "dragon_dance"
+              ],
+              "id": 142,
+              "sprite": "142.png"
+            },
+            {
+              "species": "Omastar",
+              "level": 60,
+              "moves": [
+                "ancient_power",
+                "surf",
+                "ice_beam",
+                "iron_defense"
+              ],
+              "id": 139,
+              "sprite": "139.png"
+            },
+            {
+              "species": "Armaldo",
+              "level": 60,
+              "moves": [
+                "stone_edge",
+                "x_scissor",
+                "earthquake",
+                "swords_dance"
+              ],
+              "id": 348,
+              "sprite": "348.png"
+            },
+            {
+              "species": "Bastiodon",
+              "level": 60,
+              "moves": [
+                "stone_edge",
+                "iron_head",
+                "earthquake",
+                "curse"
+              ],
+              "id": 411,
+              "sprite": "411.png"
+            }
+          ],
+          "sprite": "battles/NPC_055_Scientist_F.png"
+        },
+        {
+          "id": "liga-marcos",
+          "name": "Marcos",
+          "area": "Marinheiro",
+          "party": [
+            {
+              "species": "Kingler",
+              "level": 60,
+              "moves": [
+                "liquidation",
+                "hammer_arm",
+                "high_horsepower",
+                "swords_dance"
+              ],
+              "id": 99,
+              "sprite": "99.png"
+            },
+            {
+              "species": "Pelipper",
+              "level": 60,
+              "moves": [
+                "surf",
+                "air_slash",
+                "ice_beam",
+                "protect"
+              ],
+              "id": 279,
+              "sprite": "279.png"
+            },
+            {
+              "species": "Whiscash",
+              "level": 60,
+              "moves": [
+                "surf",
+                "earthquake",
+                "ice_beam",
+                "dragon_dance"
+              ],
+              "id": 340,
+              "sprite": "340.png"
+            },
+            {
+              "species": "Tentacruel",
+              "level": 60,
+              "moves": [
+                "surf",
+                "sludge_wave",
+                "ice_beam",
+                "toxic"
+              ],
+              "id": 73,
+              "sprite": "73.png"
+            },
+            {
+              "species": "Machoke",
+              "level": 60,
+              "moves": [
+                "close_combat",
+                "earthquake",
+                "body_slam",
+                "bulk_up"
+              ],
+              "id": 67,
+              "sprite": "67.png"
+            },
+            {
+              "species": "Wailord",
+              "level": 60,
+              "moves": [
+                "surf",
+                "earthquake",
+                "ice_beam",
+                "amnesia"
+              ],
+              "id": 321,
+              "sprite": "321.png"
+            }
+          ],
+          "sprite": "battles/NPC_033_Sailor.png"
+        },
+        {
+          "id": "liga-clarice",
+          "name": "Clarice",
+          "area": "Dançarina",
+          "party": [
+            {
+              "species": "Umbreon",
+              "level": 60,
+              "moves": [
+                "foul_play",
+                "body_slam",
+                "psychic",
+                "thunder_wave"
+              ],
+              "id": 197,
+              "sprite": "197.png"
+            },
+            {
+              "species": "Jolteon",
+              "level": 60,
+              "moves": [
+                "thunderbolt",
+                "hyper_voice",
+                "alluring_voice",
+                "calm_mind"
+              ],
+              "id": 135,
+              "sprite": "135.png"
+            },
+            {
+              "species": "Leafeon",
+              "level": 60,
+              "moves": [
+                "bullet_seed",
+                "body_slam",
+                "x_scissor",
+                "swords_dance"
+              ],
+              "id": 470,
+              "sprite": "470.png"
+            },
+            {
+              "species": "Espeon",
+              "level": 60,
+              "moves": [
+                "psychic",
+                "hyper_voice",
+                "alluring_voice",
+                "calm_mind"
+              ],
+              "id": 196,
+              "sprite": "196.png"
+            },
+            {
+              "species": "Flareon",
+              "level": 60,
+              "moves": [
+                "flare_blitz",
+                "body_slam",
+                "bite",
+                "will_o_wisp"
+              ],
+              "id": 136,
+              "sprite": "136.png"
+            },
+            {
+              "species": "Vaporeon",
+              "level": 60,
+              "moves": [
+                "surf",
+                "ice_beam",
+                "hyper_voice",
+                "calm_mind"
+              ],
+              "id": 134,
+              "sprite": "134.png"
+            }
+          ],
+          "sprite": "battles/NPC_071_Kimono_Girl.png"
+        },
+        {
+          "id": "liga-vitor",
+          "name": "Vítor",
+          "area": "Treinador Ás",
+          "party": [
+            {
+              "species": "Staraptor",
+              "level": 60,
+              "moves": [
+                "facade",
+                "brave_bird",
+                "close_combat",
+                "agility"
+              ],
+              "id": 398,
+              "sprite": "398.png"
+            },
+            {
+              "species": "Luxray",
+              "level": 60,
+              "moves": [
+                "wild_charge",
+                "play_rough",
+                "body_slam",
+                "thunder_wave"
+              ],
+              "id": 405,
+              "sprite": "405.png"
+            },
+            {
+              "species": "Metagross",
+              "level": 60,
+              "moves": [
+                "meteor_mash",
+                "zen_headbutt",
+                "earthquake",
+                "agility"
+              ],
+              "id": 376,
+              "sprite": "376.png"
+            },
+            {
+              "species": "Absol",
+              "level": 60,
+              "moves": [
+                "foul_play",
+                "megahorn",
+                "close_combat",
+                "swords_dance"
+              ],
+              "id": 359,
+              "sprite": "359.png"
+            },
+            {
+              "species": "Feraligatr",
+              "level": 60,
+              "moves": [
+                "aqua_tail",
+                "earthquake",
+                "thrash",
+                "swords_dance"
+              ],
+              "id": 160,
+              "sprite": "160.png"
+            },
+            {
+              "species": "Roserade",
+              "level": 60,
+              "moves": [
+                "petal_dance",
+                "sludge_bomb",
+                "dazzling_gleam",
+                "synthesis"
+              ],
+              "id": 407,
+              "sprite": "407.png"
+            }
+          ],
+          "sprite": "battles/NPC_001_Ace_Trainer_M.png"
+        },
+        {
+          "id": "liga-paula",
+          "name": "Paula",
+          "area": "Treinadora Ás",
+          "party": [
+            {
+              "species": "Gallade",
+              "level": 60,
+              "moves": [
+                "zen_headbutt",
+                "close_combat",
+                "earthquake",
+                "swords_dance"
+              ],
+              "id": 475,
+              "sprite": "475.png"
+            },
+            {
+              "species": "Gliscor",
+              "level": 60,
+              "moves": [
+                "earthquake",
+                "dual_wingbeat",
+                "crabhammer",
+                "swords_dance"
+              ],
+              "id": 472,
+              "sprite": "472.png"
+            },
+            {
+              "species": "Infernape",
+              "level": 60,
+              "moves": [
+                "heat_wave",
+                "close_combat",
+                "earthquake",
+                "swords_dance"
+              ],
+              "id": 392,
+              "sprite": "392.png"
+            },
+            {
+              "species": "Floatzel",
+              "level": 60,
+              "moves": [
+                "aqua_tail",
+                "body_slam",
+                "crunch",
+                "bulk_up"
+              ],
+              "id": 419,
+              "sprite": "419.png"
+            },
+            {
+              "species": "Skarmory",
+              "level": 60,
+              "moves": [
+                "iron_head",
+                "brave_bird",
+                "body_press",
+                "swords_dance"
+              ],
+              "id": 227,
+              "sprite": "227.png"
+            },
+            {
+              "species": "Manectric",
+              "level": 60,
+              "moves": [
+                "thunderbolt",
+                "bite",
+                "quick_attack",
+                "thunder_wave"
+              ],
+              "id": 310,
+              "sprite": "310.png"
+            }
+          ],
+          "sprite": "battles/NPC_002_Ace_Trainer_F.png"
+        },
+        {
+          "id": "liga-igor",
+          "name": "Igor",
+          "area": "Explorador de Ruínas",
+          "party": [
+            {
+              "species": "Rhyperior",
+              "level": 60,
+              "moves": [
+                "earthquake",
+                "stone_edge",
+                "hammer_arm",
+                "swords_dance"
+              ],
+              "id": 464,
+              "sprite": "464.png"
+            },
+            {
+              "species": "Claydol",
+              "level": 60,
+              "moves": [
+                "earthquake",
+                "psychic",
+                "ice_beam",
+                "calm_mind"
+              ],
+              "id": 344,
+              "sprite": "344.png"
+            },
+            {
+              "species": "Probopass",
+              "level": 60,
+              "moves": [
+                "power_gem",
+                "flash_cannon",
+                "thunderbolt",
+                "thunder_wave"
+              ],
+              "id": 476,
+              "sprite": "476.png"
+            },
+            {
+              "species": "Golem",
+              "level": 60,
+              "moves": [
+                "stone_edge",
+                "earthquake",
+                "body_slam",
+                "curse"
+              ],
+              "id": 76,
+              "sprite": "76.png"
+            },
+            {
+              "species": "Sudowoodo",
+              "level": 60,
+              "moves": [
+                "stone_edge",
+                "earthquake",
+                "foul_play",
+                "curse"
+              ],
+              "id": 185,
+              "sprite": "185.png"
+            },
+            {
+              "species": "Steelix",
+              "level": 60,
+              "moves": [
+                "iron_tail",
+                "earthquake",
+                "body_slam",
+                "dragon_dance"
+              ],
+              "id": 208,
+              "sprite": "208.png"
+            }
+          ],
+          "sprite": "battles/NPC_081_Ruin_Maniac.png"
+        },
+        {
+          "id": "liga-lu",
+          "name": "Lu",
+          "area": "Guitarrista",
+          "party": [
+            {
+              "species": "Electivire",
+              "level": 60,
+              "moves": [
+                "wild_charge",
+                "earthquake",
+                "body_slam",
+                "bulk_up"
+              ],
+              "id": 466,
+              "sprite": "466.png"
+            },
+            {
+              "species": "Exploud",
+              "level": 60,
+              "moves": [
+                "hyper_voice",
+                "earthquake",
+                "ice_beam",
+                "screech"
+              ],
+              "id": 295,
+              "sprite": "295.png"
+            },
+            {
+              "species": "Ludicolo",
+              "level": 60,
+              "moves": [
+                "surf",
+                "bullet_seed",
+                "ice_beam",
+                "amnesia"
+              ],
+              "id": 272,
+              "sprite": "272.png"
+            },
+            {
+              "species": "Noctowl",
+              "level": 60,
+              "moves": [
+                "hyper_voice",
+                "hurricane",
+                "heat_wave",
+                "calm_mind"
+              ],
+              "id": 164,
+              "sprite": "164.png"
+            },
+            {
+              "species": "Electrode",
+              "level": 60,
+              "moves": [
+                "thunderbolt",
+                "foul_play",
+                "facade",
+                "thunder_wave"
+              ],
+              "id": 101,
+              "sprite": "101.png"
+            },
+            {
+              "species": "Chatot",
+              "level": 60,
+              "moves": [
+                "hyper_voice",
+                "aerial_ace",
+                "u_turn",
+                "double_team"
+              ],
+              "id": 441,
+              "sprite": "441.png"
+            }
+          ],
+          "sprite": "battles/NPC_069_Guitarist.png"
+        },
+        {
+          "id": "liga-yuri",
+          "name": "Yuri",
+          "area": "Snowboarder",
+          "party": [
+            {
+              "species": "Sneasel",
+              "level": 60,
+              "moves": [
+                "foul_play",
+                "ice_punch",
+                "fury_swipes",
+                "swords_dance"
+              ],
+              "id": 215,
+              "sprite": "215.png"
+            },
+            {
+              "species": "Arcanine",
+              "level": 60,
+              "moves": [
+                "flare_blitz",
+                "close_combat",
+                "wild_charge",
+                "will_o_wisp"
+              ],
+              "id": 59,
+              "sprite": "59.png"
+            },
+            {
+              "species": "Golduck",
+              "level": 60,
+              "moves": [
+                "surf",
+                "ice_beam",
+                "psychic",
+                "calm_mind"
+              ],
+              "id": 55,
+              "sprite": "55.png"
+            },
+            {
+              "species": "Granbull",
+              "level": 60,
+              "moves": [
+                "play_rough",
+                "close_combat",
+                "earthquake",
+                "bulk_up"
+              ],
+              "id": 210,
+              "sprite": "210.png"
+            },
+            {
+              "species": "Cloyster",
+              "level": 60,
+              "moves": [
+                "liquidation",
+                "ice_beam",
+                "body_slam",
+                "iron_defense"
+              ],
+              "id": 91,
+              "sprite": "91.png"
+            },
+            {
+              "species": "Sandslash",
+              "level": 60,
+              "moves": [
+                "earthquake",
+                "body_slam",
+                "poison_jab",
+                "swords_dance"
+              ],
+              "id": 28,
+              "sprite": "28.png"
+            }
+          ],
+          "sprite": "battles/NPC_010_Boarder.png"
+        }
+      ],
+      "exams": [
+        {
+          "id": "liga-lorelei-prova",
+          "name": "Lorelei",
+          "area": "Elite Four",
+          "party": [
+            {
+              "species": "Dewgong",
+              "level": 60,
+              "moves": [
+                "surf",
+                "ice_beam",
+                "play_rough",
+                "charm"
+              ],
+              "id": 87,
+              "sprite": "87.png"
+            },
+            {
+              "species": "Cloyster",
+              "level": 60,
+              "moves": [
+                "liquidation",
+                "ice_beam",
+                "body_slam",
+                "iron_defense"
+              ],
+              "id": 91,
+              "sprite": "91.png"
+            },
+            {
+              "species": "Jynx",
+              "level": 60,
+              "moves": [
+                "ice_beam",
+                "psychic",
+                "energy_ball",
+                "calm_mind"
+              ],
+              "id": 124,
+              "sprite": "124.png"
+            },
+            {
+              "species": "Piloswine",
+              "level": 60,
+              "moves": [
+                "icicle_spear",
+                "earthquake",
+                "body_slam",
+                "curse"
+              ],
+              "id": 221,
+              "sprite": "221.png"
+            },
+            {
+              "species": "Slowbro",
+              "level": 60,
+              "moves": [
+                "surf",
+                "psychic",
+                "ice_beam",
+                "calm_mind"
+              ],
+              "id": 80,
+              "sprite": "80.png"
+            },
+            {
+              "species": "Lapras",
+              "level": 60,
+              "moves": [
+                "surf",
+                "ice_beam",
+                "earthquake",
+                "dragon_dance"
+              ],
+              "id": 131,
+              "sprite": "131.png"
+            }
+          ],
+          "sprite": "battles/lorelei_10.png"
+        },
+        {
+          "id": "liga-bruno-prova",
+          "name": "Bruno",
+          "area": "Elite Four",
+          "party": [
+            {
+              "species": "Hitmontop",
+              "level": 60,
+              "moves": [
+                "close_combat",
+                "earthquake",
+                "body_slam",
+                "bulk_up"
+              ],
+              "id": 237,
+              "sprite": "237.png"
+            },
+            {
+              "species": "Onix",
+              "level": 60,
+              "moves": [
+                "stone_edge",
+                "earthquake",
+                "iron_tail",
+                "dragon_dance"
+              ],
+              "id": 95,
+              "sprite": "95.png"
+            },
+            {
+              "species": "Hitmonchan",
+              "level": 60,
+              "moves": [
+                "close_combat",
+                "earthquake",
+                "body_slam",
+                "swords_dance"
+              ],
+              "id": 107,
+              "sprite": "107.png"
+            },
+            {
+              "species": "Poliwrath",
+              "level": 60,
+              "moves": [
+                "liquidation",
+                "close_combat",
+                "earthquake",
+                "bulk_up"
+              ],
+              "id": 62,
+              "sprite": "62.png"
+            },
+            {
+              "species": "Hitmonlee",
+              "level": 60,
+              "moves": [
+                "close_combat",
+                "earthquake",
+                "body_slam",
+                "swords_dance"
+              ],
+              "id": 106,
+              "sprite": "106.png"
+            },
+            {
+              "species": "Machamp",
+              "level": 60,
+              "moves": [
+                "close_combat",
+                "earthquake",
+                "body_slam",
+                "bulk_up"
+              ],
+              "id": 68,
+              "sprite": "68.png"
+            }
+          ],
+          "sprite": "battles/bruno_10.png"
+        },
+        {
+          "id": "liga-agatha-prova",
+          "name": "Agatha",
+          "area": "Elite Four",
+          "party": [
+            {
+              "species": "Arbok",
+              "level": 60,
+              "moves": [
+                "poison_jab",
+                "earthquake",
+                "body_slam",
+                "toxic"
+              ],
+              "id": 24,
+              "sprite": "24.png"
+            },
+            {
+              "species": "Golbat",
+              "level": 60,
+              "moves": [
+                "sludge_bomb",
+                "brave_bird",
+                "crunch",
+                "confuse_ray"
+              ],
+              "id": 42,
+              "sprite": "42.png"
+            },
+            {
+              "species": "Haunter",
+              "level": 60,
+              "moves": [
+                "shadow_ball",
+                "sludge_wave",
+                "thunderbolt",
+                "nasty_plot"
+              ],
+              "id": 93,
+              "sprite": "93.png"
+            },
+            {
+              "species": "Misdreavus",
+              "level": 60,
+              "moves": [
+                "shadow_ball",
+                "thunderbolt",
+                "energy_ball",
+                "calm_mind"
+              ],
+              "id": 200,
+              "sprite": "200.png"
+            },
+            {
+              "species": "Weezing",
+              "level": 60,
+              "moves": [
+                "sludge_wave",
+                "heat_wave",
+                "thunderbolt",
+                "will_o_wisp"
+              ],
+              "id": 110,
+              "sprite": "110.png"
+            },
+            {
+              "species": "Gengar",
+              "level": 60,
+              "moves": [
+                "shadow_ball",
+                "sludge_wave",
+                "thunderbolt",
+                "nasty_plot"
+              ],
+              "id": 94,
+              "sprite": "94.png"
+            }
+          ],
+          "sprite": "battles/agatha_10.png"
+        },
+        {
+          "id": "liga-will-prova",
+          "name": "Will",
+          "area": "Elite Four",
+          "party": [
+            {
+              "species": "Xatu",
+              "level": 60,
+              "moves": [
+                "psychic",
+                "air_slash",
+                "heat_wave",
+                "calm_mind"
+              ],
+              "id": 178,
+              "sprite": "178.png"
+            },
+            {
+              "species": "Jynx",
+              "level": 60,
+              "moves": [
+                "ice_beam",
+                "psychic",
+                "energy_ball",
+                "calm_mind"
+              ],
+              "id": 124,
+              "sprite": "124.png"
+            },
+            {
+              "species": "Girafarig",
+              "level": 60,
+              "moves": [
+                "hyper_voice",
+                "psychic",
+                "thunderbolt",
+                "calm_mind"
+              ],
+              "id": 203,
+              "sprite": "203.png"
+            },
+            {
+              "species": "Slowking",
+              "level": 60,
+              "moves": [
+                "surf",
+                "psychic",
+                "ice_beam",
+                "calm_mind"
+              ],
+              "id": 199,
+              "sprite": "199.png"
+            },
+            {
+              "species": "Exeggutor",
+              "level": 60,
+              "moves": [
+                "bullet_seed",
+                "psychic",
+                "sludge_bomb",
+                "calm_mind"
+              ],
+              "id": 103,
+              "sprite": "103.png"
+            },
+            {
+              "species": "Espeon",
+              "level": 60,
+              "moves": [
+                "psychic",
+                "hyper_voice",
+                "alluring_voice",
+                "calm_mind"
+              ],
+              "id": 196,
+              "sprite": "196.png"
+            }
+          ],
+          "sprite": "battles/will_10.png"
+        }
+      ],
+      "champion": {
+        "id": "liga-lance",
+        "name": "Lance",
+        "area": "Campeão",
+        "party": [
+          {
+            "species": "Gyarados",
+            "level": 60,
+            "moves": [
+              "aqua_tail",
+              "hurricane",
+              "earthquake",
+              "dragon_dance"
+            ],
+            "id": 130,
+            "sprite": "130.png"
+          },
+          {
+            "species": "Aerodactyl",
+            "level": 60,
+            "moves": [
+              "stone_edge",
+              "wing_attack",
+              "earthquake",
+              "dragon_dance"
+            ],
+            "id": 142,
+            "sprite": "142.png"
+          },
+          {
+            "species": "Altaria",
+            "level": 60,
+            "moves": [
+              "draco_meteor",
+              "brave_bird",
+              "earthquake",
+              "dragon_dance"
+            ],
+            "id": 334,
+            "sprite": "334.png"
+          },
+          {
+            "species": "Kingdra",
+            "level": 60,
+            "moves": [
+              "surf",
+              "draco_meteor",
+              "ice_beam",
+              "dragon_dance"
+            ],
+            "id": 230,
+            "sprite": "230.png"
+          },
+          {
+            "species": "Charizard",
+            "level": 60,
+            "moves": [
+              "flamethrower",
+              "air_slash",
+              "dragon_claw",
+              "slash"
+            ],
+            "id": 6,
+            "sprite": "6.png"
+          },
+          {
+            "species": "Dragonite",
+            "level": 60,
+            "moves": [
+              "dragon_rush",
+              "aerial_ace",
+              "earthquake",
+              "dragon_dance"
+            ],
+            "id": 149,
+            "sprite": "149.png"
+          }
+        ],
+        "sprite": "battles/lance_10.png"
+      }
+    }
   },
   "appearances": [
     {

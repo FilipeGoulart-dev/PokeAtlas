@@ -17,12 +17,12 @@ const data = parseLocationsMarkdown(
 );
 const index = buildMapIndex(data, pokemon, mapNodes);
 
-test('map covers 25 numbered routes and keeps every Markdown encounter exactly once', () => {
+test('map covers 26 numbered routes and keeps every legacy encounter exactly once', () => {
   assert.equal(new Set(mapNodes.map((n) => n.id)).size, mapNodes.length);
-  assert.equal(mapNodes.filter((n) => n.kind === 'route').length, 25);
+  assert.equal(mapNodes.filter((n) => n.kind === 'route').length, 26);
   assert.equal(index.areaCount, 132);
   assert.equal(index.recordCount, 1016);
-  assert.equal(index.groups.length, 47);
+  assert.equal(index.groups.length, 50);
   for (const p of pokemon.filter((p) => p.id <= 151)) {
     const actual = index.groups
       .flatMap((g) => g.records)
@@ -53,7 +53,7 @@ test('source subareas group with their numbered routes and original names remain
   assert.ok(
     index.groups.find((g) => g.id === 'route-24').areas.some((a) => a.name === 'route_24_water'),
   );
-  assert.equal(mapNodeForArea('Rota 26'), 'unmapped');
+  assert.equal(mapNodeForArea('Rota 26'), 'route-26');
   assert.equal(mapNodeForArea('Local futuro ainda não posicionado'), 'unmapped');
 });
 
@@ -79,7 +79,7 @@ test('map search composes name, number, layer, area and time filters', () => {
   );
   assert.equal(searchMapGroups(index.groups, { query: 'Bulbasaur', period: 'dia' }).length, 0);
   assert.equal(searchMapGroups(index.groups, { query: 'Bulbasaur', period: 'noite' }).length, 1);
-  assert.equal(searchMapGroups(index.groups, { layer: 'routes' }).length, 25);
+  assert.equal(searchMapGroups(index.groups, { layer: 'routes' }).length, 26);
   assert.ok(searchMapGroups(index.groups, { layer: 'cities' }).every((g) => g.kind === 'city'));
   assert.ok(
     searchMapGroups(index.groups, { layer: 'points' }).every(
@@ -112,9 +112,9 @@ test('destinations without source records never get inferred catches', () => {
   );
 });
 
-test('all 46 positioned plaques stay inside the 1509x1042 isometric map and match Portuguese plaque queries', () => {
-  const positioned = mapNodes.filter((n) => n.kind !== 'unmapped');
-  assert.equal(positioned.length, 46);
+test('positioned plaques stay inside the map and match Portuguese plaque queries', () => {
+  const positioned = mapNodes.filter((n) => Number.isFinite(n.x));
+  assert.equal(positioned.length, 48);
   for (const node of positioned) {
     assert.ok(node.x > 0 && node.x < MAP_WIDTH, node.id);
     assert.ok(node.y > 0 && node.y < MAP_HEIGHT, node.id);

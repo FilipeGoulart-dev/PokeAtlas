@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { MapPin, Info, Sun, Moon, Clock } from 'lucide-react';
 import locations from './data/pba-locations.js';
+import staticEncounters from './data/pue-static-encounters.json' with { type: 'json' };
 import { encounterLevelLabel, filterWikiEncounters, formatSourceDate, periodLabels } from './locations';
-import demo from './data/pue-demo.json' with { type: 'json' };
 
 function formatWeight(value) {
   return new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(value);
@@ -17,7 +17,7 @@ function EncounterRow({ encounter }) {
         <span className="wiki-pin">
           <MapPin size={15} />
         </span>
-        <strong>{location}</strong>
+        <strong>{location}{encounter.form ? ' · ' + encounter.form : ''}</strong>
       </div>
       <span className="wiki-level">
         {encounterLevelLabel(encounter)}
@@ -41,6 +41,7 @@ export default function PokemonLocations({ p }) {
   const entry = locations.species[p.id];
   const encounters = entry?.encounters || [];
   const filtered = filterWikiEncounters(encounters, period);
+  const fixed = staticEncounters[p.id];
   return (
     <section className="pokemon-locations" aria-label="Localizações do Pokémon">
       <div className="location-filter">
@@ -57,11 +58,16 @@ export default function PokemonLocations({ p }) {
           </select>
         )}
       </div>
-      {p.id === 144 && <p className="info-note">
-        <strong>Encontro bônus da demo {demo.version}.</strong> Depois da cena de encerramento em
-        Vermilion, procure Articuno {demo.articuno.place}. O nível é o do Pokémon mais forte da
-        equipe mais {demo.articuno.offset}, entre {demo.articuno.min} e {demo.articuno.max}.
-      </p>}
+      {fixed && (
+        <p className="info-note">
+          {fixed.scripted ? (
+            <>A História PUE 1.0 desativa o evento de Mewtwo no covil da Caverna de Cerulean.</>
+          ) : (
+            <><strong>Encontro fixo · Nv. {fixed.level}.</strong>{' '}
+              {fixed.place}. Na História PUE, volta ao habitat depois de ser libertado no terraço da Silph Co.</>
+          )}
+        </p>
+      )}
       {!entry ? (
         <div className="wiki-pending location-empty">
           <MapPin size={20} />

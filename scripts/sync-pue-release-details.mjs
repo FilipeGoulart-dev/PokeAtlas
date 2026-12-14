@@ -1,0 +1,268 @@
+// Usage: node scripts/sync-pue-release-details.mjs "<Godot project directory>"
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
+
+const [root] = process.argv.slice(2);
+if (!root) throw new Error('Informe a pasta do jogo extraído.');
+const out = new URL('../src/data/', import.meta.url);
+const publicDir = new URL('../public/', import.meta.url);
+const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
+const game = (path) => read(join(root, path + '.json'));
+const atlas = (name) => read(new URL(name + '.json', out));
+const save = (name, value) =>
+  writeFileSync(new URL(name + '.json', out), JSON.stringify(value, null, 2) + '\n');
+const release = atlas('pue-release');
+if (release.isDemo) throw new Error('Os dados desta etapa exigem a versão completa do PUE.');
+const trainers = game('data/trainers');
+const species = game('data/species');
+const league = game('arena_advanced/liga');
+const portraits = game('data/trainer_portraits').named;
+const regions = game('arena_advanced/regioes');
+const rosters = atlas('pue-battle-rosters');
+const images = atlas('pue-versus-portraits');
+const slug = (name) =>
+  name
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/_+$/, '');
+const party = (rows) =>
+  rows.map(([name, level, moves = []]) => {
+    const id = species[name]?.dex_no;
+    if (!id) throw new Error('Espécie sem número nacional na equipe: ' + name);
+    const icon = new URL('trainers/pue/battles/pokemon/' + id + '.png', publicDir);
+    const sprite = existsSync(icon)
+      ? id + '.png'
+      : asset(
+          'assets/pokemon/' + slug(name) + '/icon.png',
+          'trainers/pue/battles/pokemon',
+          id + '.png',
+        );
+    return { species: name, level, moves, id, ...(sprite && { sprite }) };
+  });
+function asset(path, folder, name = basename(path)) {
+  const from = join(root, path.replace(/^res:\/\//, ''));
+  if (!existsSync(from)) return null;
+  const dir = new URL(folder + '/', publicDir);
+  mkdirSync(dir, { recursive: true });
+  copyFileSync(from, new URL(name, dir));
+  return name;
+}
+function portrait(path) {
+  return path && asset(path, 'trainers/pue/versus');
+}
+function refreshBattle(record) {
+  const entry = trainers[record.id];
+  if (!entry) return record;
+  let teams =
+    entry.parties &&
+    Object.entries(entry.parties)
+      .filter(([, rows]) => Array.isArray(rows))
+      .map(([label, rows]) => ({ label, party: party(rows) }));
+  const dynamicStarter = entry.party?.some(([name]) => name === '@rival_starter');
+  if (dynamicStarter) {
+    teams = Object.keys(league.inicial_kai).map((label) => ({
+      label,
+      party: party(
+        entry.party.map(([name, ...rest]) => [name === '@rival_starter' ? label : name, ...rest]),
+      ),
+    }));
+  }
+  return {
+    ...record,
+    ...(entry.name && { name: entry.name }),
+    ...(entry.party && { party: dynamicStarter ? teams[0].party : party(entry.party) }),
+    ...(teams?.length && { teams }),
+  };
+}
+const extraEnemies = [
+  ['pue_encarregado_celadon', 'Depósito de Celadon', 'story_adversary'],
+  ['pue_tecnico_magma', 'Ilha de Cinnabar · câmara do calibrador', 'team_magma'],
+];
+rosters.factionLabels.team_magma = 'Equipe Magma';
+rosters.factionLabels.story_adversary = 'Adversários da história';
+rosters.factionLabels.regional_trainer = 'Treinadores de New Bark e Rota 26';
+for (const [id, area, faction] of extraEnemies) {
+  const existing = rosters.enemies.find((entry) => entry.id === id);
+  if (existing) Object.assign(existing, { area, faction });
+  else if (trainers[id]) rosters.enemies.push({ id, area, faction, name: trainers[id].name });
+}
+rosters.enemies = rosters.enemies.map((entry) =>
+  Object.hasOwn(regions.trainers, entry.id) ? entry : refreshBattle(entry),
+);
+for (const [id, slots] of Object.entries(regions.trainers)) {
+  const trainer = trainers[id];
+  const record = {
+    id, name: trainer.name, faction: 'regional_trainer',
+    area: id.startsWith('pue_r26_') ? 'Rota 26' : 'New Bark Town',
+    note: 'Os níveis e as evoluções acompanham o Pokémon de maior nível da sua equipe.',
+    scaling: slots.map(({ line, gap }) => ({
+      gap,
+      line: party(line).map(({ species: name, level: at, id, sprite }) => ({
+        name, at, id, ...(sprite && { sprite }),
+      })),
+    })),
+  };
+  const index = rosters.enemies.findIndex((entry) => entry.id === id);
+  if (index < 0) rosters.enemies.push(record);
+  else rosters.enemies[index] = record;
+}
+for (const [id, rec] of Object.entries(rosters.rivals)) rosters.rivals[id] = rec.map(refreshBattle);
+rosters.league.elite = rosters.league.elite.map(refreshBattle);
+const gymIds = ['brock', 'misty', 'surge', 'erika', 'koga', 'sabrina', 'blaine', 'giovanni_gym'];
+const gyms = Object.fromEntries(
+  gymIds.map((id) => {
+    const trainer = trainers[id];
+    const variant = trainer.variants?.find(({ if: flags }) => flags?.includes('pue_historia'));
+    const path =
+      id === 'giovanni_gym'
+        ? 'res://assets/ui/portraits/trainers/pue_v1_blue_10_luta.png'
+        : portraits[id]?.path;
+    const fallback = variant?.sprite && asset('assets/sprites/' + variant.sprite, 'trainers/pue');
+    return [
+      id,
+      {
+        party: party(trainer.party),
+        storyParty: party(variant?.party ?? trainer.party),
+        storyName: variant?.name ?? trainer.name,
+        storyPortrait: portrait(path) ?? null,
+        storySprite: fallback ?? null,
+      },
+    ];
+  }),
+);
+const leaguePortraits = {
+  kai: 'pue_v1_kai_liga_luta.png',
+  lorelei: 'pue_v1_lorelei_10_luta.png',
+  bruno: 'pue_v1_bruno_10_luta.png',
+  agatha: 'pue_v1_agatha_10_luta.png',
+  will: 'pue_v1_will_10_luta.png',
+  lance: 'pue_v1_lance_10_luta.png',
+  bia: 'picnicker_1.png',
+  rui: 'fisherman_1.png',
+  nilo: 'hiker_2.png',
+  caio: 'bug_catcher_2.png',
+  tais: 'swimmer_f_1.png',
+  beto: 'super_nerd_1.png',
+  nanda: 'lass_2.png',
+  duda: 'camper_1.png',
+};
+const leagueRecord = (id, entry, rows = entry.luta) => {
+  const key = 'liga-' + id;
+  const image =
+    leaguePortraits[id] && portrait('assets/ui/portraits/trainers/' + leaguePortraits[id]);
+  const sheet = entry.folha && asset('assets/sprites/' + entry.folha, 'trainers/pue/battles');
+  if (image) images[key] = image;
+  return {
+    id: key,
+    name: entry.nome,
+    area: entry.classe_pt,
+    party: party(rows ?? []),
+    ...(sheet && { sprite: 'battles/' + sheet }),
+  };
+};
+rosters.league.story = {
+  entrants: Object.entries(league.inscritos).map(([id, entry]) => ({
+    ...leagueRecord(id, entry),
+    ...(id === 'kai' && {
+      teams: Object.entries(league.inicial_kai).map(([label, final]) => ({
+        label,
+        party: party([...entry.luta.slice(0, -1), final]),
+      })),
+    }),
+  })),
+  exams: Object.entries(league.provas).map(([id, rows]) =>
+    leagueRecord(id + '-prova', league.inscritos[id], rows),
+  ),
+  champion: leagueRecord('lance', league.campeao),
+};
+for (const [id, value] of Object.entries(portraits)) {
+  const file = portrait(value.path);
+  if (file) images[id] = file;
+}
+for (const records of [rosters.enemies, ...Object.values(rosters.rivals)]) {
+  for (const value of records) {
+    if (!value.sprite && trainers[value.id]?.sprite) {
+      const file = asset('assets/sprites/' + trainers[value.id].sprite, 'trainers/pue/battles');
+      if (file) value.sprite = 'battles/' + file;
+    }
+  }
+}
+for (const id of Object.keys(league.provas)) {
+  const key = 'liga-' + id;
+  if (images[key]) images[key + '-prova'] = images[key];
+}
+if (gyms.giovanni_gym.storyPortrait) images.giovanni_gym = gyms.giovanni_gym.storyPortrait;
+const redPage = portrait('assets/ui/portraits/trainers/pue_v1_pagina_red_imagem.png');
+if (redPage) images['pagina-red'] = redPage;
+asset('assets/sprites/pue_v1/dario.png', 'trainers/pue');
+for (const name of ['Gligar', 'Swellow', 'Celebi']) {
+  asset('assets/pokemon/' + slug(name) + '/icon.png', 'sprites', species[name].dex_no + '.png');
+}
+const chart = game('data/town_map');
+const mapIds = { galeford_city: 'galeford', rt_26: 'route-26' };
+const map = atlas('pue-world-map').map((place) => ({
+  ...place,
+  mapId: mapIds[place.id] ?? place.mapId,
+  ...(place.id === 'galeford_city' && {
+    name: 'NEW BARK TOWN',
+    display: 'NEW BARK TOWN',
+    plaque: 'NEW BARK TOWN',
+  }),
+}));
+for (const place of chart.places) {
+  if (!map.some(({ id }) => id === place.id)) {
+    map.push({
+      id: place.id,
+      name: place.name,
+      display: place.name,
+      kind: place.kind,
+      mapId: mapIds[place.id] ?? 'unmapped',
+      x: place.x,
+      y: place.y,
+      plaque: place.name,
+    });
+  }
+}
+const statics = [
+  ['scenes/interiors/seafoam/SeafoamNest.tscn', 'Articuno', 'Ilhas Seafoam · ninho subterrâneo'],
+  ['scenes/world/zones/route_10.tscn', 'Zapdos', 'Rota 10 · arena da Usina de Energia'],
+  [
+    'scenes/interiors/volcano/VolcanoMoltres.tscn',
+    'Moltres',
+    'Vulcão de Cinnabar · câmara de Moltres',
+  ],
+  ['scenes/interiors/cerulean_cave/CeruleanCaveDen.tscn', 'Mewtwo', 'Caverna de Cerulean · covil'],
+].map(([path, name, place]) => {
+  const lines = readFileSync(join(root, path), 'utf8');
+  const match = lines.match(
+    new RegExp('^species = "' + name + '"[\\r\\n]+level = (\\d+)([\\s\\S]*?)^terrain = ', 'm'),
+  );
+  if (!match) throw new Error('Encontro fixo sem confirmação na cena: ' + path);
+  const flag = match[2].match(/^requires_flag = "([^"]+)"/m)?.[1];
+  return [
+    species[name].dex_no,
+    { place, level: Number(match[1]), flag, scripted: name === 'Mewtwo' },
+  ];
+});
+const shops = {};
+for (const [place, itemIds] of Object.entries(game('data/shops'))) {
+  if (!Array.isArray(itemIds)) continue;
+  for (const id of itemIds) (shops[id] ??= []).push(place);
+}
+save('pue-shops', shops);
+save('pue-gym-teams', gyms);
+save('pue-world-map', map);
+save('pue-battle-rosters', rosters);
+save('pue-versus-portraits', images);
+save('pue-static-encounters', Object.fromEntries(statics));
+const requests = game('arena_advanced/pedidos').pedidos.map((entry) => ({
+  id: entry.id, title: entry.titulo.pt, npc: entry.quem.pt, area: entry.onde.pt,
+  summary: entry.resumo.pt, prize: entry.premio,
+}));
+const diving = game('arena_advanced/mergulho');
+const cooking = game('data/recipes');
+const mounts = Object.entries(game('data/mounts'))
+  .filter(([name, value]) => !name.startsWith('_') && value && typeof value === 'object')
+  .map(([name, value]) => ({ name, type: value.air ? 'aérea' : value.mode === 'water' ? 'aquática' : value.mode === 'both' ? 'terrestre e aquática' : 'terrestre' }));
+save('pue-exploration', { requests, diving: diving.divers, mealsPerDay: cooking.meals_per_day, mounts, westernBadges: regions.gate_badges });

@@ -3,7 +3,9 @@ import PokemonSprite from '../components/PokemonSprite.jsx';
 import { BASE } from '../assetPath.js';
 import { chapters } from '../data/guide';
 import { pbaLeaders } from '../data/pba-leaders.js';
-import demo from '../data/pue-demo.json' with { type: 'json' };
+import release from '../data/pue-release.json' with { type: 'json' };
+import gymTeams from '../data/pue-gym-teams.json' with { type: 'json' };
+import exploration from '../data/pue-exploration.json' with { type: 'json' };
 import versusPortraits from '../data/pue-versus-portraits.json' with { type: 'json' };
 import { pad } from '../lib';
 import Pokeball from '../components/Pokeball.jsx';
@@ -21,6 +23,47 @@ import {
   MapPin,
 } from 'lucide-react';
 
+function ExplorationGuide() {
+  const locations = new Map();
+  for (const request of exploration.requests) {
+    if (!locations.has(request.area)) locations.set(request.area, []);
+    locations.get(request.area).push(request);
+  }
+  const itemLabel = (id) => id.replaceAll('_', ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  return (
+    <details className="guide-exploration">
+      <summary>Exploração e pedidos · {exploration.requests.length} pedidos</summary>
+      <h3>Montarias, mergulho e piquenique</h3>
+      <p>Desbloqueie o mergulho com a Insígnia do Pântano e após o evento do Gyarados do cabo. Use uma montaria compatível em um ponto de mergulho de Cerulean.</p>
+      <p>Pokémon que mergulham: {exploration.diving.join(', ')}.</p>
+      <p>A Rota 26 e New Bark Town abrem com {exploration.westernBadges} insígnias.
+        Nessas áreas, o nível selvagem vai de até três níveis abaixo do Pokémon mais forte
+        da sua equipe ao nível dele, com piso no nível 2.</p>
+      <p>O piquenique permite preparar {exploration.mealsPerDay} refeições por dia.</p>
+      <details>
+        <summary>Ver montarias cadastradas</summary>
+        <ul>{exploration.mounts.map(({ name, type }) => <li key={name}>{name} · {type}</li>)}</ul>
+      </details>
+      <h3>Pedidos por local</h3>
+      {[...locations].map(([area, rows]) => (
+        <details key={area}>
+          <summary>{area}</summary>
+          {rows.map(({ id, title, npc, summary, prize }) => (
+            <article key={id}>
+              <h4>{title} · {npc}</h4>
+              <p>{summary}</p>
+              <p>Recompensa {[
+                prize.dinheiro && '₽ ' + prize.dinheiro.toLocaleString('pt-BR'),
+                ...(prize.itens ?? []).map(([item, count]) => count + ' × ' + itemLabel(item)),
+              ].filter(Boolean).join(' · ')}</p>
+            </article>
+          ))}
+        </details>
+      ))}
+    </details>
+  );
+}
+
 export default function GuidePage({
   progress,
   setProgress,
@@ -32,9 +75,9 @@ export default function GuidePage({
   const currentIndex = Math.max(0, chapters.findIndex((c) => c.id === chapter));
   const current = chapters[currentIndex];
   const gymLeader = pbaLeaders.find(({ id }) => id === current.gymLeaderId);
-  const portrait = gymLeader?.pueStoryPortrait ?? versusPortraits[current.battleTrainerId];
-  const portraitName = gymLeader?.pueStoryTrainerName || gymLeader?.name || current.trainerName;
-  const demoEndIndex = chapters.findIndex(({ id }) => id === 8);
+  const gym = gymTeams[{ lt_surge: 'surge', giovanni: 'giovanni_gym' }[gymLeader?.id] ?? gymLeader?.id];
+  const portrait = gym?.storyPortrait ?? gymLeader?.pueStoryPortrait ?? versusPortraits[current.battleTrainerId];
+  const portraitName = gym?.storyName || gymLeader?.pueStoryTrainerName || gymLeader?.name || current.trainerName;
   const previous = chapters[currentIndex - 1];
   const next = chapters[currentIndex + 1];
   const toggle = (id) =>
@@ -55,10 +98,10 @@ export default function GuidePage({
         </span>
       </div>
       <p className="info-note">
-        A história principal jogável na demo {demo.version} termina em Vermilion, após a
-        Insígnia do Trovão. As etapas seguintes descrevem a continuação presente nos scripts
-        do jogo.
+        Roteiro da História PUE {release.version}, da Vila Pallet até a Liga e o epílogo de
+        New Bark Town. As últimas etapas incluem revelações da história.
       </p>
+      <ExplorationGuide />
       <div className="guide-intro">
         <div>
           <span className="round-icon">
@@ -137,9 +180,6 @@ export default function GuidePage({
             />
           </div>
           <div className="chapter-body">
-            {currentIndex > demoEndIndex && (
-              <p className="info-note">Continuação nos arquivos do jogo, após o encerramento da demo {demo.version}.</p>
-            )}
             <h3>O que fazer nesta etapa</h3>
             <ol className="step-list">
               {current.steps.map((s, i) => (
@@ -155,21 +195,6 @@ export default function GuidePage({
               </span>
               <p>{current.tip}</p>
             </div>
-            {current.id === 8 && (
-              <div className="beginner-tip">
-                <span><Sparkles size={18} /> BÔNUS DA DEMO {demo.version}</span>
-                <p>
-                  Ao sair do ginásio depois de vencer Lia, acompanhe a cena de encerramento.
-                  Depois, procure Articuno {demo.articuno.place}.
-                </p>
-                <p>
-                  Lapras e Dragonite podem ser emprestados por ₽{demo.mounts.cost}, durante
-                  {' '}{demo.mounts.minutes} minutos. Procure Davi em Pallet, Bia em Pewter ou Marina
-                  em Cerulean. Acima de uma mancha escura no lago de Cerulean, use a interação
-                  de mergulho com Lapras.
-                </p>
-              </div>
-            )}
             <div className="chapter-related">
               <button className="secondary-button" onClick={() => onPokemon(current.pokemon)}>
                 <Pokeball size={18} /> Conhecer {pokemonById[current.pokemon].name}

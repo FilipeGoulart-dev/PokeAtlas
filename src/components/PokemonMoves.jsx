@@ -3,6 +3,20 @@ import { Info } from 'lucide-react';
 import TypeBadge from '../TypeBadge.jsx';
 import { learnsetFor, learnsetSource, referenceGame } from '../learnsets.js';
 import { moveCatalogue } from '../moveCatalogue.js';
+import pueBattle from '../data/pue-battle.json' with { type: 'json' };
+import catalogues from '../data/pba-game-catalogues.json' with { type: 'json' };
+
+const pueMoves = new Map(
+  catalogues.moves.map((move) => [
+    move.id,
+    {
+      ...move,
+      key: move.id,
+      type: move.type ? move.type[0].toUpperCase() + move.type.slice(1) : '',
+      category: { physical: 'Físico', special: 'Especial', status: 'Status' }[move.category],
+    },
+  ]),
+);
 
 function MoveRow({ move, prefix }) {
   return (
@@ -25,8 +39,14 @@ function MoveRow({ move, prefix }) {
 /** Aba "Golpes" da ficha: golpes por nível e por máquina do jogo de referência. */
 export default function PokemonMoves({ p }) {
   const [view, setView] = useState('level');
-  const game = referenceGame(p.id);
-  const learnset = learnsetFor(p.id, moveCatalogue);
+  const source = pueBattle.species[p.id];
+  const game = source ? 'PUE ' + pueBattle.version : referenceGame(p.id);
+  const learnset = source
+    ? {
+        levelUp: source.learnset.map(([level, id]) => ({ ...pueMoves.get(id), level })),
+        machines: source.extraMoves.map((id) => ({ ...pueMoves.get(id), machine: '—' })),
+      }
+    : learnsetFor(p.id, moveCatalogue);
   if (!learnset)
     return (
       <div className="info-note">
@@ -52,19 +72,26 @@ export default function PokemonMoves({ p }) {
           className={view === 'machines' ? 'active' : ''}
           onClick={() => setView('machines')}
         >
-          {game ? 'Máquinas' : 'MT / MO'} <span>{learnset.machines.length}</span>
+          {source ? 'TM, tutor e evolução' : game ? 'Máquinas' : 'MT / MO'}{' '}
+          <span>{learnset.machines.length}</span>
         </button>
       </div>
-      {game && (
+      {source ? (
         <p className="fine-print">
-          Referência: {game} · PokeAPI. Não confirma os golpes em Battle Advanced.
+          Fonte: {game} · golpes cadastrados para {p.name}.
         </p>
+      ) : (
+        game && (
+          <p className="fine-print">
+            Referência: {game} · PokeAPI. Não confirma os golpes em Battle Advanced.
+          </p>
+        )
       )}
       <div className="learnset-table-wrap">
         <table className="learnset-table">
           <thead>
             <tr>
-              <th>{view === 'level' ? 'Nv.' : 'Máquina'}</th>
+              <th>{view === 'level' ? 'Nv.' : source ? 'Via' : 'Máquina'}</th>
               <th>Golpe</th>
               <th>Tipo</th>
               <th>Cat.</th>

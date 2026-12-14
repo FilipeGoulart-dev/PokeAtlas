@@ -1,0 +1,55 @@
+import { expect, test } from '@playwright/test';
+import { mockSprites } from './sprites.js';
+
+test.beforeEach(async ({ page }) => {
+  await mockSprites(page);
+  await page.addInitScript(() => localStorage.setItem('pokeatlas-onboarded', 'true'));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+});
+
+test('PUE 1.0 shows Blue, the new League and the epilogue through the credits', async ({
+  page,
+}) => {
+  await page.goto('/#leaders');
+  const blue = page
+    .locator('.trainer-card')
+    .filter({ has: page.getByRole('heading', { name: 'Blue', exact: true }) });
+  await expect(blue).toContainText('Gligar');
+  const portrait = blue.getByRole('img', { name: 'Retrato de confronto de Blue' });
+  await portrait.scrollIntoViewIfNeeded();
+  await expect.poll(() => portrait.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+  await page.getByRole('button', { name: 'Liga Pokémon' }).click();
+  await expect(page.getByRole('heading', { name: /Provas e disputa do título/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Lance', exact: true }).first()).toBeVisible();
+  await page.goto('/#guide');
+  await page.getByRole('button', { name: /As fichas de custódia e os créditos/ }).click();
+  await expect(page.locator('.chapter-content')).toContainText('Centro Pokémon de New Bark Town');
+  await expect(page.locator('.chapter-content')).toContainText('acompanhe os créditos');
+  await page.getByText('Exploração e pedidos · 32 pedidos').click();
+  await expect(page.getByText(/New Bark Town abrem com 4 insígnias/)).toBeVisible();
+});
+
+test('PUE 1.0 scales Route 26 adversaries with the player team', async ({ page }) => {
+  await page.goto('/#leaders');
+  await page.getByRole('button', { name: /Adversários/ }).click();
+  await page.getByRole('combobox', { name: 'Filtrar facção' }).selectOption('regional_trainer');
+  const davi = page.locator('.trainer-card').filter({
+    has: page.getByRole('heading', { name: 'Davi', exact: true }),
+  });
+  await expect(davi).toContainText('Furret');
+  await davi.getByRole('spinbutton').fill('10');
+  await expect(davi).toContainText('Sentret');
+  await expect(davi).toContainText('Hoothoot');
+});
+
+test('PUE 1.0 maps New Bark encounters and shows the new release in the simulator', async ({
+  page,
+}) => {
+  await page.goto('/#map');
+  await page.getByRole('button', { name: 'Abrir NEW BARK TOWN', exact: true }).click();
+  await expect(page.locator('.destination-panel')).toContainText('New Bark Town');
+  await page.goto('/#tools');
+  await expect(page.getByText('Dano do PUE 1.0.0')).toBeVisible();
+  await page.getByRole('tab', { name: /Comparar/ }).click();
+  await expect(page.locator('.pue-move-resources').first()).toContainText('PP por uso');
+});

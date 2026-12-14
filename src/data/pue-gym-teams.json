@@ -1,0 +1,657 @@
+{
+  "brock": {
+    "party": [
+      {
+        "species": "Geodude",
+        "level": 17,
+        "moves": [
+          "tackle",
+          "defense_curl",
+          "rock_throw",
+          "rock_tomb"
+        ],
+        "id": 74,
+        "sprite": "74.png"
+      },
+      {
+        "species": "Vulpix",
+        "level": 18,
+        "moves": [
+          "ember",
+          "quick_attack",
+          "tail_whip",
+          "confuse_ray"
+        ],
+        "id": 37,
+        "sprite": "37.png"
+      },
+      {
+        "species": "Onix",
+        "level": 19,
+        "moves": [
+          "bind",
+          "rock_throw",
+          "rock_tomb",
+          "dig"
+        ],
+        "id": 95,
+        "sprite": "95.png"
+      }
+    ],
+    "storyParty": [
+      {
+        "species": "Geodude",
+        "level": 17,
+        "moves": [
+          "tackle",
+          "defense_curl",
+          "rock_throw",
+          "mud_slap"
+        ],
+        "id": 74,
+        "sprite": "74.png"
+      },
+      {
+        "species": "Rhyhorn",
+        "level": 18,
+        "moves": [
+          "horn_attack",
+          "stomp",
+          "fury_attack",
+          "mud_slap"
+        ],
+        "id": 111,
+        "sprite": "111.png"
+      },
+      {
+        "species": "Onix",
+        "level": 19,
+        "moves": [
+          "bind",
+          "rock_throw",
+          "harden",
+          "rock_tomb"
+        ],
+        "id": 95,
+        "sprite": "95.png"
+      }
+    ],
+    "storyName": "Brock",
+    "storyPortrait": "pue_v1_brock_10_luta.png",
+    "storySprite": "NPC_148_Gym_Leader_Brock.png"
+  },
+  "misty": {
+    "party": [
+      {
+        "species": "Staryu",
+        "level": 18,
+        "moves": [],
+        "id": 120,
+        "sprite": "120.png"
+      },
+      {
+        "species": "Starmie",
+        "level": 21,
+        "moves": [
+          "water_pulse",
+          "rapid_spin",
+          "swift",
+          "bubble_beam"
+        ],
+        "id": 121,
+        "sprite": "121.png"
+      }
+    ],
+    "storyParty": [
+      {
+        "species": "Staryu",
+        "level": 19,
+        "moves": [],
+        "id": 120,
+        "sprite": "120.png"
+      },
+      {
+        "species": "Quagsire",
+        "level": 20,
+        "moves": [],
+        "id": 195,
+        "sprite": "195.png"
+      },
+      {
+        "species": "Starmie",
+        "level": 22,
+        "moves": [
+          "water_pulse",
+          "rapid_spin",
+          "swift",
+          "bubble_beam"
+        ],
+        "id": 121,
+        "sprite": "121.png"
+      }
+    ],
+    "storyName": "Misty",
+    "storyPortrait": "pue_v1_misty_10_luta.png",
+    "storySprite": null
+  },
+  "surge": {
+    "party": [
+      {
+        "species": "Voltorb",
+        "level": 26,
+        "moves": [
+          "sonic_boom",
+          "tackle",
+          "screech",
+          "shock_wave"
+        ],
+        "id": 100,
+        "sprite": "100.png"
+      },
+      {
+        "species": "Pikachu",
+        "level": 25,
+        "moves": [
+          "quick_attack",
+          "thunder_wave",
+          "double_team",
+          "shock_wave"
+        ],
+        "id": 25,
+        "sprite": "25.png"
+      },
+      {
+        "species": "Raichu",
+        "level": 28,
+        "moves": [
+          "quick_attack",
+          "thunder_wave",
+          "double_team",
+          "shock_wave"
+        ],
+        "id": 26,
+        "sprite": "26.png"
+      }
+    ],
+    "storyParty": [
+      {
+        "species": "Elekid",
+        "level": 25,
+        "moves": [],
+        "id": 239,
+        "sprite": "239.png"
+      },
+      {
+        "species": "Pikachu",
+        "level": 26,
+        "moves": [
+          "thunder_shock",
+          "quick_attack",
+          "double_team",
+          "shock_wave"
+        ],
+        "id": 25,
+        "sprite": "25.png"
+      },
+      {
+        "species": "Electabuzz",
+        "level": 29,
+        "moves": [],
+        "id": 125,
+        "sprite": "125.png"
+      },
+      {
+        "species": "Ampharos",
+        "level": 30,
+        "moves": [],
+        "id": 181,
+        "sprite": "181.png"
+      }
+    ],
+    "storyName": "Lia",
+    "storyPortrait": "pue_v1_lia_luta.png",
+    "storySprite": "lia.png"
+  },
+  "erika": {
+    "party": [
+      {
+        "species": "Victreebel",
+        "level": 34,
+        "moves": [
+          "stun_spore",
+          "acid",
+          "poison_powder",
+          "giga_drain"
+        ],
+        "id": 71,
+        "sprite": "71.png"
+      },
+      {
+        "species": "Tangela",
+        "level": 32,
+        "moves": [
+          "poison_powder",
+          "giga_drain"
+        ],
+        "id": 114,
+        "sprite": "114.png"
+      },
+      {
+        "species": "Vileplume",
+        "level": 34,
+        "moves": [
+          "sleep_powder",
+          "acid",
+          "stun_spore",
+          "giga_drain"
+        ],
+        "id": 45,
+        "sprite": "45.png"
+      }
+    ],
+    "storyParty": [
+      {
+        "species": "Tangela",
+        "level": 31,
+        "moves": [],
+        "id": 114,
+        "sprite": "114.png"
+      },
+      {
+        "species": "Roselia",
+        "level": 32,
+        "moves": [],
+        "id": 315,
+        "sprite": "315.png"
+      },
+      {
+        "species": "Bellossom",
+        "level": 33,
+        "moves": [],
+        "id": 182,
+        "sprite": "182.png"
+      },
+      {
+        "species": "Vileplume",
+        "level": 35,
+        "moves": [],
+        "id": 45,
+        "sprite": "45.png"
+      }
+    ],
+    "storyName": "Erika",
+    "storyPortrait": "pue_v1_erika_10_luta.png",
+    "storySprite": "erika_10.png"
+  },
+  "koga": {
+    "party": [
+      {
+        "species": "Arbok",
+        "level": 39,
+        "moves": [
+          "wrap",
+          "bite",
+          "acid",
+          "glare"
+        ],
+        "id": 24,
+        "sprite": "24.png"
+      },
+      {
+        "species": "Golbat",
+        "level": 40,
+        "moves": [
+          "wing_attack",
+          "confuse_ray",
+          "bite",
+          "supersonic"
+        ],
+        "id": 42,
+        "sprite": "42.png"
+      },
+      {
+        "species": "Muk",
+        "level": 41,
+        "moves": [
+          "minimize",
+          "sludge",
+          "harden",
+          "poison_gas"
+        ],
+        "id": 89,
+        "sprite": "89.png"
+      },
+      {
+        "species": "Weezing",
+        "level": 43,
+        "moves": [
+          "tackle",
+          "sludge",
+          "smokescreen",
+          "poison_gas"
+        ],
+        "id": 110,
+        "sprite": "110.png"
+      }
+    ],
+    "storyParty": [
+      {
+        "species": "Ariados",
+        "level": 38,
+        "moves": [],
+        "id": 168,
+        "sprite": "168.png"
+      },
+      {
+        "species": "Weezing",
+        "level": 39,
+        "moves": [],
+        "id": 110,
+        "sprite": "110.png"
+      },
+      {
+        "species": "Venomoth",
+        "level": 40,
+        "moves": [],
+        "id": 49,
+        "sprite": "49.png"
+      },
+      {
+        "species": "Crobat",
+        "level": 42,
+        "moves": [],
+        "id": 169,
+        "sprite": "169.png"
+      }
+    ],
+    "storyName": "Janine",
+    "storyPortrait": "pue_v1_janine_luta.png",
+    "storySprite": "janine.png"
+  },
+  "sabrina": {
+    "party": [
+      {
+        "species": "Kadabra",
+        "level": 50,
+        "moves": [],
+        "id": 64,
+        "sprite": "64.png"
+      },
+      {
+        "species": "Mr. Mime",
+        "level": 49,
+        "moves": [],
+        "id": 122,
+        "sprite": "122.png"
+      },
+      {
+        "species": "Venomoth",
+        "level": 50,
+        "moves": [],
+        "id": 49,
+        "sprite": "49.png"
+      },
+      {
+        "species": "Alakazam",
+        "level": 56,
+        "moves": [],
+        "id": 65,
+        "sprite": "65.png"
+      }
+    ],
+    "storyParty": [
+      {
+        "species": "Xatu",
+        "level": 44,
+        "moves": [],
+        "id": 178,
+        "sprite": "178.png"
+      },
+      {
+        "species": "Mr. Mime",
+        "level": 45,
+        "moves": [],
+        "id": 122,
+        "sprite": "122.png"
+      },
+      {
+        "species": "Slowking",
+        "level": 46,
+        "moves": [],
+        "id": 199,
+        "sprite": "199.png"
+      },
+      {
+        "species": "Espeon",
+        "level": 47,
+        "moves": [],
+        "id": 196,
+        "sprite": "196.png"
+      },
+      {
+        "species": "Alakazam",
+        "level": 48,
+        "moves": [],
+        "id": 65,
+        "sprite": "65.png"
+      }
+    ],
+    "storyName": "Sabrina",
+    "storyPortrait": "pue_v1_sabrina_10_luta.png",
+    "storySprite": "sabrina_10.png"
+  },
+  "blaine": {
+    "party": [
+      {
+        "species": "Magmar",
+        "level": 42,
+        "moves": [
+          "fire_punch",
+          "flamethrower",
+          "confuse_ray",
+          "fire_blast"
+        ],
+        "id": 126,
+        "sprite": "126.png"
+      },
+      {
+        "species": "Rapidash",
+        "level": 42,
+        "moves": [
+          "body_slam",
+          "double_kick",
+          "fire_spin",
+          "fire_blast"
+        ],
+        "id": 78,
+        "sprite": "78.png"
+      },
+      {
+        "species": "Arcanine",
+        "level": 47,
+        "moves": [
+          "bite",
+          "roar",
+          "take_down",
+          "fire_blast"
+        ],
+        "id": 59,
+        "sprite": "59.png"
+      }
+    ],
+    "storyParty": [
+      {
+        "species": "Magcargo",
+        "level": 41,
+        "moves": [],
+        "id": 219,
+        "sprite": "219.png"
+      },
+      {
+        "species": "Ninetales",
+        "level": 42,
+        "moves": [],
+        "id": 38,
+        "sprite": "38.png"
+      },
+      {
+        "species": "Magmar",
+        "level": 43,
+        "moves": [],
+        "id": 126,
+        "sprite": "126.png"
+      },
+      {
+        "species": "Arcanine",
+        "level": 45,
+        "moves": [],
+        "id": 59,
+        "sprite": "59.png"
+      }
+    ],
+    "storyName": "Nádia",
+    "storyPortrait": "pue_v1_nadia_luta.png",
+    "storySprite": "nadia.png"
+  },
+  "giovanni_gym": {
+    "party": [
+      {
+        "species": "Rhyhorn",
+        "level": 45,
+        "moves": [
+          "horn_attack",
+          "scary_face",
+          "earthquake",
+          "rock_tomb"
+        ],
+        "id": 111,
+        "sprite": "111.png"
+      },
+      {
+        "species": "Dugtrio",
+        "level": 42,
+        "moves": [
+          "fury_swipes",
+          "sand_attack",
+          "dig",
+          "earthquake"
+        ],
+        "id": 51,
+        "sprite": "51.png"
+      },
+      {
+        "species": "Nidoqueen",
+        "level": 44,
+        "moves": [
+          "body_slam",
+          "double_kick",
+          "poison_sting",
+          "earthquake"
+        ],
+        "id": 31,
+        "sprite": "31.png"
+      },
+      {
+        "species": "Nidoking",
+        "level": 45,
+        "moves": [
+          "thrash",
+          "megahorn",
+          "double_kick",
+          "poison_sting"
+        ],
+        "id": 34,
+        "sprite": "34.png"
+      },
+      {
+        "species": "Rhydon",
+        "level": 50,
+        "moves": [
+          "fury_attack",
+          "scary_face",
+          "earthquake",
+          "rock_slide"
+        ],
+        "id": 112,
+        "sprite": "112.png"
+      }
+    ],
+    "storyParty": [
+      {
+        "species": "Gligar",
+        "level": 47,
+        "moves": [
+          "aerial_ace",
+          "dig",
+          "quick_attack",
+          "poison_fang"
+        ],
+        "id": 207,
+        "sprite": "207.png"
+      },
+      {
+        "species": "Gastrodon",
+        "level": 48,
+        "moves": [
+          "water_pulse",
+          "ice_beam",
+          "earth_power",
+          "body_slam"
+        ],
+        "id": 423,
+        "sprite": "423.png"
+      },
+      {
+        "species": "Donphan",
+        "level": 48,
+        "moves": [
+          "earthquake",
+          "rollout",
+          "rock_slide",
+          "rapid_spin"
+        ],
+        "id": 232,
+        "sprite": "232.png"
+      },
+      {
+        "species": "Nidoqueen",
+        "level": 49,
+        "moves": [
+          "earth_power",
+          "ice_beam",
+          "sludge_bomb",
+          "body_slam"
+        ],
+        "id": 31,
+        "sprite": "31.png"
+      },
+      {
+        "species": "Flygon",
+        "level": 50,
+        "moves": [
+          "dragon_claw",
+          "earthquake",
+          "crunch",
+          "rock_slide"
+        ],
+        "id": 330,
+        "sprite": "330.png"
+      },
+      {
+        "species": "Rhydon",
+        "level": 51,
+        "moves": [
+          "earthquake",
+          "rock_slide",
+          "megahorn",
+          "scary_face"
+        ],
+        "id": 112,
+        "sprite": "112.png"
+      }
+    ],
+    "storyName": "Blue",
+    "storyPortrait": "pue_v1_blue_10_luta.png",
+    "storySprite": "blue_10.png"
+  }
+}

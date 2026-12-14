@@ -712,7 +712,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
         </div>
         {!results.length && (
           <p className="empty-inline">
-            Nenhum destino encontrado nas fontes de Battle Advanced e Coop. Tente outro nome ou
+            Nenhum destino encontrado nos dados do PUE. Tente outro nome ou
             limpe os filtros.
           </p>
         )}

@@ -204,7 +204,7 @@ export const chapters = [
       'Na abertura, observe a luz verde sobre Pallet e a visão de um garoto de boné vermelho saindo da cidade. A luz desaparece na direção da floresta antiga.',
       'Converse com o rival recém-chegado de Hoenn. Ele conta que os dois receberão seu primeiro Pokémon no laboratório na manhã seguinte.',
       'Depois de acordar, fale com sua mãe. Ao tentar sair para o mato alto, encontre o Professor Oak e acompanhe-o ao laboratório.',
-      'Escolha um dos três Pokémon da mesa. O rival escolhe o dele e o terceiro fica com Oak para outro treinador.',
+      'Escolha a bandeja de Planta, Fogo ou Água no laboratório. Cada uma tem um parceiro de Kanto, um de Johto e um de Hoenn. Kai escolhe de uma bandeja que leva vantagem sobre a sua.',
       'Enfrente o rival na primeira batalha, com a orientação de Oak. O diálogo seguinte muda conforme o resultado; depois, o rival parte para treinar na Rota 1.',
     ],
     tip: 'A nova história é ativada pela flag pue_historia em um jogo novo. Saves antigos podem seguir o roteiro original.',
@@ -398,7 +398,86 @@ export const chapters = [
       "Desafie Sabrina. Ela usa Xatu 44, Mr. Mime 45, Slowking 46, Espeon 47 e Alakazam 48.",
       "Receba a Insígnia do Pântano e a TM04. Ao sair da arena, encontre Blue e escolha se quer aceitar a carona para Viridian ou continuar em Saffron."
     ],
-    tip: "A carona é opcional. Este passo a passo acompanha a história até o convite de Blue."
+    tip: "A carona é opcional. Blue espera em Viridian para o desafio da oitava insígnia."
+  },
+  {
+    id: 13, title: 'Blue e a última insígnia', tag: 'Viridian',
+    area: 'Cidade de Viridian · Ginásio', trainer: 'blue_10',
+    gymLeaderId: 'giovanni', trainerName: 'Blue', trainerSheet: true, pokemon: 207,
+    steps: [
+      'Volte a Viridian depois da batalha com Sabrina. Passe pela entrada do ginásio e leve a pasta para Blue.',
+      'Examine a foto e o desenho na mesa. Use o terminal para conferir os recibos com Bill e receber o recado de Oak.',
+      'Entre na arena e confirme que quer lutar. Blue usa Gligar 47, Gastrodon 48, Donphan 48, Nidoqueen 49, Flygon 50 e Rhydon 51.',
+      'Vença para receber a Insígnia da Terra. O Pokémon com que você abriu a batalha é o escolhido para a estátua do ginásio.',
+    ],
+    tip: 'Blue permite voltar depois para preparar sua equipe. Visite novamente o ginásio para ver a estátua.',
+  },
+  {
+    id: 14, title: 'A inscrição na Liga', tag: 'Planalto Índigo',
+    area: 'Rotas 22 e 23 · Estrada da Vitória · Planalto Índigo',
+    trainer: 'leaf', battleTrainerId: 'liga-bia', trainerName: 'Bia', pokemon: 95,
+    steps: [
+      'Com as oito insígnias, passe pela fiscalização da Liga e siga pela Rota 23.',
+      'Atravesse os três andares da Estrada da Vitória. Use os interruptores do corredor para liberar a passagem e siga a indicação de Bia no último andar.',
+      'No saguão do Planalto Índigo, fale com a mesária. Revise os seis Pokémon e a ordem antes de assinar a ficha.',
+      'Consulte o quadro do sorteio para descobrir em qual campo você deve lutar.',
+    ],
+    tip: 'A equipe registrada vale para a campanha da Liga. O balcão oferece acesso ao PC e aos empréstimos antes de confirmar.',
+  },
+  {
+    id: 15, title: 'Da fase de grupos à final com Kai', tag: 'Liga Pokémon',
+    area: 'Planalto Índigo · Campos e arena', trainer: 'rival_early',
+    battleTrainerId: 'liga-kai', trainerName: 'Kai', pokemon: 277,
+    steps: [
+      'Leia a ficha do adversário e escolha três dos Pokémon inscritos para cada luta de grupos. Quatro vitórias classificam e quatro derrotas encerram a campanha.',
+      'Enfrente Dora nas oitavas, ainda com três Pokémon, e Celso nas quartas, com a equipe de seis.',
+      'Passe pela semifinal contra um dos examinadores e derrote Kai na final da chave.',
+    ],
+    tip: 'O inicial evoluído de Kai depende de qual parceiro ele escolheu no laboratório.',
+  },
+  {
+    id: 16, title: 'As quatro assinaturas e Lance', tag: 'Título de Kanto',
+    area: 'Planalto Índigo · Examinadores e arena', trainer: 'lance',
+    battleTrainerId: 'liga-lance', trainerName: 'Lance', pokemon: 149,
+    steps: [
+      'Depois da final com Kai, vença as provas de Lorelei, Bruno, Agatha e Will para obter as quatro assinaturas.',
+      'Entregue a ficha no portão e desafie Lance pelo título. A equipe dele termina com Dragonite.',
+      'Registre a equipe no Hall da Fama e escolha voltar para Pallet quando a opção aparecer.',
+    ],
+    tip: 'Uma derrota para Lance preserva as quatro assinaturas. Volte ao portão para tentar de novo.',
+  },
+  {
+    id: 17, title: 'A resposta de Red', tag: 'Depois da Liga',
+    area: 'Pallet · Bosque de Pallet · Lavender', trainer: 'oak',
+    battleTrainerId: 'pagina-red', trainerName: 'Página da Pokédex de Red', pokemon: 251,
+    steps: [
+      'Volte ao laboratório para a festa, passe em casa para jantar e durma no seu quarto.',
+      'Na manhã seguinte, leia a resposta de Red no terminal do laboratório. Confira a cópia da página da Pokédex.',
+      'Encontre Kai no Bosque de Pallet e siga o eco de Red. Em Lavender, encontre Dário na casa de Mr. Fuji e receba a lista de bordo.',
+    ],
+    tip: 'A página e a lista registram pistas sobre Lapras, Magneton, Slowpoke e Psyduck.',
+  },
+  {
+    id: 18, title: 'A travessia no cais de New Bark', tag: 'Resgate',
+    area: 'Rotas 22 e 26 · New Bark Town · Barca de Dário',
+    trainer: 'dario', trainerSheet: true, trainerName: 'Dário', pokemon: 131,
+    steps: [
+      'Siga para oeste pelas Rotas 22 e 26. Em New Bark Town, procure o poste da maré no cais e encontre Looker e Dário.',
+      'Use o calibrador para alinhar as marcas, ajude Dário com o cabo e atravesse a prancha.',
+      'A bordo, fale com Red e investigue a caixa. Enfrente o Magneton do transmissor, no nível 48, e espere os dois ponteiros repousarem para soltar a última coleira.',
+    ],
+    tip: 'O Magneton do transmissor faz parte do resgate. Se perder, você retorna ao Centro Pokémon de New Bark e pode voltar à barca.',
+  },
+  {
+    id: 19, title: 'As fichas de custódia e os créditos', tag: 'Epílogo',
+    area: 'Centro Pokémon de New Bark Town · Laboratório · Cais',
+    trainer: 'dario', trainerSheet: true, trainerName: 'Dário', pokemon: 54,
+    steps: [
+      'No Centro Pokémon, leia as quatro fichas de custódia, uma para cada Pokémon resgatado.',
+      'Acompanhe a cena de entrega da Pokédex de Red no laboratório.',
+      'Volte ao poste da maré, conclua o registro com Red e Dário e acompanhe os créditos.',
+    ],
+    tip: 'O recibo registra os destinos dos quatro Pokémon depois do resgate.',
   },
 ];
 export const towns = [
