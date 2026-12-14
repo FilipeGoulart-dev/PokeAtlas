@@ -53,3 +53,32 @@ test('PUE 1.0 maps New Bark encounters and shows the new release in the simulato
   await page.getByRole('tab', { name: /Comparar/ }).click();
   await expect(page.locator('.pue-move-resources').first()).toContainText('PP por uso');
 });
+
+test('PUE 1.0 keeps the right portraits for each gym roster and the lighthouse scene', async ({ page }) => {
+  await page.goto('/#leaders');
+  await page.getByRole('button', { name: 'Equipe padrão' }).click();
+  const giovanni = page.getByRole('img', { name: 'Retrato de confronto de Giovanni' });
+  await giovanni.scrollIntoViewIfNeeded();
+  await expect(giovanni).toHaveAttribute('src', /rocket_boss\.png$/);
+  await expect.poll(() => giovanni.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+  await page.getByRole('button', { name: 'PUE História', exact: true }).click();
+  await expect(page.getByRole('img', { name: 'Retrato de confronto de Blue' })).toBeVisible();
+
+  await page.goto('/#guide');
+  await page.getByRole('button', { name: /O cais e o farol de Vermilion/ }).click();
+  await expect(page.getByRole('img', { name: 'Retrato de confronto de Lia' })).toBeVisible();
+  const surge = page.getByRole('img', { name: 'Retrato de Lt. Surge' });
+  await surge.scrollIntoViewIfNeeded();
+  await expect.poll(() => surge.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+});
+
+test('PUE 1.0 uses the Misty sprite when her combat portrait fails to load', async ({ page }) => {
+  await page.route('**/pue_v1_misty_10_luta.png', (route) => route.abort());
+  await page.goto('/#leaders');
+  const misty = page.locator('.trainer-card').filter({ has: page.getByRole('heading', { name: 'Misty', exact: true }) });
+  await misty.scrollIntoViewIfNeeded();
+  await expect(misty.getByRole('img', { name: 'Misty', exact: true })).toHaveAttribute('style', /misty_10\.png/);
+  await page.goto('/#guide');
+  await page.getByRole('button', { name: /O Gyarados do cabo/ }).click();
+  await expect(page.getByRole('img', { name: 'Misty', exact: true })).toHaveAttribute('style', /misty_10\.png/);
+});

@@ -20,14 +20,17 @@ function SpriteSheet({ file, alt, className = '' }) {
 }
 
 function TrainerPortrait({ portrait, sprite, name }) {
-  const style = portrait ? 'battle-versus-portrait' : sprite ? 'trainer-portrait-pue' : '';
+  const [failedPortrait, setFailedPortrait] = useState(null);
+  const showPortrait = Boolean(portrait && portrait !== failedPortrait);
+  const style = showPortrait ? 'battle-versus-portrait' : sprite ? 'trainer-portrait-pue' : '';
   return (
     <div className={`trainer-portrait ${style}`}>
-      {portrait ? (
+      {showPortrait ? (
         <img
           src={BASE + 'trainers/pue/versus/' + portrait}
           alt={`Retrato de confronto de ${name}`}
           loading="lazy"
+          onError={() => setFailedPortrait(portrait)}
         />
       ) : sprite ? <SpriteSheet file={sprite} alt={name} /> : null}
     </div>
@@ -59,7 +62,9 @@ function TrainerCard({ trainer, onPokemon, storyMode }) {
   const storyTeam = storyMode && source?.storyParty;
   const team = (storyTeam || source?.party)?.map(({ id, level }) => [id, level]) ?? trainer.team;
   const shownName = storyTeam ? source.storyName : trainer.name;
-  const sprite = storyTeam ? source.storySprite || pueTrainerSprites[trainer.id] : pueTrainerSprites[trainer.id];
+  const sprite = storyTeam
+    ? source.storySprite ?? trainer.pueStorySprite ?? pueTrainerSprites[trainer.id]
+    : pueTrainerSprites[trainer.id];
   const portrait = storyTeam ? source.storyPortrait || trainer.pueStoryPortrait : trainer.portrait;
   const shownStory = storyTeam && trainer.id === 'giovanni'
     ? 'Blue reabre o ginásio após a Silph Co. e entrega a Insígnia da Terra ao final do desafio.'

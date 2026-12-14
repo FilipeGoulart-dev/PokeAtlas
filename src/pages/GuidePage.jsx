@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { pokemonById } from '../pokedex.js';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import { BASE } from '../assetPath.js';
@@ -78,6 +79,8 @@ export default function GuidePage({
   const gym = gymTeams[{ lt_surge: 'surge', giovanni: 'giovanni_gym' }[gymLeader?.id] ?? gymLeader?.id];
   const portrait = gym?.storyPortrait ?? gymLeader?.pueStoryPortrait ?? versusPortraits[current.battleTrainerId];
   const portraitName = gym?.storyName || gymLeader?.pueStoryTrainerName || gymLeader?.name || current.trainerName;
+  const trainerSheet = gym?.storySprite ?? gymLeader?.pueStorySprite ?? (current.trainerSheet ? current.trainer + '.png' : null);
+  const [failedPortrait, setFailedPortrait] = useState(null);
   const previous = chapters[currentIndex - 1];
   const next = chapters[currentIndex + 1];
   const toggle = (id) =>
@@ -153,18 +156,19 @@ export default function GuidePage({
                 {current.area}
               </p>
             </div>
-            {portrait ? (
+            {portrait && portrait !== failedPortrait ? (
               <img
                 className="chapter-trainer chapter-trainer-portrait"
                 src={`${BASE}trainers/pue/versus/${portrait}`}
                 alt={`Retrato de confronto de ${portraitName}`}
+                onError={() => setFailedPortrait(portrait)}
               />
-            ) : current.trainerSheet ? (
+            ) : trainerSheet ? (
               <span
                 className="chapter-trainer chapter-trainer-sheet"
                 role="img"
-                aria-label={current.trainerName || 'Recruta da Equipe Rocket'}
-                style={{ backgroundImage: `url("${BASE}trainers/pue/${current.trainer}.png")` }}
+                aria-label={portraitName || current.trainer.replaceAll('_', ' ')}
+                style={{ backgroundImage: `url("${BASE}trainers/pue/${trainerSheet}")` }}
               />
             ) : (
               <img
@@ -189,6 +193,16 @@ export default function GuidePage({
                 </li>
               ))}
             </ol>
+            {current.scenePortrait && (
+              <figure className="chapter-scene">
+                <img
+                  src={`${BASE}trainers/pue/versus/${current.scenePortrait.file}`}
+                  alt={`Retrato de ${current.scenePortrait.name}`}
+                  loading="lazy"
+                />
+                <figcaption>{current.scenePortrait.name} · {current.scenePortrait.location}</figcaption>
+              </figure>
+            )}
             <div className="beginner-tip">
               <span>
                 <Sparkles size={18} /> DICA DE TREINADOR

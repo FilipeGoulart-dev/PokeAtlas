@@ -118,7 +118,8 @@ const gyms = Object.fromEntries(
       id === 'giovanni_gym'
         ? 'res://assets/ui/portraits/trainers/pue_v1_blue_10_luta.png'
         : portraits[id]?.path;
-    const fallback = variant?.sprite && asset('assets/sprites/' + variant.sprite, 'trainers/pue');
+    const storySheet = id === 'misty' ? 'pue_v1/misty_10.png' : variant?.sprite;
+    const fallback = storySheet && asset('assets/sprites/' + storySheet, 'trainers/pue');
     return [
       id,
       {
@@ -195,6 +196,8 @@ for (const id of Object.keys(league.provas)) {
 if (gyms.giovanni_gym.storyPortrait) images.giovanni_gym = gyms.giovanni_gym.storyPortrait;
 const redPage = portrait('assets/ui/portraits/trainers/pue_v1_pagina_red_imagem.png');
 if (redPage) images['pagina-red'] = redPage;
+portrait('assets/ui/portraits/trainers/pue_v1_surge_10.png');
+portrait('assets/ui/portraits/trainers/rocket_boss.png');
 asset('assets/sprites/pue_v1/dario.png', 'trainers/pue');
 for (const name of ['Gligar', 'Swellow', 'Celebi']) {
   asset('assets/pokemon/' + slug(name) + '/icon.png', 'sprites', species[name].dex_no + '.png');
