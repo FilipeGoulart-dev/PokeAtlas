@@ -9,11 +9,13 @@ import { effectivenessLabel } from '../battleTools.js';
 import {
   estimatePueDamage,
   estimatePueHitChance,
+  estimatePueMoveResources,
   estimatePueMoveTiming,
   pueBattle,
   pueBattleMoves,
   pueHeldItems,
   pueNatures,
+  puePpCapacity,
   pueStatKeys,
   pueStats,
 } from '../pueBattle.js';
@@ -65,7 +67,7 @@ const multiplier = (value) => '×' + value.toLocaleString('pt-BR');
 const number = (value) => value.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
 const stageOptions = Array.from({ length: 13 }, (_, i) => i - 6);
 
-function NumberField({ label, value, max, min = 0, onChange }) {
+function NumberField({ label, value, max, min = 0, step = 1, onChange }) {
   return (
     <label className="tool-select">
       <span>{label}</span>
@@ -73,10 +75,12 @@ function NumberField({ label, value, max, min = 0, onChange }) {
         type="number"
         min={min}
         max={max}
+        step={step}
         value={value}
         onChange={(e) => {
           const value = e.target.value;
-          onChange(value === '' ? '' : Math.min(max, Math.max(0, Math.trunc(Number(value)))));
+          const amount = step === 'any' ? Number(value) : Math.trunc(Number(value));
+          onChange(value === '' ? '' : Math.min(max, Math.max(0, amount)));
         }}
         onBlur={() => {
           if (value === '' || value < min) onChange(min);
@@ -92,6 +96,11 @@ function ScenarioSide({ side, species, onChange, label, move }) {
   const select = (key) => (e) => set(key)(e.target.value);
   const setStat = (group, stat, value) =>
     onChange({ ...side, [group]: { ...side[group], [stat]: value } });
+  const maxPp = species ? puePpCapacity({ ...side, species }) : 0;
+  const currentPp = side.currentPp === '' ? '' : Math.min(maxPp, side.currentPp ?? maxPp);
+  const staminaCap = Number(currentPp);
+  const currentStamina =
+    side.currentStamina === '' ? '' : Math.min(staminaCap, side.currentStamina ?? staminaCap);
   return (
     <article className="pue-battle-side" aria-label={'Configuração do Pokémon ' + label}>
       <div className="pue-battle-inputs">
@@ -139,6 +148,61 @@ function ScenarioSide({ side, species, onChange, label, move }) {
       {species && (
         <details className="pue-battle-settings">
           <summary>Ajustes de {pokemonById[side.id].name}</summary>
+          <fieldset className="pue-resource-settings">
+            <legend>PP e fôlego</legend>
+            <div className="pue-battle-inputs">
+              <label className="tool-select">
+                <span>PP Ups usados</span>
+                <select
+                  aria-label="PP Ups usados"
+                  value={side.ppUps ?? 0}
+                  onChange={(e) => {
+                    const next = { ...side, ppUps: Number(e.target.value) };
+                    if (side.currentPp !== undefined && side.currentPp !== '') {
+                      next.currentPp = Math.min(
+                        side.currentPp,
+                        puePpCapacity({ ...next, species }),
+                      );
+                      if (side.currentStamina !== undefined && side.currentStamina !== '') {
+                        next.currentStamina = Math.min(side.currentStamina, next.currentPp);
+                      }
+                    }
+                    onChange(next);
+                  }}
+                >
+                  {[0, 1, 2, 3].map((count) => (
+                    <option key={count} value={count}>
+                      {count}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <NumberField
+                label="PP atual"
+                value={currentPp}
+                max={maxPp}
+                step="any"
+                onChange={(value) => {
+                  const next = { ...side, currentPp: value };
+                  if (
+                    value !== '' &&
+                    side.currentStamina !== undefined &&
+                    side.currentStamina !== ''
+                  ) {
+                    next.currentStamina = Math.min(side.currentStamina, value);
+                  }
+                  onChange(next);
+                }}
+              />
+              <NumberField
+                label="Fôlego atual"
+                value={currentStamina}
+                max={staminaCap}
+                step="any"
+                onChange={set('currentStamina')}
+              />
+            </div>
+          </fieldset>
           <div className="pue-battle-inputs">
             <label className="tool-select">
               <span>Habilidade</span>
@@ -440,6 +504,62 @@ function MoveTiming({ timing }) {
   );
 }
 
+function MoveResources({ resources, blocked }) {
+  const {
+    pp,
+    stamina,
+    hasPressure,
+    maxPp,
+    ppAfter,
+    staminaAfter,
+    canPay,
+    exhausted,
+    regenPerSecond,
+    recoverySeconds,
+  } = resources;
+  return (
+    <div className="pue-move-resources" aria-live="polite">
+      <dl>
+        <div>
+          <dt>PP por uso</dt>
+          <dd>{number(pp)}</dd>
+        </div>
+        <div>
+          <dt>Fôlego por uso</dt>
+          <dd>{number(stamina)}</dd>
+        </div>
+        <div>
+          <dt>Reserva máxima de PP</dt>
+          <dd>{number(maxPp)}</dd>
+        </div>
+      </dl>
+      {hasPressure && <span>Pressure do adversário aumenta o custo em PP em 50%.</span>}
+      {!blocked &&
+        (canPay ? (
+          <>
+            <span>
+              Após um uso, restam {number(ppAfter)} PP e {number(staminaAfter)} de fôlego.
+            </span>
+            {ppAfter > 0 ? (
+              <span>
+                O fôlego recupera {number(regenPerSecond)}/s até {number(ppAfter)}.
+                {recoverySeconds > 0 &&
+                  ' São ' + number(recoverySeconds) + ' s de regeneração até o limite.'}
+              </span>
+            ) : (
+              <span>Sem PP restante, o fôlego fica em zero até recuperar PP.</span>
+            )}
+            {exhausted && (
+              <em>Fôlego insuficiente. O golpe pode sair, mas provoca 2 s de exaustão.</em>
+            )}
+          </>
+        ) : (
+          <em>PP insuficiente para usar este golpe.</em>
+        ))}
+    </div>
+  );
+}
+
 function DamageBlock({ attacker, defender, moves, move, onMove, sun, rain, field, sandstorm }) {
   const [critical, setCritical] = useState(false);
   const a = attacker.species?.name ?? pokemonById[attacker.id].name;
@@ -447,9 +567,10 @@ function DamageBlock({ attacker, defender, moves, move, onMove, sun, rain, field
   const missing = [attacker, defender]
     .filter((side) => !side.species)
     .map((side) => pokemonById[side.id].name);
+  const hasMove = !missing.length && Boolean(move);
   const result =
-    !missing.length &&
-    move &&
+    hasMove &&
+    move.category !== 'status' &&
     estimatePueDamage({
       attacker,
       defender,
@@ -461,13 +582,16 @@ function DamageBlock({ attacker, defender, moves, move, onMove, sun, rain, field
   const label = result && effectivenessLabel(result.effectiveness);
   const type = result?.type ?? move?.type;
   const timing = result && estimatePueMoveTiming({ attacker, defender, move, sun, rain });
+  const resources = hasMove && estimatePueMoveResources({ attacker, defender, move });
   const chances =
-    result &&
+    hasMove &&
     new Map(
-      moves.map((entry) => [
-        entry.id,
-        estimatePueHitChance({ attacker, defender, move: entry, sandstorm }),
-      ]),
+      moves
+        .filter((entry) => entry.category !== 'status')
+        .map((entry) => [
+          entry.id,
+          estimatePueHitChance({ attacker, defender, move: entry, sandstorm }),
+        ]),
     );
   return (
     <article className="damage-block">
@@ -494,87 +618,97 @@ function DamageBlock({ attacker, defender, moves, move, onMove, sun, rain, field
             >
               {moves.map((entry) => (
                 <option key={entry.id} value={entry.id}>
-                  {entry.name} · {number(chances.get(entry.id).chance * 100)}%
+                  {entry.name} ·{' '}
+                  {entry.category === 'status'
+                    ? 'Status'
+                    : number(chances.get(entry.id).chance * 100) + '%'}
                 </option>
               ))}
             </select>
           </label>
-          {!timing.rainBlocked && <HitChance chance={chances.get(move.id)} />}
-          <MoveTiming timing={timing} />
-          <div className="pue-battle-flags">
-            <label>
-              <input
-                type="checkbox"
-                checked={Boolean(result?.crit)}
-                disabled={timing.rainBlocked || !result?.critChance || result.critChance === 1}
-                onChange={(e) => setCritical(e.target.checked)}
-              />{' '}
-              Simular acerto crítico
-            </label>
-          </div>
-          {timing.rainBlocked ? null : result.unavailable ? (
-            <p className="muted">{result.unavailable}</p>
-          ) : (
-            <div
-              className={'damage-result tone-' + (result.max === 0 ? 'immune' : label.tone)}
-              aria-live="polite"
-            >
-              <strong>
-                {number(result.minPercent)}%–{number(result.maxPercent)}%
-              </strong>
-              <span>
-                {result.min}–{result.max} de {result.hp} HP atual
-                {result.hp !== result.maxHp ? ' (' + result.maxHp + ' máx.)' : ''}
-                {' · '}
-                {typeNames[titleCase(type)] ?? type}
-                {' · '}
-                {result.category === 'physical' ? 'Físico' : 'Especial'}
-              </span>
-              <span className="damage-bar" aria-hidden="true">
-                <i style={{ width: Math.min(100, result.maxPercent) + '%' }} />
-                <b style={{ width: Math.min(100, result.minPercent) + '%' }} />
-              </span>
-              {result.reason ? (
-                <em>{result.reason}</em>
+          {timing && !timing.rainBlocked && <HitChance chance={chances.get(move.id)} />}
+          <MoveResources resources={resources} blocked={rain && move.no_rain} />
+          {timing && (
+            <>
+              <MoveTiming timing={timing} />
+              <div className="pue-battle-flags">
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={Boolean(result?.crit)}
+                    disabled={timing.rainBlocked || !result?.critChance || result.critChance === 1}
+                    onChange={(e) => setCritical(e.target.checked)}
+                  />{' '}
+                  Simular acerto crítico
+                </label>
+              </div>
+              {timing.rainBlocked ? null : result.unavailable ? (
+                <p className="muted">{result.unavailable}</p>
               ) : (
-                <>
+                <div
+                  className={'damage-result tone-' + (result.max === 0 ? 'immune' : label.tone)}
+                  aria-live="polite"
+                >
+                  <strong>
+                    {number(result.minPercent)}%–{number(result.maxPercent)}%
+                  </strong>
                   <span>
-                    Tipo {multiplier(result.effectiveness)}
-                    {result.fixed
-                      ? ' · Dano fixo no cenário'
-                      : ' · STAB ' + multiplier(result.stab)}
-                    {result.attack !== undefined &&
-                      !result.fixed &&
-                      ' · Poder ' +
-                        number(result.power) +
-                        (result.power !== result.maxPower ? '–' + number(result.maxPower) : '')}
+                    {result.min}–{result.max} de {result.hp} HP atual
+                    {result.hp !== result.maxHp ? ' (' + result.maxHp + ' máx.)' : ''}
+                    {' · '}
+                    {typeNames[titleCase(type)] ?? type}
+                    {' · '}
+                    {result.category === 'physical' ? 'Físico' : 'Especial'}
                   </span>
-                  <span>
-                    {result.perHit
-                      ? 'Dano por contato'
-                      : result.split
-                        ? 'Dano total com todos os contatos'
-                        : 'Dano se acertar'}
-                    {result.hitCounts &&
-                      ' (' +
-                        Math.min(...result.hitCounts) +
-                        '–' +
-                        Math.max(...result.hitCounts) +
-                        ' contatos por uso)'}
-                    {result.critChance > 0 &&
-                      ' · Chance de crítico ' + number(result.critChance * 100) + '%'}
+                  <span className="damage-bar" aria-hidden="true">
+                    <i style={{ width: Math.min(100, result.maxPercent) + '%' }} />
+                    <b style={{ width: Math.min(100, result.minPercent) + '%' }} />
                   </span>
-                  {result.sturdy && (
-                    <span>Sturdy protege contra um acerto fatal com HP cheio.</span>
+                  {result.reason ? (
+                    <em>{result.reason}</em>
+                  ) : (
+                    <>
+                      <span>
+                        Tipo {multiplier(result.effectiveness)}
+                        {result.fixed
+                          ? ' · Dano fixo no cenário'
+                          : ' · STAB ' + multiplier(result.stab)}
+                        {result.attack !== undefined &&
+                          !result.fixed &&
+                          ' · Poder ' +
+                            number(result.power) +
+                            (result.power !== result.maxPower ? '–' + number(result.maxPower) : '')}
+                      </span>
+                      <span>
+                        {result.perHit
+                          ? 'Dano por contato'
+                          : result.split
+                            ? 'Dano total com todos os contatos'
+                            : 'Dano se acertar'}
+                        {result.hitCounts &&
+                          ' (' +
+                            Math.min(...result.hitCounts) +
+                            '–' +
+                            Math.max(...result.hitCounts) +
+                            ' contatos por uso)'}
+                        {result.critChance > 0 &&
+                          ' · Chance de crítico ' + number(result.critChance * 100) + '%'}
+                      </span>
+                      {result.sturdy && (
+                        <span>Sturdy protege contra um acerto fatal com HP cheio.</span>
+                      )}
+                      {result.max >= result.hp && !result.sturdy && (
+                        <em>
+                          {result.min >= result.hp
+                            ? 'Nocaute ao acertar'
+                            : 'Pode nocautear ao acertar'}
+                        </em>
+                      )}
+                    </>
                   )}
-                  {result.max >= result.hp && !result.sturdy && (
-                    <em>
-                      {result.min >= result.hp ? 'Nocaute ao acertar' : 'Pode nocautear ao acertar'}
-                    </em>
-                  )}
-                </>
+                </div>
               )}
-            </div>
+            </>
           )}
         </>
       )}
@@ -589,6 +723,7 @@ export default function PueBattleSimulator() {
   const [rain, setRain] = useState(false);
   const [field, setField] = useState('');
   const [sandstorm, setSandstorm] = useState(false);
+  const [includeStatus, setIncludeStatus] = useState(false);
   const combatants = sides.map((side) => {
     const species =
       pueBattle.forms[side.id]?.find(({ name }) => name === side.form) ??
@@ -602,7 +737,7 @@ export default function PueBattleSimulator() {
     };
   });
   const moves = combatants.map(({ species, level }) =>
-    species ? pueBattleMoves(species, level) : [],
+    species ? pueBattleMoves(species, level, { includeStatus }) : [],
   );
   const selected = moves.map(
     (list, i) =>
@@ -686,6 +821,14 @@ export default function PueBattleSimulator() {
             />{' '}
             Tempestade de areia
           </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={includeStatus}
+              onChange={(e) => setIncludeStatus(e.target.checked)}
+            />{' '}
+            Incluir golpes de status
+          </label>
         </div>
       </div>
       <div className="compare-heads">
@@ -753,6 +896,28 @@ export default function PueBattleSimulator() {
           />
         ))}
       </div>
+      <details className="pue-resource-guide">
+        <summary>Como PP e fôlego se recuperam no PUE</summary>
+        <ul>
+          <li>
+            O fôlego recupera 10% do PP restante por segundo, ou 8% sob paralisia. A esquiva pausa
+            essa recuperação por 0,5 s e a exaustão por 2 s.
+          </li>
+          <li>
+            Em batalhas de treinador, o jogo devolve 25% do PP máximo após 10 s sem PP para o golpe
+            mais barato do conjunto equipado.
+          </li>
+          <li>
+            Fora da luta, o PP recupera 0,5% do máximo por segundo. Ao descansar no piquenique, essa
+            taxa sobe para 2% por segundo.
+          </li>
+          <li>
+            Ether restaura 25 PP, Elixir restaura 50 PP e Leppa Berry restaura 10 PP. Max Ether, Max
+            Elixir e o Centro Pokémon completam a reserva.
+          </li>
+          <li>Cada PP Up acrescenta 20% do PP base da espécie, até três usos.</li>
+        </ul>
+      </details>
       <p className="fine-print">
         Demo PUE {pueBattle.version}. A faixa usa a variação de 85% a 100% do jogo e toma como
         referência o HP atual do alvo. O cálculo considera os golpes cadastrados por nível,

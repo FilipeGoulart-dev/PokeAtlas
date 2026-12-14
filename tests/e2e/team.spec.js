@@ -169,6 +169,34 @@ test('simulador PUE distingue preparo, aviso de área e recarga', async ({ page 
   await expect(times).toContainText('A chuva impede o uso deste golpe.');
 });
 
+test('simulador PUE mostra PP, fôlego e recuperação para golpes de dano e de status', async ({
+  page,
+}) => {
+  await page.goto('/#tools');
+  await page.getByRole('tab', { name: /Comparar/ }).click();
+  const attacker = page.getByRole('article', { name: 'Configuração do Pokémon A' });
+  const resources = page.locator('.pue-move-resources').first();
+  await expect(resources.locator('dd')).toHaveText(['5', '14', '125']);
+  await expect(resources).toContainText('restam 120 PP e 111 de fôlego');
+  await attacker.getByText('Ajustes de Charizard').click();
+  await attacker.getByLabel('PP Ups usados').selectOption('1');
+  await expect(resources.locator('dd')).toHaveText(['5', '14', '150']);
+  await attacker.getByLabel('PP atual').fill('60');
+  await attacker.getByLabel('Fôlego atual').fill('25');
+  await expect(resources).toContainText('restam 55 PP e 11 de fôlego');
+  await expect(resources).toContainText('recupera 5,5/s até 55');
+  await page.getByLabel('Pokémon B', { exact: true }).selectOption('150');
+  await expect(resources.locator('dd')).toHaveText(['7,5', '14', '150']);
+  await expect(resources).toContainText('restam 52,5 PP e 11 de fôlego');
+  await attacker.getByLabel('PP atual').fill('5');
+  await expect(resources).toContainText('PP insuficiente');
+  await page.getByLabel('Incluir golpes de status').check();
+  await page.getByLabel('Golpe de Charizard').selectOption('protect');
+  await expect(resources.locator('dd')).toHaveText(['7,5', '17', '150']);
+  await page.getByText('Como PP e fôlego se recuperam no PUE').click();
+  await expect(page.locator('.pue-resource-guide')).toContainText('25% do PP máximo após 10 s');
+});
+
 test('quiz revela a resposta e conta a sequência', async ({ page }) => {
   await page.goto('/#quiz');
   const answer = await page.locator('.quiz-stage img').getAttribute('src');
@@ -270,6 +298,7 @@ for (const theme of ['light', 'dark']) {
       '.pue-battle-flags label',
       '.pue-hit-chance span',
       '.pue-move-timing dt',
+      '.pue-move-resources dt',
       '.damage-result span',
     ]);
     await page.goto('/#quiz');

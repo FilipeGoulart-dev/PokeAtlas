@@ -1598,7 +1598,8 @@
   min-width: 0;
 }
 .pue-hit-chance,
-.pue-move-timing {
+.pue-move-timing,
+.pue-move-resources {
   display: grid;
   gap: 3px;
   padding: 8px 10px;
@@ -1607,23 +1608,48 @@
   color: var(--text);
 }
 .pue-hit-chance span,
-.pue-move-timing span {
+.pue-move-timing span,
+.pue-move-resources span,
+.pue-resource-guide ul {
   color: var(--ink-soft);
   font-size: 0.82rem;
 }
-.pue-move-timing dl {
+.pue-move-timing dl,
+.pue-move-resources dl {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin: 0;
 }
-.pue-move-timing dt {
+.pue-move-timing dt,
+.pue-move-resources dt {
   color: var(--ink-soft);
   font-size: 0.8rem;
 }
-.pue-move-timing dd {
+.pue-move-timing dd,
+.pue-move-resources dd {
   margin: 0;
   font-weight: 700;
+}
+.pue-resource-settings,
+.pue-resource-guide {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.pue-resource-guide {
+  margin-top: 12px;
+}
+.pue-resource-guide summary {
+  cursor: pointer;
+}
+.pue-resource-guide li + li {
+  margin-top: 5px;
+}
+.pue-move-resources em {
+  color: var(--bad);
+  font-size: 0.82rem;
 }
 .damage-result {
   display: grid;
