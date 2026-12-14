@@ -11,7 +11,7 @@
     {
       "id": "pue_giovanni_silph",
       "name": "Giovanni",
-      "sprite": "battles/NPC_190_Rocket_Boss_Giovanni.png",
+      "sprite": "battles/giovanni_10.png",
       "faction": "rocket_executive",
       "area": "Silph Co. · Saffron",
       "note": "Batalha do ramo História PUE.",
@@ -588,7 +588,7 @@
     {
       "id": "rocket_proton",
       "name": "Proton",
-      "sprite": "battles/npc_proton.png",
+      "sprite": "battles/proton_10.png",
       "faction": "rocket_executive",
       "party": [
         {

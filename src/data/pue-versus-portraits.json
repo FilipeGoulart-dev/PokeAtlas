@@ -128,10 +128,16 @@
   "pue_encarregado_celadon": "pue_v1_encarregado_luta.png",
   "pue_tecnico_magma": "pue_v1_tecnico_magma_luta.png",
   "pue_lia_revanche": "pue_v1_lia_luta.png",
+  "giovanni_gym": "pue_v1_blue_10_luta.png",
+  "pagina-red": "pue_v1_pagina_red_imagem.png",
+  "liga-iara": "ace_4.png",
+  "liga-dora": "ace_6.png",
+  "liga-rael": "biker_2.png",
+  "liga-marcos": "sailor_2.png",
+  "liga-vitor": "ace_1.png",
+  "liga-paula": "ace_2.png",
   "liga-lorelei-prova": "pue_v1_lorelei_10_luta.png",
   "liga-bruno-prova": "pue_v1_bruno_10_luta.png",
   "liga-agatha-prova": "pue_v1_agatha_10_luta.png",
-  "liga-will-prova": "pue_v1_will_10_luta.png",
-  "giovanni_gym": "pue_v1_blue_10_luta.png",
-  "pagina-red": "pue_v1_pagina_red_imagem.png"
+  "liga-will-prova": "pue_v1_will_10_luta.png"
 }
