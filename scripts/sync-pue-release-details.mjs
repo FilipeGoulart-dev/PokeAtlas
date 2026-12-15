@@ -273,10 +273,17 @@ const mapEntrances = [
     hint: 'A torre fica na parte nordeste de Lavender.',
   },
   {
-    area: 'digletts_cave', mapId: 'diglett', display: 'Caverna de Diglett',
+    area: 'digletts_cave', mapId: 'diglett', display: 'Caverna de Diglett · Rota 11',
     zone: 'route_11', object: 'digletts_cave', world: [541, -80.2],
     position: [.620, .550], label: [.670, .622],
-    hint: 'A plaquinha indica a entrada na Rota 11. A caverna também tem acesso pela Rota 2.',
+    hint: 'Entrada sul, a leste de Vermilion na Rota 11. A entrada norte fica na Rota 2.',
+  },
+  {
+    id: 'entrance-diglett-north', reference: 'rt_2',
+    area: 'digletts_cave', mapId: 'diglett', display: 'Caverna de Diglett · Rota 2',
+    zone: 'route_2', object: 'digletts_cave', world: [38, -373.7],
+    position: [.345, .303], label: [.205, .321],
+    hint: 'Entrada norte, no lado leste da Rota 2, perto de Pewter. A entrada sul fica na Rota 11.',
   },
   {
     area: 'volcano', mapId: 'volcano', display: 'Vulcão de Cinnabar',
@@ -285,8 +292,8 @@ const mapEntrances = [
     hint: 'Entrada a sudoeste do centro da Ilha de Cinnabar.',
   },
 ];
-for (const { area, mapId, display, zone, object, world, position, label, hint } of mapEntrances) {
-  const parent = placeById.get(chart.anchors[area]);
+for (const { id, reference, area, mapId, display, zone, object, world, position, label, hint } of mapEntrances) {
+  const parent = placeById.get(reference ?? chart.anchors[area]);
   if (!parent) throw new Error('Ponto de referência ausente no mapa do PUE: ' + area);
   (parent.nearby ??= []).push(mapId);
 
@@ -300,7 +307,7 @@ for (const { area, mapId, display, zone, object, world, position, label, hint } 
       !world.every((value, axis) => entrance.pos?.[axis] === value)) continue;
   const [x, y] = position;
   places.push({
-    id: 'entrance-' + mapId, display, kind: 'poi', mapId, x, y,
+    id: id ?? 'entrance-' + mapId, display, kind: 'poi', mapId, x, y,
     plaque: display, marker: { x: label[0], y: label[1] },
     entrance: { zone, object, world, hint },
   });
