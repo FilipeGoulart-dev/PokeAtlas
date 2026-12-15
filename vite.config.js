@@ -68,10 +68,16 @@ export default defineConfig(({ command, isPreview }) => ({
         ],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         navigateFallback: 'index.html',
+        // O SW da produção também controla URLs abaixo de /PokeAtlas/. Os
+        // previews têm HTML próprio e não podem receber o index da produção.
+        navigateFallbackDenylist: [/^\/PokeAtlas\/preview(?:\/|$|\?)/],
         runtimeCaching: [
           {
-            // GIFs animados e artes grandes: cache sob demanda.
-            urlPattern: ({ url }) => /\/(pokemon|art)\//.test(url.pathname),
+            // GIFs animados e artes grandes da produção: cache sob demanda.
+            // A mesma URL relativa pode mudar entre builds de uma PR.
+            urlPattern: ({ url }) =>
+              url.origin === self.location.origin &&
+              /^\/PokeAtlas\/(?:pokemon|art)\//.test(url.pathname),
             handler: 'CacheFirst',
             options: {
               cacheName: 'pokeatlas-artwork',

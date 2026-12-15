@@ -37,6 +37,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Testar produção e isolamento dos previews no navegador
+        run: npm run test:pages
       - name: Publicar produção na raiz da branch gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:

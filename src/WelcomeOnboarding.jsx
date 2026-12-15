@@ -368,11 +368,7 @@ export default function WelcomeOnboarding({
           </a>
         </span>
         <span>
-          <a
-            href="https://github.com/FilipeGoulart-dev/PokedexBattleAdvanced"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a href="https://github.com/FilipeGoulart-dev/PokeAtlas" target="_blank" rel="noreferrer">
             Repositório GitHub
           </a>{' '}
           · Projeto independente de fã

@@ -1,3 +1,3 @@
 // Public files live under Vite's base URL: "/" in development and
-// "/PokedexBattleAdvanced/" on GitHub Pages. Falls back to "/" under plain Node (unit tests).
+// "/PokeAtlas/" on GitHub Pages. Falls back to "/" under plain Node (unit tests).
 export const BASE = import.meta.env?.BASE_URL ?? '/';

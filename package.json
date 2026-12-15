@@ -32,6 +32,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test tests/*.test.js",
     "test:e2e": "playwright test",
+    "test:pages": "playwright test --config playwright.pages.config.js",
     "format": "prettier --write src tests scripts/*.js *.js *.json index.html README.md",
     "format:check": "prettier --check src tests scripts/*.js *.js *.json index.html README.md",
     "validate:locations": "node scripts/validate-locations.js",

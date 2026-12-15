@@ -53,6 +53,7 @@ npm run build              # Valida localizações/guias e gera build de produç
 npm run preview            # Serve a versão compilada localmente
 npm test                   # Executa os testes unitários (Node Test Runner)
 npm run test:e2e           # Executa os testes E2E no navegador Chromium (Playwright)
+npm run test:pages         # Testa produção offline e previews (rode npm run build antes)
 npm run validate:locations # Valida src/data/game-locations.json
 npm run validate:guides    # Valida golpes, itens e manifesto de imagens locais
 npm run format             # Formata código e documentação com Prettier
