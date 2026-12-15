@@ -855,5 +855,19 @@
       "type": "terrestre"
     }
   ],
-  "westernBadges": 4
+  "westernBadges": 4,
+  "levelCeilings": {
+    "badges": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      45,
+      48,
+      52,
+      55
+    ],
+    "champion": 60
+  }
 }

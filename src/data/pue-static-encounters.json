@@ -1,26 +1,52 @@
 {
   "144": {
     "place": "Ilhas Seafoam · ninho subterrâneo",
-    "level": 65,
+    "level": 55,
     "flag": "silph_finale_won",
-    "scripted": false
+    "nodeId": "seafoam",
+    "scripted": false,
+    "method": "Ovo de chefe",
+    "note": "Libere a ave no terraço da Silph Co. e vença-a no habitat. Com espaço no time ou no PC, o primeiro ovo é garantido. Depois, a chance é de 20% por vitória. A ave reaparece em três dias do jogo. O ovo leva 1.280 passos para chocar no nível 5."
   },
   "145": {
     "place": "Rota 10 · arena da Usina de Energia",
-    "level": 65,
+    "level": 55,
     "flag": "silph_finale_won",
-    "scripted": false
+    "nodeId": "power",
+    "scripted": false,
+    "method": "Ovo de chefe",
+    "note": "Libere a ave no terraço da Silph Co. e vença-a no habitat. Com espaço no time ou no PC, o primeiro ovo é garantido. Depois, a chance é de 20% por vitória. A ave reaparece em três dias do jogo. O ovo leva 1.280 passos para chocar no nível 5."
   },
   "146": {
     "place": "Vulcão de Cinnabar · câmara de Moltres",
-    "level": 65,
+    "level": 55,
     "flag": "silph_finale_won",
-    "scripted": false
+    "nodeId": "volcano",
+    "scripted": false,
+    "method": "Ovo de chefe",
+    "note": "Libere a ave no terraço da Silph Co. e vença-a no habitat. Com espaço no time ou no PC, o primeiro ovo é garantido. Depois, a chance é de 20% por vitória. A ave reaparece em três dias do jogo. O ovo leva 1.280 passos para chocar no nível 5."
   },
   "150": {
     "place": "Caverna de Cerulean · covil",
     "level": 90,
     "flag": "league_champion",
+    "nodeId": "cerulean-cave",
     "scripted": true
+  },
+  "280": {
+    "place": "Floresta de Viridian · Clareira dos Risos",
+    "nodeId": "forest",
+    "level": 8,
+    "method": "Evento da Pousada",
+    "note": "Siga as pistas da Pousada até a Roda dos Cogumelos, conclua as três rodadas de esconde-esconde e aceite levar Ralts."
+  },
+  "447": {
+    "place": "Rota 3 Sul · Grota do Rochedo",
+    "nodeId": "route-3",
+    "level": 9,
+    "maxLevel": 16,
+    "levelText": "Nv. 9–16 · mais forte da equipe menos 2",
+    "method": "Resgate",
+    "note": "Atrás do Prado da Lua, ajude Riolu contra Mankey, Spearow e Ekans. Após vencer, aceite levá-lo."
   }
 }

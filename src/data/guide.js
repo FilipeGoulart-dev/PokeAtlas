@@ -229,6 +229,27 @@ export const chapters = [
     tip: 'A encomenda do Poké Mart é o que inicia a entrega da Pokédex por Oak.',
   },
   {
+    id: 21,
+    title: 'O Fantasma da Pousada',
+    area: 'Floresta de Viridian · Bosque Oeste',
+    tag: 'Evento opcional de Ralts',
+    pokemon: 280,
+    trainer: 'battles/NPC_058_School_Kid_F',
+    trainerName: 'Bia',
+    trainerSheet: true,
+    stepArt: { 1: [
+      { name: 'Juiz Nilo', sprite: 'battles/NPC_013_Bug_Catcher.png' },
+      { name: 'Otto', sprite: 'battles/NPC_084_Poke_Maniac.png' },
+    ] },
+    steps: [
+      'Vá à Pousada no Bosque Oeste. Bia perdeu a lata de biscoitos, o Juiz Nilo perdeu o apito e Otto perdeu o boné.',
+      'Encontre os três objetos em sequência e siga os brilhos rosa. O último objeto, na Roda dos Cogumelos, leva você à Clareira dos Risos.',
+      'Brinque de esconde-esconde com Ralts por três rodadas. Procure o brilho rosa nas duas primeiras. Na última, o Ralts verdadeiro é o único com sombra.',
+      'Após a devolução dos objetos, aceite levar Ralts no nível 8.',
+    ],
+    tip: 'À noite, o brilho rosa da primeira rodada pode ser visto de mais longe.',
+  },
+  {
     id: 3,
     title: 'O museu de Pewter',
     area: 'Pewter City · Museu e ginásio',
@@ -243,6 +264,26 @@ export const chapters = [
       'Continue para Mt. Moon, destino mencionado pela Equipe Galáctica.',
     ],
     tip: 'A batalha com a recruta é separada do desafio pela Insígnia da Rocha.',
+  },
+  {
+    id: 20,
+    title: 'A Grota do Rochedo',
+    area: 'Rota 3 Sul · Prado da Lua',
+    tag: 'Evento opcional de Riolu',
+    pokemon: 447,
+    trainer: 'battles/NPC_023_Youngster',
+    trainerName: 'Vado',
+    trainerSheet: true,
+    stepArt: { 2: [
+      { name: 'Tuca', sprite: 'battles/NPC_057_School_Kid_M.png' },
+      { name: 'Biel', sprite: 'battles/NPC_024_Youngster.png' },
+    ] },
+    steps: [
+      'Na Rota 3 Sul, passe pelo Prado da Lua e procure a fresta atrás do rochedo. Dona Zuza e Chefe Ramiro dão pistas sobre a grota.',
+      'Aceite ajudar Riolu. Vado, Tuca e Biel mandam Mankey, Spearow e Ekans ao mesmo tempo. Vença o trio.',
+      'Após vencer, escolha levar Riolu. O nível dele é o do Pokémon mais forte da equipe menos dois, com mínimo de 9 e máximo de 16.',
+    ],
+    tip: 'Se o time e o PC estiverem cheios, Riolu espera na grota até você conseguir espaço.',
   },
   {
     id: 4,
@@ -392,7 +433,7 @@ export const chapters = [
       "Depois de cada vitória, confirme o uso do Calibrador Portátil para soltar a ave e liberar a próxima. Se adiar, volte ao ponto da ave para soltá-la.",
       "Quando as três estiverem livres, desça à recepção da Silph para acompanhar a apreensão com Looker. Saturn aparece na cena."
     ],
-    tip: "Os confrontos do terraço não permitem captura. Cada ave volta ao seu habitat depois de ser solta."
+    tip: "Depois da soltura, enfrente as aves no nível 55. Articuno fica nas Ilhas Seafoam, Zapdos na Usina da Rota 10 e Moltres no Vulcão de Cinnabar. O primeiro ovo de cada ave é garantido ao vencer com espaço no time ou no PC. Nas vitórias seguintes, a chance é de 20%. As aves reaparecem após três dias do jogo."
   },
   {
     id: 12,

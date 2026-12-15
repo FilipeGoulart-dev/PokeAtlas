@@ -26,7 +26,7 @@ import PokemonSprite from './components/PokemonSprite.jsx';
 import Pokeball from './components/Pokeball.jsx';
 import locations from './data/pba-locations.js';
 import { matchesMapName, searchMapGroups, filterMapRecords, missingByGroup } from './kantoMap.js';
-import { encounterLevelLabel, formatChance, periodLabels } from './locations.js';
+import { encounterCeilingNote, encounterLevelLabel, formatChance, periodLabels } from './locations.js';
 import { region } from './mapRegion.js';
 
 // Espaço mínimo do mapa para manter as placas legíveis e separadas em telas menores.
@@ -195,7 +195,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
         <div>
           <div className="eyebrow">EXPLORE CADA CAMINHO</div>
           <h1>Seu próximo destino.</h1>
-          <p>Consulte os destinos e os encontros do mapa do PUE 1.0.</p>
+          <p>Consulte os encontros e eventos do mapa do PUE.</p>
         </div>
         <span className="reference-chip">
           <Compass size={14} /> Encontros · dados do jogo
@@ -593,7 +593,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
                 Fonte dos encontros <ArrowUpRight size={11} />
               </a>
             ) : (
-              <p className="map-source-link">Fonte dos pontos e encontros · PUE 1.0</p>
+              <p className="map-source-link">{locations.source.name}</p>
             )}
           </div>
           <div className="destination-results">
@@ -654,21 +654,22 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
                             <ArrowUpRight size={12} />
                           </strong>
                           <small>{e.location}</small>
+                          {e.note && <small>{e.note}</small>}
                           <span className="map-encounter-values">
                             <span>
                               {encounterLevelLabel(e)}
                             </span>
                             <b>
-                              {Number.isFinite(e.weight)
+                              {e.note ? e.method : Number.isFinite(e.weight)
                                 ? `Peso ${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(e.weight)}`
                                 : `${formatChance(e.chance)}${e.estimated ? ' estimada · Coop' : ''}`}
                             </b>
-                            <span title={periodLabels[e.period]}>
+                            {!e.note && <span title={periodLabels[e.period]}>
                               <PeriodIcon size={10} />
                               {e.period === 'sempre'
                                 ? 'Sempre'
                                 : periodLabels[e.period] || 'Horário não informado'}
-                            </span>
+                            </span>}
                           </span>
                         </span>
                       </button>
@@ -698,6 +699,9 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
               <p className="map-weight-note">
                 Peso é o valor do slot de encontro, não uma porcentagem de chance.
               </p>
+            )}
+            {records.some(({ scalesWithParty }) => scalesWithParty) && (
+              <p className="map-weight-note">{encounterCeilingNote}</p>
             )}
           </div>
         </aside>

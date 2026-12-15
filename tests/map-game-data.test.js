@@ -88,6 +88,7 @@ test('as plaquinhas adicionais usam as entradas confirmadas nos mapas de zona do
 test('índice preserva cada encontro original, níveis, pesos e horários sem duplicar', () => {
   const indexed = region.groups
     .flatMap((g) => g.records)
+    .filter((record) => !record.nodeId)
     .map(({ pokemonId, pokemonName, ...r }) => JSON.stringify([pokemonId, r]))
     .sort();
   const original = Object.entries(locations.species)
@@ -98,4 +99,20 @@ test('índice preserva cada encontro original, níveis, pesos e horários sem du
   assert.ok(day.length > 0);
   assert.ok(day.every((r) => r.period === 'dia' || r.period === 'sempre'));
   assert.ok(day.length < group('pallet').records.length);
+});
+
+test('PUE 1.0.1c indexa resgates e ovos de chefe pelo destino confirmado', () => {
+  for (const [species, destination, method, min, max] of [
+    ['Riolu', 'route-3', 'Resgate', 9, 16],
+    ['Ralts', 'forest', 'Evento da Pousada', 8, 8],
+    ['Articuno', 'seafoam', 'Ovo de chefe', 55, 55],
+    ['Zapdos', 'power', 'Ovo de chefe', 55, 55],
+    ['Moltres', 'volcano', 'Ovo de chefe', 55, 55],
+  ]) {
+    const records = group(destination).records.filter((row) => row.pokemonName === species && row.nodeId);
+    assert.equal(records.length, 1, species);
+    assert.deepEqual([records[0].method, records[0].min, records[0].max], [method, min, max]);
+    assert.ok(searchMapGroups(region.groups, { query: species }).some((row) => row.id === destination));
+  }
+  assert.equal(group('cerulean-cave').records.some((row) => row.pokemonName === 'Mewtwo'), false);
 });

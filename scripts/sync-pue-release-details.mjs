@@ -93,6 +93,28 @@ for (const [id, area, faction] of extraEnemies) {
 rosters.enemies = rosters.enemies.map((entry) =>
   Object.hasOwn(regions.trainers, entry.id) ? entry : refreshBattle(entry),
 );
+const rioluPath = join(root, 'arena_advanced/grota_riolu.gd');
+if (existsSync(rioluPath)) {
+  const script = readFileSync(rioluPath, 'utf8');
+  const attackers = JSON.parse(script.match(/const ATACANTES := (\[[^\]]+\])/)?.[1] ?? '[]');
+  const sprites = [...script.matchAll(/\["(VADO|TUCA|BIEL)", "(res:\/\/assets\/sprites\/[^"]+)"\]/g)]
+    .map(([, name, path]) => ({
+      name: name[0] + name.slice(1).toLowerCase(),
+      sprite: 'battles/' + asset(path, 'trainers/pue/battles'),
+    }));
+  if (attackers.length !== 3 || sprites.length !== 3 || sprites.some(({ sprite }) => sprite === 'battles/null')) {
+    throw new Error('Não foi possível confirmar os adversários da Grota do Rochedo.');
+  }
+  const encounter = {
+    id: 'pue_grota_riolu', name: 'Vado, Tuca e Biel', faction: 'story_adversary',
+    area: 'Rota 3 Sul · Grota do Rochedo', party: party(attackers.map((name) => [name, 9])),
+    levelRange: '9–16', participants: sprites, sprite: sprites[0].sprite,
+    note: 'Os três Pokémon entram juntos. O nível é o do mais forte da sua equipe menos dois, entre 9 e 16.',
+  };
+  rosters.enemies = [...rosters.enemies.filter(({ id }) => id !== encounter.id), encounter];
+  asset('assets/sprites/hd2d/NPC_084_Poke_Maniac.png', 'trainers/pue/battles');
+  asset('assets/sprites/hd2d/NPC_058_School_Kid_F.png', 'trainers/pue/battles');
+}
 for (const [id, slots] of Object.entries(regions.trainers)) {
   const trainer = trainers[id];
   const record = {
@@ -215,7 +237,7 @@ portrait('assets/ui/portraits/trainers/pue_v1_surge_10.png');
 portrait('assets/ui/portraits/trainers/rocket_boss.png');
 asset('assets/sprites/pue_v1/dario.png', 'trainers/pue');
 asset('assets/sprites/pue_v1/ariana_10.png', 'trainers/pue');
-for (const name of ['Gligar', 'Swellow', 'Celebi']) {
+for (const name of ['Gligar', 'Swellow', 'Celebi', 'Riolu', 'Ralts']) {
   asset('assets/pokemon/' + slug(name) + '/icon.png', 'sprites', species[name].dex_no + '.png');
 }
 const chart = game('data/town_map');
@@ -312,16 +334,21 @@ for (const { id, reference, area, mapId, display, zone, object, world, position,
     entrance: { zone, object, world, hint },
   });
 }
+const staticMonScript = readFileSync(join(root, 'scripts/world/static_mon.gd'), 'utf8');
+const encounterLevels = JSON.parse(staticMonScript.match(/PUE_NIVEL_UID\s*:?\s*=\s*(\{[^}]+\})/)?.[1] ?? '{}');
+const hasBossEggs = existsSync(join(root, 'arena_advanced/ovo_chefe.gd'));
 const statics = [
-  ['scenes/interiors/seafoam/SeafoamNest.tscn', 'Articuno', 'Ilhas Seafoam · ninho subterrâneo'],
-  ['scenes/world/zones/route_10.tscn', 'Zapdos', 'Rota 10 · arena da Usina de Energia'],
+  ['scenes/interiors/seafoam/SeafoamNest.tscn', 'Articuno', 'Ilhas Seafoam · ninho subterrâneo', 'seafoam', 'sf_articuno'],
+  ['scenes/world/zones/route_10.tscn', 'Zapdos', 'Rota 10 · arena da Usina de Energia', 'power', 'r10_zapdos'],
   [
     'scenes/interiors/volcano/VolcanoMoltres.tscn',
     'Moltres',
     'Vulcão de Cinnabar · câmara de Moltres',
+    'volcano',
+    'vc_moltres',
   ],
-  ['scenes/interiors/cerulean_cave/CeruleanCaveDen.tscn', 'Mewtwo', 'Caverna de Cerulean · covil'],
-].map(([path, name, place]) => {
+  ['scenes/interiors/cerulean_cave/CeruleanCaveDen.tscn', 'Mewtwo', 'Caverna de Cerulean · covil', 'cerulean-cave'],
+].map(([path, name, place, nodeId, uid]) => {
   const lines = readFileSync(join(root, path), 'utf8');
   const match = lines.match(
     new RegExp('^species = "' + name + '"[\\r\\n]+level = (\\d+)([\\s\\S]*?)^terrain = ', 'm'),
@@ -330,9 +357,29 @@ const statics = [
   const flag = match[2].match(/^requires_flag = "([^"]+)"/m)?.[1];
   return [
     species[name].dex_no,
-    { place, level: Number(match[1]), flag, scripted: name === 'Mewtwo' },
+    {
+      place, level: encounterLevels[uid] ?? Number(match[1]), flag, nodeId, scripted: name === 'Mewtwo',
+      ...(uid && hasBossEggs && {
+        method: 'Ovo de chefe',
+        note: 'Libere a ave no terraço da Silph Co. e vença-a no habitat. Com espaço no time ou no PC, o primeiro ovo é garantido. Depois, a chance é de 20% por vitória. A ave reaparece em três dias do jogo. O ovo leva 1.280 passos para chocar no nível 5.',
+      }),
+    },
   ];
 });
+if (existsSync(join(root, 'arena_advanced/grota_riolu.gd')) &&
+    existsSync(join(root, 'arena_advanced/clareira_ralts.gd'))) {
+  statics.push(
+    [species.Riolu.dex_no, {
+      place: 'Rota 3 Sul · Grota do Rochedo', nodeId: 'route-3', level: 9, maxLevel: 16,
+      levelText: 'Nv. 9–16 · mais forte da equipe menos 2',
+      method: 'Resgate', note: 'Atrás do Prado da Lua, ajude Riolu contra Mankey, Spearow e Ekans. Após vencer, aceite levá-lo.',
+    }],
+    [species.Ralts.dex_no, {
+      place: 'Floresta de Viridian · Clareira dos Risos', nodeId: 'forest', level: 8,
+      method: 'Evento da Pousada', note: 'Siga as pistas da Pousada até a Roda dos Cogumelos, conclua as três rodadas de esconde-esconde e aceite levar Ralts.',
+    }],
+  );
+}
 const shops = {};
 for (const [place, itemIds] of Object.entries(game('data/shops'))) {
   if (!Array.isArray(itemIds)) continue;
@@ -353,4 +400,10 @@ const cooking = game('data/recipes');
 const mounts = Object.entries(game('data/mounts'))
   .filter(([name, value]) => !name.startsWith('_') && value && typeof value === 'object')
   .map(([name, value]) => ({ name, type: value.air ? 'aérea' : value.mode === 'water' ? 'aquática' : value.mode === 'both' ? 'terrestre e aquática' : 'terrestre' }));
-save('pue-exploration', { requests, diving: diving.divers, mealsPerDay: cooking.meals_per_day, mounts, westernBadges: regions.gate_badges });
+const regionScript = readFileSync(join(root, 'arena_advanced/regioes.gd'), 'utf8');
+const badges = regionScript.match(/TETO_INSIGNIAS\s*:=\s*(\[[^\]]+\])/);
+const champion = regionScript.match(/TETO_CAMPEAO\s*:=\s*(\d+)/);
+save('pue-exploration', {
+  requests, diving: diving.divers, mealsPerDay: cooking.meals_per_day, mounts, westernBadges: regions.gate_badges,
+  ...(badges && champion && { levelCeilings: { badges: JSON.parse(badges[1]), champion: Number(champion[1]) } }),
+});

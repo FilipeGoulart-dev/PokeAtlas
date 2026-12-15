@@ -89,7 +89,7 @@ export function buildMapIndex(data, catalogue, nodes) {
     if (!p) continue;
     for (const encounter of entry.encounters) {
       if (!areas.has(encounter.location)) {
-        const nodeId = mapNodeForArea(encounter.location);
+        const nodeId = encounter.nodeId ?? mapNodeForArea(encounter.location);
         if (!groups.has(nodeId)) throw new Error(`Destino ausente no mapa: ${nodeId}`);
         const area = { name: encounter.location, nodeId, records: [] };
         areas.set(encounter.location, area);

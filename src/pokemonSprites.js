@@ -9,7 +9,7 @@ const GAME_SPRITES = [
   ['generation-viii', 'sword-shield'],
 ];
 
-const EXTRA_LOCAL_SPRITE_IDS = new Set([169, 178, 181, 182, 195, 196, 199, 207, 208, 219, 239, 251, 277, 315]);
+const EXTRA_LOCAL_SPRITE_IDS = new Set([169, 178, 181, 182, 195, 196, 199, 207, 208, 219, 239, 251, 277, 280, 315, 447]);
 
 // Só estes PNGs fazem parte do pacote local; os IDs nacionais não implicam
 // que exista um arquivo correspondente em public/sprites.

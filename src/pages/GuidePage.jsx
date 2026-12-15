@@ -7,6 +7,7 @@ import { pbaLeaders } from '../data/pba-leaders.js';
 import release from '../data/pue-release.json' with { type: 'json' };
 import gymTeams from '../data/pue-gym-teams.json' with { type: 'json' };
 import exploration from '../data/pue-exploration.json' with { type: 'json' };
+import { encounterCeilingNote } from '../locations.js';
 import battles from '../data/pue-battle-rosters.json' with { type: 'json' };
 import versusPortraits from '../data/pue-versus-portraits.json' with { type: 'json' };
 import { pad } from '../lib';
@@ -89,7 +90,8 @@ function ExplorationGuide() {
       <p>Pokémon que mergulham: {exploration.diving.join(', ')}.</p>
       <p>A Rota 26 e New Bark Town abrem com {exploration.westernBadges} insígnias.
         Nessas áreas, o nível selvagem vai de até três níveis abaixo do Pokémon mais forte
-        da sua equipe ao nível dele, com piso no nível 2.</p>
+        da sua equipe ao nível dele, com piso no nível 2 e teto conforme o progresso.</p>
+      <p>{encounterCeilingNote}</p>
       <p>O piquenique permite preparar {exploration.mealsPerDay} refeições por dia.</p>
       <details>
         <summary>Ver montarias cadastradas</summary>

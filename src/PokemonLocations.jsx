@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { MapPin, Info, Sun, Moon, Clock } from 'lucide-react';
 import locations from './data/pba-locations.js';
 import staticEncounters from './data/pue-static-encounters.json' with { type: 'json' };
-import { encounterLevelLabel, filterWikiEncounters, formatSourceDate, periodLabels } from './locations';
+import { encounterCeilingNote, encounterLevelLabel, filterWikiEncounters, formatSourceDate, periodLabels } from './locations';
 
 function formatWeight(value) {
   return new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(value);
@@ -45,7 +45,7 @@ export default function PokemonLocations({ p }) {
   return (
     <section className="pokemon-locations" aria-label="Localizações do Pokémon">
       <div className="location-filter">
-        <h3>Locais de captura</h3>
+        <h3>Onde encontrar</h3>
         {encounters.length > 0 && (
           <select
             aria-label="Período do encontro"
@@ -61,10 +61,10 @@ export default function PokemonLocations({ p }) {
       {fixed && (
         <p className="info-note">
           {fixed.scripted ? (
-            <>A História PUE 1.0 desativa o evento de Mewtwo no covil da Caverna de Cerulean.</>
+            <>O evento de Mewtwo no covil da Caverna de Cerulean está desativado na História PUE.</>
           ) : (
-            <><strong>Encontro fixo · Nv. {fixed.level}.</strong>{' '}
-              {fixed.place}. Na História PUE, volta ao habitat depois de ser libertado no terraço da Silph Co.</>
+            <><strong>{fixed.method ?? 'Encontro fixo'} · {fixed.levelText ?? `Nv. ${fixed.level}`}.</strong>{' '}
+              {fixed.place}. {fixed.note}</>
           )}
         </p>
       )}
@@ -74,7 +74,7 @@ export default function PokemonLocations({ p }) {
           <p>Não há dados de encontro de {p.name} nas tabelas do projeto.</p>
           <small>A presença na Pokédex nacional não confirma a disponibilidade no jogo.</small>
         </div>
-      ) : encounters.length === 0 ? (
+      ) : encounters.length === 0 && fixed && !fixed.scripted ? null : encounters.length === 0 ? (
         <div className="wiki-no-records location-empty">
           <Info size={20} />
           <p>Sem registro de encontro selvagem nas tabelas do projeto.</p>
@@ -106,10 +106,11 @@ export default function PokemonLocations({ p }) {
       )}
       <p className="fine-print">
         O peso é o valor do slot na tabela de encontros, não uma porcentagem de chance. Os locais,
-        níveis, horários e condições vêm dos arquivos do PUE. Nas Profundezas de Cerulean,
-        os níveis selvagens variam do nível mais alto da equipe menos três até o nível mais alto,
-        com mínimo de 2. A faixa entre parênteses indica quando cada espécie aparece.
+        níveis, horários e condições vêm dos arquivos do PUE.
       </p>
+      {encounters.some(({ scalesWithParty }) => scalesWithParty) && (
+        <p className="info-note">Os níveis selvagens vão do nível ajustado da equipe menos três até esse nível, com mínimo de 2. {encounterCeilingNote}</p>
+      )}
       <footer className="wiki-location-footer">
         <span className="wiki-original-link" title={locations.source.name}>
           Dados do jogo · {formatSourceDate(locations.source.extractedAt)}
