@@ -25,12 +25,17 @@ import { BASE } from './assetPath.js';
 import PokemonSprite from './components/PokemonSprite.jsx';
 import Pokeball from './components/Pokeball.jsx';
 import locations from './data/pba-locations.js';
-import { normalizeMapText, searchMapGroups, filterMapRecords, missingByGroup } from './kantoMap.js';
+import { matchesMapName, searchMapGroups, filterMapRecords, missingByGroup } from './kantoMap.js';
 import { encounterLevelLabel, formatChance, periodLabels } from './locations.js';
 import { region } from './mapRegion.js';
 
 // Espaço mínimo do mapa para manter as placas legíveis e separadas em telas menores.
 const MIN_MAP_WIDTH = 1000;
+const routeCount = mapPlaces.filter((place) => place.kind === 'route').length;
+const groupsById = new Map(region.groups.map((group) => [group.id, group]));
+const placesByDestination = new Map(mapPlaces.flatMap((place) =>
+  [place.mapId, ...(place.nearby ?? [])].map((id) => [id, place]),
+));
 
 const categoryNames = {
   city: 'Cidade',
@@ -73,17 +78,26 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
   const results = searchMapGroups(region.groups, { query, layer, period }).filter(
     (group) => !missingOnly || missing[group.id] > 0,
   );
+  const matchingDestinations = new Set(results.map(({ id }) => id));
   const town =
-    region.groups.find((t) => t.id === selected && (!missingOnly || missing[t.id] > 0)) ||
-    results[0] ||
-    region.groups.find((t) => t.id === selected);
-  const nameMatches = normalizeMapText(
-    `${town.name} ${town.pt} ${(town.plaque || []).join(' ')}`,
-  ).includes(normalizeMapText(query));
+    (matchingDestinations.has(selected) && groupsById.get(selected)) || results[0] || groupsById.get(selected);
+  const visiblePlaces = mapPlaces.flatMap((place) => {
+    const matchingNearby = place.nearby?.filter((id) => matchingDestinations.has(id)) ?? [];
+    const target = matchingDestinations.has(place.mapId)
+      ? place.mapId
+      : matchingNearby.includes(town.id) ? town.id : matchingNearby[0];
+    return target ? [{ ...place, target }] : [];
+  });
+  const point = placesByDestination.get(town.id);
+  const related = point
+    ? [point.mapId, ...(point.nearby ?? [])]
+        .filter((id) => id !== town.id && matchingDestinations.has(id))
+        .map((id) => groupsById.get(id))
+    : [];
   const records = filterMapRecords(town.records, {
     period,
     area,
-    query: nameMatches ? '' : query,
+    query: matchesMapName(town, query) ? '' : query,
   }).filter((record) => !missingOnly || !owned.has(record.pokemonId));
   const previewSpecies = [...new Map(records.map((record) => [record.pokemonId, record])).values()];
   const speciesCount = previewSpecies.length;
@@ -171,7 +185,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
         <div>
           <div className="eyebrow">EXPLORE CADA CAMINHO</div>
           <h1>Seu próximo destino.</h1>
-          <p>Explore Kanto e encontre seus parceiros, incluindo a adição do mod Coop.</p>
+          <p>Consulte os destinos e os encontros do mapa do PUE 1.0.</p>
         </div>
         <span className="reference-chip">
           <Compass size={14} /> Encontros · dados do jogo
@@ -192,7 +206,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
             <strong>{region.areaCount}</strong> áreas
           </span>
           <span>
-            <strong>25</strong> rotas
+            <strong>{routeCount}</strong> rotas
           </span>
           <span>
             <strong>{region.recordCount.toLocaleString('pt-BR')}</strong> registros
@@ -220,7 +234,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
           onChange={(e) => setLayer(e.target.value)}
         >
           <option value="all">Todos os destinos</option>
-          <option value="cities">Cidades</option>
+          <option value="cities">Cidades e vilas</option>
           <option value="routes">Rotas</option>
           <option value="points">Pontos de interesse</option>
         </select>
@@ -298,43 +312,39 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
                   preserveAspectRatio="none"
                   aria-hidden="true"
                 >
-                  {mapPlaces
-                    .filter(
-                      (place) =>
-                        place.anchorX != null && results.some((node) => node.id === place.mapId),
-                    )
+                  {visiblePlaces
+                    .filter((place) => place.marker)
                     .map((place) => (
                       <g key={place.id}>
                         <line
-                          x1={place.anchorX * 1000}
-                          y1={place.anchorY * 1000}
-                          x2={place.x * 1000}
-                          y2={place.y * 1000}
+                          x1={place.x * 1000}
+                          y1={place.y * 1000}
+                          x2={place.marker.x * 1000}
+                          y2={place.marker.y * 1000}
                         />
-                        <circle cx={place.anchorX * 1000} cy={place.anchorY * 1000} r="3" />
+                        <circle cx={place.x * 1000} cy={place.y * 1000} r="3" />
                       </g>
                     ))}
                 </svg>
-                {mapPlaces.map((place) => {
-                  if (!results.some((node) => node.id === place.mapId)) return null;
+                {visiblePlaces.map((place) => {
                   const city = place.kind === 'city' || place.kind === 'town';
                   const route = place.kind === 'route';
+                  const marker = place.marker ?? place;
+                  const active = town.id === place.mapId || place.nearby?.includes(town.id) || false;
+                  const title = place.target === place.mapId
+                    ? place.display
+                    : `${groupsById.get(place.target).pt} · ${place.display}`;
                   return (
                     <button
                       key={place.id}
                       type="button"
-                      className={`pue-map-marker ${city ? 'city' : route ? 'route' : 'poi'} ${town.id === place.mapId && place.mapId !== 'unmapped' ? 'selected' : ''}`}
-                      style={{ left: `${place.x * 100}%`, top: `${place.y * 100}%` }}
-                      title={
-                        place.mapId === 'unmapped'
-                          ? `${place.display}: sem encontros associados a este ponto`
-                          : place.display
-                      }
-                      aria-label={`Abrir ${place.display}`}
-                      aria-pressed={town.id === place.mapId && place.mapId !== 'unmapped'}
-                      disabled={place.mapId === 'unmapped'}
+                      className={`pue-map-marker ${city ? 'city' : route ? 'route' : 'poi'} ${active ? 'selected' : ''}`}
+                      style={{ left: `${marker.x * 100}%`, top: `${marker.y * 100}%` }}
+                      title={title}
+                      aria-label={`Abrir ${title}`}
+                      aria-pressed={active}
                       onFocus={revealFocusedMarker}
-                      onClick={() => selectDestination(place.mapId, { preview: true })}
+                      onClick={() => selectDestination(place.target, { preview: true })}
                     >
                       {city ? (
                         <span className="pue-map-plaque">
@@ -343,11 +353,9 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
                           </span>
                           <span className="pue-plaque-label">
                             <small>
-                              {place.kind === 'town'
-                                ? 'VILA'
-                                : place.mapId === 'indigo'
-                                  ? 'PLANALTO'
-                                  : 'CIDADE'}
+                              {place.mapId === 'cinnabar' ? 'ILHA'
+                                : place.mapId === 'indigo' ? 'LIGA POKÉMON'
+                                  : place.kind === 'town' ? 'VILA' : 'CIDADE'}
                             </small>
                             <strong>{place.plaque}</strong>
                           </span>
@@ -494,10 +502,19 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
             <h2>{town.name}</h2>
             <span className="subtle">{town.pt}</span>
             <p className="destination-description">
-              {town.kind === 'unmapped'
+              {town.kind === 'unmapped' || !town.areas.length
                 ? town.desc
-                : `${town.areas.length} ${town.areas.length === 1 ? 'área registrada' : 'áreas registradas'} nas fontes.`}
+                : `${town.areas.length} ${town.areas.length === 1 ? 'área de encontro' : 'áreas de encontro'} neste destino.`}
             </p>
+            {related.length > 0 && (
+              <nav className="map-related-destinations" aria-label="Locais vinculados neste ponto">
+                {related.map((group) => (
+                  <button className="text-button" key={group.id} onClick={() => selectDestination(group.id)}>
+                    {group.pt} <ArrowRight size={13} />
+                  </button>
+                ))}
+              </nav>
+            )}
             {town.areas.length > 1 && (
               <label className="destination-area-select">
                 Área de encontro
@@ -560,7 +577,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
                 Fonte dos encontros <ArrowUpRight size={11} />
               </a>
             ) : (
-              <p className="map-source-link">Fonte: tabelas do projeto Godot</p>
+              <p className="map-source-link">Fonte dos pontos e encontros · PUE 1.0</p>
             )}
           </div>
           <div className="destination-results">

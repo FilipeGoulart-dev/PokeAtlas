@@ -5229,6 +5229,15 @@ input[type='checkbox'] {
   margin: 16px 0;
   color: var(--muted);
 }
+.map-related-destinations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0 0 12px;
+}
+.map-related-destinations .text-button {
+  gap: 6px;
+}
 .destination-area-select select {
   width: 100%;
 }

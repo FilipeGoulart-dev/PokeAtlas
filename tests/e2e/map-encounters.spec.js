@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { mockSprites } from './sprites.js';
 
 test.beforeEach(async ({ page }) => {
+  await mockSprites(page);
   await page.addInitScript(() => localStorage.setItem('pokeatlas-onboarded', 'true'));
 });
 
@@ -12,7 +14,7 @@ test('selecionar uma cidade revela Pokémon e conserva os dados detalhados de en
   const preview = page.getByRole('region', { name: 'Pokémon em Pallet Town' });
   await expect(preview).toBeVisible();
   await expect(preview).toContainText('Pidgey');
-  await expect(preview).toContainText('40 espécies registradas');
+  await expect(preview).toContainText('16 espécies registradas');
   await preview.getByRole('button', { name: 'Ver lista completa' }).click();
   const details = page.getByRole('complementary', { name: 'Detalhes do destino' });
   await expect(details).toBeInViewport();
@@ -20,9 +22,7 @@ test('selecionar uma cidade revela Pokémon e conserva os dados detalhados de en
   await expect(
     grid.getByRole('button', { name: 'Ver captura de Pidgey', exact: true }),
   ).toHaveCount(1);
-  await expect(grid.locator('button')).toHaveCount(24);
-  await details.getByRole('button', { name: /Mostrar todos os 40 Pokémon/ }).click();
-  await expect(grid.locator('button')).toHaveCount(40);
+  await expect(grid.locator('button')).toHaveCount(16);
   await expect(details.locator('.map-encounter').first()).toContainText('Vila Pallet');
   await expect(details.locator('.map-encounter').first()).toContainText('Peso 20');
   await expect(details).toContainText('não uma porcentagem de chance');
@@ -52,16 +52,62 @@ test('cidade, floresta e rota exibem encontros próprios; filtros e local sem da
   await expect(preview).toContainText('Squirtle');
   await preview.getByRole('button', { name: 'Ver lista completa' }).click();
   const details = page.getByRole('complementary', { name: 'Detalhes do destino' });
-  await page.getByLabel('Área de encontro no destino').selectOption('Rota 24 (água)');
-  await expect(details.locator('.map-encounter').first()).toContainText('Rota 24 (água)');
+  await page.getByLabel('Área de encontro no destino').selectOption('Águas da Rota 24 (nado)');
+  await expect(details.locator('.map-encounter').first()).toContainText('Águas da Rota 24 (nado)');
   await page.getByLabel('Horário dos encontros no mapa').selectOption('dia');
-  await expect(details.locator('.map-encounter').first()).toContainText('Rota 24 (água)');
+  await expect(details.locator('.map-encounter').first()).toContainText('Águas da Rota 24 (nado)');
   await page.getByLabel('Horário dos encontros no mapa').selectOption('all');
   await page.getByRole('button', { name: 'Abrir SAFFRON CITY' }).click();
   await expect(page.getByRole('region', { name: 'Pokémon em Saffron City' })).toContainText(
-    'Sem encontros registrados',
+    '10 espécies registradas',
   );
-  await expect(page.getByRole('button', { name: 'Abrir GaleFord' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Abrir NEW BARK TOWN' })).toBeEnabled();
+});
+
+test('Casa do Mar e Mill Hill abrem detalhes com os dados da 1.0', async ({ page }) => {
+  await page.goto('/#map');
+  const markers = page.locator('.pue-map-marker');
+  await expect(markers).toHaveCount(46);
+  await expect(page.locator('.pue-map-marker:disabled')).toHaveCount(0);
+  await expect(page.locator('.region-totals')).toContainText('26 rotas');
+  await page.getByRole('button', { name: 'Abrir Casa do Mar', exact: true }).press('Enter');
+  const cottage = page.getByRole('region', { name: 'Pokémon em Casa do Mar' });
+  await expect(cottage).toContainText('Sem encontros registrados para este local.');
+  await cottage.getByRole('button', { name: 'Ver lista completa' }).click();
+  const details = page.getByRole('complementary', { name: 'Detalhes do destino' });
+  await expect(details).toContainText('Casa de Bill no Cabo da Rota 25.');
+  await expect(details.getByRole('button', { name: 'Ver esta etapa do guia' })).toBeEnabled();
+
+  await page.getByRole('button', { name: 'Abrir Mill Hill', exact: true }).press('Enter');
+  const hill = page.getByRole('region', { name: 'Pokémon em Mill Hill' });
+  await expect(hill).toBeVisible();
+  await expect(details.locator('.map-encounter').first()).toContainText('New Bark Town (colina)');
+});
+
+test('áreas sem ponto próprio abrem a partir do marcador de referência', async ({ page }) => {
+  await page.goto('/#map');
+  const details = page.getByRole('complementary', { name: 'Detalhes do destino' });
+  await page.getByRole('button', { name: 'Abrir CERULEAN CITY', exact: true }).press('Enter');
+  await details.getByRole('button', { name: 'Caverna de Cerulean' }).click();
+  await expect(details.locator('h2')).toHaveText('Cerulean Cave');
+  const search = page.getByRole('textbox', { name: 'Buscar no mapa' });
+  for (const [query, marker, heading] of [
+    ['Caverna de Cerulean', 'Caverna de Cerulean · CERULEAN CITY', 'Cerulean Cave'],
+    ['Torre Pokémon', 'Torre Pokémon · LAVENDER TOWN', 'Pokémon Tower'],
+    ['Vulcão de Cinnabar', 'Vulcão de Cinnabar · CINNABAR ISLAND', 'Cinnabar Volcano'],
+    ['Usina de Energia', 'Usina de Energia · Rota 10', 'Power Plant'],
+    ['Caverna de Diglett', 'Caverna de Diglett · Rota 11', 'Diglett’s Cave'],
+  ]) {
+    await search.fill(query);
+    await page.getByRole('button', { name: 'Abrir ' + marker, exact: true }).press('Enter');
+    const preview = page.getByRole('region', { name: 'Pokémon em ' + heading, exact: true });
+    await expect(preview).toBeVisible();
+    await expect(details.locator('h2')).toHaveText(heading);
+    await preview.getByRole('button', { name: 'Fechar lista de Pokémon' }).click();
+  }
+  await search.clear();
+  await page.getByLabel('Filtrar pontos do mapa').selectOption('cities');
+  await expect(page.getByRole('button', { name: 'Abrir Planalto Índigo' })).toBeEnabled();
 });
 
 test('prévia da lista funciona no celular e pode ser fechada', async ({ page }) => {

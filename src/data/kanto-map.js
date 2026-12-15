@@ -97,8 +97,10 @@ export const mapNodes = [
       .map((poi) => (poi === 'Eevee na mansão' ? 'Mansão de Celadon' : poi)),
   })),
   ...routes,
-  { id: 'route-26', name: 'Route 26', pt: 'Rota 26', kind: 'route', chapter: 18, x: 0.16 * MAP_WIDTH, y: 0.47 * MAP_HEIGHT, plaque: ['ROTA', '26'] },
-  { id: 'galeford', name: 'New Bark Town', pt: 'New Bark Town', kind: 'city', chapter: 19, x: 0.072 * MAP_WIDTH, y: 0.488 * MAP_HEIGHT, plaque: ['NEW BARK', 'TOWN'] },
+  { id: 'route-26', name: 'Rota 26', pt: 'Route 26', kind: 'route', chapter: 18, x: 0.16 * MAP_WIDTH, y: 0.47 * MAP_HEIGHT, plaque: ['ROTA', '26'] },
+  { id: 'galeford', name: 'New Bark Town', pt: 'New Bark Town', aliases: ['GaleFord City'], kind: 'city', chapter: 19, x: 0.072 * MAP_WIDTH, y: 0.488 * MAP_HEIGHT, plaque: ['NEW BARK', 'TOWN'] },
+  { id: 'sea-cottage', name: 'Casa do Mar', pt: 'Sea Cottage', aliases: ['Casa do Bill'], kind: 'poi', chapter: 5, desc: 'Casa de Bill no Cabo da Rota 25.' },
+  { id: 'mill-hill', name: 'Mill Hill', pt: 'Colina dos Moinhos', kind: 'poi', chapter: 18, desc: 'Colina dos moinhos a noroeste de New Bark Town.' },
   { id: 'cerulean-cave', name: 'Cerulean Cave', pt: 'Caverna de Cerulean', kind: 'cave', plaque: ['CAVERNA', 'CERULEAN'] },
   {
     id: 'safari',

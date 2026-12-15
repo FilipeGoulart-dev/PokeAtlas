@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { region } from '../src/mapRegion.js';
 import locations from '../src/data/pba-locations.js';
-import { mapNodeForArea, filterMapRecords } from '../src/kantoMap.js';
+import places from '../src/data/pue-world-map.json' with { type: 'json' };
+import { mapNodeForArea, filterMapRecords, searchMapGroups } from '../src/kantoMap.js';
 
 const group = (id) => region.groups.find((entry) => entry.id === id);
 
@@ -23,6 +24,7 @@ test('áreas identificadas dos dados atuais aparecem nos destinos corretos do ma
     ['Cidade de Vermilion (porto) (nado)', 'vermilion'],
     ['Monte Lua (1º andar) (encontros visíveis)', 'moon'],
     ['New Bark Town (jardins) (encontros visíveis)', 'galeford'],
+    ['New Bark Town (colina) (encontros visíveis)', 'mill-hill'],
     ['Rota 26 (lago) (nado)', 'route-26'],
     ['Caverna de Cerulean (1º andar · águas) (nado)', 'cerulean-cave'],
     ['Vulcão de Cinnabar (lava) (encontros visíveis)', 'volcano'],
@@ -39,6 +41,32 @@ test('áreas identificadas dos dados atuais aparecem nos destinos corretos do ma
   assert.ok(
     group('unmapped').areas.some((a) => a.name === 'Pokémon aquáticos dos lagos (nado; Vara Boa)'),
   );
+});
+
+test('os 46 pontos do PUE têm destinos próprios, incluindo marcos sem encontros', () => {
+  assert.equal(places.length, 46);
+  assert.equal(new Set(places.map(({ id }) => id)).size, places.length);
+  assert.equal(new Set(places.map(({ mapId }) => mapId)).size, places.length);
+  assert.ok(places.every(({ mapId }) => group(mapId) && mapId !== 'unmapped'));
+  assert.equal(places.filter(({ kind }) => kind === 'route').length, 26);
+  assert.deepEqual(
+    places.filter(({ marker }) => marker).map(({ id, x, y }) => [id, x, y]),
+    [['rt_4', .547, .228], ['rt_7', .547, .385], ['rt_16', .445, .352], ['rt_22', .273, .479]],
+  );
+  const anchors = Object.fromEntries(
+    places.filter(({ nearby }) => nearby).map(({ mapId, nearby }) => [mapId, nearby]),
+  );
+  assert.deepEqual(anchors, {
+    cerulean: ['cerulean-cave'], lavender: ['tower'], cinnabar: ['volcano'],
+    'route-10': ['power'], 'route-11': ['diglett'],
+  });
+  for (const id of Object.values(anchors).flat()) assert.ok(group(id).records.length > 0);
+  assert.equal(group('sea-cottage').records.length, 0);
+  assert.ok(group('mill-hill').records.length > 0);
+  for (const [query, id] of [['Sea Cottage', 'sea-cottage'], ['Colina dos Moinhos', 'mill-hill'], ['GaleFord', 'galeford']]) {
+    assert.ok(searchMapGroups(region.groups, { query }).some((destination) => destination.id === id));
+  }
+  assert.ok(searchMapGroups(region.groups, { layer: 'cities' }).some(({ id }) => id === 'indigo'));
 });
 
 test('índice preserva cada encontro original, níveis, pesos e horários sem duplicar', () => {

@@ -48,6 +48,7 @@ export function mapNodeForArea(name) {
     return 'viridian';
   if (/^cidade de pewter(?:\b|$)/.test(normalized)) return 'pewter';
   if (/^cidade de vermilion(?:\b|$)/.test(normalized)) return 'vermilion';
+  if (/^(?:new bark town|cidade de galeford) colina(?:\b|$)/.test(normalized)) return 'mill-hill';
   if (normalized.startsWith('cidade de galeford') || normalized.startsWith('new bark town')) return 'galeford';
   if (normalized.startsWith('caverna de cerulean')) return 'cerulean-cave';
   if (normalized.startsWith('cidade de celadon')) return 'celadon';
@@ -110,14 +111,21 @@ export function buildMapIndex(data, catalogue, nodes) {
 }
 
 export function matchesMapLayer(node, layer) {
+  const kind = node.mapKind ?? node.kind;
+  const isTown = kind === 'city' || kind === 'town';
   return (
     layer === 'all' ||
     (layer === 'cities'
-      ? node.kind === 'city'
+      ? isTown
       : layer === 'routes'
-        ? node.kind === 'route'
-        : !['city', 'route'].includes(node.kind))
+        ? kind === 'route'
+        : !isTown && kind !== 'route')
   );
+}
+
+export function matchesMapName(node, query) {
+  return normalizeMapText([node.name, node.pt, ...(node.plaque ?? []), ...(node.aliases ?? [])].join(' '))
+    .includes(normalizeMapText(query));
 }
 
 export function filterMapRecords(records, { period = 'all', query = '', area = 'all' } = {}) {
@@ -137,8 +145,7 @@ export function searchMapGroups(groups, { query = '', layer = 'all', period = 'a
   const search = normalizeMapText(query.replace(/^#/, ''));
   return groups.filter((group) => {
     if (!matchesMapLayer(group, layer)) return false;
-    const plaqueText = Array.isArray(group.plaque) ? group.plaque.join(' ') : '';
-    const nameMatch = normalizeMapText(`${group.name} ${group.pt} ${plaqueText}`).includes(search);
+    const nameMatch = matchesMapName(group, search);
     if (!search && period === 'all') return true;
     return (
       filterMapRecords(group.records, { period, query: nameMatch ? '' : query }).length > 0 ||
