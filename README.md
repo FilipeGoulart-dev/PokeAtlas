@@ -88,7 +88,7 @@ Selecione um Pokémon cadastrado no PUE, informe os seis IVs e o nível de Criad
 
 O mapa 3D exibe os encontros documentados nos arquivos do PUE.
 
-- A ilustração 3D (`public/maps/pue_world_pokeatlas_3d.jpg`) usa os 46 pontos de `data/town_map.json`, incluindo as 26 rotas. Linhas ligam as quatro plaquinhas deslocadas para leitura às coordenadas do jogo.
+- A ilustração 3D (`public/maps/pue_world_pokeatlas_3d.jpg`) inclui os 46 pontos de `data/town_map.json` mais cinco entradas confirmadas nos mapas de zona do PUE. As linhas mostram onde ficam as entradas e os pontos com plaquinhas deslocadas no desenho sem escala.
 - Use zoom, arraste ou **Ver mapa inteiro** para explorar. Os marcadores também podem ser acessados pelo teclado (`Tab`, `Enter`, `Espaço`), e a busca e os filtros continuam disponíveis.
 - Selecione uma plaquinha para abrir a prévia. **Ver lista completa** leva ao painel com encontros, filtros de área e atalhos para o guia. Pontos como Cerulean e a Rota 10 também oferecem links para seus locais vinculados. Os pesos são os valores dos slots da tabela de encontros. Áreas sem localização identificável aparecem em **Sem posição definida**.
 

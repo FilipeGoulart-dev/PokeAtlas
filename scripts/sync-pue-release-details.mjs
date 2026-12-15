@@ -251,17 +251,59 @@ const places = chart.places.map(({ id, name, kind, x, y, badge }) => {
   };
 });
 const placeById = new Map(places.map((place) => [place.id, place]));
-for (const [area, destination] of Object.entries({
-  cerulean_cave: 'cerulean-cave',
-  volcano: 'volcano',
-  digletts_cave: 'diglett',
-  power_plant: 'power',
-  // Lavender's map points to lavender_interiors.tscn through its Pokémon Tower entrance.
-  lavender: 'tower',
-})) {
-  const place = placeById.get(chart.anchors[area]);
-  if (!place) throw new Error('Ponto de referência ausente no mapa do PUE: ' + area);
-  (place.nearby ??= []).push(destination);
+// World coordinates identify each entrance. The 3D illustration uses a separate, approximate layout.
+const mapEntrances = [
+  {
+    area: 'cerulean_cave', mapId: 'cerulean-cave', display: 'Caverna de Cerulean',
+    zone: 'cerulean_city', object: 'cerulean_cave', world: [436, -445.9],
+    position: [.571, .201], label: [.54, .13],
+    hint: 'Entrada na margem noroeste de Cerulean.',
+  },
+  {
+    area: 'power_plant', mapId: 'power', display: 'Usina de Energia',
+    zone: 'route_10', object: 'power_plant', world: [785, -403],
+    position: [.810, .279], label: [.872, .275],
+    hint: 'Entrada na margem leste do rio da Rota 10, a leste do Túnel de Pedra.',
+  },
+  {
+    // The tower is a building in Lavender rather than an independent anchor in town_map.json.
+    area: 'lavender', mapId: 'tower', display: 'Torre Pokémon',
+    zone: 'lavender_town', object: 'poke_tower', world: [744.75, -279.9],
+    position: [.789, .364], label: [.899, .405],
+    hint: 'A torre fica na parte nordeste de Lavender.',
+  },
+  {
+    area: 'digletts_cave', mapId: 'diglett', display: 'Caverna de Diglett',
+    zone: 'route_11', object: 'digletts_cave', world: [541, -80.2],
+    position: [.620, .550], label: [.670, .622],
+    hint: 'A plaquinha indica a entrada na Rota 11. A caverna também tem acesso pela Rota 2.',
+  },
+  {
+    area: 'volcano', mapId: 'volcano', display: 'Vulcão de Cinnabar',
+    zone: 'cinnabar_island', object: 'volcano', world: [49.4, 237],
+    position: [.282, .922], label: [.181, .927],
+    hint: 'Entrada a sudoeste do centro da Ilha de Cinnabar.',
+  },
+];
+for (const { area, mapId, display, zone, object, world, position, label, hint } of mapEntrances) {
+  const parent = placeById.get(chart.anchors[area]);
+  if (!parent) throw new Error('Ponto de referência ausente no mapa do PUE: ' + area);
+  (parent.nearby ??= []).push(mapId);
+
+  const scenePath = 'data/maps/' + zone;
+  if (!existsSync(join(root, scenePath + '.json'))) continue;
+  const scene = game(scenePath);
+  const entrance = [...(scene.doors ?? []), ...(scene.buildings ?? [])]
+    .find((entry) => entry.id === object);
+  const target = entrance?.target_scene ?? entrance?.door?.target_scene;
+  if (target !== `res://scenes/interiors/${area}_interiors.tscn` ||
+      !world.every((value, axis) => entrance.pos?.[axis] === value)) continue;
+  const [x, y] = position;
+  places.push({
+    id: 'entrance-' + mapId, display, kind: 'poi', mapId, x, y,
+    plaque: display, marker: { x: label[0], y: label[1] },
+    entrance: { zone, object, world, hint },
+  });
 }
 const statics = [
   ['scenes/interiors/seafoam/SeafoamNest.tscn', 'Articuno', 'Ilhas Seafoam · ninho subterrâneo'],

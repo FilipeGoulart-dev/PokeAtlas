@@ -29,7 +29,7 @@ for (const width of [1440, 1024, 768, 390]) {
     await expect(page.locator('.pue-map-marker.city .pue-plaque-emblem svg')).toHaveCount(
       await page.locator('.pue-map-marker.city').count(),
     );
-    await expect(page.locator('.pue-map-leaders line')).toHaveCount(4);
+    await expect(page.locator('.pue-map-leaders line')).toHaveCount(9);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   });
 }

@@ -33,8 +33,9 @@ import { region } from './mapRegion.js';
 const MIN_MAP_WIDTH = 1000;
 const routeCount = mapPlaces.filter((place) => place.kind === 'route').length;
 const groupsById = new Map(region.groups.map((group) => [group.id, group]));
-const placesByDestination = new Map(mapPlaces.flatMap((place) =>
-  [place.mapId, ...(place.nearby ?? [])].map((id) => [id, place]),
+const placesByDestination = new Map(mapPlaces.map((place) => [place.mapId, place]));
+const referencesByDestination = new Map(mapPlaces.flatMap((place) =>
+  (place.nearby ?? []).map((id) => [id, place]),
 ));
 
 const categoryNames = {
@@ -82,15 +83,18 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
   const town =
     (matchingDestinations.has(selected) && groupsById.get(selected)) || results[0] || groupsById.get(selected);
   const visiblePlaces = mapPlaces.flatMap((place) => {
-    const matchingNearby = place.nearby?.filter((id) => matchingDestinations.has(id)) ?? [];
+    const matchingNearby = place.nearby?.filter((id) =>
+      !placesByDestination.has(id) && matchingDestinations.has(id),
+    ) ?? [];
     const target = matchingDestinations.has(place.mapId)
       ? place.mapId
       : matchingNearby.includes(town.id) ? town.id : matchingNearby[0];
     return target ? [{ ...place, target }] : [];
   });
   const point = placesByDestination.get(town.id);
-  const related = point
-    ? [point.mapId, ...(point.nearby ?? [])]
+  const reference = referencesByDestination.get(town.id) ?? point;
+  const related = reference
+    ? [reference.mapId, ...(reference.nearby ?? [])]
         .filter((id) => id !== town.id && matchingDestinations.has(id))
         .map((id) => groupsById.get(id))
     : [];
@@ -330,7 +334,8 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
                   const city = place.kind === 'city' || place.kind === 'town';
                   const route = place.kind === 'route';
                   const marker = place.marker ?? place;
-                  const active = town.id === place.mapId || place.nearby?.includes(town.id) || false;
+                  const active = town.id === place.mapId ||
+                    (!placesByDestination.has(town.id) && place.nearby?.includes(town.id) === true);
                   const title = place.target === place.mapId
                     ? place.display
                     : `${groupsById.get(place.target).pt} · ${place.display}`;
@@ -362,6 +367,11 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
                         </span>
                       ) : route ? (
                         <span className="pue-route-pin">{place.plaque}</span>
+                      ) : place.entrance ? (
+                        <span className="pue-entry-plaque">
+                          <MapPin size={11} aria-hidden="true" />
+                          {place.plaque}
+                        </span>
                       ) : (
                         <span className="pue-poi-pin">
                           <MapPin size={12} />
@@ -489,8 +499,8 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
             </button>
           </div>
           <p className="map-disclaimer">
-            Mapa 3D sem escala. Arraste para explorar; linhas indicam a posição aproximada dos
-            marcadores deslocados.
+            Mapa 3D sem escala. Arraste para explorar. As linhas indicam a posição aproximada das
+            entradas e dos pontos com plaquinhas deslocadas.
           </p>
         </div>
         <aside className="destination-panel" aria-label="Detalhes do destino" ref={destinationRef}>
@@ -506,6 +516,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
                 ? town.desc
                 : `${town.areas.length} ${town.areas.length === 1 ? 'área de encontro' : 'áreas de encontro'} neste destino.`}
             </p>
+            {point?.entrance && <p className="destination-description">{point.entrance.hint}</p>}
             {related.length > 0 && (
               <nav className="map-related-destinations" aria-label="Locais vinculados neste ponto">
                 {related.map((group) => (

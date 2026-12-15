@@ -1852,6 +1852,26 @@ option {
 .pue-map-marker.city:hover .pue-map-plaque, .pue-map-marker.city.selected .pue-map-plaque { background: #fff9de; border-color: #d4903c; box-shadow: 0 3px 9px #17352c88; }
 .pue-route-pin, .pue-poi-pin { display: grid; place-items: center; width: 23px; height: 23px; border: 2px solid #fff; border-radius: 50%; background: #d8a54e; color: #17252d; box-shadow: 0 2px 5px #10291c70; font-size: 9px; font-weight: 900; }
 .pue-poi-pin { width: 19px; height: 19px; color: #fff; background: #3e718e; }
+.pue-entry-plaque {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border: 1px solid #477b96;
+  border-radius: 6px;
+  background: #eff8fc;
+  color: #244c60;
+  box-shadow: 0 2px 5px #10291c70;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.pue-map-marker:hover .pue-entry-plaque,
+.pue-map-marker.selected .pue-entry-plaque {
+  background: #fff9de;
+  border-color: #d4903c;
+}
 .pue-map-marker.route.selected .pue-route-pin, .pue-map-marker.poi.selected .pue-poi-pin { outline: 3px solid #ffe595; }
 .map-transform {
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);

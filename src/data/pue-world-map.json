@@ -535,5 +535,115 @@
     "y": 0.43,
     "badge": null,
     "plaque": "MILL HILL"
+  },
+  {
+    "id": "entrance-cerulean-cave",
+    "display": "Caverna de Cerulean",
+    "kind": "poi",
+    "mapId": "cerulean-cave",
+    "x": 0.571,
+    "y": 0.201,
+    "plaque": "Caverna de Cerulean",
+    "marker": {
+      "x": 0.54,
+      "y": 0.13
+    },
+    "entrance": {
+      "zone": "cerulean_city",
+      "object": "cerulean_cave",
+      "world": [
+        436,
+        -445.9
+      ],
+      "hint": "Entrada na margem noroeste de Cerulean."
+    }
+  },
+  {
+    "id": "entrance-power",
+    "display": "Usina de Energia",
+    "kind": "poi",
+    "mapId": "power",
+    "x": 0.81,
+    "y": 0.279,
+    "plaque": "Usina de Energia",
+    "marker": {
+      "x": 0.872,
+      "y": 0.275
+    },
+    "entrance": {
+      "zone": "route_10",
+      "object": "power_plant",
+      "world": [
+        785,
+        -403
+      ],
+      "hint": "Entrada na margem leste do rio da Rota 10, a leste do Túnel de Pedra."
+    }
+  },
+  {
+    "id": "entrance-tower",
+    "display": "Torre Pokémon",
+    "kind": "poi",
+    "mapId": "tower",
+    "x": 0.789,
+    "y": 0.364,
+    "plaque": "Torre Pokémon",
+    "marker": {
+      "x": 0.899,
+      "y": 0.405
+    },
+    "entrance": {
+      "zone": "lavender_town",
+      "object": "poke_tower",
+      "world": [
+        744.75,
+        -279.9
+      ],
+      "hint": "A torre fica na parte nordeste de Lavender."
+    }
+  },
+  {
+    "id": "entrance-diglett",
+    "display": "Caverna de Diglett",
+    "kind": "poi",
+    "mapId": "diglett",
+    "x": 0.62,
+    "y": 0.55,
+    "plaque": "Caverna de Diglett",
+    "marker": {
+      "x": 0.67,
+      "y": 0.622
+    },
+    "entrance": {
+      "zone": "route_11",
+      "object": "digletts_cave",
+      "world": [
+        541,
+        -80.2
+      ],
+      "hint": "A plaquinha indica a entrada na Rota 11. A caverna também tem acesso pela Rota 2."
+    }
+  },
+  {
+    "id": "entrance-volcano",
+    "display": "Vulcão de Cinnabar",
+    "kind": "poi",
+    "mapId": "volcano",
+    "x": 0.282,
+    "y": 0.922,
+    "plaque": "Vulcão de Cinnabar",
+    "marker": {
+      "x": 0.181,
+      "y": 0.927
+    },
+    "entrance": {
+      "zone": "cinnabar_island",
+      "object": "volcano",
+      "world": [
+        49.4,
+        237
+      ],
+      "hint": "Entrada a sudoeste do centro da Ilha de Cinnabar."
+    }
   }
 ]

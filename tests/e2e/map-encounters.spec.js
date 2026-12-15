@@ -67,7 +67,7 @@ test('cidade, floresta e rota exibem encontros próprios; filtros e local sem da
 test('Casa do Mar e Mill Hill abrem detalhes com os dados da 1.0', async ({ page }) => {
   await page.goto('/#map');
   const markers = page.locator('.pue-map-marker');
-  await expect(markers).toHaveCount(46);
+  await expect(markers).toHaveCount(51);
   await expect(page.locator('.pue-map-marker:disabled')).toHaveCount(0);
   await expect(page.locator('.region-totals')).toContainText('26 rotas');
   await page.getByRole('button', { name: 'Abrir Casa do Mar', exact: true }).press('Enter');
@@ -84,28 +84,33 @@ test('Casa do Mar e Mill Hill abrem detalhes com os dados da 1.0', async ({ page
   await expect(details.locator('.map-encounter').first()).toContainText('New Bark Town (colina)');
 });
 
-test('áreas sem ponto próprio abrem a partir do marcador de referência', async ({ page }) => {
+test('as cinco entradas têm plaquinhas próprias e mantêm o vínculo com os locais de referência', async ({ page }) => {
   await page.goto('/#map');
   const details = page.getByRole('complementary', { name: 'Detalhes do destino' });
   await page.getByRole('button', { name: 'Abrir CERULEAN CITY', exact: true }).press('Enter');
   await details.getByRole('button', { name: 'Caverna de Cerulean' }).click();
   await expect(details.locator('h2')).toHaveText('Cerulean Cave');
   const search = page.getByRole('textbox', { name: 'Buscar no mapa' });
-  for (const [query, marker, heading] of [
-    ['Caverna de Cerulean', 'Caverna de Cerulean · CERULEAN CITY', 'Cerulean Cave'],
-    ['Torre Pokémon', 'Torre Pokémon · LAVENDER TOWN', 'Pokémon Tower'],
-    ['Vulcão de Cinnabar', 'Vulcão de Cinnabar · CINNABAR ISLAND', 'Cinnabar Volcano'],
-    ['Usina de Energia', 'Usina de Energia · Rota 10', 'Power Plant'],
-    ['Caverna de Diglett', 'Caverna de Diglett · Rota 11', 'Diglett’s Cave'],
+  for (const [query, heading] of [
+    ['Caverna de Cerulean', 'Cerulean Cave'],
+    ['Torre Pokémon', 'Pokémon Tower'],
+    ['Vulcão de Cinnabar', 'Cinnabar Volcano'],
+    ['Usina de Energia', 'Power Plant'],
+    ['Caverna de Diglett', 'Diglett’s Cave'],
   ]) {
     await search.fill(query);
-    await page.getByRole('button', { name: 'Abrir ' + marker, exact: true }).press('Enter');
+    const plaque = page.getByRole('button', { name: 'Abrir ' + query, exact: true });
+    await expect(plaque.locator('.pue-entry-plaque')).toHaveText(query);
+    await plaque.press('Enter');
     const preview = page.getByRole('region', { name: 'Pokémon em ' + heading, exact: true });
     await expect(preview).toBeVisible();
     await expect(details.locator('h2')).toHaveText(heading);
     await preview.getByRole('button', { name: 'Fechar lista de Pokémon' }).click();
   }
   await search.clear();
+  await expect(details).toContainText('A caverna também tem acesso pela Rota 2.');
+  await page.getByLabel('Filtrar pontos do mapa').selectOption('points');
+  await expect(page.locator('.pue-entry-plaque')).toHaveCount(5);
   await page.getByLabel('Filtrar pontos do mapa').selectOption('cities');
   await expect(page.getByRole('button', { name: 'Abrir Planalto Índigo' })).toBeEnabled();
 });
