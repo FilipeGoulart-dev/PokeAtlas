@@ -38,6 +38,8 @@ test('PUE 1.0.1c shows scripted locations on the map, Pokédex and Guide', async
   await page.getByRole('region', { name: 'Pokémon em Rota 3' })
     .getByRole('button', { name: 'Ver captura de Riolu' }).click();
   await expect(page.getByRole('dialog')).toContainText('Aceite levá-lo', { ignoreCase: true });
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.goto('/#guide');
   await page.getByRole('button', { name: /O Fantasma da Pousada/ }).click();
   await expect(page.locator('.chapter-content')).toContainText('Roda dos Cogumelos');
