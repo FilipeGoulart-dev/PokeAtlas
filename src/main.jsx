@@ -684,7 +684,12 @@ createRoot(document.getElementById('root')).render(<App />);
 //
 // Além do check automático do navegador (a cada navegação), verificamos se há
 // versão nova de hora em hora, para quem deixa a aba aberta não ficar preso.
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+// Previews de PR não registram um SW próprio, mesmo que o da produção os controle.
+if (
+  import.meta.env.PROD &&
+  import.meta.env.BASE_URL === '/PokeAtlas/' &&
+  'serviceWorker' in navigator
+) {
   import('virtual:pwa-register').then(({ registerSW }) =>
     registerSW({
       immediate: true,

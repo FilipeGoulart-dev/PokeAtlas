@@ -53,6 +53,17 @@ test('o precache limpa caches de versões anteriores', () => {
   );
 });
 
+test('o service worker da produção não intercepta a navegação dos previews de PR', () => {
+  assert.match(viteConfig, /navigateFallbackDenylist:\s*\[\/\^\\\/PokeAtlas\\\/preview/);
+  assert.match(viteConfig, /disable:\s*isPreviewBuild/);
+  assert.match(mainSource, /import\.meta\.env\.BASE_URL === '\/PokeAtlas\/'/);
+});
+
+test('o cache de artes é restrito à origem e aos caminhos da produção', () => {
+  assert.match(viteConfig, /url\.origin === self\.location\.origin/);
+  assert.match(viteConfig, /\^\\\/PokeAtlas\\\/\(\?:pokemon\|art\)\\\//);
+});
+
 // Se um dist/ existir localmente, confere que o SW gerado realmente carrega os
 // dois flags — é o artefato que vai para o GitHub Pages.
 const swPath = new URL('../dist/sw.js', import.meta.url);
@@ -61,5 +72,10 @@ if (existsSync(swPath)) {
     const sw = readFileSync(swPath, 'utf8');
     assert.match(sw, /self\.skipWaiting\(\)/, 'sw.js gerado sem self.skipWaiting()');
     assert.match(sw, /\.clientsClaim\(\)/, 'sw.js gerado sem clientsClaim()');
+  });
+
+  test('o sw.js gerado exclui previews da navegação em cache', () => {
+    const sw = readFileSync(swPath, 'utf8');
+    assert.match(sw, /denylist:\[\/\^\\\/PokeAtlas\\\/preview/);
   });
 }

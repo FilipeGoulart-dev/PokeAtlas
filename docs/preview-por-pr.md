@@ -33,9 +33,14 @@ serializadas, para um push não sobrescrever o outro.
   antes; o de preview só muda a base. Para testar localmente:
   `VITE_BASE_PATH=/PokeAtlas/preview/pr-999/ npm run build`.
 - Nos builds de preview o service worker do VitePWA é desativado
-  (`disable: true`): o SW registrado no escopo de produção poderia servir
-  o preview com cache velho e atrapalhar o teste. O preview continua
-  funcionando como site normal, só não é instalável/offline.
+  (`disable: true`): o preview não registra SW próprio e não é instalável/offline.
+  O SW da produção continua controlando o escopo `/PokeAtlas/`, que inclui os
+  previews, mas exclui `/PokeAtlas/preview/` da navegação em cache e do cache
+  de artes. Assim, quem já abriu a produção recebe o HTML e as imagens da PR,
+  não os arquivos de produção ou de um build anterior da mesma PR.
+- `npm run build && npm run test:pages` testa em Chromium a produção offline
+  e o isolamento dos previews; o workflow de produção roda o mesmo teste antes
+  de publicar.
 
 ## Ativação (passo único que falta)
 
