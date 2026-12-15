@@ -5660,6 +5660,16 @@ input[type='checkbox'] {
 .trainer-avatar-fieldset > p {
   margin: 7px 0 14px;
 }
+.trainer-avatar-collections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 14px;
+}
+.trainer-avatar-collections button[aria-pressed='true'] {
+  border-color: #b58b69;
+  box-shadow: inset 0 0 0 1px #b58b69;
+}
 .trainer-avatar-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -5697,6 +5707,12 @@ input[type='checkbox'] {
   height: 64px;
   object-fit: contain;
   image-rendering: pixelated;
+}
+.trainer-avatar-tile img.trainer-avatar-art {
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 6px;
+  image-rendering: auto;
 }
 .trainer-avatar-tile > span {
   font-size: 9px;

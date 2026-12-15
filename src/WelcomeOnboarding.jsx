@@ -1,3 +1,4 @@
+import TrainerAvatarPicker from './TrainerAvatarPicker.jsx';
 import React, { useId, useState } from 'react';
 import {
   ArrowRight,
@@ -21,7 +22,6 @@ import {
   cleanTrainerName,
   resolveTrainerProfile,
   trainerAvatarPath,
-  trainerAvatars,
 } from './trainerProfile.js';
 import './onboarding.css';
 
@@ -254,35 +254,7 @@ export default function WelcomeOnboarding({
                 </p>
               )}
 
-              <fieldset className="trainer-avatar-fieldset">
-                <legend>Escolha seu avatar</legend>
-                <p className="onboarding-sub" style={{ marginTop: 6, marginBottom: 12 }}>
-                  Sprites clássicos de Kanto para representar você na jornada.
-                </p>
-                <div className="trainer-avatar-grid">
-                  {trainerAvatars.map((avatar) => (
-                    <label
-                      className={`trainer-avatar-option ${avatarId === avatar.id ? 'selected' : ''}`}
-                      key={avatar.id}
-                    >
-                      <input
-                        type="radio"
-                        name="trainerAvatar"
-                        value={avatar.id}
-                        checked={avatarId === avatar.id}
-                        onChange={() => setAvatarId(avatar.id)}
-                      />
-                      <span className="trainer-avatar-tile">
-                        <img src={trainerAvatarPath(avatar)} alt="" loading="lazy" />
-                        <span>{avatar.name}</span>
-                        {avatarId === avatar.id && (
-                          <Check size={13} className="trainer-avatar-check" aria-hidden="true" />
-                        )}
-                      </span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
+              <TrainerAvatarPicker avatarId={avatarId} onChange={setAvatarId} />
 
               <div className="onboarding-actions-row">
                 <button type="button" className="onboarding-secondary-btn" onClick={handleSkip}>
