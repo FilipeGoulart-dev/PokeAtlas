@@ -67,7 +67,7 @@ test('cidade, floresta e rota exibem encontros próprios; filtros e local sem da
 test('Casa do Mar e Mill Hill abrem detalhes com os dados da 1.0', async ({ page }) => {
   await page.goto('/#map');
   const markers = page.locator('.pue-map-marker');
-  await expect(markers).toHaveCount(51);
+  await expect(markers).toHaveCount(52);
   await expect(page.locator('.pue-map-marker:disabled')).toHaveCount(0);
   await expect(page.locator('.region-totals')).toContainText('26 rotas');
   await page.getByRole('button', { name: 'Abrir Casa do Mar', exact: true }).press('Enter');
@@ -84,23 +84,23 @@ test('Casa do Mar e Mill Hill abrem detalhes com os dados da 1.0', async ({ page
   await expect(details.locator('.map-encounter').first()).toContainText('New Bark Town (colina)');
 });
 
-test('as cinco entradas têm plaquinhas próprias e mantêm o vínculo com os locais de referência', async ({ page }) => {
+test('as entradas têm plaquinhas próprias e mantêm o vínculo com os locais de referência', async ({ page }) => {
   await page.goto('/#map');
   const details = page.getByRole('complementary', { name: 'Detalhes do destino' });
   await page.getByRole('button', { name: 'Abrir CERULEAN CITY', exact: true }).press('Enter');
   await details.getByRole('button', { name: 'Caverna de Cerulean' }).click();
   await expect(details.locator('h2')).toHaveText('Cerulean Cave');
   const search = page.getByRole('textbox', { name: 'Buscar no mapa' });
-  for (const [query, heading] of [
+  for (const [query, heading, label = query] of [
     ['Caverna de Cerulean', 'Cerulean Cave'],
     ['Torre Pokémon', 'Pokémon Tower'],
     ['Vulcão de Cinnabar', 'Cinnabar Volcano'],
     ['Usina de Energia', 'Power Plant'],
-    ['Caverna de Diglett', 'Diglett’s Cave'],
+    ['Caverna de Diglett', 'Diglett’s Cave', 'Caverna de Diglett · Rota 11'],
   ]) {
     await search.fill(query);
-    const plaque = page.getByRole('button', { name: 'Abrir ' + query, exact: true });
-    await expect(plaque.locator('.pue-entry-plaque')).toHaveText(query);
+    const plaque = page.getByRole('button', { name: 'Abrir ' + label, exact: true });
+    await expect(plaque.locator('.pue-entry-plaque')).toHaveText(label);
     await plaque.press('Enter');
     const preview = page.getByRole('region', { name: 'Pokémon em ' + heading, exact: true });
     await expect(preview).toBeVisible();
@@ -108,11 +108,37 @@ test('as cinco entradas têm plaquinhas próprias e mantêm o vínculo com os lo
     await preview.getByRole('button', { name: 'Fechar lista de Pokémon' }).click();
   }
   await search.clear();
-  await expect(details).toContainText('A caverna também tem acesso pela Rota 2.');
+  await expect(details).toContainText('A entrada norte fica na Rota 2.');
   await page.getByLabel('Filtrar pontos do mapa').selectOption('points');
-  await expect(page.locator('.pue-entry-plaque')).toHaveCount(5);
+  await expect(page.locator('.pue-entry-plaque')).toHaveCount(6);
   await page.getByLabel('Filtrar pontos do mapa').selectOption('cities');
   await expect(page.getByRole('button', { name: 'Abrir Planalto Índigo' })).toBeEnabled();
+});
+
+test('as entradas da Caverna de Diglett abrem a mesma lista de encontros', async ({ page }) => {
+  await page.goto('/#map');
+  const north = page.getByRole('button', { name: 'Abrir Caverna de Diglett · Rota 2', exact: true });
+  const south = page.getByRole('button', { name: 'Abrir Caverna de Diglett · Rota 11', exact: true });
+  const preview = page.getByRole('region', { name: 'Pokémon em Diglett’s Cave', exact: true });
+  const details = page.getByRole('complementary', { name: 'Detalhes do destino' });
+  await north.press('Enter');
+  await expect(north).toHaveAttribute('aria-pressed', 'true');
+  await expect(south).toHaveAttribute('aria-pressed', 'false');
+  await expect(preview).toContainText('4 espécies registradas');
+  await expect(details).toContainText('Entrada norte');
+  const records = details.locator('.map-encounter');
+  await expect(records).toHaveCount(6);
+  const northRecords = await records.allTextContents();
+
+  await preview.getByRole('button', { name: 'Fechar lista de Pokémon' }).press('Enter');
+  await south.press('Enter');
+  await expect(south).toHaveAttribute('aria-pressed', 'true');
+  await expect(north).toHaveAttribute('aria-pressed', 'false');
+  await expect(preview).toContainText('4 espécies registradas');
+  await expect(details).toContainText('Entrada sul');
+  await expect(records).toHaveText(northRecords);
+  await expect(details.getByRole('button', { name: 'Rota 2', exact: true })).toBeVisible();
+  await expect(details.getByRole('button', { name: 'Rota 11', exact: true })).toBeVisible();
 });
 
 test('prévia da lista funciona no celular e pode ser fechada', async ({ page }) => {

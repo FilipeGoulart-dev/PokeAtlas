@@ -33,10 +33,15 @@ import { region } from './mapRegion.js';
 const MIN_MAP_WIDTH = 1000;
 const routeCount = mapPlaces.filter((place) => place.kind === 'route').length;
 const groupsById = new Map(region.groups.map((group) => [group.id, group]));
-const placesByDestination = new Map(mapPlaces.map((place) => [place.mapId, place]));
-const referencesByDestination = new Map(mapPlaces.flatMap((place) =>
-  (place.nearby ?? []).map((id) => [id, place]),
-));
+const destinationsWithMarkers = new Set(mapPlaces.map(({ mapId }) => mapId));
+const referencesByDestination = new Map();
+for (const place of mapPlaces) {
+  for (const id of place.nearby ?? []) {
+    const references = referencesByDestination.get(id) ?? [];
+    references.push(place);
+    referencesByDestination.set(id, references);
+  }
+}
 
 const categoryNames = {
   city: 'Cidade',
@@ -60,6 +65,7 @@ const iconFor = (node) =>
 
 export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
   const [selected, setSelected] = useState('pallet');
+  const [selectedMarker, setSelectedMarker] = useState(null);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [drag, setDrag] = useState(null);
@@ -84,20 +90,19 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
     (matchingDestinations.has(selected) && groupsById.get(selected)) || results[0] || groupsById.get(selected);
   const visiblePlaces = mapPlaces.flatMap((place) => {
     const matchingNearby = place.nearby?.filter((id) =>
-      !placesByDestination.has(id) && matchingDestinations.has(id),
+      !destinationsWithMarkers.has(id) && matchingDestinations.has(id),
     ) ?? [];
     const target = matchingDestinations.has(place.mapId)
       ? place.mapId
       : matchingNearby.includes(town.id) ? town.id : matchingNearby[0];
     return target ? [{ ...place, target }] : [];
   });
-  const point = placesByDestination.get(town.id);
-  const reference = referencesByDestination.get(town.id) ?? point;
-  const related = reference
-    ? [reference.mapId, ...(reference.nearby ?? [])]
-        .filter((id) => id !== town.id && matchingDestinations.has(id))
-        .map((id) => groupsById.get(id))
-    : [];
+  const point = mapPlaces.find(({ id, mapId }) => id === selectedMarker && mapId === town.id)
+    ?? mapPlaces.find(({ mapId }) => mapId === town.id);
+  const references = referencesByDestination.get(town.id) ?? (point ? [point] : []);
+  const related = [...new Set(references.flatMap(({ mapId, nearby }) => [mapId, ...(nearby ?? [])]))]
+    .filter((id) => id !== town.id && matchingDestinations.has(id))
+    .map((id) => groupsById.get(id));
   const records = filterMapRecords(town.records, {
     period,
     area,
@@ -118,12 +123,13 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
     return { x: Math.max(-maxX, Math.min(maxX, x)), y: Math.max(-maxY, Math.min(maxY, y)) };
   }
 
-  function selectDestination(id, { preview = false } = {}) {
+  function selectDestination(id, { preview = false, markerId = null } = {}) {
     if (dragMoved.current) {
       dragMoved.current = false;
       return;
     }
     setSelected(id);
+    setSelectedMarker(markerId);
     setPreviewOpen(preview);
     setArea('all');
     setLimit(6);
@@ -334,8 +340,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
                   const city = place.kind === 'city' || place.kind === 'town';
                   const route = place.kind === 'route';
                   const marker = place.marker ?? place;
-                  const active = town.id === place.mapId ||
-                    (!placesByDestination.has(town.id) && place.nearby?.includes(town.id) === true);
+                  const active = point ? point.id === place.id : place.target === town.id;
                   const title = place.target === place.mapId
                     ? place.display
                     : `${groupsById.get(place.target).pt} · ${place.display}`;
@@ -349,7 +354,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
                       aria-label={`Abrir ${title}`}
                       aria-pressed={active}
                       onFocus={revealFocusedMarker}
-                      onClick={() => selectDestination(place.target, { preview: true })}
+                      onClick={() => selectDestination(place.target, { preview: true, markerId: place.id })}
                     >
                       {city ? (
                         <span className="pue-map-plaque">
@@ -521,7 +526,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
               <nav className="map-related-destinations" aria-label="Locais vinculados neste ponto">
                 {related.map((group) => (
                   <button className="text-button" key={group.id} onClick={() => selectDestination(group.id)}>
-                    {group.pt} <ArrowRight size={13} />
+                    {group.kind === 'route' ? group.name : group.pt} <ArrowRight size={13} />
                   </button>
                 ))}
               </nav>

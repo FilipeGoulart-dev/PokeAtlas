@@ -46,7 +46,7 @@ test('áreas identificadas dos dados atuais aparecem nos destinos corretos do ma
 test('os 46 pontos do PUE têm destinos próprios, incluindo marcos sem encontros', () => {
   assert.equal(places.filter(({ entrance }) => !entrance).length, 46);
   assert.equal(new Set(places.map(({ id }) => id)).size, places.length);
-  assert.equal(new Set(places.map(({ mapId }) => mapId)).size, places.length);
+  assert.equal(new Set(places.filter(({ entrance }) => !entrance).map(({ mapId }) => mapId)).size, 46);
   assert.ok(places.every(({ mapId }) => group(mapId) && mapId !== 'unmapped'));
   assert.equal(places.filter(({ kind }) => kind === 'route').length, 26);
   assert.deepEqual(
@@ -58,7 +58,7 @@ test('os 46 pontos do PUE têm destinos próprios, incluindo marcos sem encontro
   );
   assert.deepEqual(anchors, {
     cerulean: ['cerulean-cave'], lavender: ['tower'], cinnabar: ['volcano'],
-    'route-10': ['power'], 'route-11': ['diglett'],
+    'route-2': ['diglett'], 'route-10': ['power'], 'route-11': ['diglett'],
   });
   for (const id of Object.values(anchors).flat()) assert.ok(group(id).records.length > 0);
   assert.equal(group('sea-cottage').records.length, 0);
@@ -76,11 +76,12 @@ test('as plaquinhas adicionais usam as entradas confirmadas nos mapas de zona do
     ['power', 'route_10', [785, -403]],
     ['tower', 'lavender_town', [744.75, -279.9]],
     ['diglett', 'route_11', [541, -80.2]],
+    ['diglett', 'route_2', [38, -373.7]],
     ['volcano', 'cinnabar_island', [49.4, 237]],
   ]);
   for (const { mapId, x, y, marker, plaque } of entrances) {
     assert.ok([x, y, marker.x, marker.y].every((n) => n > 0 && n < 1), mapId);
-    assert.equal(plaque, group(mapId).pt);
+    assert.ok(plaque.startsWith(group(mapId).pt), mapId);
   }
 });
 
