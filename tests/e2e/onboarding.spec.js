@@ -1,6 +1,27 @@
 import { test, expect } from '@playwright/test';
 import { mockSprites, isSpriteRequest } from './sprites.js';
 
+test('seleciona uma skin do PUE nas boas-vindas e troca pelo editor de perfil', async ({ page }) => {
+  await mockSprites(page);
+  await page.goto('/');
+  const onboarding = page.getByTestId('welcome-onboarding');
+  await onboarding.getByLabel(/Nome do treinador/).fill('Marina');
+  await onboarding.getByRole('button', { name: 'Retratos do PUE' }).click();
+  await onboarding.getByRole('radio', { name: 'Kai', exact: true }).check();
+  const preview = onboarding.getByRole('img', { name: 'Avatar: Kai', exact: true });
+  await expect.poll(() => preview.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+  await onboarding.getByRole('button', { name: 'Continuar' }).click();
+  await page.getByRole('button', { name: /Começar minha jornada/ }).click();
+  await expect(page.locator('.trainer-profile-button img')).toHaveAttribute('src', /pue_v1_kai_luta\.png$/);
+  await page.reload();
+  await page.getByRole('button', { name: 'Personalizar treinador: Marina', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Personalizar treinador', exact: true });
+  await expect(dialog.getByRole('radio', { name: 'Kai', exact: true })).toBeChecked();
+  await dialog.getByRole('radio', { name: 'Nádia', exact: true }).check();
+  await dialog.getByRole('button', { name: 'Salvar perfil' }).click();
+  await expect(page.locator('.trainer-profile-button img')).toHaveAttribute('src', /pue_v1_nadia_luta\.png$/);
+});
+
 async function expectReadable(page, selectors) {
   const measurements = await page.evaluate((sels) => {
     const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true });

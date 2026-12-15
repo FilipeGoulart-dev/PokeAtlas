@@ -12,18 +12,21 @@ import {
   markOnboardingCompleted,
 } from '../src/trainerProfile.js';
 
-test('trainer avatars are a fixed local catalogue of original game sprites', () => {
-  assert.equal(trainerAvatars.length, 17);
+test('trainer avatars use local classic sprites and PUE portraits', () => {
+  assert.equal(trainerAvatars.filter((avatar) => !avatar.portrait).length, 17);
+  assert.equal(trainerAvatars.filter((avatar) => avatar.portrait).length, 17);
   assert.equal(new Set(trainerAvatars.map((a) => a.id)).size, trainerAvatars.length);
   assert.ok(trainerAvatars.some((a) => a.name === 'Red'));
   assert.ok(trainerAvatars.some((a) => a.name === 'Leaf'));
   for (const avatar of trainerAvatars) {
     const path = trainerAvatarPath(avatar);
-    assert.match(path, /^\/trainers\/[a-z_]+\.png$/);
+    assert.match(path, /^\/trainers\/(?:pue\/versus\/)?[a-z0-9_]+\.png$/);
     const image = readFileSync(new URL(`../public${path}`, import.meta.url));
     assert.equal(image.subarray(1, 4).toString(), 'PNG');
-    assert.equal(image.readUInt32BE(16), 64);
-    assert.equal(image.readUInt32BE(20), 64);
+    if (!avatar.portrait) {
+      assert.equal(image.readUInt32BE(16), 64);
+      assert.equal(image.readUInt32BE(20), 64);
+    }
   }
 });
 

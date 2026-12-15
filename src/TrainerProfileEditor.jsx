@@ -1,7 +1,7 @@
+import TrainerAvatarPicker from './TrainerAvatarPicker.jsx';
 import { useId, useState } from 'react';
-import { Check, Save } from 'lucide-react';
+import { Save } from 'lucide-react';
 import {
-  trainerAvatars,
   trainerAvatarPath,
   cleanTrainerName,
   resolveTrainerProfile,
@@ -71,35 +71,7 @@ export default function TrainerProfileEditor({ profile, onSave, onCancel }) {
           {error}
         </p>
       )}
-      <fieldset className="trainer-avatar-fieldset">
-        <legend>Escolha seu avatar</legend>
-        <p className="subtle">
-          Sprites originais de FireRed/LeafGreen, a base visual deste projeto.
-        </p>
-        <div className="trainer-avatar-grid">
-          {trainerAvatars.map((avatar) => (
-            <label
-              className={`trainer-avatar-option ${avatarId === avatar.id ? 'selected' : ''}`}
-              key={avatar.id}
-            >
-              <input
-                type="radio"
-                name="trainerAvatar"
-                value={avatar.id}
-                checked={avatarId === avatar.id}
-                onChange={() => setAvatarId(avatar.id)}
-              />
-              <span className="trainer-avatar-tile">
-                <img src={trainerAvatarPath(avatar)} alt="" loading="lazy" />
-                <span>{avatar.name}</span>
-                {avatarId === avatar.id && (
-                  <Check size={13} className="trainer-avatar-check" aria-hidden="true" />
-                )}
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <TrainerAvatarPicker avatarId={avatarId} onChange={setAvatarId} />
       <p className="trainer-storage-note">
         Nome e avatar ficam salvos apenas neste navegador. Nenhuma conta é criada.
       </p>
