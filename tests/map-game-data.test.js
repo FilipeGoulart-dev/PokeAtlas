@@ -44,13 +44,13 @@ test('áreas identificadas dos dados atuais aparecem nos destinos corretos do ma
 });
 
 test('os 46 pontos do PUE têm destinos próprios, incluindo marcos sem encontros', () => {
-  assert.equal(places.length, 46);
+  assert.equal(places.filter(({ entrance }) => !entrance).length, 46);
   assert.equal(new Set(places.map(({ id }) => id)).size, places.length);
   assert.equal(new Set(places.map(({ mapId }) => mapId)).size, places.length);
   assert.ok(places.every(({ mapId }) => group(mapId) && mapId !== 'unmapped'));
   assert.equal(places.filter(({ kind }) => kind === 'route').length, 26);
   assert.deepEqual(
-    places.filter(({ marker }) => marker).map(({ id, x, y }) => [id, x, y]),
+    places.filter(({ marker, entrance }) => marker && !entrance).map(({ id, x, y }) => [id, x, y]),
     [['rt_4', .547, .228], ['rt_7', .547, .385], ['rt_16', .445, .352], ['rt_22', .273, .479]],
   );
   const anchors = Object.fromEntries(
@@ -67,6 +67,21 @@ test('os 46 pontos do PUE têm destinos próprios, incluindo marcos sem encontro
     assert.ok(searchMapGroups(region.groups, { query }).some((destination) => destination.id === id));
   }
   assert.ok(searchMapGroups(region.groups, { layer: 'cities' }).some(({ id }) => id === 'indigo'));
+});
+
+test('as plaquinhas adicionais usam as entradas confirmadas nos mapas de zona do PUE', () => {
+  const entrances = places.filter(({ entrance }) => entrance);
+  assert.deepEqual(entrances.map(({ mapId, entrance }) => [mapId, entrance.zone, entrance.world]), [
+    ['cerulean-cave', 'cerulean_city', [436, -445.9]],
+    ['power', 'route_10', [785, -403]],
+    ['tower', 'lavender_town', [744.75, -279.9]],
+    ['diglett', 'route_11', [541, -80.2]],
+    ['volcano', 'cinnabar_island', [49.4, 237]],
+  ]);
+  for (const { mapId, x, y, marker, plaque } of entrances) {
+    assert.ok([x, y, marker.x, marker.y].every((n) => n > 0 && n < 1), mapId);
+    assert.equal(plaque, group(mapId).pt);
+  }
 });
 
 test('índice preserva cada encontro original, níveis, pesos e horários sem duplicar', () => {
