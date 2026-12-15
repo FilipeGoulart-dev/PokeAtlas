@@ -402,7 +402,7 @@ export default function PokedexPage({
               aria-label="Abrir mapa interativo de Kanto"
               onClick={() => navigate('map-pba')}
             >
-              <KantoDrawing compact />
+              <KantoDrawing />
               <span>
                 <MapPin size={11} /> KANTO
               </span>

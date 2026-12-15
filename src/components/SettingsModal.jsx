@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import Modal from './Modal.jsx';
 import { trainerAvatarPath } from '../trainerProfile.js';
+import { pokemon } from '../pokedex.js';
+import { Search, Star } from 'lucide-react';
 import {
   applyBackup,
   backupFileName,
@@ -44,6 +46,27 @@ export default function SettingsModal({
   const [error, setError] = useState('');
   const [code, setCode] = useState('');
   const [showCode, setShowCode] = useState(false);
+  const [heroQuery, setHeroQuery] = useState('');
+  const [heroIds, setHeroIds] = useState(() => {
+    try {
+      const ids = JSON.parse(localStorage.getItem('pokeatlas-hero-pokemon'));
+      return Array.isArray(ids) && ids.length ? ids.slice(0, 6) : [6, 9, 3, 94, 149, 144];
+    } catch {
+      return [6, 9, 3, 94, 149, 144];
+    }
+  });
+
+  function toggleHeroPokemon(id) {
+    setHeroIds((current) => {
+      let next;
+      if (current.includes(id)) next = current.filter((item) => item !== id);
+      else if (current.length < 6) next = [...current, id];
+      else return current;
+      localStorage.setItem('pokeatlas-hero-pokemon', JSON.stringify(next));
+      window.dispatchEvent(new CustomEvent('pokeatlas-hero-selection', { detail: next }));
+      return next;
+    });
+  }
 
   function exportFile() {
     const blob = new Blob([JSON.stringify(createBackup(), null, 2)], { type: 'application/json' });
@@ -128,6 +151,56 @@ export default function SettingsModal({
         </span>
         <input type="checkbox" checked={reduced} onChange={(e) => setReduced(e.target.checked)} />
       </label>
+      <section className="hero-pokemon-settings" aria-labelledby="hero-pokemon-settings-title">
+        <div className="hero-pokemon-settings-heading">
+          <span>
+            <Star size={17} />
+            <strong id="hero-pokemon-settings-title">Pokémon no topo</strong>
+          </span>
+          <small>{heroIds.length}/6 selecionados</small>
+        </div>
+        <p className="subtle">Escolha até 6 Pokémon para a rotação da Pokédex.</p>
+        <label className="hero-pokemon-search">
+          <Search size={15} />
+          <input
+            value={heroQuery}
+            onChange={(event) => setHeroQuery(event.target.value)}
+            placeholder="Buscar por nome ou número"
+            aria-label="Buscar Pokémon para o topo"
+          />
+        </label>
+        <div
+          className="hero-pokemon-picker"
+          role="group"
+          aria-label="Selecionar Pokémon para o topo"
+        >
+          {pokemon
+            .filter((entry) =>
+              `${entry.name} ${entry.id}`
+                .toLocaleLowerCase('pt-BR')
+                .includes(heroQuery.toLocaleLowerCase('pt-BR')),
+            )
+            .slice(0, 80)
+            .map((entry) => (
+              <label key={entry.id} title={entry.name}>
+                <input
+                  type="checkbox"
+                  checked={heroIds.includes(entry.id)}
+                  disabled={!heroIds.includes(entry.id) && heroIds.length >= 6}
+                  onChange={() => toggleHeroPokemon(entry.id)}
+                />
+                <span>
+                  #{String(entry.id).padStart(3, '0')} {entry.name}
+                </span>
+              </label>
+            ))}
+          {!pokemon.some((entry) =>
+            `${entry.name} ${entry.id}`
+              .toLocaleLowerCase('pt-BR')
+              .includes(heroQuery.toLocaleLowerCase('pt-BR')),
+          ) && <small>Nenhum Pokémon encontrado.</small>}
+        </div>
+      </section>
       <div className="settings-stats">
         <span>
           <strong>{caught.length}</strong>capturas
