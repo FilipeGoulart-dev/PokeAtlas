@@ -29,6 +29,30 @@ test('PUE 1.0 shows Blue, the new League and the epilogue through the credits', 
   await expect(page.getByText(/New Bark Town abrem com 4 insígnias/)).toBeVisible();
 });
 
+test('PUE 1.0.1c shows scripted locations on the map, Pokédex and Guide', async ({ page }) => {
+  await page.goto('/#map');
+  const search = page.getByRole('textbox', { name: 'Buscar no mapa' });
+  await search.fill('Riolu');
+  await page.getByRole('button', { name: 'Abrir Rota 3', exact: true }).press('Enter');
+  await expect(page.locator('.destination-panel')).toContainText('Grota do Rochedo');
+  await page.getByRole('region', { name: 'Pokémon em Rota 3' })
+    .getByRole('button', { name: 'Ver captura de Riolu' }).click();
+  await expect(page.getByRole('dialog')).toContainText('Aceite levá-lo', { ignoreCase: true });
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await page.goto('/#guide');
+  await page.getByRole('button', { name: /O Fantasma da Pousada/ }).click();
+  await expect(page.locator('.chapter-content')).toContainText('Roda dos Cogumelos');
+  await expect(page.getByRole('img', { name: 'Otto', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: /A Grota do Rochedo/ }).click();
+  await expect(page.getByRole('img', { name: 'Tuca', exact: true })).toBeVisible();
+  await page.goto('/#leaders');
+  await page.getByRole('button', { name: /Adversários/ }).click();
+  await page.getByPlaceholder('Buscar treinador, local, Pokémon ou golpe').fill('Vado');
+  await expect(page.getByRole('heading', { name: 'Vado, Tuca e Biel' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Tuca', exact: true })).toBeVisible();
+});
+
 test('PUE 1.0 scales Route 26 adversaries with the player team', async ({ page }) => {
   await page.goto('/#leaders');
   await page.getByRole('button', { name: /Adversários/ }).click();
@@ -40,6 +64,10 @@ test('PUE 1.0 scales Route 26 adversaries with the player team', async ({ page }
   await davi.getByRole('spinbutton').fill('10');
   await expect(davi).toContainText('Sentret');
   await expect(davi).toContainText('Hoothoot');
+  await davi.getByRole('spinbutton').fill('100');
+  await expect(davi).toContainText('Nv. 38–40');
+  await davi.getByRole('combobox', { name: 'Progresso da campanha' }).selectOption('hall');
+  await expect(davi).toContainText('Nv. 58–60');
 });
 
 test('PUE 1.0 maps New Bark encounters and shows the new release in the simulator', async ({

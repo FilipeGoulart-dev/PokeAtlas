@@ -2459,6 +2459,52 @@
         }
       ],
       "sprite": "battles/npc_cooltrainer_m.png"
+    },
+    {
+      "id": "pue_grota_riolu",
+      "name": "Vado, Tuca e Biel",
+      "faction": "story_adversary",
+      "area": "Rota 3 Sul · Grota do Rochedo",
+      "party": [
+        {
+          "species": "Mankey",
+          "level": 9,
+          "moves": [],
+          "id": 56,
+          "sprite": "56.png"
+        },
+        {
+          "species": "Spearow",
+          "level": 9,
+          "moves": [],
+          "id": 21,
+          "sprite": "21.png"
+        },
+        {
+          "species": "Ekans",
+          "level": 9,
+          "moves": [],
+          "id": 23,
+          "sprite": "23.png"
+        }
+      ],
+      "levelRange": "9–16",
+      "participants": [
+        {
+          "name": "Vado",
+          "sprite": "battles/NPC_023_Youngster.png"
+        },
+        {
+          "name": "Tuca",
+          "sprite": "battles/NPC_057_School_Kid_M.png"
+        },
+        {
+          "name": "Biel",
+          "sprite": "battles/NPC_024_Youngster.png"
+        }
+      ],
+      "sprite": "battles/NPC_023_Youngster.png",
+      "note": "Os três Pokémon entram juntos. O nível é o do mais forte da sua equipe menos dois, entre 9 e 16."
     }
   ],
   "rivals": {
@@ -6280,7 +6326,7 @@
               "moves": [
                 "surf",
                 "ice_beam",
-                "play_rough",
+                "iron_tail",
                 "charm"
               ],
               "id": 87,
@@ -6341,7 +6387,7 @@
                 "ice_beam",
                 "surf",
                 "earthquake",
-                "swords_dance"
+                "double_team"
               ],
               "id": 365,
               "sprite": "365.png"
@@ -6452,7 +6498,7 @@
               "moves": [
                 "poison_jab",
                 "earthquake",
-                "body_slam",
+                "iron_tail",
                 "toxic"
               ],
               "id": 24,
@@ -6519,7 +6565,7 @@
               "level": 60,
               "moves": [
                 "psychic",
-                "air_slash",
+                "aerial_ace",
                 "heat_wave",
                 "calm_mind"
               ],
@@ -6611,8 +6657,8 @@
               "level": 60,
               "moves": [
                 "earthquake",
+                "iron_tail",
                 "body_slam",
-                "poison_jab",
                 "swords_dance"
               ],
               "id": 28,
@@ -6692,7 +6738,7 @@
               "moves": [
                 "aqua_tail",
                 "earthquake",
-                "body_slam",
+                "iron_tail",
                 "toxic"
               ],
               "id": 195,
@@ -6771,8 +6817,8 @@
               "level": 60,
               "moves": [
                 "earthquake",
+                "iron_tail",
                 "play_rough",
-                "body_slam",
                 "curse"
               ],
               "id": 232,
@@ -6819,8 +6865,8 @@
               "level": 60,
               "moves": [
                 "body_slam",
+                "iron_tail",
                 "play_rough",
-                "seed_bomb",
                 "agility"
               ],
               "id": 162,
@@ -6979,8 +7025,8 @@
               "level": 60,
               "moves": [
                 "flare_blitz",
+                "iron_tail",
                 "body_slam",
-                "bite",
                 "will_o_wisp"
               ],
               "id": 136,
@@ -7140,7 +7186,7 @@
               "moves": [
                 "bullet_seed",
                 "earthquake",
-                "body_slam",
+                "iron_tail",
                 "swords_dance"
               ],
               "id": 154,
@@ -7288,7 +7334,7 @@
               "moves": [
                 "surf",
                 "ice_beam",
-                "play_rough",
+                "iron_tail",
                 "charm"
               ],
               "id": 87,
@@ -7572,7 +7618,7 @@
               "moves": [
                 "foul_play",
                 "ice_punch",
-                "fury_swipes",
+                "iron_tail",
                 "swords_dance"
               ],
               "id": 461,
@@ -7609,7 +7655,7 @@
                 "ice_beam",
                 "surf",
                 "earthquake",
-                "swords_dance"
+                "double_team"
               ],
               "id": 365,
               "sprite": "365.png"
@@ -7732,7 +7778,7 @@
               "moves": [
                 "bullet_seed",
                 "earthquake",
-                "body_slam",
+                "iron_tail",
                 "swords_dance"
               ],
               "id": 389,
@@ -7939,8 +7985,8 @@
               "level": 60,
               "moves": [
                 "earthquake",
+                "iron_tail",
                 "body_slam",
-                "poison_jab",
                 "swords_dance"
               ],
               "id": 28,
@@ -8008,7 +8054,7 @@
               "moves": [
                 "poison_jab",
                 "earthquake",
-                "body_slam",
+                "iron_tail",
                 "toxic"
               ],
               "id": 24,
@@ -8063,7 +8109,7 @@
               "level": 60,
               "moves": [
                 "stone_edge",
-                "wing_attack",
+                "aerial_ace",
                 "earthquake",
                 "dragon_dance"
               ],
@@ -8099,7 +8145,7 @@
               "level": 60,
               "moves": [
                 "stone_edge",
-                "iron_head",
+                "iron_tail",
                 "earthquake",
                 "curse"
               ],
@@ -8199,8 +8245,8 @@
               "level": 60,
               "moves": [
                 "foul_play",
+                "iron_tail",
                 "body_slam",
-                "psychic",
                 "thunder_wave"
               ],
               "id": 197,
@@ -8223,8 +8269,8 @@
               "level": 60,
               "moves": [
                 "bullet_seed",
+                "iron_tail",
                 "body_slam",
-                "x_scissor",
                 "swords_dance"
               ],
               "id": 470,
@@ -8247,8 +8293,8 @@
               "level": 60,
               "moves": [
                 "flare_blitz",
+                "iron_tail",
                 "body_slam",
-                "bite",
                 "will_o_wisp"
               ],
               "id": 136,
@@ -8291,8 +8337,8 @@
               "level": 60,
               "moves": [
                 "wild_charge",
+                "iron_tail",
                 "play_rough",
-                "body_slam",
                 "thunder_wave"
               ],
               "id": 405,
@@ -8372,7 +8418,7 @@
               "moves": [
                 "earthquake",
                 "dual_wingbeat",
-                "crabhammer",
+                "iron_tail",
                 "swords_dance"
               ],
               "id": 472,
@@ -8395,8 +8441,8 @@
               "level": 60,
               "moves": [
                 "aqua_tail",
+                "iron_tail",
                 "body_slam",
-                "crunch",
                 "bulk_up"
               ],
               "id": 419,
@@ -8520,7 +8566,7 @@
               "moves": [
                 "wild_charge",
                 "earthquake",
-                "body_slam",
+                "iron_tail",
                 "bulk_up"
               ],
               "id": 466,
@@ -8600,7 +8646,7 @@
               "moves": [
                 "foul_play",
                 "ice_punch",
-                "fury_swipes",
+                "iron_tail",
                 "swords_dance"
               ],
               "id": 215,
@@ -8659,8 +8705,8 @@
               "level": 60,
               "moves": [
                 "earthquake",
+                "iron_tail",
                 "body_slam",
-                "poison_jab",
                 "swords_dance"
               ],
               "id": 28,
@@ -8682,7 +8728,7 @@
               "moves": [
                 "surf",
                 "ice_beam",
-                "play_rough",
+                "iron_tail",
                 "charm"
               ],
               "id": 87,
@@ -8842,7 +8888,7 @@
               "moves": [
                 "poison_jab",
                 "earthquake",
-                "body_slam",
+                "iron_tail",
                 "toxic"
               ],
               "id": 24,
@@ -8921,7 +8967,7 @@
               "level": 60,
               "moves": [
                 "psychic",
-                "air_slash",
+                "aerial_ace",
                 "heat_wave",
                 "calm_mind"
               ],
@@ -9014,7 +9060,7 @@
             "level": 60,
             "moves": [
               "stone_edge",
-              "wing_attack",
+              "aerial_ace",
               "earthquake",
               "dragon_dance"
             ],

@@ -5,6 +5,7 @@ import { BASE } from '../assetPath.js';
 import { pbaLeaders as leaders } from '../data/pba-leaders.js';
 import battles from '../data/pue-battle-rosters.json' with { type: 'json' };
 import release from '../data/pue-release.json' with { type: 'json' };
+import exploration from '../data/pue-exploration.json' with { type: 'json' };
 import gymTeams from '../data/pue-gym-teams.json' with { type: 'json' };
 import versusPortraits from '../data/pue-versus-portraits.json' with { type: 'json' };
 import { typeColors, normalizeSearch } from '../lib';
@@ -138,8 +139,11 @@ const factionAccent = {
 function BattleCard({ record, onPokemon }) {
   const [teamIndex, setTeamIndex] = useState(0);
   const [partyLevel, setPartyLevel] = useState(30);
+  const [progress, setProgress] = useState('4');
+  const ceilings = exploration.levelCeilings;
+  const cap = ceilings ? (progress === 'hall' ? ceilings.champion : ceilings.badges[progress]) : 100;
   const scalingParty = record.scaling?.map(({ line, gap }) => {
-    const level = Math.max(2, Math.min(100, (Number(partyLevel) || 2) - gap));
+    const level = Math.max(2, Math.min(cap, Number(partyLevel) || 2) - gap);
     const slot = line.findLast(({ at }) => at <= level) ?? line[0];
     return { species: slot.name, id: slot.id, level, moves: [], sprite: slot.sprite };
   });
@@ -156,7 +160,7 @@ function BattleCard({ record, onPokemon }) {
         name={record.name}
         label={battles.factionLabels[record.faction]}
         area={record.area || (record.faction ? enemyLocations(record.id) : undefined)}
-        level={party.length > 0 ? levelLabel : undefined}
+        level={party.length > 0 ? record.levelRange ?? levelLabel : undefined}
         portrait={portrait}
         sprite={record.sprite}
         accent={factionAccent[record.faction]}
@@ -166,6 +170,21 @@ function BattleCard({ record, onPokemon }) {
           <input type="number" min="2" max="100" value={partyLevel}
             onChange={(e) => setPartyLevel(e.target.value === '' ? '' : Math.max(2, Math.min(100, Math.trunc(Number(e.target.value)))))} />
         </label>}
+        {record.scaling && ceilings && <label>
+          Progresso da campanha{' '}
+          <select value={progress} onChange={(e) => setProgress(e.target.value)}>
+            {[4, 5, 6, 7, 8].map((count) => <option key={count} value={count}>{count} insígnias</option>)}
+            <option value="hall">Hall da Fama</option>
+          </select>
+        </label>}
+        {record.participants && (
+          <div className="battle-participants" aria-label="Participantes do confronto">
+            {record.participants.map(({ name, sprite }) => <figure key={name}>
+              <SpriteSheet file={sprite} alt={name} />
+              <figcaption>{name}</figcaption>
+            </figure>)}
+          </div>
+        )}
         {record.teams && (
           <label className="battle-starter">
             Inicial do rival
@@ -182,7 +201,7 @@ function BattleCard({ record, onPokemon }) {
                   ? <img src={BASE + 'trainers/pue/battles/pokemon/' + sprite} alt="" loading="lazy" />
                   : id ? <PokemonSprite id={id} alt="" /> : null}
                 <strong>{species}</strong>
-                <small>Nv. {level}</small>
+                <small>Nv. {record.levelRange ?? level}</small>
               </button>
             ))}
           </div>

@@ -2345,6 +2345,22 @@ option {
 .chapter-step-image.chapter-trainer-sheet {
   image-rendering: pixelated;
 }
+.battle-participants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 12px;
+}
+.battle-participants figure {
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+}
+.battle-participants .pue-sprite-sheet {
+  display: block;
+  width: 36px;
+  height: 48px;
+}
 .chapter-scene {
   display: flex;
   align-items: center;

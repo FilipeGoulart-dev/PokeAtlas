@@ -9,7 +9,7 @@ import { createBackup, describeBackup, parseBackup } from '../src/backup.js';
 test('o roteiro acompanha os arcos documentados e preserva sprites locais', () => {
   assert.deepEqual(
     chapters.map((c) => c.id),
-    [1, 2, 3, 4, 5, 8, 9, 6, 7, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+    [1, 2, 21, 3, 20, 4, 5, 8, 9, 6, 7, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
   );
   for (const chapter of chapters) {
     assert.ok(chapter.steps.length >= 3);
