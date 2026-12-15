@@ -219,29 +219,49 @@ for (const name of ['Gligar', 'Swellow', 'Celebi']) {
   asset('assets/pokemon/' + slug(name) + '/icon.png', 'sprites', species[name].dex_no + '.png');
 }
 const chart = game('data/town_map');
-const mapIds = { galeford_city: 'galeford', rt_26: 'route-26' };
-const map = atlas('pue-world-map').map((place) => ({
-  ...place,
-  mapId: mapIds[place.id] ?? place.mapId,
-  ...(place.id === 'galeford_city' && {
-    name: 'NEW BARK TOWN',
-    display: 'NEW BARK TOWN',
-    plaque: 'NEW BARK TOWN',
-  }),
-}));
-for (const place of chart.places) {
-  if (!map.some(({ id }) => id === place.id)) {
-    map.push({
-      id: place.id,
-      name: place.name,
-      display: place.name,
-      kind: place.kind,
-      mapId: mapIds[place.id] ?? 'unmapped',
-      x: place.x,
-      y: place.y,
-      plaque: place.name,
-    });
-  }
+const previousMap = new Map(atlas('pue-world-map').map((place) => [place.id, place]));
+const landmarkIds = { sea_cottage: 'sea-cottage', mill_hill: 'mill-hill' };
+const translatedPlaces = {
+  'INDIGO PLATEAU': 'Planalto Índigo',
+  'VICTORY ROAD': 'Estrada da Vitória',
+  'VIRIDIAN FOREST': 'Floresta de Viridian',
+  'MT. MOON': 'Monte Lua',
+  'SEA COTTAGE': 'Casa do Mar',
+  'ROCK TUNNEL': 'Túnel de Pedra',
+  'SAFARI ZONE': 'Zona Safari',
+  'SEAFOAM ISLANDS': 'Ilhas Seafoam',
+  'MILL HILL': 'Mill Hill',
+};
+const places = chart.places.map(({ id, name, kind, x, y, badge }) => {
+  const previous = previousMap.get(id);
+  const route = /^ROUTE (\d+)$/.exec(name)?.[1];
+  const display = route ? `Rota ${route}` : translatedPlaces[name] ?? name;
+  const shifted = previous?.marker ?? (previous?.anchorX != null ? { x: previous.x, y: previous.y } : undefined);
+  return {
+    id,
+    name,
+    display,
+    kind: route ? 'route' : kind === 'landmark' ? 'poi' : kind,
+    mapId: route ? `route-${route}` : landmarkIds[id] ?? previous?.mapId ?? id,
+    x,
+    y,
+    badge: badge ?? null,
+    plaque: route ? `R${route}` : display.toUpperCase(),
+    ...(shifted && { marker: shifted }),
+  };
+});
+const placeById = new Map(places.map((place) => [place.id, place]));
+for (const [area, destination] of Object.entries({
+  cerulean_cave: 'cerulean-cave',
+  volcano: 'volcano',
+  digletts_cave: 'diglett',
+  power_plant: 'power',
+  // Lavender's map points to lavender_interiors.tscn through its Pokémon Tower entrance.
+  lavender: 'tower',
+})) {
+  const place = placeById.get(chart.anchors[area]);
+  if (!place) throw new Error('Ponto de referência ausente no mapa do PUE: ' + area);
+  (place.nearby ??= []).push(destination);
 }
 const statics = [
   ['scenes/interiors/seafoam/SeafoamNest.tscn', 'Articuno', 'Ilhas Seafoam · ninho subterrâneo'],
@@ -271,7 +291,7 @@ for (const [place, itemIds] of Object.entries(game('data/shops'))) {
 }
 save('pue-shops', shops);
 save('pue-gym-teams', gyms);
-save('pue-world-map', map);
+save('pue-world-map', places);
 save('pue-battle-rosters', rosters);
 save('pue-versus-portraits', images);
 save('pue-static-encounters', Object.fromEntries(statics));

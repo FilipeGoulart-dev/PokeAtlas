@@ -22,7 +22,7 @@ test('map covers 26 numbered routes and keeps every legacy encounter exactly onc
   assert.equal(mapNodes.filter((n) => n.kind === 'route').length, 26);
   assert.equal(index.areaCount, 132);
   assert.equal(index.recordCount, 1016);
-  assert.equal(index.groups.length, 50);
+  assert.equal(index.groups.length, 52);
   for (const p of pokemon.filter((p) => p.id <= 151)) {
     const actual = index.groups
       .flatMap((g) => g.records)

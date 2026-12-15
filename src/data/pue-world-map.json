@@ -41,7 +41,10 @@
     "x": 0.615,
     "y": 0.2267,
     "badge": "cascade_badge",
-    "plaque": "CERULEAN CITY"
+    "plaque": "CERULEAN CITY",
+    "nearby": [
+      "cerulean-cave"
+    ]
   },
   {
     "id": "lavender_town",
@@ -52,7 +55,10 @@
     "x": 0.7761,
     "y": 0.3869,
     "badge": null,
-    "plaque": "LAVENDER TOWN"
+    "plaque": "LAVENDER TOWN",
+    "nearby": [
+      "tower"
+    ]
   },
   {
     "id": "vermilion_city",
@@ -107,7 +113,10 @@
     "x": 0.308,
     "y": 0.8928,
     "badge": "volcano_badge",
-    "plaque": "CINNABAR ISLAND"
+    "plaque": "CINNABAR ISLAND",
+    "nearby": [
+      "volcano"
+    ]
   },
   {
     "id": "indigo_plateau",
@@ -155,7 +164,7 @@
   },
   {
     "id": "rt_1",
-    "name": "Rota 1",
+    "name": "ROUTE 1",
     "display": "Rota 1",
     "kind": "route",
     "mapId": "route-1",
@@ -166,7 +175,7 @@
   },
   {
     "id": "rt_2",
-    "name": "Rota 2",
+    "name": "ROUTE 2",
     "display": "Rota 2",
     "kind": "route",
     "mapId": "route-2",
@@ -177,7 +186,7 @@
   },
   {
     "id": "rt_3",
-    "name": "Rota 3",
+    "name": "ROUTE 3",
     "display": "Rota 3",
     "kind": "route",
     "mapId": "route-3",
@@ -188,20 +197,22 @@
   },
   {
     "id": "rt_4",
-    "name": "Rota 4",
+    "name": "ROUTE 4",
     "display": "Rota 4",
     "kind": "route",
     "mapId": "route-4",
-    "x": 0.538,
+    "x": 0.547,
     "y": 0.228,
     "badge": null,
     "plaque": "R4",
-    "anchorX": 0.547,
-    "anchorY": 0.228
+    "marker": {
+      "x": 0.538,
+      "y": 0.228
+    }
   },
   {
     "id": "rt_5",
-    "name": "Rota 5",
+    "name": "ROUTE 5",
     "display": "Rota 5",
     "kind": "route",
     "mapId": "route-5",
@@ -212,7 +223,7 @@
   },
   {
     "id": "rt_6",
-    "name": "Rota 6",
+    "name": "ROUTE 6",
     "display": "Rota 6",
     "kind": "route",
     "mapId": "route-6",
@@ -223,20 +234,22 @@
   },
   {
     "id": "rt_7",
-    "name": "Rota 7",
+    "name": "ROUTE 7",
     "display": "Rota 7",
     "kind": "route",
     "mapId": "route-7",
-    "x": 0.55,
-    "y": 0.443,
+    "x": 0.547,
+    "y": 0.385,
     "badge": null,
     "plaque": "R7",
-    "anchorX": 0.547,
-    "anchorY": 0.385
+    "marker": {
+      "x": 0.55,
+      "y": 0.443
+    }
   },
   {
     "id": "rt_8",
-    "name": "Rota 8",
+    "name": "ROUTE 8",
     "display": "Rota 8",
     "kind": "route",
     "mapId": "route-8",
@@ -247,7 +260,7 @@
   },
   {
     "id": "rt_9",
-    "name": "Rota 9",
+    "name": "ROUTE 9",
     "display": "Rota 9",
     "kind": "route",
     "mapId": "route-9",
@@ -258,29 +271,35 @@
   },
   {
     "id": "rt_10",
-    "name": "Rota 10",
+    "name": "ROUTE 10",
     "display": "Rota 10",
     "kind": "route",
     "mapId": "route-10",
     "x": 0.775,
     "y": 0.31,
     "badge": null,
-    "plaque": "R10"
+    "plaque": "R10",
+    "nearby": [
+      "power"
+    ]
   },
   {
     "id": "rt_11",
-    "name": "Rota 11",
+    "name": "ROUTE 11",
     "display": "Rota 11",
     "kind": "route",
     "mapId": "route-11",
     "x": 0.703,
     "y": 0.558,
     "badge": null,
-    "plaque": "R11"
+    "plaque": "R11",
+    "nearby": [
+      "diglett"
+    ]
   },
   {
     "id": "rt_12",
-    "name": "Rota 12",
+    "name": "ROUTE 12",
     "display": "Rota 12",
     "kind": "route",
     "mapId": "route-12",
@@ -291,7 +310,7 @@
   },
   {
     "id": "rt_13",
-    "name": "Rota 13",
+    "name": "ROUTE 13",
     "display": "Rota 13",
     "kind": "route",
     "mapId": "route-13",
@@ -302,7 +321,7 @@
   },
   {
     "id": "rt_14",
-    "name": "Rota 14",
+    "name": "ROUTE 14",
     "display": "Rota 14",
     "kind": "route",
     "mapId": "route-14",
@@ -313,7 +332,7 @@
   },
   {
     "id": "rt_15",
-    "name": "Rota 15",
+    "name": "ROUTE 15",
     "display": "Rota 15",
     "kind": "route",
     "mapId": "route-15",
@@ -324,20 +343,22 @@
   },
   {
     "id": "rt_16",
-    "name": "Rota 16",
+    "name": "ROUTE 16",
     "display": "Rota 16",
     "kind": "route",
     "mapId": "route-16",
-    "x": 0.414,
-    "y": 0.35,
+    "x": 0.445,
+    "y": 0.352,
     "badge": null,
     "plaque": "R16",
-    "anchorX": 0.445,
-    "anchorY": 0.352
+    "marker": {
+      "x": 0.414,
+      "y": 0.35
+    }
   },
   {
     "id": "rt_17",
-    "name": "Rota 17",
+    "name": "ROUTE 17",
     "display": "Rota 17",
     "kind": "route",
     "mapId": "route-17",
@@ -348,7 +369,7 @@
   },
   {
     "id": "rt_18",
-    "name": "Rota 18",
+    "name": "ROUTE 18",
     "display": "Rota 18",
     "kind": "route",
     "mapId": "route-18",
@@ -359,7 +380,7 @@
   },
   {
     "id": "rt_19",
-    "name": "Rota 19",
+    "name": "ROUTE 19",
     "display": "Rota 19",
     "kind": "route",
     "mapId": "route-19",
@@ -370,7 +391,7 @@
   },
   {
     "id": "rt_20",
-    "name": "Rota 20",
+    "name": "ROUTE 20",
     "display": "Rota 20",
     "kind": "route",
     "mapId": "route-20",
@@ -381,7 +402,7 @@
   },
   {
     "id": "rt_21",
-    "name": "Rota 21",
+    "name": "ROUTE 21",
     "display": "Rota 21",
     "kind": "route",
     "mapId": "route-21",
@@ -392,20 +413,22 @@
   },
   {
     "id": "rt_22",
-    "name": "Rota 22",
+    "name": "ROUTE 22",
     "display": "Rota 22",
     "kind": "route",
     "mapId": "route-22",
-    "x": 0.248,
+    "x": 0.273,
     "y": 0.479,
     "badge": null,
     "plaque": "R22",
-    "anchorX": 0.273,
-    "anchorY": 0.479
+    "marker": {
+      "x": 0.248,
+      "y": 0.479
+    }
   },
   {
     "id": "rt_23",
-    "name": "Rota 23",
+    "name": "ROUTE 23",
     "display": "Rota 23",
     "kind": "route",
     "mapId": "route-23",
@@ -416,7 +439,7 @@
   },
   {
     "id": "rt_24",
-    "name": "Rota 24",
+    "name": "ROUTE 24",
     "display": "Rota 24",
     "kind": "route",
     "mapId": "route-24",
@@ -427,7 +450,7 @@
   },
   {
     "id": "rt_25",
-    "name": "Rota 25",
+    "name": "ROUTE 25",
     "display": "Rota 25",
     "kind": "route",
     "mapId": "route-25",
@@ -441,7 +464,7 @@
     "name": "SEA COTTAGE",
     "display": "Casa do Mar",
     "kind": "poi",
-    "mapId": "unmapped",
+    "mapId": "sea-cottage",
     "x": 0.73,
     "y": 0.111,
     "badge": null,
@@ -450,13 +473,13 @@
   {
     "id": "rock_tunnel",
     "name": "ROCK TUNNEL",
-    "display": "Túnel de Rocha",
+    "display": "Túnel de Pedra",
     "kind": "poi",
     "mapId": "rock",
     "x": 0.775,
     "y": 0.229,
     "badge": null,
-    "plaque": "TÚNEL DE ROCHA"
+    "plaque": "TÚNEL DE PEDRA"
   },
   {
     "id": "safari_zone",
@@ -493,7 +516,7 @@
   },
   {
     "id": "rt_26",
-    "name": "Rota 26",
+    "name": "ROUTE 26",
     "display": "Rota 26",
     "kind": "route",
     "mapId": "route-26",
@@ -507,7 +530,7 @@
     "name": "MILL HILL",
     "display": "Mill Hill",
     "kind": "poi",
-    "mapId": "unmapped",
+    "mapId": "mill-hill",
     "x": 0.042,
     "y": 0.43,
     "badge": null,

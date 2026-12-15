@@ -121,8 +121,8 @@ test('mapa usa toda a largura e mantém detalhes e filtros acessíveis', async (
   await page.getByLabel('Filtrar pontos do mapa').selectOption('routes');
   await expect(page.locator('.pue-map-marker.city')).toHaveCount(0);
   await expect(page.locator('.pue-map-marker.route')).not.toHaveCount(0);
-  await page.getByLabel('Buscar no mapa').fill('Rota 24 (água)');
+  await page.getByLabel('Buscar no mapa').fill('Águas da Rota 24 (nado)');
   await expect(details.locator('h2')).toHaveText('Rota 24');
-  await page.getByLabel('Área de encontro no destino').selectOption('Rota 24 (água)');
-  await expect(details.locator('.map-encounter').first()).toContainText('Rota 24 (água)');
+  await page.getByLabel('Área de encontro no destino').selectOption('Águas da Rota 24 (nado)');
+  await expect(details.locator('.map-encounter').first()).toContainText('Águas da Rota 24 (nado)');
 });
