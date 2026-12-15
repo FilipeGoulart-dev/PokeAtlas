@@ -6137,3 +6137,80 @@ input[type='checkbox'] {
 .leader-mode-switch button { padding:7px 10px;border-radius:6px;color:var(--muted);font-size:10px;font-weight:700;white-space:nowrap }
 .leader-mode-switch button.active { background:var(--green);color:white }
 @media (max-width:600px) { .leader-mode-control { align-items:stretch;flex-direction:column }.leader-mode-switch button { flex:1 } }
+
+/* Preferences picker for the Pokédex hero rotation. */
+.hero-pokemon-settings {
+  margin: 18px 0;
+  padding: 14px;
+  border: 1px solid var(--line, #dedbcf);
+  border-radius: 12px;
+}
+.hero-pokemon-settings-heading,
+.hero-pokemon-settings-heading > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-pokemon-settings-heading {
+  justify-content: space-between;
+}
+.hero-pokemon-settings-heading > span {
+  color: var(--ink, #35423b);
+}
+.hero-pokemon-settings-heading small {
+  color: #75806e;
+  font-size: 11px;
+}
+.hero-pokemon-settings > p {
+  margin: 5px 0 10px;
+}
+.hero-pokemon-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid #d8d8cc;
+  border-radius: 8px;
+}
+.hero-pokemon-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+}
+.hero-pokemon-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+  max-height: 190px;
+  overflow: auto;
+  margin-top: 9px;
+}
+.hero-pokemon-picker label {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 6px;
+  padding: 4px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.hero-pokemon-picker label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hero-pokemon-picker input {
+  accent-color: #51805b;
+  flex: none;
+}
+.hero-pokemon-picker input:disabled {
+  opacity: 0.45;
+}
+[data-theme='dark'] .hero-pokemon-settings {
+  border-color: #45584a;
+}
+[data-theme='dark'] .hero-pokemon-search {
+  border-color: #45584a;
+}
