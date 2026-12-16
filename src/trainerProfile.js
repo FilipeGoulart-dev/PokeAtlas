@@ -24,24 +24,32 @@ const pueAvatars = [
   ['pue_proton', 'Proton', 'rocket_proton'],
 ].map(([id, name, portraitId]) => ({ id, name, portrait: portraits[portraitId] }));
 
+const classicAvatars = [
+  ['red', 'Red', 'red_battle.png'],
+  ['leaf', 'Leaf', 'green_battle.png'],
+  ['rival_early', 'Rival', 'blue.png'],
+  ['brock', 'Brock', 'brock_dyn.png'],
+  ['misty', 'Misty', 'misty_dyn.png'],
+  ['lt_surge', 'Lt. Surge', 'surge_dyn.png'],
+  ['erika', 'Erika', 'erika_dyn.png'],
+  ['koga', 'Koga', 'koga.png'],
+  ['sabrina', 'Sabrina', 'sabrina_astral.png'],
+  ['blaine', 'Blaine', 'blaine.png'],
+  ['giovanni', 'Giovanni', 'rocket_boss.png'],
+  ['lorelei', 'Lorelei', portraits['liga-lorelei']],
+  ['bruno', 'Bruno', portraits['liga-bruno']],
+  ['agatha', 'Agatha', portraits['liga-agatha']],
+  ['lance', 'Lance', portraits['liga-lance']],
+  ['champion_rival', 'Rival campeão', 'blue_battle.png'],
+  ['oak', 'Professor Oak', 'oak.png'],
+].map(([id, name, portrait]) => ({ id, name, portrait }));
+
+export const classicTrainerPortraits = Object.fromEntries(
+  classicAvatars.map(({ id, portrait }) => [id, portrait]),
+);
+
 export const trainerAvatars = [
-  { id: 'red', name: 'Red' },
-  { id: 'leaf', name: 'Leaf' },
-  { id: 'rival_early', name: 'Rival' },
-  { id: 'brock', name: 'Brock' },
-  { id: 'misty', name: 'Misty' },
-  { id: 'lt_surge', name: 'Lt. Surge' },
-  { id: 'erika', name: 'Erika' },
-  { id: 'koga', name: 'Koga' },
-  { id: 'sabrina', name: 'Sabrina' },
-  { id: 'blaine', name: 'Blaine' },
-  { id: 'giovanni', name: 'Giovanni' },
-  { id: 'lorelei', name: 'Lorelei' },
-  { id: 'bruno', name: 'Bruno' },
-  { id: 'agatha', name: 'Agatha' },
-  { id: 'lance', name: 'Lance' },
-  { id: 'champion_rival', name: 'Rival campeão' },
-  { id: 'oak', name: 'Professor Oak' },
+  ...classicAvatars,
   ...pueAvatars,
   { id: 'pue_kai_historia', name: 'Kai · História', portrait: 'pue_v1_kai.png' },
   { id: 'pue_lia_historia', name: 'Lia · História', portrait: 'pue_v1_lia.png' },
@@ -66,10 +74,12 @@ export function resolveTrainerProfile(name, avatarId) {
   };
 }
 
+export function characterPortraitPath(file) {
+  return BASE + 'trainers/pue/versus/' + file;
+}
+
 export function trainerAvatarPath(avatar) {
-  return avatar.portrait
-    ? `${BASE}trainers/pue/versus/${avatar.portrait}`
-    : `${BASE}trainers/${avatar.id}.png`;
+  return characterPortraitPath(avatar.portrait);
 }
 
 export const ONBOARDING_STORAGE_KEY = 'pokeatlas-onboarded';

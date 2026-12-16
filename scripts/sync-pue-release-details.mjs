@@ -283,8 +283,8 @@ for (const name of ['pue_v1_kai.png', 'pue_v1_lia.png']) {
 }
 asset('assets/sprites/pue_v1/dario.png', 'trainers/pue');
 asset('assets/sprites/pue_v1/ariana_10.png', 'trainers/pue');
-for (const name of ['oak_10.png', 'bill_10.png', 'daisy_10.png', 'fuji_10.png']) {
-  asset('assets/sprites/pue_v1/' + name, 'trainers/pue');
+for (const name of ['oak.png', 'red_battle.png', 'green_battle.png', 'blue.png']) {
+  portrait('assets/ui/portraits/' + name);
 }
 for (const name of ['Gligar', 'Swellow', 'Celebi', 'Riolu', 'Ralts']) {
   asset('assets/pokemon/' + slug(name) + '/icon.png', 'sprites', species[name].dex_no + '.png');

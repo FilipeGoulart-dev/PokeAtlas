@@ -4,9 +4,9 @@ import { trainerAvatars, trainerAvatarPath } from './trainerProfile.js';
 
 export default function TrainerAvatarPicker({ avatarId, onChange }) {
   const [showPue, setShowPue] = useState(() =>
-    trainerAvatars.some((avatar) => avatar.id === avatarId && avatar.portrait),
+    trainerAvatars.some((avatar) => avatar.id === avatarId && avatar.id.startsWith('pue_')),
   );
-  const avatars = trainerAvatars.filter((avatar) => Boolean(avatar.portrait) === showPue);
+  const avatars = trainerAvatars.filter((avatar) => avatar.id.startsWith('pue_') === showPue);
 
   return (
     <fieldset className="trainer-avatar-fieldset">
@@ -18,7 +18,7 @@ export default function TrainerAvatarPicker({ avatarId, onChange }) {
           aria-pressed={!showPue}
           onClick={() => setShowPue(false)}
         >
-          Sprites clássicos
+          Retratos clássicos
         </button>
         <button
           type="button"
@@ -44,7 +44,7 @@ export default function TrainerAvatarPicker({ avatarId, onChange }) {
             />
             <span className="trainer-avatar-tile">
               <img
-                className={avatar.portrait ? 'trainer-avatar-art' : undefined}
+                className="trainer-avatar-art"
                 src={trainerAvatarPath(avatar)}
                 alt=""
                 loading="lazy"

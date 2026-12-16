@@ -14,7 +14,6 @@ import {
   Sun,
   Swords,
 } from 'lucide-react';
-import { BASE } from './assetPath.js';
 import { dexCount, pokemonById } from './pokedex.js';
 import PokemonSprite from './components/PokemonSprite.jsx';
 import {
@@ -22,6 +21,8 @@ import {
   cleanTrainerName,
   resolveTrainerProfile,
   trainerAvatarPath,
+  characterPortraitPath,
+  classicTrainerPortraits,
 } from './trainerProfile.js';
 import './onboarding.css';
 
@@ -194,8 +195,8 @@ export default function WelcomeOnboarding({
                 </div>
 
                 <div className="onboarding-oak-stage">
-                  <span className="onboarding-oak-sprite">
-                    <img src={`${BASE}trainers/oak.png`} alt="Professor Oak" />
+                  <span className="onboarding-oak-portrait">
+                    <img src={characterPortraitPath(classicTrainerPortraits.oak)} alt="Professor Oak" />
                   </span>
                   <div className="onboarding-oak-quote">
                     <strong>Um mundo de descobertas espera por você!</strong>

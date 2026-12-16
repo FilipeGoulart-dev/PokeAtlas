@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { pokemonById } from '../pokedex.js';
 import PokemonSprite from '../components/PokemonSprite.jsx';
-import { BASE } from '../assetPath.js';
+import { characterPortraitPath } from '../trainerProfile.js';
 import { chapters } from '../data/guide';
 import { pbaLeaders } from '../data/pba-leaders.js';
 import release from '../data/pue-release.json' with { type: 'json' };
@@ -36,45 +36,39 @@ const storyBattles = new Map([
   battles.league.story.champion,
 ].map((trainer) => [trainer.id, trainer]));
 
-function GuideTrainerArt({ portrait, name, sheet, fallback, className, loading }) {
+function GuideTrainerArt({ portrait, name, className, loading }) {
   const [failedPortrait, setFailedPortrait] = useState(null);
-  if (portrait && portrait !== failedPortrait) {
-    return <img
-      className={className + ' chapter-trainer-portrait'}
-      src={`${BASE}trainers/pue/versus/${portrait}`}
-      alt={`Retrato de confronto de ${name}`}
+  if (!portrait || portrait === failedPortrait) return null;
+  return (
+    <img
+      className={className}
+      src={characterPortraitPath(portrait)}
+      alt={name}
       onError={() => setFailedPortrait(portrait)}
       loading={loading}
-    />;
-  }
-  if (sheet) {
-    return <span
-      className={className + ' chapter-trainer-sheet'}
-      role="img"
-      aria-label={name}
-      style={{ backgroundImage: `url("${BASE}trainers/pue/${sheet}")` }}
-    />;
-  }
-  return fallback ? <img className={className} src={fallback} alt={name} /> : null;
+    />
+  );
 }
 
 function GuideStepArt({ figures }) {
-  return <div className="chapter-step-art">
-    {figures.map(({ id, name, sprite }) => {
-      const trainer = storyBattles.get(id);
-      const label = name ?? trainer?.name;
-      return <figure key={id ?? label}>
-        <GuideTrainerArt
-          portrait={versusPortraits[id]}
-          name={label}
-          sheet={sprite ?? trainer?.sprite}
-          className="chapter-step-image"
-          loading="lazy"
-        />
-        <figcaption>{label}</figcaption>
-      </figure>;
-    })}
-  </div>;
+  const portraits = figures.flatMap(({ id, name, portrait }) => {
+    const file = portrait ?? versusPortraits[id];
+    if (!file) return [];
+    const label = name ?? storyBattles.get(id)?.name;
+    return [{ key: id ?? label, label, file, alt: portrait ? 'Retrato de ' + label : 'Retrato de confronto de ' + label }];
+  });
+  if (portraits.length === 0) return null;
+
+  return (
+    <div className="chapter-step-art">
+      {portraits.map(({ key, label, file, alt }) => (
+        <figure key={key}>
+          <GuideTrainerArt portrait={file} name={alt} className="chapter-step-image" loading="lazy" />
+          <figcaption>{label}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
 }
 
 function ExplorationGuide() {
@@ -141,11 +135,10 @@ function Campaign({
   const gymLeader = pbaLeaders.find(({ id }) => id === current.gymLeaderId);
   const gym = gymTeams[{ lt_surge: 'surge', giovanni: 'giovanni_gym' }[gymLeader?.id] ?? gymLeader?.id];
   const battle = storyBattles.get(current.battleTrainerId);
-  const portrait = gym?.storyPortrait ?? gymLeader?.pueStoryPortrait ?? versusPortraits[current.battleTrainerId];
+  const portrait = gym?.storyPortrait ?? gymLeader?.pueStoryPortrait ??
+    versusPortraits[current.battleTrainerId] ?? current.portrait;
   const portraitName = gym?.storyName ?? gymLeader?.pueStoryTrainerName ?? gymLeader?.name
     ?? current.trainerName ?? battle?.name ?? current.trainer.replaceAll('_', ' ');
-  const trainerSheet = gym?.storySprite ?? gymLeader?.pueStorySprite ?? battle?.sprite
-    ?? (current.trainerSheet ? current.trainer + '.png' : null);
   const previous = chapters[currentIndex - 1];
   const next = chapters[currentIndex + 1];
   const toggle = (id) =>
@@ -206,9 +199,7 @@ function Campaign({
             <GuideTrainerArt
               key={current.id}
               portrait={portrait}
-              name={portraitName}
-              sheet={trainerSheet}
-              fallback={`${BASE}trainers/${current.trainer}.png`}
+              name={'Retrato de confronto de ' + portraitName}
               className="chapter-trainer"
             />
             <PokemonSprite
@@ -232,9 +223,9 @@ function Campaign({
             </ol>
             {current.scenePortrait && (
               <figure className="chapter-scene">
-                <img
-                  src={`${BASE}trainers/pue/versus/${current.scenePortrait.file}`}
-                  alt={`Retrato de ${current.scenePortrait.name}`}
+                <GuideTrainerArt
+                  portrait={current.scenePortrait.file}
+                  name={'Retrato de ' + current.scenePortrait.name}
                   loading="lazy"
                 />
                 <figcaption>{current.scenePortrait.name} · {current.scenePortrait.location}</figcaption>

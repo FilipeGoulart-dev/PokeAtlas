@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { pokemonById } from '../pokedex.js';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import { BASE } from '../assetPath.js';
+import { characterPortraitPath } from '../trainerProfile.js';
 import { pbaLeaders as leaders } from '../data/pba-leaders.js';
 import battles from '../data/pue-battle-rosters.json' with { type: 'json' };
 import release from '../data/pue-release.json' with { type: 'json' };
@@ -14,35 +15,27 @@ import TypeBadge from '../TypeBadge.jsx';
 import { Shield, Sparkles, Info, Trophy, Search } from 'lucide-react';
 import '../catalogues.css';
 
-const pueTrainerSprites = { brock: 'brock.png', misty: 'misty.png', lt_surge: 'lt_surge.png', erika: 'erika.png', koga: 'koga.png', sabrina: 'sabrina.png', blaine: 'blaine.png', giovanni: 'giovanni.png' };
-function SpriteSheet({ file, alt, className = '' }) {
-  return <span className={'pue-sprite-sheet ' + className} role="img" aria-label={alt}
-    style={{ '--npc-sheet': 'url("' + BASE + 'trainers/pue/' + file + '")' }} />;
-}
-
-function TrainerPortrait({ portrait, sprite, name }) {
+function TrainerPortrait({ portrait, name }) {
   const [failedPortrait, setFailedPortrait] = useState(null);
-  const showPortrait = Boolean(portrait && portrait !== failedPortrait);
-  const style = showPortrait ? 'battle-versus-portrait' : sprite ? 'trainer-portrait-pue' : '';
+  if (!portrait || portrait === failedPortrait) return null;
+
   return (
-    <div className={`trainer-portrait ${style}`}>
-      {showPortrait ? (
-        <img
-          src={BASE + 'trainers/pue/versus/' + portrait}
-          alt={`Retrato de confronto de ${name}`}
-          loading="lazy"
-          onError={() => setFailedPortrait(portrait)}
-        />
-      ) : sprite ? <SpriteSheet file={sprite} alt={name} /> : null}
+    <div className="trainer-portrait battle-versus-portrait">
+      <img
+        src={characterPortraitPath(portrait)}
+        alt={'Retrato de confronto de ' + name}
+        loading="lazy"
+        onError={() => setFailedPortrait(portrait)}
+      />
     </div>
   );
 }
 
-function BattlePoster({ name, label, area, level, portrait, sprite, accent, details, children }) {
+function BattlePoster({ name, label, area, level, portrait, accent, details, children }) {
   return (
     <div className="battle-poster" style={{ '--poster-accent': accent }}>
       <div className="trainer-overview">
-        {(portrait || sprite) && <TrainerPortrait portrait={portrait} sprite={sprite} name={name} />}
+        {portrait && <TrainerPortrait portrait={portrait} name={name} />}
         <div className="battle-poster-info">
           {label && <span className="eyebrow">{label}</span>}
           <h3>{name}</h3>
@@ -63,9 +56,6 @@ function TrainerCard({ trainer, onPokemon, storyMode }) {
   const storyTeam = storyMode && source?.storyParty;
   const team = (storyTeam || source?.party)?.map(({ id, level }) => [id, level]) ?? trainer.team;
   const shownName = storyTeam ? source.storyName : trainer.name;
-  const sprite = storyTeam
-    ? source.storySprite ?? trainer.pueStorySprite ?? pueTrainerSprites[trainer.id]
-    : pueTrainerSprites[trainer.id];
   const portrait = storyTeam ? source.storyPortrait || trainer.pueStoryPortrait : trainer.portrait;
   const shownStory = storyTeam && trainer.id === 'giovanni'
     ? 'Blue reabre o ginásio após a Silph Co. e entrega a Insígnia da Terra ao final do desafio.'
@@ -83,7 +73,6 @@ function TrainerCard({ trainer, onPokemon, storyMode }) {
         area={trainer.city}
         level={levelLabel}
         portrait={portrait}
-        sprite={sprite}
         accent={typeColors[trainer.type]}
         details={<TypeBadge type={trainer.type} />}
       >
@@ -162,7 +151,6 @@ function BattleCard({ record, onPokemon }) {
         area={record.area || (record.faction ? enemyLocations(record.id) : undefined)}
         level={party.length > 0 ? record.levelRange ?? levelLabel : undefined}
         portrait={portrait}
-        sprite={record.sprite}
         accent={factionAccent[record.faction]}
       >
         {record.scaling && <label>
@@ -178,12 +166,9 @@ function BattleCard({ record, onPokemon }) {
           </select>
         </label>}
         {record.participants && (
-          <div className="battle-participants" aria-label="Participantes do confronto">
-            {record.participants.map(({ name, sprite }) => <figure key={name}>
-              <SpriteSheet file={sprite} alt={name} />
-              <figcaption>{name}</figcaption>
-            </figure>)}
-          </div>
+          <ul className="battle-participants" aria-label="Participantes do confronto">
+            {record.participants.map(({ name }) => <li key={name}>{name}</li>)}
+          </ul>
         )}
         {record.teams && (
           <label className="battle-starter">

@@ -106,7 +106,7 @@ test('exibe tela de boas-vindas com personalização seguida de explicação ape
   await expect(onboarding.locator('.trainer-preview')).toContainText('Olá, Marina!');
   await expect(onboarding.locator('.trainer-preview img')).toHaveAttribute(
     'src',
-    '/trainers/leaf.png',
+    '/trainers/pue/versus/green_battle.png',
   );
 
   // Avança para o Passo 2: Tela de explicação do que se pode fazer no guia
@@ -139,7 +139,7 @@ test('exibe tela de boas-vindas com personalização seguida de explicação ape
   await expect(page.locator('.profile-text')).toContainText('Olá, Marina!');
   await expect(page.locator('.trainer-profile-button img')).toHaveAttribute(
     'src',
-    '/trainers/leaf.png',
+    '/trainers/pue/versus/green_battle.png',
   );
   await expect(page.locator('.sidebar-footer')).toContainText('Filipe Goulart');
   await expect(page.locator('.main-footer')).toContainText('Filipe Goulart');

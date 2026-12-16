@@ -529,11 +529,6 @@
   image-rendering: auto;
 }
 
-.battle-poster .trainer-portrait-pue > .pue-sprite-sheet {
-  width: clamp(82px, 14vw, 132px);
-  height: clamp(82px, 14vw, 132px);
-}
-
 .battle-poster .battle-poster-info {
   width: 57%;
   min-height: inherit;

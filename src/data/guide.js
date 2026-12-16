@@ -201,7 +201,7 @@ export const chapters = [
     pokemon: 1,
     trainer: 'oak',
     battleTrainerId: 'lab_story',
-    stepArt: { 3: [{ name: 'Professor Oak', sprite: 'oak_10.png' }] },
+    stepArt: { 3: [{ name: 'Professor Oak', portrait: 'oak.png' }] },
     steps: [
       'Na abertura, observe a luz verde sobre Pallet e a visão de um garoto de boné vermelho saindo da cidade. A luz desaparece na direção da floresta antiga.',
       'Converse com o rival recém-chegado de Hoenn. Ele conta que os dois receberão seu primeiro Pokémon no laboratório na manhã seguinte.',
@@ -219,8 +219,7 @@ export const chapters = [
     pokemon: 25,
     trainer: 'oak',
     stepArt: {
-      2: [{ name: 'Professor Oak', sprite: 'oak_10.png' }],
-      4: [{ name: 'Daisy', sprite: 'daisy_10.png' }],
+      2: [{ name: 'Professor Oak', portrait: 'oak.png' }],
       6: [{ id: 'pue_rival_route22' }],
     },
     steps: [
@@ -241,11 +240,6 @@ export const chapters = [
     pokemon: 280,
     trainer: 'battles/NPC_058_School_Kid_F',
     trainerName: 'Bia',
-    trainerSheet: true,
-    stepArt: { 1: [
-      { name: 'Juiz Nilo', sprite: 'battles/NPC_013_Bug_Catcher.png' },
-      { name: 'Otto', sprite: 'battles/NPC_084_Poke_Maniac.png' },
-    ] },
     steps: [
       'Vá à Pousada no Bosque Oeste. Bia perdeu a lata de biscoitos, o Juiz Nilo perdeu o apito e Otto perdeu o boné.',
       'Encontre os três objetos em sequência e siga os brilhos rosa. O último objeto, na Roda dos Cogumelos, leva você à Clareira dos Risos.',
@@ -278,11 +272,6 @@ export const chapters = [
     pokemon: 447,
     trainer: 'battles/NPC_023_Youngster',
     trainerName: 'Vado',
-    trainerSheet: true,
-    stepArt: { 2: [
-      { name: 'Tuca', sprite: 'battles/NPC_057_School_Kid_M.png' },
-      { name: 'Biel', sprite: 'battles/NPC_024_Youngster.png' },
-    ] },
     steps: [
       'Na Rota 3 Sul, passe pelo Prado da Lua e procure a fresta atrás do rochedo. Dona Zuza e Chefe Ramiro dão pistas sobre a grota.',
       'Aceite ajudar Riolu. Vado, Tuca e Biel mandam Mankey, Spearow e Ekans ao mesmo tempo. Vença o trio.',
@@ -298,7 +287,6 @@ export const chapters = [
     pokemon: 35,
     trainer: 'battles/proton_10',
     battleTrainerId: 'rocket_proton',
-    trainerSheet: true,
     stepArt: { 2: [{ id: 'rocket_1', name: 'Recruta da Equipe Rocket' }] },
     steps: [
       'Entre em Mt. Moon e acompanhe a movimentação ligada à escavação. Uma fala menciona compradores interessados nos Pokémon cor-de-rosa.',
@@ -318,8 +306,7 @@ export const chapters = [
     gymLeaderId: 'misty',
     stepArt: {
       1: [{ id: 'pue_rival_cerulean' }],
-      2: [{ name: 'Bill', sprite: 'bill_10.png' }],
-      5: [{ id: 'rocket_pocket_boss', sprite: 'battles/proton_10.png' }],
+      5: [{ id: 'rocket_pocket_boss' }],
     },
     steps: [
       'Enfrente Kai perto da ponte em Cerulean. Depois do duelo, siga em direção ao cabo.',
@@ -340,7 +327,6 @@ export const chapters = [
     trainer: "lia",
     gymLeaderId: 'lt_surge',
     trainerName: "Lia",
-    trainerSheet: true,
     scenePortrait: { file: 'pue_v1_surge_10.png', name: 'Lt. Surge', location: 'Farol de Vermilion' },
     stepArt: { 2: [{ id: 'pue_rival_vermilion' }] },
     steps: [
@@ -360,8 +346,6 @@ export const chapters = [
     trainer: "erika",
     gymLeaderId: 'erika',
     trainerName: "Erika",
-    trainerSheet: true,
-    stepArt: { 1: [{ name: 'Sr. Fuji', sprite: 'fuji_10.png' }] },
     steps: [
       "Em Lavender, procure Fuji na Casa dos Voluntários e mostre as etiquetas do navio. Examine a lamparina do memorial na Torre Pokémon para ver o eco. Volte a Fuji para receber a Poké Flauta.",
       "Com a flauta, vá ao ginásio de Celadon e encontre Erika na entrada. Siga a pista dela até a porta de serviço nos fundos do Cassino.",
@@ -379,7 +363,6 @@ export const chapters = [
     trainer: "janine",
     gymLeaderId: 'koga',
     trainerName: "Janine",
-    trainerSheet: true,
     steps: [
       "Na Rota 12, use a flauta para despertar Snorlax e liberar a passagem. Continue até Fuchsia.",
       "Com a Insígnia Arco-íris de Erika, vá ao escritório da Zona Safari e fale com Koga e Janine. Examine o livro azul para receber a folha com instruções sobre o transmissor.",
@@ -397,7 +380,6 @@ export const chapters = [
     trainer: "looker",
     gymLeaderId: 'blaine',
     trainerName: "Looker",
-    trainerSheet: true,
     steps: [
       "Leve a folha de instruções ao laboratório de Cinnabar. Encontre Nádia e vença o técnico da Equipe Magma.",
       "Interaja com os Receptores de teste do laboratório para fazer o ensaio com Nádia. Escolha o intervalo de silêncio para receber o Calibrador Portátil.",
@@ -415,8 +397,7 @@ export const chapters = [
     trainer: "battles/giovanni_10",
     trainerName: "Giovanni",
     battleTrainerId: 'pue_giovanni_silph',
-    trainerSheet: true,
-    stepArt: { 2: [{ name: 'Ariana', sprite: 'ariana_10.png' }] },
+    stepArt: { 2: [{ name: 'Ariana', portrait: 'ariana.png' }] },
     steps: [
       "Com Saffron aberta, vá à recepção da Silph Co. Apresente o Catálogo do Leilão e aceite o convite para o andar executivo.",
       "Use o elevador para subir ao 11º andar. Acompanhe Ariana demonstrar o transmissor diante dos compradores da Galáctica, da Aqua e da Magma.",
@@ -432,8 +413,8 @@ export const chapters = [
     tag: "Articuno, Zapdos e Moltres",
     pokemon: 144,
     trainer: "sabrina_10",
+    portrait: "pue_v1_sabrina_10_luta.png",
     trainerName: "Sabrina",
-    trainerSheet: true,
     steps: [
       "Encontre Blue, Sabrina e o rival no terraço. A equipe recebe cura no patamar e Blue pode curá-la de novo se precisar.",
       "Interaja com o ponto indicado para enfrentar as aves em ordem: Articuno, Zapdos e Moltres.",
@@ -451,7 +432,6 @@ export const chapters = [
     trainer: "sabrina",
     gymLeaderId: 'sabrina',
     trainerName: "Sabrina",
-    trainerSheet: true,
     steps: [
       "Conclua a cena da apreensão na recepção para liberar Sabrina no ginásio de Saffron.",
       "Desafie Sabrina. Ela usa Xatu 44, Mr. Mime 45, Slowking 46, Espeon 47 e Alakazam 48.",
@@ -462,7 +442,7 @@ export const chapters = [
   {
     id: 13, title: 'Blue e a última insígnia', tag: 'Viridian',
     area: 'Cidade de Viridian · Ginásio', trainer: 'blue_10',
-    gymLeaderId: 'giovanni', trainerName: 'Blue', trainerSheet: true, pokemon: 207,
+    gymLeaderId: 'giovanni', trainerName: 'Blue', pokemon: 207,
     steps: [
       'Volte a Viridian depois da batalha com Sabrina. Passe pela entrada do ginásio e leve a pasta para Blue.',
       'Examine a foto e o desenho na mesa. Use o terminal para conferir os recibos com Bill e receber o recado de Oak.',
@@ -529,7 +509,7 @@ export const chapters = [
   {
     id: 18, title: 'A travessia no cais de New Bark', tag: 'Resgate',
     area: 'Rotas 22 e 26 · New Bark Town · Barca de Dário',
-    trainer: 'dario', trainerSheet: true, trainerName: 'Dário', pokemon: 131,
+    trainer: 'dario', trainerName: 'Dário', pokemon: 131,
     steps: [
       'Siga para oeste pelas Rotas 22 e 26. Em New Bark Town, procure o poste da maré no cais e encontre Looker e Dário.',
       'Use o calibrador para alinhar as marcas, ajude Dário com o cabo e atravesse a prancha.',
@@ -540,7 +520,7 @@ export const chapters = [
   {
     id: 19, title: 'As fichas de custódia e os créditos', tag: 'Epílogo',
     area: 'Centro Pokémon de New Bark Town · Laboratório · Cais',
-    trainer: 'dario', trainerSheet: true, trainerName: 'Dário', pokemon: 54,
+    trainer: 'dario', trainerName: 'Dário', pokemon: 54,
     steps: [
       'No Centro Pokémon, leia as quatro fichas de custódia, uma para cada Pokémon resgatado.',
       'Acompanhe a cena de entrega da Pokédex de Red no laboratório.',

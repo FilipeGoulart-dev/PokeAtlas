@@ -61,8 +61,8 @@ export default defineConfig(({ command, isPreview }) => ({
           '**/*.{js,css,html,svg,woff2,ttf}',
           'sprites/*.png',
           'items/*.png',
-          'trainers/*.png',
-          'trainers/pue/*.png',
+          'trainers/pue/versus/blue.png',
+          'trainers/pue/versus/oak.png',
           'icons/*.png',
           'art/kanto-map.webp',
         ],
@@ -72,6 +72,16 @@ export default defineConfig(({ command, isPreview }) => ({
         // previews têm HTML próprio e não podem receber o index da produção.
         navigateFallbackDenylist: [/^\/PokeAtlas\/preview(?:\/|$|\?)/],
         runtimeCaching: [
+          {
+            urlPattern: ({ url }) =>
+              url.origin === self.location.origin &&
+              /^\/PokeAtlas\/trainers\/pue\/versus\//.test(url.pathname),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'pokeatlas-character-portraits',
+              expiration: { maxEntries: 100 },
+            },
+          },
           {
             // GIFs animados e artes grandes da produção: cache sob demanda.
             // A mesma URL relativa pode mudar entre builds de uma PR.

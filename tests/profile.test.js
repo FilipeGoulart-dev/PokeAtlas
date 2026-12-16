@@ -12,9 +12,9 @@ import {
   markOnboardingCompleted,
 } from '../src/trainerProfile.js';
 
-test('trainer avatars use local classic sprites and PUE portraits', () => {
-  assert.equal(trainerAvatars.filter((avatar) => !avatar.portrait).length, 17);
-  assert.equal(trainerAvatars.filter((avatar) => avatar.portrait).length, 19);
+test('trainer avatars use only local portraits and keep classic selection IDs', () => {
+  assert.equal(trainerAvatars.filter(({ id }) => !id.startsWith('pue_')).length, 17);
+  assert.equal(trainerAvatars.filter(({ id }) => id.startsWith('pue_')).length, 19);
   assert.equal(resolveTrainerProfile('Kai', 'pue_kai_historia').avatar.portrait, 'pue_v1_kai.png');
   assert.equal(resolveTrainerProfile('Lia', 'pue_lia_historia').avatar.portrait, 'pue_v1_lia.png');
   assert.equal(new Set(trainerAvatars.map((a) => a.id)).size, trainerAvatars.length);
@@ -22,13 +22,10 @@ test('trainer avatars use local classic sprites and PUE portraits', () => {
   assert.ok(trainerAvatars.some((a) => a.name === 'Leaf'));
   for (const avatar of trainerAvatars) {
     const path = trainerAvatarPath(avatar);
-    assert.match(path, /^\/trainers\/(?:pue\/versus\/)?[a-z0-9_]+\.png$/);
+    assert.match(path, /^\/trainers\/pue\/versus\/[a-z0-9_]+\.png$/);
     const image = readFileSync(new URL(`../public${path}`, import.meta.url));
     assert.equal(image.subarray(1, 4).toString(), 'PNG');
-    if (!avatar.portrait) {
-      assert.equal(image.readUInt32BE(16), 64);
-      assert.equal(image.readUInt32BE(20), 64);
-    }
+    assert.ok(image.readUInt32BE(16) > 96);
   }
 });
 
@@ -49,7 +46,7 @@ test('invalid stored names and avatar IDs fall back to safe defaults', () => {
     assert.equal(resolveTrainerProfile('João', value).avatar.id, 'rival_early');
   assert.deepEqual(resolveTrainerProfile('  Filipe  ', 'leaf'), {
     name: 'Filipe',
-    avatar: { id: 'leaf', name: 'Leaf' },
+    avatar: { id: 'leaf', name: 'Leaf', portrait: 'green_battle.png' },
   });
 });
 
