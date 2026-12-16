@@ -2461,6 +2461,72 @@
       "sprite": "battles/npc_cooltrainer_m.png"
     },
     {
+      "id": "pue_vg_cora",
+      "area": "Ginásio de Viridian · arena de Blue",
+      "faction": "story_adversary",
+      "name": "Cora",
+      "party": [
+        {
+          "species": "Sandslash",
+          "level": 45,
+          "moves": [
+            "slash",
+            "dig",
+            "rock_slide",
+            "sand_attack"
+          ],
+          "id": 28,
+          "sprite": "28.png"
+        },
+        {
+          "species": "Marowak",
+          "level": 46,
+          "moves": [
+            "bonemerang",
+            "fire_punch",
+            "rock_slide",
+            "headbutt"
+          ],
+          "id": 105,
+          "sprite": "105.png"
+        }
+      ],
+      "sprite": "battles/NPC_035_Cowgirl.png"
+    },
+    {
+      "id": "pue_vg_bento",
+      "area": "Ginásio de Viridian · arena de Blue",
+      "faction": "story_adversary",
+      "name": "Bento",
+      "party": [
+        {
+          "species": "Dugtrio",
+          "level": 45,
+          "moves": [
+            "slash",
+            "dig",
+            "rock_slide",
+            "sucker_punch"
+          ],
+          "id": 51,
+          "sprite": "51.png"
+        },
+        {
+          "species": "Golem",
+          "level": 46,
+          "moves": [
+            "rock_slide",
+            "earthquake",
+            "rollout",
+            "body_slam"
+          ],
+          "id": 76,
+          "sprite": "76.png"
+        }
+      ],
+      "sprite": "battles/NPC_081_Ruin_Maniac.png"
+    },
+    {
       "id": "pue_grota_riolu",
       "name": "Vado, Tuca e Biel",
       "faction": "story_adversary",
@@ -4767,7 +4833,7 @@
                 "level": 55,
                 "moves": [],
                 "id": 108,
-                "sprite": null
+                "sprite": "108.png"
               },
               {
                 "species": "Tauros",
@@ -5242,7 +5308,7 @@
             "level": 61,
             "moves": [],
             "id": 115,
-            "sprite": null
+            "sprite": "115.png"
           },
           {
             "species": "Machamp",

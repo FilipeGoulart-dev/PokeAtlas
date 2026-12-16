@@ -1,11 +1,12 @@
 import { dexCount } from '../pokedex.js';
-import wikiLocations from '../data/pba-locations.js';
+import encounters from '../data/pba-locations.js';
 import release from '../data/pue-release.json' with { type: 'json' };
 import Modal from './Modal.jsx';
 import Pokeball from './Pokeball.jsx';
 import { Shield, ExternalLink } from 'lucide-react';
 
 export default function AboutModal({ onClose }) {
+  const { source, coverage } = encounters;
   return (
     <Modal onClose={onClose} label="Sobre o PokéAtlas" className="about-modal">
       <span className="brand-mark">
@@ -35,21 +36,21 @@ export default function AboutModal({ onClose }) {
         <Shield size={21} />
         <p>
           <strong>Cada informação tem sua fonte.</strong>
-          <br />O mapa, os encontros da Pokédex e os catálogos usam os arquivos de {release.title}
-          {' '}{release.version}. A Pokédex nacional também inclui espécies de referência. A ausência
+          <br />O mapa detalhado e as equipes usam a extração do PUE {release.version}.
+          Os pedidos, as montarias e os dados de consulta também usam o Guia do Jogador do
+          PUE {release.guideVersion}. A Pokédex nacional inclui espécies de referência. A ausência
           de encontro selvagem não exclui obtenção por presente, evolução ou evento.
         </p>
       </div>
       <h3>Fontes e créditos</h3>
       <ul className="sources-list">
         <li>
-          <strong>{wikiLocations.source.name} · tabelas de encontros extraídas do jogo</strong>
+          <strong>{source.name} · tabelas de encontros extraídas do jogo</strong>
           <span>
-            Dados do arquivo {wikiLocations.source.fileName}:{' '}
-            {wikiLocations.coverage.includedSpecies} espécies, incluindo as 151 de Kanto, e{' '}
-            {wikiLocations.coverage.includedRecords.toLocaleString('pt-BR')} registros de aparição.
-            O arquivo é lido localmente, sem consultas à rede. Nomes, níveis, chances e horários são
-            registrados nas tabelas do jogo.
+            O arquivo {source.fileName} reúne {coverage.encounterRecords.toLocaleString('pt-BR')}
+            {' '}registros de encontro de {coverage.speciesWithEncounters.toLocaleString('pt-BR')}
+            {' '}espécies em {coverage.encounterTables.toLocaleString('pt-BR')} tabelas.
+            Os dados de local, nível, peso e horário são consultados localmente.
           </span>
         </li>
         <li>

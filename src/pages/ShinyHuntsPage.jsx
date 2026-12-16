@@ -7,7 +7,7 @@ import { shinyChance, attemptsForChance } from '../shinyHunts.js';
 export default function ShinyHuntsPage() {
   const [hunts, setHunts] = useSaved('pokeatlas-shiny-hunts', []);
   const [name, setName] = useState('');
-  const [denominator, setDenominator] = useState('8192');
+  const [denominator, setDenominator] = useState('4096');
   const [custom, setCustom] = useState('4096');
   const rate = Number(denominator === 'custom' ? custom : denominator);
   const valid = Number.isFinite(rate) && rate >= 1 && rate <= 1000000000;
@@ -56,7 +56,7 @@ export default function ShinyHuntsPage() {
             onChange={(e) => setDenominator(e.target.value)}
           >
             <option value="8192">1 em 8.192 · chance base (gerações II–V)</option>
-            <option value="4096">1 em 4.096 · chance base (geração VI em diante)</option>
+            <option value="4096">1 em 4.096 · PUE e chance base da geração VI em diante</option>
             <option value="custom">Informar chance personalizada</option>
           </select>
         </label>
@@ -79,6 +79,11 @@ export default function ShinyHuntsPage() {
           Iniciar caça
         </button>
       </form>
+      <p className="info-note">
+        No PUE, cada Pokémon selvagem sorteia seu Shiny separadamente, inclusive em hordas.
+        Cada bola de inicial sorteia uma única vez ao ser aberta pela primeira vez, também com
+        chance de 1 em 4.096.
+      </p>
       <p className="fine-print">
         As chances base não incluem métodos, Shiny Charm, bloqueios ou regras especiais. A
         probabilidade acumulada pressupõe tentativas independentes e chance constante; informe uma

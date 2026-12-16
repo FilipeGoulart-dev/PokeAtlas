@@ -33,6 +33,7 @@ import { pokemonById } from './pokedex.js';
 import gameCatalogues from './data/pba-game-catalogues.json' with { type: 'json' };
 import pueShops from './data/pue-shops.json' with { type: 'json' };
 import release from './data/pue-release.json' with { type: 'json' };
+import guideReference from './data/pue-guide-reference.json' with { type: 'json' };
 import { pueMoveCost } from './pueBattle.js';
 import pueMoveDescriptionsPt from './data/pue-move-descriptions-ptbr.json' with { type: 'json' };
 import gameMoveDescriptionsPt1 from './data/pba-game-move-descriptions-ptbr-1.json' with { type: 'json' };
@@ -85,6 +86,7 @@ const guideItemDescriptionsPt = new Map(itemsGuide.entries
 const gameMoveDescriptionPt = (move) => pueMoveDescriptionsPt[move.id] || manualMoveDescriptionsPt[move.id]
   || guideMoveDescriptionsPt.get(normalizeGuideText(move.name)) || '';
 const gameItemDescriptionPt = (item, taught) => {
+  if (item.guideDescriptionPt) return item.guideDescriptionPt;
   if (item.effect?.teach) {
     const moveName = taught
       ? gameMoveNames.get(normalizeGuideText(taught.name)) || taught.name
@@ -104,14 +106,15 @@ const gameMoves = gameCatalogues.moves.map((move) => ({
   category: { physical: 'Físico', special: 'Especial', status: 'Status' }[move.category] || 'Status',
   accuracy: move.accuracy ?? -1,
   ...pueMoveCost(move),
-  tm: null,
+  tm: guideReference.machines[move.id] ?? null,
   gameSource: true,
 }));
 const gameItems = gameCatalogues.items.map((item) => {
   const taught = item.effect?.teach ? moveByGameId.get(item.effect.teach) : null;
   return {
     ...item,
-    portugueseName: gameItemNames.get(normalizeGuideText(item.name)) || '',
+    portugueseName: item.guideNamePt || gameItemNames.get(normalizeGuideText(item.name)) || '',
+    obtain: item.guideObtain?.join(' · '),
     description: item.description || '',
     descriptionPt: gameItemDescriptionPt(item, taught),
     move: taught ? {
@@ -305,9 +308,10 @@ export function MovesPage() {
         <div className="move-card-type"><span className="move-category"><CategoryIcon size={12} />{move.category}</span><TypeBadge type={move.type} /></div>
         <h2>{move.name}</h2><span className="reference-portuguese-name">{portugueseGuideText(move.portugueseName) || 'Tradução não cadastrada'}</span>
         <p className="reference-description">{portugueseGuideText(move.descriptionPt || move.description) || 'Descrição não informada no arquivo.'}</p>
-        <div className="move-game-mechanics"><span>Execução: {moveKindNames[move.kind] || 'não informada'}</span>{move.range != null && <span>Alcance: {move.range} m</span>}{move.windup != null && <span>Preparação: {move.windup} s</span>}</div>
+        <div className="move-game-mechanics"><span>Execução: {moveKindNames[move.kind] || 'não informada'}</span>{move.tm && <span>{move.tm}</span>}{move.range != null && <span>Alcance: {move.range} m</span>}{move.windup != null && <span>Preparação: {move.windup} s</span>}</div>
         <dl className="move-attributes"><div><dt>Poder</dt><dd>{move.power === 0 ? '—' : move.power}</dd></div><div><dt>Precisão</dt><dd>{move.accuracy === -1 ? '—' : `${move.accuracy}%`}</dd></div><div><dt>PP base</dt><dd>{move.pp.toLocaleString('pt-BR')}</dd></div><div><dt>Fôlego</dt><dd>{move.stamina}</dd></div></dl>
       </article>;})}</div></section>)}<LoadMore count={limit} total={results.length} onClick={() => setLimit((n) => n + 24)} /></> : <Empty onClear={reset} />}
+    <p className="fine-print">Descrições e TMs atualizados com o Guia do Jogador · PUE {release.guideVersion}.</p>
     <GameSourceNote /></section>;
 }
 const initialItemFilters = { query: '', category: 'all', sort: 'name' };
@@ -376,11 +380,17 @@ function ItemCard({ item, gameSource = false }) {
         <strong><span aria-hidden="true">₽</span> {new Intl.NumberFormat('pt-BR').format(item.price)}</strong>
       </div>
       <details className="item-obtain">
-        <summary><ShoppingBag size={13} />{gameSource ? 'Efeito e lojas do PUE ' + release.version : 'Como obter'}</summary>
+        <summary><ShoppingBag size={13} />{gameSource ? 'Efeito e como obter' : 'Como obter'}</summary>
         <p>{gameSource
           ? gameEffectText(item)
           : portugueseGuideText(item.obtain) || 'Obtenção não informada no guia.'}</p>
-        {gameSource && pueShops[item.id]?.length > 0 && (
+        {gameSource && item.guideObtain?.length > 0 && (
+          <>
+            <ul>{item.guideObtain.map((place) => <li key={place}>{place}</li>)}</ul>
+            <p className="fine-print">Guia do Jogador · PUE {release.guideVersion}</p>
+          </>
+        )}
+        {gameSource && !item.guideObtain?.length && pueShops[item.id]?.length > 0 && (
           <ul>{pueShops[item.id].map((place) => <li key={place}>{shopLabel(place)}</li>)}</ul>
         )}
       </details>

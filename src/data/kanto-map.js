@@ -112,7 +112,7 @@ export const mapNodes = [
     kind: 'forest',
     x: 935,
     y: 668,
-    desc: 'Explore os registros das áreas Norte, Leste, Oeste e Centro da Zona Safari.',
+    desc: 'Explore os registros dos quatro setores e do Vale da Grande Travessia.',
   },
   {
     id: 'tower',

@@ -201,6 +201,7 @@ export const chapters = [
     pokemon: 1,
     trainer: 'oak',
     battleTrainerId: 'lab_story',
+    stepArt: { 3: [{ name: 'Professor Oak', sprite: 'oak_10.png' }] },
     steps: [
       'Na abertura, observe a luz verde sobre Pallet e a visão de um garoto de boné vermelho saindo da cidade. A luz desaparece na direção da floresta antiga.',
       'Converse com o rival recém-chegado de Hoenn. Ele conta que os dois receberão seu primeiro Pokémon no laboratório na manhã seguinte.',
@@ -217,7 +218,11 @@ export const chapters = [
     tag: 'Pokédex e mapa',
     pokemon: 25,
     trainer: 'oak',
-    stepArt: { 6: [{ id: 'pue_rival_route22' }] },
+    stepArt: {
+      2: [{ name: 'Professor Oak', sprite: 'oak_10.png' }],
+      4: [{ name: 'Daisy', sprite: 'daisy_10.png' }],
+      6: [{ id: 'pue_rival_route22' }],
+    },
     steps: [
       'Atravesse a Rota 1 e retire a encomenda de Oak no Poké Mart de Viridian. Volte ao laboratório em Pallet.',
       'No laboratório, entregue a encomenda. Oak chama você e o rival para receber a Pokédex e ferramentas para capturar Pokémon selvagens.',
@@ -313,6 +318,7 @@ export const chapters = [
     gymLeaderId: 'misty',
     stepArt: {
       1: [{ id: 'pue_rival_cerulean' }],
+      2: [{ name: 'Bill', sprite: 'bill_10.png' }],
       5: [{ id: 'rocket_pocket_boss', sprite: 'battles/proton_10.png' }],
     },
     steps: [
@@ -355,6 +361,7 @@ export const chapters = [
     gymLeaderId: 'erika',
     trainerName: "Erika",
     trainerSheet: true,
+    stepArt: { 1: [{ name: 'Sr. Fuji', sprite: 'fuji_10.png' }] },
     steps: [
       "Em Lavender, procure Fuji na Casa dos Voluntários e mostre as etiquetas do navio. Examine a lamparina do memorial na Torre Pokémon para ver o eco. Volte a Fuji para receber a Poké Flauta.",
       "Com a flauta, vá ao ginásio de Celadon e encontre Erika na entrada. Siga a pista dela até a porta de serviço nos fundos do Cassino.",

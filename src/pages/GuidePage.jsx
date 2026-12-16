@@ -12,6 +12,8 @@ import battles from '../data/pue-battle-rosters.json' with { type: 'json' };
 import versusPortraits from '../data/pue-versus-portraits.json' with { type: 'json' };
 import { pad } from '../lib';
 import Pokeball from '../components/Pokeball.jsx';
+import SectionTabs from '../components/SectionTabs.jsx';
+import { ExplorationTopics, ProgressionTopics, ReleaseHighlights, SecretsTopics } from './PueJourneyTopics.jsx';
 import {
   BookOpen,
   ChevronRight,
@@ -87,6 +89,8 @@ function ExplorationGuide() {
       <summary>Exploração e pedidos · {exploration.requests.length} pedidos</summary>
       <h3>Montarias, mergulho e piquenique</h3>
       <p>Desbloqueie o mergulho com a Insígnia do Pântano e após o evento do Gyarados do cabo. Use uma montaria compatível em um ponto de mergulho de Cerulean.</p>
+      <p>Starmie é uma montaria aquática de 7 m/s liberada pela Insígnia de Fuchsia.
+        O voo exige a Insígnia de Cinnabar e funciona no mapa aberto.</p>
       <p>Pokémon que mergulham: {exploration.diving.join(', ')}.</p>
       <p>A Rota 26 e New Bark Town abrem com {exploration.westernBadges} insígnias.
         Nessas áreas, o nível selvagem vai de até três níveis abaixo do Pokémon mais forte
@@ -95,8 +99,15 @@ function ExplorationGuide() {
       <p>O piquenique permite preparar {exploration.mealsPerDay} refeições por dia.</p>
       <details>
         <summary>Ver montarias cadastradas</summary>
-        <ul>{exploration.mounts.map(({ name, type }) => <li key={name}>{name} · {type}</li>)}</ul>
+        <ul>{exploration.mounts.map(({ name, type, speed }) => (
+          <li key={name}>{name} · {type}{speed != null && ' · ' + speed.toLocaleString('pt-BR') + ' m/s'}</li>
+        ))}</ul>
       </details>
+      <h3>Áreas ampliadas na versão {release.guideVersion}</h3>
+      <ul>{Object.entries(exploration.expansions).map(([area, note]) => <li key={area}>{note}</li>)}</ul>
+      <h3>Safári de Fuchsia</h3>
+      <p>A entrada custa ₽500 e dá direito a 30 Safari Balls e 500 passos. O Vale da Grande
+        Travessia compartilha o limite da sessão. Não há combate de golpes no Safári.</p>
       <h3>Pedidos por local</h3>
       {[...locations].map(([area, rows]) => (
         <details key={area}>
@@ -117,7 +128,7 @@ function ExplorationGuide() {
   );
 }
 
-export default function GuidePage({
+function Campaign({
   progress,
   setProgress,
   chapter,
@@ -140,25 +151,7 @@ export default function GuidePage({
   const toggle = (id) =>
     setProgress((old) => (old.includes(id) ? old.filter((x) => x !== id) : [...old, id]));
   return (
-    <section>
-      <div className="page-title">
-        <div>
-          <div className="eyebrow">GUIA DA JORNADA</div>
-          <h1>Jornada por Kanto.</h1>
-          <p>
-            Um passo a passo da nova história de Pokémon Ultimate Evolved, adaptado das cenas do
-            jogo.
-          </p>
-        </div>
-        <span className="reference-chip">
-          <BookOpen size={14} /> Nova história · PUE
-        </span>
-      </div>
-      <p className="info-note">
-        Roteiro da História PUE {release.version}, da Vila Pallet até a Liga e o epílogo de
-        New Bark Town. As últimas etapas incluem revelações da história.
-      </p>
-      <ExplorationGuide />
+    <>
       <div className="guide-intro">
         <div>
           <span className="round-icon">
@@ -290,6 +283,54 @@ export default function GuidePage({
           </div>
         </article>
       </div>
+    </>
+  );
+}
+
+const journeyTabs = [
+  { id: 'campaign', label: 'Campanha' },
+  { id: 'exploration', label: 'Exploração' },
+  { id: 'progression', label: 'Progressão' },
+  { id: 'secrets', label: 'Segredos' },
+];
+
+export default function GuidePage(props) {
+  const [tab, setTab] = useState('campaign');
+
+  return (
+    <section>
+      <div className="page-title">
+        <div>
+          <div className="eyebrow">GUIA DA JORNADA</div>
+          <h1>Jornada por Kanto.</h1>
+          <p>Acompanhe a campanha, consulte os pedidos e planeje a evolução do seu time.</p>
+        </div>
+        <span className="reference-chip"><BookOpen size={14} /> Guia do Jogador · PUE {release.guideVersion}</span>
+      </div>
+      <SectionTabs label="Guia da Jornada" tabs={journeyTabs} value={tab} onChange={setTab}>
+        {tab === 'campaign' && (
+          <>
+            <p className="info-note">
+              Roteiro da Vila Pallet até a Liga e o epílogo de New Bark Town.
+              As últimas etapas revelam detalhes da história.
+            </p>
+            <ReleaseHighlights
+              onExploration={() => setTab('exploration')}
+              onProgression={() => setTab('progression')}
+            />
+            <Campaign {...props} />
+          </>
+        )}
+        {tab === 'exploration' && (
+          <>
+            <h2>Atividades e pedidos de Kanto</h2>
+            <ExplorationGuide />
+            <ExplorationTopics />
+          </>
+        )}
+        {tab === 'progression' && <ProgressionTopics />}
+        {tab === 'secrets' && <SecretsTopics onPokemon={props.onPokemon} />}
+      </SectionTabs>
     </section>
   );
 }

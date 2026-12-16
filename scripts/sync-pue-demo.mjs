@@ -1,8 +1,10 @@
-// Usage: node scripts/sync-pue-demo.mjs "<Godot project directory>" YYYY-MM-DD
+// Usage: node scripts/sync-pue-demo.mjs "<Godot project directory>" YYYY-MM-DD [--encounters-only]
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const [root, extractedAt] = process.argv.slice(2);
+const [root, extractedAt, mode] = process.argv.slice(2);
+const encountersOnly = mode === '--encounters-only';
+if (mode && !encountersOnly) throw new Error('Opção desconhecida: ' + mode);
 if (!root || !/^\d{4}-\d{2}-\d{2}$/.test(extractedAt || '')) {
   process.exitCode = 1;
   throw new Error('Informe a pasta do projeto Godot e a data da extração (AAAA-MM-DD).');
@@ -48,6 +50,9 @@ const labels = {
   safari_center: 'Zona Safari (centro)',
   safari_east: 'Zona Safari (leste)',
   safari_north: 'Zona Safari (norte)',
+  safari_vale_brejo: 'Zona Safari · Vale da Grande Travessia (Brejo Baixo)',
+  safari_vale_manada: 'Zona Safari · Vale da Grande Travessia (manada)',
+  safari_vale_planicie: 'Zona Safari · Vale da Grande Travessia (planície)',
   safari_west: 'Zona Safari (oeste)',
   saffron_city: 'Cidade de Saffron',
   seafoam_water: 'Ilhas Seafoam (águas externas)',
@@ -197,6 +202,11 @@ const locations = {
   coverage: { catalogueSpecies: pokemon.length, speciesWithEncounters: Object.values(species).filter((entry) => entry.encounters.length).length, encounterRecords, encounterTables: tables.length },
   species,
 };
+if (encountersOnly) {
+  writeFileSync(new URL('game-locations.json', out), JSON.stringify(locations) + '\n');
+  console.log(locations.coverage);
+  process.exit(0);
+}
 const catalogue = read(new URL('pba-game-catalogues.json', out));
 for (const name of ['moves', 'items']) {
   const file = read(join(root, 'data', name + '.json'));

@@ -114,7 +114,7 @@ function PageLoading() {
 
 function App() {
   const initialPage = () => {
-    const p = window.location.hash.slice(1);
+    const p = window.location.hash.slice(1).split('/')[0];
     if (p === 'map-pba') return 'map';
     return PAGES.includes(p) ? p : 'pokedex';
   };

@@ -43,6 +43,8 @@ export const trainerAvatars = [
   { id: 'champion_rival', name: 'Rival campeão' },
   { id: 'oak', name: 'Professor Oak' },
   ...pueAvatars,
+  { id: 'pue_kai_historia', name: 'Kai · História', portrait: 'pue_v1_kai.png' },
+  { id: 'pue_lia_historia', name: 'Lia · História', portrait: 'pue_v1_lia.png' },
 ];
 
 export function cleanTrainerName(value) {

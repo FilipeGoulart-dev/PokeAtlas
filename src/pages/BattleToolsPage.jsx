@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { Calculator, Scale, Info, Swords } from 'lucide-react';
+import { BookOpen, Calculator, Scale, Info, Swords } from 'lucide-react';
 import { pokemonById as byId } from '../pokedex.js';
 import PokemonOptions from '../components/PokemonOptions.jsx';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import PueBattleSimulator from '../components/PueBattleSimulator.jsx';
+import SectionTabs from '../components/SectionTabs.jsx';
+import PueCombatMechanics from './PueCombatMechanics.jsx';
 import { typeNames, typeColors } from '../lib';
 import { TYPES, attackMultiplier } from '../typeChart';
 import TypeBadge from '../TypeBadge.jsx';
@@ -168,8 +170,16 @@ function TypeCalculator() {
   );
 }
 
+const toolTabs = [
+  { id: 'types', label: 'Calculadora de tipos', icon: Swords },
+  { id: 'compare', label: 'Comparar e calcular dano', icon: Scale },
+  { id: 'mechanics', label: 'Mecânicas do PUE', icon: BookOpen },
+];
+
 export default function BattleToolsPage() {
-  const [tab, setTab] = useState('types');
+  const [tab, setTab] = useState(() =>
+    window.location.hash === '#tools/mechanics' ? 'mechanics' : 'types',
+  );
   return (
     <section className="tools-page">
       <div className="page-title">
@@ -182,31 +192,19 @@ export default function BattleToolsPage() {
           <Calculator size={14} /> Dano do PUE {pueBattle.version}
         </span>
       </div>
-      <div className="team-tabs" role="tablist" aria-label="Ferramentas">
-        <button
-          role="tab"
-          aria-selected={tab === 'types'}
-          className={tab === 'types' ? 'active' : ''}
-          onClick={() => setTab('types')}
-        >
-          <Swords size={15} /> Calculadora de tipos
-        </button>
-        <button
-          role="tab"
-          aria-selected={tab === 'compare'}
-          className={tab === 'compare' ? 'active' : ''}
-          onClick={() => setTab('compare')}
-        >
-          <Scale size={15} /> Comparar e calcular dano
-        </button>
-      </div>
-      {tab === 'types' ? <TypeCalculator /> : <PueBattleSimulator />}
-      {tab === 'types' && (
-        <p className="source-note">
-          <Info size={14} />
-          Tabela de referência FR/LG + Fada. O simulador de dano usa a tabela do PUE.
-        </p>
-      )}
+      <SectionTabs label="Ferramentas" tabs={toolTabs} value={tab} onChange={setTab}>
+        {tab === 'types' && (
+          <>
+            <TypeCalculator />
+            <p className="source-note">
+              <Info size={14} />
+              Tabela de referência FR/LG + Fada. O simulador de dano usa a tabela do PUE.
+            </p>
+          </>
+        )}
+        {tab === 'compare' && <PueBattleSimulator />}
+        {tab === 'mechanics' && <PueCombatMechanics />}
+      </SectionTabs>
     </section>
   );
 }

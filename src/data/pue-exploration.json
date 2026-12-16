@@ -23,6 +23,7 @@
       "area": "RANCHO DO OAK",
       "summary": "Um PONYTA novo escapou do RANCHO DO OAK. O TÉO acha que ele foi para o lado do píer. Encontre e avise.",
       "prize": {
+        "dinheiro": 0,
         "itens": [
           [
             "potion",
@@ -42,6 +43,7 @@
       "area": "PÍER DE PALLET",
       "summary": "O VELHO FINN, pescador do píer de PALLET, quer ver de perto um POKÉMON do tipo Água. Leve um no time.",
       "prize": {
+        "dinheiro": 0,
         "itens": [
           [
             "net_ball",
@@ -97,6 +99,7 @@
       "area": "ROTA 1",
       "summary": "PIDGEY e RATTATA selvagens vivem roubando o lanche do TOM na ROTA 1. Derrote 6 deles.",
       "prize": {
+        "dinheiro": 0,
         "itens": [
           [
             "potion",
@@ -136,6 +139,7 @@
       "area": "SÍTIO SOL NASCENTE",
       "summary": "SPEAROW estão atacando a plantação do sítio a leste da ROTA 1. Derrote 4 SPEAROW para o FAZENDEIRO OLAVO.",
       "prize": {
+        "dinheiro": 0,
         "itens": [
           [
             "miracle_seed",
@@ -159,6 +163,7 @@
       "area": "ESCOLA DE TREINADORES DE VIRIDIAN",
       "summary": "A PROFESSORA INÊS quer um POKÉMON do tipo Inseto para a aula. Leve um no time até a ESCOLA DE TREINADORES.",
       "prize": {
+        "dinheiro": 0,
         "itens": [
           [
             "tm09",
@@ -174,6 +179,7 @@
       "area": "PARQUE DE VIRIDIAN",
       "summary": "O MEOWTH da BIA, o MIMO, está escondido em algum canto do lado leste de VIRIDIAN. Ache e avise.",
       "prize": {
+        "dinheiro": 0,
         "itens": [
           [
             "nugget",
@@ -249,6 +255,7 @@
       "area": "POUSADA DA FLORESTA",
       "summary": "O OTTO, da pousada da floresta, quer prova de que você sabe pegar inseto. Capture 3 POKÉMON do tipo Inseto.",
       "prize": {
+        "dinheiro": 0,
         "itens": [
           [
             "silver_powder",
@@ -272,6 +279,7 @@
       "area": "FLORESTA DE VIRIDIAN",
       "summary": "A GUARDA LIA deixou cair a bússola na ronda pela mata do oeste da FLORESTA DE VIRIDIAN, em algum ponto da volta da pousada. Encontre.",
       "prize": {
+        "dinheiro": 0,
         "itens": [
           [
             "antidote",
@@ -379,6 +387,7 @@
       "area": "PEWTER",
       "summary": "O MONTANHISTA BRUNO quer a trilha a leste de PEWTER mais segura para os escoteiros. Derrote 8 POKÉMON selvagens, onde for.",
       "prize": {
+        "dinheiro": 0,
         "itens": [
           [
             "escape_rope",
@@ -542,6 +551,7 @@
       "area": "MARGEM OESTE, CERULEAN",
       "summary": "A LIA, filha do mergulhador da MARGEM OESTE, quer ver um POKÉMON da lua. Leve um CLEFAIRY, CLEFFA ou LUNATONE no time. Eles vivem no MT. MOON e na CRATERA PEQUENA da ROTA 4.",
       "prize": {
+        "dinheiro": 0,
         "itens": [
           [
             "rare_candy",
@@ -677,6 +687,91 @@
           ]
         ]
       }
+    },
+    {
+      "id": "o_rio_escondido",
+      "title": "O Rio Escondido",
+      "npc": "Pesquisadora Lina",
+      "area": "ZONA SAFÁRI",
+      "summary": "Uma foto antiga mostra DUAS cachoeiras no vale do SAFÁRI; hoje só existe uma.",
+      "prize": {
+        "dinheiro": 3000,
+        "itens": [
+          [
+            "dragon_scale",
+            1
+          ],
+          [
+            "ultra_ball",
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "um_forro_para_o_sino",
+      "title": "Um forro para o sino",
+      "npc": "Artesã Íris",
+      "area": "LAVENDER",
+      "summary": "O sino do portão dos Voluntários rachou e o toque assusta um POKÉMON tímido. A ÍRIS, da OFICINA DOS SINOS a leste do riacho, precisa de um forro de tecido: peça à MARTA, perto do varal da praça.",
+      "prize": {
+        "dinheiro": 500,
+        "itens": []
+      }
+    },
+    {
+      "id": "o_sino_do_portao",
+      "title": "O sino do portão",
+      "npc": "Artesã Íris",
+      "area": "LAVENDER",
+      "summary": "Leve o sino consertado para a HELENA, a cuidadora no quintal da Casa dos Voluntários, perto da TORRE.",
+      "prize": {
+        "dinheiro": 0,
+        "itens": [
+          [
+            "soothe_bell",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "de_quem_e_esta_foto",
+      "title": "De quem é esta foto?",
+      "npc": "Livreira Sônia",
+      "area": "CELADON",
+      "summary": "Uma foto emoldurada caiu no balcão de entregas da livraria. Ela mostra três arcos de alturas diferentes. Pergunte pela avenida (a loja de fotografia conhece as próprias impressões) e ache o lugar da foto.",
+      "prize": {
+        "dinheiro": 400,
+        "itens": []
+      }
+    },
+    {
+      "id": "uma_foto_para_a_vitrine",
+      "title": "Uma foto para a vitrine",
+      "npc": "Livreira Sônia",
+      "area": "CELADON",
+      "summary": "Leve a foto dos três arcos para a CLARA, a florista da avenida.",
+      "prize": {
+        "dinheiro": 0,
+        "itens": [
+          [
+            "miracle_seed",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "o_porto_de_nico",
+      "title": "O porto de Nico",
+      "npc": "Nico",
+      "area": "CASA DA FAROLEIRA, PALLET",
+      "summary": "O Nico desenhou a costa de PALLET para um trabalho e a folha voltou com três círculos vermelhos em terra firme.",
+      "prize": {
+        "dinheiro": 350,
+        "itens": []
+      }
     }
   ],
   "diving": [
@@ -692,159 +787,198 @@
   "mounts": [
     {
       "name": "Arcanine",
-      "type": "terrestre"
+      "type": "terrestre",
+      "speed": 8.5
     },
     {
       "name": "Rapidash",
-      "type": "terrestre"
+      "type": "terrestre",
+      "speed": 8.5
     },
     {
       "name": "Tauros",
-      "type": "terrestre"
+      "type": "terrestre",
+      "speed": 8
     },
     {
       "name": "Dodrio",
-      "type": "terrestre"
+      "type": "terrestre",
+      "speed": 8
     },
     {
       "name": "Kangaskhan",
-      "type": "terrestre"
+      "type": "terrestre",
+      "speed": 7.5
     },
     {
       "name": "Ninetales",
-      "type": "terrestre"
+      "type": "terrestre",
+      "speed": 7
     },
     {
       "name": "Ponyta",
-      "type": "terrestre"
+      "type": "terrestre",
+      "speed": 7
     },
     {
       "name": "Nidoking",
-      "type": "terrestre e aquática"
+      "type": "terrestre e aquática",
+      "speed": 7
     },
     {
       "name": "Venusaur",
-      "type": "terrestre"
+      "type": "terrestre",
+      "speed": 6.5
     },
     {
       "name": "Doduo",
-      "type": "terrestre"
+      "type": "terrestre",
+      "speed": 6.5
     },
     {
       "name": "Nidoqueen",
-      "type": "terrestre"
+      "type": "terrestre",
+      "speed": 6.5
     },
     {
       "name": "Blastoise",
-      "type": "terrestre e aquática"
+      "type": "terrestre e aquática",
+      "speed": 6.5
     },
     {
       "name": "Persian",
-      "type": "terrestre"
+      "type": "terrestre",
+      "speed": 6
     },
     {
       "name": "Rhydon",
-      "type": "terrestre"
+      "type": "terrestre",
+      "speed": 5.5
     },
     {
       "name": "Machamp",
-      "type": "terrestre"
+      "type": "terrestre",
+      "speed": 5.5
     },
     {
       "name": "Rhyhorn",
-      "type": "terrestre"
+      "type": "terrestre",
+      "speed": 4.5
     },
     {
       "name": "Golem",
-      "type": "terrestre"
+      "type": "terrestre",
+      "speed": 4.5
     },
     {
       "name": "Snorlax",
-      "type": "terrestre"
+      "type": "terrestre",
+      "speed": 4
     },
     {
       "name": "Aerodactyl",
-      "type": "aérea"
+      "type": "aérea",
+      "speed": 10
     },
     {
       "name": "Dragonite",
-      "type": "aérea"
+      "type": "aérea",
+      "speed": 9.5
     },
     {
       "name": "Charizard",
-      "type": "aérea"
+      "type": "aérea",
+      "speed": 9
     },
     {
       "name": "Pidgeot",
-      "type": "aérea"
+      "type": "aérea",
+      "speed": 9
     },
     {
       "name": "Fearow",
-      "type": "aérea"
+      "type": "aérea",
+      "speed": 8.5
     },
     {
       "name": "Golbat",
-      "type": "aérea"
+      "type": "aérea",
+      "speed": 8
     },
     {
       "name": "Pidgeotto",
-      "type": "aérea"
+      "type": "aérea",
+      "speed": 7.5
     },
     {
       "name": "Venomoth",
-      "type": "aérea"
+      "type": "aérea",
+      "speed": 7
     },
     {
       "name": "Butterfree",
-      "type": "aérea"
+      "type": "aérea",
+      "speed": 6.5
     },
     {
       "name": "Seaking",
-      "type": "aquática"
+      "type": "aquática",
+      "speed": 7
     },
     {
       "name": "Gyarados",
-      "type": "aquática"
+      "type": "aquática",
+      "speed": 8
     },
     {
       "name": "Lapras",
-      "type": "aquática"
+      "type": "aquática",
+      "speed": 7
     },
     {
       "name": "Tentacruel",
-      "type": "aquática"
+      "type": "aquática",
+      "speed": 7
     },
     {
       "name": "Poliwhirl",
-      "type": "aquática"
+      "type": "aquática",
+      "speed": 6.5
     },
     {
       "name": "Poliwrath",
-      "type": "terrestre e aquática"
+      "type": "terrestre e aquática",
+      "speed": 7
     },
     {
       "name": "Seadra",
-      "type": "aquática"
+      "type": "aquática",
+      "speed": 6.5
     },
     {
       "name": "Kingdra",
-      "type": "aquática"
+      "type": "aquática",
+      "speed": 7.5
     },
     {
       "name": "Slowbro",
-      "type": "terrestre e aquática"
+      "type": "terrestre e aquática",
+      "speed": 5.5
     },
     {
       "name": "Articuno",
-      "type": "aérea"
+      "type": "aérea",
+      "speed": 9.5
     },
     {
       "name": "Zapdos",
-      "type": "aérea"
+      "type": "aérea",
+      "speed": 10
     },
     {
       "name": "Moltres",
-      "type": "aérea"
+      "type": "aérea",
+      "speed": 10
     },
     {
       "name": "Mewtwo",
@@ -853,6 +987,11 @@
     {
       "name": "Entei",
       "type": "terrestre"
+    },
+    {
+      "name": "Starmie",
+      "type": "aquática",
+      "speed": 7
     }
   ],
   "westernBadges": 4,
@@ -869,5 +1008,10 @@
       55
     ],
     "champion": 60
+  },
+  "expansions": {
+    "lavender": "A rua da Rota 8 atravessa Lavender e passa pela ponte até a Vila do Riacho. A leste do riacho ficam a Oficina dos Sinos, a praça e o caminho para a Casa dos Voluntários, onde começa a história do sino quebrado.",
+    "safari": "O túnel atrás do abrigo Norte leva ao Vale da Grande Travessia. O tempo da sessão do Safári continua valendo no vale. Resolva os enigmas dos setores para completar o pedido O Rio Escondido.",
+    "celadon": "Ao norte ficam o mercado coberto e os pátios residenciais. Ao sul ficam a estufa, o deque do lago e o anfiteatro. Na avenida, a pizzaria só abre à noite."
   }
 }

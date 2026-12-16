@@ -21,6 +21,7 @@ import {
   CircleDashed,
 } from 'lucide-react';
 import mapPlaces from './data/pue-world-map.json';
+import exploration from './data/pue-exploration.json' with { type: 'json' };
 import { BASE } from './assetPath.js';
 import PokemonSprite from './components/PokemonSprite.jsx';
 import Pokeball from './components/Pokeball.jsx';
@@ -31,6 +32,8 @@ import { region } from './mapRegion.js';
 
 // Espaço mínimo do mapa para manter as placas legíveis e separadas em telas menores.
 const MIN_MAP_WIDTH = 1000;
+const coordinateFormat = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 });
+const formatWorldPosition = ([x, z]) => 'X ' + coordinateFormat.format(x) + ' · Z ' + coordinateFormat.format(z);
 const routeCount = mapPlaces.filter((place) => place.kind === 'route').length;
 const groupsById = new Map(region.groups.map((group) => [group.id, group]));
 const destinationsWithMarkers = new Set(mapPlaces.map(({ mapId }) => mapId));
@@ -521,7 +524,24 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
                 ? town.desc
                 : `${town.areas.length} ${town.areas.length === 1 ? 'área de encontro' : 'áreas de encontro'} neste destino.`}
             </p>
+            {exploration.expansions[town.id] && (
+              <p className="destination-description">{exploration.expansions[town.id]}</p>
+            )}
             {point?.entrance && <p className="destination-description">{point.entrance.hint}</p>}
+            {(point?.entrance || point?.landmarks?.length > 0) && (
+              <details className="map-reference-pois">
+                <summary>Coordenadas no jogo</summary>
+                <p>Posições X e Z da extração do PUE.</p>
+                <ul>
+                  {point.entrance && (
+                    <li>{point.display} · {formatWorldPosition(point.entrance.world)}</li>
+                  )}
+                  {point.landmarks?.map(({ id, name, world }) => (
+                    <li key={id}>{name} · {formatWorldPosition(world)}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
             {related.length > 0 && (
               <nav className="map-related-destinations" aria-label="Locais vinculados neste ponto">
                 {related.map((group) => (

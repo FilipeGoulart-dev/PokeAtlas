@@ -14,7 +14,9 @@ import {
 
 test('trainer avatars use local classic sprites and PUE portraits', () => {
   assert.equal(trainerAvatars.filter((avatar) => !avatar.portrait).length, 17);
-  assert.equal(trainerAvatars.filter((avatar) => avatar.portrait).length, 17);
+  assert.equal(trainerAvatars.filter((avatar) => avatar.portrait).length, 19);
+  assert.equal(resolveTrainerProfile('Kai', 'pue_kai_historia').avatar.portrait, 'pue_v1_kai.png');
+  assert.equal(resolveTrainerProfile('Lia', 'pue_lia_historia').avatar.portrait, 'pue_v1_lia.png');
   assert.equal(new Set(trainerAvatars.map((a) => a.id)).size, trainerAvatars.length);
   assert.ok(trainerAvatars.some((a) => a.name === 'Red'));
   assert.ok(trainerAvatars.some((a) => a.name === 'Leaf'));

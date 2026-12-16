@@ -25,11 +25,15 @@ test('PUE 1.0 shows Blue, the new League and the epilogue through the credits', 
   await page.getByRole('button', { name: /As fichas de custódia e os créditos/ }).click();
   await expect(page.locator('.chapter-content')).toContainText('Centro Pokémon de New Bark Town');
   await expect(page.locator('.chapter-content')).toContainText('acompanhe os créditos');
-  await page.getByText('Exploração e pedidos · 32 pedidos').click();
+  await page.getByRole('tab', { name: 'Exploração' }).click();
+  await page.getByText('Exploração e pedidos · 38 pedidos').click();
   await expect(page.getByText(/New Bark Town abrem com 4 insígnias/)).toBeVisible();
+  await expect(page.getByText(/Starmie é uma montaria aquática de 7 m/)).toBeVisible();
+  await page.locator('.guide-exploration').getByText('LAVENDER', { exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'O sino do portão · Artesã Íris' })).toBeVisible();
 });
 
-test('PUE 1.0.1c shows scripted locations on the map, Pokédex and Guide', async ({ page }) => {
+test('PUE 1.0.3 shows scripted locations on the map, Pokédex and Guide', async ({ page }) => {
   await page.goto('/#map');
   const search = page.getByRole('textbox', { name: 'Buscar no mapa' });
   await search.fill('Riolu');
@@ -202,4 +206,159 @@ test('PUE 1.0 uses the Rocket and Kai art for their own guide encounters', async
     .toHaveAttribute('style', /giovanni_10\.png/);
   await expect(chapter.getByRole('img', { name: 'Ariana', exact: true }))
     .toHaveAttribute('style', /ariana_10\.png/);
+});
+
+test('PUE 1.0.2 links Skill Swap to TM48', async ({ page }) => {
+  await page.goto('/#moves');
+  await page.getByLabel('Buscar golpes').fill('TM48');
+  const move = page.locator('.move-card');
+  await expect(move).toHaveCount(1);
+  await expect(move.getByRole('heading', { name: 'Skill Swap' })).toBeVisible();
+  await expect(move).toContainText('trocam de habilidade');
+
+  await page.goto('/#items');
+  await page.getByLabel('Buscar itens').fill('TM48');
+  await expect(page.locator('.item-taught-move strong')).toHaveText('Skill Swap');
+});
+
+test('PUE 1.0.3 mostra os pesos e marcos do Safári e os adversários do ginásio de Blue', async ({ page }) => {
+  await page.goto('/#map');
+  await page.getByRole('button', { name: 'Abrir Zona Safari', exact: true }).click();
+  const safari = page.getByRole('complementary', { name: 'Detalhes do destino' });
+  await safari.getByText('Coordenadas no jogo', { exact: true }).click();
+  await expect(safari.getByText(/Saída do túnel no Vale.*X 390,5.*Z -73,5/)).toBeVisible();
+  await safari.getByLabel('Área de encontro no destino').selectOption({
+    label: 'Zona Safari · Vale da Grande Travessia (manada) (todos os modos de encontro)',
+  });
+  await expect(safari.getByRole('button', { name: /Ver captura de Tauros em.*manada/ }))
+    .toContainText('Peso 60');
+
+  await page.goto('/#leaders');
+  await page.getByRole('button', { name: /^Adversários/ }).click();
+  await page.getByPlaceholder('Buscar treinador, local, Pokémon ou golpe').fill('arena de Blue');
+  const cora = page.locator('.trainer-card').filter({ has: page.getByRole('heading', { name: 'Cora', exact: true }) });
+  const bento = page.locator('.trainer-card').filter({ has: page.getByRole('heading', { name: 'Bento', exact: true }) });
+  await expect(cora).toContainText('Sandslash');
+  await expect(cora).toContainText('Marowak');
+  await expect(bento).toContainText('Dugtrio');
+  await expect(bento).toContainText('Golem');
+  await expect(page.getByText('Equipes e retratos extraídos de Project Ultimate Evolved 1.0.3.')).toBeVisible();
+});
+
+test('PUE 1.0.2 organizes the journey and combat references into accessible tabs', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#guide');
+  const campaign = page.getByRole('tab', { name: 'Campanha' });
+  await expect(campaign).toHaveAttribute('aria-selected', 'true');
+  await page.getByText('Novidades da 1.0.2').click();
+  await expect(page.getByRole('heading', { name: 'Discord, nuvem e cópia de segurança' })).toBeVisible();
+  await campaign.focus();
+  await campaign.press('ArrowRight');
+  const exploration = page.getByRole('tabpanel', { name: 'Exploração' });
+  await expect(exploration).toBeVisible();
+  await exploration.getByText('Mineração e atividades de coleta').click();
+  await expect(exploration.getByRole('table', { name: 'Achados da Pedreira Velha' })).toBeVisible();
+  await exploration.getByText('Piquenique e receitas').click();
+  await expect(exploration.getByRole('table', { name: 'Receitas do piquenique' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  await page.getByRole('tab', { name: 'Progressão' }).click();
+  await page.getByText('Nível de Treinador, obediência e talentos').click();
+  await expect(page.getByRole('tabpanel', { name: 'Progressão' })).toContainText('Desafiante');
+  await page.getByRole('tab', { name: 'Segredos' }).click();
+  await expect(page.getByText(/Depois do confronto na Silph/)).toBeHidden();
+  await page.getByText('Articuno, Zapdos e Moltres', { exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Ver Articuno' })).toBeVisible();
+
+  await campaign.click();
+  await page.getByText('Novidades da 1.0.2').click();
+  await page.getByRole('link', { name: 'Ver Mecânicas do PUE' }).click();
+  await expect(page).toHaveURL(/#tools\/mechanics$/);
+  await expect(page.getByRole('tab', { name: 'Mecânicas do PUE' })).toHaveAttribute('aria-selected', 'true');
+  await page.getByText('Smokescreen e luta no co-op').click();
+  await expect(page.getByRole('tabpanel', { name: 'Mecânicas do PUE' })).toContainText('20 m');
+});
+
+
+test('the three PUE 1.0.2 planning tools use guide data and preserve talent points', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#guide');
+  await page.getByRole('tab', { name: 'Progressão' }).click();
+  await page.getByText('Planejador de talentos', { exact: true }).click();
+  await page.getByLabel('Nível de Treinador', { exact: true }).fill('10');
+  await page.getByLabel('Árvore de talentos').selectOption('Cuidador');
+  const addBanquet = page.getByRole('button', { name: 'Adicionar nível de Banquete' });
+  await expect(addBanquet).toBeDisabled();
+  const addCooking = page.getByRole('button', { name: 'Adicionar nível de Cozinha de Campo' });
+  for (let rank = 0; rank < 3; rank++) await addCooking.click();
+  const addBond = page.getByRole('button', { name: 'Adicionar nível de Laço Forte' });
+  await addBond.click();
+  await addBond.click();
+  await addBanquet.click();
+  await expect(page.getByRole('button', { name: 'Remover nível de Cozinha de Campo' })).toBeDisabled();
+  await expect(page.getByText('6 pontos gastos', { exact: true })).toBeVisible();
+  await page.getByLabel('Já usei a redistribuição gratuita no jogo').check();
+  await expect(page.getByText('₽6.000', { exact: true })).toBeVisible();
+
+  await page.getByRole('tab', { name: 'Exploração' }).click();
+  await page.getByText('Calculadora do Concurso de Captura', { exact: true }).click();
+  await page.getByLabel('Espécie no concurso').selectOption('caterpie');
+  await page.getByLabel('Nível do Pokémon', { exact: true }).fill('7');
+  await page.getByLabel('Pokémon Shiny', { exact: true }).check();
+  await expect(page.getByText('106 pontos', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Recompensa única.*Quick Claw/)).toBeVisible();
+
+  await page.getByText('Planejador de mineração', { exact: true }).click();
+  await page.getByLabel('Item desejado').selectOption('Hard Stone');
+  await page.getByLabel('Veios de caverna', { exact: true }).fill('0');
+  await expect(page.locator('.guide-tool-result').filter({ hasText: 'Hard Stone' })).toContainText('74,81%');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  await page.reload();
+  await page.getByRole('tab', { name: 'Progressão' }).click();
+  await page.getByText('Planejador de talentos', { exact: true }).click();
+  await expect(page.getByText('6 pontos gastos', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Nível de Treinador', { exact: true })).toHaveValue('10');
+});
+
+
+test('shows the story sprites where the campaign introduces Oak, Daisy, Bill and Fuji', async ({
+  page, request,
+}) => {
+  await page.goto('/#guide');
+  const cases = [
+    ['A luz sobre Pallet', 'Professor Oak', 'oak_10.png'],
+    ['A encomenda e a Pokédex', 'Daisy', 'daisy_10.png'],
+    ['O Gyarados do cabo', 'Bill', 'bill_10.png'],
+    ['A Torre Pokémon e o catálogo', 'Sr. Fuji', 'fuji_10.png'],
+  ];
+  for (const [chapter, name, file] of cases) {
+    await page.getByRole('button', { name: new RegExp(chapter) }).click();
+    const sprite = page.getByRole('img', { name, exact: true });
+    await expect(sprite).toBeVisible();
+    await expect(sprite).toHaveCSS('background-image', new RegExp(file));
+    const image = await request.get('/trainers/pue/' + file);
+    expect(image.ok()).toBe(true);
+    expect((await image.body()).subarray(1, 4).toString()).toBe('PNG');
+  }
+});
+
+test('Kai and Lia story portraits can be previewed and saved as avatars', async ({ page }) => {
+  await page.goto('/#guide');
+  const profile = page.getByRole('button', { name: 'Personalizar treinador: Treinador', exact: true });
+  await profile.click();
+  const dialog = page.getByRole('dialog', { name: 'Personalizar treinador', exact: true });
+  await dialog.getByRole('button', { name: 'Retratos do PUE', exact: true }).click();
+  for (const [name, file] of [['Kai · História', 'pue_v1_kai.png'], ['Lia · História', 'pue_v1_lia.png']]) {
+    await dialog.getByRole('radio', { name, exact: true }).check();
+    const preview = dialog.getByRole('img', { name: 'Avatar: ' + name, exact: true });
+    await expect(preview).toHaveAttribute('src', '/trainers/pue/versus/' + file);
+    await expect.poll(() => preview.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  await dialog.getByRole('button', { name: 'Salvar perfil', exact: true }).click();
+  await page.reload();
+  await expect(profile.getByRole('img', { name: 'Avatar: Lia · História', exact: true })).toHaveAttribute(
+    'src',
+    '/trainers/pue/versus/pue_v1_lia.png',
+  );
 });

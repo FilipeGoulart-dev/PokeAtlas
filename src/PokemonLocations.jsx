@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MapPin, Info, Sun, Moon, Clock } from 'lucide-react';
 import locations from './data/pba-locations.js';
 import staticEncounters from './data/pue-static-encounters.json' with { type: 'json' };
+import guideReference from './data/pue-guide-reference.json' with { type: 'json' };
 import { encounterCeilingNote, encounterLevelLabel, filterWikiEncounters, formatSourceDate, periodLabels } from './locations';
 
 function formatWeight(value) {
@@ -42,6 +43,7 @@ export default function PokemonLocations({ p }) {
   const encounters = entry?.encounters || [];
   const filtered = filterWikiEncounters(encounters, period);
   const fixed = staticEncounters[p.id];
+  const guideEncounter = guideReference.specialEncounters[p.id];
   return (
     <section className="pokemon-locations" aria-label="Localizações do Pokémon">
       <div className="location-filter">
@@ -68,6 +70,7 @@ export default function PokemonLocations({ p }) {
           )}
         </p>
       )}
+      {!fixed && guideEncounter && <p className="info-note">{guideEncounter}</p>}
       {!entry ? (
         <div className="wiki-pending location-empty">
           <MapPin size={20} />

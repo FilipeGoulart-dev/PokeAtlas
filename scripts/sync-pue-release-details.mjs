@@ -1,8 +1,10 @@
-// Usage: node scripts/sync-pue-release-details.mjs "<Godot project directory>"
+// Usage: node scripts/sync-pue-release-details.mjs "<Godot project directory>" [--world-and-rosters-only]
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
-const [root] = process.argv.slice(2);
+const [root, mode] = process.argv.slice(2);
+const worldAndRostersOnly = mode === '--world-and-rosters-only';
+if (mode && !worldAndRostersOnly) throw new Error('Opção desconhecida: ' + mode);
 if (!root) throw new Error('Informe a pasta do jogo extraído.');
 const out = new URL('../src/data/', import.meta.url);
 const publicDir = new URL('../public/', import.meta.url);
@@ -13,6 +15,14 @@ const save = (name, value) =>
   writeFileSync(new URL(name + '.json', out), JSON.stringify(value, null, 2) + '\n');
 const release = atlas('pue-release');
 if (release.isDemo) throw new Error('Os dados desta etapa exigem a versão completa do PUE.');
+const project = readFileSync(join(root, 'project.godot'), 'utf8');
+const version = project.match(/^config\/version="([^"]+)"/m)?.[1];
+const title = project.match(/^config\/name="([^"]+)"/m)?.[1];
+const encounterSource = atlas('game-locations').source;
+if (worldAndRostersOnly && (!version || title !== release.title ||
+    encounterSource.name !== title + ' ' + version)) {
+  throw new Error('Sincronize primeiro os encontros desta extração com --encounters-only.');
+}
 const trainers = game('data/trainers');
 const species = game('data/species');
 const league = game('arena_advanced/liga');
@@ -81,6 +91,8 @@ function refreshBattle(record) {
 const extraEnemies = [
   ['pue_encarregado_celadon', 'Depósito de Celadon', 'story_adversary'],
   ['pue_tecnico_magma', 'Ilha de Cinnabar · câmara do calibrador', 'team_magma'],
+  ['pue_vg_cora', 'Ginásio de Viridian · arena de Blue', 'story_adversary'],
+  ['pue_vg_bento', 'Ginásio de Viridian · arena de Blue', 'story_adversary'],
 ];
 rosters.factionLabels.team_magma = 'Equipe Magma';
 rosters.factionLabels.story_adversary = 'Adversários da história';
@@ -134,6 +146,37 @@ for (const [id, slots] of Object.entries(regions.trainers)) {
 }
 for (const [id, rec] of Object.entries(rosters.rivals)) rosters.rivals[id] = rec.map(refreshBattle);
 rosters.league.elite = rosters.league.elite.map(refreshBattle);
+const classicLeague = game('data/league');
+const baseTotal = (name) => Object.values(species[name]?.base ?? {}).reduce((sum, value) => sum + value, 0);
+function classicTeam(entrant, round) {
+  const level = classicLeague.levels[round];
+  const ranked = entrant.party.map((name, index) => ({ name, index, total: baseTotal(name) }));
+  return party(ranked
+    .sort((a, b) => b.total - a.total || a.index - b.index)
+    .slice(0, classicLeague.team_size[round])
+    .sort((a, b) => a.index - b.index)
+    .map(({ name }) => [name, level]));
+}
+// League.mons picks by base-stat total, then restores the original party order.
+rosters.league.rounds = Object.values(classicLeague.tiers).map((ids, round) => ({
+  title: rosters.league.rounds[round].title,
+  level: classicLeague.levels[round],
+  entrants: ids.map((id) => {
+    const entrant = classicLeague.aces[id];
+    const previous = rosters.league.rounds[round].entrants.find((value) => value.id === id);
+    const sprite = asset('assets/sprites/' + entrant.sprite, 'trainers/pue/battles');
+    return { ...previous, id, name: entrant.name,
+      ...(sprite && { sprite: 'battles/' + sprite }), party: classicTeam(entrant, round) };
+  }),
+}));
+rosters.league.final = rosters.league.final.map((record) => {
+  if (record.id === classicLeague.blue.id) {
+    return { ...record, name: classicLeague.blue.name, teams: Object.entries(classicLeague.blue.parties)
+      .map(([label, rows]) => ({ label, party: party(rows) })) };
+  }
+  const entrant = classicLeague.champion_ace;
+  return { ...record, id: entrant.id, name: entrant.name, party: classicTeam(entrant, 3) };
+});
 const gymIds = ['brock', 'misty', 'surge', 'erika', 'koga', 'sabrina', 'blaine', 'giovanni_gym'];
 const gyms = Object.fromEntries(
   gymIds.map((id) => {
@@ -235,8 +278,14 @@ const redPage = portrait('assets/ui/portraits/trainers/pue_v1_pagina_red_imagem.
 if (redPage) images['pagina-red'] = redPage;
 portrait('assets/ui/portraits/trainers/pue_v1_surge_10.png');
 portrait('assets/ui/portraits/trainers/rocket_boss.png');
+for (const name of ['pue_v1_kai.png', 'pue_v1_lia.png']) {
+  portrait('assets/ui/portraits/trainers/' + name);
+}
 asset('assets/sprites/pue_v1/dario.png', 'trainers/pue');
 asset('assets/sprites/pue_v1/ariana_10.png', 'trainers/pue');
+for (const name of ['oak_10.png', 'bill_10.png', 'daisy_10.png', 'fuji_10.png']) {
+  asset('assets/sprites/pue_v1/' + name, 'trainers/pue');
+}
 for (const name of ['Gligar', 'Swellow', 'Celebi', 'Riolu', 'Ralts']) {
   asset('assets/pokemon/' + slug(name) + '/icon.png', 'sprites', species[name].dex_no + '.png');
 }
@@ -277,44 +326,44 @@ const placeById = new Map(places.map((place) => [place.id, place]));
 const mapEntrances = [
   {
     area: 'cerulean_cave', mapId: 'cerulean-cave', display: 'Caverna de Cerulean',
-    zone: 'cerulean_city', object: 'cerulean_cave', world: [436, -445.9],
+    zone: 'cerulean_city', object: 'cerulean_cave',
     position: [.571, .201], label: [.54, .13],
     hint: 'Entrada na margem noroeste de Cerulean.',
   },
   {
     area: 'power_plant', mapId: 'power', display: 'Usina de Energia',
-    zone: 'route_10', object: 'power_plant', world: [785, -403],
+    zone: 'route_10', object: 'power_plant',
     position: [.810, .279], label: [.872, .275],
     hint: 'Entrada na margem leste do rio da Rota 10, a leste do Túnel de Pedra.',
   },
   {
     // The tower is a building in Lavender rather than an independent anchor in town_map.json.
     area: 'lavender', mapId: 'tower', display: 'Torre Pokémon',
-    zone: 'lavender_town', object: 'poke_tower', world: [744.75, -279.9],
+    zone: 'lavender_town', object: 'poke_tower',
     position: [.789, .364], label: [.899, .405],
     hint: 'A torre fica na parte nordeste de Lavender.',
   },
   {
     area: 'digletts_cave', mapId: 'diglett', display: 'Caverna de Diglett · Rota 11',
-    zone: 'route_11', object: 'digletts_cave', world: [541, -80.2],
+    zone: 'route_11', object: 'digletts_cave',
     position: [.620, .550], label: [.670, .622],
     hint: 'Entrada sul, a leste de Vermilion na Rota 11. A entrada norte fica na Rota 2.',
   },
   {
     id: 'entrance-diglett-north', reference: 'rt_2',
     area: 'digletts_cave', mapId: 'diglett', display: 'Caverna de Diglett · Rota 2',
-    zone: 'route_2', object: 'digletts_cave', world: [38, -373.7],
+    zone: 'route_2', object: 'digletts_cave',
     position: [.345, .303], label: [.205, .321],
     hint: 'Entrada norte, no lado leste da Rota 2, perto de Pewter. A entrada sul fica na Rota 11.',
   },
   {
     area: 'volcano', mapId: 'volcano', display: 'Vulcão de Cinnabar',
-    zone: 'cinnabar_island', object: 'volcano', world: [49.4, 237],
+    zone: 'cinnabar_island', object: 'volcano',
     position: [.282, .922], label: [.181, .927],
     hint: 'Entrada a sudoeste do centro da Ilha de Cinnabar.',
   },
 ];
-for (const { id, reference, area, mapId, display, zone, object, world, position, label, hint } of mapEntrances) {
+for (const { id, reference, area, mapId, display, zone, object, position, label, hint } of mapEntrances) {
   const parent = placeById.get(reference ?? chart.anchors[area]);
   if (!parent) throw new Error('Ponto de referência ausente no mapa do PUE: ' + area);
   (parent.nearby ??= []).push(mapId);
@@ -325,8 +374,11 @@ for (const { id, reference, area, mapId, display, zone, object, world, position,
   const entrance = [...(scene.doors ?? []), ...(scene.buildings ?? [])]
     .find((entry) => entry.id === object);
   const target = entrance?.target_scene ?? entrance?.door?.target_scene;
+  const world = entrance?.pos;
   if (target !== `res://scenes/interiors/${area}_interiors.tscn` ||
-      !world.every((value, axis) => entrance.pos?.[axis] === value)) continue;
+      !Array.isArray(world) || world.length !== 2 || !world.every(Number.isFinite)) {
+    throw new Error('Entrada sem coordenadas confirmadas: ' + zone + '/' + object);
+  }
   const [x, y] = position;
   places.push({
     id: id ?? 'entrance-' + mapId, display, kind: 'poi', mapId, x, y,
@@ -334,6 +386,37 @@ for (const { id, reference, area, mapId, display, zone, object, world, position,
     entrance: { zone, object, world, hint },
   });
 }
+// These are world positions in the Godot zone files. The illustration has its own layout.
+const mapLandmarks = [
+  ['lavender_town', 'lavender_town', 'arrivals', 'lv_east_bridge', 'Ponte para a Vila do Riacho'],
+  ['lavender_town', 'lavender_town', 'arrivals', 'lv_oficina_door', 'Porta da Oficina dos Sinos'],
+  ['lavender_town', 'lavender_town', 'buildings', 'volunteer_house', 'Casa dos Voluntários'],
+  ['lavender_town', 'lavender_town', 'arrivals', 'lv_morro', 'Morro de Lavender'],
+  ['celadon_city', 'celadon_city', 'arrivals', 'cc_norte', 'Acesso ao bairro norte'],
+  ['celadon_city', 'celadon_city', 'arrivals', 'cc_parque_sul', 'Parque sul'],
+  ['celadon_city', 'celadon_city', 'arrivals', 'cc_estufa_door', 'Porta da estufa'],
+  ['celadon_city', 'celadon_city', 'buildings', 'shop_17_pizza', 'Pizzaria'],
+  ['safari_zone', 'safari_vale', 'arrivals', 'sv_tunel', 'Saída do túnel no Vale da Grande Travessia'],
+  ['safari_zone', 'safari_vale', 'arrivals', 'sv_estacao', 'Estação de pesquisa'],
+  ['safari_zone', 'safari_vale', 'arrivals', 'sv_mirante', 'Mirante'],
+  ['safari_zone', 'safari_vale', 'arrivals', 'sv_cachoeira', 'Cachoeira'],
+  ['safari_zone', 'safari_vale', 'spawn_zones', 'SVSpawnBrejo', 'Encontros no Brejo Baixo'],
+  ['safari_zone', 'safari_vale', 'spawn_zones', 'SVManada', 'Manadas da planície'],
+  ['safari_zone', 'safari_vale', 'spawn_zones', 'SVSpawnPlanO', 'Encontros na planície oeste'],
+  ['safari_zone', 'safari_vale', 'spawn_zones', 'SVSpawnPlanL', 'Encontros na planície leste'],
+];
+for (const [anchorId, zone, section, id, name] of mapLandmarks) {
+  const scenePath = 'data/maps/' + zone;
+  if (!existsSync(join(root, scenePath + '.json'))) continue;
+  const entry = game(scenePath)[section]?.find((item) => (item.id ?? item.name) === id);
+  if (!entry) continue;
+  if (!Array.isArray(entry.pos) || entry.pos.length !== 2 || !entry.pos.every(Number.isFinite)) {
+    throw new Error('Marco sem coordenadas confirmadas: ' + zone + '/' + id);
+  }
+  const parent = placeById.get(anchorId);
+  (parent.landmarks ??= []).push({ id, name, zone, world: entry.pos, ...(entry.table && { table: entry.table }) });
+}
+
 const staticMonScript = readFileSync(join(root, 'scripts/world/static_mon.gd'), 'utf8');
 const encounterLevels = JSON.parse(staticMonScript.match(/PUE_NIVEL_UID\s*:?\s*=\s*(\{[^}]+\})/)?.[1] ?? '{}');
 const hasBossEggs = existsSync(join(root, 'arena_advanced/ovo_chefe.gd'));
@@ -385,12 +468,17 @@ for (const [place, itemIds] of Object.entries(game('data/shops'))) {
   if (!Array.isArray(itemIds)) continue;
   for (const id of itemIds) (shops[id] ??= []).push(place);
 }
-save('pue-shops', shops);
+if (!worldAndRostersOnly) save('pue-shops', shops);
 save('pue-gym-teams', gyms);
 save('pue-world-map', places);
 save('pue-battle-rosters', rosters);
 save('pue-versus-portraits', images);
 save('pue-static-encounters', Object.fromEntries(statics));
+if (worldAndRostersOnly) {
+  const info = { ...release, version, extractedAt: encounterSource.extractedAt };
+  writeFileSync(new URL('pue-release.json', out), JSON.stringify(info) + '\n');
+  process.exit(0);
+}
 const requests = game('arena_advanced/pedidos').pedidos.map((entry) => ({
   id: entry.id, title: entry.titulo.pt, npc: entry.quem.pt, area: entry.onde.pt,
   summary: entry.resumo.pt, prize: entry.premio,

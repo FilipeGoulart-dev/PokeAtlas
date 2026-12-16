@@ -1,0 +1,372 @@
+{
+  "pedreira": [
+    {
+      "name": "Hard Stone",
+      "chance": 24.1,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Soft Sand",
+      "chance": 20.4,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Stardust",
+      "chance": 14.8,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "name": "Everstone",
+      "chance": 7.4,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Pearl",
+      "chance": 7.4,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Star Piece",
+      "chance": 4.6,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Nugget",
+      "chance": 3.7,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Fire Stone",
+      "chance": 1.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Thunder Stone",
+      "chance": 1.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Water Stone",
+      "chance": 1.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Leaf Stone",
+      "chance": 1.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Helix Fossil",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Dome Fossil",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Old Amber",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Moon Stone",
+      "chance": 1.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Sun Stone",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Shiny Stone",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Dusk Stone",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Dawn Stone",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Ice Stone",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Oval Stone",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    }
+  ],
+  "caverna": [
+    {
+      "name": "Hard Stone",
+      "chance": 18.8,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Stardust",
+      "chance": 17.1,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "name": "Star Piece",
+      "chance": 6.8,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Everstone",
+      "chance": 6.8,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Nugget",
+      "chance": 5.1,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Soft Sand",
+      "chance": 12,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Pearl",
+      "chance": 5.1,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Rare Candy",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Moon Stone",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Dusk Stone",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Ice Stone",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Linking Cord",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Metal Coat",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "King's Rock",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Protector",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Electirizer",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Magmarizer",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Up-Grade",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Dubious Disc",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Reaper Cloth",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Razor Claw",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Razor Fang",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Deep Sea Tooth",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Deep Sea Scale",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Prism Scale",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Sachet",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Whipped Dream",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Dragon Scale",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Black Augurite",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Peat Block",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Metal Alloy",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Sweet Apple",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Tart Apple",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Syrupy Apple",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Cracked Pot",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Unremarkable Teacup",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Auspicious Armor",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Malicious Armor",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Scroll of Darkness",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "Scroll of Waters",
+      "chance": 0.9,
+      "min": 1,
+      "max": 1
+    }
+  ]
+}
