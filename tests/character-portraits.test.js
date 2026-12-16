@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { characterPortrait } from '../src/characterPortraits.js';
+import { chapters } from '../src/data/guide.js';
+import battles from '../src/data/pue-battle-rosters.json' with { type: 'json' };
+
+function checkImage(portrait, context) {
+  assert.ok(portrait, context);
+  const file = new URL('../public/trainers/pue/versus/' + portrait.file, import.meta.url);
+  assert.equal(readFileSync(file).subarray(1, 4).toString(), 'PNG', context);
+}
+
+test('personagens sem arte canônica usam retratos identificados como ilustrativos', () => {
+  const records = [
+    ...battles.enemies,
+    ...battles.appearances,
+    ...Object.values(battles.rivals).flat(),
+    ...battles.league.rounds.flatMap(({ entrants }) => entrants),
+    ...battles.league.final,
+    ...battles.league.elite,
+    ...battles.league.story.entrants,
+    ...battles.league.story.exams,
+    battles.league.story.champion,
+  ];
+  for (const record of records) {
+    if (record.participants) {
+      for (const { name } of record.participants) checkImage(characterPortrait('guide-' + name.toLowerCase()), name);
+    } else {
+      checkImage(characterPortrait(record.id ?? record.name), record.name);
+    }
+  }
+  for (const chapter of chapters) {
+    if (chapter.portraitId) checkImage(characterPortrait(chapter.portraitId), chapter.title);
+    for (const { id, portrait } of Object.values(chapter.stepArt ?? {}).flat()) {
+      checkImage(characterPortrait(id, portrait), chapter.title);
+    }
+  }
+  assert.deepEqual(characterPortrait('e4_lorelei'), { file: 'pue_v1_lorelei_10_luta.png', illustrative: false });
+  assert.deepEqual(characterPortrait('guide-bill'), { file: 'super_nerd_2.png', illustrative: true });
+  assert.equal(characterPortrait('guide-bill', 'oak.png').illustrative, false);
+});

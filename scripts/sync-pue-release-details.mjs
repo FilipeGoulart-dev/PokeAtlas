@@ -252,6 +252,13 @@ rosters.league.story = {
   ),
   champion: leagueRecord('lance', league.campeao),
 };
+for (const name of ['lorelei', 'bruno', 'agatha', 'lance']) {
+  const file = leaguePortraits[name] && portrait('assets/ui/portraits/trainers/' + leaguePortraits[name]);
+  if (file) images['e4_' + name] = file;
+}
+for (const file of new Set(Object.values(atlas('pue-illustrative-portraits')))) {
+  portrait('assets/ui/portraits/trainers/' + file);
+}
 for (const [id, value] of Object.entries(portraits)) {
   const file = portrait(namedPortraitPath(value));
   if (file) images[id] = file;

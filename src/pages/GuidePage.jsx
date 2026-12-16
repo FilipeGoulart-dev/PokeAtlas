@@ -9,7 +9,7 @@ import gymTeams from '../data/pue-gym-teams.json' with { type: 'json' };
 import exploration from '../data/pue-exploration.json' with { type: 'json' };
 import { encounterCeilingNote } from '../locations.js';
 import battles from '../data/pue-battle-rosters.json' with { type: 'json' };
-import versusPortraits from '../data/pue-versus-portraits.json' with { type: 'json' };
+import { characterPortrait } from '../characterPortraits.js';
 import { pad } from '../lib';
 import Pokeball from '../components/Pokeball.jsx';
 import SectionTabs from '../components/SectionTabs.jsx';
@@ -52,19 +52,23 @@ function GuideTrainerArt({ portrait, name, className, loading }) {
 
 function GuideStepArt({ figures }) {
   const portraits = figures.flatMap(({ id, name, portrait }) => {
-    const file = portrait ?? versusPortraits[id];
-    if (!file) return [];
+    const image = characterPortrait(id, portrait);
+    if (!image) return [];
     const label = name ?? storyBattles.get(id)?.name;
-    return [{ key: id ?? label, label, file, alt: portrait ? 'Retrato de ' + label : 'Retrato de confronto de ' + label }];
+    const prefix = image.illustrative ? 'Retrato ilustrativo de ' : portrait ? 'Retrato de ' : 'Retrato de confronto de ';
+    return [{ key: id ?? label, label, ...image, alt: prefix + label }];
   });
   if (portraits.length === 0) return null;
 
   return (
     <div className="chapter-step-art">
-      {portraits.map(({ key, label, file, alt }) => (
+      {portraits.map(({ key, label, file, alt, illustrative }) => (
         <figure key={key}>
           <GuideTrainerArt portrait={file} name={alt} className="chapter-step-image" loading="lazy" />
-          <figcaption>{label}</figcaption>
+          <figcaption>
+            {label}
+            {illustrative && <small className="portrait-note">Retrato ilustrativo</small>}
+          </figcaption>
         </figure>
       ))}
     </div>
@@ -135,8 +139,10 @@ function Campaign({
   const gymLeader = pbaLeaders.find(({ id }) => id === current.gymLeaderId);
   const gym = gymTeams[{ lt_surge: 'surge', giovanni: 'giovanni_gym' }[gymLeader?.id] ?? gymLeader?.id];
   const battle = storyBattles.get(current.battleTrainerId);
-  const portrait = gym?.storyPortrait ?? gymLeader?.pueStoryPortrait ??
-    versusPortraits[current.battleTrainerId] ?? current.portrait;
+  const image = characterPortrait(
+    current.portraitId ?? current.battleTrainerId,
+    gym?.storyPortrait ?? gymLeader?.pueStoryPortrait ?? current.portrait,
+  );
   const portraitName = gym?.storyName ?? gymLeader?.pueStoryTrainerName ?? gymLeader?.name
     ?? current.trainerName ?? battle?.name ?? current.trainer.replaceAll('_', ' ');
   const previous = chapters[currentIndex - 1];
@@ -195,11 +201,12 @@ function Campaign({
                 <MapPin size={14} />
                 {current.area}
               </p>
+              {image?.illustrative && <small className="portrait-note">Retrato ilustrativo</small>}
             </div>
             <GuideTrainerArt
               key={current.id}
-              portrait={portrait}
-              name={(current.portrait === portrait ? 'Retrato de ' : 'Retrato de confronto de ') + portraitName}
+              portrait={image?.file}
+              name={(image?.illustrative ? 'Retrato ilustrativo de ' : current.portrait ? 'Retrato de ' : 'Retrato de confronto de ') + portraitName}
               className="chapter-trainer"
             />
             <PokemonSprite

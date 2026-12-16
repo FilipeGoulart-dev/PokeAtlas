@@ -220,7 +220,10 @@ export const chapters = [
     trainer: 'oak',
     trainerName: 'Professor Oak',
     portrait: 'oak.png',
-    stepArt: { 6: [{ id: 'pue_rival_route22' }] },
+    stepArt: {
+      4: [{ id: 'guide-daisy', name: 'Daisy' }],
+      6: [{ id: 'pue_rival_route22' }],
+    },
     steps: [
       'Atravesse a Rota 1 e retire a encomenda de Oak no Poké Mart de Viridian. Volte ao laboratório em Pallet.',
       'No laboratório, entregue a encomenda. Oak chama você e o rival para receber a Pokédex e ferramentas para capturar Pokémon selvagens.',
@@ -239,6 +242,10 @@ export const chapters = [
     pokemon: 280,
     trainer: 'battles/NPC_058_School_Kid_F',
     trainerName: 'Bia',
+    portraitId: 'guide-bia',
+    stepArt: {
+      1: [{ id: 'guide-nilo', name: 'Juiz Nilo' }, { id: 'guide-otto', name: 'Otto' }],
+    },
     steps: [
       'Vá à Pousada no Bosque Oeste. Bia perdeu a lata de biscoitos, o Juiz Nilo perdeu o apito e Otto perdeu o boné.',
       'Encontre os três objetos em sequência e siga os brilhos rosa. O último objeto, na Roda dos Cogumelos, leva você à Clareira dos Risos.',
@@ -255,6 +262,9 @@ export const chapters = [
     pokemon: 208,
     trainer: 'brock',
     gymLeaderId: 'brock',
+    stepArt: {
+      1: [{ id: 'pue_galactic_pewter', name: 'Recruta Galáctica' }, { id: 'guide-looker', name: 'Looker' }],
+    },
     steps: [
       'Na chegada a Pewter, enfrente a recruta da Equipe Galáctica. Depois da batalha, encontre Looker, da Polícia Internacional.',
       'Visite o Museu e fale com Clara. A Galáctica tentou comprar uma amostra de Pedra da Lua e está investigando Mt. Moon.',
@@ -271,6 +281,10 @@ export const chapters = [
     pokemon: 447,
     trainer: 'battles/NPC_023_Youngster',
     trainerName: 'Vado',
+    portraitId: 'guide-vado',
+    stepArt: {
+      2: [{ id: 'guide-tuca', name: 'Tuca' }, { id: 'guide-biel', name: 'Biel' }],
+    },
     steps: [
       'Na Rota 3 Sul, passe pelo Prado da Lua e procure a fresta atrás do rochedo. Dona Zuza e Chefe Ramiro dão pistas sobre a grota.',
       'Aceite ajudar Riolu. Vado, Tuca e Biel mandam Mankey, Spearow e Ekans ao mesmo tempo. Vença o trio.',
@@ -305,6 +319,7 @@ export const chapters = [
     gymLeaderId: 'misty',
     stepArt: {
       1: [{ id: 'pue_rival_cerulean' }],
+      2: [{ id: 'guide-bill', name: 'Bill' }],
       5: [{ id: 'rocket_pocket_boss' }],
     },
     steps: [
@@ -345,6 +360,7 @@ export const chapters = [
     trainer: "erika",
     gymLeaderId: 'erika',
     trainerName: "Erika",
+    stepArt: { 1: [{ id: 'guide-fuji', name: 'Sr. Fuji' }] },
     steps: [
       "Em Lavender, procure Fuji na Casa dos Voluntários e mostre as etiquetas do navio. Examine a lamparina do memorial na Torre Pokémon para ver o eco. Volte a Fuji para receber a Poké Flauta.",
       "Com a flauta, vá ao ginásio de Celadon e encontre Erika na entrada. Siga a pista dela até a porta de serviço nos fundos do Cassino.",
@@ -379,6 +395,7 @@ export const chapters = [
     trainer: "looker",
     gymLeaderId: 'blaine',
     trainerName: "Looker",
+    stepArt: { 4: [{ id: 'guide-looker', name: 'Looker' }] },
     steps: [
       "Leve a folha de instruções ao laboratório de Cinnabar. Encontre Nádia e vença o técnico da Equipe Magma.",
       "Interaja com os Receptores de teste do laboratório para fazer o ensaio com Nádia. Escolha o intervalo de silêncio para receber o Calibrador Portátil.",
@@ -508,7 +525,7 @@ export const chapters = [
   {
     id: 18, title: 'A travessia no cais de New Bark', tag: 'Resgate',
     area: 'Rotas 22 e 26 · New Bark Town · Barca de Dário',
-    trainer: 'dario', trainerName: 'Dário', pokemon: 131,
+    trainer: 'dario', trainerName: 'Dário', portraitId: 'guide-dario', pokemon: 131,
     steps: [
       'Siga para oeste pelas Rotas 22 e 26. Em New Bark Town, procure o poste da maré no cais e encontre Looker e Dário.',
       'Use o calibrador para alinhar as marcas, ajude Dário com o cabo e atravesse a prancha.',
@@ -519,7 +536,7 @@ export const chapters = [
   {
     id: 19, title: 'As fichas de custódia e os créditos', tag: 'Epílogo',
     area: 'Centro Pokémon de New Bark Town · Laboratório · Cais',
-    trainer: 'dario', trainerName: 'Dário', pokemon: 54,
+    trainer: 'dario', trainerName: 'Dário', portraitId: 'guide-dario', pokemon: 54,
     steps: [
       'No Centro Pokémon, leia as quatro fichas de custódia, uma para cada Pokémon resgatado.',
       'Acompanhe a cena de entrega da Pokédex de Red no laboratório.',
