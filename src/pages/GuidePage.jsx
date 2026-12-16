@@ -199,7 +199,7 @@ function Campaign({
             <GuideTrainerArt
               key={current.id}
               portrait={portrait}
-              name={'Retrato de confronto de ' + portraitName}
+              name={(current.portrait === portrait ? 'Retrato de ' : 'Retrato de confronto de ') + portraitName}
               className="chapter-trainer"
             />
             <PokemonSprite

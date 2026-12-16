@@ -325,12 +325,17 @@ test('the three PUE 1.0.2 planning tools use guide data and preserve talent poin
 test('uses Oak’s portrait and introduces Daisy, Bill and Fuji by name', async ({ page }) => {
   await page.goto('/#guide');
   const chapter = page.locator('.chapter-content');
-  for (const title of ['A luz sobre Pallet', 'A encomenda e a Pokédex']) {
-    await page.getByRole('button', { name: new RegExp(title) }).click();
-    const oak = chapter.getByRole('img', { name: 'Retrato de Professor Oak', exact: true });
-    await expect(oak).toHaveAttribute('src', '/trainers/pue/versus/oak.png');
-    await expect.poll(() => oak.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
-  }
+  await page.getByRole('button', { name: /A luz sobre Pallet/ }).click();
+  const stepOak = chapter.locator('.step-list').getByRole('img', { name: 'Retrato de Professor Oak', exact: true });
+  await expect(stepOak).toHaveAttribute('src', '/trainers/pue/versus/oak.png');
+
+  await page.getByRole('button', { name: /A encomenda e a Pokédex/ }).click();
+  const cover = chapter.locator('.chapter-art');
+  const oak = cover.getByRole('img', { name: 'Retrato de Professor Oak', exact: true });
+  await expect(oak).toBeVisible();
+  await expect(oak).toHaveAttribute('src', '/trainers/pue/versus/oak.png');
+  await expect.poll(() => oak.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(cover.getByRole('img', { name: 'Pikachu', exact: true })).toBeVisible();
   await expect(chapter.locator('.step-list')).toContainText('Daisy');
   await expect(chapter.getByRole('img', { name: /Daisy/ })).toHaveCount(0);
   for (const [title, name] of [['O Gyarados do cabo', 'Bill'], ['A Torre Pokémon e o catálogo', 'Fuji']]) {

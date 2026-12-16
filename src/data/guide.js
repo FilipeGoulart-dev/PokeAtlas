@@ -218,10 +218,9 @@ export const chapters = [
     tag: 'Pokédex e mapa',
     pokemon: 25,
     trainer: 'oak',
-    stepArt: {
-      2: [{ name: 'Professor Oak', portrait: 'oak.png' }],
-      6: [{ id: 'pue_rival_route22' }],
-    },
+    trainerName: 'Professor Oak',
+    portrait: 'oak.png',
+    stepArt: { 6: [{ id: 'pue_rival_route22' }] },
     steps: [
       'Atravesse a Rota 1 e retire a encomenda de Oak no Poké Mart de Viridian. Volte ao laboratório em Pallet.',
       'No laboratório, entregue a encomenda. Oak chama você e o rival para receber a Pokédex e ferramentas para capturar Pokémon selvagens.',
