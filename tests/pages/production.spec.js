@@ -46,5 +46,8 @@ test('a produção continua abrindo offline com o service worker', async ({ page
   await context.setOffline(true);
   const response = await page.goto(production);
   expect(response.fromServiceWorker()).toBe(true);
+  const avatar = page.locator('.trainer-profile-button img');
+  await expect(avatar).toHaveAttribute('src', '/PokeAtlas/trainers/pue/versus/blue.png');
+  await expect.poll(() => avatar.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
   await expect(page.getByRole('heading', { name: /Nove gerações/ })).toBeVisible();
 });

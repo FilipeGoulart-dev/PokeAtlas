@@ -317,13 +317,13 @@ test('trainer name and original-game avatar preview, save and persist across pag
   await dialog.getByLabel('Nome do treinador').fill('  João de Kanto  ');
   await dialog.getByRole('radio', { name: 'Leaf', exact: true }).check();
   await expect(dialog.locator('.trainer-preview')).toContainText('Olá, João de Kanto!');
-  await expect(dialog.locator('.trainer-preview img')).toHaveAttribute('src', '/trainers/leaf.png');
+  await expect(dialog.locator('.trainer-preview img')).toHaveAttribute('src', '/trainers/pue/versus/green_battle.png');
   await dialog.getByRole('button', { name: 'Salvar perfil' }).click();
   await expect(dialog).toHaveCount(0);
   await expect(page.locator('.profile-text')).toContainText('Olá, João de Kanto!');
   await expect(page.locator('.trainer-profile-button img')).toHaveAttribute(
     'src',
-    '/trainers/leaf.png',
+    '/trainers/pue/versus/green_battle.png',
   );
   await page.getByRole('button', { name: 'Mapa de encontros', exact: true }).click();
   await page.reload();
@@ -333,8 +333,8 @@ test('trainer name and original-game avatar preview, save and persist across pag
     .click();
   await expect(dialog.getByRole('radio', { name: 'Leaf', exact: true })).toBeChecked();
   await expect(dialog.getByLabel('Nome do treinador')).toHaveValue('João de Kanto');
-  for (const name of ['red', 'leaf'])
-    expect((await request.get(`/trainers/${name}.png`)).status()).toBe(200);
+  for (const name of ['red_battle', 'green_battle'])
+    expect((await request.get(`/trainers/pue/versus/${name}.png`)).status()).toBe(200);
 });
 
 test('trainer edits cancel without saving and whitespace-only names are rejected', async ({

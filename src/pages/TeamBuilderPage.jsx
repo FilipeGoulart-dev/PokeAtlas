@@ -20,7 +20,7 @@ import { pokemon, pokemonById as byId, dexCount } from '../pokedex.js';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import locations from '../data/pba-locations.js';
 import { leaders, elite } from '../data/guide';
-import { BASE } from '../assetPath.js';
+import { characterPortraitPath, classicTrainerPortraits } from '../trainerProfile.js';
 import { typeNames, typeColors, pad, matchesPokemon, normalizeSearch } from '../lib';
 import { TYPES } from '../typeChart';
 import TypeBadge from '../TypeBadge.jsx';
@@ -238,7 +238,9 @@ function TrainerMatchups({ members, attackTypes, onPokemon }) {
             onClick={() => setTrainerId(t.id)}
             title={t.name}
           >
-            <img src={`${BASE}trainers/${t.id}.png`} alt="" />
+            {classicTrainerPortraits[t.id] && (
+              <img src={characterPortraitPath(classicTrainerPortraits[t.id])} alt="" />
+            )}
             <span>{t.name}</span>
           </button>
         ))}

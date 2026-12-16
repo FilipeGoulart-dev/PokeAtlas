@@ -2,51 +2,45 @@ import { useMemo, useState } from 'react';
 import { pokemonById } from '../pokedex.js';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import { BASE } from '../assetPath.js';
+import { characterPortraitPath } from '../trainerProfile.js';
 import { pbaLeaders as leaders } from '../data/pba-leaders.js';
 import battles from '../data/pue-battle-rosters.json' with { type: 'json' };
 import release from '../data/pue-release.json' with { type: 'json' };
 import exploration from '../data/pue-exploration.json' with { type: 'json' };
 import gymTeams from '../data/pue-gym-teams.json' with { type: 'json' };
-import versusPortraits from '../data/pue-versus-portraits.json' with { type: 'json' };
+import { characterPortrait } from '../characterPortraits.js';
 import { typeColors, normalizeSearch } from '../lib';
 import gameCatalogues from '../data/pba-game-catalogues.json' with { type: 'json' };
 import TypeBadge from '../TypeBadge.jsx';
 import { Shield, Sparkles, Info, Trophy, Search } from 'lucide-react';
 import '../catalogues.css';
 
-const pueTrainerSprites = { brock: 'brock.png', misty: 'misty.png', lt_surge: 'lt_surge.png', erika: 'erika.png', koga: 'koga.png', sabrina: 'sabrina.png', blaine: 'blaine.png', giovanni: 'giovanni.png' };
-function SpriteSheet({ file, alt, className = '' }) {
-  return <span className={'pue-sprite-sheet ' + className} role="img" aria-label={alt}
-    style={{ '--npc-sheet': 'url("' + BASE + 'trainers/pue/' + file + '")' }} />;
-}
-
-function TrainerPortrait({ portrait, sprite, name }) {
+function TrainerPortrait({ portrait, name, illustrative, compact }) {
   const [failedPortrait, setFailedPortrait] = useState(null);
-  const showPortrait = Boolean(portrait && portrait !== failedPortrait);
-  const style = showPortrait ? 'battle-versus-portrait' : sprite ? 'trainer-portrait-pue' : '';
+  if (!portrait || portrait === failedPortrait) return null;
+
   return (
-    <div className={`trainer-portrait ${style}`}>
-      {showPortrait ? (
-        <img
-          src={BASE + 'trainers/pue/versus/' + portrait}
-          alt={`Retrato de confronto de ${name}`}
-          loading="lazy"
-          onError={() => setFailedPortrait(portrait)}
-        />
-      ) : sprite ? <SpriteSheet file={sprite} alt={name} /> : null}
+    <div className={compact ? 'battle-participant-portrait' : 'trainer-portrait battle-versus-portrait'}>
+      <img
+        src={characterPortraitPath(portrait)}
+        alt={(illustrative ? 'Retrato ilustrativo de ' : 'Retrato de confronto de ') + name}
+        loading="lazy"
+        onError={() => setFailedPortrait(portrait)}
+      />
     </div>
   );
 }
 
-function BattlePoster({ name, label, area, level, portrait, sprite, accent, details, children }) {
+function BattlePoster({ name, label, area, level, portrait, illustrative, accent, details, children }) {
   return (
     <div className="battle-poster" style={{ '--poster-accent': accent }}>
       <div className="trainer-overview">
-        {(portrait || sprite) && <TrainerPortrait portrait={portrait} sprite={sprite} name={name} />}
+        {portrait && <TrainerPortrait portrait={portrait} name={name} illustrative={illustrative} />}
         <div className="battle-poster-info">
           {label && <span className="eyebrow">{label}</span>}
           <h3>{name}</h3>
           {area && <p>{area}</p>}
+          {illustrative && <small className="portrait-note">Retrato ilustrativo</small>}
           <div className="battle-poster-meta">
             {details}
             {level && <span className="trainer-level">Nv. {level}</span>}
@@ -63,9 +57,6 @@ function TrainerCard({ trainer, onPokemon, storyMode }) {
   const storyTeam = storyMode && source?.storyParty;
   const team = (storyTeam || source?.party)?.map(({ id, level }) => [id, level]) ?? trainer.team;
   const shownName = storyTeam ? source.storyName : trainer.name;
-  const sprite = storyTeam
-    ? source.storySprite ?? trainer.pueStorySprite ?? pueTrainerSprites[trainer.id]
-    : pueTrainerSprites[trainer.id];
   const portrait = storyTeam ? source.storyPortrait || trainer.pueStoryPortrait : trainer.portrait;
   const shownStory = storyTeam && trainer.id === 'giovanni'
     ? 'Blue reabre o ginásio após a Silph Co. e entrega a Insígnia da Terra ao final do desafio.'
@@ -83,7 +74,6 @@ function TrainerCard({ trainer, onPokemon, storyMode }) {
         area={trainer.city}
         level={levelLabel}
         portrait={portrait}
-        sprite={sprite}
         accent={typeColors[trainer.type]}
         details={<TypeBadge type={trainer.type} />}
       >
@@ -148,7 +138,7 @@ function BattleCard({ record, onPokemon }) {
     return { species: slot.name, id: slot.id, level, moves: [], sprite: slot.sprite };
   });
   const party = scalingParty ?? record.teams?.[teamIndex]?.party ?? record.party ?? [];
-  const portrait = versusPortraits[record.id];
+  const image = characterPortrait(record.id);
   const levels = party.map(({ level }) => level);
   const minLevel = Math.min(...levels);
   const maxLevel = Math.max(...levels);
@@ -161,8 +151,8 @@ function BattleCard({ record, onPokemon }) {
         label={battles.factionLabels[record.faction]}
         area={record.area || (record.faction ? enemyLocations(record.id) : undefined)}
         level={party.length > 0 ? record.levelRange ?? levelLabel : undefined}
-        portrait={portrait}
-        sprite={record.sprite}
+        portrait={image?.file}
+        illustrative={image?.illustrative}
         accent={factionAccent[record.faction]}
       >
         {record.scaling && <label>
@@ -178,12 +168,15 @@ function BattleCard({ record, onPokemon }) {
           </select>
         </label>}
         {record.participants && (
-          <div className="battle-participants" aria-label="Participantes do confronto">
-            {record.participants.map(({ name, sprite }) => <figure key={name}>
-              <SpriteSheet file={sprite} alt={name} />
-              <figcaption>{name}</figcaption>
-            </figure>)}
-          </div>
+          <ul className="battle-participants" aria-label="Participantes do confronto">
+            {record.participants.map(({ name }) => (
+              <li key={name}>
+                <TrainerPortrait portrait={characterPortrait('guide-' + name.toLowerCase())?.file} name={name} illustrative compact />
+                <span>{name}</span>
+                <small className="portrait-note">Retrato ilustrativo</small>
+              </li>
+            ))}
+          </ul>
         )}
         {record.teams && (
           <label className="battle-starter">

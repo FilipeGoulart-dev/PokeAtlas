@@ -980,7 +980,6 @@
   width: 44px;
   height: 44px;
   object-fit: contain;
-  image-rendering: pixelated;
 }
 .matchup-cards {
   display: grid;
@@ -2246,4 +2245,121 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.guide-table-scroll {
+  margin: 14px 0;
+  overflow-x: auto;
+}
+
+.guide-reference-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.guide-reference-table caption {
+  margin-bottom: 8px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.guide-reference-table :is(th, td) {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.guide-exploration kbd {
+  display: inline-block;
+  margin-inline: 2px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.guide-tool-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 16px;
+}
+
+.guide-tool-inputs .tool-select {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.guide-tool-inputs :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.guide-tool-result {
+  padding: 10px 12px;
+  margin-block: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.guide-tool-result :is(p, ul) {
+  margin-block: 4px;
+}
+
+.guide-tool-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.talent-planner-list {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.talent-planner-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.talent-planner-row > div:first-child {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.talent-planner-row :is(p, small, strong, span) {
+  margin-block: 4px;
+}
+
+.talent-planner-row small,
+.talent-planner-row > div:first-child > span {
+  display: block;
+  color: var(--ink-soft);
+}
+
+.talent-planner-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.talent-planner-stepper button {
+  min-width: 40px;
+  min-height: 40px;
+  justify-content: center;
+  padding: 4px;
 }

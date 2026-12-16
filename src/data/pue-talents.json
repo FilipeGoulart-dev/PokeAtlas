@@ -1,0 +1,248 @@
+{
+  "Desafiante": [
+    {
+      "id": "folego",
+      "name": "Fôlego",
+      "tier": 1,
+      "max": 3,
+      "cost": 1,
+      "effect": "Recarga e cansaço da esquiva 10% menores por nível (até 30%)"
+    },
+    {
+      "id": "leitura-do-golpe",
+      "name": "Leitura do Golpe",
+      "tier": 1,
+      "max": 3,
+      "cost": 1,
+      "effect": "O preparo dos golpes do adversário dura 6% mais por nível (até 18%)"
+    },
+    {
+      "id": "ritmo",
+      "name": "Ritmo",
+      "tier": 1,
+      "max": 3,
+      "cost": 1,
+      "effect": "Recarga dos seus golpes 4% menor por nível (até 12%)"
+    },
+    {
+      "id": "terceira-troca",
+      "name": "Terceira Troca",
+      "tier": 2,
+      "max": 1,
+      "cost": 2,
+      "effect": "3 trocas por luta em vez de 2 nas lutas contra treinador"
+    },
+    {
+      "id": "instinto",
+      "name": "Instinto",
+      "tier": 2,
+      "max": 3,
+      "cost": 1,
+      "effect": "Dano 4% maior por nível (até 12%) contra Pokémon de treinador, líder, chefe e lendário. Selvagem comum não conta"
+    },
+    {
+      "id": "entrada-segura",
+      "name": "Entrada Segura",
+      "tier": 2,
+      "max": 3,
+      "cost": 1,
+      "effect": "Quem entra por troca fica 0,5 s a mais por nível sem levar golpe (até 1,5 s)"
+    },
+    {
+      "id": "ultima-reserva",
+      "name": "Última Reserva",
+      "tier": 3,
+      "max": 3,
+      "cost": 1,
+      "effect": "Com menos de 25% de vida, dano 5% maior por nível (até 15%)"
+    },
+    {
+      "id": "segundo-folego",
+      "name": "Segundo Fôlego",
+      "tier": 3,
+      "max": 1,
+      "cost": 5,
+      "effect": "Uma vez por luta, o primeiro Pokémon seu que cairia fica com 10% da vida e aguenta firme por 1,5 s"
+    }
+  ],
+  "Criador": [
+    {
+      "id": "olho-de-criador",
+      "name": "Olho de Criador",
+      "tier": 1,
+      "max": 1,
+      "cost": 1,
+      "effect": "Mostra o sexo do selvagem e o ícone de potencial com 2 faixas (Comum, Bom)"
+    },
+    {
+      "id": "observar",
+      "name": "Observar",
+      "tier": 1,
+      "max": 1,
+      "cost": 1,
+      "effect": "Mostra a natureza do selvagem e libera segurar a tecla OBSERVAR (precisa do Olho de Criador)",
+      "requires": {
+        "id": "olho-de-criador",
+        "rank": 1
+      }
+    },
+    {
+      "id": "leitura-de-iv",
+      "name": "Leitura de IV",
+      "tier": 1,
+      "max": 3,
+      "cost": 1,
+      "effect": "Cada nível revela 2 atributos de IV (3 níveis mostram os 6)"
+    },
+    {
+      "id": "ovos-de-qualidade-i",
+      "name": "Ovos de Qualidade I",
+      "tier": 1,
+      "max": 1,
+      "cost": 1,
+      "effect": "Ovo da Creche com 1 IV perfeito garantido"
+    },
+    {
+      "id": "faixas-de-potencial",
+      "name": "Faixas de Potencial",
+      "tier": 2,
+      "max": 3,
+      "cost": 1,
+      "effect": "O ícone passa a mostrar Ótimo, depois Excelente, depois Perfeito"
+    },
+    {
+      "id": "ovos-de-qualidade-ii",
+      "name": "Ovos de Qualidade II",
+      "tier": 2,
+      "max": 1,
+      "cost": 2,
+      "effect": "2 IVs perfeitos e 1 acima da média (25 ou mais)"
+    },
+    {
+      "id": "choca-rapido",
+      "name": "Choca Rápido",
+      "tier": 2,
+      "max": 2,
+      "cost": 1,
+      "effect": "Ovos precisam de 25% menos passos por nível (até metade)"
+    },
+    {
+      "id": "creche-generosa",
+      "name": "Creche Generosa",
+      "tier": 2,
+      "max": 2,
+      "cost": 1,
+      "effect": "O ovo da Creche fica pronto 25% mais cedo por nível"
+    },
+    {
+      "id": "natureza-herdada",
+      "name": "Natureza Herdada",
+      "tier": 2,
+      "max": 1,
+      "cost": 2,
+      "effect": "O ovo nasce com a natureza do pai ou mãe deixado na Creche"
+    },
+    {
+      "id": "ovos-de-qualidade-iii",
+      "name": "Ovos de Qualidade III",
+      "tier": 3,
+      "max": 1,
+      "cost": 2,
+      "effect": "3 IVs perfeitos e 2 acima da média"
+    },
+    {
+      "id": "golpe-de-heranca",
+      "name": "Golpe de Herança",
+      "tier": 3,
+      "max": 1,
+      "cost": 2,
+      "effect": "O ovo nasce sabendo um golpe do pai ou mãe que a espécie aprende"
+    },
+    {
+      "id": "linhagem-perfeita",
+      "name": "Linhagem Perfeita",
+      "tier": 3,
+      "max": 1,
+      "cost": 4,
+      "effect": "Ovos com 4 IVs perfeitos e 2 acima da média. No time, EXAMINAR OVO mostra IVs, natureza e sexo antes de chocar"
+    }
+  ],
+  "Cuidador": [
+    {
+      "id": "laco-forte",
+      "name": "Laço Forte",
+      "tier": 1,
+      "max": 3,
+      "cost": 1,
+      "effect": "Todo ganho de amizade 20% maior por nível (até 60%). Soma com o Sino Reconfortante"
+    },
+    {
+      "id": "cozinha-de-campo",
+      "name": "Cozinha de Campo",
+      "tier": 1,
+      "max": 3,
+      "cost": 1,
+      "effect": "Mingau é sempre livre. Nível 1: Legumes e Chá de Ervas. Nível 2: Ensopado e Curry. Nível 3: Gratinado e Caldo"
+    },
+    {
+      "id": "mao-boa",
+      "name": "Mão Boa",
+      "tier": 1,
+      "max": 3,
+      "cost": 1,
+      "effect": "Poções, frutas e comida curam 10% a mais por nível (até 30%)"
+    },
+    {
+      "id": "recuperacao",
+      "name": "Recuperação",
+      "tier": 2,
+      "max": 1,
+      "cost": 2,
+      "effect": "Depois de cada luta vencida, o time perde veneno, queimadura, paralisia, sono e congelamento"
+    },
+    {
+      "id": "exp-compartilhada",
+      "name": "Exp. Compartilhada",
+      "tier": 2,
+      "max": 3,
+      "cost": 1,
+      "effect": "O marcado no EXP Share recebe 38%, 47% e 55% em vez de 30%"
+    },
+    {
+      "id": "banquete",
+      "name": "Banquete",
+      "tier": 2,
+      "max": 1,
+      "cost": 1,
+      "effect": "Libera a receita do Banquete (precisa da Cozinha de Campo no nível 3)",
+      "requires": {
+        "id": "cozinha-de-campo",
+        "rank": 3
+      }
+    },
+    {
+      "id": "amizade-firme",
+      "name": "Amizade Firme",
+      "tier": 2,
+      "max": 1,
+      "cost": 2,
+      "effect": "Desmaiar não tira amizade"
+    },
+    {
+      "id": "voz-de-confianca",
+      "name": "Voz de Confiança",
+      "tier": 3,
+      "max": 3,
+      "cost": 1,
+      "effect": "A chance de um Pokémon acima do limite de obediência ignorar você cai 20% por nível (até 60%)"
+    },
+    {
+      "id": "nunca-sozinho",
+      "name": "Nunca Sozinho",
+      "tier": 3,
+      "max": 1,
+      "cost": 5,
+      "effect": "Quem cair na luta volta com 25% da vida quando a luta acaba. Uma vez por dia do jogo, cura todo o time fora da luta (botão na tela de talentos)"
+    }
+  ]
+}

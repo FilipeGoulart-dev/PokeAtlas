@@ -25,11 +25,15 @@ test('PUE 1.0 shows Blue, the new League and the epilogue through the credits', 
   await page.getByRole('button', { name: /As fichas de custódia e os créditos/ }).click();
   await expect(page.locator('.chapter-content')).toContainText('Centro Pokémon de New Bark Town');
   await expect(page.locator('.chapter-content')).toContainText('acompanhe os créditos');
-  await page.getByText('Exploração e pedidos · 32 pedidos').click();
+  await page.getByRole('tab', { name: 'Exploração' }).click();
+  await page.getByText('Exploração e pedidos · 38 pedidos').click();
   await expect(page.getByText(/New Bark Town abrem com 4 insígnias/)).toBeVisible();
+  await expect(page.getByText(/Starmie é uma montaria aquática de 7 m/)).toBeVisible();
+  await page.locator('.guide-exploration').getByText('LAVENDER', { exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'O sino do portão · Artesã Íris' })).toBeVisible();
 });
 
-test('PUE 1.0.1c shows scripted locations on the map, Pokédex and Guide', async ({ page }) => {
+test('PUE 1.0.3 shows scripted locations on the map, Pokédex and Guide', async ({ page }) => {
   await page.goto('/#map');
   const search = page.getByRole('textbox', { name: 'Buscar no mapa' });
   await search.fill('Riolu');
@@ -43,14 +47,15 @@ test('PUE 1.0.1c shows scripted locations on the map, Pokédex and Guide', async
   await page.goto('/#guide');
   await page.getByRole('button', { name: /O Fantasma da Pousada/ }).click();
   await expect(page.locator('.chapter-content')).toContainText('Roda dos Cogumelos');
-  await expect(page.getByRole('img', { name: 'Otto', exact: true })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Retrato ilustrativo de Otto' })).toBeVisible();
   await page.getByRole('button', { name: /A Grota do Rochedo/ }).click();
-  await expect(page.getByRole('img', { name: 'Tuca', exact: true })).toBeVisible();
+  await expect(page.locator('.step-list')).toContainText('Tuca e Biel');
   await page.goto('/#leaders');
   await page.getByRole('button', { name: /Adversários/ }).click();
   await page.getByPlaceholder('Buscar treinador, local, Pokémon ou golpe').fill('Vado');
   await expect(page.getByRole('heading', { name: 'Vado, Tuca e Biel' })).toBeVisible();
-  await expect(page.getByRole('img', { name: 'Tuca', exact: true })).toBeVisible();
+  const participants = page.getByRole('list', { name: 'Participantes do confronto' });
+  await expect(participants.getByRole('img', { name: 'Retrato ilustrativo de Tuca' })).toBeVisible();
 });
 
 test('PUE 1.0 scales Route 26 adversaries with the player team', async ({ page }) => {
@@ -100,18 +105,20 @@ test('PUE 1.0 keeps the right portraits for each gym roster and the lighthouse s
   await expect.poll(() => surge.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
 });
 
-test('PUE 1.0 uses the Misty sprite when her combat portrait fails to load', async ({ page }) => {
+test('PUE 1.0 leaves Misty’s card usable when her portrait fails to load', async ({ page }) => {
   await page.route('**/pue_v1_misty_10_luta.png', (route) => route.abort());
   await page.goto('/#leaders');
   const misty = page.locator('.trainer-card').filter({ has: page.getByRole('heading', { name: 'Misty', exact: true }) });
   await misty.scrollIntoViewIfNeeded();
-  await expect(misty.getByRole('img', { name: 'Misty', exact: true })).toHaveAttribute('style', /misty_10\.png/);
+  await expect(misty.locator('.trainer-portrait')).toHaveCount(0);
+  await expect(misty).toContainText('Misty');
   await page.goto('/#guide');
   await page.getByRole('button', { name: /O Gyarados do cabo/ }).click();
-  await expect(page.getByRole('img', { name: 'Misty', exact: true })).toHaveAttribute('style', /misty_10\.png/);
+  await expect(page.locator('.chapter-trainer')).toHaveCount(0);
+  await expect(page.locator('.step-list')).toContainText('Misty');
 });
 
-test('PUE 1.0 shows the League combat portraits and keeps the sprites for the other entrants', async ({ page }) => {
+test('PUE 1.0 shows the League portraits and labels illustrative portraits', async ({ page }) => {
   await page.goto('/#leaders');
   await page.getByRole('button', { name: 'Liga Pokémon' }).click();
   for (const [name, file] of Object.entries({
@@ -127,11 +134,13 @@ test('PUE 1.0 shows the League combat portraits and keeps the sprites for the ot
     await expect(image).toHaveAttribute('src', `/trainers/pue/versus/${file}`);
     await expect.poll(() => image.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
   }
-  await expect(page.getByRole('img', { name: 'Elisa', exact: true }))
-    .toHaveAttribute('style', /NPC_055_Scientist_F\.png/);
+  const elisa = page.locator('.trainer-card').filter({ has: page.getByRole('heading', { name: 'Elisa', exact: true }) });
+  await expect(elisa).toBeVisible();
+  await expect(elisa.getByRole('img', { name: 'Retrato ilustrativo de Elisa' })).toHaveAttribute('src', /ace_2\.png$/);
+  await expect(elisa.getByText('Retrato ilustrativo', { exact: true })).toBeVisible();
 });
 
-test('PUE 1.0 shows Kai’s final portrait in Rival and restores the Rocket and Galactic sprites when needed', async ({ page }) => {
+test('PUE 1.0 shows Kai’s final portrait and illustrative portraits for the Galactic opponents', async ({ page }) => {
   await page.route('**/pue_v1_proton_10_luta.png', (route) => route.abort());
   await page.goto('/#leaders');
   await page.getByRole('button', { name: 'Rival', exact: true }).click();
@@ -148,14 +157,14 @@ test('PUE 1.0 shows Kai’s final portrait in Rival and restores the Rocket and 
   await search.fill('rocket_proton');
   const proton = page.getByRole('heading', { name: 'Proton', exact: true });
   await proton.scrollIntoViewIfNeeded();
-  await expect(page.getByRole('img', { name: 'Proton', exact: true }))
-    .toHaveAttribute('style', /proton_10\.png/);
+  await expect(page.locator('.trainer-card').filter({ has: proton }).locator('.trainer-portrait')).toHaveCount(0);
   await search.clear();
   await page.getByRole('combobox', { name: 'Filtrar facção' }).selectOption('galactic_grunt');
-  await expect(page.getByRole('img', { name: 'Recruta Galáctica', exact: true }))
-    .toHaveAttribute('style', /NPC_192_Galactic_Grunt_F\.png/);
-  await expect(page.getByRole('img', { name: 'Saturn', exact: true }))
-    .toHaveAttribute('style', /NPC_195_Galactic_Commander_Saturn\.png/);
+  await expect(page.getByRole('heading', { name: 'Recruta Galáctica', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Saturn', exact: true })).toBeVisible();
+  for (const name of ['Recruta Galáctica', 'Recruta Galáctico', 'Saturn']) {
+    await expect(page.getByRole('img', { name: 'Retrato ilustrativo de ' + name, exact: true })).toBeVisible();
+  }
 });
 
 test('PUE 1.0 illustrates the League rounds and exams in the journey guide', async ({ page }) => {
@@ -171,8 +180,8 @@ test('PUE 1.0 illustrates the League rounds and exams in the journey guide', asy
   const dora = bracket.getByRole('img', { name: 'Retrato de confronto de Dora' });
   await dora.scrollIntoViewIfNeeded();
   await expect.poll(() => dora.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
-  await expect(bracket.getByRole('img', { name: 'Celso', exact: true }))
-    .toHaveAttribute('style', /NPC_109\.png/);
+  await expect(bracket).toContainText('Celso');
+  await expect(bracket.getByRole('img', { name: 'Retrato ilustrativo de Celso' })).toHaveAttribute('src', /ace_5\.png$/);
 
   await page.getByRole('button', { name: /As quatro assinaturas e Lance/ }).click();
   for (const name of ['Lorelei', 'Bruno', 'Agatha', 'Will', 'Lance']) {
@@ -198,8 +207,166 @@ test('PUE 1.0 uses the Rocket and Kai art for their own guide encounters', async
     .toHaveAttribute('src', /\/proton\.png$/);
 
   await page.getByRole('button', { name: /O leilão e Giovanni/ }).click();
-  await expect(chapter.getByRole('img', { name: 'Giovanni', exact: true }))
-    .toHaveAttribute('style', /giovanni_10\.png/);
-  await expect(chapter.getByRole('img', { name: 'Ariana', exact: true }))
-    .toHaveAttribute('style', /ariana_10\.png/);
+  await expect(chapter.locator('.chapter-trainer')).toHaveCount(0);
+  await expect(chapter.getByRole('img', { name: 'Retrato de Ariana', exact: true }))
+    .toHaveAttribute('src', /ariana\.png$/);
+});
+
+test('PUE 1.0.2 links Skill Swap to TM48', async ({ page }) => {
+  await page.goto('/#moves');
+  await page.getByLabel('Buscar golpes').fill('TM48');
+  const move = page.locator('.move-card');
+  await expect(move).toHaveCount(1);
+  await expect(move.getByRole('heading', { name: 'Skill Swap' })).toBeVisible();
+  await expect(move).toContainText('trocam de habilidade');
+
+  await page.goto('/#items');
+  await page.getByLabel('Buscar itens').fill('TM48');
+  await expect(page.locator('.item-taught-move strong')).toHaveText('Skill Swap');
+});
+
+test('PUE 1.0.3 mostra os pesos e marcos do Safári e os adversários do ginásio de Blue', async ({ page }) => {
+  await page.goto('/#map');
+  await page.getByRole('button', { name: 'Abrir Zona Safari', exact: true }).click();
+  const safari = page.getByRole('complementary', { name: 'Detalhes do destino' });
+  await safari.getByText('Coordenadas no jogo', { exact: true }).click();
+  await expect(safari.getByText(/Saída do túnel no Vale.*X 390,5.*Z -73,5/)).toBeVisible();
+  await safari.getByLabel('Área de encontro no destino').selectOption({
+    label: 'Zona Safari · Vale da Grande Travessia (manada) (todos os modos de encontro)',
+  });
+  await expect(safari.getByRole('button', { name: /Ver captura de Tauros em.*manada/ }))
+    .toContainText('Peso 60');
+
+  await page.goto('/#leaders');
+  await page.getByRole('button', { name: /^Adversários/ }).click();
+  await page.getByPlaceholder('Buscar treinador, local, Pokémon ou golpe').fill('arena de Blue');
+  const cora = page.locator('.trainer-card').filter({ has: page.getByRole('heading', { name: 'Cora', exact: true }) });
+  const bento = page.locator('.trainer-card').filter({ has: page.getByRole('heading', { name: 'Bento', exact: true }) });
+  await expect(cora).toContainText('Sandslash');
+  await expect(cora).toContainText('Marowak');
+  await expect(bento).toContainText('Dugtrio');
+  await expect(bento).toContainText('Golem');
+  await expect(page.getByText('Equipes e retratos extraídos de Project Ultimate Evolved 1.0.3.')).toBeVisible();
+});
+
+test('PUE 1.0.2 organizes the journey and combat references into accessible tabs', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#guide');
+  const campaign = page.getByRole('tab', { name: 'Campanha' });
+  await expect(campaign).toHaveAttribute('aria-selected', 'true');
+  await page.getByText('Novidades da 1.0.2').click();
+  await expect(page.getByRole('heading', { name: 'Discord, nuvem e cópia de segurança' })).toBeVisible();
+  await campaign.focus();
+  await campaign.press('ArrowRight');
+  const exploration = page.getByRole('tabpanel', { name: 'Exploração' });
+  await expect(exploration).toBeVisible();
+  await exploration.getByText('Mineração e atividades de coleta').click();
+  await expect(exploration.getByRole('table', { name: 'Achados da Pedreira Velha' })).toBeVisible();
+  await exploration.getByText('Piquenique e receitas').click();
+  await expect(exploration.getByRole('table', { name: 'Receitas do piquenique' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  await page.getByRole('tab', { name: 'Progressão' }).click();
+  await page.getByText('Nível de Treinador, obediência e talentos').click();
+  await expect(page.getByRole('tabpanel', { name: 'Progressão' })).toContainText('Desafiante');
+  await page.getByRole('tab', { name: 'Segredos' }).click();
+  await expect(page.getByText(/Depois do confronto na Silph/)).toBeHidden();
+  await page.getByText('Articuno, Zapdos e Moltres', { exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Ver Articuno' })).toBeVisible();
+
+  await campaign.click();
+  await page.getByText('Novidades da 1.0.2').click();
+  await page.getByRole('link', { name: 'Ver Mecânicas do PUE' }).click();
+  await expect(page).toHaveURL(/#tools\/mechanics$/);
+  await expect(page.getByRole('tab', { name: 'Mecânicas do PUE' })).toHaveAttribute('aria-selected', 'true');
+  await page.getByText('Smokescreen e luta no co-op').click();
+  await expect(page.getByRole('tabpanel', { name: 'Mecânicas do PUE' })).toContainText('20 m');
+});
+
+
+test('the three PUE 1.0.2 planning tools use guide data and preserve talent points', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#guide');
+  await page.getByRole('tab', { name: 'Progressão' }).click();
+  await page.getByText('Planejador de talentos', { exact: true }).click();
+  await page.getByLabel('Nível de Treinador', { exact: true }).fill('10');
+  await page.getByLabel('Árvore de talentos').selectOption('Cuidador');
+  const addBanquet = page.getByRole('button', { name: 'Adicionar nível de Banquete' });
+  await expect(addBanquet).toBeDisabled();
+  const addCooking = page.getByRole('button', { name: 'Adicionar nível de Cozinha de Campo' });
+  for (let rank = 0; rank < 3; rank++) await addCooking.click();
+  const addBond = page.getByRole('button', { name: 'Adicionar nível de Laço Forte' });
+  await addBond.click();
+  await addBond.click();
+  await addBanquet.click();
+  await expect(page.getByRole('button', { name: 'Remover nível de Cozinha de Campo' })).toBeDisabled();
+  await expect(page.getByText('6 pontos gastos', { exact: true })).toBeVisible();
+  await page.getByLabel('Já usei a redistribuição gratuita no jogo').check();
+  await expect(page.getByText('₽6.000', { exact: true })).toBeVisible();
+
+  await page.getByRole('tab', { name: 'Exploração' }).click();
+  await page.getByText('Calculadora do Concurso de Captura', { exact: true }).click();
+  await page.getByLabel('Espécie no concurso').selectOption('caterpie');
+  await page.getByLabel('Nível do Pokémon', { exact: true }).fill('7');
+  await page.getByLabel('Pokémon Shiny', { exact: true }).check();
+  await expect(page.getByText('106 pontos', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Recompensa única.*Quick Claw/)).toBeVisible();
+
+  await page.getByText('Planejador de mineração', { exact: true }).click();
+  await page.getByLabel('Item desejado').selectOption('Hard Stone');
+  await page.getByLabel('Veios de caverna', { exact: true }).fill('0');
+  await expect(page.locator('.guide-tool-result').filter({ hasText: 'Hard Stone' })).toContainText('74,81%');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  await page.reload();
+  await page.getByRole('tab', { name: 'Progressão' }).click();
+  await page.getByText('Planejador de talentos', { exact: true }).click();
+  await expect(page.getByText('6 pontos gastos', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Nível de Treinador', { exact: true })).toHaveValue('10');
+});
+
+
+test('uses Oak’s portrait and labels the illustrations of Daisy, Bill and Fuji', async ({ page }) => {
+  await page.goto('/#guide');
+  const chapter = page.locator('.chapter-content');
+  await page.getByRole('button', { name: /A luz sobre Pallet/ }).click();
+  const stepOak = chapter.locator('.step-list').getByRole('img', { name: 'Retrato de Professor Oak', exact: true });
+  await expect(stepOak).toHaveAttribute('src', '/trainers/pue/versus/oak.png');
+
+  await page.getByRole('button', { name: /A encomenda e a Pokédex/ }).click();
+  const cover = chapter.locator('.chapter-art');
+  const oak = cover.getByRole('img', { name: 'Retrato de Professor Oak', exact: true });
+  await expect(oak).toBeVisible();
+  await expect(oak).toHaveAttribute('src', '/trainers/pue/versus/oak.png');
+  await expect.poll(() => oak.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(cover.getByRole('img', { name: 'Pikachu', exact: true })).toBeVisible();
+  await expect(chapter.locator('.step-list')).toContainText('Daisy');
+  await expect(chapter.getByRole('img', { name: 'Retrato ilustrativo de Daisy' })).toBeVisible();
+  for (const [title, name] of [['O Gyarados do cabo', 'Bill'], ['A Torre Pokémon e o catálogo', 'Sr. Fuji']]) {
+    await page.getByRole('button', { name: new RegExp(title) }).click();
+    const illustration = chapter.getByRole('img', { name: 'Retrato ilustrativo de ' + name });
+    await expect(illustration).toBeVisible();
+    await expect.poll(() => illustration.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(chapter.getByText('Retrato ilustrativo', { exact: true })).toBeVisible();
+  }
+});
+
+test('Kai and Lia story portraits can be previewed and saved as avatars', async ({ page }) => {
+  await page.goto('/#guide');
+  const profile = page.getByRole('button', { name: 'Personalizar treinador: Treinador', exact: true });
+  await profile.click();
+  const dialog = page.getByRole('dialog', { name: 'Personalizar treinador', exact: true });
+  await dialog.getByRole('button', { name: 'Retratos do PUE', exact: true }).click();
+  for (const [name, file] of [['Kai · História', 'pue_v1_kai.png'], ['Lia · História', 'pue_v1_lia.png']]) {
+    await dialog.getByRole('radio', { name, exact: true }).check();
+    const preview = dialog.getByRole('img', { name: 'Avatar: ' + name, exact: true });
+    await expect(preview).toHaveAttribute('src', '/trainers/pue/versus/' + file);
+    await expect.poll(() => preview.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  await dialog.getByRole('button', { name: 'Salvar perfil', exact: true }).click();
+  await page.reload();
+  await expect(profile.getByRole('img', { name: 'Avatar: Lia · História', exact: true })).toHaveAttribute(
+    'src',
+    '/trainers/pue/versus/pue_v1_lia.png',
+  );
 });

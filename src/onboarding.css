@@ -166,7 +166,7 @@
   border: 1px solid var(--line);
 }
 
-.onboarding-oak-sprite {
+.onboarding-oak-portrait {
   width: 68px;
   height: 68px;
   border-radius: 14px;
@@ -178,11 +178,10 @@
   flex-shrink: 0;
 }
 
-.onboarding-oak-sprite img {
+.onboarding-oak-portrait img {
   width: 58px;
   height: 58px;
   object-fit: contain;
-  image-rendering: pixelated;
 }
 
 .onboarding-oak-quote {

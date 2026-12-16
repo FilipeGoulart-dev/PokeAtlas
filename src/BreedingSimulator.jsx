@@ -75,6 +75,16 @@ export function BreedingSimulatorPage({ onPokemon }) {
         <span className="reference-chip"><Egg size={14} /> PUE {daycareVersion}</span>
       </div>
 
+      <details className="guide-exploration">
+        <summary>Como funciona a Creche no PUE 1.0.2</summary>
+        <p>Deposite um macho e uma fêmea com grupo de ovo em comum, ou use Ditto com um
+          Pokémon compatível. O filhote pertence à família da mãe ou à do outro Pokémon com Ditto.</p>
+        <p>O primeiro ovo fica pronto em 1 a 3 dias de jogo para casais da mesma espécie e em
+          2 a 4 dias para espécies diferentes ou com Ditto. Ele nasce no nível 5 após 1.280 passos.</p>
+        <p>Cada IV é sorteado entre os dois pais e recebe uma pequena variação. A estimativa
+          abaixo usa os IVs de um dos pais e os bônus do nível de Criador escolhido.</p>
+      </details>
+
       <div className="daycare-layout">
         <section className="daycare-panel" aria-labelledby="daycare-input-title">
           <div className="daycare-panel-heading">

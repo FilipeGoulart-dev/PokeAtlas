@@ -58,6 +58,44 @@
     "plaque": "LAVENDER TOWN",
     "nearby": [
       "tower"
+    ],
+    "landmarks": [
+      {
+        "id": "lv_east_bridge",
+        "name": "Ponte para a Vila do Riacho",
+        "zone": "lavender_town",
+        "world": [
+          775,
+          -262.6
+        ]
+      },
+      {
+        "id": "lv_oficina_door",
+        "name": "Porta da Oficina dos Sinos",
+        "zone": "lavender_town",
+        "world": [
+          785,
+          -276.97200000000004
+        ]
+      },
+      {
+        "id": "volunteer_house",
+        "name": "Casa dos Voluntários",
+        "zone": "lavender_town",
+        "world": [
+          737.694,
+          -267.76
+        ]
+      },
+      {
+        "id": "lv_morro",
+        "name": "Morro de Lavender",
+        "zone": "lavender_town",
+        "world": [
+          829.6,
+          -259
+        ]
+      }
     ]
   },
   {
@@ -80,7 +118,45 @@
     "x": 0.4872,
     "y": 0.3502,
     "badge": "rainbow_badge",
-    "plaque": "CELADON CITY"
+    "plaque": "CELADON CITY",
+    "landmarks": [
+      {
+        "id": "cc_norte",
+        "name": "Acesso ao bairro norte",
+        "zone": "celadon_city",
+        "world": [
+          300,
+          -315.5
+        ]
+      },
+      {
+        "id": "cc_parque_sul",
+        "name": "Parque sul",
+        "zone": "celadon_city",
+        "world": [
+          307,
+          -214.5
+        ]
+      },
+      {
+        "id": "cc_estufa_door",
+        "name": "Porta da estufa",
+        "zone": "celadon_city",
+        "world": [
+          289,
+          -196
+        ]
+      },
+      {
+        "id": "shop_17_pizza",
+        "name": "Pizzaria",
+        "zone": "celadon_city",
+        "world": [
+          364.162,
+          -250.682
+        ]
+      }
+    ]
   },
   {
     "id": "saffron_city",
@@ -493,7 +569,85 @@
     "x": 0.52,
     "y": 0.662,
     "badge": null,
-    "plaque": "ZONA SAFARI"
+    "plaque": "ZONA SAFARI",
+    "landmarks": [
+      {
+        "id": "sv_tunel",
+        "name": "Saída do túnel no Vale da Grande Travessia",
+        "zone": "safari_vale",
+        "world": [
+          390.5,
+          -73.5
+        ]
+      },
+      {
+        "id": "sv_estacao",
+        "name": "Estação de pesquisa",
+        "zone": "safari_vale",
+        "world": [
+          336,
+          -73.6
+        ]
+      },
+      {
+        "id": "sv_mirante",
+        "name": "Mirante",
+        "zone": "safari_vale",
+        "world": [
+          404,
+          -110
+        ]
+      },
+      {
+        "id": "sv_cachoeira",
+        "name": "Cachoeira",
+        "zone": "safari_vale",
+        "world": [
+          284,
+          -140
+        ]
+      },
+      {
+        "id": "SVSpawnBrejo",
+        "name": "Encontros no Brejo Baixo",
+        "zone": "safari_vale",
+        "world": [
+          286,
+          -122
+        ],
+        "table": "safari_vale_brejo"
+      },
+      {
+        "id": "SVManada",
+        "name": "Manadas da planície",
+        "zone": "safari_vale",
+        "world": [
+          350,
+          -152
+        ],
+        "table": "safari_vale_manada"
+      },
+      {
+        "id": "SVSpawnPlanO",
+        "name": "Encontros na planície oeste",
+        "zone": "safari_vale",
+        "world": [
+          326,
+          -124
+        ],
+        "table": "safari_vale_planicie"
+      },
+      {
+        "id": "SVSpawnPlanL",
+        "name": "Encontros na planície leste",
+        "zone": "safari_vale",
+        "world": [
+          378,
+          -126
+        ],
+        "table": "safari_vale_planicie"
+      }
+    ]
   },
   {
     "id": "seafoam_islands",

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { pokemonById } from '../pokedex.js';
 import PokemonSprite from '../components/PokemonSprite.jsx';
-import { BASE } from '../assetPath.js';
+import { characterPortraitPath } from '../trainerProfile.js';
 import { chapters } from '../data/guide';
 import { pbaLeaders } from '../data/pba-leaders.js';
 import release from '../data/pue-release.json' with { type: 'json' };
@@ -9,9 +9,11 @@ import gymTeams from '../data/pue-gym-teams.json' with { type: 'json' };
 import exploration from '../data/pue-exploration.json' with { type: 'json' };
 import { encounterCeilingNote } from '../locations.js';
 import battles from '../data/pue-battle-rosters.json' with { type: 'json' };
-import versusPortraits from '../data/pue-versus-portraits.json' with { type: 'json' };
+import { characterPortrait } from '../characterPortraits.js';
 import { pad } from '../lib';
 import Pokeball from '../components/Pokeball.jsx';
+import SectionTabs from '../components/SectionTabs.jsx';
+import { ExplorationTopics, ProgressionTopics, ReleaseHighlights, SecretsTopics } from './PueJourneyTopics.jsx';
 import {
   BookOpen,
   ChevronRight,
@@ -34,45 +36,43 @@ const storyBattles = new Map([
   battles.league.story.champion,
 ].map((trainer) => [trainer.id, trainer]));
 
-function GuideTrainerArt({ portrait, name, sheet, fallback, className, loading }) {
+function GuideTrainerArt({ portrait, name, className, loading }) {
   const [failedPortrait, setFailedPortrait] = useState(null);
-  if (portrait && portrait !== failedPortrait) {
-    return <img
-      className={className + ' chapter-trainer-portrait'}
-      src={`${BASE}trainers/pue/versus/${portrait}`}
-      alt={`Retrato de confronto de ${name}`}
+  if (!portrait || portrait === failedPortrait) return null;
+  return (
+    <img
+      className={className}
+      src={characterPortraitPath(portrait)}
+      alt={name}
       onError={() => setFailedPortrait(portrait)}
       loading={loading}
-    />;
-  }
-  if (sheet) {
-    return <span
-      className={className + ' chapter-trainer-sheet'}
-      role="img"
-      aria-label={name}
-      style={{ backgroundImage: `url("${BASE}trainers/pue/${sheet}")` }}
-    />;
-  }
-  return fallback ? <img className={className} src={fallback} alt={name} /> : null;
+    />
+  );
 }
 
 function GuideStepArt({ figures }) {
-  return <div className="chapter-step-art">
-    {figures.map(({ id, name, sprite }) => {
-      const trainer = storyBattles.get(id);
-      const label = name ?? trainer?.name;
-      return <figure key={id ?? label}>
-        <GuideTrainerArt
-          portrait={versusPortraits[id]}
-          name={label}
-          sheet={sprite ?? trainer?.sprite}
-          className="chapter-step-image"
-          loading="lazy"
-        />
-        <figcaption>{label}</figcaption>
-      </figure>;
-    })}
-  </div>;
+  const portraits = figures.flatMap(({ id, name, portrait }) => {
+    const image = characterPortrait(id, portrait);
+    if (!image) return [];
+    const label = name ?? storyBattles.get(id)?.name;
+    const prefix = image.illustrative ? 'Retrato ilustrativo de ' : portrait ? 'Retrato de ' : 'Retrato de confronto de ';
+    return [{ key: id ?? label, label, ...image, alt: prefix + label }];
+  });
+  if (portraits.length === 0) return null;
+
+  return (
+    <div className="chapter-step-art">
+      {portraits.map(({ key, label, file, alt, illustrative }) => (
+        <figure key={key}>
+          <GuideTrainerArt portrait={file} name={alt} className="chapter-step-image" loading="lazy" />
+          <figcaption>
+            {label}
+            {illustrative && <small className="portrait-note">Retrato ilustrativo</small>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
 }
 
 function ExplorationGuide() {
@@ -87,6 +87,8 @@ function ExplorationGuide() {
       <summary>Exploração e pedidos · {exploration.requests.length} pedidos</summary>
       <h3>Montarias, mergulho e piquenique</h3>
       <p>Desbloqueie o mergulho com a Insígnia do Pântano e após o evento do Gyarados do cabo. Use uma montaria compatível em um ponto de mergulho de Cerulean.</p>
+      <p>Starmie é uma montaria aquática de 7 m/s liberada pela Insígnia de Fuchsia.
+        O voo exige a Insígnia de Cinnabar e funciona no mapa aberto.</p>
       <p>Pokémon que mergulham: {exploration.diving.join(', ')}.</p>
       <p>A Rota 26 e New Bark Town abrem com {exploration.westernBadges} insígnias.
         Nessas áreas, o nível selvagem vai de até três níveis abaixo do Pokémon mais forte
@@ -95,8 +97,15 @@ function ExplorationGuide() {
       <p>O piquenique permite preparar {exploration.mealsPerDay} refeições por dia.</p>
       <details>
         <summary>Ver montarias cadastradas</summary>
-        <ul>{exploration.mounts.map(({ name, type }) => <li key={name}>{name} · {type}</li>)}</ul>
+        <ul>{exploration.mounts.map(({ name, type, speed }) => (
+          <li key={name}>{name} · {type}{speed != null && ' · ' + speed.toLocaleString('pt-BR') + ' m/s'}</li>
+        ))}</ul>
       </details>
+      <h3>Áreas ampliadas na versão {release.guideVersion}</h3>
+      <ul>{Object.entries(exploration.expansions).map(([area, note]) => <li key={area}>{note}</li>)}</ul>
+      <h3>Safári de Fuchsia</h3>
+      <p>A entrada custa ₽500 e dá direito a 30 Safari Balls e 500 passos. O Vale da Grande
+        Travessia compartilha o limite da sessão. Não há combate de golpes no Safári.</p>
       <h3>Pedidos por local</h3>
       {[...locations].map(([area, rows]) => (
         <details key={area}>
@@ -117,7 +126,7 @@ function ExplorationGuide() {
   );
 }
 
-export default function GuidePage({
+function Campaign({
   progress,
   setProgress,
   chapter,
@@ -130,35 +139,18 @@ export default function GuidePage({
   const gymLeader = pbaLeaders.find(({ id }) => id === current.gymLeaderId);
   const gym = gymTeams[{ lt_surge: 'surge', giovanni: 'giovanni_gym' }[gymLeader?.id] ?? gymLeader?.id];
   const battle = storyBattles.get(current.battleTrainerId);
-  const portrait = gym?.storyPortrait ?? gymLeader?.pueStoryPortrait ?? versusPortraits[current.battleTrainerId];
+  const image = characterPortrait(
+    current.portraitId ?? current.battleTrainerId,
+    gym?.storyPortrait ?? gymLeader?.pueStoryPortrait ?? current.portrait,
+  );
   const portraitName = gym?.storyName ?? gymLeader?.pueStoryTrainerName ?? gymLeader?.name
     ?? current.trainerName ?? battle?.name ?? current.trainer.replaceAll('_', ' ');
-  const trainerSheet = gym?.storySprite ?? gymLeader?.pueStorySprite ?? battle?.sprite
-    ?? (current.trainerSheet ? current.trainer + '.png' : null);
   const previous = chapters[currentIndex - 1];
   const next = chapters[currentIndex + 1];
   const toggle = (id) =>
     setProgress((old) => (old.includes(id) ? old.filter((x) => x !== id) : [...old, id]));
   return (
-    <section>
-      <div className="page-title">
-        <div>
-          <div className="eyebrow">GUIA DA JORNADA</div>
-          <h1>Jornada por Kanto.</h1>
-          <p>
-            Um passo a passo da nova história de Pokémon Ultimate Evolved, adaptado das cenas do
-            jogo.
-          </p>
-        </div>
-        <span className="reference-chip">
-          <BookOpen size={14} /> Nova história · PUE
-        </span>
-      </div>
-      <p className="info-note">
-        Roteiro da História PUE {release.version}, da Vila Pallet até a Liga e o epílogo de
-        New Bark Town. As últimas etapas incluem revelações da história.
-      </p>
-      <ExplorationGuide />
+    <>
       <div className="guide-intro">
         <div>
           <span className="round-icon">
@@ -209,13 +201,12 @@ export default function GuidePage({
                 <MapPin size={14} />
                 {current.area}
               </p>
+              {image?.illustrative && <small className="portrait-note">Retrato ilustrativo</small>}
             </div>
             <GuideTrainerArt
               key={current.id}
-              portrait={portrait}
-              name={portraitName}
-              sheet={trainerSheet}
-              fallback={`${BASE}trainers/${current.trainer}.png`}
+              portrait={image?.file}
+              name={(image?.illustrative ? 'Retrato ilustrativo de ' : current.portrait ? 'Retrato de ' : 'Retrato de confronto de ') + portraitName}
               className="chapter-trainer"
             />
             <PokemonSprite
@@ -239,9 +230,9 @@ export default function GuidePage({
             </ol>
             {current.scenePortrait && (
               <figure className="chapter-scene">
-                <img
-                  src={`${BASE}trainers/pue/versus/${current.scenePortrait.file}`}
-                  alt={`Retrato de ${current.scenePortrait.name}`}
+                <GuideTrainerArt
+                  portrait={current.scenePortrait.file}
+                  name={'Retrato de ' + current.scenePortrait.name}
                   loading="lazy"
                 />
                 <figcaption>{current.scenePortrait.name} · {current.scenePortrait.location}</figcaption>
@@ -290,6 +281,54 @@ export default function GuidePage({
           </div>
         </article>
       </div>
+    </>
+  );
+}
+
+const journeyTabs = [
+  { id: 'campaign', label: 'Campanha' },
+  { id: 'exploration', label: 'Exploração' },
+  { id: 'progression', label: 'Progressão' },
+  { id: 'secrets', label: 'Segredos' },
+];
+
+export default function GuidePage(props) {
+  const [tab, setTab] = useState('campaign');
+
+  return (
+    <section>
+      <div className="page-title">
+        <div>
+          <div className="eyebrow">GUIA DA JORNADA</div>
+          <h1>Jornada por Kanto.</h1>
+          <p>Acompanhe a campanha, consulte os pedidos e planeje a evolução do seu time.</p>
+        </div>
+        <span className="reference-chip"><BookOpen size={14} /> Guia do Jogador · PUE {release.guideVersion}</span>
+      </div>
+      <SectionTabs label="Guia da Jornada" tabs={journeyTabs} value={tab} onChange={setTab}>
+        {tab === 'campaign' && (
+          <>
+            <p className="info-note">
+              Roteiro da Vila Pallet até a Liga e o epílogo de New Bark Town.
+              As últimas etapas revelam detalhes da história.
+            </p>
+            <ReleaseHighlights
+              onExploration={() => setTab('exploration')}
+              onProgression={() => setTab('progression')}
+            />
+            <Campaign {...props} />
+          </>
+        )}
+        {tab === 'exploration' && (
+          <>
+            <h2>Atividades e pedidos de Kanto</h2>
+            <ExplorationGuide />
+            <ExplorationTopics />
+          </>
+        )}
+        {tab === 'progression' && <ProgressionTopics />}
+        {tab === 'secrets' && <SecretsTopics onPokemon={props.onPokemon} />}
+      </SectionTabs>
     </section>
   );
 }

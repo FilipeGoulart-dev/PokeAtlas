@@ -139,5 +139,9 @@
   "liga-lorelei-prova": "pue_v1_lorelei_10_luta.png",
   "liga-bruno-prova": "pue_v1_bruno_10_luta.png",
   "liga-agatha-prova": "pue_v1_agatha_10_luta.png",
-  "liga-will-prova": "pue_v1_will_10_luta.png"
+  "liga-will-prova": "pue_v1_will_10_luta.png",
+  "e4_lorelei": "pue_v1_lorelei_10_luta.png",
+  "e4_bruno": "pue_v1_bruno_10_luta.png",
+  "e4_agatha": "pue_v1_agatha_10_luta.png",
+  "e4_lance": "pue_v1_lance_10_luta.png"
 }

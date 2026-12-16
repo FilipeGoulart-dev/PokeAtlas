@@ -6,16 +6,19 @@ import { mapNodes } from '../src/data/kanto-map.js';
 import { localSprite } from '../src/pokemonSprites.js';
 import { createBackup, describeBackup, parseBackup } from '../src/backup.js';
 
-test('o roteiro acompanha os arcos documentados e preserva sprites locais', () => {
+test('o roteiro acompanha os arcos documentados e mantém retratos e Pokémon locais', () => {
   assert.deepEqual(
     chapters.map((c) => c.id),
     [1, 2, 21, 3, 20, 4, 5, 8, 9, 6, 7, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
   );
   for (const chapter of chapters) {
     assert.ok(chapter.steps.length >= 3);
-    assert.ok(
-      existsSync(`public/trainers/${chapter.trainerSheet ? 'pue/' : ''}${chapter.trainer}.png`),
-    );
+    const portraits = [
+      chapter.portrait,
+      chapter.scenePortrait?.file,
+      ...Object.values(chapter.stepArt ?? {}).flat().map(({ portrait }) => portrait),
+    ].filter(Boolean);
+    for (const file of portraits) assert.ok(existsSync('public/trainers/pue/versus/' + file), file);
     assert.ok(localSprite(chapter.pokemon));
     assert.ok(existsSync(`public/sprites/${chapter.pokemon}.png`));
   }

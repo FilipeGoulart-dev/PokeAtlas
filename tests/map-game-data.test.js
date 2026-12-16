@@ -101,7 +101,7 @@ test('índice preserva cada encontro original, níveis, pesos e horários sem du
   assert.ok(day.length < group('pallet').records.length);
 });
 
-test('PUE 1.0.1c indexa resgates e ovos de chefe pelo destino confirmado', () => {
+test('PUE 1.0.3 indexa resgates e ovos de chefe pelo destino confirmado', () => {
   for (const [species, destination, method, min, max] of [
     ['Riolu', 'route-3', 'Resgate', 9, 16],
     ['Ralts', 'forest', 'Evento da Pousada', 8, 8],
@@ -115,4 +115,21 @@ test('PUE 1.0.1c indexa resgates e ovos de chefe pelo destino confirmado', () =>
     assert.ok(searchMapGroups(region.groups, { query: species }).some((row) => row.id === destination));
   }
   assert.equal(group('cerulean-cave').records.some((row) => row.pokemonName === 'Mewtwo'), false);
+});
+
+test('PUE 1.0.3 integra os pesos e as coordenadas do Vale da Grande Travessia', () => {
+  assert.equal(locations.source.name, 'Project Ultimate Evolved 1.0.3');
+  assert.equal(locations.coverage.encounterTables, 192);
+  assert.equal(locations.coverage.encounterRecords, 1435);
+  const safari = group('safari');
+  const valley = safari.records.filter(({ location }) => location.includes('Vale da Grande Travessia'));
+  assert.equal(valley.length, 27);
+  const tauros = valley.find(({ pokemonName, location }) => pokemonName === 'Tauros' && location.includes('(manada)'));
+  assert.deepEqual([tauros.min, tauros.max, tauros.weight], [26, 30, 60]);
+  const anchor = places.find(({ mapId }) => mapId === 'safari');
+  const tunnel = anchor.landmarks.find(({ id }) => id === 'sv_tunel');
+  assert.deepEqual(tunnel.world, [390.5, -73.5]);
+  const herd = anchor.landmarks.find(({ table }) => table === 'safari_vale_manada');
+  assert.deepEqual(herd.world, [350, -152]);
+  assert.equal(places.flatMap(({ landmarks }) => landmarks ?? []).length, 16);
 });

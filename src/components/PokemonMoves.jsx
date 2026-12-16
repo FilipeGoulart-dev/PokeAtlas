@@ -5,6 +5,8 @@ import { learnsetFor, learnsetSource, referenceGame } from '../learnsets.js';
 import { moveCatalogue } from '../moveCatalogue.js';
 import pueBattle from '../data/pue-battle.json' with { type: 'json' };
 import catalogues from '../data/pba-game-catalogues.json' with { type: 'json' };
+import guideReference from '../data/pue-guide-reference.json' with { type: 'json' };
+import release from '../data/pue-release.json' with { type: 'json' };
 
 const pueMoves = new Map(
   catalogues.moves.map((move) => [
@@ -40,11 +42,15 @@ function MoveRow({ move, prefix }) {
 export default function PokemonMoves({ p }) {
   const [view, setView] = useState('level');
   const source = pueBattle.species[p.id];
-  const game = source ? 'PUE ' + pueBattle.version : referenceGame(p.id);
+  const methods = guideReference.learnMethods[p.id];
+  const game = source ? 'PUE ' + (methods ? release.guideVersion : pueBattle.version) : referenceGame(p.id);
   const learnset = source
     ? {
         levelUp: source.learnset.map(([level, id]) => ({ ...pueMoves.get(id), level })),
-        machines: source.extraMoves.map((id) => ({ ...pueMoves.get(id), machine: '—' })),
+        machines: source.extraMoves.map((id) => ({
+          ...pueMoves.get(id),
+          machine: methods?.[id] ?? '—',
+        })),
       }
     : learnsetFor(p.id, moveCatalogue);
   if (!learnset)
@@ -78,7 +84,8 @@ export default function PokemonMoves({ p }) {
       </div>
       {source ? (
         <p className="fine-print">
-          Fonte: {game} · golpes cadastrados para {p.name}.
+          Fonte: {game} · golpes cadastrados para {p.name}.{' '}
+          {methods && 'Os métodos identificados seguem o Guia do Jogador.'}
         </p>
       ) : (
         game && (

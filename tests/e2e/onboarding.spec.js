@@ -1,5 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { mockSprites, isSpriteRequest } from './sprites.js';
+
+const { source: encounterSource, coverage } = JSON.parse(
+  readFileSync(new URL('../../src/data/game-locations.json', import.meta.url), 'utf8'),
+);
 
 test('seleciona uma skin do PUE nas boas-vindas e troca pelo editor de perfil', async ({ page }) => {
   await mockSprites(page);
@@ -101,7 +106,7 @@ test('exibe tela de boas-vindas com personalização seguida de explicação ape
   await expect(onboarding.locator('.trainer-preview')).toContainText('Olá, Marina!');
   await expect(onboarding.locator('.trainer-preview img')).toHaveAttribute(
     'src',
-    '/trainers/leaf.png',
+    '/trainers/pue/versus/green_battle.png',
   );
 
   // Avança para o Passo 2: Tela de explicação do que se pode fazer no guia
@@ -134,21 +139,32 @@ test('exibe tela de boas-vindas com personalização seguida de explicação ape
   await expect(page.locator('.profile-text')).toContainText('Olá, Marina!');
   await expect(page.locator('.trainer-profile-button img')).toHaveAttribute(
     'src',
-    '/trainers/leaf.png',
+    '/trainers/pue/versus/green_battle.png',
   );
   await expect(page.locator('.sidebar-footer')).toContainText('Filipe Goulart');
   await expect(page.locator('.main-footer')).toContainText('Filipe Goulart');
 
-  await page.getByRole('button', { name: /Sobre o projeto/ }).click();
-  const aboutDialog = page.getByRole('dialog', { name: 'Sobre o PokéAtlas' });
-  await expect(aboutDialog.locator('.author-credit-card')).toContainText(
-    'Filipe Goularte de Andrade Resende',
+  const aboutButton = page.getByRole('button', { name: 'Sobre o projeto', exact: true });
+  await aboutButton.click();
+  const aboutDialog = page.getByRole('dialog', { name: 'Sobre o PokéAtlas', exact: true });
+  await expect(aboutDialog).toBeVisible();
+  await expect(
+    aboutDialog.getByText('Filipe Goularte de Andrade Resende', { exact: true }),
+  ).toBeVisible();
+  const encounterSummary = aboutDialog.getByRole('listitem').filter({ hasText: encounterSource.name });
+  await expect(encounterSummary).toContainText(encounterSource.fileName);
+  await expect(encounterSummary).toContainText(
+    coverage.encounterRecords.toLocaleString('pt-BR') + ' registros de encontro de ' +
+      coverage.speciesWithEncounters.toLocaleString('pt-BR') + ' espécies em ' +
+      coverage.encounterTables.toLocaleString('pt-BR') + ' tabelas',
   );
   await expect(aboutDialog.getByRole('link', { name: /@FilipeGoulart-dev/ })).toHaveAttribute(
     'href',
     'https://github.com/FilipeGoulart-dev',
   );
   await page.keyboard.press('Escape');
+  await expect(aboutDialog).toBeHidden();
+  await expect(aboutButton).toBeFocused();
 
   // Recarrega e navega: NÃO aparece novamente após o primeiro acesso
   await page.reload();

@@ -25,6 +25,7 @@ const gameCatalogues = JSON.parse(read('pba-game-catalogues.json'));
 const gameMoveDescriptionPartsPt = [1, 2, 3, 4].map((part) =>
   JSON.parse(read(`pba-game-move-descriptions-ptbr-${part}.json`)),
 );
+const updatedMoveDescriptionsPt = JSON.parse(read('pue-move-descriptions-ptbr.json'));
 const gameMoveManualDescriptionsPt = Object.assign({}, ...gameMoveDescriptionPartsPt);
 const gameItemDescriptionsPt = JSON.parse(read('pba-game-item-descriptions-ptbr.json'));
 const guideMoveDescriptionsPt = new Map(
@@ -58,7 +59,8 @@ test('all in-game move and item descriptions resolve to Portuguese and cover the
   const gameMoveDescriptionsPt = new Map(
     gameCatalogues.moves.map((move) => [
       move.id,
-      gameMoveManualDescriptionsPt[move.id] ||
+      updatedMoveDescriptionsPt[move.id] ||
+        gameMoveManualDescriptionsPt[move.id] ||
         guideMoveDescriptionsPt.get(normalizeGuideText(move.name)) ||
         '',
     ]),
@@ -85,7 +87,8 @@ test('all in-game move and item descriptions resolve to Portuguese and cover the
     };
   });
 
-  assert.equal(gameCatalogues.moves.length, 607);
+  assert.equal(gameCatalogues.moves.length, 608);
+  assert.equal(gameCatalogues.items.find(({ id }) => id === 'tm48').effect.teach, 'skill_swap');
   assert.equal(gameCatalogues.items.length, 228);
   assert.equal(Object.keys(gameMoveManualDescriptionsPt).length, 479);
   assert.equal(Object.keys(gameItemDescriptionsPt).length, 118);
@@ -114,7 +117,10 @@ test('all in-game move and item descriptions resolve to Portuguese and cover the
     )
     .map((item) => item.id)
     .sort();
-  assert.deepEqual(Object.keys(gameItemDescriptionsPt).sort(), expectedManualItemIds);
+  assert.deepEqual(
+    Object.keys(gameItemDescriptionsPt).filter((id) => id !== 'tm48').sort(),
+    expectedManualItemIds,
+  );
   assert.deepEqual(
     Object.keys(gameItemDescriptionsPt).filter((id) => !gameItemIds.has(id)),
     [],
@@ -130,9 +136,9 @@ test('all in-game move and item descriptions resolve to Portuguese and cover the
         ...move,
         descriptionPt: gameMoveDescriptionsPt.get(move.id),
       })),
-      { query: 'folhas peculiares' },
+      { query: 'própria fumaça' },
     )[0]?.id,
-    'magical_leaf',
+    'smokescreen',
   );
   assert.equal(filterItems(gameItemsPt, { query: 'moída' })[0]?.id, 'razz_berry');
 });
