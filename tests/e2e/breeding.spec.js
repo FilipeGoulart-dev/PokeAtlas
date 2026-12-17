@@ -53,11 +53,23 @@ async function expectReadable(page, selectors) {
 
 test('PokeCriação usa um Pokémon e calcula a herança da Creche', async ({ page }) => {
   await page.goto('/');
-  await page.locator('.sidebar nav').getByRole('button', { name: 'PokeCriação', exact: true }).click();
+  await page
+    .locator('.sidebar nav')
+    .getByRole('button', { name: 'PokeCriação', exact: true })
+    .click();
   await expect(page).toHaveURL(/#breeding$/);
   await expect(page.getByRole('heading', { name: 'Simulador de PokeCriação.' })).toBeVisible();
   const parent = page.getByRole('combobox', { name: 'Pokémon depositado', exact: true });
   await expect(parent).toHaveCount(1);
+  const tabs = page.getByRole('tablist', { name: 'Funções do PokeCriação' });
+  await expect(tabs.getByRole('tab')).toHaveCount(3);
+  await expect
+    .poll(() =>
+      tabs
+        .locator('img')
+        .evaluateAll((images) => images.filter((image) => image.naturalWidth >= 400).length),
+    )
+    .toBe(2);
   await expect(page.locator('.daycare-egg')).toContainText('Charmander');
   await page.getByLabel('Buscar Pokémon').fill('Pikachu');
   await parent.selectOption('25');
@@ -66,12 +78,31 @@ test('PokeCriação usa um Pokémon e calcula a herança da Creche', async ({ pa
   await page.getByLabel('IV de HP', { exact: true }).fill('30');
   await page.getByLabel('Nível de Criador').selectOption('5');
   await expect(page.getByRole('status')).toContainText('IVs garantidos em 31: 1');
+  await page.getByRole('button', { name: 'Ver chances de herança' }).click();
+  const inheritance = tabs.getByRole('tab', { name: 'Herança de IVs' });
+  await expect(inheritance).toBeFocused();
+  await expect(page.getByRole('tabpanel', { name: 'Herança de IVs' })).toContainText(
+    'Pikachu · Ovo de Pichu · Nível de Criador 5',
+  );
   await expect(page.locator('.daycare-stat').first()).toContainText('100%');
+  await page.locator('.daycare-stat').first().getByText('Distribuição dos IVs').click();
+  await expect(page.getByRole('meter', { name: 'Chance de IV 31' })).toBeVisible();
+  await inheritance.press('ArrowRight');
+  await expect(
+    page.getByRole('heading', { name: 'Como funciona a Creche no PUE 1.0.2' }),
+  ).toBeVisible();
+  await expect(page.getByRole('tabpanel', { name: 'Guia da Creche' })).toContainText(
+    '1.280 passos',
+  );
+  await tabs.getByRole('tab', { name: 'Simulador' }).click();
+  await expect(parent).toHaveValue('25');
+  await expect(page.getByLabel('IV de HP', { exact: true })).toHaveValue('30');
   await page.getByLabel('IV de HP', { exact: true }).fill('32');
   await expect(page.getByRole('status')).toContainText('Preencha os seis IVs');
   await page.getByRole('button', { name: 'Restaurar exemplo' }).click();
   await expect(parent).toHaveValue('6');
   await expect(page.getByLabel('Nível de Criador')).toHaveValue('1');
+  await tabs.getByRole('tab', { name: 'Herança de IVs' }).click();
   await expect(page.locator('.daycare-stat').first()).toContainText('40%');
 });
 
@@ -92,11 +123,19 @@ test('PokeCriação mantém contraste WCAG >= 4.5 no tema claro/escuro e layout 
     '.daycare-stat summary',
   ];
 
-  await expectReadable(page, selectors);
+  const tabs = page.getByRole('tablist', { name: 'Funções do PokeCriação' });
+  await tabs.getByRole('tab', { name: 'Herança de IVs' }).click();
+  await expectReadable(page, [
+    ...selectors,
+    '.daycare-tab-label strong',
+    '.daycare-tab-label > span',
+  ]);
 
   await page.getByRole('button', { name: 'Ativar tema escuro', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expectReadable(page, selectors);
+  await tabs.getByRole('tab', { name: 'Guia da Creche' }).click();
+  await expectReadable(page, [...selectors, '.daycare-timing dt', '.daycare-timing dd']);
 
   // Mobile 390x844 sem rolagem horizontal
   await page.setViewportSize({ width: 390, height: 844 });
@@ -108,8 +147,11 @@ test('PokeCriação mantém contraste WCAG >= 4.5 no tema claro/escuro e layout 
     .click();
   await expect(page.getByRole('heading', { name: 'Simulador de PokeCriação.' })).toBeVisible();
 
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-  expect(overflow).toBeLessThanOrEqual(0);
+  for (const name of ['Simulador', 'Herança de IVs', 'Guia da Creche']) {
+    await tabs.getByRole('tab', { name, exact: true }).click();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  }
 });
