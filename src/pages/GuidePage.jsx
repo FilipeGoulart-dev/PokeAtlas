@@ -13,7 +13,14 @@ import { characterPortrait } from '../characterPortraits.js';
 import { pad } from '../lib';
 import Pokeball from '../components/Pokeball.jsx';
 import SectionTabs from '../components/SectionTabs.jsx';
-import { ExplorationTopics, ProgressionTopics, ReleaseHighlights, SecretsTopics } from './PueJourneyTopics.jsx';
+import JourneySection from '../components/JourneySection.jsx';
+import './GuidePage.css';
+import {
+  ExplorationTopics,
+  ProgressionTopics,
+  ReleaseHighlights,
+  SecretsTopics,
+} from './PueJourneyTopics.jsx';
 import {
   BookOpen,
   ChevronRight,
@@ -26,6 +33,7 @@ import {
   Info,
   Flag,
   MapPin,
+  Search,
 } from 'lucide-react';
 
 const storyBattles = new Map([
@@ -75,54 +83,161 @@ function GuideStepArt({ figures }) {
   );
 }
 
-function ExplorationGuide() {
-  const locations = new Map();
-  for (const request of exploration.requests) {
-    if (!locations.has(request.area)) locations.set(request.area, []);
-    locations.get(request.area).push(request);
-  }
-  const itemLabel = (id) => id.replaceAll('_', ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+const requestPageSize = 6;
+const normalizeSearch = (value) =>
+  value
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+    .trim();
+const itemLabel = (id) =>
+  id.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+
+function RequestsGuide() {
+  const [query, setQuery] = useState('');
+  const [page, setPage] = useState(0);
+  const search = normalizeSearch(query);
+  const results = exploration.requests.filter(({ area, npc, title }) =>
+    normalizeSearch([area, title, npc].join(' ')).includes(search),
+  );
+  const pageCount = Math.ceil(results.length / requestPageSize);
+  const start = page * requestPageSize;
+  const end = Math.min(start + requestPageSize, results.length);
+
   return (
-    <details className="guide-exploration">
-      <summary>Exploração e pedidos · {exploration.requests.length} pedidos</summary>
-      <h3>Montarias, mergulho e piquenique</h3>
-      <p>Desbloqueie o mergulho com a Insígnia do Pântano e após o evento do Gyarados do cabo. Use uma montaria compatível em um ponto de mergulho de Cerulean.</p>
-      <p>Starmie é uma montaria aquática de 7 m/s liberada pela Insígnia de Fuchsia.
-        O voo exige a Insígnia de Cinnabar e funciona no mapa aberto.</p>
-      <p>Pokémon que mergulham: {exploration.diving.join(', ')}.</p>
-      <p>A Rota 26 e New Bark Town abrem com {exploration.westernBadges} insígnias.
-        Nessas áreas, o nível selvagem vai de até três níveis abaixo do Pokémon mais forte
-        da sua equipe ao nível dele, com piso no nível 2 e teto conforme o progresso.</p>
-      <p>{encounterCeilingNote}</p>
-      <p>O piquenique permite preparar {exploration.mealsPerDay} refeições por dia.</p>
-      <details>
-        <summary>Ver montarias cadastradas</summary>
-        <ul>{exploration.mounts.map(({ name, type, speed }) => (
-          <li key={name}>{name} · {type}{speed != null && ' · ' + speed.toLocaleString('pt-BR') + ' m/s'}</li>
-        ))}</ul>
-      </details>
-      <h3>Áreas ampliadas na versão {release.guideVersion}</h3>
-      <ul>{Object.entries(exploration.expansions).map(([area, note]) => <li key={area}>{note}</li>)}</ul>
-      <h3>Safári de Fuchsia</h3>
-      <p>A entrada custa ₽500 e dá direito a 30 Safari Balls e 500 passos. O Vale da Grande
-        Travessia compartilha o limite da sessão. Não há combate de golpes no Safári.</p>
-      <h3>Pedidos por local</h3>
-      {[...locations].map(([area, rows]) => (
-        <details key={area}>
-          <summary>{area}</summary>
-          {rows.map(({ id, title, npc, summary, prize }) => (
-            <article key={id}>
-              <h4>{title} · {npc}</h4>
-              <p>{summary}</p>
-              <p>Recompensa {[
+    <JourneySection
+      id="journey-pedidos"
+      title={'Pedidos por local · ' + exploration.requests.length}
+      image="items/oaks-parcel.png"
+    >
+      <label className="journey-search">
+        Buscar pedidos por local, título ou personagem
+        <span>
+          <Search size={18} aria-hidden="true" />
+          <input
+            type="search"
+            value={query}
+            placeholder="Ex.: Lavender ou Artesã Íris"
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setPage(0);
+            }}
+          />
+        </span>
+      </label>
+      <p className="journey-search-count" aria-live="polite">
+        {results.length
+          ? start + 1 + '–' + end + ' de ' + results.length + ' pedidos'
+          : 'Nenhum pedido encontrado.'}
+      </p>
+      <div className="journey-requests">
+        {results.slice(start, end).map(({ id, area, title, npc, summary, prize }) => (
+          <article key={id}>
+            <p className="journey-request-location">
+              <MapPin size={14} aria-hidden="true" />
+              {area}
+            </p>
+            <h4>
+              {title} · {npc}
+            </h4>
+            <p>{summary}</p>
+            <p className="journey-request-prize">
+              <strong>Recompensa</strong>{' '}
+              {[
                 prize.dinheiro && '₽ ' + prize.dinheiro.toLocaleString('pt-BR'),
                 ...(prize.itens ?? []).map(([item, count]) => count + ' × ' + itemLabel(item)),
-              ].filter(Boolean).join(' · ')}</p>
-            </article>
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
+          </article>
+        ))}
+      </div>
+      {pageCount > 1 && (
+        <div className="journey-pagination">
+          <button
+            type="button"
+            className="secondary-button"
+            disabled={page === 0}
+            onClick={() => setPage(page - 1)}
+          >
+            <ChevronLeft size={16} aria-hidden="true" /> Anterior
+          </button>
+          <button
+            type="button"
+            className="secondary-button"
+            disabled={page + 1 === pageCount}
+            onClick={() => setPage(page + 1)}
+          >
+            Próxima <ChevronRight size={16} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+    </JourneySection>
+  );
+}
+
+function ExplorationGuide() {
+  return (
+    <>
+      <RequestsGuide />
+      <JourneySection id="journey-montarias" title="Montarias e mergulho" image="sprites/121.png">
+        <p>
+          Desbloqueie o mergulho com a Insígnia do Pântano e após o evento do Gyarados do cabo. Use
+          uma montaria compatível em um ponto de mergulho de Cerulean.
+        </p>
+        <p>
+          Starmie é uma montaria aquática de 7 m/s liberada pela Insígnia de Fuchsia. O voo exige a
+          Insígnia de Cinnabar e funciona no mapa aberto.
+        </p>
+        <p>Pokémon que mergulham: {exploration.diving.join(', ')}.</p>
+        <div
+          className="guide-table-scroll"
+          role="region"
+          aria-label="Montarias cadastradas"
+          tabIndex={0}
+        >
+          <table className="guide-reference-table">
+            <caption>Montarias cadastradas</caption>
+            <thead>
+              <tr>
+                <th scope="col">Pokémon</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Velocidade</th>
+              </tr>
+            </thead>
+            <tbody>
+              {exploration.mounts.map(({ name, type, speed }) => (
+                <tr key={name}>
+                  <th scope="row">{name}</th>
+                  <td>{type}</td>
+                  <td>{speed != null ? speed.toLocaleString('pt-BR') + ' m/s' : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </JourneySection>
+      <JourneySection id="journey-areas" title="Novas áreas e Safári" image="items/safari-ball.png">
+        <h4>Áreas ampliadas na versão {release.guideVersion}</h4>
+        <ul>
+          {Object.entries(exploration.expansions).map(([area, note]) => (
+            <li key={area}>{note}</li>
           ))}
-        </details>
-      ))}
-    </details>
+        </ul>
+        <p>
+          A Rota 26 e New Bark Town abrem com {exploration.westernBadges} insígnias. Nessas áreas, o
+          nível selvagem vai de até três níveis abaixo do Pokémon mais forte da sua equipe ao nível
+          dele, com piso no nível 2 e teto conforme o progresso.
+        </p>
+        <p>{encounterCeilingNote}</p>
+        <h4>Safári de Fuchsia</h4>
+        <p>
+          A entrada custa ₽500 e dá direito a 30 Safari Balls e 500 passos. O Vale da Grande
+          Travessia compartilha o limite da sessão. Não há combate de golpes no Safári.
+        </p>
+      </JourneySection>
+    </>
   );
 }
 
@@ -286,48 +401,151 @@ function Campaign({
 }
 
 const journeyTabs = [
-  { id: 'campaign', label: 'Campanha' },
-  { id: 'exploration', label: 'Exploração' },
-  { id: 'progression', label: 'Progressão' },
-  { id: 'secrets', label: 'Segredos' },
+  {
+    id: 'campaign',
+    label: 'Campanha',
+    description: 'Capítulos e checklist',
+    image: 'trainers/pue/versus/oak.png',
+  },
+  {
+    id: 'exploration',
+    label: 'Exploração',
+    description: 'Pedidos e atividades',
+    image: 'maps/pue_world_pokeatlas_3d.jpg',
+  },
+  {
+    id: 'progression',
+    label: 'Progressão',
+    description: 'Talentos e evolução',
+    image: 'trainers/pue/versus/pue_v1_kai.png',
+  },
+  {
+    id: 'secrets',
+    label: 'Segredos',
+    description: 'Eventos e encontros raros',
+    image: 'art/144.png',
+  },
 ];
+
+const explorationLinks = [
+  ['pedidos', 'Pedidos'],
+  ['montarias', 'Montarias'],
+  ['areas', 'Áreas e Safári'],
+  ['mineracao', 'Mineração'],
+  ['planejador-mineracao', 'Planejador de mineração'],
+  ['piquenique', 'Piquenique'],
+  ['concursos', 'Concursos'],
+  ['calculadora-captura', 'Calculadora de captura'],
+  ['eventos', 'Eventos do mapa'],
+];
+
+const progressionLinks = [
+  ['experiencia', 'Experiência'],
+  ['nivel', 'Nível e obediência'],
+  ['planejador-talentos', 'Planejador de talentos'],
+  ['amizade', 'Amizade'],
+  ['evolucao', 'Evolução'],
+];
+
+function JourneyTopicsNav({ links }) {
+  return (
+    <nav className="journey-topics-nav" aria-label="Ir para um assunto desta aba">
+      {links.map(([id, title]) => (
+        <button
+          type="button"
+          key={id}
+          onClick={() => {
+            const section = document.getElementById('journey-' + id);
+            section.focus({ preventScroll: true });
+            section.scrollIntoView({ block: 'start' });
+          }}
+        >
+          {title} <ArrowUpRight size={14} aria-hidden="true" />
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+function JourneyTabCard({ id, label, description, image }) {
+  return (
+    <span className={'journey-tab-card journey-tab-' + id}>
+      <img src={import.meta.env.BASE_URL + image} alt="" />
+      <span className="journey-tab-caption">
+        <strong>{label}</strong>
+        <span>{description}</span>
+      </span>
+      <ChevronRight className="journey-tab-arrow" size={19} aria-hidden="true" />
+    </span>
+  );
+}
 
 export default function GuidePage(props) {
   const [tab, setTab] = useState('campaign');
 
+  function openJourneyTab(nextTab) {
+    setTab(nextTab);
+    document
+      .querySelector(
+        '.journey-tabs [aria-label="' + journeyTabs.find(({ id }) => id === nextTab).label + '"]',
+      )
+      .focus();
+  }
+
   return (
-    <section>
+    <section className="journey-guide">
       <div className="page-title">
         <div>
           <div className="eyebrow">GUIA DA JORNADA</div>
           <h1>Jornada por Kanto.</h1>
           <p>Acompanhe a campanha, consulte os pedidos e planeje a evolução do seu time.</p>
         </div>
-        <span className="reference-chip"><BookOpen size={14} /> Guia do Jogador · PUE {release.guideVersion}</span>
+        <span className="reference-chip">
+          <BookOpen size={14} /> Guia do Jogador · PUE {release.guideVersion}
+        </span>
       </div>
-      <SectionTabs label="Guia da Jornada" tabs={journeyTabs} value={tab} onChange={setTab}>
+      <SectionTabs
+        label="Guia da Jornada"
+        className="journey-tabs"
+        tabs={journeyTabs}
+        value={tab}
+        onChange={setTab}
+        renderTab={(item) => <JourneyTabCard {...item} />}
+      >
         {tab === 'campaign' && (
           <>
             <p className="info-note">
-              Roteiro da Vila Pallet até a Liga e o epílogo de New Bark Town.
-              As últimas etapas revelam detalhes da história.
+              Roteiro da Vila Pallet até a Liga e o epílogo de New Bark Town. As últimas etapas
+              revelam detalhes da história.
             </p>
-            <ReleaseHighlights
-              onExploration={() => setTab('exploration')}
-              onProgression={() => setTab('progression')}
-            />
             <Campaign {...props} />
+            <ReleaseHighlights
+              onExploration={() => openJourneyTab('exploration')}
+              onProgression={() => openJourneyTab('progression')}
+            />
           </>
         )}
         {tab === 'exploration' && (
           <>
             <h2>Atividades e pedidos de Kanto</h2>
+            <JourneyTopicsNav links={explorationLinks} />
             <ExplorationGuide />
-            <ExplorationTopics />
+            <ExplorationTopics mealsPerDay={exploration.mealsPerDay} />
           </>
         )}
-        {tab === 'progression' && <ProgressionTopics />}
-        {tab === 'secrets' && <SecretsTopics onPokemon={props.onPokemon} />}
+        {tab === 'progression' && (
+          <>
+            <h2>Experiência, talentos e amizade</h2>
+            <JourneyTopicsNav links={progressionLinks} />
+            <ProgressionTopics />
+          </>
+        )}
+        {tab === 'secrets' && (
+          <>
+            <h2>Segredos de Kanto</h2>
+            <SecretsTopics onPokemon={props.onPokemon} />
+          </>
+        )}
       </SectionTabs>
     </section>
   );

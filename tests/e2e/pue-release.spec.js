@@ -26,10 +26,11 @@ test('PUE 1.0 shows Blue, the new League and the epilogue through the credits', 
   await expect(page.locator('.chapter-content')).toContainText('Centro Pokémon de New Bark Town');
   await expect(page.locator('.chapter-content')).toContainText('acompanhe os créditos');
   await page.getByRole('tab', { name: 'Exploração' }).click();
-  await page.getByText('Exploração e pedidos · 38 pedidos').click();
+  await expect(page.getByRole('heading', { name: 'Pedidos por local · 38' })).toBeVisible();
   await expect(page.getByText(/New Bark Town abrem com 4 insígnias/)).toBeVisible();
   await expect(page.getByText(/Starmie é uma montaria aquática de 7 m/)).toBeVisible();
-  await page.locator('.guide-exploration').getByText('LAVENDER', { exact: true }).click();
+  await page.getByRole('searchbox', { name: /Buscar pedidos/ }).fill('artesa iris');
+  await expect(page.getByText('1–2 de 2 pedidos')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'O sino do portão · Artesã Íris' })).toBeVisible();
 });
 
@@ -249,46 +250,76 @@ test('PUE 1.0.3 mostra os pesos e marcos do Safári e os adversários do ginási
   await expect(page.getByText('Equipes e retratos extraídos de Project Ultimate Evolved 1.0.3.')).toBeVisible();
 });
 
-test('PUE 1.0.2 organizes the journey and combat references into accessible tabs', async ({ page }) => {
+test('PUE 1.0.2 organizes the journey and combat references into accessible tabs', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#guide');
   const campaign = page.getByRole('tab', { name: 'Campanha' });
   await expect(campaign).toHaveAttribute('aria-selected', 'true');
-  await page.getByText('Novidades da 1.0.2').click();
-  await expect(page.getByRole('heading', { name: 'Discord, nuvem e cópia de segurança' })).toBeVisible();
+  const tabImages = page.getByRole('tablist', { name: 'Guia da Jornada' }).locator('img');
+  await expect
+    .poll(() =>
+      tabImages.evaluateAll((images) => images.filter((image) => image.naturalWidth > 0).length),
+    )
+    .toBe(4);
+  await expect(
+    page.getByRole('heading', { name: 'Discord, nuvem e cópia de segurança' }),
+  ).toBeVisible();
   await campaign.focus();
   await campaign.press('ArrowRight');
   const exploration = page.getByRole('tabpanel', { name: 'Exploração' });
   await expect(exploration).toBeVisible();
-  await exploration.getByText('Mineração e atividades de coleta').click();
+  await expect(exploration.locator('details')).toHaveCount(0);
+  await expect(exploration.getByRole('button', { name: 'Próxima' })).toBeEnabled();
+  await exploration.getByRole('button', { name: 'Próxima' }).click();
+  await expect(exploration.getByText('7–12 de 38 pedidos')).toBeVisible();
+  await exploration.getByRole('button', { name: 'Piquenique', exact: true }).click();
+  await expect(exploration.locator('#journey-piquenique')).toBeFocused();
+  await expect(page).toHaveURL(/#guide$/);
   await expect(exploration.getByRole('table', { name: 'Achados da Pedreira Velha' })).toBeVisible();
-  await exploration.getByText('Piquenique e receitas').click();
   await expect(exploration.getByRole('table', { name: 'Receitas do piquenique' })).toBeVisible();
+  await expect
+    .poll(() =>
+      exploration.locator('#journey-piquenique img').evaluate((image) => image.naturalWidth),
+    )
+    .toBeGreaterThan(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
   await page.getByRole('tab', { name: 'Progressão' }).click();
-  await page.getByText('Nível de Treinador, obediência e talentos').click();
+  await expect(
+    page.getByRole('heading', { name: 'Nível de Treinador, obediência e talentos' }),
+  ).toBeVisible();
   await expect(page.getByRole('tabpanel', { name: 'Progressão' })).toContainText('Desafiante');
   await page.getByRole('tab', { name: 'Segredos' }).click();
   await expect(page.getByText(/Depois do confronto na Silph/)).toBeHidden();
-  await page.getByText('Articuno, Zapdos e Moltres', { exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Revelar detalhes de Articuno, Zapdos e Moltres' })
+    .click();
   await expect(page.getByRole('button', { name: 'Ver Articuno' })).toBeVisible();
+  await page
+    .getByRole('button', { name: 'Ocultar detalhes de Articuno, Zapdos e Moltres' })
+    .click();
+  await expect(page.getByRole('button', { name: 'Ver Articuno' })).toBeHidden();
 
   await campaign.click();
-  await page.getByText('Novidades da 1.0.2').click();
   await page.getByRole('link', { name: 'Ver Mecânicas do PUE' }).click();
   await expect(page).toHaveURL(/#tools\/mechanics$/);
-  await expect(page.getByRole('tab', { name: 'Mecânicas do PUE' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tab', { name: 'Mecânicas do PUE' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
   await page.getByText('Smokescreen e luta no co-op').click();
   await expect(page.getByRole('tabpanel', { name: 'Mecânicas do PUE' })).toContainText('20 m');
 });
 
-
-test('the three PUE 1.0.2 planning tools use guide data and preserve talent points', async ({ page }) => {
+test('the three PUE 1.0.2 planning tools use guide data and preserve talent points', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#guide');
   await page.getByRole('tab', { name: 'Progressão' }).click();
-  await page.getByText('Planejador de talentos', { exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Planejador de talentos' })).toBeVisible();
   await page.getByLabel('Nível de Treinador', { exact: true }).fill('10');
   await page.getByLabel('Árvore de talentos').selectOption('Cuidador');
   const addBanquet = page.getByRole('button', { name: 'Adicionar nível de Banquete' });
@@ -299,32 +330,37 @@ test('the three PUE 1.0.2 planning tools use guide data and preserve talent poin
   await addBond.click();
   await addBond.click();
   await addBanquet.click();
-  await expect(page.getByRole('button', { name: 'Remover nível de Cozinha de Campo' })).toBeDisabled();
+  await expect(
+    page.getByRole('button', { name: 'Remover nível de Cozinha de Campo' }),
+  ).toBeDisabled();
   await expect(page.getByText('6 pontos gastos', { exact: true })).toBeVisible();
   await page.getByLabel('Já usei a redistribuição gratuita no jogo').check();
   await expect(page.getByText('₽6.000', { exact: true })).toBeVisible();
 
   await page.getByRole('tab', { name: 'Exploração' }).click();
-  await page.getByText('Calculadora do Concurso de Captura', { exact: true }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Calculadora do Concurso de Captura' }),
+  ).toBeVisible();
   await page.getByLabel('Espécie no concurso').selectOption('caterpie');
   await page.getByLabel('Nível do Pokémon', { exact: true }).fill('7');
   await page.getByLabel('Pokémon Shiny', { exact: true }).check();
   await expect(page.getByText('106 pontos', { exact: true })).toBeVisible();
   await expect(page.getByText(/Recompensa única.*Quick Claw/)).toBeVisible();
 
-  await page.getByText('Planejador de mineração', { exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Planejador de mineração' })).toBeVisible();
   await page.getByLabel('Item desejado').selectOption('Hard Stone');
   await page.getByLabel('Veios de caverna', { exact: true }).fill('0');
-  await expect(page.locator('.guide-tool-result').filter({ hasText: 'Hard Stone' })).toContainText('74,81%');
+  await expect(page.locator('.guide-tool-result').filter({ hasText: 'Hard Stone' })).toContainText(
+    '74,81%',
+  );
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
   await page.reload();
   await page.getByRole('tab', { name: 'Progressão' }).click();
-  await page.getByText('Planejador de talentos', { exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Planejador de talentos' })).toBeVisible();
   await expect(page.getByText('6 pontos gastos', { exact: true })).toBeVisible();
   await expect(page.getByLabel('Nível de Treinador', { exact: true })).toHaveValue('10');
 });
-
 
 test('uses Oak’s portrait and labels the illustrations of Daisy, Bill and Fuji', async ({ page }) => {
   await page.goto('/#guide');
