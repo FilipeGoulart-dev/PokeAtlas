@@ -63,18 +63,35 @@ test('map destinations and related guide', async ({ page, request }) => {
   await page.reload();
   await expect(page.locator('.guide-intro')).toContainText('1 de 7 etapas');
 });
-test('gym leaders, league, rival and original sprites', async ({ page }) => {
+test('gym leaders, league, rivals and original sprites', async ({ page }) => {
   await page.goto('/#leaders');
+  const categories = page.getByRole('tablist', { name: 'Categorias de confrontos' });
+  const gyms = categories.getByRole('tab', { name: 'Líderes de ginásio' });
+  await expect(gyms).toHaveAttribute('aria-selected', 'true');
+  await expect.poll(() => categories.locator('img').evaluateAll((images) =>
+    images.filter((image) => image.naturalWidth > 0).length,
+  )).toBe(4);
   await expect(page.locator('.trainer-card')).toHaveCount(8);
   await expect(page.locator('.trainer-card').first()).toContainText('Brock');
-  await page.getByRole('button', { name: 'Liga Pokémon' }).click();
-  await expect(page.locator('.trainer-card')).toHaveCount(5);
-  await page.getByRole('button', { name: 'Rival e Equipe Rocket' }).click();
-  await expect(page.locator('.story-card')).toHaveCount(2);
+  await gyms.press('ArrowRight');
+  const league = page.getByRole('tabpanel', { name: 'Liga Pokémon' });
+  await expect(league).toBeVisible();
+  await expect(league.getByRole('heading', { name: /Inscritos da História PUE/ })).toBeVisible();
+  await league.getByRole('tab', { name: 'Roteiro clássico' }).click();
+  await expect(league.getByRole('heading', { name: /Oitavas de final/ })).toBeVisible();
+  await league.getByRole('tab', { name: 'Elite dos Quatro' }).click();
+  await expect(league.locator('.trainer-card')).toHaveCount(4);
+  await expect(league.getByRole('heading', { name: 'Lorelei' })).toBeVisible();
+  await categories.getByRole('tab', { name: 'Rival', exact: true }).click();
+  const rival = page.getByRole('tabpanel', { name: 'Rival' });
+  await expect(rival.getByRole('heading', { name: 'Kai' }).first()).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await page.setViewportSize({ width: 1280, height: 720 });
   await page.getByRole('button', { name: 'Preferências' }).click();
   await page.getByRole('checkbox', { name: 'Usar sprites estáticos' }).check();
   await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Pokédex 1025' }).click();
+  await page.locator('.sidebar').getByRole('button', { name: /^Pokédex/ }).click();
   await expect(page.locator('.pokemon-card img').first()).toHaveAttribute(
     'src',
     'https://assets.pokestats.gg/pokeapi/v1/pokemon/versions/generation-ix/scarlet-violet/1.webp',

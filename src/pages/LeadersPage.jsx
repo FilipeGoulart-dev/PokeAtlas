@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { pokemonById } from '../pokedex.js';
 import PokemonSprite from '../components/PokemonSprite.jsx';
+import SectionTabs from '../components/SectionTabs.jsx';
 import { BASE } from '../assetPath.js';
 import { characterPortraitPath } from '../trainerProfile.js';
 import { pbaLeaders as leaders } from '../data/pba-leaders.js';
@@ -12,8 +13,9 @@ import { characterPortrait } from '../characterPortraits.js';
 import { typeColors, normalizeSearch } from '../lib';
 import gameCatalogues from '../data/pba-game-catalogues.json' with { type: 'json' };
 import TypeBadge from '../TypeBadge.jsx';
-import { Shield, Sparkles, Info, Trophy, Search } from 'lucide-react';
+import { ChevronRight, Shield, Sparkles, Info, Search } from 'lucide-react';
 import '../catalogues.css';
+import './LeadersPage.css';
 
 function TrainerPortrait({ portrait, name, illustrative, compact }) {
   const [failedPortrait, setFailedPortrait] = useState(null);
@@ -242,7 +244,7 @@ function EnemyRoster({ onPokemon }) {
     : [];
   return <div className="enemy-roster">
     <div className="catalogue-filters">
-      <label className="search-box"><Search size={16}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar treinador, local, Pokémon ou golpe" /></label>
+      <label className="search-box"><Search size={16} aria-hidden="true"/><input type="search" aria-label="Buscar adversários" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar treinador, local, Pokémon ou golpe" /></label>
       <select value={faction} onChange={(event) => setFaction(event.target.value)} aria-label="Filtrar facção">
         <option value="all">Todas as facções</option>
         {Object.entries(battles.factionLabels).map(([id, label]) => (
@@ -250,7 +252,7 @@ function EnemyRoster({ onPokemon }) {
         ))}
       </select>
     </div>
-    <p className="catalogue-results">{trainers.length} de {battles.enemies.length} registros de batalha</p>
+    <p className="catalogue-results" aria-live="polite">{trainers.length} de {battles.enemies.length} registros de batalha</p>
     <BattleGrid records={trainers} onPokemon={onPokemon} />
     {trainers.length === 0 && appearances.length === 0 && <p className="empty-state">Nenhum treinador encontrado.</p>}
     {appearances.length > 0 && <section className="battle-section">
@@ -261,39 +263,56 @@ function EnemyRoster({ onPokemon }) {
   </div>;
 }
 
+const leagueTabs = [
+  { id: 'story', label: 'História PUE' },
+  { id: 'classic', label: 'Roteiro clássico' },
+  { id: 'elite', label: 'Elite dos Quatro' },
+];
+
 function LeagueRoster({ onPokemon }) {
-  return <>
-    <p className="info-note">
-      Na História PUE, quatro vitórias nos grupos classificam para a chave. Oitavas e grupos usam
-      três Pokémon. A partir das quartas, use seis. Depois da final com Kai, as quatro provas liberam Lance.
-    </p>
-    <section className="battle-section">
-      <h2>Inscritos da História PUE · Nv. 60</h2>
-      <BattleGrid records={battles.league.story.entrants} onPokemon={onPokemon} />
-    </section>
-    <section className="battle-section">
-      <h2>Provas e disputa do título · Nv. 60</h2>
-      <BattleGrid records={[...battles.league.story.exams, battles.league.story.champion]} onPokemon={onPokemon} />
-    </section>
-    <details className="battle-section">
-      <summary>Liga do roteiro clássico</summary>
-    {battles.league.rounds.map(({ title, level, entrants }) => (
-      <section key={title} className="battle-section">
-        <h2>{title} · Nv. {level}</h2>
-        <BattleGrid records={entrants} onPokemon={onPokemon} />
-      </section>
-    ))}
-    <section className="battle-section">
-      <h2>Final</h2>
-      <BattleGrid records={battles.league.final} onPokemon={onPokemon} />
-    </section>
-    <details className="battle-section">
-      <summary>Elite dos Quatro · equipes registradas no PUE</summary>
-      <p className="info-note">Estas equipes estão nos dados de treinadores. As fases do torneio usam as equipes acima.</p>
-      <BattleGrid records={battles.league.elite} onPokemon={onPokemon} />
-    </details>
-    </details>
-  </>;
+  const [phase, setPhase] = useState('story');
+  return (
+    <SectionTabs label="Equipes da Liga" tabs={leagueTabs} value={phase} onChange={setPhase} className="league-tabs">
+      {phase === 'story' && (
+        <>
+          <p className="info-note">
+            Na História PUE, quatro vitórias nos grupos classificam para a chave. Oitavas e grupos
+            usam três Pokémon. A partir das quartas, use seis. Depois da final com Kai, as quatro
+            provas liberam Lance.
+          </p>
+          <section className="battle-section">
+            <h2>Inscritos da História PUE · Nv. 60</h2>
+            <BattleGrid records={battles.league.story.entrants} onPokemon={onPokemon} />
+          </section>
+          <section className="battle-section">
+            <h2>Provas e disputa do título · Nv. 60</h2>
+            <BattleGrid records={[...battles.league.story.exams, battles.league.story.champion]} onPokemon={onPokemon} />
+          </section>
+        </>
+      )}
+      {phase === 'classic' && (
+        <>
+          {battles.league.rounds.map(({ title, level, entrants }) => (
+            <section key={title} className="battle-section">
+              <h2>{title} · Nv. {level}</h2>
+              <BattleGrid records={entrants} onPokemon={onPokemon} />
+            </section>
+          ))}
+          <section className="battle-section">
+            <h2>Final</h2>
+            <BattleGrid records={battles.league.final} onPokemon={onPokemon} />
+          </section>
+        </>
+      )}
+      {phase === 'elite' && (
+        <section className="battle-section">
+          <h2>Equipes da Elite dos Quatro</h2>
+          <p className="info-note">Estas equipes estão nos dados de treinadores. Consulte o Roteiro clássico para ver as equipes usadas nas fases do torneio.</p>
+          <BattleGrid records={battles.league.elite} onPokemon={onPokemon} />
+        </section>
+      )}
+    </SectionTabs>
+  );
 }
 
 function RivalRoster({ onPokemon }) {
@@ -314,73 +333,96 @@ function RivalRoster({ onPokemon }) {
   </>;
 }
 
+const trainerTabs = [
+  {
+    id: 'gyms',
+    label: 'Líderes de ginásio',
+    description: leaders.length + ' insígnias de Kanto',
+    portrait: leaders.find(({ id }) => id === 'misty').pueStoryPortrait,
+  },
+  {
+    id: 'elite',
+    label: 'Liga Pokémon',
+    description: 'Torneio e Elite dos Quatro',
+    portrait: characterPortrait(battles.league.story.champion.id)?.file,
+  },
+  {
+    id: 'enemies',
+    label: 'Adversários',
+    description: battles.enemies.length + ' registros de batalha',
+    portrait: 'pue_v1_giovanni_10_luta.png',
+  },
+  {
+    id: 'rivals',
+    label: 'Rival',
+    description: 'Encontros da jornada',
+    portrait: characterPortrait('liga-kai')?.file,
+  },
+];
+
+function TrainerTabCard({ id, label, description, portrait }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <span className={'trainer-tab-card trainer-tab-' + id}>
+      {portrait && !failed && <img src={characterPortraitPath(portrait)} alt="" onError={() => setFailed(true)} />}
+      <span className="trainer-tab-caption">
+        <strong>{label}</strong>
+        <span>{description}</span>
+      </span>
+      <ChevronRight className="trainer-tab-arrow" size={19} aria-hidden="true" />
+    </span>
+  );
+}
+
 export default function LeadersPage({ onPokemon }) {
   const [trainerTab, setTrainerTab] = useState('gyms');
   const [storyMode, setStoryMode] = useState(true);
   return (
-    <section>
+    <section className="leaders-page">
       <div className="page-title">
         <div>
-          <div className="eyebrow">CONHEÇA O PRÓXIMO DESAFIO</div>
-          <h1>Prepare-se para a batalha.</h1>
-          <p>{trainerTab === 'gyms' ? 'Equipes do jogo, insígnias e o papel de cada líder na história.' : trainerTab === 'enemies' ? 'Batalhas da história e treinadores das novas áreas.' : trainerTab === 'elite' ? 'Fases do torneio da Liga Pokémon e equipes da Elite dos Quatro.' : 'Equipes do rival ao longo da jornada.'}</p>
+          <h1>Líderes e adversários.</h1>
+          <p>Consulte equipes, níveis e golpes dos confrontos de Kanto.</p>
         </div>
         <span className="reference-chip">
-          <Shield size={14} /> Dados do jogo · PUE
+          <Shield size={14} /> Dados do jogo · PUE {release.version}
         </span>
       </div>
-      <div className="leaders-banner">
-        <Trophy size={29} />
-        <div>
-          <h3>Não é só sobre força. É sobre estratégia.</h3>
-          <p>Explore os tipos do adversário, equilibre sua equipe e leve itens de cura.</p>
-        </div>
-        <PokemonSprite id={25} alt={pokemonById[25].name} />
-      </div>
-      <div className="leader-tabs">
-        <button
-          className={trainerTab === 'gyms' ? 'active' : ''}
-          onClick={() => setTrainerTab('gyms')}
-        >
-          Líderes de ginásio <span>8</span>
-        </button>
-        <button
-          className={trainerTab === 'elite' ? 'active' : ''}
-          onClick={() => setTrainerTab('elite')}
-        >
-          Liga Pokémon
-        </button>
-        <button
-          className={trainerTab === 'enemies' ? 'active' : ''}
-          onClick={() => setTrainerTab('enemies')}
-        >
-          Adversários <span>{battles.enemies.length}</span>
-        </button>
-        <button
-          className={trainerTab === 'rivals' ? 'active' : ''}
-          onClick={() => setTrainerTab('rivals')}
-        >
-          Rival
-        </button>
-      </div>
-      {trainerTab === 'enemies' ? <EnemyRoster onPokemon={onPokemon} />
-        : trainerTab === 'rivals' ? <RivalRoster onPokemon={onPokemon} />
-        : trainerTab === 'elite' ? <LeagueRoster onPokemon={onPokemon} /> : (
-        <>
-          {trainerTab === 'gyms' && <div className="leader-mode-control">
-            <div><strong>Equipes dos líderes</strong><small>PUE História corresponde a saves com a flag pue_historia; em saves antigos, selecione Equipe padrão.</small></div>
-            <div className="leader-mode-switch" role="group" aria-label="Versão das equipes">
-              <button className={!storyMode ? 'active' : ''} onClick={() => setStoryMode(false)}>Equipe padrão</button>
-              <button className={storyMode ? 'active' : ''} onClick={() => setStoryMode(true)}>PUE História</button>
+      <SectionTabs
+        label="Categorias de confrontos"
+        className="trainer-category-tabs"
+        tabs={trainerTabs}
+        value={trainerTab}
+        onChange={setTrainerTab}
+        renderTab={(tab) => <TrainerTabCard {...tab} />}
+      >
+        {trainerTab === 'enemies' && <EnemyRoster onPokemon={onPokemon} />}
+        {trainerTab === 'rivals' && <RivalRoster onPokemon={onPokemon} />}
+        {trainerTab === 'elite' && <LeagueRoster onPokemon={onPokemon} />}
+        {trainerTab === 'gyms' && (
+          <>
+            <div className="leader-mode-control">
+              <div>
+                <strong>Equipes dos líderes</strong>
+                <small>Use PUE História nos saves com a flag pue_historia. Em saves antigos, selecione Equipe padrão.</small>
+              </div>
+              <div className="leader-mode-switch" role="group" aria-label="Versão das equipes">
+                <button type="button" aria-pressed={!storyMode} className={!storyMode ? 'active' : ''} onClick={() => setStoryMode(false)}>
+                  Equipe padrão
+                </button>
+                <button type="button" aria-pressed={storyMode} className={storyMode ? 'active' : ''} onClick={() => setStoryMode(true)}>
+                  PUE História
+                </button>
+              </div>
             </div>
-          </div>}
-          <div className="trainers-grid">
-            {leaders.map((t) => (
-              <TrainerCard trainer={t} key={t.id} onPokemon={onPokemon} storyMode={trainerTab === 'gyms' && storyMode} />
-            ))}
-          </div>
-        </>
-      )}
+            <div className="trainers-grid">
+              {leaders.map((trainer) => (
+                <TrainerCard trainer={trainer} key={trainer.id} onPokemon={onPokemon} storyMode={storyMode} />
+              ))}
+            </div>
+          </>
+        )}
+      </SectionTabs>
       <p className="info-note">
         Equipes e retratos extraídos de {release.title} {release.version}.
       </p>

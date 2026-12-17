@@ -1,0 +1,266 @@
+.leaders-page {
+  --leaders-accent: #a64527;
+}
+
+[data-theme='dark'] .leaders-page {
+  --leaders-accent: #ffae88;
+}
+
+.trainer-category-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 0 24px;
+}
+
+.trainer-category-tabs button {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background: #1b1e29;
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.trainer-category-tabs button:hover {
+  border-color: var(--leaders-accent);
+}
+
+.trainer-category-tabs button[aria-selected='true'] {
+  border-color: var(--leaders-accent);
+  box-shadow: 0 0 0 2px var(--leaders-accent);
+}
+
+.leaders-page :is([role='tab'], .leader-mode-switch button, .trainer-team button):focus-visible {
+  outline: 2px solid var(--leaders-accent);
+  outline-offset: 3px;
+}
+
+.trainer-tab-card {
+  position: relative;
+  display: flex;
+  isolation: isolate;
+  align-items: end;
+  min-height: 162px;
+  padding: 12px 14px;
+  background: radial-gradient(ellipse at 75% 20%, var(--trainer-tab-color), #252633 76%);
+}
+
+.trainer-tab-gyms {
+  --trainer-tab-color: #2f8197;
+}
+
+.trainer-tab-elite {
+  --trainer-tab-color: #664596;
+}
+
+.trainer-tab-enemies {
+  --trainer-tab-color: #a3464a;
+}
+
+.trainer-tab-rivals {
+  --trainer-tab-color: #377d72;
+}
+
+.trainer-tab-card::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #111a26 0%, #111a26df 31%, #111a2640 61%, transparent 84%),
+    repeating-linear-gradient(132deg, #ffffff0b 0 1px, transparent 1px 17px);
+  content: '';
+}
+
+.trainer-tab-card img {
+  position: absolute;
+  z-index: -2;
+  inset: 0 4px 0 auto;
+  width: 78%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+  filter: drop-shadow(-4px 5px 10px #13162482);
+}
+
+.trainer-tab-caption {
+  display: grid;
+  gap: 3px;
+  line-height: 1.18;
+}
+
+.trainer-tab-caption strong {
+  font-size: clamp(1.03rem, 1.65vw, 1.25rem);
+}
+
+.trainer-tab-caption > span {
+  color: #dce6ef;
+  font-size: 0.8rem;
+}
+
+.trainer-tab-arrow {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px;
+  border-radius: 50%;
+  background: #111a26d9;
+}
+
+.league-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.league-tabs button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.league-tabs button:is(:hover, [aria-selected='true']) {
+  border-color: var(--leaders-accent);
+  color: var(--leaders-accent);
+}
+
+.league-tabs button[aria-selected='true'] {
+  background: color-mix(in srgb, var(--leaders-accent) 10%, var(--panel));
+}
+
+.leaders-page .leader-mode-control {
+  padding: 14px 16px;
+  border-radius: 12px;
+}
+
+.leaders-page .leader-mode-control strong {
+  font-size: 0.95rem;
+}
+
+.leaders-page .leader-mode-control small {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.leaders-page .leader-mode-switch button {
+  min-height: 36px;
+  padding-inline: 12px;
+  font-size: 0.77rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.leaders-page .leader-mode-switch button.active {
+  background: color-mix(in srgb, var(--leaders-accent) 13%, var(--panel));
+  color: var(--leaders-accent);
+  box-shadow: inset 0 0 0 1px var(--leaders-accent);
+}
+
+.leaders-page .battle-trainer-card {
+  padding: clamp(10px, 1.25vw, 18px);
+  border-radius: 16px;
+}
+
+.leaders-page .battle-poster .trainer-overview {
+  min-height: clamp(184px, 18vw, 270px);
+  background:
+    repeating-linear-gradient(129deg, #ffffff0c 0 1px, transparent 1px 16px),
+    radial-gradient(
+      ellipse at 82% 20%,
+      color-mix(in srgb, var(--poster-tone) 78%, #171f2d),
+      #141e27 72%
+    );
+}
+
+.leaders-page .battle-poster .trainer-portrait {
+  inset: 5px 0 0 auto;
+  width: 63%;
+}
+
+.leaders-page .battle-poster .trainer-portrait img {
+  object-position: right bottom;
+}
+
+.leaders-page .battle-poster .battle-poster-info {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: end;
+  padding: 18px;
+  background:
+    linear-gradient(90deg, #111a25dc 0%, #111a2599 38%, transparent 73%),
+    linear-gradient(0deg, #111a25 0%, #111a25a1 20%, transparent 53%);
+}
+
+.leaders-page .battle-poster .trainer-overview :is(h3, p, .eyebrow) {
+  max-width: 63%;
+}
+
+.leaders-page .battle-poster .trainer-overview .eyebrow {
+  font-size: 0.68rem;
+}
+
+.leaders-page .battle-poster .trainer-overview p {
+  font-size: 0.81rem;
+}
+
+.leaders-page .battle-poster .portrait-note {
+  font-size: 0.72rem;
+}
+
+.leaders-page .battle-poster-meta:empty {
+  display: none;
+}
+
+.leaders-page .battle-poster .trainer-team {
+  grid-template-columns: repeat(auto-fit, minmax(53px, 1fr));
+  margin: 8px;
+}
+
+.leaders-page .battle-poster .trainer-team :is(strong, small) {
+  font-size: 0.66rem;
+}
+
+.leaders-page .trainer-tip p,
+.leaders-page .trainer-story p {
+  color: var(--ink-soft);
+  font-size: 0.81rem;
+  line-height: 1.55;
+}
+
+.leaders-page .catalogue-filters :is(input, select) {
+  min-height: 40px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 700px) {
+  .trainer-category-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .trainer-tab-card {
+    min-height: 119px;
+    padding: 10px;
+  }
+
+  .trainer-tab-caption > span {
+    font-size: 0.74rem;
+  }
+
+  .league-tabs button {
+    flex: 1 1 auto;
+    padding-inline: 9px;
+  }
+}
