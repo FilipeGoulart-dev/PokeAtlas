@@ -308,7 +308,7 @@ export function MovesPage() {
         <div className="move-card-type"><span className="move-category"><CategoryIcon size={12} />{move.category}</span><TypeBadge type={move.type} /></div>
         <h2>{move.name}</h2><span className="reference-portuguese-name">{portugueseGuideText(move.portugueseName) || 'Tradução não cadastrada'}</span>
         <p className="reference-description">{portugueseGuideText(move.descriptionPt || move.description) || 'Descrição não informada no arquivo.'}</p>
-        <div className="move-game-mechanics"><span>Execução: {moveKindNames[move.kind] || 'não informada'}</span>{move.tm && <span>{move.tm}</span>}{move.range != null && <span>Alcance: {move.range} m</span>}{move.windup != null && <span>Preparação: {move.windup} s</span>}</div>
+        <div className="move-game-mechanics"><span>Execução: {moveKindNames[move.kind] || 'não informada'}</span>{move.tm && <span>{move.tm}</span>}{move.range != null && <span>Alcance: {move.range} m</span>}{move.windup != null && <span>Preparação: {move.windup} s</span>}{Number.isFinite(move.cooldown) && <span>Recarga cadastrada: {move.cooldown.toLocaleString('pt-BR')} s</span>}</div>
         <dl className="move-attributes"><div><dt>Poder</dt><dd>{move.power === 0 ? '—' : move.power}</dd></div><div><dt>Precisão</dt><dd>{move.accuracy === -1 ? '—' : `${move.accuracy}%`}</dd></div><div><dt>PP base</dt><dd>{move.pp.toLocaleString('pt-BR')}</dd></div><div><dt>Fôlego</dt><dd>{move.stamina}</dd></div></dl>
       </article>;})}</div></section>)}<LoadMore count={limit} total={results.length} onClick={() => setLimit((n) => n + 24)} /></> : <Empty onClear={reset} />}
     <p className="fine-print">Descrições e TMs atualizados com o Guia do Jogador · PUE {release.guideVersion}.</p>
@@ -329,7 +329,11 @@ export function ItemsPage() {
     <div className="catalogue-filters"><SearchField items query={filters.query} onChange={(v) => update('query', v)} />
       <select aria-label="Categoria do item" value={filters.category} onChange={(e) => update('category', e.target.value)}><option value="all">Todas as categorias</option>{groups.map((g) => <option key={g.name} value={g.name}>{categoryShort(g.name)} ({g.count})</option>)}</select>
       <select aria-label="Ordenar itens" value={filters.sort} onChange={(e) => update('sort', e.target.value)}><option value="name">Nome: A–Z</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option></select></div>
-    <div className="catalogue-results"><span role="status">{results.length} {results.length === 1 ? 'item encontrado' : 'itens encontrados'}</span><button className="text-button" onClick={reset}>Limpar filtros <X size={12} /></button></div>
+    <div className="catalogue-category-tabs" role="group" aria-label="Categorias de itens">
+      <button type="button" className={filters.category === 'all' ? 'active' : ''} aria-pressed={filters.category === 'all'} onClick={() => update('category', 'all')}>Todas</button>
+      {groups.map(({ name, count }) => <button type="button" key={name} className={filters.category === name ? 'active' : ''} aria-pressed={filters.category === name} onClick={() => update('category', name)}>{categoryShort(name)} · {count}</button>)}
+    </div>
+    <div className="catalogue-results"><span role="status">{results.length} {results.length === 1 ? 'item encontrado'  : 'itens encontrados'}</span><button className="text-button" onClick={reset}>Limpar filtros <X size={12} /></button></div>
     {results.length ? <><div className="reference-grid items-grid">{results.slice(0, limit).map((item) => <ItemCard item={item} key={item.id} gameSource />)}</div><LoadMore items count={limit} total={results.length} onClick={() => setLimit((n) => n + 24)} /></> : <Empty onClear={reset} />}
     <GameSourceNote items /></section>;
 }
@@ -379,8 +383,8 @@ function ItemCard({ item, gameSource = false }) {
         <span>{gameSource ? 'Preço no arquivo' : 'Preço informado'}</span>
         <strong><span aria-hidden="true">₽</span> {new Intl.NumberFormat('pt-BR').format(item.price)}</strong>
       </div>
-      <details className="item-obtain">
-        <summary><ShoppingBag size={13} />{gameSource ? 'Efeito e como obter' : 'Como obter'}</summary>
+      <section className="item-obtain item-obtain-visible">
+        <h3><ShoppingBag size={13} />{gameSource ? 'Efeito e como obter' : 'Como obter'}</h3>
         <p>{gameSource
           ? gameEffectText(item)
           : portugueseGuideText(item.obtain) || 'Obtenção não informada no guia.'}</p>
@@ -393,7 +397,7 @@ function ItemCard({ item, gameSource = false }) {
         {gameSource && !item.guideObtain?.length && pueShops[item.id]?.length > 0 && (
           <ul>{pueShops[item.id].map((place) => <li key={place}>{shopLabel(place)}</li>)}</ul>
         )}
-      </details>
+      </section>
     </article>
   );
 }

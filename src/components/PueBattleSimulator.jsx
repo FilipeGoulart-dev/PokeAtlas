@@ -718,8 +718,12 @@ function DamageBlock({ attacker, defender, moves, move, onMove, sun, rain, field
   );
 }
 
-export default function PueBattleSimulator() {
-  const [sides, setSides] = useState([initialSide(6), initialSide(9)]);
+export default function PueBattleSimulator({ scenario }) {
+  const [foeIndex, setFoeIndex] = useState(0);
+  const [sides, setSides] = useState(() => [
+    initialSide(pokemonById[scenario?.playerId] ? scenario.playerId : 6),
+    scenario ? { ...initialSide(scenario.foes[0].id), level: scenario.foes[0].level } : initialSide(9),
+  ]);
   const [picks, setPicks] = useState([null, null]);
   const [sun, setSun] = useState(false);
   const [rain, setRain] = useState(false);
@@ -755,6 +759,22 @@ export default function PueBattleSimulator() {
 
   return (
     <div className="tool-panel pue-battle">
+      {scenario && (
+        <label className="tool-select scenario-roster">
+          <span>Equipe adversária{scenario.name ? ' · ' + scenario.name : ''}</span>
+          <select value={foeIndex} onChange={(event) => {
+            const index = Number(event.target.value);
+            const foe = scenario.foes[index];
+            setFoeIndex(index);
+            setSides(([player]) => [player, { ...initialSide(foe.id), level: foe.level }]);
+            setPicks(([player]) => [player, null]);
+          }}>
+            {scenario.foes.map(({ id, level }, index) => (
+              <option key={index} value={index}>{pokemonById[id].name} · Nv. {level}</option>
+            ))}
+          </select>
+        </label>
+      )}
       <div className="pue-battle-grid">
         {sides.map((side, index) => (
           <ScenarioSide

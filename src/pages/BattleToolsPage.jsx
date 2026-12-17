@@ -12,6 +12,7 @@ import TypeBadge from '../TypeBadge.jsx';
 import { attackProfile, effectivenessLabel } from '../battleTools.js';
 import { pueBattle } from '../pueBattle.js';
 import { BASE } from '../assetPath.js';
+import { readBattleScenario } from '../battleScenario.js';
 import './BattleToolsPage.css';
 const multiplierText = (m) => `×${String(m).replace('.', ',')}`;
 
@@ -210,9 +211,14 @@ function BattleToolCard({ id, label, description, art }) {
   );
 }
 
-export default function BattleToolsPage() {
+export default function BattleToolsPage({ route = window.location.hash.slice(1) }) {
+  const scenario = readBattleScenario(route);
   const [tab, setTab] = useState(() =>
-    window.location.hash === '#tools/mechanics' ? 'mechanics' : 'types',
+    route === 'tools/mechanics'
+      ? 'mechanics'
+      : scenario || route === 'tools/compare'
+        ? 'compare'
+        : 'types',
   );
   return (
     <section className="tools-page">
@@ -232,19 +238,21 @@ export default function BattleToolsPage() {
         onChange={setTab}
         className="battle-tool-tabs"
         renderTab={(item) => <BattleToolCard {...item} />}
-      >
-        {tab === 'types' && (
-          <>
-            <TypeCalculator />
-            <p className="source-note">
-              <Info size={14} />
-              Tabela de referência FR/LG + Fada. O simulador de dano usa a tabela do PUE.
-            </p>
-          </>
-        )}
-        {tab === 'compare' && <PueBattleSimulator />}
-        {tab === 'mechanics' && <PueCombatMechanics />}
-      </SectionTabs>
+        keepMounted
+        renderPanel={(id) => {
+          if (id === 'compare') return <PueBattleSimulator scenario={scenario} />;
+          if (id === 'mechanics') return <PueCombatMechanics />;
+          return (
+            <>
+              <TypeCalculator />
+              <p className="source-note">
+                <Info size={14} />
+                Tabela de referência FR/LG + Fada. O simulador de dano usa a tabela do PUE.
+              </p>
+            </>
+          );
+        }}
+      />
     </section>
   );
 }

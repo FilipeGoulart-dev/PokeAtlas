@@ -1,16 +1,42 @@
 import { useState } from 'react';
-import { MapPin, Info, Sun, Moon, Clock } from 'lucide-react';
+import { MapPin, Info, Sun, Moon, Clock, ArrowUpRight } from 'lucide-react';
 import locations from './data/pba-locations.js';
+import { encounterMapHref, mapEncounterMethod } from './kantoMap.js';
+import './captureMap.css';
 import staticEncounters from './data/pue-static-encounters.json' with { type: 'json' };
 import guideReference from './data/pue-guide-reference.json' with { type: 'json' };
-import { encounterCeilingNote, encounterLevelLabel, filterWikiEncounters, formatSourceDate, periodLabels } from './locations';
+import {
+  encounterCeilingNote,
+  encounterLevelLabel,
+  filterWikiEncounters,
+  formatSourceDate,
+  periodLabels,
+} from './locations';
 
 function formatWeight(value) {
   return new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(value);
 }
 
-function EncounterRow({ encounter }) {
+function MapEncounterLink({ href, location, onMapLink }) {
+  return href ? (
+    <a
+      className="capture-map-link"
+      href={href}
+      aria-label={'Ver no mapa: ' + location}
+      onClick={onMapLink}
+    >
+      Ver no mapa <ArrowUpRight size={13} aria-hidden="true" />
+    </a>
+  ) : (
+    <small className="capture-map-unavailable">Sem ponto no mapa</small>
+  );
+}
+
+function EncounterRow({ encounter, pokemonId, onMapLink }) {
   const { location, weight, period } = encounter;
+  const method = { fishing: 'Pesca', water: 'Nado ou mergulho', horde: 'Manada' }[
+    mapEncounterMethod(encounter)
+  ];
   const PeriodIcon = period === 'dia' ? Sun : period === 'noite' ? Moon : Clock;
   return (
     <article className="wiki-encounter">
@@ -18,11 +44,20 @@ function EncounterRow({ encounter }) {
         <span className="wiki-pin">
           <MapPin size={15} />
         </span>
-        <strong>{location}{encounter.form ? ' · ' + encounter.form : ''}</strong>
+        <div>
+          <strong>
+            {location}
+            {encounter.form ? ' · ' + encounter.form : ''}
+          </strong>
+          {method && <small className="capture-method">{method}</small>}
+          <MapEncounterLink
+            href={encounterMapHref(pokemonId, encounter)}
+            location={location}
+            onMapLink={onMapLink}
+          />
+        </div>
       </div>
-      <span className="wiki-level">
-        {encounterLevelLabel(encounter)}
-      </span>
+      <span className="wiki-level">{encounterLevelLabel(encounter)}</span>
       <span className="wiki-chance" aria-label={`Peso do slot: ${weight}`}>
         Peso {formatWeight(weight)}
       </span>
@@ -37,7 +72,7 @@ function EncounterRow({ encounter }) {
   );
 }
 
-export default function PokemonLocations({ p }) {
+export default function PokemonLocations({ p, onMapLink }) {
   const [period, setPeriod] = useState('all');
   const entry = locations.species[p.id];
   const encounters = entry?.encounters || [];
@@ -61,14 +96,27 @@ export default function PokemonLocations({ p }) {
         )}
       </div>
       {fixed && (
-        <p className="info-note">
+        <div className="info-note capture-fixed">
           {fixed.scripted ? (
-            <>O evento de Mewtwo no covil da Caverna de Cerulean está desativado na História PUE.</>
+            <p>
+              O evento de Mewtwo no covil da Caverna de Cerulean está desativado na História PUE.
+            </p>
           ) : (
-            <><strong>{fixed.method ?? 'Encontro fixo'} · {fixed.levelText ?? `Nv. ${fixed.level}`}.</strong>{' '}
-              {fixed.place}. {fixed.note}</>
+            <>
+              <p>
+                <strong>
+                  {fixed.method ?? 'Encontro fixo'} · {fixed.levelText ?? 'Nv. ' + fixed.level}.
+                </strong>{' '}
+                {fixed.place}. {fixed.note}
+              </p>
+              <MapEncounterLink
+                href={encounterMapHref(p.id, { location: fixed.place, nodeId: fixed.nodeId })}
+                location={fixed.place}
+                onMapLink={onMapLink}
+              />
+            </>
           )}
-        </p>
+        </div>
       )}
       {!fixed && guideEncounter && <p className="info-note">{guideEncounter}</p>}
       {!entry ? (
@@ -98,6 +146,8 @@ export default function PokemonLocations({ p }) {
                   <EncounterRow
                     key={`${encounter.location}-${encounter.period}-${i}`}
                     encounter={encounter}
+                    pokemonId={p.id}
+                    onMapLink={onMapLink}
                   />
                 ))}
               </div>
@@ -112,7 +162,10 @@ export default function PokemonLocations({ p }) {
         níveis, horários e condições vêm dos arquivos do PUE.
       </p>
       {encounters.some(({ scalesWithParty }) => scalesWithParty) && (
-        <p className="info-note">Os níveis selvagens vão do nível ajustado da equipe menos três até esse nível, com mínimo de 2. {encounterCeilingNote}</p>
+        <p className="info-note">
+          Os níveis selvagens vão do nível ajustado da equipe menos três até esse nível, com mínimo
+          de 2. {encounterCeilingNote}
+        </p>
       )}
       <footer className="wiki-location-footer">
         <span className="wiki-original-link" title={locations.source.name}>

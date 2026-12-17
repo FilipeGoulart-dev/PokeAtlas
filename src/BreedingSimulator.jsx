@@ -178,10 +178,10 @@ function StatChances({ stat }) {
   );
 }
 
-export function BreedingSimulatorPage({ onPokemon }) {
+export function BreedingSimulatorPage({ onPokemon, initialPokemon }) {
   const [tab, setTab] = useState('simulator');
   const pageRef = useRef(null);
-  const [selected, setSelected] = useState(6);
+  const [selected, setSelected] = useState(() => daycareSpecies[initialPokemon] && pokemonById[initialPokemon] ? initialPokemon : 6);
   const [ivs, setIvs] = useState(defaultIVs);
   const [level, setLevel] = useState(1);
   const [query, setQuery] = useState('');

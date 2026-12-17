@@ -28,7 +28,8 @@ import Pokeball from './components/Pokeball.jsx';
 import locations from './data/pba-locations.js';
 import { matchesMapName, searchMapGroups, filterMapRecords, missingByGroup } from './kantoMap.js';
 import { encounterCeilingNote, encounterLevelLabel, formatChance, periodLabels } from './locations.js';
-import { region } from './mapRegion.js';
+import { region, resolveMapEncounter } from './mapRegion.js';
+import './captureMap.css';
 
 // Espaço mínimo do mapa para manter as placas legíveis e separadas em telas menores.
 const MIN_MAP_WIDTH = 1000;
@@ -66,8 +67,15 @@ const iconFor = (node) =>
           ? MapPin
           : Mountain;
 
-export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
-  const [selected, setSelected] = useState('pallet');
+export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute = '' }) {
+  const [initialEncounter] = useState(() => resolveMapEncounter(captureRoute));
+  const placeId = captureRoute.startsWith('map/place/') ? captureRoute.slice('map/place/'.length) : '';
+  const linkedPlace = groupsById.has(placeId) ? placeId : null;
+  const initialQuery = captureRoute.startsWith('map/search?')
+    ? new URLSearchParams(captureRoute.slice('map/search?'.length)).get('q') ?? ''
+    : '';
+  const [focusedEncounter, setFocusedEncounter] = useState(initialEncounter);
+  const [selected, setSelected] = useState(initialEncounter?.destinationId ?? linkedPlace ?? 'pallet');
   const [selectedMarker, setSelectedMarker] = useState(null);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -75,17 +83,19 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
   const dragMoved = useRef(false);
   const canvasRef = useRef(null);
   const destinationRef = useRef(null);
-  const [query, setQuery] = useState('');
+  const activeMarkerRef = useRef(null);
+  const [query, setQuery] = useState(initialQuery);
   const [layer, setLayer] = useState('all');
-  const [period, setPeriod] = useState('all');
-  const [area, setArea] = useState('all');
+  const [period, setPeriod] = useState(initialEncounter?.period ?? 'all');
+  const [method, setMethod] = useState('all');
+  const [area, setArea] = useState(initialEncounter?.area ?? 'all');
   const [limit, setLimit] = useState(6);
   const [speciesLimit, setSpeciesLimit] = useState(24);
   const [missingOnly, setMissingOnly] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const missing = missingByGroup(region.groups, caught, period);
   const owned = new Set(caught);
-  const results = searchMapGroups(region.groups, { query, layer, period }).filter(
+  const results = searchMapGroups(region.groups, { query, layer, period, method }).filter(
     (group) => !missingOnly || missing[group.id] > 0,
   );
   const matchingDestinations = new Set(results.map(({ id }) => id));
@@ -109,8 +119,12 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
   const records = filterMapRecords(town.records, {
     period,
     area,
+    method,
     query: matchesMapName(town, query) ? '' : query,
-  }).filter((record) => !missingOnly || !owned.has(record.pokemonId));
+  }).filter((record) =>
+    (!missingOnly || !owned.has(record.pokemonId)) &&
+    (!focusedEncounter || record.pokemonId === focusedEncounter.pokemonId),
+  );
   const previewSpecies = [...new Map(records.map((record) => [record.pokemonId, record])).values()];
   const speciesCount = previewSpecies.length;
   const townSpecies = new Set(filterMapRecords(town.records, { period }).map((e) => e.pokemonId));
@@ -132,6 +146,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
       return;
     }
     setSelected(id);
+    setFocusedEncounter(null);
     setSelectedMarker(markerId);
     setPreviewOpen(preview);
     setArea('all');
@@ -161,21 +176,45 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
   }
   useEffect(() => {
     if (results.length && !results.some((t) => t.id === selected)) selectDestination(results[0].id);
-  }, [query, layer, period, selected, missingOnly]);
+  }, [query, layer, period, method, selected, missingOnly]);
   useEffect(() => {
     setLimit(6);
     setSpeciesLimit(24);
-  }, [query, period, area, missingOnly]);
+  }, [query, period, area, method, missingOnly]);
   useEffect(() => {
     const keepMapInBounds = () => setPan(({ x, y }) => clampPan(x, y));
     keepMapInBounds();
     window.addEventListener('resize', keepMapInBounds);
     return () => window.removeEventListener('resize', keepMapInBounds);
   }, [zoom]);
+  useEffect(() => {
+    if (!initialEncounter && !linkedPlace) return;
+    const frame = requestAnimationFrame(() => {
+      const marker = activeMarkerRef.current?.getBoundingClientRect();
+      const canvas = canvasRef.current?.getBoundingClientRect();
+      if (marker && canvas) {
+        setPan(clampPan(
+          canvas.left + canvas.width / 2 - marker.left - marker.width / 2,
+          canvas.top + canvas.height / 2 - marker.top - marker.height / 2,
+        ));
+      }
+      destinationRef.current?.focus({ preventScroll: true });
+      destinationRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [initialEncounter, linkedPlace]);
+
+  function showFocusedMarker() {
+    activeMarkerRef.current?.focus({ preventScroll: true });
+    canvasRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
   function clearFilters() {
+    setFocusedEncounter(null);
     setQuery('');
     setLayer('all');
     setPeriod('all');
+    setMethod('all');
     setArea('all');
     setMissingOnly(false);
   }
@@ -226,14 +265,14 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
           </span>
         </div>
       </div>
-      <div className="region-filters">
+      <div className="region-filters" role="group" aria-label="Filtros de destino e encontros">
         <label className="search-box">
           <Search size={17} />
           <input
             aria-label="Buscar no mapa"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cidade, área, Pokémon ou número..."
+            placeholder="Pokémon, local, método ou número…"
           />
           {query && (
             <button aria-label="Limpar busca do mapa" onClick={() => setQuery('')}>
@@ -260,6 +299,14 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
           <option value="dia">Dia</option>
           <option value="noite">Noite</option>
         </select>
+        <select aria-label="Método de encontro" value={method} onChange={(event) => setMethod(event.target.value)}>
+          <option value="all">Todos os métodos</option>
+          <option value="fishing">Pesca</option>
+          <option value="water">Nado ou mergulho</option>
+          <option value="horde">Manada</option>
+          <option value="event">Eventos e encontros fixos</option>
+          <option value="other">Outros ou múltiplos métodos</option>
+        </select>
         <label className={`missing-toggle ${missingOnly ? 'active' : ''}`}>
           <input
             type="checkbox"
@@ -269,6 +316,9 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
           <CircleDashed size={15} />
           Só o que falta capturar
         </label>
+      </div>
+      <div className="chapter-related map-extra-links">
+        <a className="text-button" href="#feebas">Abrir diário dos Pontos de Feebas <ArrowUpRight size={14} /></a>
       </div>
       <div className="map-workspace">
         <div className="map-main">
@@ -356,6 +406,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
                       title={title}
                       aria-label={`Abrir ${title}`}
                       aria-pressed={active}
+                      ref={active ? activeMarkerRef : undefined}
                       onFocus={revealFocusedMarker}
                       onClick={() => selectDestination(place.target, { preview: true, markerId: place.id })}
                     >
@@ -511,7 +562,28 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
             entradas e dos pontos com plaquinhas deslocadas.
           </p>
         </div>
-        <aside className="destination-panel" aria-label="Detalhes do destino" ref={destinationRef}>
+        <aside className="destination-panel" aria-label="Detalhes do destino" ref={destinationRef} tabIndex={-1}>
+          {focusedEncounter && (
+            <div className="map-capture-context">
+              <span className="map-capture-icon"><MapPin size={20} aria-hidden="true" /></span>
+              <div className="map-capture-copy">
+                <span>Encontro da Pokédex</span>
+                <strong>{focusedEncounter.pokemonName} · {area === 'all' ? town.pt : area}</strong>
+                {period !== 'all' && <small>{periodLabels[period]}</small>}
+              </div>
+              <div className="map-capture-actions">
+                <button type="button" className="text-button" onClick={showFocusedMarker}>
+                  Ver ponto no mapa <ArrowUpRight size={14} aria-hidden="true" />
+                </button>
+                <button type="button" className="text-button" onClick={() => {
+                  setFocusedEncounter(null);
+                  destinationRef.current?.focus({ preventScroll: true });
+                }}>
+                  Mostrar outras espécies
+                </button>
+              </div>
+            </div>
+          )}
           <div className="destination-summary">
             <div className="destination-heading">
               <MapPin size={17} />
@@ -619,7 +691,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [] }) {
           <div className="destination-results">
             <div className="destination-encounter-heading">
               <h4>{missingOnly ? 'Ainda não capturados' : 'Pokémon do local'}</h4>
-              <span>{speciesCount} espécies</span>
+              <span>{speciesCount} {speciesCount === 1 ? 'espécie' : 'espécies'}</span>
             </div>
             {records.length ? (
               <>

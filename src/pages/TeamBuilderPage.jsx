@@ -18,6 +18,9 @@ import {
 } from 'lucide-react';
 import { pokemon, pokemonById as byId, dexCount } from '../pokedex.js';
 import PokemonSprite from '../components/PokemonSprite.jsx';
+import SectionTabs from '../components/SectionTabs.jsx';
+import { BASE } from '../assetPath.js';
+import { battleScenarioHref } from '../battleScenario.js';
 import locations from '../data/pba-locations.js';
 import { leaders, elite } from '../data/guide';
 import { characterPortraitPath, classicTrainerPortraits } from '../trainerProfile.js';
@@ -216,8 +219,7 @@ function TypeList({ types, empty }) {
   );
 }
 
-function TrainerMatchups({ members, attackTypes, onPokemon }) {
-  const [trainerId, setTrainerId] = useState(trainers[0].id);
+function TrainerMatchups({ members, attackTypes, onPokemon, trainerId, setTrainerId }) {
   const trainer = trainers.find((t) => t.id === trainerId);
   const enemies = trainer.team.map(([id, level]) => ({ ...byId[id], level }));
   const matchups = teamVsTrainer(
@@ -226,6 +228,7 @@ function TrainerMatchups({ members, attackTypes, onPokemon }) {
     attackTypes,
   );
   const readiness = trainerReadiness(matchups);
+  const simulation = battleScenarioHref(trainer.name, enemies, members[0]?.p.id);
   return (
     <div className="trainer-matchups">
       <div className="trainer-picker" role="tablist" aria-label="Escolher adversário">
@@ -257,6 +260,7 @@ function TrainerMatchups({ members, attackTypes, onPokemon }) {
           <i style={{ width: `${readiness}%` }} />
         </span>
       </div>
+      {simulation && <a className="secondary-button encounter-simulation" href={simulation}>Simular contra {trainer.name}</a>}
       <div className="matchup-cards">
         {matchups.map(({ enemy, best, risky }, i) => (
           <article key={`${enemy.id}-${i}`} className="matchup-card">
@@ -346,7 +350,8 @@ function EvSpots({ build }) {
 }
 
 export default function TeamBuilderPage({ team, setTeam, caught, favorites, onPokemon, flash }) {
-  const [tab, setTab] = useState('defense');
+  const [tab, setTab] = useState('assembly');
+  const [trainerId, setTrainerId] = useState(trainers[0].id);
   const [coverageMode, setCoverageMode] = useState('stab');
   const [openBuild, setOpenBuild] = useState(null);
   const members = useMemberData(team);
@@ -504,26 +509,24 @@ export default function TeamBuilderPage({ team, setTeam, caught, favorites, onPo
                 </p>
               )}
 
-              <div className="team-tabs" role="tablist" aria-label="Análise da equipe">
-                {[
-                  ['defense', 'Defesa', ShieldCheck],
-                  ['offense', 'Ataque', Swords],
-                  ['trainers', 'Contra líderes', Trophy],
-                  ['builds', 'Melhor build', Dumbbell],
-                ].map(([id, label, Icon]) => (
-                  <button
-                    key={id}
-                    role="tab"
-                    aria-selected={tab === id}
-                    className={tab === id ? 'active' : ''}
-                    onClick={() => setTab(id)}
-                  >
-                    <Icon size={15} /> {label}
-                  </button>
-                ))}
-              </div>
-
-              {tab !== 'defense' && tab !== 'builds' && (
+              <SectionTabs
+                label="Análise da equipe"
+                className="atlas-feature-tabs"
+                tabs={[
+                  { id: 'assembly', label: 'Montagem', image: 'sprites/25.png' },
+                  { id: 'defense', label: 'Defesa', image: 'art/9.png' },
+                  { id: 'offense', label: 'Ataque', image: 'art/6.png' },
+                  { id: 'trainers', label: 'Contra líderes', image: 'trainers/pue/versus/pue_v1_brock_10_luta.png' },
+                  { id: 'builds', label: 'Melhor build', image: 'art/3.png' },
+                ]}
+                value={tab}
+                onChange={setTab}
+                renderTab={({ label, image }) => <span><img src={BASE + image} alt="" /><strong>{label}</strong></span>}
+              >
+              {tab === 'assembly' && (
+                <p className="info-note">Escolha até seis parceiros no seletor. Abra Defesa ou Ataque para conferir a cobertura, ou Contra líderes para testar a equipe.</p>
+              )}
+              {(tab === 'offense' || tab === 'trainers') && (
                 <div className="coverage-mode" role="radiogroup" aria-label="Base da cobertura">
                   <span>Calcular ataque por:</span>
                   <label>
@@ -577,6 +580,8 @@ export default function TeamBuilderPage({ team, setTeam, caught, favorites, onPo
                   members={members}
                   attackTypes={attackTypes}
                   onPokemon={onPokemon}
+                  trainerId={trainerId}
+                  setTrainerId={setTrainerId}
                 />
               )}
               {tab === 'builds' && detailed && (
@@ -633,6 +638,8 @@ export default function TeamBuilderPage({ team, setTeam, caught, favorites, onPo
                   </div>
                 </div>
               )}
+
+              </SectionTabs>
 
               {suggestions.length > 0 && (
                 <section className="teammate-suggestions">

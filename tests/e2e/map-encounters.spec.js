@@ -84,7 +84,9 @@ test('Casa do Mar e Mill Hill abrem detalhes com os dados da 1.0', async ({ page
   await expect(details.locator('.map-encounter').first()).toContainText('New Bark Town (colina)');
 });
 
-test('as entradas têm plaquinhas próprias e mantêm o vínculo com os locais de referência', async ({ page }) => {
+test('as entradas têm plaquinhas próprias e mantêm o vínculo com os locais de referência', async ({
+  page,
+}) => {
   await page.goto('/#map');
   const details = page.getByRole('complementary', { name: 'Detalhes do destino' });
   await page.getByRole('button', { name: 'Abrir CERULEAN CITY', exact: true }).press('Enter');
@@ -117,8 +119,14 @@ test('as entradas têm plaquinhas próprias e mantêm o vínculo com os locais d
 
 test('as entradas da Caverna de Diglett abrem a mesma lista de encontros', async ({ page }) => {
   await page.goto('/#map');
-  const north = page.getByRole('button', { name: 'Abrir Caverna de Diglett · Rota 2', exact: true });
-  const south = page.getByRole('button', { name: 'Abrir Caverna de Diglett · Rota 11', exact: true });
+  const north = page.getByRole('button', {
+    name: 'Abrir Caverna de Diglett · Rota 2',
+    exact: true,
+  });
+  const south = page.getByRole('button', {
+    name: 'Abrir Caverna de Diglett · Rota 11',
+    exact: true,
+  });
   const preview = page.getByRole('region', { name: 'Pokémon em Diglett’s Cave', exact: true });
   const details = page.getByRole('complementary', { name: 'Detalhes do destino' });
   await north.press('Enter');
@@ -153,4 +161,73 @@ test('prévia da lista funciona no celular e pode ser fechada', async ({ page })
   await preview.getByRole('button', { name: 'Fechar lista de Pokémon' }).click();
   await expect(preview).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});
+
+test('a ficha de captura leva à área, espécie e horário e o link pode ser reaberto', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#pokedex');
+  await page.getByRole('textbox', { name: 'Buscar Pokémon' }).fill('Squirtle');
+  await page.getByRole('button', { name: 'Ver detalhes de Squirtle' }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('tab', { name: 'Onde encontrar' }).click();
+  await dialog
+    .getByRole('link', { name: 'Ver no mapa: Águas da Rota 24 (nado)', exact: true })
+    .press('Enter');
+
+  await expect(dialog).toHaveCount(0);
+  await expect(page).toHaveURL(/#map\/encounter\?pokemon=7&/);
+  const details = page.getByRole('complementary', { name: 'Detalhes do destino' });
+  await expect(details.getByRole('heading', { name: 'Rota 24', exact: true })).toBeVisible();
+  await expect(details).toBeFocused();
+  await expect(details).toBeInViewport();
+  await expect(page.getByLabel('Área de encontro no destino')).toHaveValue(
+    'Águas da Rota 24 (nado)',
+  );
+  await expect(page.getByLabel('Horário dos encontros no mapa')).toHaveValue('dia');
+  const rows = details.locator('.map-encounter');
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first()).toContainText('Peso 3,09');
+  await details.getByRole('button', { name: 'Ver ponto no mapa' }).click();
+  await expect(page.getByRole('button', { name: 'Abrir Rota 24', exact: true })).toBeFocused();
+
+  await page.reload();
+  await expect(details.getByRole('heading', { name: 'Rota 24', exact: true })).toBeVisible();
+  await expect(rows).toHaveCount(1);
+  await details.getByRole('button', { name: 'Mostrar outras espécies' }).click();
+  await expect.poll(() => rows.count()).toBeGreaterThan(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await page.goBack();
+  await expect(page).toHaveURL(/#pokedex$/);
+});
+
+test('eventos mapeados têm link e áreas sem posição mantêm o registro legível', async ({
+  page,
+}) => {
+  await page.goto('/#pokedex');
+  const search = page.getByRole('textbox', { name: 'Buscar Pokémon' });
+  await search.fill('Poliwag');
+  await page.getByRole('button', { name: 'Ver detalhes de Poliwag' }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('tab', { name: 'Onde encontrar' }).click();
+  const lakes = dialog
+    .locator('.wiki-encounter')
+    .filter({ hasText: 'Pokémon aquáticos dos lagos' })
+    .first();
+  await expect(lakes.getByText('Sem ponto no mapa')).toBeVisible();
+  await expect(lakes.getByRole('link')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+
+  await search.fill('Riolu');
+  await page.getByRole('button', { name: 'Ver detalhes de Riolu' }).click();
+  await dialog.getByRole('tab', { name: 'Onde encontrar' }).click();
+  await dialog.getByRole('link', { name: 'Ver no mapa: Rota 3 Sul · Grota do Rochedo' }).click();
+  const details = page.getByRole('complementary', { name: 'Detalhes do destino' });
+  await expect(details.getByRole('heading', { name: 'Rota 3', exact: true })).toBeVisible();
+  await expect(page.getByLabel('Área de encontro no destino')).toHaveValue(
+    'Rota 3 Sul · Grota do Rochedo',
+  );
+  await expect(details.locator('.map-encounter').first()).toContainText('Resgate');
+  await expect(details.locator('.map-encounter').first()).toContainText('Atrás do Prado da Lua');
 });

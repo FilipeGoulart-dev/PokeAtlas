@@ -5,6 +5,8 @@ import { pokemon, pokemonById } from '../pokedex.js';
 import { typeColors, typeNames, pad, descriptions } from '../lib';
 import { defenseMatchups } from '../typeChart';
 import PokemonLocations from '../PokemonLocations';
+import SectionTabs from './SectionTabs.jsx';
+import { daycareSpecies } from '../pueDaycare.js';
 import pueAbilities from '../data/pue-abilities.json' with { type: 'json' };
 import puePokedex from '../data/pue-pokedex.json' with { type: 'json' };
 import pueTypeChart from '../data/pue-type-chart.json' with { type: 'json' };
@@ -172,6 +174,8 @@ export default function PokemonDetail({
   teamFull = false,
   onToggleTeam,
   onOpenTeam,
+  onMapLink,
+  onOpenBreeding,
 }) {
   const [tab, setTab] = useState(initialTab);
   const position = pokemon.findIndex((entry) => entry.id === p.id);
@@ -259,25 +263,19 @@ export default function PokemonDetail({
           </button>
         )}
       </div>
-      <div className="detail-tabs" role="tablist">
-        {[
-          ['about', 'Informações'],
-          ['locations', 'Onde encontrar'],
-          ['moves', 'Golpes'],
-          ['build', 'Melhor build'],
-          ['evolution', 'Evoluções'],
-        ].map(([id, label]) => (
-          <button
-            role="tab"
-            aria-selected={tab === id}
-            className={tab === id ? 'active' : ''}
-            key={id}
-            onClick={() => setTab(id)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      <SectionTabs
+        label="Ficha do Pokémon"
+        className="detail-tabs"
+        tabs={[
+          { id: 'about', label: 'Informações' },
+          { id: 'locations', label: 'Onde encontrar' },
+          { id: 'moves', label: 'Golpes' },
+          { id: 'build', label: 'Melhor build' },
+          { id: 'evolution', label: 'Evoluções' },
+        ]}
+        value={tab}
+        onChange={setTab}
+      >
       <div className="detail-content">
         {tab === 'about' && (
           <>
@@ -331,7 +329,16 @@ export default function PokemonDetail({
             </div>
           </>
         )}
-        {tab === 'locations' && <PokemonLocations p={p} />}
+        {tab === 'locations' && (
+          <>
+            <PokemonLocations p={p} onMapLink={onMapLink} />
+            {daycareSpecies[p.id] && onOpenBreeding && (
+              <button type="button" className="secondary-button capture-breeding" onClick={onOpenBreeding}>
+                Simular {p.name} no PokeCriação
+              </button>
+            )}
+          </>
+        )}
         {(tab === 'moves' || tab === 'build') && (
           <Suspense fallback={<p className="subtle">Carregando…</p>}>
             {tab === 'moves' ? (
@@ -395,6 +402,7 @@ export default function PokemonDetail({
           </p>
         )}
       </div>
+      </SectionTabs>
       <div className="detail-pagination">
         <button disabled={position === 0} onClick={() => onSelect(pokemon[position - 1].id)}>
           <ChevronLeft size={16} /> Anterior

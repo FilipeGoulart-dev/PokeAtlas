@@ -1,0 +1,77 @@
+import { expect, test } from '@playwright/test';
+import { mockSprites } from './sprites.js';
+
+test.beforeEach(async ({ page }) => {
+  await mockSprites(page);
+  await page.addInitScript(() => localStorage.setItem('pokeatlas-onboarded', 'true'));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+});
+
+test('os atalhos do guia e da ficha preservam os destinos e a espécie', async ({ page }) => {
+  await page.goto('/#guide');
+  await page.getByRole('link', { name: 'Pallet Town no mapa' }).click();
+  await expect(
+    page
+      .getByRole('complementary', { name: 'Detalhes do destino' })
+      .getByRole('heading', { name: 'Pallet Town' }),
+  ).toBeVisible();
+  await page.goto('/#pokedex');
+  await page.getByRole('textbox', { name: 'Buscar Pokémon' }).fill('Pikachu');
+  await page.getByRole('button', { name: 'Ver detalhes de Pikachu' }).click();
+  await page.getByRole('tab', { name: 'Onde encontrar' }).click();
+  await page.getByRole('button', { name: 'Simular Pikachu no PokeCriação' }).click();
+  await expect(page.getByRole('combobox', { name: 'Pokémon depositado' })).toHaveValue('25');
+  await expect(page.locator('.daycare-egg')).toContainText('Pichu');
+});
+
+test('o elenco do líder vai ao simulador e mantém a seleção entre as abas', async ({ page }) => {
+  await page.goto('/#leaders');
+  await page.getByRole('link', { name: 'Simular contra Brock' }).click();
+  await expect(page.getByRole('tab', { name: /Comparar/ })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(page.getByLabel('Pokémon B', { exact: true })).toHaveValue('74');
+  await page.getByRole('combobox', { name: /Equipe adversária/ }).selectOption('1');
+  await expect(page.getByLabel('Pokémon B', { exact: true })).toHaveValue('111');
+  await page.getByRole('tab', { name: 'Calculadora de tipos' }).click();
+  await page.getByRole('tab', { name: /Comparar/ }).click();
+  await expect(page.getByLabel('Pokémon B', { exact: true })).toHaveValue('111');
+});
+
+test('caça e diário guardam progresso ao reabrir a página', async ({ page }) => {
+  await page.goto('/#shiny');
+  await page.getByLabel('Nome da caça').fill('Pikachu');
+  await expect(page.getByRole('navigation', { name: 'Locais de Pikachu' })).toContainText(
+    'Usina de Energia',
+  );
+  await page.getByRole('button', { name: 'Iniciar caça' }).click();
+  await page.getByRole('button', { name: 'Adicionar tentativa de Pikachu' }).click();
+  await page.reload();
+  await expect(page.locator('.shiny-count')).toHaveText('1');
+  await page
+    .getByRole('link', { name: /Usina de Energia/ })
+    .first()
+    .click();
+  await expect(
+    page
+      .getByRole('complementary', { name: 'Detalhes do destino' })
+      .getByRole('heading', { name: 'Power Plant' }),
+  ).toBeVisible();
+  await page.getByRole('link', { name: 'Abrir diário dos Pontos de Feebas' }).click();
+  await page.getByRole('button', { name: 'Marcar como testado e avançar' }).click();
+  await page.reload();
+  await expect(page.locator('.feebas-point-log')).toContainText('Ponto 001');
+  await expect(page.locator('.feebas-point-current')).toContainText('Ponto 002');
+});
+
+test('mapa e itens oferecem filtros diretos', async ({ page }) => {
+  await page.goto('/#map');
+  await page.getByRole('combobox', { name: 'Método de encontro' }).selectOption('fishing');
+  await expect(page.getByRole('combobox', { name: 'Método de encontro' })).toHaveValue('fishing');
+  await page.goto('/#items');
+  const categories = page.getByRole('group', { name: 'Categorias de itens' });
+  await categories.getByRole('button').nth(1).click();
+  await expect(categories.getByRole('button').nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('heading', { name: 'Efeito e como obter' }).first()).toBeVisible();
+});

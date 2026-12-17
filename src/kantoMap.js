@@ -78,6 +78,13 @@ export function mapNodeForArea(name) {
   return 'unmapped';
 }
 
+export function encounterMapHref(pokemonId, { nodeId, location, period }) {
+  if ((nodeId ?? mapNodeForArea(location)) === 'unmapped') return null;
+  const params = new URLSearchParams({ pokemon: String(pokemonId), area: location });
+  if (period === 'dia' || period === 'noite') params.set('period', period);
+  return '#map/encounter?' + params;
+}
+
 export function buildMapIndex(data, catalogue, nodes) {
   const byPokemon = new Map(catalogue.map((p) => [p.id, p]));
   const groups = new Map(
@@ -128,28 +135,38 @@ export function matchesMapName(node, query) {
     .includes(normalizeMapText(query));
 }
 
-export function filterMapRecords(records, { period = 'all', query = '', area = 'all' } = {}) {
+export function mapEncounterMethod({ method, location }) {
+  const name = normalizeMapText(location);
+  if (method) return 'event';
+  if (/\bvara\b|\bpesca\b/.test(name)) return 'fishing';
+  if (/\bnado\b|\bmergulho\b/.test(name)) return 'water';
+  if (name.includes('manada')) return 'horde';
+  return 'other';
+}
+
+export function filterMapRecords(records, { period = 'all', query = '', area = 'all', method = 'all' } = {}) {
   const search = normalizeMapText(query.replace(/^#/, ''));
   return records.filter(
     (record) =>
       (area === 'all' || record.location === area) &&
+      (method === 'all' || mapEncounterMethod(record) === method) &&
       (period === 'all' || record.period === period || record.period === 'sempre') &&
       (!search ||
         normalizeMapText(
-          `${record.pokemonName} ${pad(record.pokemonId)} ${record.location}`,
+          `${record.pokemonName} ${pad(record.pokemonId)} ${record.location} ${record.method ?? ''}`,
         ).includes(search)),
   );
 }
 
-export function searchMapGroups(groups, { query = '', layer = 'all', period = 'all' } = {}) {
+export function searchMapGroups(groups, { query = '', layer = 'all', period = 'all', method = 'all' } = {}) {
   const search = normalizeMapText(query.replace(/^#/, ''));
   return groups.filter((group) => {
     if (!matchesMapLayer(group, layer)) return false;
     const nameMatch = matchesMapName(group, search);
-    if (!search && period === 'all') return true;
+    if (!search && period === 'all' && method === 'all') return true;
     return (
-      filterMapRecords(group.records, { period, query: nameMatch ? '' : query }).length > 0 ||
-      (period === 'all' && nameMatch)
+      filterMapRecords(group.records, { period, method, query: nameMatch ? '' : query }).length > 0 ||
+      (period === 'all' && method === 'all' && nameMatch)
     );
   });
 }

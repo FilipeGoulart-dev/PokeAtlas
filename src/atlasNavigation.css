@@ -1,0 +1,120 @@
+.atlas-feature-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 126px), 1fr));
+  gap: 9px;
+  margin-block: 15px;
+}
+
+.atlas-feature-tabs button {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: 76px;
+  padding: 10px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: linear-gradient(153deg, #305e59, #182a35);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.atlas-feature-tabs button::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(0deg, #12202cec, transparent 80%);
+  content: '';
+}
+
+.atlas-feature-tabs img {
+  position: absolute;
+  z-index: -2;
+  top: 1px;
+  right: 6px;
+  width: 64%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+}
+
+.atlas-feature-tabs button:is(:hover, [aria-selected='true']) {
+  border-color: #80d5bb;
+}
+
+.atlas-feature-tabs button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.atlas-feature-tabs strong {
+  font-size: 0.85rem;
+  text-shadow: 0 1px 4px #11212b;
+}
+
+.hunt-location-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-block: 8px 13px;
+}
+
+.hunt-location-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hunt-location-links svg {
+  flex: none;
+}
+
+.feebas-point-log ol {
+  display: grid;
+  gap: 5px;
+  padding: 0;
+  list-style: none;
+}
+
+.feebas-point-log :is(li, .feebas-point-current) {
+  display: flex;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--text);
+}
+
+.feebas-point-current {
+  background: color-mix(in srgb, var(--green) 13%, var(--panel));
+}
+
+.item-obtain-visible h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.encounter-simulation,
+.capture-breeding {
+  display: inline-flex;
+  width: fit-content;
+  margin-block: 10px;
+  font-size: 0.82rem;
+}
+
+.scenario-roster {
+  max-width: 30rem;
+}
+
+.map-extra-links {
+  margin-block: 8px 13px;
+}

@@ -1,8 +1,50 @@
 import { useState } from 'react';
 import PokemonOptions from '../components/PokemonOptions.jsx';
-import { pokemonById } from '../pokedex.js';
+import { pokemon, pokemonById } from '../pokedex.js';
+import locations from '../data/pba-locations.js';
+import { encounterMapHref } from '../kantoMap.js';
+import { normalizeSearch } from '../lib.js';
+import { MapPin } from 'lucide-react';
 import { useSaved } from '../hooks/useSaved.js';
 import { shinyChance, attemptsForChance } from '../shinyHunts.js';
+
+function huntPokemon(value) {
+  const input = String(value || '').trim();
+  const id = input.match(/^#?(\d+)$/)?.[1];
+  return id
+    ? pokemonById[Number(id)]
+    : pokemon.find((entry) => normalizeSearch(entry.name) === normalizeSearch(input));
+}
+
+function HuntLocations({ target }) {
+  if (!target) return null;
+  const places = new Map();
+  for (const encounter of locations.species[target.id]?.encounters ?? []) {
+    const href = encounterMapHref(target.id, encounter);
+    if (href && !places.has(encounter.location)) places.set(encounter.location, href);
+  }
+  if (!places.size)
+    return <p className="fine-print">Sem encontro com posição mapeada para este alvo.</p>;
+  const entries = [...places];
+  const locationLink = ([place, href]) => (
+    <a href={href} key={place}>
+      <MapPin size={13} aria-hidden="true" />
+      {place}
+    </a>
+  );
+  return (
+    <nav className="hunt-location-links" aria-label={'Locais de ' + target.name}>
+      {entries.slice(0, 3).map(locationLink)}
+      {entries.length > 3 && (
+        <details>
+          <summary>Mais locais ({entries.length - 3})</summary>
+          <div className="hunt-location-links">{entries.slice(3).map(locationLink)}</div>
+        </details>
+      )}
+      <a href={'#map/search?q=' + encodeURIComponent(target.name)}>Buscar no mapa</a>
+    </nav>
+  );
+}
 
 export default function ShinyHuntsPage() {
   const [hunts, setHunts] = useSaved('pokeatlas-shiny-hunts', []);
@@ -14,11 +56,17 @@ export default function ShinyHuntsPage() {
   function add(e) {
     e.preventDefault();
     if (!name.trim() || !valid) return;
-    const id = name.trim().match(/^#?(\d+)$/)?.[1];
-    const title = pokemonById[Number(id)]?.name || name.trim();
+    const target = huntPokemon(name);
+    const title = target?.name || name.trim();
     setHunts((old) => [
       ...old,
-      { id: crypto.randomUUID(), name: title.slice(0, 80), denominator: rate, count: 0 },
+      {
+        id: crypto.randomUUID(),
+        name: title.slice(0, 80),
+        denominator: rate,
+        count: 0,
+        pokemonId: target?.id,
+      },
     ]);
     setName('');
   }
@@ -79,10 +127,11 @@ export default function ShinyHuntsPage() {
           Iniciar caça
         </button>
       </form>
+      <HuntLocations target={huntPokemon(name)} />
       <p className="info-note">
-        No PUE, cada Pokémon selvagem sorteia seu Shiny separadamente, inclusive em hordas.
-        Cada bola de inicial sorteia uma única vez ao ser aberta pela primeira vez, também com
-        chance de 1 em 4.096.
+        No PUE, cada Pokémon selvagem sorteia seu Shiny separadamente, inclusive em hordas. Cada
+        bola de inicial sorteia uma única vez ao ser aberta pela primeira vez, também com chance de
+        1 em 4.096.
       </p>
       <p className="fine-print">
         As chances base não incluem métodos, Shiny Charm, bloqueios ou regras especiais. A
@@ -96,6 +145,7 @@ export default function ShinyHuntsPage() {
               <div>
                 <h2>{h.name}</h2>
                 <p>1 em {Number(h.denominator).toLocaleString('pt-BR')} por tentativa</p>
+                <HuntLocations target={pokemonById[h.pokemonId] ?? huntPokemon(h.name)} />
               </div>
               <strong className="shiny-count">{Number(h.count).toLocaleString('pt-BR')}</strong>
               <div className="shiny-actions">
