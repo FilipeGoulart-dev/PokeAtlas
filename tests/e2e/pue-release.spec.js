@@ -18,7 +18,7 @@ test('PUE 1.0 shows Blue, the new League and the epilogue through the credits', 
   const portrait = blue.getByRole('img', { name: 'Retrato de confronto de Blue' });
   await portrait.scrollIntoViewIfNeeded();
   await expect.poll(() => portrait.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
-  await page.getByRole('button', { name: 'Liga Pokémon' }).click();
+  await page.getByRole('tab', { name: 'Liga Pokémon' }).click();
   await expect(page.getByRole('heading', { name: /Provas e disputa do título/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Lance', exact: true }).first()).toBeVisible();
   await page.goto('/#guide');
@@ -52,7 +52,7 @@ test('PUE 1.0.3 shows scripted locations on the map, Pokédex and Guide', async 
   await page.getByRole('button', { name: /A Grota do Rochedo/ }).click();
   await expect(page.locator('.step-list')).toContainText('Tuca e Biel');
   await page.goto('/#leaders');
-  await page.getByRole('button', { name: /Adversários/ }).click();
+  await page.getByRole('tab', { name: /Adversários/ }).click();
   await page.getByPlaceholder('Buscar treinador, local, Pokémon ou golpe').fill('Vado');
   await expect(page.getByRole('heading', { name: 'Vado, Tuca e Biel' })).toBeVisible();
   const participants = page.getByRole('list', { name: 'Participantes do confronto' });
@@ -61,7 +61,7 @@ test('PUE 1.0.3 shows scripted locations on the map, Pokédex and Guide', async 
 
 test('PUE 1.0 scales Route 26 adversaries with the player team', async ({ page }) => {
   await page.goto('/#leaders');
-  await page.getByRole('button', { name: /Adversários/ }).click();
+  await page.getByRole('tab', { name: /Adversários/ }).click();
   await page.getByRole('combobox', { name: 'Filtrar facção' }).selectOption('regional_trainer');
   const davi = page.locator('.trainer-card').filter({
     has: page.getByRole('heading', { name: 'Davi', exact: true }),
@@ -121,7 +121,7 @@ test('PUE 1.0 leaves Misty’s card usable when her portrait fails to load', asy
 
 test('PUE 1.0 shows the League portraits and labels illustrative portraits', async ({ page }) => {
   await page.goto('/#leaders');
-  await page.getByRole('button', { name: 'Liga Pokémon' }).click();
+  await page.getByRole('tab', { name: 'Liga Pokémon' }).click();
   for (const [name, file] of Object.entries({
     Iara: 'ace_4.png',
     Dora: 'ace_6.png',
@@ -144,7 +144,7 @@ test('PUE 1.0 shows the League portraits and labels illustrative portraits', asy
 test('PUE 1.0 shows Kai’s final portrait and illustrative portraits for the Galactic opponents', async ({ page }) => {
   await page.route('**/pue_v1_proton_10_luta.png', (route) => route.abort());
   await page.goto('/#leaders');
-  await page.getByRole('button', { name: 'Rival', exact: true }).click();
+  await page.getByRole('tab', { name: 'Rival', exact: true }).click();
   const final = page.locator('.trainer-card').filter({ hasText: 'Final da Liga Pokémon · Planalto Índigo' });
   const portrait = final.getByRole('img', { name: 'Retrato de confronto de Kai', exact: true });
   await portrait.scrollIntoViewIfNeeded();
@@ -153,7 +153,7 @@ test('PUE 1.0 shows Kai’s final portrait and illustrative portraits for the Ga
   await page.getByRole('button', { name: 'Roteiro original' }).click();
   await expect(final).toHaveCount(0);
 
-  await page.getByRole('button', { name: /Adversários/ }).click();
+  await page.getByRole('tab', { name: /Adversários/ }).click();
   const search = page.getByPlaceholder('Buscar treinador, local, Pokémon ou golpe');
   await search.fill('rocket_proton');
   const proton = page.getByRole('heading', { name: 'Proton', exact: true });
@@ -239,7 +239,7 @@ test('PUE 1.0.3 mostra os pesos e marcos do Safári e os adversários do ginási
     .toContainText('Peso 60');
 
   await page.goto('/#leaders');
-  await page.getByRole('button', { name: /^Adversários/ }).click();
+  await page.getByRole('tab', { name: /^Adversários/ }).click();
   await page.getByPlaceholder('Buscar treinador, local, Pokémon ou golpe').fill('arena de Blue');
   const cora = page.locator('.trainer-card').filter({ has: page.getByRole('heading', { name: 'Cora', exact: true }) });
   const bento = page.locator('.trainer-card').filter({ has: page.getByRole('heading', { name: 'Bento', exact: true }) });
