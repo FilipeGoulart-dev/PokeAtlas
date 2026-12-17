@@ -1,6 +1,14 @@
 import { useId, useRef } from 'react';
 
-export default function SectionTabs({ label, tabs, value, onChange, children }) {
+export default function SectionTabs({
+  label,
+  tabs,
+  value,
+  onChange,
+  children,
+  className = 'team-tabs',
+  renderTab,
+}) {
   const id = useId();
   const buttons = useRef([]);
 
@@ -21,24 +29,31 @@ export default function SectionTabs({ label, tabs, value, onChange, children }) 
 
   return (
     <>
-      <div className="team-tabs" role="tablist" aria-label={label}>
-        {tabs.map(({ id: key, label: name, icon: Icon }, index) => (
+      <div className={className} role="tablist" aria-label={label}>
+        {tabs.map((tab, index) => (
           <button
-            key={key}
+            key={tab.id}
             type="button"
             role="tab"
-            id={id + '-' + key}
+            id={id + '-' + tab.id}
             ref={(button) => {
               buttons.current[index] = button;
             }}
-            aria-controls={id + '-panel-' + key}
-            aria-selected={value === key}
-            tabIndex={value === key ? 0 : -1}
-            className={value === key ? 'active' : ''}
-            onClick={() => onChange(key)}
+            aria-controls={id + '-panel-' + tab.id}
+            aria-label={tab.label}
+            aria-selected={value === tab.id}
+            tabIndex={value === tab.id ? 0 : -1}
+            className={value === tab.id ? 'active' : ''}
+            onClick={() => onChange(tab.id)}
             onKeyDown={(event) => handleKeys(event, index)}
           >
-            {Icon && <Icon size={15} aria-hidden="true" />} {name}
+            {renderTab ? (
+              renderTab(tab)
+            ) : (
+              <>
+                {tab.icon && <tab.icon size={15} aria-hidden="true" />} {tab.label}
+              </>
+            )}
           </button>
         ))}
       </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import GuideTopic from '../components/GuideTopic.jsx';
+import JourneySection from '../components/JourneySection.jsx';
 import { useSaved } from '../hooks/useSaved.js';
 import {
   captureContests,
@@ -62,7 +62,7 @@ export function TalentPlanner() {
   }
 
   return (
-    <GuideTopic title="Planejador de talentos">
+    <JourneySection id="journey-planejador-talentos" title="Planejador de talentos">
       <p>
         Distribua um ponto por nível entre as três árvores. A distribuição fica salva neste
         navegador.
@@ -167,7 +167,7 @@ export function TalentPlanner() {
       >
         Zerar distribuição
       </button>
-    </GuideTopic>
+    </JourneySection>
   );
 }
 
@@ -179,7 +179,7 @@ export function CaptureContestCalculator() {
   const result = contestResult(type, species, Number(level), shiny);
 
   return (
-    <GuideTopic title="Calculadora do Concurso de Captura">
+    <JourneySection id="journey-calculadora-captura" title="Calculadora do Concurso de Captura">
       <p>
         Escolha o Pokémon capturado entre as espécies do tipo registradas no guia. A pontuação usa a
         taxa de captura do PUE, o nível e um bônus de 50 pontos para Shiny.
@@ -239,7 +239,7 @@ export function CaptureContestCalculator() {
           <p>Escolha uma espécie e informe um nível de 1 a 100.</p>
         )}
       </div>
-    </GuideTopic>
+    </JourneySection>
   );
 }
 
@@ -251,7 +251,7 @@ export function MiningPlanner() {
     quarry !== '' && cave !== '' ? miningResult(item, Number(quarry), Number(cave)) : null;
 
   return (
-    <GuideTopic title="Planejador de mineração">
+    <JourneySection id="journey-planejador-mineracao" title="Planejador de mineração">
       <p>
         Compare a Pedreira Velha de Pewter com os veios de caverna das Rotas 3 e 4. As estimativas
         tratam cada veio como uma tentativa independente.
@@ -312,6 +312,6 @@ export function MiningPlanner() {
           <p>Informe uma quantidade inteira de 0 a 999 para cada local.</p>
         )}
       </div>
-    </GuideTopic>
+    </JourneySection>
   );
 }

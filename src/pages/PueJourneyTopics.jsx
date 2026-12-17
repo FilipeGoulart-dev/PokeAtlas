@@ -1,4 +1,4 @@
-import GuideTopic from '../components/GuideTopic.jsx';
+import JourneySection from '../components/JourneySection.jsx';
 import { CaptureContestCalculator, MiningPlanner, TalentPlanner } from './PueJourneyTools.jsx';
 import release from '../data/pue-release.json' with { type: 'json' };
 import mining from '../data/pue-guide-mining.json' with { type: 'json' };
@@ -87,10 +87,14 @@ function ReferenceTable({ caption, columns, rows }) {
 
 const percent = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 
-export function ExplorationTopics() {
+export function ExplorationTopics({ mealsPerDay }) {
   return (
     <>
-      <GuideTopic title="Mineração e atividades de coleta">
+      <JourneySection
+        id="journey-mineracao"
+        title="Mineração e atividades de coleta"
+        image="items/old-amber.png"
+      >
         <p>
           Mineração, colheita e culinária são atividades abertas a qualquer treinador. A culinária
           usa os talentos de Cuidador para desbloquear pratos.
@@ -126,17 +130,22 @@ export function ExplorationTopics() {
         <p>
           <a href="#items">Consultar itens de evolução e materiais</a>
         </p>
-      </GuideTopic>
+      </JourneySection>
       <MiningPlanner />
-      <GuideTopic title="Piquenique e receitas">
+      <JourneySection
+        id="journey-piquenique"
+        title="Piquenique e receitas"
+        image="guide/picnic-stew.png"
+      >
         <p>
           Inicie o piquenique no menu de pausa, ao ar livre, em chão firme e com um Pokémon
           saudável. A toalha oferece a ação de cozinhar. O time recupera HP e PP durante a pausa e
           ganha amizade.
         </p>
         <p>
-          São até três pratos por dia de jogo. Em geral, o bônus dura 150 minutos. O Banquete dura
-          180 minutos e exige Cozinha de Campo no nível 3 e cinco pontos gastos em Cuidador.
+          São até {mealsPerDay} pratos por dia de jogo. Em geral, o bônus dura 150 minutos. O
+          Banquete dura 180 minutos e exige Cozinha de Campo no nível 3 e cinco pontos gastos em
+          Cuidador.
         </p>
         <ReferenceTable
           caption="Receitas do piquenique"
@@ -150,8 +159,12 @@ export function ExplorationTopics() {
         <p>
           <a href="#items">Consultar ingredientes e locais de compra</a>
         </p>
-      </GuideTopic>
-      <GuideTopic title="Concursos, corridas e outras atividades">
+      </JourneySection>
+      <JourneySection
+        id="journey-concursos"
+        title="Concursos, corridas e outras atividades"
+        image="items/safari-ball.png"
+      >
         <ul>
           <li>
             Concurso de Insetos na Pousada da Floresta e Concurso de Água na Margem Oeste de
@@ -174,9 +187,13 @@ export function ExplorationTopics() {
             Rotas 16, 17 e 18 quando está na mochila.
           </li>
         </ul>
-      </GuideTopic>
+      </JourneySection>
       <CaptureContestCalculator />
-      <GuideTopic title="Hordas, resgates e eventos do mapa">
+      <JourneySection
+        id="journey-eventos"
+        title="Hordas, resgates e eventos do mapa"
+        image="sprites/19.png"
+      >
         <p>
           Hordas reúnem de quatro a seis Pokémon da mesma espécie. Cada integrante sorteia Shiny
           separadamente. Andarilhos aceitam desafios e podem oferecer revanches.
@@ -189,7 +206,7 @@ export function ExplorationTopics() {
         <p>
           <a href="#map">Consultar o mapa</a> · <a href="#shiny">Abrir Caça Shiny</a>
         </p>
-      </GuideTopic>
+      </JourneySection>
     </>
   );
 }
@@ -197,8 +214,11 @@ export function ExplorationTopics() {
 export function ProgressionTopics() {
   return (
     <>
-      <h2>Experiência, talentos e amizade</h2>
-      <GuideTopic title="XP dos Pokémon, EXP Share e revanches">
+      <JourneySection
+        id="journey-experiencia"
+        title="XP dos Pokémon, EXP Share e revanches"
+        image="items/rare-candy.png"
+      >
         <p>
           O XP de combate vai para quem participou. A partir do nível 26, o XP recebido começa a
           cair. No nível 50, o fator é de 15%. Cada Pokémon pode receber até cinco Rare Candies.
@@ -211,8 +231,12 @@ export function ProgressionTopics() {
           Treinadores comuns aceitam até três revanches por semana do jogo, com pelo menos um dia
           entre lutas. Líderes aceitam uma por semana. Um dia do jogo equivale a 72 minutos jogados.
         </p>
-      </GuideTopic>
-      <GuideTopic title="Nível de Treinador, obediência e talentos">
+      </JourneySection>
+      <JourneySection
+        id="journey-nivel"
+        title="Nível de Treinador, obediência e talentos"
+        image="trainers/pue/versus/pue_v1_kai.png"
+      >
         <p>
           Derrote adversários e chefes para ganhar XP de Treinador. A primeira captura de cada
           espécie rende 25 XP. O nível de Treinador vai de 1 a 50 e determina o limite de
@@ -235,9 +259,13 @@ export function ProgressionTopics() {
             <strong>Cuidador</strong> melhora amizade, cura e EXP Share, além de liberar receitas.
           </li>
         </ul>
-      </GuideTopic>
+      </JourneySection>
       <TalentPlanner />
-      <GuideTopic title="Amizade, Vontades e Aversões">
+      <JourneySection
+        id="journey-amizade"
+        title="Amizade, Vontades e Aversões"
+        image="sprites/25.png"
+      >
         <p>
           A amizade vai de 0 a 255. Caminhar com o Pokémon, afagar, alimentar e fazer piquenique
           aumentam o vínculo. Soothe Bell acelera o ganho em 50%. Desmaiar reduz 20 pontos, salvo
@@ -249,8 +277,12 @@ export function ProgressionTopics() {
           piquenique. Na {release.guideVersion}, Vontade e Aversão tratam de assuntos diferentes.
           Confira as preferências na aba Detalhes do Pokémon.
         </p>
-      </GuideTopic>
-      <GuideTopic title="Natureza, IVs, EVs e evolução">
+      </JourneySection>
+      <JourneySection
+        id="journey-evolucao"
+        title="Natureza, IVs, EVs e evolução"
+        image="items/thunder-stone.png"
+      >
         <p>
           Naturezas não neutras aumentam um atributo em 10% e reduzem outro em 10%. Os IVs vão de 0
           a 31, e os EVs têm limite de 252 por atributo e 510 no total.
@@ -266,7 +298,7 @@ export function ProgressionTopics() {
         <p>
           <a href="#pokedex">Abrir Pokédex</a> · <a href="#breeding">Abrir PokeCriação</a>
         </p>
-      </GuideTopic>
+      </JourneySection>
     </>
   );
 }
@@ -274,11 +306,11 @@ export function ProgressionTopics() {
 export function SecretsTopics({ onPokemon }) {
   return (
     <>
-      <h2>Segredos de Kanto</h2>
       <p className="info-note">
-        Abra apenas o assunto que deseja revelar. Algumas pistas indicam locais e recompensas.
+        Revele os detalhes de cada assunto quando quiser. Algumas pistas indicam locais e
+        recompensas.
       </p>
-      <GuideTopic title="Eventos de Riolu e Ralts">
+      <JourneySection spoiler title="Eventos de Riolu e Ralts" image="sprites/447.png">
         <p>
           Os dois eventos acontecem uma vez por save. Para Riolu, explore a Grota do Rochedo na Rota
           3 sul. Para Ralts, siga as pistas da Pousada da Floresta até a Roda dos Cogumelos.
@@ -291,8 +323,8 @@ export function SecretsTopics({ onPokemon }) {
             Ver Ralts
           </button>
         </div>
-      </GuideTopic>
-      <GuideTopic title="Articuno, Zapdos e Moltres">
+      </JourneySection>
+      <JourneySection spoiler title="Articuno, Zapdos e Moltres" image="art/144.png">
         <p>
           Depois do confronto na Silph, cada ave aparece como chefe de nível 55 em seu habitat. Ao
           derrotá-la pela primeira vez, você recebe um ovo. Nas vitórias posteriores, a chance é de
@@ -310,8 +342,12 @@ export function SecretsTopics({ onPokemon }) {
             Ver Moltres
           </button>
         </div>
-      </GuideTopic>
-      <GuideTopic title="Encontros únicos, fósseis e presentes">
+      </JourneySection>
+      <JourneySection
+        spoiler
+        title="Encontros únicos, fósseis e presentes"
+        image="items/old-amber.png"
+      >
         <ul>
           <li>
             Snorlax da Rota 16 acorda com a Poké Flute. Se for derrotado, volta após três dias de
@@ -327,14 +363,14 @@ export function SecretsTopics({ onPokemon }) {
         <p>
           <a href="#map">Consultar os destinos no mapa</a>
         </p>
-      </GuideTopic>
+      </JourneySection>
     </>
   );
 }
 
 export function ReleaseHighlights({ onExploration, onProgression }) {
   return (
-    <GuideTopic title={'Novidades da ' + release.guideVersion}>
+    <JourneySection title={'Novidades da ' + release.guideVersion} image="items/poke-ball.png">
       <ul>
         <li>
           Lavender, Celadon e o Safári ganharam áreas, pedidos e novos interiores.{' '}
@@ -364,6 +400,6 @@ export function ReleaseHighlights({ onExploration, onProgression }) {
         mantém a versão local anterior como arquivo .bak. No PC,{' '}
         <strong>Opções → Discord Status</strong> controla a exibição da atividade no perfil.
       </p>
-    </GuideTopic>
+    </JourneySection>
   );
 }
