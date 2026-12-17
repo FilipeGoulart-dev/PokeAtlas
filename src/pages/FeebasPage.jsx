@@ -75,9 +75,9 @@ export default function FeebasPage() {
             Prepare sua jornada e acompanhe sua busca pelo peixe mais esquivo das águas de Hoenn e
             Sinnoh.
           </p>
-          <a href="#feebas-plano" className="feebas-hero-link">
+          <button type="button" className="feebas-hero-link" onClick={() => document.getElementById('feebas-plano')?.scrollIntoView({ block: 'start' })}>
             Começar a busca <ArrowRight size={16} />
-          </a>
+          </button>
         </div>
         <div className="feebas-hero-art">
           <span className="feebas-hero-ring" />
@@ -313,6 +313,22 @@ export default function FeebasPage() {
                 <RotateCcw size={13} /> Reiniciar diário
               </button>
             </div>
+          </section>
+          <section className="feebas-card feebas-point-log">
+            <h3>Pontos da varredura</h3>
+            <p className="feebas-muted"><strong>Atual</strong> é o ponto em teste. <strong>Testado</strong> registra a ordem do diário.</p>
+            {progress.checked ? (
+              <>
+                <ol start={Math.max(1, progress.checked - 11)}>
+                  {Array.from({ length: Math.min(12, progress.checked) }, (_, i) => {
+                    const point = Math.max(1, progress.checked - 11) + i;
+                    return <li key={point}>Ponto {String(point).padStart(3, '0')} <span>Testado</span></li>;
+                  })}
+                </ol>
+                {progress.checked > 12 && <p className="feebas-muted">Pontos 1 a {progress.checked - 12} também foram testados.</p>}
+              </>
+            ) : <p className="feebas-muted">Ainda não há pontos testados.</p>}
+            {!progress.finished && <p className="feebas-point-current">Ponto {String(progress.tile).padStart(3, '0')} <strong>Atual</strong></p>}
           </section>
           <section className="feebas-help">
             <Fish size={20} />

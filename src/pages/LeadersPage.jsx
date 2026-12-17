@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { pokemonById } from '../pokedex.js';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import SectionTabs from '../components/SectionTabs.jsx';
+import { battleScenarioHref } from '../battleScenario.js';
 import { BASE } from '../assetPath.js';
 import { characterPortraitPath } from '../trainerProfile.js';
 import { pbaLeaders as leaders } from '../data/pba-leaders.js';
@@ -54,7 +55,7 @@ function BattlePoster({ name, label, area, level, portrait, illustrative, accent
   );
 }
 
-function TrainerCard({ trainer, onPokemon, storyMode }) {
+function TrainerCard({ trainer, onPokemon, storyMode, playerId }) {
   const source = gymTeams[{ lt_surge: 'surge', giovanni: 'giovanni_gym' }[trainer.id] ?? trainer.id];
   const storyTeam = storyMode && source?.storyParty;
   const team = (storyTeam || source?.party)?.map(({ id, level }) => [id, level]) ?? trainer.team;
@@ -66,6 +67,7 @@ function TrainerCard({ trainer, onPokemon, storyMode }) {
   const shownTip = storyTeam && trainer.id === 'giovanni'
     ? 'Blue usa seis Pokémon do tipo Terra. Confira as tipagens secundárias ao escolher seus golpes.'
     : storyTeam && trainer.pueStoryTip ? trainer.pueStoryTip : trainer.tip;
+  const simulation = battleScenarioHref(shownName, team.map(([id, level]) => ({ id, level })), playerId);
   const levels = team.map(([, level]) => level);
   const levelLabel = `${Math.min(...levels)}–${Math.max(...levels)}`;
   return (
@@ -102,6 +104,7 @@ function TrainerCard({ trainer, onPokemon, storyMode }) {
         <p>{shownStory}</p>
       </div>
       {trainer.variantNote && <p className="fine-print">{trainer.variantNote}</p>}
+      {simulation && <a className="secondary-button encounter-simulation" href={simulation}>Simular contra {shownName}</a>}
     </article>
   );
 }
@@ -374,7 +377,7 @@ function TrainerTabCard({ id, label, description, portrait }) {
   );
 }
 
-export default function LeadersPage({ onPokemon }) {
+export default function LeadersPage({ onPokemon, playerId }) {
   const [trainerTab, setTrainerTab] = useState('gyms');
   const [storyMode, setStoryMode] = useState(true);
   return (
@@ -417,7 +420,7 @@ export default function LeadersPage({ onPokemon }) {
             </div>
             <div className="trainers-grid">
               {leaders.map((trainer) => (
-                <TrainerCard trainer={trainer} key={trainer.id} onPokemon={onPokemon} storyMode={storyMode} />
+                <TrainerCard trainer={trainer} key={trainer.id} onPokemon={onPokemon} storyMode={storyMode} playerId={playerId} />
               ))}
             </div>
           </>

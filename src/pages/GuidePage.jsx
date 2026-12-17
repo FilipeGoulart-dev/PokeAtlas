@@ -13,6 +13,9 @@ import { characterPortrait } from '../characterPortraits.js';
 import { pad } from '../lib';
 import Pokeball from '../components/Pokeball.jsx';
 import SectionTabs from '../components/SectionTabs.jsx';
+import { mapNodes } from '../data/kanto-map.js';
+import { encounterMapHref } from '../kantoMap.js';
+import staticEncounters from '../data/pue-static-encounters.json' with { type: 'json' };
 import JourneySection from '../components/JourneySection.jsx';
 import './GuidePage.css';
 import {
@@ -251,6 +254,11 @@ function Campaign({
 }) {
   const currentIndex = Math.max(0, chapters.findIndex((c) => c.id === chapter));
   const current = chapters[currentIndex];
+  const places = mapNodes.filter((node) => node.chapter === current.id);
+  const event = staticEncounters[current.pokemon];
+  const eventHref = event && !event.scripted && places.some(({ id }) => id === event.nodeId)
+    ? encounterMapHref(current.pokemon, { nodeId: event.nodeId, location: event.place })
+    : null;
   const gymLeader = pbaLeaders.find(({ id }) => id === current.gymLeaderId);
   const gym = gymTeams[{ lt_surge: 'surge', giovanni: 'giovanni_gym' }[gymLeader?.id] ?? gymLeader?.id];
   const battle = storyBattles.get(current.battleTrainerId);
@@ -360,6 +368,12 @@ function Campaign({
               <p>{current.tip}</p>
             </div>
             <div className="chapter-related">
+              {eventHref && <a className="secondary-button" href={eventHref}><MapPin size={15} /> Ver encontro de {pokemonById[current.pokemon].name} no mapa</a>}
+              {places.map((place) => (
+                <a className="text-button" key={place.id} href={'#map/place/' + place.id}>
+                  <MapPin size={14} /> {place.name} no mapa
+                </a>
+              ))}
               <button className="secondary-button" onClick={() => onPokemon(current.pokemon)}>
                 <Pokeball size={18} /> Conhecer {pokemonById[current.pokemon].name}
                 <ArrowUpRight size={15} />

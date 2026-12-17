@@ -8,6 +8,8 @@ export default function SectionTabs({
   children,
   className = 'team-tabs',
   renderTab,
+  renderPanel,
+  keepMounted = false,
 }) {
   const id = useId();
   const buttons = useRef([]);
@@ -66,7 +68,9 @@ export default function SectionTabs({
           hidden={value !== key}
           tabIndex={value === key ? 0 : -1}
         >
-          {value === key && children}
+          {renderPanel
+            ? (keepMounted || value === key) && renderPanel(key)
+            : value === key && children}
         </div>
       ))}
     </>

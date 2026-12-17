@@ -21,3 +21,22 @@ for (const [id, event] of Object.entries(staticEncounters)) {
   };
 }
 export const region = buildMapIndex({ ...locations, species }, pokemon, nodes);
+
+export function resolveMapEncounter(route) {
+  const prefix = 'map/encounter?';
+  if (!route.startsWith(prefix)) return null;
+  const params = new URLSearchParams(route.slice(prefix.length));
+  const pokemonId = Number(params.get('pokemon'));
+  const area = params.get('area');
+  const period = params.get('period') || 'all';
+  if (!['all', 'dia', 'noite'].includes(period)) return null;
+  const group = region.groups.find(({ id, areas }) =>
+    id !== 'unmapped' && areas.some(({ name }) => name === area),
+  );
+  const encounter = group?.records.find((record) =>
+    record.location === area &&
+    record.pokemonId === pokemonId &&
+    (period === 'all' || record.period === period),
+  );
+  return encounter ? { destinationId: group.id, area, period, pokemonId, pokemonName: encounter.pokemonName } : null;
+}

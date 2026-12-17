@@ -52,6 +52,7 @@ import LeadersPage from './pages/LeadersPage.jsx';
 import './styles.css';
 import './dark-theme.css';
 import './features.css';
+import './atlasNavigation.css';
 
 // Páginas pesadas carregam sob demanda (code splitting) para abrir a Pokédex mais rápido.
 const WorldMap = lazy(() => import('./WorldMap.jsx'));
@@ -113,13 +114,12 @@ function PageLoading() {
 }
 
 function App() {
-  const initialPage = () => {
-    const p = window.location.hash.slice(1).split('/')[0];
-    if (p === 'map-pba') return 'map';
-    return PAGES.includes(p) ? p : 'pokedex';
-  };
-  const [page, setPage] = useState(initialPage),
-    [mobileMenu, setMobileMenu] = useState(false),
+  const [route, setRoute] = useState(() => window.location.hash.slice(1));
+  const [captureNavigation, setCaptureNavigation] = useState(0);
+  const routePage = route.split(/[/?]/)[0];
+  const page = routePage === 'map-pba' ? 'map' : PAGES.includes(routePage) ? routePage : 'pokedex';
+  const captureRoute = routePage === 'map' && route !== 'map' ? route : '';
+  const [mobileMenu, setMobileMenu] = useState(false),
     [search, setSearch] = useState(''),
     [type, setType] = useState('all'),
     [status, setStatus] = useState('all'),
@@ -169,7 +169,7 @@ function App() {
   };
   const flash = (message) => setToast(message);
   const navigate = (p) => {
-    setPage(p);
+    setRoute(p);
     window.location.hash = p;
     setMobileMenu(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -189,7 +189,7 @@ function App() {
     };
   }, []);
   useEffect(() => {
-    const update = () => setPage(initialPage());
+    const update = () => setRoute(window.location.hash.slice(1));
     window.addEventListener('hashchange', update);
     return () => window.removeEventListener('hashchange', update);
   }, []);
@@ -290,7 +290,7 @@ function App() {
     markOnboardingCompleted();
     setShowOnboarding(false);
     if (targetPage) {
-      navigate(targetPage);
+      navigate(routePage === targetPage && route.includes('/') ? route : targetPage);
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -498,9 +498,11 @@ function App() {
           <Suspense fallback={<PageLoading />}>
             {page === 'moves' && <MovesPage onPokemon={setSelected} />}
             {page === 'items' && <ItemsPage />}
-            {page === 'breeding' && <BreedingSimulatorPage onPokemon={setSelected} />}
+            {page === 'breeding' && <BreedingSimulatorPage key={route} initialPokemon={Number(route.split('/')[2])} onPokemon={setSelected} />}
             {navPage === 'map' && (
               <WorldMap
+                key={captureRoute ? captureRoute + ':' + captureNavigation : 'map'}
+                captureRoute={captureRoute}
                 caught={caught}
                 onPokemon={openLocations}
                 onGuide={(id) => {
@@ -523,6 +525,7 @@ function App() {
             )}
             {page === 'leaders' && (
               <LeadersPage
+                playerId={team[0]}
                 onPokemon={setSelected}
                 onGuideChapter={(id) => {
                   setChapter(id);
@@ -540,7 +543,7 @@ function App() {
                 flash={flash}
               />
             )}
-            {page === 'tools' && <BattleToolsPage />}
+            {page === 'tools' && <BattleToolsPage key={route} route={route} playerId={team[0]} />}
             {page === 'quiz' && (
               <QuizPage
                 caught={caught}
@@ -593,6 +596,21 @@ function App() {
           still={reduced}
           p={pokemonById[selected]}
           initialTab={detailInitialTab}
+          onOpenBreeding={() => {
+            setSelected(null);
+            setDetailInitialTab('about');
+            navigate('breeding/pokemon/' + selected);
+          }}
+          onMapLink={(event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            const next = event.currentTarget.hash.slice(1);
+            setSelected(null);
+            setDetailInitialTab('about');
+            setCaptureNavigation((revision) => revision + 1);
+            setRoute(next);
+            window.location.hash = next;
+          }}
           onClose={() => {
             setSelected(null);
             setDetailInitialTab('about');

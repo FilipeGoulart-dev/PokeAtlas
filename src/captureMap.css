@@ -1,0 +1,117 @@
+.capture-map-link,
+.capture-map-unavailable {
+  margin-top: 3px;
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+.capture-map-link {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 5px;
+  color: var(--capture-accent);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.capture-map-link svg {
+  flex: none;
+}
+
+.capture-map-unavailable {
+  display: block;
+  color: var(--ink-soft);
+}
+
+.pokemon-locations,
+.map-page {
+  --capture-accent: #23674f;
+}
+
+[data-theme='dark'] :is(.pokemon-locations, .map-page) {
+  --capture-accent: #8dd9b8;
+}
+
+.capture-fixed p {
+  margin: 0;
+}
+
+.capture-fixed .capture-map-link {
+  margin-top: 8px;
+}
+
+.map-capture-context {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--capture-accent) 38%, var(--line));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--capture-accent) 8%, var(--panel));
+}
+
+.map-capture-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  flex: none;
+  border-radius: 10px;
+  color: var(--capture-accent);
+  background: color-mix(in srgb, var(--capture-accent) 12%, var(--panel));
+}
+
+.map-capture-copy {
+  display: grid;
+  flex: 1 1 13rem;
+  gap: 2px;
+  min-width: 0;
+}
+
+.map-capture-copy strong {
+  overflow-wrap: anywhere;
+}
+
+.map-capture-copy :is(span, small) {
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+
+.map-capture-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.map-capture-context .text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  color: var(--capture-accent);
+  font-size: 0.79rem;
+}
+
+.map-canvas {
+  scroll-margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+  .map-capture-context {
+    margin-bottom: 18px;
+  }
+}
+
+.capture-method {
+  display: inline-flex;
+  margin-inline-start: 6px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--capture-accent) 10%, var(--panel));
+  color: var(--capture-accent);
+  font-size: 0.72rem;
+}
