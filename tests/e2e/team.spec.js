@@ -107,7 +107,13 @@ test('ferramentas: calculadora de tipos e estimativa de dano', async ({ page }) 
   await expect(page.locator('.type-result')).toContainText('×4');
   await page.getByLabel('Tipo do golpe').selectOption('Ground');
   await expect(page.locator('.type-result')).toContainText('×0');
-  await page.getByRole('tab', { name: /Comparar/ }).click();
+  const tabs = page.getByRole('tablist', { name: 'Ferramentas' });
+  await expect(tabs.getByRole('tab')).toHaveCount(3);
+  await expect.poll(() => tabs.locator('img').evaluateAll((images) =>
+    images.filter((image) => image.naturalWidth > 0).length,
+  )).toBe(5);
+  await tabs.getByRole('tab', { name: 'Calculadora de tipos' }).press('ArrowRight');
+  await expect(page.getByRole('tabpanel', { name: /Comparar/ })).toBeVisible();
   await expect(page.locator('.compare-table')).toContainText('129');
   await expect(page.getByLabel('Golpe de Charizard')).toHaveValue('flamethrower');
   const damage = page.locator('.damage-result').first();
@@ -124,6 +130,9 @@ test('ferramentas: calculadora de tipos e estimativa de dano', async ({ page }) 
   await expect(page.getByLabel('IV de HP').first()).toBeVisible();
   const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(pageWidth).toBeLessThanOrEqual(390);
+  await tabs.getByRole('tab', { name: 'Mecânicas do PUE' }).click();
+  await expect(page.getByRole('heading', { name: 'Controles e esquiva' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ver as Poké Bolas' })).toBeVisible();
 });
 
 test('simulador PUE mostra a chance por golpe e combina precisão e esquiva', async ({ page }) => {

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, Calculator, Scale, Info, Swords } from 'lucide-react';
+import { Calculator, ChevronRight, Info } from 'lucide-react';
 import { pokemonById as byId } from '../pokedex.js';
 import PokemonOptions from '../components/PokemonOptions.jsx';
 import PokemonSprite from '../components/PokemonSprite.jsx';
@@ -11,6 +11,8 @@ import { TYPES, attackMultiplier } from '../typeChart';
 import TypeBadge from '../TypeBadge.jsx';
 import { attackProfile, effectivenessLabel } from '../battleTools.js';
 import { pueBattle } from '../pueBattle.js';
+import { BASE } from '../assetPath.js';
+import './BattleToolsPage.css';
 const multiplierText = (m) => `×${String(m).replace('.', ',')}`;
 
 function PokemonSelect({ value, onChange, label }) {
@@ -54,10 +56,9 @@ function TypeCalculator() {
   const label = effectivenessLabel(m);
   const profile = attackProfile(attack);
   return (
-    <div className="tool-panel">
+    <div className="tool-panel type-calculator">
       <div className="tool-controls">
-        <TypeSelect label="Tipo do golpe" value={attack} onChange={setAttack} />
-        <div className="segmented" role="radiogroup" aria-label="Defensor">
+        <div className="segmented" role="group" aria-label="Defensor">
           <button
             className={mode === 'pokemon' ? 'active' : ''}
             aria-pressed={mode === 'pokemon'}
@@ -73,6 +74,7 @@ function TypeCalculator() {
             Tipos
           </button>
         </div>
+        <TypeSelect label="Tipo do golpe" value={attack} onChange={setAttack} />
         {mode === 'pokemon' ? (
           <PokemonSelect label="Pokémon defensor" value={defenderId} onChange={setDefenderId} />
         ) : (
@@ -171,10 +173,42 @@ function TypeCalculator() {
 }
 
 const toolTabs = [
-  { id: 'types', label: 'Calculadora de tipos', icon: Swords },
-  { id: 'compare', label: 'Comparar e calcular dano', icon: Scale },
-  { id: 'mechanics', label: 'Mecânicas do PUE', icon: BookOpen },
+  {
+    id: 'types',
+    label: 'Calculadora de tipos',
+    description: 'Vantagens, resistências e imunidades',
+    art: ['art/145.png'],
+  },
+  {
+    id: 'compare',
+    label: 'Comparar e calcular dano',
+    description: 'Atributos, golpes e dano estimado',
+    art: ['art/9.png', 'art/6.png'],
+  },
+  {
+    id: 'mechanics',
+    label: 'Mecânicas do PUE',
+    description: 'Esquiva, captura, PP e co-op',
+    art: ['art/94.png', 'items/ultra-ball.png'],
+  },
 ];
+
+function BattleToolCard({ id, label, description, art }) {
+  return (
+    <span className={'battle-tool-card battle-tool-card-' + id}>
+      <span className="battle-tool-art" aria-hidden="true">
+        {art.map((asset) => (
+          <img key={asset} src={BASE + asset} alt="" />
+        ))}
+      </span>
+      <span className="battle-tool-caption">
+        <strong>{label}</strong>
+        <span>{description}</span>
+      </span>
+      <ChevronRight className="battle-tool-arrow" size={19} aria-hidden="true" />
+    </span>
+  );
+}
 
 export default function BattleToolsPage() {
   const [tab, setTab] = useState(() =>
@@ -184,7 +218,6 @@ export default function BattleToolsPage() {
     <section className="tools-page">
       <div className="page-title">
         <div>
-          <div className="eyebrow">DECIDA NO CALOR DA BATALHA</div>
           <h1>Ferramentas de batalha.</h1>
           <p>Calcule vantagens de tipo, compare Pokémon e estime o dano antes de atacar.</p>
         </div>
@@ -192,7 +225,14 @@ export default function BattleToolsPage() {
           <Calculator size={14} /> Dano do PUE {pueBattle.version}
         </span>
       </div>
-      <SectionTabs label="Ferramentas" tabs={toolTabs} value={tab} onChange={setTab}>
+      <SectionTabs
+        label="Ferramentas"
+        tabs={toolTabs}
+        value={tab}
+        onChange={setTab}
+        className="battle-tool-tabs"
+        renderTab={(item) => <BattleToolCard {...item} />}
+      >
         {tab === 'types' && (
           <>
             <TypeCalculator />

@@ -309,7 +309,7 @@ test('PUE 1.0.2 organizes the journey and combat references into accessible tabs
     'aria-selected',
     'true',
   );
-  await page.getByText('Smokescreen e luta no co-op').click();
+  await expect(page.getByRole('heading', { name: 'Smokescreen e luta no co-op' })).toBeVisible();
   await expect(page.getByRole('tabpanel', { name: 'Mecânicas do PUE' })).toContainText('20 m');
 });
 
