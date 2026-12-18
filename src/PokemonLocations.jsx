@@ -17,22 +17,35 @@ function formatWeight(value) {
   return new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(value);
 }
 
-function MapEncounterLink({ href, location, onMapLink }) {
+function MapEncounterLink({ href, location, onMapLink, onAddCaptureTarget, plannedHref }) {
   return href ? (
-    <a
-      className="capture-map-link"
-      href={href}
-      aria-label={'Ver no mapa: ' + location}
-      onClick={onMapLink}
-    >
-      Ver no mapa <ArrowUpRight size={13} aria-hidden="true" />
-    </a>
+    <div className="capture-map-actions">
+      <a
+        className="capture-map-link"
+        href={href}
+        aria-label={'Ver no mapa: ' + location}
+        onClick={onMapLink}
+      >
+        Ver no mapa <ArrowUpRight size={13} aria-hidden="true" />
+      </a>
+      {onAddCaptureTarget && (
+        <button
+          type="button"
+          className="text-button capture-route-pin"
+          aria-label={'Planejar captura em ' + location}
+          disabled={href === plannedHref}
+          onClick={() => onAddCaptureTarget(href)}
+        >
+          {href === plannedHref ? 'No roteiro' : 'Planejar aqui'}
+        </button>
+      )}
+    </div>
   ) : (
     <small className="capture-map-unavailable">Sem ponto no mapa</small>
   );
 }
 
-function EncounterRow({ encounter, pokemonId, onMapLink }) {
+function EncounterRow({ encounter, pokemonId, onMapLink, onAddCaptureTarget, plannedHref }) {
   const { location, weight, period } = encounter;
   const method = { fishing: 'Pesca', water: 'Nado ou mergulho', horde: 'Manada' }[
     mapEncounterMethod(encounter)
@@ -54,6 +67,8 @@ function EncounterRow({ encounter, pokemonId, onMapLink }) {
             href={encounterMapHref(pokemonId, encounter)}
             location={location}
             onMapLink={onMapLink}
+            onAddCaptureTarget={onAddCaptureTarget}
+            plannedHref={plannedHref}
           />
         </div>
       </div>
@@ -72,7 +87,7 @@ function EncounterRow({ encounter, pokemonId, onMapLink }) {
   );
 }
 
-export default function PokemonLocations({ p, onMapLink }) {
+export default function PokemonLocations({ p, onMapLink, onAddCaptureTarget, plannedHref }) {
   const [period, setPeriod] = useState('all');
   const entry = locations.species[p.id];
   const encounters = entry?.encounters || [];
@@ -113,6 +128,8 @@ export default function PokemonLocations({ p, onMapLink }) {
                 href={encounterMapHref(p.id, { location: fixed.place, nodeId: fixed.nodeId })}
                 location={fixed.place}
                 onMapLink={onMapLink}
+                onAddCaptureTarget={onAddCaptureTarget}
+                plannedHref={plannedHref}
               />
             </>
           )}
@@ -148,6 +165,8 @@ export default function PokemonLocations({ p, onMapLink }) {
                     encounter={encounter}
                     pokemonId={p.id}
                     onMapLink={onMapLink}
+                    onAddCaptureTarget={onAddCaptureTarget}
+                    plannedHref={plannedHref}
                   />
                 ))}
               </div>

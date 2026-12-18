@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useState, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useCallback } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   BookOpen,
@@ -25,6 +25,7 @@ import {
   HelpCircle,
   Award,
   WifiOff,
+  Target,
 } from 'lucide-react';
 import { pokemon, pokemonById, sanitizePokemonIds } from './pokedex.js';
 import { chapters } from './data/guide';
@@ -40,6 +41,7 @@ import {
   markOnboardingCompleted,
 } from './trainerProfile.js';
 import { useSaved } from './hooks/useSaved.js';
+import { sanitizeCaptureTargets, saveCaptureTarget } from './captureRoute.js';
 import { sanitizeTeam, MAX_TEAM } from './teamBuilder.js';
 import Pokeball from './components/Pokeball.jsx';
 import Modal from './components/Modal.jsx';
@@ -55,6 +57,7 @@ import './features.css';
 import './atlasNavigation.css';
 
 // Páginas pesadas carregam sob demanda (code splitting) para abrir a Pokédex mais rápido.
+const CaptureRoutePage = lazy(() => import('./pages/CaptureRoutePage.jsx'));
 const WorldMap = lazy(() => import('./WorldMap.jsx'));
 const ShinyHuntsPage = lazy(() => import('./pages/ShinyHuntsPage.jsx'));
 const FeebasPage = lazy(() => import('./pages/FeebasPage.jsx'));
@@ -85,6 +88,7 @@ const TrainerPage = lazy(() => import('./pages/TrainerPage.jsx'));
 const PAGES = [
   'pokedex',
   'map',
+  'roteiro',
   'guide',
   'leaders',
   'team',
@@ -157,6 +161,19 @@ function App() {
     [team, setSavedTeam] = useSaved('pokeatlas-team', [], sanitizeTeam),
     [quizBest, setQuizBest] = useSaved('pokeatlas-quiz-best', 0),
     [nuzlocke, setNuzlocke] = useSaved('pokeatlas-nuzlocke', { startedAt: null, encounters: {} });
+  const [captureTargets, setCaptureTargets] = useSaved('pokeatlas-capture-targets', [], sanitizeCaptureTargets);
+  const closePokemonDetail = useCallback(() => {
+    setSelected(null);
+    setDetailInitialTab('about');
+  }, []);
+  const addCaptureTarget = (id, href) => {
+    setCaptureTargets((previous) => saveCaptureTarget(previous, id, href));
+    flash(href ? 'Encontro salvo no roteiro.' : href === null ? 'Encontro removido do alvo.' : 'Alvo adicionado ao roteiro.');
+  };
+  const removeCaptureTarget = (id) => {
+    setCaptureTargets((previous) => previous.filter((target) => target.id !== id));
+    flash('Alvo removido do roteiro.');
+  };
   const setTeam = (next) => setSavedTeam(sanitizeTeam(next));
   const toggleTeam = (id) => {
     if (team.includes(id)) {
@@ -235,6 +252,7 @@ function App() {
       [
         ['pokedex', 'Pokédex', BookOpen],
         ['map', 'Mapa de encontros', Map],
+        ['roteiro', 'Roteiro de captura', Target],
         ['guide', 'Guia da jornada', Compass],
       ],
     ],
@@ -269,6 +287,7 @@ function App() {
   const title = {
     pokedex: 'Pokédex',
     map: 'Mapa de encontros',
+    roteiro: 'Roteiro de captura',
     guide: 'Guia da jornada',
     leaders: 'Líderes e adversários',
     team: 'Montador de equipe',
@@ -499,10 +518,15 @@ function App() {
             {page === 'moves' && <MovesPage onPokemon={setSelected} />}
             {page === 'items' && <ItemsPage />}
             {page === 'breeding' && <BreedingSimulatorPage key={route} initialPokemon={Number(route.split('/')[2])} onPokemon={setSelected} />}
+            {page === 'roteiro' && <CaptureRoutePage targets={captureTargets} caught={caught}
+              onAdd={addCaptureTarget} onRemove={removeCaptureTarget} onPokemon={openLocations}
+              onToggleCaught={toggleCaught} onPokedex={() => navigate('pokedex')} />}
             {navPage === 'map' && (
               <WorldMap
                 key={captureRoute ? captureRoute + ':' + captureNavigation : 'map'}
                 captureRoute={captureRoute}
+                captureTargets={captureTargets}
+                onAddCaptureTarget={addCaptureTarget}
                 caught={caught}
                 onPokemon={openLocations}
                 onGuide={(id) => {
@@ -596,6 +620,9 @@ function App() {
           still={reduced}
           p={pokemonById[selected]}
           initialTab={detailInitialTab}
+          captureTarget={captureTargets.find(({ id }) => id === selected)}
+          onAddCaptureTarget={(href) => addCaptureTarget(selected, href)}
+          onOpenCaptureRoute={() => { closePokemonDetail(); navigate('roteiro'); }}
           onOpenBreeding={() => {
             setSelected(null);
             setDetailInitialTab('about');
@@ -611,10 +638,7 @@ function App() {
             setRoute(next);
             window.location.hash = next;
           }}
-          onClose={() => {
-            setSelected(null);
-            setDetailInitialTab('about');
-          }}
+          onClose={closePokemonDetail}
           caught={caught.includes(selected)}
           favorite={favorites.includes(selected)}
           toggleCaught={() => toggleCaught(selected)}

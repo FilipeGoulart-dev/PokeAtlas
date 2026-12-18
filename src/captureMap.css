@@ -115,3 +115,14 @@
   color: var(--capture-accent);
   font-size: 0.72rem;
 }
+.capture-map-actions {
+  display: flex;
+  gap: 3px 10px;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.capture-map-actions .capture-route-pin {
+  color: var(--capture-accent);
+  font-size: 0.76rem;
+  text-align: left;
+}

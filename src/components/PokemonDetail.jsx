@@ -20,6 +20,7 @@ const PokemonBuildTab = lazy(() => import('./PokemonBuildTab.jsx'));
 import {
   Heart,
   Users,
+  MapPin,
   UserMinus,
   ChevronRight,
   ChevronLeft,
@@ -175,6 +176,9 @@ export default function PokemonDetail({
   onToggleTeam,
   onOpenTeam,
   onMapLink,
+  captureTarget,
+  onAddCaptureTarget,
+  onOpenCaptureRoute,
   onOpenBreeding,
 }) {
   const [tab, setTab] = useState(initialTab);
@@ -251,6 +255,12 @@ export default function PokemonDetail({
           <Heart size={17} fill={favorite ? 'currentColor' : 'none'} />
           {favorite ? 'Favorito' : 'Favoritar'}
         </button>
+        {onAddCaptureTarget && (
+          <button type="button" className="secondary-button" onClick={captureTarget ? onOpenCaptureRoute : () => onAddCaptureTarget()}>
+            <MapPin size={17} aria-hidden="true" />
+            {captureTarget ? 'Abrir roteiro de captura' : 'Adicionar ao roteiro'}
+          </button>
+        )}
         {onToggleTeam && (
           <button
             className={`secondary-button ${inTeam ? 'team-active' : ''}`}
@@ -331,7 +341,7 @@ export default function PokemonDetail({
         )}
         {tab === 'locations' && (
           <>
-            <PokemonLocations p={p} onMapLink={onMapLink} />
+            <PokemonLocations p={p} onMapLink={onMapLink} onAddCaptureTarget={onAddCaptureTarget} plannedHref={captureTarget?.href} />
             {daycareSpecies[p.id] && onOpenBreeding && (
               <button type="button" className="secondary-button capture-breeding" onClick={onOpenBreeding}>
                 Simular {p.name} no PokeCriação
