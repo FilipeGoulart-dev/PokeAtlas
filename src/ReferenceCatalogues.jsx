@@ -35,6 +35,7 @@ import pueShops from './data/pue-shops.json' with { type: 'json' };
 import release from './data/pue-release.json' with { type: 'json' };
 import guideReference from './data/pue-guide-reference.json' with { type: 'json' };
 import { pueMoveCost } from './pueBattle.js';
+import pueBattle from './data/pue-battle.json' with { type: 'json' };
 import pueMoveDescriptionsPt from './data/pue-move-descriptions-ptbr.json' with { type: 'json' };
 import gameMoveDescriptionsPt1 from './data/pba-game-move-descriptions-ptbr-1.json' with { type: 'json' };
 import gameMoveDescriptionsPt2 from './data/pba-game-move-descriptions-ptbr-2.json' with { type: 'json' };
@@ -169,55 +170,84 @@ function GameSourceNote({ items = false }) {
     {items && <small>As imagens disponíveis usam sprites do projeto PokeAPI/sprites; itens sem arte confirmada exibem um ícone genérico.</small>}
   </div></footer>;
 }
+function pueLearnersOf(moveId) {
+  return Object.entries(pueBattle.species).flatMap(([id, { learnset, extraMoves }]) => {
+    const levels = learnset
+      .filter(([, knownMove]) => knownMove === moveId)
+      .map(([level]) => level === 1 ? 'Início' : levelLabel(level));
+    const extra = extraMoves.includes(moveId);
+    if (!levels.length && !extra) return [];
+    const method = extra ? guideReference.learnMethods[id]?.[moveId] : null;
+    return [{
+      id: Number(id),
+      methods: [...new Set(levels), ...(extra ? [method || 'Método adicional não informado'] : [])],
+      source: method
+        ? `PUE ${pueBattle.version} · método no Guia ${release.guideVersion}`
+        : `PUE ${pueBattle.version}`,
+    }];
+  });
+}
+
 function MoveLearners({ move, onPokemon }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const learners = useMemo(() => (open ? learnersOf(move.name) : []), [open, move.name]);
+  const [source, setSource] = useState('pue');
+  const learners = useMemo(() => {
+    if (!open) return [];
+    if (source === 'pue') return pueLearnersOf(move.id);
+    return learnersOf(move.name).map(({ id, level, machine }) => ({
+      id,
+      methods: [level != null && levelLabel(level), machine].filter(Boolean),
+      source: referenceGame(id) || 'FR/LG',
+    }));
+  }, [open, source, move.id, move.name]);
   const search = normalizeSearch(query);
-  const filtered = learners.filter(({ id }) => matchesPokemon(pokemonById[id], search));
+  const filtered = learners.filter(({ id }) => pokemonById[id] && matchesPokemon(pokemonById[id], search));
   return (
-    <details className="move-learners" onToggle={(e) => setOpen(e.currentTarget.open)}>
-      <summary>Quem aprende · Pokédex nacional</summary>
-      {open &&
-        (learners.length ? (
-          <>
-            <p>Por nível ou máquina no jogo indicado. A numeração das máquinas varia por jogo.</p>
-            <label className="search-box">
-              <Search size={14} />
-              <input
-                type="search"
-                aria-label={`Buscar Pokémon que aprende ${move.name}`}
-                placeholder="Nome ou número..."
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-            </label>
-            {!filtered.length && <p>Nenhum Pokémon encontrado.</p>}
+    <details className="move-learners" onToggle={(event) => setOpen(event.currentTarget.open)}>
+      <summary>Quem aprende</summary>
+      {open && (
+        <>
+          <div className="catalogue-source-switch" role="group" aria-label="Fonte de aprendizado">
+            {[['pue', 'PUE'], ['official', 'Jogos oficiais']].map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={source === id}
+                className={source === id ? 'active' : ''}
+                onClick={() => setSource(id)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <label className="search-box">
+            <Search size={14} aria-hidden="true" />
+            <input
+              type="search"
+              aria-label={`Buscar Pokémon que aprende ${move.name}`}
+              placeholder="Nome ou número..."
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </label>
+          {filtered.length ? (
             <ul>
-              {filtered.map(({ id, level, machine }) => {
-                const { name } = pokemonById[id];
-                const source = [
-                  level != null && levelLabel(level),
-                  machine,
-                  referenceGame(id) || 'FR/LG',
-                ]
-                  .filter(Boolean)
-                  .join(' · ');
-                return (
-                  <li key={id}>
-                    <button onClick={() => onPokemon?.(id)} title={`${name} · ${source}`}>
-                      <PokemonSprite id={id} loading="lazy" />
-                      <span>{name}</span>
-                      <small>{source}</small>
-                    </button>
-                  </li>
-                );
-              })}
+              {filtered.map(({ id, methods, source: game }) => (
+                <li key={id}>
+                  <button type="button" onClick={() => onPokemon(id)}>
+                    <PokemonSprite id={id} loading="lazy" />
+                    <span>{pokemonById[id].name}</span>
+                    <small>{methods.join(' · ')}<br />{game}</small>
+                  </button>
+                </li>
+              ))}
             </ul>
-          </>
-        ) : (
-          <p>Sem registro de aprendizado por nível ou máquina nos jogos de referência.</p>
-        ))}
+          ) : (
+            <p role="status">{search ? 'Nenhum Pokémon encontrado nesta fonte.' : 'Sem registros de aprendizado nesta fonte.'}</p>
+          )}
+        </>
+      )}
     </details>
   );
 }
@@ -275,44 +305,131 @@ function LoadMore({ items = false, count, total, onClick }) {
   return <div className="catalogue-more"><p>Mostrando {Math.min(count, total)} de {total} {items ? 'itens' : 'golpes'}</p>
     {count < total && <button className="secondary-button" onClick={onClick}><Plus size={15} />Mostrar mais {items ? 'itens' : 'golpes'}</button>}</div>;
 }
-export function MovesPage() {
+function formatMoveNumber(value, unit = '') {
+  return Number.isFinite(value) ? value.toLocaleString('pt-BR') + unit : '—';
+}
+
+function MoveCard({ move, onPokemon }) {
+  const CategoryIcon = categories[move.category] || Swords;
+  const translatedName = portugueseGuideText(move.portugueseName);
+  const highlights = [
+    ['Poder', formatMoveNumber(move.power || null)],
+    ['Fôlego', formatMoveNumber(move.stamina)],
+    ['Recarga', formatMoveNumber(move.cooldown, ' s')],
+  ];
+  const technical = [
+    ['Precisão', formatMoveNumber(move.accuracy === -1 ? null : move.accuracy, '%')],
+    ['PP base', formatMoveNumber(move.pp)],
+    ['Alcance', formatMoveNumber(move.range, ' m')],
+    ['Preparação', formatMoveNumber(move.windup, ' s')],
+    ['Execução', moveKindNames[move.kind] || '—'],
+  ];
+  return (
+    <article
+      className="move-card reference-card"
+      style={{ '--move-color': typeColors[move.type] || '#8b9490' }}
+    >
+      <header className="move-card-heading">
+        <div className="move-card-type">
+          <TypeBadge type={move.type} />
+          <span className="move-category"><CategoryIcon size={14} />{move.category}</span>
+        </div>
+        <h2>{move.name}</h2>
+        {translatedName && <span className="reference-portuguese-name">{translatedName}</span>}
+      </header>
+      <p className="reference-description">
+        {portugueseGuideText(move.descriptionPt || move.description) || 'Descrição não informada no arquivo.'}
+      </p>
+      <dl className="move-attributes">
+        {highlights.map(([label, value]) => (
+          <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+        ))}
+      </dl>
+      {move.tm && <p className="move-tm-value">{move.tm}</p>}
+      <details className="move-technical">
+        <summary>Detalhes do golpe</summary>
+        <dl>
+          {technical.map(([label, value]) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
+      </details>
+      <MoveLearners move={move} onPokemon={onPokemon} />
+    </article>
+  );
+}
+
+const moveTypes = [...new Set(gameMoves.map((move) => move.type))]
+  .map((type) => ({ value: type ?? 'unknown', label: typeNames[type] || 'Não informado' }))
+  .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'));
+
+export function MovesPage({ onPokemon }) {
   const [filters, setFilters] = useState(initialMoveFilters);
   const [limit, setLimit] = useState(24);
-  const update = (key, value) => { setFilters((old) => ({ ...old, [key]: value })); setLimit(24); };
-  const reset = () => { setFilters(initialMoveFilters); setLimit(24); };
-  const groups = [...new Set(gameMoves.map((move) => move.type))].sort((a, b) =>
-    (typeNames[a] || 'Não informado').localeCompare(typeNames[b] || 'Não informado', 'pt-BR')
-  ).map((type) => ({ type, name: typeNames[type] || 'Não informado', count: gameMoves.filter((m) => m.type === type).length }));
+  const update = (key, value) => {
+    setFilters((old) => ({ ...old, [key]: value }));
+    setLimit(24);
+  };
+  const reset = () => {
+    setFilters(initialMoveFilters);
+    setLimit(24);
+  };
   const results = filterMoves(gameMoves, filters);
-  const visible = results.slice(0, limit);
-  const visibleGroups = groups.map((g) => ({ ...g, entries: visible.filter((m) => m.type === g.type) })).filter((g) => g.entries.length);
-  return <section className="catalogue-page moves-page"><Heading />
-    <div className="catalogue-intro"><span className="catalogue-intro-icon"><Swords size={23} /></span>
-      <div><strong>Golpes registrados em Pokémon Ultimate Evolved.</strong><p>Filtre por tipo elemental — Fogo, Água, Grama e os demais — ou pela categoria do ataque.</p></div>
-      <span className="catalogue-intro-total"><strong>{groups.length}</strong><small>tipos elementais</small></span></div>
-    <div className="catalogue-filters"><SearchField query={filters.query} onChange={(v) => update('query', v)} />
-      <select aria-label="Tipo elemental do golpe" value={filters.type} onChange={(e) => update('type', e.target.value)}>
-        <option value="all">Todos os tipos</option>{groups.map((g) => <option key={g.type} value={g.type}>{g.name} ({g.count})</option>)}</select>
-      <select aria-label="Ordenar golpes" value={filters.sort} onChange={(e) => update('sort', e.target.value)}><option value="name">Nome: A–Z</option><option value="power">Maior poder</option></select></div>
-    <div className="catalogue-secondary-filters"><div className="catalogue-category-tabs" aria-label="Filtrar tipo elemental">
-      <button className={filters.type === 'all' ? 'active' : ''} aria-pressed={filters.type === 'all'} onClick={() => update('type', 'all')}>Todos os tipos</button>
-      {groups.map((g) => <button key={g.type} className={filters.type === g.type ? 'active' : ''} aria-pressed={filters.type === g.type}
-        style={{ '--catalogue-accent': typeColors[g.type] || 'var(--green)' }} onClick={() => update('type', g.type)}><TypeBadge type={g.type} /> {g.name} <small>{g.count}</small></button>)}</div></div>
-    <div className="catalogue-secondary-filters"><div className="catalogue-category-tabs" aria-label="Categoria do golpe">
-      {['all', 'Físico', 'Especial', 'Status'].map((cat) => { const Icon = categories[cat] || Swords; return <button key={cat} aria-pressed={filters.category === cat}
-        className={filters.category === cat ? 'active' : ''} onClick={() => update('category', cat)}><Icon size={13} />{cat === 'all' ? 'Todas as categorias' : cat}</button>; })}</div></div>
-    <div className="catalogue-results"><span role="status">{results.length} {results.length === 1 ? 'golpe encontrado' : 'golpes encontrados'}</span><button className="text-button" onClick={reset}>Limpar filtros <X size={12} /></button></div>
-    {visibleGroups.length ? <>{visibleGroups.map((g) => <section className="move-type-group" key={g.type}>
-      <h3><TypeBadge type={g.type} /> {g.name} <span>{results.filter((m) => m.type === g.type).length} golpes</span></h3>
-      <div className="reference-grid moves-grid">{g.entries.map((move) => { const CategoryIcon = categories[move.category] || Swords; return <article className="move-card reference-card" key={move.id} style={{ '--move-color': typeColors[move.type] || '#8b9490' }}>
-        <div className="move-card-type"><span className="move-category"><CategoryIcon size={12} />{move.category}</span><TypeBadge type={move.type} /></div>
-        <h2>{move.name}</h2><span className="reference-portuguese-name">{portugueseGuideText(move.portugueseName) || 'Tradução não cadastrada'}</span>
-        <p className="reference-description">{portugueseGuideText(move.descriptionPt || move.description) || 'Descrição não informada no arquivo.'}</p>
-        <div className="move-game-mechanics"><span>Execução: {moveKindNames[move.kind] || 'não informada'}</span>{move.tm && <span>{move.tm}</span>}{move.range != null && <span>Alcance: {move.range} m</span>}{move.windup != null && <span>Preparação: {move.windup} s</span>}{Number.isFinite(move.cooldown) && <span>Recarga cadastrada: {move.cooldown.toLocaleString('pt-BR')} s</span>}</div>
-        <dl className="move-attributes"><div><dt>Poder</dt><dd>{move.power === 0 ? '—' : move.power}</dd></div><div><dt>Precisão</dt><dd>{move.accuracy === -1 ? '—' : `${move.accuracy}%`}</dd></div><div><dt>PP base</dt><dd>{move.pp.toLocaleString('pt-BR')}</dd></div><div><dt>Fôlego</dt><dd>{move.stamina}</dd></div></dl>
-      </article>;})}</div></section>)}<LoadMore count={limit} total={results.length} onClick={() => setLimit((n) => n + 24)} /></> : <Empty onClear={reset} />}
-    <p className="fine-print">Descrições e TMs atualizados com o Guia do Jogador · PUE {release.guideVersion}.</p>
-    <GameSourceNote /></section>;
+  return (
+    <section className="catalogue-page moves-page">
+      <div className="page-title">
+        <div>
+          <h1>Golpes</h1>
+          <p>Catálogo de Project Ultimate Evolved</p>
+        </div>
+      </div>
+      <div className="move-filter-panel">
+        <div className="catalogue-filters">
+          <SearchField query={filters.query} onChange={(value) => update('query', value)} />
+          <select aria-label="Tipo do golpe" value={filters.type} onChange={(event) => update('type', event.target.value)}>
+            <option value="all">Todos os tipos</option>
+            {moveTypes.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+          </select>
+          <select aria-label="Ordenar golpes" value={filters.sort} onChange={(event) => update('sort', event.target.value)}>
+            <option value="name">Nome: A–Z</option>
+            <option value="power">Maior poder</option>
+          </select>
+        </div>
+        <div className="catalogue-secondary-filters">
+          <div className="catalogue-category-tabs" role="group" aria-label="Categoria do golpe">
+            {['all', 'Físico', 'Especial', 'Status'].map((category) => {
+              const Icon = categories[category] || Swords;
+              const active = filters.category === category;
+              return (
+                <button key={category} type="button" aria-pressed={active}
+                  className={active ? 'active' : ''} onClick={() => update('category', category)}>
+                  <Icon size={15} aria-hidden="true" />{category === 'all' ? 'Todas' : category}
+                </button>
+              );
+            })}
+          </div>
+          <label className="catalogue-tm-check">
+            <input type="checkbox" checked={filters.tmOnly} onChange={(event) => update('tmOnly', event.target.checked)} />
+            Com TM indicada
+          </label>
+        </div>
+      </div>
+      <div className="catalogue-results">
+        <span role="status">{results.length} {results.length === 1 ? 'golpe encontrado' : 'golpes encontrados'}</span>
+        <button type="button" className="text-button" onClick={reset}>Limpar filtros <X size={12} /></button>
+      </div>
+      {results.length ? (
+        <>
+          <div className="reference-grid moves-grid">
+            {results.slice(0, limit).map((move) => <MoveCard key={move.id} move={move} onPokemon={onPokemon} />)}
+          </div>
+          <LoadMore count={limit} total={results.length} onClick={() => setLimit((count) => count + 24)} />
+        </>
+      ) : <Empty onClear={reset} />}
+      <p className="fine-print">Descrições e TMs atualizados com o Guia do Jogador · PUE {release.guideVersion}.</p>
+      <GameSourceNote />
+    </section>
+  );
 }
 const initialItemFilters = { query: '', category: 'all', sort: 'name' };
 export function ItemsPage() {

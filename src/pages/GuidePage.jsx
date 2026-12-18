@@ -246,7 +246,7 @@ function ExplorationGuide() {
 
 function Campaign({
   progress,
-  setProgress,
+  onToggleChapter,
   chapter,
   setChapter,
   onPokemon,
@@ -270,8 +270,6 @@ function Campaign({
     ?? current.trainerName ?? battle?.name ?? current.trainer.replaceAll('_', ' ');
   const previous = chapters[currentIndex - 1];
   const next = chapters[currentIndex + 1];
-  const toggle = (id) =>
-    setProgress((old) => (old.includes(id) ? old.filter((x) => x !== id) : [...old, id]));
   return (
     <>
       <div className="guide-intro">
@@ -384,7 +382,7 @@ function Campaign({
             </div>
             <button
               className={`complete-chapter ${progress.includes(chapter) ? 'done' : ''}`}
-              onClick={() => toggle(chapter)}
+              onClick={() => onToggleChapter(chapter)}
             >
               <CheckCircle2 size={18} />
               {progress.includes(chapter)

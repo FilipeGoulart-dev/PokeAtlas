@@ -342,6 +342,20 @@ export default function PokemonDetail({
         {tab === 'locations' && (
           <>
             <PokemonLocations p={p} onMapLink={onMapLink} onAddCaptureTarget={onAddCaptureTarget} plannedHref={captureTarget?.href} />
+            {p.id === 349 && (
+              <div className="info-note">
+                <h3>Jogos oficiais</h3>
+                <a
+                  className="text-button"
+                  href="#feebas"
+                  onClick={(event) => {
+                    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) onClose();
+                  }}
+                >
+                  Abrir diário dos Pontos de Feebas
+                </a>
+              </div>
+            )}
             {daycareSpecies[p.id] && onOpenBreeding && (
               <button type="button" className="secondary-button capture-breeding" onClick={onOpenBreeding}>
                 Simular {p.name} no PokeCriação
