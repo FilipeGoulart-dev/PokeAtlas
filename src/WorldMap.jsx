@@ -26,7 +26,7 @@ import { BASE } from './assetPath.js';
 import PokemonSprite from './components/PokemonSprite.jsx';
 import Pokeball from './components/Pokeball.jsx';
 import locations from './data/pba-locations.js';
-import { matchesMapName, searchMapGroups, filterMapRecords, missingByGroup } from './kantoMap.js';
+import { matchesMapName, searchMapGroups, filterMapRecords, missingByGroup, encounterMapHref } from './kantoMap.js';
 import { encounterCeilingNote, encounterLevelLabel, formatChance, periodLabels } from './locations.js';
 import { region, resolveMapEncounter } from './mapRegion.js';
 import './captureMap.css';
@@ -67,7 +67,7 @@ const iconFor = (node) =>
           ? MapPin
           : Mountain;
 
-export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute = '' }) {
+export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute = '', captureTargets = [], onAddCaptureTarget }) {
   const [initialEncounter] = useState(() => resolveMapEncounter(captureRoute));
   const placeId = captureRoute.startsWith('map/place/') ? captureRoute.slice('map/place/'.length) : '';
   const linkedPlace = groupsById.has(placeId) ? placeId : null;
@@ -125,6 +125,8 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
     (!missingOnly || !owned.has(record.pokemonId)) &&
     (!focusedEncounter || record.pokemonId === focusedEncounter.pokemonId),
   );
+  const captureHref = focusedEncounter && records.length ? encounterMapHref(focusedEncounter.pokemonId, records[0]) : null;
+  const capturePlanned = captureHref && captureTargets.some(({ id, href }) => id === focusedEncounter.pokemonId && href === captureHref);
   const previewSpecies = [...new Map(records.map((record) => [record.pokemonId, record])).values()];
   const speciesCount = previewSpecies.length;
   const townSpecies = new Set(filterMapRecords(town.records, { period }).map((e) => e.pokemonId));
@@ -572,6 +574,12 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
                 {period !== 'all' && <small>{periodLabels[period]}</small>}
               </div>
               <div className="map-capture-actions">
+                {captureHref && onAddCaptureTarget && (
+                  <button type="button" className="text-button" disabled={capturePlanned}
+                    onClick={() => onAddCaptureTarget(focusedEncounter.pokemonId, captureHref)}>
+                    {capturePlanned ? 'No roteiro' : 'Salvar no roteiro'}
+                  </button>
+                )}
                 <button type="button" className="text-button" onClick={showFocusedMarker}>
                   Ver ponto no mapa <ArrowUpRight size={14} aria-hidden="true" />
                 </button>
