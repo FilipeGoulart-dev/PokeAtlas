@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
   Users,
   Plus,
@@ -14,6 +14,8 @@ import {
   Dumbbell,
   Trash2,
   ArrowUpRight,
+  ArrowLeftRight,
+  ArrowRight,
   Lightbulb,
 } from 'lucide-react';
 import { pokemon, pokemonById as byId, dexCount } from '../pokedex.js';
@@ -27,7 +29,7 @@ import { characterPortraitPath, classicTrainerPortraits } from '../trainerProfil
 import { typeNames, typeColors, pad, matchesPokemon, normalizeSearch } from '../lib';
 import { TYPES } from '../typeChart';
 import TypeBadge from '../TypeBadge.jsx';
-import BuildSummary, { SuggestedMovesTabs } from '../components/BuildSummary.jsx';
+import BuildSummary from '../components/BuildSummary.jsx';
 import {
   MAX_TEAM,
   STAT_LABELS,
@@ -45,6 +47,27 @@ import { formatChance } from '../locations.js';
 
 const finalForms = pokemon.filter((p) => !p.evolution?.next?.length);
 const trainers = [...leaders, ...elite];
+const localTeamArt = new Set([3, 6, 9, 94, 144, 145, 146, 149, 150, 151]);
+const teamTabs = [
+  { id: 'assembly', label: 'Montagem', image: 'sprites/25.png' },
+  { id: 'defense', label: 'Defesa', image: 'art/9.png' },
+  { id: 'offense', label: 'Ataque', image: 'art/6.png' },
+  {
+    id: 'trainers',
+    label: 'Contra líderes',
+    image: 'trainers/pue/versus/pue_v1_brock_10_luta.png',
+  },
+  { id: 'builds', label: 'Melhor build', image: 'art/3.png' },
+];
+
+function MemberArt({ id }) {
+  const [artFailed, setArtFailed] = useState(false);
+  return localTeamArt.has(id) && !artFailed ? (
+    <img src={BASE + 'art/' + id + '.png'} alt="" onError={() => setArtFailed(true)} />
+  ) : (
+    <PokemonSprite id={id} />
+  );
+}
 const multiplierLabel = (m) =>
   m === 0 ? '0' : m === 0.25 ? '¼' : m === 0.5 ? '½' : m === 1 ? '' : `${m}`;
 
@@ -67,7 +90,7 @@ function useMemberData(team) {
   );
 }
 
-function Picker({ team, onAdd, caught, favorites }) {
+function Picker({ team, onAdd, caught, favorites, inputRef, replacement, onCancel }) {
   const [query, setQuery] = useState('');
   const [source, setSource] = useState('all');
   const [limit, setLimit] = useState(24);
@@ -85,13 +108,23 @@ function Picker({ team, onAdd, caught, favorites }) {
       !team.includes(p.id) &&
       (matchesPokemon(p, q) || p.types.some((t) => normalizeSearch(typeNames[t]).includes(q))),
   );
-  const full = team.length >= MAX_TEAM;
+  const full = team.length >= MAX_TEAM && !replacement;
   return (
     <section className="team-picker" aria-label="Escolher Pokémon para a equipe">
+      <header className="team-picker-heading">
+        <h2>{replacement ? `Substituir ${replacement.name}` : 'Escolher Pokémon'}</h2>
+        {replacement && (
+          <button type="button" className="text-button" onClick={onCancel}>
+            Cancelar troca
+          </button>
+        )}
+      </header>
       <div className="team-picker-filters">
         <label className="search-box">
           <Search size={17} />
           <input
+            ref={inputRef}
+            type="search"
             aria-label="Buscar Pokémon para a equipe"
             placeholder="Nome, número ou tipo..."
             value={query}
@@ -101,7 +134,15 @@ function Picker({ team, onAdd, caught, favorites }) {
             }}
           />
           {query && (
-            <button aria-label="Limpar busca da equipe" onClick={() => setQuery('')}>
+            <button
+              type="button"
+              aria-label="Limpar busca da equipe"
+              onClick={() => {
+                setQuery('');
+                setLimit(24);
+                inputRef.current?.focus();
+              }}
+            >
               <X size={14} />
             </button>
           )}
@@ -122,7 +163,7 @@ function Picker({ team, onAdd, caught, favorites }) {
       </div>
       {full && (
         <p className="team-full-note">
-          <Info size={14} /> Equipe completa. Remova alguém para trocar.
+          <Info size={14} /> Equipe completa. Abra a build de um membro para trocá-lo.
         </p>
       )}
       {list.length ? (
@@ -132,12 +173,21 @@ function Picker({ team, onAdd, caught, favorites }) {
               key={p.id}
               disabled={full}
               onClick={() => onAdd(p.id)}
-              aria-label={`Adicionar ${p.name} à equipe`}
+              aria-label={
+                replacement
+                  ? `Trocar ${replacement.name} por ${p.name}`
+                  : `Adicionar ${p.name} à equipe`
+              }
               style={{ '--poke-color': typeColors[p.types[0]] }}
             >
               <PokemonSprite id={p.id} loading="lazy" />
               <strong>{p.name}</strong>
               <small>Nº {pad(p.id)}</small>
+              <span className="type-row">
+                {p.types.map((type) => (
+                  <TypeBadge key={type} type={type} />
+                ))}
+              </span>
             </button>
           ))}
         </div>
@@ -159,63 +209,79 @@ function Picker({ team, onAdd, caught, favorites }) {
 
 function DefenseMatrix({ members, analysis }) {
   return (
-    <div className="matrix-wrap">
-      <table className="type-matrix">
-        <caption className="sr-only">Dano recebido por tipo de ataque</caption>
-        <thead>
-          <tr>
-            <th scope="col">Ataque</th>
-            {members.map(({ p }) => (
-              <th scope="col" key={p.id}>
-                <PokemonSprite id={p.id} alt={p.name} title={p.name} />
-              </th>
-            ))}
-            <th scope="col">Fracos</th>
-            <th scope="col">Resistem</th>
-          </tr>
-        </thead>
-        <tbody>
-          {analysis.defense.map((row) => {
-            const danger =
-              row.weak.length >= 2 && row.weak.length > row.resist.length + row.immune.length;
-            return (
-              <tr key={row.type} className={danger ? 'danger-row' : ''}>
-                <th scope="row">
-                  <TypeBadge type={row.type} />
+    <>
+      <div className="team-defense-legend" aria-label="Multiplicadores de dano">
+        <span>
+          <b>×2 / ×4</b> Fraqueza
+        </span>
+        <span>
+          <b>½ / ¼</b> Resistência
+        </span>
+        <span>
+          <b>0</b> Imunidade
+        </span>
+      </div>
+      <div className="matrix-wrap">
+        <table className="type-matrix">
+          <caption className="sr-only">Dano recebido por tipo de ataque</caption>
+          <thead>
+            <tr>
+              <th scope="col">Ataque</th>
+              {members.map(({ p }) => (
+                <th scope="col" key={p.id}>
+                  <PokemonSprite id={p.id} />
+                  <span className="team-matrix-name">{p.name}</span>
                 </th>
-                {members.map(({ p }) => {
-                  const m = row.multipliers[p.id];
-                  return (
-                    <td
-                      key={p.id}
-                      className={`mult mult-${String(m).replace('.', '_')}`}
-                      title={`${p.name} recebe ×${m} de ${typeNames[row.type]}`}
-                    >
-                      {multiplierLabel(m)}
-                    </td>
-                  );
-                })}
-                <td className={row.weak.length >= 2 ? 'count-bad' : ''}>{row.weak.length}</td>
-                <td className={row.resist.length + row.immune.length ? 'count-good' : ''}>
-                  {row.resist.length + row.immune.length}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+              ))}
+              <th scope="col">Fracos</th>
+              <th scope="col">Resistem</th>
+            </tr>
+          </thead>
+          <tbody>
+            {analysis.defense.map((row) => {
+              const danger =
+                row.weak.length >= 2 && row.weak.length > row.resist.length + row.immune.length;
+              return (
+                <tr key={row.type} className={danger ? 'danger-row' : ''}>
+                  <th scope="row">
+                    <TypeBadge type={row.type} />
+                  </th>
+                  {members.map(({ p }) => {
+                    const m = row.multipliers[p.id];
+                    return (
+                      <td
+                        key={p.id}
+                        className={`mult mult-${String(m).replace('.', '_')}`}
+                        title={`${p.name} recebe ×${m} de ${typeNames[row.type]}`}
+                      >
+                        {multiplierLabel(m)}
+                      </td>
+                    );
+                  })}
+                  <td className={row.weak.length >= 2 ? 'count-bad' : ''}>{row.weak.length}</td>
+                  <td className={row.resist.length + row.immune.length ? 'count-good' : ''}>
+                    {row.resist.length + row.immune.length}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
 
-function TypeList({ types, empty }) {
-  if (!types.length) return <p className="team-ok">{empty}</p>;
+function TeamIndicator({ icon: Icon, title, types, empty, warn, onClick }) {
   return (
-    <div className="type-row wrap">
-      {types.map((t) => (
-        <TypeBadge key={t} type={t} />
-      ))}
-    </div>
+    <button type="button" className={warn ? 'warn' : 'ok'} onClick={onClick}>
+      <span className="team-indicator-heading">
+        <Icon size={17} aria-hidden="true" />
+        <strong>{title}</strong>
+        <ArrowRight size={14} aria-hidden="true" />
+      </span>
+      <small>{types.length ? types.map((type) => typeNames[type]).join(', ') : empty}</small>
+    </button>
   );
 }
 
@@ -248,7 +314,10 @@ function TrainerMatchups({ members, attackTypes, onPokemon, trainerId, setTraine
           </button>
         ))}
       </div>
-      <div className="readiness">
+      <div className="readiness team-trainer-readiness">
+        {classicTrainerPortraits[trainer.id] && (
+          <img src={characterPortraitPath(classicTrainerPortraits[trainer.id])} alt="" />
+        )}
         <div>
           <strong>{readiness}%</strong>
           <span>
@@ -260,7 +329,11 @@ function TrainerMatchups({ members, attackTypes, onPokemon, trainerId, setTraine
           <i style={{ width: `${readiness}%` }} />
         </span>
       </div>
-      {simulation && <a className="secondary-button encounter-simulation" href={simulation}>Simular contra {trainer.name}</a>}
+      {simulation && (
+        <a className="secondary-button encounter-simulation" href={simulation}>
+          Simular contra {trainer.name}
+        </a>
+      )}
       <div className="matchup-cards">
         {matchups.map(({ enemy, best, risky }, i) => (
           <article key={`${enemy.id}-${i}`} className="matchup-card">
@@ -354,6 +427,9 @@ export default function TeamBuilderPage({ team, setTeam, caught, favorites, onPo
   const [trainerId, setTrainerId] = useState(trainers[0].id);
   const [coverageMode, setCoverageMode] = useState('stab');
   const [openBuild, setOpenBuild] = useState(null);
+  const [replacementId, setReplacementId] = useState(null);
+  const pickerInput = useRef(null);
+  const analysisPanel = useRef(null);
   const members = useMemberData(team);
   const attackTypes =
     coverageMode === 'moves'
@@ -380,17 +456,46 @@ export default function TeamBuilderPage({ team, setTeam, caught, favorites, onPo
     setTeam([...team, id]);
     flash?.(`${byId[id].name} entrou na equipe!`);
   };
-  const remove = (id) => setTeam(team.filter((x) => x !== id));
+  const remove = (id) => {
+    setTeam(team.filter((member) => member !== id));
+    if (id === replacementId) setReplacementId(null);
+    if (team.length === 1) setTab('assembly');
+  };
   const shown = openBuild && team.includes(openBuild) ? openBuild : members[0]?.p.id;
-  const detailed = members.find((m) => m.p.id === shown);
+  const detailed = members.find((member) => member.p.id === shown);
+  const replacement = team.includes(replacementId) ? byId[replacementId] : null;
+
+  function openAnalysis(nextTab) {
+    setTab(nextTab);
+    requestAnimationFrame(() => {
+      analysisPanel.current?.querySelector('[role="tab"][aria-selected="true"]')?.focus();
+    });
+  }
+  function openPicker(id = null) {
+    setReplacementId(id);
+    setTab('assembly');
+    requestAnimationFrame(() => pickerInput.current?.focus());
+  }
+  function pick(id) {
+    if (!replacement) {
+      add(id);
+      pickerInput.current?.focus({ preventScroll: true });
+      return;
+    }
+    if (team.includes(id)) return;
+    setTeam(team.map((member) => (member === replacement.id ? id : member)));
+    setReplacementId(null);
+    setOpenBuild(id);
+    flash?.(`${byId[id].name} entrou no lugar de ${replacement.name}.`);
+    openAnalysis('builds');
+  }
 
   return (
     <section className="team-page">
       <div className="page-title">
         <div>
-          <div className="eyebrow">MONTE A SUA EQUIPE IDEAL</div>
-          <h1>Seis parceiros. Uma estratégia.</h1>
-          <p>Cubra fraquezas, amplie a cobertura e veja a melhor build de cada Pokémon.</p>
+          <h1>Montador de Equipe</h1>
+          <p>Escolha até seis Pokémon e confira a cobertura do time.</p>
         </div>
         <span className="reference-chip">
           <Users size={14} /> {team.length} / {MAX_TEAM} na equipe
@@ -402,10 +507,16 @@ export default function TeamBuilderPage({ team, setTeam, caught, favorites, onPo
           const member = members[i];
           if (!member)
             return (
-              <div className="team-slot empty" key={`empty-${i}`}>
-                <Plus size={20} />
-                <span>Espaço livre</span>
-              </div>
+              <button
+                type="button"
+                className="team-slot empty"
+                key={`empty-${i}`}
+                aria-label={`Adicionar Pokémon no espaço ${i + 1}`}
+                onClick={() => openPicker()}
+              >
+                <Plus size={20} aria-hidden="true" />
+                <span>Adicionar</span>
+              </button>
             );
           const { p, build } = member;
           return (
@@ -416,10 +527,13 @@ export default function TeamBuilderPage({ team, setTeam, caught, favorites, onPo
             >
               <button
                 className="team-slot-main"
-                onClick={() => setOpenBuild(p.id)}
+                onClick={() => {
+                  setOpenBuild(p.id);
+                  openAnalysis('builds');
+                }}
                 aria-label={`Ver build de ${p.name}`}
               >
-                <PokemonSprite id={p.id} />
+                <MemberArt id={p.id} />
                 <strong>{p.name}</strong>
                 <span className="type-row">
                   {p.types.map((t) => (
@@ -444,7 +558,10 @@ export default function TeamBuilderPage({ team, setTeam, caught, favorites, onPo
           <button
             className="text-button"
             onClick={() => {
-              if (window.confirm('Esvaziar a equipe atual?')) setTeam([]);
+              if (window.confirm('Esvaziar a equipe atual?')) {
+                setTeam([]);
+                openPicker();
+              }
             }}
           >
             <Trash2 size={14} /> Esvaziar equipe
@@ -452,240 +569,247 @@ export default function TeamBuilderPage({ team, setTeam, caught, favorites, onPo
         </div>
       )}
 
-      <div className="team-layout">
-        <div className="team-main">
-          {!members.length ? (
-            <div className="empty-state team-empty">
-              <Users size={40} />
-              <h3>Comece escolhendo seu primeiro parceiro.</h3>
-              <p>
-                Use a lista ao lado (ou o botão “Adicionar à equipe” na ficha de qualquer Pokémon).
-                A análise aparece assim que a equipe tiver alguém.
-              </p>
-            </div>
-          ) : (
-            <>
-              <div className="team-summary-cards">
-                <article className={analysis.sharedWeaknesses.length ? 'warn' : 'ok'}>
-                  <ShieldAlert size={18} />
-                  <div>
-                    <strong>Fraquezas compartilhadas</strong>
-                    <TypeList
-                      types={analysis.sharedWeaknesses.map((r) => r.type)}
-                      empty="Nenhuma fraqueza em comum. Ótimo equilíbrio!"
-                    />
-                  </div>
-                </article>
-                <article className={analysis.uncovered.length > 4 ? 'warn' : 'ok'}>
-                  <Swords size={18} />
-                  <div>
-                    <strong>
-                      Cobertura ofensiva {analysis.coverage}/{TYPES.length}
-                    </strong>
-                    <TypeList
-                      types={analysis.uncovered}
-                      empty="Sua equipe acerta todos os tipos com super efetivo!"
-                    />
-                    {analysis.uncovered.length > 0 && (
-                      <small>Tipos acima: ninguém acerta super efetivo.</small>
-                    )}
-                  </div>
-                </article>
-                <article className={analysis.unresisted.length > 4 ? 'warn' : 'ok'}>
-                  <ShieldCheck size={18} />
-                  <div>
-                    <strong>Sem ninguém que resista</strong>
-                    <TypeList
-                      types={analysis.unresisted}
-                      empty="Há quem resista a todos os tipos."
-                    />
-                  </div>
-                </article>
-              </div>
-              {analysis.repeatedTypes.length > 0 && (
-                <p className="team-hint">
-                  <Info size={14} /> Três ou mais membros de tipo{' '}
-                  {analysis.repeatedTypes.map((t) => typeNames[t]).join(', ')}: considere variar.
-                </p>
-              )}
-
-              <SectionTabs
-                label="Análise da equipe"
-                className="atlas-feature-tabs"
-                tabs={[
-                  { id: 'assembly', label: 'Montagem', image: 'sprites/25.png' },
-                  { id: 'defense', label: 'Defesa', image: 'art/9.png' },
-                  { id: 'offense', label: 'Ataque', image: 'art/6.png' },
-                  { id: 'trainers', label: 'Contra líderes', image: 'trainers/pue/versus/pue_v1_brock_10_luta.png' },
-                  { id: 'builds', label: 'Melhor build', image: 'art/3.png' },
-                ]}
-                value={tab}
-                onChange={setTab}
-                renderTab={({ label, image }) => <span><img src={BASE + image} alt="" /><strong>{label}</strong></span>}
-              >
-              {tab === 'assembly' && (
-                <p className="info-note">Escolha até seis parceiros no seletor. Abra Defesa ou Ataque para conferir a cobertura, ou Contra líderes para testar a equipe.</p>
-              )}
-              {(tab === 'offense' || tab === 'trainers') && (
-                <div className="coverage-mode" role="radiogroup" aria-label="Base da cobertura">
-                  <span>Calcular ataque por:</span>
-                  <label>
-                    <input
-                      type="radio"
-                      name="coverage"
-                      checked={coverageMode === 'stab'}
-                      onChange={() => setCoverageMode('stab')}
-                    />
-                    Tipos dos Pokémon (STAB)
-                  </label>
-                  <label>
-                    <input
-                      type="radio"
-                      name="coverage"
-                      checked={coverageMode === 'moves'}
-                      onChange={() => setCoverageMode('moves')}
-                    />
-                    Golpes sugeridos
-                  </label>
-                </div>
-              )}
-
-              {tab === 'defense' && <DefenseMatrix members={members} analysis={analysis} />}
-              {tab === 'offense' && (
-                <div className="offense-grid">
-                  {analysis.offense.map((row) => (
-                    <div
-                      key={row.type}
-                      className={`offense-cell ${row.hitters.length ? '' : 'uncovered'}`}
-                      style={{ '--type-color': typeColors[row.type] }}
-                    >
-                      <TypeBadge type={row.type} />
-                      <div className="mini-sprites">
-                        {row.hitters.map((id) => (
-                          <PokemonSprite
-                            key={id}
-                            id={id}
-                            alt={byId[id].name}
-                            title={byId[id].name}
-                          />
-                        ))}
-                        {!row.hitters.length && <small>Sem super efetivo</small>}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-              {tab === 'trainers' && (
-                <TrainerMatchups
-                  members={members}
-                  attackTypes={attackTypes}
-                  onPokemon={onPokemon}
-                  trainerId={trainerId}
-                  setTrainerId={setTrainerId}
-                />
-              )}
-              {tab === 'builds' && detailed && (
-                <div className="team-build-detail">
-                  <div className="build-member-switch" role="tablist" aria-label="Membro da equipe">
-                    {members.map(({ p }) => (
-                      <button
-                        key={p.id}
-                        role="tab"
-                        aria-selected={p.id === detailed.p.id}
-                        className={p.id === detailed.p.id ? 'active' : ''}
-                        onClick={() => setOpenBuild(p.id)}
-                      >
-                        <PokemonSprite id={p.id} />
-                        {p.name}
-                      </button>
-                    ))}
-                  </div>
-                  <BuildSummary
-                    p={detailed.p}
-                    build={detailed.build}
-                    moves={detailed.moves}
-                    alternateMoves={detailed.alternateMoves}
-                  >
-                    <EvSpots build={detailed.build} />
-                    <button className="text-button" onClick={() => onPokemon(detailed.p.id)}>
-                      Abrir ficha de {detailed.p.name} <ArrowUpRight size={14} />
-                    </button>
-                  </BuildSummary>
-                </div>
-              )}
-              {tab !== 'builds' && (
-                <div className="team-moves-overview">
-                  <h3>Golpes sugeridos da equipe</h3>
-                  <div className="team-moves-grid">
-                    {members.map(({ p, build, moves, alternateMoves }) => (
-                      <article key={p.id}>
-                        <header>
-                          <PokemonSprite id={p.id} />
-                          <span>
-                            <strong>{p.name}</strong>
-                            <small>
-                              {build.nature.name} · {build.role.label}
-                            </small>
-                          </span>
-                        </header>
-                        {moves.length || alternateMoves.length ? (
-                          <SuggestedMovesTabs primary={moves} alternate={alternateMoves} />
-                        ) : (
-                          <small className="muted">Sem sugestão automática de golpes.</small>
-                        )}
-                      </article>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              </SectionTabs>
-
-              {suggestions.length > 0 && (
-                <section className="teammate-suggestions">
-                  <h3>
-                    <Lightbulb size={17} /> Sugestões para completar
-                    <small>
-                      {suggestionPool === finalForms
-                        ? 'entre as formas finais'
-                        : 'entre seus capturados'}
-                    </small>
-                  </h3>
-                  <div className="suggestion-grid">
-                    {suggestions.map(({ pokemon: p, fixes, adds }) => (
-                      <article key={p.id}>
-                        <PokemonSprite id={p.id} />
-                        <div>
-                          <strong>{p.name}</strong>
-                          {fixes.length > 0 && (
-                            <small>Resiste a: {fixes.map((t) => typeNames[t]).join(', ')}</small>
-                          )}
-                          {adds.length > 0 && (
-                            <small>Acerta: {adds.map((t) => typeNames[t]).join(', ')}</small>
-                          )}
-                        </div>
-                        <button
-                          className="secondary-button"
-                          onClick={() => add(p.id)}
-                          aria-label={`Adicionar ${p.name} sugerido à equipe`}
-                        >
-                          <Plus size={14} />
-                        </button>
-                      </article>
-                    ))}
-                  </div>
-                </section>
-              )}
-            </>
-          )}
-          <p className="source-note">
-            <Info size={14} />
-            Fórmulas de FR/LG e tabela de tipos estendida com Fada. Sugestões baseadas nos atributos
-            da Pokédex, com golpes de FR/LG para Kanto e da PokeAPI para as demais espécies. Não
-            garantem disponibilidade em Battle Advanced.
+      <div className="team-layout" ref={analysisPanel}>
+        {members.length > 0 && (
+          <div className="team-summary-cards" aria-label="Resumo da equipe">
+            <TeamIndicator
+              icon={ShieldAlert}
+              title="Fraquezas compartilhadas"
+              types={analysis.sharedWeaknesses.map(({ type }) => type)}
+              empty="Nenhuma em comum"
+              warn={analysis.sharedWeaknesses.length > 0}
+              onClick={() => openAnalysis('defense')}
+            />
+            <TeamIndicator
+              icon={Swords}
+              title={`Cobertura ofensiva ${analysis.coverage}/${TYPES.length}`}
+              types={analysis.uncovered}
+              empty="Cobre todos os tipos"
+              warn={analysis.uncovered.length > 4}
+              onClick={() => openAnalysis('offense')}
+            />
+            <TeamIndicator
+              icon={ShieldCheck}
+              title="Tipos sem resistência"
+              types={analysis.unresisted}
+              empty="Todos os tipos têm resposta"
+              warn={analysis.unresisted.length > 4}
+              onClick={() => openAnalysis('defense')}
+            />
+          </div>
+        )}
+        {analysis.repeatedTypes.length > 0 && (
+          <p className="team-hint">
+            <Info size={14} /> Três ou mais membros de tipo{' '}
+            {analysis.repeatedTypes.map((type) => typeNames[type]).join(', ')}.
           </p>
-        </div>
-        <Picker team={team} onAdd={add} caught={caught} favorites={favorites} />
+        )}
+        <SectionTabs
+          label="Análise da equipe"
+          className="atlas-feature-tabs"
+          tabs={teamTabs}
+          value={tab}
+          onChange={setTab}
+          keepMounted
+          renderTab={({ label, image }) => (
+            <span>
+              <img src={BASE + image} alt="" />
+              <strong>{label}</strong>
+            </span>
+          )}
+          renderPanel={(panel) => {
+            if (panel === 'assembly') {
+              return (
+                <>
+                  <Picker
+                    team={team}
+                    onAdd={pick}
+                    caught={caught}
+                    favorites={favorites}
+                    inputRef={pickerInput}
+                    replacement={replacement}
+                    onCancel={() => openPicker()}
+                  />
+                  {!replacement && suggestions.length > 0 && (
+                    <section className="teammate-suggestions">
+                      <h3>
+                        <Lightbulb size={17} /> Sugestões para completar
+                        <small>
+                          {suggestionPool === finalForms
+                            ? 'Entre as formas finais'
+                            : 'Entre seus capturados'}
+                        </small>
+                      </h3>
+                      <div className="suggestion-grid">
+                        {suggestions.map(({ pokemon: p, fixes, walls, adds }) => (
+                          <article key={p.id}>
+                            <PokemonSprite id={p.id} />
+                            <div>
+                              <strong>{p.name}</strong>
+                              {fixes.map((type) => {
+                                const count = analysis.defense.find((row) => row.type === type).weak
+                                  .length;
+                                return (
+                                  <small key={type}>
+                                    Resiste a {typeNames[type]}, fraqueza de {count} membros.
+                                  </small>
+                                );
+                              })}
+                              {walls.length > 0 && (
+                                <small>
+                                  Adiciona resistência a{' '}
+                                  {walls.map((type) => typeNames[type]).join(', ')}.
+                                </small>
+                              )}
+                              {adds.length > 0 && (
+                                <small>
+                                  Amplia a cobertura contra{' '}
+                                  {adds.map((type) => typeNames[type]).join(', ')}.
+                                </small>
+                              )}
+                            </div>
+                            <button
+                              type="button"
+                              className="secondary-button"
+                              onClick={() => add(p.id)}
+                              aria-label={`Adicionar ${p.name} sugerido à equipe`}
+                            >
+                              <Plus size={14} aria-hidden="true" />
+                            </button>
+                          </article>
+                        ))}
+                      </div>
+                    </section>
+                  )}
+                </>
+              );
+            }
+            if (panel !== tab) return null;
+            if (!members.length)
+              return (
+                <div className="empty-state team-empty">
+                  <h3>Adicione um Pokémon para analisar a equipe.</h3>
+                  <button type="button" className="secondary-button" onClick={() => openPicker()}>
+                    Escolher Pokémon
+                  </button>
+                </div>
+              );
+            return (
+              <>
+                {(tab === 'offense' || tab === 'trainers') && (
+                  <div className="coverage-mode" role="radiogroup" aria-label="Base da cobertura">
+                    <span>Calcular ataque por:</span>
+                    <label>
+                      <input
+                        type="radio"
+                        name="coverage"
+                        checked={coverageMode === 'stab'}
+                        onChange={() => setCoverageMode('stab')}
+                      />
+                      Tipos dos Pokémon (STAB)
+                    </label>
+                    <label>
+                      <input
+                        type="radio"
+                        name="coverage"
+                        checked={coverageMode === 'moves'}
+                        onChange={() => setCoverageMode('moves')}
+                      />
+                      Golpes sugeridos
+                    </label>
+                  </div>
+                )}
+
+                {tab === 'defense' && <DefenseMatrix members={members} analysis={analysis} />}
+                {tab === 'offense' && (
+                  <div className="offense-grid">
+                    {analysis.offense.map((row) => (
+                      <div
+                        key={row.type}
+                        className={`offense-cell ${row.hitters.length ? '' : 'uncovered'}`}
+                        style={{ '--type-color': typeColors[row.type] }}
+                      >
+                        <TypeBadge type={row.type} />
+                        <div className="mini-sprites">
+                          {row.hitters.map((id) => (
+                            <PokemonSprite
+                              key={id}
+                              id={id}
+                              alt={byId[id].name}
+                              title={byId[id].name}
+                            />
+                          ))}
+                          {!row.hitters.length && <small>Sem super efetivo</small>}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {tab === 'trainers' && (
+                  <TrainerMatchups
+                    members={members}
+                    attackTypes={attackTypes}
+                    onPokemon={onPokemon}
+                    trainerId={trainerId}
+                    setTrainerId={setTrainerId}
+                  />
+                )}
+                {tab === 'builds' && detailed && (
+                  <div className="team-build-detail">
+                    <div
+                      className="build-member-switch"
+                      role="tablist"
+                      aria-label="Membro da equipe"
+                    >
+                      {members.map(({ p }) => (
+                        <button
+                          key={p.id}
+                          role="tab"
+                          aria-selected={p.id === detailed.p.id}
+                          className={p.id === detailed.p.id ? 'active' : ''}
+                          onClick={() => setOpenBuild(p.id)}
+                        >
+                          <PokemonSprite id={p.id} />
+                          {p.name}
+                        </button>
+                      ))}
+                    </div>
+                    <BuildSummary
+                      p={detailed.p}
+                      build={detailed.build}
+                      moves={detailed.moves}
+                      alternateMoves={detailed.alternateMoves}
+                    >
+                      <EvSpots build={detailed.build} />
+                      <div className="team-build-actions">
+                        <button
+                          type="button"
+                          className="secondary-button"
+                          onClick={() => openPicker(detailed.p.id)}
+                        >
+                          <ArrowLeftRight size={15} aria-hidden="true" /> Trocar {detailed.p.name}
+                        </button>
+                        <button
+                          type="button"
+                          className="text-button"
+                          onClick={() => onPokemon(detailed.p.id)}
+                        >
+                          Abrir ficha de {detailed.p.name} <ArrowUpRight size={14} />
+                        </button>
+                      </div>
+                    </BuildSummary>
+                  </div>
+                )}
+              </>
+            );
+          }}
+        />
+        <p className="source-note">
+          <Info size={14} />
+          Fórmulas de FR/LG e tabela de tipos estendida com Fada. Sugestões baseadas nos atributos
+          da Pokédex, com golpes de FR/LG para Kanto e da PokeAPI para as demais espécies. Não
+          garantem disponibilidade em Battle Advanced.
+        </p>
       </div>
     </section>
   );
