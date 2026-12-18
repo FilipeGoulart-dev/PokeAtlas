@@ -10,7 +10,7 @@ test('sidebar opens move catalogue with English names, Portuguese data and share
   await page.goto('/');
   await page.getByRole('button', { name: 'Golpes', exact: true }).click();
   await expect(page).toHaveURL(/#moves$/);
-  await expect(page.locator('.catalogue-results')).toContainText('155 golpes encontrados');
+  await expect(page.locator('.catalogue-results')).toContainText('608 golpes encontrados');
   await expect(page.locator('.move-card')).toHaveCount(24);
   await page.getByRole('button', { name: 'Mostrar mais golpes', exact: true }).click();
   await expect(page.locator('.move-card')).toHaveCount(48);
@@ -20,7 +20,7 @@ test('sidebar opens move catalogue with English names, Portuguese data and share
   await expect(page.locator('.move-card .reference-portuguese-name')).toHaveText('Trovão');
   await expect(page.locator('.move-card .type-badge')).toHaveClass(/type-electric/);
   await expect(page.locator('.move-card .type-badge')).toHaveText('Elétrico');
-  await expect(page.locator('.move-attributes')).toContainText('TM24');
+  await expect(page.locator('.move-tm-value')).toHaveText('TM24');
   await page.getByLabel('Buscar golpes').fill('trovão');
   await expect(page.locator('.move-card h2').filter({ hasText: /^Thunder$/ })).toHaveCount(1);
   await expect(page.locator('.move-card h2').filter({ hasText: /^Thunderbolt$/ })).toHaveCount(1);
@@ -33,22 +33,32 @@ test('sidebar opens move catalogue with English names, Portuguese data and share
   await expect(page.locator('.move-card .move-tm-value').first()).toContainText('TM');
 });
 
-test('later-generation moves are removed and original move descriptions are retained', async ({
+test('ficha de golpe mostra os atributos e abre quem aprende no PUE em tela móvel', async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#moves');
-  await page.getByLabel('Buscar golpes').fill('Curse');
-  await expect(page.locator('.catalogue-empty')).toBeVisible();
-  await page.getByLabel('Tipo do golpe').selectOption('all');
-  await page.getByLabel('Buscar golpes').fill('Agility');
-  await expect(page.locator('.move-card h2')).toHaveText('Agility');
-  await expect(page.locator('.move-attributes dd').nth(1)).toHaveText('—');
-  await page.getByLabel('Buscar golpes').fill('Growth');
-  await expect(page.locator('.reference-description')).toHaveText(
-    'Descrição não informada no guia.',
-  );
-  await page.reload();
-  await expect(page.locator('.moves-page')).toBeVisible();
+  await expect(page.getByLabel('Tipo do golpe')).toHaveCount(1);
+  await page.getByLabel('Buscar golpes').fill('TM24');
+  const card = page.locator('.move-card').filter({
+    has: page.getByRole('heading', { name: 'Thunderbolt', exact: true }),
+  });
+  const highlights = card.locator('.move-attributes');
+  await expect(highlights).toContainText('Poder');
+  await expect(highlights).toContainText('Fôlego');
+  await expect(highlights).toContainText('Recarga');
+  await card.getByText('Detalhes do golpe', { exact: true }).click();
+  await expect(card.getByText('Precisão', { exact: true })).toBeVisible();
+  await card.getByText('Quem aprende', { exact: true }).click();
+  await card.getByRole('searchbox', { name: 'Buscar Pokémon que aprende Thunderbolt' }).fill('#25');
+  const learner = card.getByRole('button', { name: /Pikachu/ });
+  await expect(learner).toContainText('TM24');
+  await expect(learner).toContainText('PUE 1.0.0');
+  await learner.click();
+  await expect(page.getByRole('dialog', { name: 'Detalhes de Pikachu' })).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+  ).toBeTruthy();
 });
 
 test('items use English headings, Portuguese subtitles, local artwork, price and acquisition', async ({

@@ -171,53 +171,158 @@
   margin: 15px 0 20px;
   overflow-wrap: anywhere;
 }
+.move-filter-panel {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.move-filter-panel .catalogue-filters {
+  margin-top: 0;
+}
+
+.move-filter-panel .catalogue-category-tabs button {
+  flex: 0 1 auto;
+  min-height: 38px;
+  font-size: 12px;
+  padding: 7px 9px;
+}
+
+.move-filter-panel .catalogue-filters select {
+  font-size: 12px;
+}
+
 .move-card {
+  padding: 0;
+  overflow: hidden;
   border-top: 3px solid var(--move-color);
 }
+
+.move-card-heading {
+  padding: 14px 16px 12px;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--move-color) 15%, var(--panel)),
+    var(--panel)
+  );
+}
+
 .move-card-type {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 19px;
+  margin-bottom: 9px;
 }
+
 .move-category {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   color: var(--catalogue-muted);
-  font-size: 10px;
+  font-size: 12px;
 }
-.move-card-type .type-badge {
-  font-size: 9px;
-  padding: 5px 8px;
+
+.move-card .reference-portuguese-name,
+.move-card .reference-description {
+  font-size: 12px;
 }
+
+.move-card .reference-description {
+  margin: 0 16px 12px;
+  line-height: 1.55;
+}
+
 .move-attributes {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: auto 0 0;
-  padding: 15px 0 0;
-  border-top: 1px solid var(--line);
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: auto 16px 10px;
 }
+
 .move-attributes > div {
-  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--catalogue-soft);
 }
-.move-attributes dt {
+
+.move-attributes dt,
+.move-technical dt {
   color: var(--catalogue-muted);
-  font-size: 9px;
+  font-size: 11px;
 }
+
 .move-attributes dd {
+  margin: 3px 0 0;
   font-family: 'Outfit', sans-serif;
   font-size: 17px;
-  font-weight: 500;
-  margin: 5px 0 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
-.move-attributes .move-tm-value {
+
+.move-tm-value {
+  align-self: flex-start;
+  margin: 0 16px 10px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
   color: var(--catalogue-accent);
-  font-size: 14px;
-  padding-top: 2px;
+  font-size: 11px;
+  font-weight: 650;
 }
+
+.move-card :is(.move-technical, .move-learners) {
+  margin: 0;
+  padding: 0 16px;
+  border-top: 1px solid var(--line);
+}
+
+.move-card :is(.move-technical, .move-learners) > summary {
+  padding: 12px 0;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.move-technical dl {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.move-technical dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.move-technical dd {
+  margin: 0;
+  font-size: 12px;
+  text-align: right;
+}
+
+.move-card .move-learners[open] {
+  padding-bottom: 12px;
+}
+
+.move-card .move-learners .catalogue-source-switch {
+  margin-top: 0;
+}
+
+.move-card .move-learners .search-box {
+  max-width: none;
+}
+
+.move-card .move-learners li button {
+  min-height: 44px;
+}
+
 .item-card-top {
   position: relative;
   min-height: 106px;
@@ -466,8 +571,6 @@
 .catalogue-source-switch{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .catalogue-source-switch button{border:1px solid var(--line);border-radius:7px;padding:9px 12px;background:var(--panel);color:var(--catalogue-muted);font-size:10px}
 .catalogue-source-switch button.active{color:var(--catalogue-accent);background:var(--soft-orange);border-color:var(--catalogue-accent)}
-.move-game-mechanics{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;color:var(--catalogue-muted);font-size:9px}
-.move-game-mechanics span{padding:3px 6px;border:1px solid var(--line);border-radius:999px}
 .enemy-roster{margin-top:16px}.enemy-roster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .enemy-roster-card{min-width:0;padding:17px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
 .enemy-roster-heading{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
@@ -481,12 +584,6 @@
 .enemy-moves{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.enemy-moves span{padding:3px 6px;border:1px solid var(--line);border-radius:999px;color:var(--catalogue-muted);font-size:8px}
 @media(max-width:760px){.enemy-roster-grid{grid-template-columns:1fr}}
 
-.move-type-group{margin-top:20px}.move-type-group>h3{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:14px;font-weight:600;color:var(--catalogue-accent)}
-.move-type-group>h3>span{margin-left:auto;color:var(--catalogue-muted);font-size:10px;font-weight:400}
-.moves-page .catalogue-category-tabs[aria-label="Filtrar tipo elemental"]{gap:7px}
-.moves-page .catalogue-category-tabs[aria-label="Filtrar tipo elemental"] button{padding:6px 9px}
-.moves-page .catalogue-category-tabs[aria-label="Filtrar tipo elemental"] button .type-badge{font-size:8px}
-.moves-page .catalogue-category-tabs[aria-label="Filtrar tipo elemental"] button small{font-size:9px;color:var(--catalogue-muted)}
 .battle-section {
   margin-block: 24px;
 }

@@ -42,6 +42,7 @@ import {
 } from './trainerProfile.js';
 import { useSaved } from './hooks/useSaved.js';
 import { sanitizeCaptureTargets, saveCaptureTarget } from './captureRoute.js';
+import { recordJourneyEvent, sanitizeJourneyEvents } from './journeyDiary.js';
 import { sanitizeTeam, MAX_TEAM } from './teamBuilder.js';
 import Pokeball from './components/Pokeball.jsx';
 import Modal from './components/Modal.jsx';
@@ -161,6 +162,7 @@ function App() {
     [team, setSavedTeam] = useSaved('pokeatlas-team', [], sanitizeTeam),
     [quizBest, setQuizBest] = useSaved('pokeatlas-quiz-best', 0),
     [nuzlocke, setNuzlocke] = useSaved('pokeatlas-nuzlocke', { startedAt: null, encounters: {} });
+  const [journeyEvents, setJourneyEvents] = useSaved('pokeatlas-journey-diary', [], sanitizeJourneyEvents);
   const [captureTargets, setCaptureTargets] = useSaved('pokeatlas-capture-targets', [], sanitizeCaptureTargets);
   const closePokemonDetail = useCallback(() => {
     setSelected(null);
@@ -227,7 +229,20 @@ function App() {
   }, [toast]);
   const toggleFavorite = (id) =>
     setFavorites((old) => (old.includes(id) ? old.filter((x) => x !== id) : [...old, id]));
+  const addJourneyEvent = (kind, subject, hatchId) => {
+    const at = new Date().toISOString();
+    setJourneyEvents((old) => recordJourneyEvent(old, kind, subject, at, hatchId));
+  };
+  const recordHatch = (id) => {
+    addJourneyEvent('hatch', id, 'hatch:' + crypto.randomUUID());
+    flash('Eclosão registrada no diário.');
+  };
+  const toggleChapter = (id) => {
+    if (!progress.includes(id)) addJourneyEvent('badge', id);
+    setProgress((old) => old.includes(id) ? old.filter((x) => x !== id) : [...old, id]);
+  };
   const toggleCaught = (id) => {
+    if (!caught.includes(id)) addJourneyEvent('capture', id);
     setCaught((old) => (old.includes(id) ? old.filter((x) => x !== id) : [...old, id]));
     flash(
       caught.includes(id)
@@ -271,7 +286,6 @@ function App() {
         ['items', 'Itens', Backpack],
         ['breeding', 'PokeCriação', Egg],
         ['shiny', 'Caça Shiny', Heart],
-        ['feebas', 'Pontos de Feebas', Map],
       ],
     ],
     [
@@ -517,7 +531,8 @@ function App() {
           <Suspense fallback={<PageLoading />}>
             {page === 'moves' && <MovesPage onPokemon={setSelected} />}
             {page === 'items' && <ItemsPage />}
-            {page === 'breeding' && <BreedingSimulatorPage key={route} initialPokemon={Number(route.split('/')[2])} onPokemon={setSelected} />}
+            {page === 'breeding' && <BreedingSimulatorPage key={route} initialPokemon={Number(route.split('/')[2])} onPokemon={setSelected}
+              onRecordHatch={(id) => { recordHatch(id); navigate('trainer/diario'); }} />}
             {page === 'roteiro' && <CaptureRoutePage targets={captureTargets} caught={caught}
               onAdd={addCaptureTarget} onRemove={removeCaptureTarget} onPokemon={openLocations}
               onToggleCaught={toggleCaught} onPokedex={() => navigate('pokedex')} />}
@@ -540,7 +555,7 @@ function App() {
             {page === 'guide' && (
               <GuidePage
                 progress={progress}
-                setProgress={setProgress}
+                onToggleChapter={toggleChapter}
                 chapter={chapter}
                 setChapter={setChapter}
                 onPokemon={setSelected}
@@ -578,6 +593,12 @@ function App() {
             )}
             {page === 'trainer' && (
               <TrainerPage
+                key={route}
+                initialTab={route === 'trainer/diario' ? 'diary' : 'achievements'}
+                journeyEvents={journeyEvents}
+                onHatch={recordHatch}
+                onRemoveHatch={(id) => setJourneyEvents((old) => old.filter((entry) => entry.kind !== 'hatch' || entry.id !== id))}
+                onGuide={(id) => { setChapter(id); navigate('guide'); }}
                 profile={profile}
                 caught={caught}
                 favorites={favorites}
@@ -695,6 +716,7 @@ function App() {
             setCaught([]);
             setFavorites([]);
             setProgress([]);
+            setJourneyEvents((old) => old.filter(({ kind }) => kind === 'hatch'));
             flash('Seu progresso foi reiniciado. Uma nova aventura começa!');
           }}
           flash={flash}

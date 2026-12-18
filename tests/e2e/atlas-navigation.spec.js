@@ -58,7 +58,17 @@ test('caça e diário guardam progresso ao reabrir a página', async ({ page }) 
       .getByRole('complementary', { name: 'Detalhes do destino' })
       .getByRole('heading', { name: 'Power Plant' }),
   ).toBeVisible();
+  await expect(page.getByRole('link', { name: /Pontos de Feebas/ })).toHaveCount(0);
+
+  await page.goto('/#pokedex');
+  await expect(page.getByRole('group', { name: 'REFERÊNCIA' })).toBeAttached();
+  await expect(page.getByRole('link', { name: /Pontos de Feebas/ })).toHaveCount(0);
+  await page.getByRole('textbox', { name: 'Buscar Pokémon' }).fill('Feebas');
+  await page.getByRole('button', { name: 'Ver detalhes de Feebas' }).click();
+  await page.getByRole('tab', { name: 'Onde encontrar' }).click();
+  await expect(page.getByRole('heading', { name: 'Jogos oficiais' })).toBeVisible();
   await page.getByRole('link', { name: 'Abrir diário dos Pontos de Feebas' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.getByRole('button', { name: 'Marcar como testado e avançar' }).click();
   await page.reload();
   await expect(page.locator('.feebas-point-log')).toContainText('Ponto 001');

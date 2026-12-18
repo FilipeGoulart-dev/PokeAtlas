@@ -319,9 +319,6 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
           Só o que falta capturar
         </label>
       </div>
-      <div className="chapter-related map-extra-links">
-        <a className="text-button" href="#feebas">Abrir diário dos Pontos de Feebas <ArrowUpRight size={14} /></a>
-      </div>
       <div className="map-workspace">
         <div className="map-main">
           <div className="map-toolbar">

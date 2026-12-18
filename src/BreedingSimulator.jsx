@@ -178,10 +178,12 @@ function StatChances({ stat }) {
   );
 }
 
-export function BreedingSimulatorPage({ onPokemon, initialPokemon }) {
+export function BreedingSimulatorPage({ onPokemon, initialPokemon, onRecordHatch }) {
   const [tab, setTab] = useState('simulator');
   const pageRef = useRef(null);
-  const [selected, setSelected] = useState(() => daycareSpecies[initialPokemon] && pokemonById[initialPokemon] ? initialPokemon : 6);
+  const [selected, setSelected] = useState(() =>
+    daycareSpecies[initialPokemon] && pokemonById[initialPokemon] ? initialPokemon : 6,
+  );
   const [ivs, setIvs] = useState(defaultIVs);
   const [level, setLevel] = useState(1);
   const [query, setQuery] = useState('');
@@ -331,6 +333,15 @@ export function BreedingSimulatorPage({ onPokemon, initialPokemon }) {
                 O catálogo inclui espécies com cadastro nos arquivos do jogo. A disponibilidade de
                 cada uma varia conforme a versão e o progresso.
               </p>
+              {egg.id && onRecordHatch && (
+                <button
+                  type="button"
+                  className="daycare-action"
+                  onClick={() => onRecordHatch(egg.id)}
+                >
+                  <Egg size={16} /> Registrar eclosão no diário
+                </button>
+              )}
               <DaycareRule result={result} />
               <button
                 type="button"

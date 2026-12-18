@@ -188,6 +188,7 @@ test('a busca reversa do guia encontra aprendizes de todas as gerações', async
     .locator('.move-card')
     .filter({ has: page.getByRole('heading', { name: 'Toxic', exact: true }) });
   await card.locator('.move-learners summary').click();
+  await card.getByRole('button', { name: 'Jogos oficiais' }).click();
   await card.getByLabel('Buscar Pokémon que aprende Toxic').fill('#1025');
   const match = card.locator('.move-learners li');
   await expect(match).toHaveCount(1);

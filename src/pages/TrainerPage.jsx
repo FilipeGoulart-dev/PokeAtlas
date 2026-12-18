@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import { pokemon, pokemonById as byId, validPokemonIds, dexCount } from '../pokedex.js';
 import PokemonOptions from '../components/PokemonOptions.jsx';
+import SectionTabs from '../components/SectionTabs.jsx';
+import JourneyDiary from '../components/JourneyDiary.jsx';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import { chapters } from '../data/guide';
 import { typeNames, typeColors, pad } from '../lib';
@@ -290,8 +292,13 @@ export default function TrainerPage({
   setNuzlocke,
   onPokemon,
   onOpenSettings,
+  initialTab = 'achievements',
+  journeyEvents,
+  onHatch,
+  onRemoveHatch,
+  onGuide,
 }) {
-  const [tab, setTab] = useState('achievements');
+  const [tab, setTab] = useState(initialTab);
   const completedAreas = useMemo(() => {
     const missing = missingByGroup(region.groups, caught);
     return region.groups.filter((g) => g.pokemonIds.length && missing[g.id] === 0).length;
@@ -325,28 +332,34 @@ export default function TrainerPage({
           <Download size={15} /> Backup do progresso
         </button>
       </div>
-      <div className="team-tabs" role="tablist" aria-label="Seções do treinador">
-        {[
-          ['achievements', 'Conquistas', Award],
-          ['stats', 'Estatísticas', BarChart3],
-          ['nuzlocke', 'Nuzlocke', Skull],
-        ].map(([id, label, Icon]) => (
-          <button
-            key={id}
-            role="tab"
-            aria-selected={tab === id}
-            className={tab === id ? 'active' : ''}
-            onClick={() => setTab(id)}
-          >
-            <Icon size={15} /> {label}
-          </button>
-        ))}
-      </div>
-      {tab === 'achievements' && <Achievements achievements={achievements} />}
-      {tab === 'stats' && <Stats caught={caught} completedAreas={completedAreas} />}
-      {tab === 'nuzlocke' && (
-        <Nuzlocke nuzlocke={nuzlocke} setNuzlocke={setNuzlocke} onPokemon={onPokemon} />
-      )}
+      <SectionTabs
+        label="Seções do treinador"
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { id: 'achievements', label: 'Conquistas', icon: Award },
+          { id: 'diary', label: 'Diário da jornada', icon: Footprints },
+          { id: 'stats', label: 'Estatísticas', icon: BarChart3 },
+          { id: 'nuzlocke', label: 'Nuzlocke', icon: Skull },
+        ]}
+      >
+        {tab === 'diary' && (
+          <JourneyDiary
+            events={journeyEvents}
+            caught={caught}
+            progress={progress}
+            onPokemon={onPokemon}
+            onGuide={onGuide}
+            onHatch={onHatch}
+            onRemoveHatch={onRemoveHatch}
+          />
+        )}
+        {tab === 'achievements' && <Achievements achievements={achievements} />}
+        {tab === 'stats' && <Stats caught={caught} completedAreas={completedAreas} />}
+        {tab === 'nuzlocke' && (
+          <Nuzlocke nuzlocke={nuzlocke} setNuzlocke={setNuzlocke} onPokemon={onPokemon} />
+        )}
+      </SectionTabs>
     </section>
   );
 }
