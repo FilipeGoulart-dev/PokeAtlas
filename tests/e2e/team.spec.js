@@ -102,6 +102,51 @@ test('monta a equipe pela ficha e pelo seletor, com análise e melhor build', as
   await expect(page.locator('.team-slot:not(.empty)')).toHaveCount(2);
 });
 
+test('cards abrem o seletor ou a build e trocam um membro sem alterar os outros', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('pokeatlas-team'))
+      localStorage.setItem('pokeatlas-team', '[6,9,3,25,94]');
+    localStorage.setItem('pokeatlas-favorites', '[149]');
+  });
+  await page.goto('/#team');
+  const picker = page.getByRole('region', { name: 'Escolher Pokémon para a equipe' });
+  const search = picker.getByLabel('Buscar Pokémon para a equipe');
+  await page.getByRole('button', { name: 'Adicionar Pokémon no espaço 6' }).click();
+  await expect(search).toBeFocused();
+  await picker.getByLabel('Origem dos Pokémon').selectOption('favorites');
+  await expect(picker.locator('.team-picker-grid button')).toHaveCount(1);
+  await picker.getByRole('button', { name: 'Adicionar Dragonite à equipe' }).click();
+
+  await page.getByRole('button', { name: /Cobertura ofensiva/ }).click();
+  await expect(page.getByRole('tabpanel', { name: 'Ataque' })).toBeVisible();
+  await page.getByRole('button', { name: /Fraquezas compartilhadas/ }).click();
+  await expect(page.getByRole('tabpanel', { name: 'Defesa' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Ver build de Pikachu' }).click();
+  const build = page.getByRole('tabpanel', { name: 'Melhor build' });
+  await expect(build.getByRole('tab', { name: 'Pikachu' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await build.getByRole('button', { name: 'Trocar Pikachu' }).click();
+  await expect(search).toBeFocused();
+  await picker.getByLabel('Origem dos Pokémon').selectOption('all');
+  await search.fill('#143');
+  await picker.getByRole('button', { name: 'Trocar Pikachu por Snorlax' }).click();
+  await expect(build.getByRole('tab', { name: 'Snorlax' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await page.reload();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('pokeatlas-team')))).toEqual([
+    6, 9, 3, 143, 94, 149,
+  ]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
 test('ferramentas: calculadora de tipos e estimativa de dano', async ({ page }) => {
   await page.goto('/#tools');
   await expect(page.locator('.type-result')).toContainText('×4');
@@ -109,9 +154,13 @@ test('ferramentas: calculadora de tipos e estimativa de dano', async ({ page }) 
   await expect(page.locator('.type-result')).toContainText('×0');
   const tabs = page.getByRole('tablist', { name: 'Ferramentas' });
   await expect(tabs.getByRole('tab')).toHaveCount(3);
-  await expect.poll(() => tabs.locator('img').evaluateAll((images) =>
-    images.filter((image) => image.naturalWidth > 0).length,
-  )).toBe(5);
+  await expect
+    .poll(() =>
+      tabs
+        .locator('img')
+        .evaluateAll((images) => images.filter((image) => image.naturalWidth > 0).length),
+    )
+    .toBe(5);
   await tabs.getByRole('tab', { name: 'Calculadora de tipos' }).press('ArrowRight');
   await expect(page.getByRole('tabpanel', { name: /Comparar/ })).toBeVisible();
   await expect(page.locator('.compare-table')).toContainText('129');
@@ -282,11 +331,12 @@ for (const theme of ['light', 'dark']) {
       '.team-slot-role',
       '.team-summary-cards strong',
       '.team-summary-cards small',
-      '.team-tabs button',
-      '.type-matrix tbody th',
+      '.team-page .atlas-feature-tabs button',
       '.team-picker-grid strong',
       '.team-picker-grid small',
     ]);
+    await page.getByRole('tab', { name: 'Defesa' }).click();
+    await expectReadable(page, ['.type-matrix tbody th', '.team-matrix-name']);
     await page.getByRole('tab', { name: 'Melhor build' }).click();
     await expectReadable(page, [
       '.build-headline > span',

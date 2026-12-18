@@ -42,7 +42,9 @@ test('da ficha de Pecharunt à equipe, ao registro de capturas e aos favoritos',
   }
   await page.reload();
   await expect(page.locator('.team-slot:not(.empty)')).toHaveCount(4);
+  await page.getByRole('tab', { name: 'Defesa' }).click();
   await expect(page.locator('.type-matrix tbody tr')).toHaveCount(18);
+  await page.getByRole('tab', { name: 'Montagem' }).click();
   await page.getByRole('button', { name: 'Remover Pecharunt da equipe' }).click();
   for (const source of ['favorites', 'caught']) {
     await page.getByLabel('Origem dos Pokémon').selectOption(source);
