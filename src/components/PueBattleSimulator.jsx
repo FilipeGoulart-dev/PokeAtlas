@@ -4,6 +4,8 @@ import { pokemonById } from '../pokedex.js';
 import PokemonOptions from './PokemonOptions.jsx';
 import PokemonSprite from './PokemonSprite.jsx';
 import TypeBadge from '../TypeBadge.jsx';
+import SavedBattleScenarios from './SavedBattleScenarios.jsx';
+import { aimModes, fields, flags, statuses } from '../savedBattleScenarios.js';
 import { typeColors, typeNames } from '../lib';
 import { effectivenessLabel } from '../battleTools.js';
 import {
@@ -29,40 +31,6 @@ const statLabels = {
   spe: 'Velocidade',
 };
 const nationalKeys = ['HP', 'Attack', 'Defense', 'Sp. Attack', 'Sp. Defense', 'Speed'];
-const statuses = {
-  '': 'Sem condição',
-  burn: 'Queimadura',
-  poison: 'Veneno',
-  paralysis: 'Paralisia',
-  sleep: 'Sono',
-  freeze: 'Congelamento',
-};
-const fields = {
-  '': 'Sem terreno especial',
-  tall_grass: 'Grama alta',
-  rock: 'Rochas',
-  frozen_lake: 'Lago congelado',
-  training_pit: 'Área de treino',
-  haunted_altar: 'Altar assombrado',
-  dragon_pond: 'Lago dos dragões',
-};
-const flags = {
-  reflect: 'Reflect',
-  lightScreen: 'Light Screen',
-  wet: 'Molhado',
-  muddy: 'Coberto de lama',
-  minimized: 'Minimize',
-  foresight: 'Identificado (Foresight)',
-  smoke: 'Dentro de Smokescreen (−2 de precisão)',
-  tailwind: 'Tailwind ativo',
-  grounded: 'Pousado por Smack Down ou Thousand Arrows',
-  attacking: 'Executando ou preparando um golpe (Sucker Punch)',
-};
-const aimModes = {
-  target: 'Mira no alvo',
-  manual: 'Mira manual',
-  'lock-on': 'Lock-On / Mind Reader ativo',
-};
 const initialSide = (id) => ({ id, level: 50, hpPercent: 100 });
 const titleCase = (text) => text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
 const multiplier = (value) => '×' + value.toLocaleString('pt-BR');
@@ -562,8 +530,19 @@ function MoveResources({ resources, blocked }) {
   );
 }
 
-function DamageBlock({ attacker, defender, moves, move, onMove, sun, rain, field, sandstorm }) {
-  const [critical, setCritical] = useState(false);
+function DamageBlock({
+  attacker,
+  defender,
+  moves,
+  move,
+  onMove,
+  sun,
+  rain,
+  field,
+  sandstorm,
+  critical,
+  setCritical,
+}) {
   const a = attacker.species?.name ?? pokemonById[attacker.id].name;
   const b = defender.species?.name ?? pokemonById[defender.id].name;
   const missing = [attacker, defender]
@@ -719,12 +698,16 @@ function DamageBlock({ attacker, defender, moves, move, onMove, sun, rain, field
 }
 
 export default function PueBattleSimulator({ scenario }) {
+  const [roster, setRoster] = useState(scenario);
   const [foeIndex, setFoeIndex] = useState(0);
   const [sides, setSides] = useState(() => [
     initialSide(pokemonById[scenario?.playerId] ? scenario.playerId : 6),
-    scenario ? { ...initialSide(scenario.foes[0].id), level: scenario.foes[0].level } : initialSide(9),
+    scenario
+      ? { ...initialSide(scenario.foes[0].id), level: scenario.foes[0].level }
+      : initialSide(9),
   ]);
   const [picks, setPicks] = useState([null, null]);
+  const [criticals, setCriticals] = useState([false, false]);
   const [sun, setSun] = useState(false);
   const [rain, setRain] = useState(false);
   const [field, setField] = useState('');
@@ -751,6 +734,36 @@ export default function PueBattleSimulator({ scenario }) {
       list.find(({ id }) => id === ['flamethrower', 'water_pulse'][i]) ??
       list[0],
   );
+  const snapshot = {
+    sides,
+    picks: selected.map((move) => move?.id ?? null),
+    criticals,
+    sun,
+    rain,
+    field,
+    sandstorm,
+    includeStatus,
+    roster,
+    foeIndex,
+  };
+
+  function loadSnapshot(saved) {
+    setSides(saved.sides);
+    setPicks(saved.picks);
+    setCriticals(saved.criticals);
+    setSun(saved.sun);
+    setRain(saved.rain);
+    setField(saved.field);
+    setSandstorm(saved.sandstorm);
+    setIncludeStatus(saved.includeStatus);
+    setRoster(saved.roster);
+    setFoeIndex(saved.foeIndex);
+  }
+
+  function changeCritical(index, value) {
+    setCriticals((previous) => previous.map((setting, i) => (i === index ? value : setting)));
+  }
+
   const values = combatants.map((side) => {
     if (side.species) return pueStats(side.species, side);
     const { stats } = pokemonById[side.id];
@@ -759,18 +772,25 @@ export default function PueBattleSimulator({ scenario }) {
 
   return (
     <div className="tool-panel pue-battle">
-      {scenario && (
+      <SavedBattleScenarios snapshot={snapshot} onLoad={loadSnapshot} />
+      {roster && (
         <label className="tool-select scenario-roster">
-          <span>Equipe adversária{scenario.name ? ' · ' + scenario.name : ''}</span>
-          <select value={foeIndex} onChange={(event) => {
-            const index = Number(event.target.value);
-            const foe = scenario.foes[index];
-            setFoeIndex(index);
-            setSides(([player]) => [player, { ...initialSide(foe.id), level: foe.level }]);
-            setPicks(([player]) => [player, null]);
-          }}>
-            {scenario.foes.map(({ id, level }, index) => (
-              <option key={index} value={index}>{pokemonById[id].name} · Nv. {level}</option>
+          <span>Equipe adversária{roster.name ? ' · ' + roster.name : ''}</span>
+          <select
+            value={foeIndex}
+            onChange={(event) => {
+              const index = Number(event.target.value);
+              const foe = roster.foes[index];
+              if (sides[1].id !== foe.id) changeCritical(1, false);
+              setFoeIndex(index);
+              setSides(([player]) => [player, { ...initialSide(foe.id), level: foe.level }]);
+              setPicks(([player]) => [player, null]);
+            }}
+          >
+            {roster.foes.map(({ id, level }, index) => (
+              <option key={index} value={index}>
+                {pokemonById[id].name} · Nv. {level}
+              </option>
             ))}
           </select>
         </label>
@@ -785,8 +805,10 @@ export default function PueBattleSimulator({ scenario }) {
             label={index === 0 ? 'A' : 'B'}
             onChange={(next) => {
               setSides((previous) => previous.map((value, i) => (i === index ? next : value)));
-              if (side.id !== next.id)
+              if (side.id !== next.id) {
                 setPicks((previous) => previous.map((pick, i) => (i === index ? null : pick)));
+                changeCritical(index, false);
+              }
             }}
           />
         ))}
@@ -798,6 +820,7 @@ export default function PueBattleSimulator({ scenario }) {
           onClick={() => {
             setSides(([a, b]) => [b, a]);
             setPicks([selected[1]?.id, selected[0]?.id]);
+            if (sides[0].id !== sides[1].id) setCriticals([false, false]);
           }}
         >
           <ArrowLeftRight size={17} />
@@ -867,9 +890,7 @@ export default function PueBattleSimulator({ scenario }) {
                     <TypeBadge key={type} type={type} />
                   ))}
                 </span>
-                <small>
-                  {species ? 'Atributos do PUE' : 'Atributos base da Pokédex nacional'}
-                </small>
+                <small>{species ? 'Atributos do PUE' : 'Atributos base da Pokédex nacional'}</small>
               </div>
             </article>
           );
@@ -909,6 +930,8 @@ export default function PueBattleSimulator({ scenario }) {
             moves={moves[i]}
             move={selected[i]}
             field={field}
+            critical={criticals[i]}
+            setCritical={(value) => changeCritical(i, value)}
             sandstorm={sandstorm}
             sun={sun}
             rain={rain}
@@ -941,10 +964,10 @@ export default function PueBattleSimulator({ scenario }) {
         </ul>
       </details>
       <p className="fine-print">
-        PUE {pueBattle.version}. A faixa usa a variação de 85% a 100% do jogo e toma como
-        referência o HP atual do alvo. O cálculo considera os golpes cadastrados por nível,
-        evolução, TM e tutor. A chance de acerto considera as rolagens até o primeiro contato.
-        Alcance, esquiva ativa e interrupções dependem da luta em tempo real.
+        PUE {pueBattle.version}. A faixa usa a variação de 85% a 100% do jogo e toma como referência
+        o HP atual do alvo. O cálculo considera os golpes cadastrados por nível, evolução, TM e
+        tutor. A chance de acerto considera as rolagens até o primeiro contato. Alcance, esquiva
+        ativa e interrupções dependem da luta em tempo real.
       </p>
       <p className="fine-print">
         A Velocidade relativa acelera o preparo comum em até 15%. O aviso de área indica o tempo
