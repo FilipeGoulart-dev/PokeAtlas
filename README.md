@@ -126,6 +126,14 @@ O mapa 3D exibe os encontros documentados nos arquivos do PUE.
 - **Code splitting**: mapa, catálogos, PokeCriação, montador, ferramentas, quiz e treinador carregam sob demanda (e são pré-carregados quando o navegador fica ocioso). O mapa de fundo foi convertido para **WebP** (3,1 MB → 433 KB).
 - `main.jsx` foi dividido em `src/pages/`, `src/components/` e `src/hooks/`.
 
+### 8. Importar save do jogo — Diário automático (`#trainer/diario`)
+
+- **Importação 100% local**: o `save.json` (ou `save1.json`/`save2.json`) do Pokémon Ultimate Evolved é lido pelo seletor de arquivo ou arrastado e solto, validado como o `validate_import` do jogo — JSON com `state`, `pue_build` "full", `pue_version` ≥ 1.x e `game_version` ≥ 0.4.0 — e recusado com mensagem em PT-BR quando não é save. Nenhum byte do save sai do navegador.
+- **Prévia e mescla**: antes de preencher, o painel mostra treinador, insígnias, Pokédex (capturados/vistos), pedidos e equipe. Confirmar **soma** capturas e insígnias ao registro manual (as anotações do Diário são preservadas) e data os eventos pela gravação do save (`saved_at`). Reimportar substitui o resumo sem duplicar nada.
+- **Só o resumo fica salvo**: um resumo com `versao_resumo`, data da importação e versão do PUE vai para o `localStorage` (`pokeatlas-save-summary`) — nunca o save inteiro. Ele entra no Backup do progresso (Preferências) e pode ser exportado/importado como arquivo (`pokeatlas-resumo-AAAA-MM-DD.json`) para transferir entre aparelhos.
+- **Dados exibidos**: nome/rival/inicial, tempo de jogo, dinheiro, local atual, insígnias na ordem do PUE, pedidos concluídos (base de 38 do jogo), lugares e segredos descobertos, equipe com nível/natureza/shiny, mochila, talentos e creche. Vontade/aversão só aparece quando o próprio jogo já revelou (`vista: true`); campos ausentes ficam "a informar", nunca inventados.
+- **Testes**: `tests/fixtures/save.json` (cópia sanitizada do save real de teste) confere os números do plano — 8 capturados / 56 vistos, 1 insígnia, 2/38 pedidos e equipe Grovyle 17 · Pidgeotto 16 · Primeape 15 · Gastly 8 — com `node --test` e fluxo completo no Playwright (`tests/e2e/save-import.spec.js`).
+
 ---
 
 ## Referências e Limites de Precisão
@@ -153,6 +161,7 @@ src/
   battleTools.js             Efetividade, perfil ofensivo e estimativa de dano da Geração III
   learnsets.js               Golpes por nível/TM, busca reversa e rendimento de EVs
   backup.js                  Exportação, importação e código de transferência do progresso
+  saveImport.js              Validação do save do PUE, resumo da importação e mescla no Diário
   quiz.js · achievements.js · nuzlocke.js  Lógica do quiz, conquistas e modo Nuzlocke
   features.css               Estilos das novas seções (claro/escuro e mobile)
   WelcomeOnboarding.jsx      Boas-vindas, personalização inicial e tour do guia (1º acesso)
