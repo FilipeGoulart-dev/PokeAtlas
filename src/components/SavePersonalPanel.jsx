@@ -26,6 +26,8 @@ import {
   treePoints,
 } from '../pueJourneyTools.js';
 import { canvasSpriteCandidates } from '../pokemonSprites.js';
+import { BADGE_ART } from './badgeArt.js';
+import { PUE_LOGO_PATH } from '../pueLogoMark.js';
 import {
   currentTalentRanks,
   daycareCompatibility,
@@ -731,27 +733,148 @@ async function loadCardSprite(mon) {
   return null;
 }
 
+// Desenha uma insígnia (badgeArt.js) no canvas: conquistada colorida em
+// esmalte, faltante só o contorno branco — igual ao selo da página.
+function drawBadgeArt(context, id, x, y, size, won) {
+  const parts = BADGE_ART[id] ?? BADGE_ART.boulder;
+  context.save();
+  context.translate(x, y);
+  context.scale(size / 100, size / 100);
+  context.lineJoin = 'round';
+  context.lineCap = 'round';
+  if (won) {
+    context.shadowColor = 'rgba(0,0,0,0.35)';
+    context.shadowBlur = 5;
+    context.shadowOffsetY = 3;
+  }
+  for (const part of parts) {
+    const path = new Path2D();
+    if (part.r) {
+      const matrix = new DOMMatrix().translate(50, 50).rotate(part.r).translate(-50, -50);
+      path.addPath(new Path2D(part.d), matrix);
+    } else {
+      path.addPath(new Path2D(part.d));
+    }
+    if (!won) {
+      context.fillStyle = part.noOutline ? 'rgba(255,255,255,0)' : 'rgba(255,255,255,0.4)';
+      if (!part.line) context.fill(path);
+      // Contorno branco com fio escuro por baixo, para ler no metal claro.
+      context.strokeStyle = 'rgba(38,45,60,0.6)';
+      context.lineWidth = part.noOutline ? 3.5 : 6;
+      context.stroke(path);
+      context.strokeStyle = part.noOutline ? 'rgba(255,255,255,0.8)' : '#ffffff';
+      context.lineWidth = part.noOutline ? 1.8 : 3.2;
+      context.stroke(path);
+      continue;
+    }
+    if (!part.line) {
+      if (part.g) {
+        const gradient = context.createLinearGradient(0, 0, 35, 100);
+        gradient.addColorStop(0, part.g[0]);
+        gradient.addColorStop(0.55, part.g[1]);
+        gradient.addColorStop(1, part.g[2]);
+        context.fillStyle = gradient;
+      } else {
+        context.fillStyle = part.fill;
+      }
+      context.globalAlpha = part.o ?? 1;
+      context.fill(path);
+      context.globalAlpha = 1;
+    }
+    if (part.stroke) {
+      context.strokeStyle = part.stroke;
+      context.lineWidth = part.w ?? 2.5;
+      context.globalAlpha = part.line ? (part.o ?? 1) : 1;
+      context.stroke(path);
+      context.globalAlpha = 1;
+    }
+    context.shadowColor = 'transparent';
+    context.shadowBlur = 0;
+    context.shadowOffsetY = 0;
+  }
+  context.restore();
+}
+
+// Marcação prensada no metal: silhueta da logo do jogo + nome, gravados em
+// relevo (sombra escura deslocada para cima, luz embaixo) num cantinho.
+function drawPressedMark(context, width) {
+  const size = 62;
+  const x = width - 44 - size;
+  const y = 36;
+  const path = new Path2D(PUE_LOGO_PATH);
+  for (const [dx, dy, color] of [
+    [0, 1.6, 'rgba(255,255,255,0.65)'],
+    [0, 0, 'rgba(38,45,60,0.58)'],
+  ]) {
+    context.save();
+    context.translate(x + dx, y + dy);
+    context.scale(size / 100, size / 100);
+    context.fillStyle = color;
+    context.fill(path);
+    context.restore();
+  }
+  // Detalhe gravado da Pokébola dentro da silhueta (faixa e botão).
+  for (const [dy, color] of [
+    [1.4, 'rgba(255,255,255,0.5)'],
+    [0, 'rgba(38,45,60,0.45)'],
+  ]) {
+    context.save();
+    context.translate(x, y + dy);
+    context.scale(size / 100, size / 100);
+    context.strokeStyle = color;
+    context.lineWidth = 3;
+    context.beginPath();
+    context.arc(50, 52, 27, 0, Math.PI * 2);
+    context.stroke();
+    context.beginPath();
+    context.moveTo(23, 52);
+    context.lineTo(77, 52);
+    context.stroke();
+    context.beginPath();
+    context.arc(50, 52, 7.5, 0, Math.PI * 2);
+    context.stroke();
+    context.restore();
+  }
+  context.textAlign = 'right';
+  context.font = 'bold 14px system-ui, sans-serif';
+  try {
+    context.letterSpacing = '2px';
+  } catch {
+    // letterSpacing nem sempre existe; o texto sai sem espaçamento extra.
+  }
+  context.fillStyle = 'rgba(255,255,255,0.65)';
+  context.fillText('POKÉMON ULTIMATE EVOLVED', width - 36, y + size + 20);
+  context.fillStyle = 'rgba(38,45,60,0.55)';
+  context.fillText('POKÉMON ULTIMATE EVOLVED', width - 36, y + size + 18.4);
+  try {
+    context.letterSpacing = '0px';
+  } catch {
+    // idem acima.
+  }
+  context.textAlign = 'left';
+}
+
 async function drawTrainerCard(canvas, card, { withSprites = true } = {}) {
   const context = canvas.getContext('2d');
   const width = canvas.width;
   const height = canvas.height;
-  // Cartão metalizado: placa de aço escovado com faixa holográfica,
-  // parafusos nos cantos e brilho diagonal — desenhado, sem imagem externa.
+  // Cartão de metal liso (titânio/alumínio polido, sem escovado): gradiente
+  // suave, faixa holográfica fina, parafusos e marcação prensada no canto.
   const gradient = context.createLinearGradient(0, 0, width, height);
-  gradient.addColorStop(0, '#3a4152');
-  gradient.addColorStop(0.28, '#232936');
-  gradient.addColorStop(0.52, '#454e63');
-  gradient.addColorStop(0.74, '#1c212e');
-  gradient.addColorStop(1, '#333b4d');
+  gradient.addColorStop(0, '#e6eaf0');
+  gradient.addColorStop(0.3, '#c3cad6');
+  gradient.addColorStop(0.52, '#dde2ea');
+  gradient.addColorStop(0.76, '#aeb6c4');
+  gradient.addColorStop(1, '#ccd2dd');
   context.fillStyle = gradient;
   context.fillRect(0, 0, width, height);
-  // Escovado horizontal do metal.
-  context.globalAlpha = 0.05;
-  for (let y = 0; y < height; y += 3) {
-    context.fillStyle = y % 6 ? '#ffffff' : '#000000';
-    context.fillRect(0, y, width, 1);
-  }
-  context.globalAlpha = 1;
+  // Reflexo diagonal largo e suave do metal polido.
+  const sheen = context.createLinearGradient(0, 0, width, height);
+  sheen.addColorStop(0.3, 'rgba(255,255,255,0)');
+  sheen.addColorStop(0.48, 'rgba(255,255,255,0.35)');
+  sheen.addColorStop(0.62, 'rgba(255,255,255,0)');
+  context.fillStyle = sheen;
+  context.fillRect(0, 0, width, height);
   // Faixa holográfica superior.
   const holo = context.createLinearGradient(0, 0, width, 0);
   holo.addColorStop(0, '#ffd23f');
@@ -759,18 +882,14 @@ async function drawTrainerCard(canvas, card, { withSprites = true } = {}) {
   holo.addColorStop(0.65, '#d291ff');
   holo.addColorStop(1, '#ffd23f');
   context.fillStyle = holo;
-  context.fillRect(0, 0, width, 10);
-  // Brilho diagonal varrendo a placa.
-  const sheen = context.createLinearGradient(0, 0, width, height);
-  sheen.addColorStop(0.32, 'rgba(255,255,255,0)');
-  sheen.addColorStop(0.47, 'rgba(255,255,255,0.14)');
-  sheen.addColorStop(0.58, 'rgba(255,255,255,0)');
-  context.fillStyle = sheen;
-  context.fillRect(0, 0, width, height);
-  // Moldura e parafusos.
-  context.strokeStyle = 'rgba(255,255,255,0.35)';
+  context.fillRect(0, 0, width, 8);
+  // Moldura gravada e parafusos.
+  context.strokeStyle = 'rgba(38,45,60,0.35)';
   context.lineWidth = 2;
   context.strokeRect(14, 14, width - 28, height - 28);
+  context.strokeStyle = 'rgba(255,255,255,0.55)';
+  context.lineWidth = 1;
+  context.strokeRect(16.5, 16.5, width - 33, height - 33);
   for (const [cx, cy] of [
     [30, 30],
     [width - 30, 30],
@@ -778,27 +897,28 @@ async function drawTrainerCard(canvas, card, { withSprites = true } = {}) {
     [width - 30, height - 30],
   ]) {
     const screw = context.createRadialGradient(cx - 2, cy - 2, 1, cx, cy, 8);
-    screw.addColorStop(0, '#e8ecf4');
-    screw.addColorStop(1, '#6b7488');
+    screw.addColorStop(0, '#f4f6fa');
+    screw.addColorStop(1, '#7c8595');
     context.fillStyle = screw;
     context.beginPath();
     context.arc(cx, cy, 7, 0, Math.PI * 2);
     context.fill();
-    context.strokeStyle = 'rgba(0,0,0,0.45)';
+    context.strokeStyle = 'rgba(38,45,60,0.5)';
     context.lineWidth = 1.6;
     context.beginPath();
     context.moveTo(cx - 4, cy + 4);
     context.lineTo(cx + 4, cy - 4);
     context.stroke();
   }
-  context.fillStyle = '#ffd23f';
+  drawPressedMark(context, width);
+  context.fillStyle = '#8a5f06';
   context.font = 'bold 30px system-ui, sans-serif';
-  context.fillText('PokéAtlas · Cartão do treinador', 36, 54);
-  context.fillStyle = '#e8ecf8';
+  context.fillText('PokéAtlas · Cartão do treinador', 36, 54, width - 340);
+  context.fillStyle = '#1d2432';
   context.font = 'bold 54px system-ui, sans-serif';
   context.fillText(card.nome, 36, 124, width - 72);
   context.font = '22px system-ui, sans-serif';
-  context.fillStyle = '#c3cbdf';
+  context.fillStyle = '#3d4659';
   context.fillText(
     `Rival ${card.rival ?? 'a informar'} · Inicial ${card.inicial ?? 'a informar'} · ${card.tempo} de jogo`,
     36,
@@ -817,53 +937,39 @@ async function drawTrainerCard(canvas, card, { withSprites = true } = {}) {
     236,
     width - 72,
   );
-  // Insígnias na ordem do PUE: cheia = conquistada, vazia = falta.
+  // Insígnias na ordem do PUE, com a arte nova: colorida = conquistada,
+  // contorno branco = falta.
   card.insignias.forEach((badge, index) => {
-    const x = 52 + index * 44;
-    context.beginPath();
-    context.arc(x, 276, 16, 0, Math.PI * 2);
-    const medal = context.createRadialGradient(x - 5, 270, 2, x, 276, 17);
-    if (badge.conquistada) {
-      medal.addColorStop(0, '#fff3b0');
-      medal.addColorStop(0.55, '#ffd23f');
-      medal.addColorStop(1, '#b8860b');
-    } else {
-      medal.addColorStop(0, 'rgba(200,208,224,0.25)');
-      medal.addColorStop(1, 'rgba(120,130,150,0.12)');
-    }
-    context.fillStyle = medal;
-    context.fill();
-    context.strokeStyle = badge.conquistada ? '#ffe27a' : '#8b95ab';
-    context.lineWidth = 2;
-    context.stroke();
-    context.fillStyle = '#c3cbdf';
+    const x = 34 + index * 56;
+    drawBadgeArt(context, badge.id, x, 250, 48, badge.conquistada);
+    context.fillStyle = '#3d4659';
     context.font = '13px system-ui, sans-serif';
     context.textAlign = 'center';
-    context.fillText(String(index + 1), x, 306);
+    context.fillText(String(index + 1), x + 24, 316);
     context.textAlign = 'left';
   });
-  context.fillStyle = '#e8ecf8';
+  context.fillStyle = '#1d2432';
   context.font = 'bold 24px system-ui, sans-serif';
-  context.fillText('Equipe', 36, 344);
+  context.fillText('Equipe', 36, 352);
   const team = card.equipe.slice(0, 6);
   const slotWidth = (width - 72) / Math.max(1, team.length);
   for (const [index, mon] of team.entries()) {
     const x = 36 + index * slotWidth;
     if (withSprites && mon.id) {
       const image = await loadCardSprite(mon);
-      if (image) context.drawImage(image, x, 356, 72, 72);
+      if (image) context.drawImage(image, x, 362, 72, 72);
     }
-    context.fillStyle = '#e8ecf8';
+    context.fillStyle = '#1d2432';
     context.font = 'bold 19px system-ui, sans-serif';
-    context.fillText(`${mon.species}${mon.shiny ? ' ✨' : ''}`, x, 452, slotWidth - 8);
-    context.fillStyle = '#c3cbdf';
+    context.fillText(`${mon.species}${mon.shiny ? ' ✨' : ''}`, x, 458, slotWidth - 8);
+    context.fillStyle = '#3d4659';
     context.font = '17px system-ui, sans-serif';
-    context.fillText(`Nv. ${mon.level}`, x, 476);
+    context.fillText(`Nv. ${mon.level}`, x, 482);
   }
   if (!team.length) {
-    context.fillStyle = '#c3cbdf';
+    context.fillStyle = '#3d4659';
     context.font = '20px system-ui, sans-serif';
-    context.fillText('Equipe a informar', 36, 380);
+    context.fillText('Equipe a informar', 36, 388);
   }
 }
 
