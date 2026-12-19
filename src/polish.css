@@ -545,15 +545,9 @@
   padding: 16px;
   border: 1px dashed var(--line);
   border-radius: var(--radius);
-  background:
-    radial-gradient(
-      200px 110px at 6% 0,
-      color-mix(in srgb, #e58bb1 22%, transparent),
-      transparent 70%
-    ),
-    var(--panel);
+  background: var(--panel);
 }
-.daycare-egg {
+.daycare-empty-egg {
   flex: none;
   width: 58px;
   height: 58px;
@@ -563,16 +557,6 @@
   background: linear-gradient(160deg, #fff, #f6d9e4);
   color: #c2547f;
   border: 1px solid color-mix(in srgb, #e58bb1 55%, var(--line));
-  animation: egg-wobble 2.6s ease-in-out infinite;
-}
-@keyframes egg-wobble {
-  0%,
-  100% {
-    transform: rotate(-4deg);
-  }
-  50% {
-    transform: rotate(4deg);
-  }
 }
 .compatibility-banner {
   padding: 12px 15px;
@@ -607,13 +591,10 @@
   border-left: 5px solid var(--line);
   border-radius: 12px;
   background: var(--panel);
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 .talent-planner-row:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgb(0 0 0 / 0.09);
+  border-color: color-mix(in srgb, var(--green) 45%, var(--line));
 }
 .talent-planner-row.tier-1 {
   border-left-color: #7fb069;
@@ -625,11 +606,7 @@
   border-left-color: #ab47bc;
 }
 .talent-planner-row.has-rank {
-  background: linear-gradient(
-    110deg,
-    color-mix(in srgb, var(--green) 12%, var(--panel)),
-    var(--panel) 72%
-  );
+  background: color-mix(in srgb, var(--green) 7%, var(--panel));
 }
 .talent-planner-row strong {
   display: inline-flex;
@@ -746,14 +723,10 @@
   isolation: isolate;
   min-height: 52px;
   margin-bottom: 5px;
-  padding-right: 46px;
+  padding: 9px 11px;
   border: 1px solid transparent;
   border-radius: 12px;
-  background: linear-gradient(
-    110deg,
-    color-mix(in srgb, var(--orange) 6%, var(--panel)),
-    var(--panel) 78%
-  );
+  background: color-mix(in srgb, var(--orange) 4%, var(--panel));
   transition:
     transform 0.16s ease,
     border-color 0.16s ease,
@@ -767,18 +740,15 @@
   z-index: 2;
 }
 .nav-card-sprite {
-  position: absolute;
+  position: static;
   z-index: 1;
-  right: 0;
-  bottom: -6px;
-  width: 46px;
-  height: 46px;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
   pointer-events: none;
-  opacity: 0.38;
+  opacity: 0.92;
   filter: saturate(1.05);
-  transition:
-    transform 0.2s ease,
-    opacity 0.2s ease;
 }
 .nav-card-sprite img {
   width: 100%;
@@ -786,21 +756,15 @@
   object-fit: contain;
 }
 .sidebar .nav-link.nav-card:hover {
-  transform: translateX(3px);
   border-color: color-mix(in srgb, var(--orange) 55%, var(--line));
-  box-shadow: 0 6px 16px rgb(0 0 0 / 0.1);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
 }
 .sidebar .nav-link.nav-card:hover .nav-card-sprite {
-  opacity: 0.95;
-  transform: translateY(-4px) scale(1.1) rotate(-3deg);
+  opacity: 1;
 }
 .sidebar .nav-link.nav-card.active {
   border-color: color-mix(in srgb, var(--orange) 70%, var(--line));
-  background: linear-gradient(
-    110deg,
-    color-mix(in srgb, var(--orange) 20%, var(--panel)),
-    var(--panel) 82%
-  );
+  background: color-mix(in srgb, var(--orange) 13%, var(--panel));
   box-shadow:
     inset 3px 0 0 var(--orange),
     0 6px 16px rgb(0 0 0 / 0.08);
@@ -963,7 +927,6 @@
 @media (prefers-reduced-motion: reduce) {
   .depth-card .depth-waves,
   .shiny-sparkle,
-  .daycare-egg,
   .trainer-card-metal::after,
   .achievement-grid li,
   .achievement-grid li.unlocked::after,
@@ -994,5 +957,226 @@
   .achievement-grid li:hover,
   .nuzlocke-filter:hover {
     transform: none;
+  }
+}
+
+/* ---------- Menu lateral oculto + logo fixa no topo ---------- */
+.app-body {
+  margin-left: 0;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.topbar-leading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.menu-toggle {
+  display: inline-flex;
+  flex: none;
+}
+.topbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  font-family: 'Outfit', sans-serif;
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -1px;
+  line-height: 1.05;
+}
+.topbar-brand .brand-mark {
+  width: 36px;
+  height: 39px;
+  border-radius: 11px;
+}
+.topbar-brand-name small {
+  display: block;
+  margin-top: 4px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #8b938a;
+}
+.sidebar {
+  width: min(360px, 94vw);
+  z-index: 70;
+  padding: 24px 20px 20px;
+  transform: translateX(-105%);
+  visibility: hidden;
+  transition:
+    transform 0.25s ease,
+    visibility 0s linear 0.25s;
+  box-shadow: 18px 0 42px rgb(0 0 0 / 0.18);
+}
+.sidebar.menu-open {
+  transform: translateX(0);
+  visibility: visible;
+  transition:
+    transform 0.25s ease,
+    visibility 0s;
+}
+.sidebar-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.sidebar-heading .brand {
+  margin: 0 0 24px 4px;
+}
+.sidebar-close {
+  flex: none;
+}
+.menu-scrim {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #1e2b225c;
+  backdrop-filter: blur(2px);
+}
+.sidebar .nav-link.nav-card {
+  white-space: normal;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.sidebar .nav-card-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.sidebar .nav-count {
+  flex: none;
+  margin-left: 0;
+}
+
+/* ---------- Creche e Talentos: simples e explicado ---------- */
+.daycare-talents-intro {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.daycare-talents-intro > p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.daycare-talents-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.daycare-talents-steps li {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--green) 5%, var(--panel));
+}
+.daycare-talents-steps strong,
+.daycare-talents-steps span {
+  display: block;
+}
+.daycare-talents-steps span {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.daycare-section-intro {
+  max-width: 78ch;
+}
+.daycare-empty {
+  align-items: flex-start;
+}
+.daycare-empty p {
+  margin-top: 6px;
+}
+.daycare-empty .secondary-button,
+.daycare-next-step .secondary-button {
+  margin-top: 12px;
+}
+.daycare-next-step {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.talent-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 12px 0;
+}
+.talent-summary > span {
+  min-width: 104px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.talent-summary small,
+.talent-summary strong {
+  display: block;
+}
+.talent-summary small {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.talent-summary strong {
+  margin-top: 3px;
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    padding: 0 14px;
+  }
+  .topbar-leading {
+    gap: 9px;
+  }
+  .topbar-brand {
+    font-size: 20px;
+  }
+  .topbar-brand .brand-mark {
+    width: 32px;
+    height: 35px;
+  }
+  .breadcrumb {
+    display: none;
+  }
+  .daycare-talents-steps {
+    grid-template-columns: 1fr;
+  }
+  .daycare-empty {
+    flex-direction: column;
+  }
+  .talent-planner-row {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar {
+    transition: none;
   }
 }

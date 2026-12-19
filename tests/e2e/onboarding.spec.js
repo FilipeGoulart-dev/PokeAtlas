@@ -144,6 +144,7 @@ test('exibe tela de boas-vindas com personalização seguida de explicação ape
   await expect(page.locator('.sidebar-footer')).toContainText('Filipe Goulart');
   await expect(page.locator('.main-footer')).toContainText('Filipe Goulart');
 
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   const aboutButton = page.getByRole('button', { name: 'Sobre o projeto', exact: true });
   await aboutButton.click();
   const aboutDialog = page.getByRole('dialog', { name: 'Sobre o PokéAtlas', exact: true });
@@ -190,6 +191,7 @@ test('permite pular introdução, abrir seção direta na explicação e rever v
   await expect(page.getByTestId('welcome-onboarding')).toHaveCount(0);
 
   // Pode ser revista sob demanda em Preferências e pular direto para PokeCriação
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Preferências', exact: true }).click();
   await page.getByRole('button', { name: 'Rever tela de boas-vindas' }).click();
   await expect(page.getByTestId('welcome-onboarding')).toBeVisible();

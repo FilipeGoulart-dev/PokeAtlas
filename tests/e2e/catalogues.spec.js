@@ -8,6 +8,7 @@ test('sidebar opens move catalogue with English names, Portuguese data and share
   page,
 }) => {
   await page.goto('/');
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Golpes', exact: true }).click();
   await expect(page).toHaveURL(/#moves$/);
   await expect(page.locator('.catalogue-results')).toContainText('608 golpes encontrados');
@@ -65,6 +66,7 @@ test('items use English headings, Portuguese subtitles, local artwork, price and
   page,
 }) => {
   await page.goto('/');
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Itens', exact: true }).click();
   await expect(page.locator('.catalogue-results')).toContainText('78 itens encontrados');
   await page.getByLabel('Buscar itens').fill('Antídoto');

@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useState, useEffect, useCallback } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useCallback, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   BookOpen,
@@ -138,7 +138,7 @@ function App() {
   const routePage = route.split(/[/?]/)[0];
   const page = routePage === 'map-pba' ? 'map' : PAGES.includes(routePage) ? routePage : 'pokedex';
   const captureRoute = routePage === 'map' && route !== 'map' ? route : '';
-  const [mobileMenu, setMobileMenu] = useState(false),
+  const [menuOpen, setMenuOpen] = useState(false),
     [search, setSearch] = useState(''),
     [type, setType] = useState('all'),
     [status, setStatus] = useState('all'),
@@ -187,6 +187,8 @@ function App() {
     [],
     sanitizeCaptureTargets,
   );
+  const menuButtonRef = useRef(null);
+  const menuCloseRef = useRef(null);
   const closePokemonDetail = useCallback(() => {
     setSelected(null);
     setDetailInitialTab('about');
@@ -219,7 +221,7 @@ function App() {
   const navigate = (p) => {
     setRoute(p);
     window.location.hash = p;
-    setMobileMenu(false);
+    setMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   useEffect(() => {
@@ -241,6 +243,23 @@ function App() {
     window.addEventListener('hashchange', update);
     return () => window.removeEventListener('hashchange', update);
   }, []);
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    menuCloseRef.current?.focus();
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menuOpen]);
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     document
@@ -392,25 +411,44 @@ function App() {
   }
   return (
     <div className="app">
-      <aside className={`sidebar ${mobileMenu ? 'mobile-open' : ''}`}>
-        <a
-          className="brand"
-          href="#pokedex"
-          onClick={(e) => {
-            e.preventDefault();
-            navigate('pokedex');
-          }}
-        >
-          <span className="brand-mark">
-            <Pokeball size={30} />
-          </span>
-          <span>
-            Poké<span className="brand-light">Atlas</span>
-            <small>ULTIMATE EVOLVED</small>
-          </span>
-        </a>
+      <aside
+        id="atlas-sidebar"
+        className={`sidebar ${menuOpen ? 'menu-open' : ''}`}
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+      >
+        <div className="sidebar-heading">
+          <a
+            className="brand"
+            href="#pokedex"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('pokedex');
+            }}
+          >
+            <span className="brand-mark">
+              <Pokeball size={30} />
+            </span>
+            <span>
+              Poké<span className="brand-light">Atlas</span>
+              <small>ULTIMATE EVOLVED</small>
+            </span>
+          </a>
+          <button
+            ref={menuCloseRef}
+            type="button"
+            className="icon-button sidebar-close"
+            aria-label="Fechar menu"
+            onClick={() => {
+              setMenuOpen(false);
+              menuButtonRef.current?.focus();
+            }}
+          >
+            <X size={21} />
+          </button>
+        </div>
         <div className="sidebar-caption">SEU COMPANHEIRO DE JORNADA</div>
-        <nav>
+        <nav aria-label="Menu principal">
           {navGroups.map(([group, items]) => (
             <div className="nav-group" key={group} role="group" aria-label={group}>
               <span className="nav-group-label">{group}</span>
@@ -422,7 +460,7 @@ function App() {
                   aria-current={navPage === id ? 'page' : undefined}
                 >
                   <Icon size={19} />
-                  <span>{label}</span>
+                  <span className="nav-card-label">{label}</span>
                   {spriteId && (
                     <span className="nav-card-sprite" aria-hidden="true">
                       {/* PNG local quando existe: menu não depende do CDN. */}
@@ -478,11 +516,21 @@ function App() {
           </button>
         </div>
         <div className="sidebar-bottom">
-          <button onClick={() => setSettings(true)}>
+          <button
+            onClick={() => {
+              setMenuOpen(false);
+              setSettings(true);
+            }}
+          >
             <Settings size={17} />
             Preferências
           </button>
-          <button onClick={() => setAbout(true)}>
+          <button
+            onClick={() => {
+              setMenuOpen(false);
+              setAbout(true);
+            }}
+          >
             <Info size={17} />
             Sobre o projeto <ArrowUpRight size={14} />
           </button>
@@ -495,26 +543,52 @@ function App() {
           </div>
         </div>
       </aside>
-      {mobileMenu && (
+      {menuOpen && (
         <button
-          className="mobile-scrim"
+          type="button"
+          className="menu-scrim"
           aria-label="Fechar menu"
-          onClick={() => setMobileMenu(false)}
+          onClick={() => {
+            setMenuOpen(false);
+            menuButtonRef.current?.focus();
+          }}
         />
       )}
       <div className="app-body">
         <header className="topbar">
-          <div className="breadcrumb">
+          <div className="topbar-leading">
             <button
-              className="icon-button mobile-toggle"
-              onClick={() => setMobileMenu(!mobileMenu)}
-              aria-label="Abrir menu"
+              ref={menuButtonRef}
+              type="button"
+              className="icon-button menu-toggle"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+              aria-expanded={menuOpen}
+              aria-controls="atlas-sidebar"
             >
-              <Menu size={21} />
+              {menuOpen ? <X size={21} /> : <Menu size={21} />}
             </button>
-            <span>Seu PokéAtlas</span>
-            <ChevronRight size={13} />
-            <strong>{title}</strong>
+            <a
+              className="topbar-brand"
+              href="#pokedex"
+              aria-label="PokéAtlas Ultimate Evolved — ir para a Pokédex"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('pokedex');
+              }}
+            >
+              <span className="brand-mark">
+                <Pokeball size={24} />
+              </span>
+              <span className="topbar-brand-name">
+                Poké<span className="brand-light">Atlas</span>
+                <small>ULTIMATE EVOLVED</small>
+              </span>
+            </a>
+            <div className="breadcrumb" aria-label={`Página atual: ${title}`}>
+              <ChevronRight size={13} />
+              <strong>{title}</strong>
+            </div>
           </div>
           <div className="topbar-right">
             {offline ? (
@@ -751,7 +825,12 @@ function App() {
               <span className="build-stamp" title="Versão carregada no seu navegador">
                 build {__BUILD_STAMP__}
               </span>
-              <button onClick={() => setAbout(true)}>
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  setAbout(true);
+                }}
+              >
                 Sobre & créditos <ArrowUpRight size={12} />
               </button>
             </span>

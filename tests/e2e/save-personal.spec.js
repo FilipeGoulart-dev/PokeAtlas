@@ -65,7 +65,11 @@ test('caça shiny personalizada, creche/talentos e cartão do treinador', async 
 
   await page.goto('/#trainer/creche');
   await expect(page.getByRole('heading', { name: 'Creche', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Como usar esta tela' })).toBeVisible();
+  await expect(page.getByText(/nada é alterado no seu save/)).toBeVisible();
   await expect(page.getByText(/Creche vazia no resumo importado/)).toBeVisible();
+  await expect(page.locator('.daycare-empty-egg')).toHaveCSS('animation-name', 'none');
+  await expect(page.getByText(/O que fazer:/)).toBeVisible();
   await expect(page.getByText(/3 pontos gastos/)).toBeVisible();
   await expect(page.getByText(/Leitura de IV/)).toBeVisible();
   await page.getByRole('button', { name: 'Adicionar nível de Leitura de IV' }).click();

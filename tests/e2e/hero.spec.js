@@ -83,6 +83,7 @@ test('preferência de sprites estáticos também desativa a rotação automátic
   await page.goto('/');
   await page.clock.fastForward(16000);
   await expectCurrent(page, lineup[0]);
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Preferências' }).click();
   await page.getByRole('checkbox', { name: 'Usar sprites estáticos' }).uncheck();
   await page.keyboard.press('Escape');

@@ -429,20 +429,68 @@ export function DaycareTalents({ saveResumo = null, navigate }) {
       ? daycare.mons.map((mon) => (mon.id ? daycareSpecies[mon.id] : null)).find(Boolean)
       : null;
   return (
-    <div className="save-personal">
+    <div className="save-personal daycare-talents">
+      <section className="daycare-talents-intro" aria-labelledby="daycare-talents-guide-title">
+        <h3 id="daycare-talents-guide-title" className="save-progress-title">
+          Como usar esta tela
+        </h3>
+        <p>
+          Aqui você só <strong>consulta e planeja</strong>: nada é alterado no seu save nem no jogo.
+          A Creche mostra quem foi importado do save; os Talentos servem para testar uma
+          distribuição de pontos antes de decidir no jogo.
+        </p>
+        <ol className="daycare-talents-steps">
+          <li>
+            <strong>1. Confira a Creche</strong>
+            <span>Veja se há um casal e se ele pode gerar ovo.</span>
+          </li>
+          <li>
+            <strong>2. Entenda o resultado</strong>
+            <span>Compatibilidade, grupos de ovo e espécie provável do filhote.</span>
+          </li>
+          <li>
+            <strong>3. Planeje os Talentos</strong>
+            <span>Use + e − para simular pontos; “Recomeçar do save” desfaz o plano.</span>
+          </li>
+        </ol>
+      </section>
+
       <section aria-labelledby="daycare-title">
         <h3 id="daycare-title" className="save-progress-title">
           <Egg size={17} /> Creche
         </h3>
+        <p className="save-progress-note daycare-section-intro">
+          A Creche guarda até dois Pokémon. Um casal compatível (ou um Pokémon com Ditto) pode gerar
+          um ovo; a espécie do filhote segue a família da mãe. Esta página lê apenas o resumo
+          importado, então qualquer mudança feita no jogo aparece depois de reimportar o save.
+        </p>
         {daycare.vazia ? (
-          <p className="save-progress-note daycare-empty">
-            <span className="daycare-egg" aria-hidden="true">
+          <div className="save-progress-note daycare-empty">
+            <span className="daycare-empty-egg" aria-hidden="true">
               <Egg size={30} />
             </span>
-            Creche vazia no resumo importado (nenhum Pokémon, ovo ou tempo registrado). XP de
-            criador no save: {daycare.breederExp ?? 'a informar'}. Quando deixar um casal lá e
-            reimportar, esta seção mostra quem está e a compatibilidade pelos grupos de ovo.
-          </p>
+            <div>
+              <strong>Creche vazia no resumo importado.</strong>
+              <p>
+                Nenhum Pokémon, ovo ou tempo foi registrado. XP de criador no save:{' '}
+                {daycare.breederExp ?? 'a informar'}.
+              </p>
+              <p>
+                <strong>O que fazer:</strong> no jogo, deixe um casal compatível ou um Pokémon com
+                Ditto na Creche, salve e reimporte o save no Diário. Para testar combinações antes,
+                abra o simulador de PokeCriação.
+              </p>
+              {navigate && (
+                <button
+                  type="button"
+                  className="secondary-button"
+                  onClick={() => navigate('breeding')}
+                >
+                  Testar um casal no PokeCriação
+                </button>
+              )}
+            </div>
+          </div>
         ) : (
           <>
             {daycare.mons.length ? (
@@ -495,29 +543,58 @@ export function DaycareTalents({ saveResumo = null, navigate }) {
           fica em <strong>PokeCriação</strong>. Tempo até o ovo do casal atual: a informar — o
           resumo não guarda esse relógio de forma documentada.
         </p>
+        <div className="daycare-next-step">
+          <p>
+            <strong>O que fazer agora:</strong>{' '}
+            {compatibility?.compativel
+              ? 'o casal pode gerar ovo. Continue jogando, confira a Creche no jogo e reimporte o save para atualizar esta tela.'
+              : daycare.mons.length >= 2
+                ? 'troque um dos Pokémon por um parceiro compatível ou por Ditto se a ideia for gerar ovo; depois salve e reimporte.'
+                : 'adicione um segundo Pokémon compatível (ou Ditto) no jogo se a ideia for gerar ovo; depois salve e reimporte.'}
+          </p>
+          {navigate && (
+            <button type="button" className="secondary-button" onClick={() => navigate('breeding')}>
+              Simular herança no PokeCriação
+            </button>
+          )}
+        </div>
       </section>
 
       <section aria-labelledby="talents-title">
         <h3 id="talents-title" className="save-progress-title">
           <Sprout size={17} /> Talentos do treinador
         </h3>
+        <p className="save-progress-note daycare-section-intro">
+          Talentos são bônus permanentes do treinador, divididos em três árvores. Cada árvore tem
+          faixas que abrem com <strong>0, 5 e 15 pontos</strong> investidos nela e soma no máximo{' '}
+          <strong>25 pontos</strong>. Use os botões <strong>+</strong> e <strong>−</strong> de cada
+          cartão para montar um plano: a descrição mostra o efeito no nível escolhido. Isso é só uma
+          simulação nesta página e não grava nada no jogo.
+        </p>
+        <div className="talent-summary" aria-label="Resumo dos pontos de talento">
+          <span>
+            <small>No save</small>
+            <strong>{current.spentTotal} pontos gastos</strong>
+          </span>
+          {Object.entries(current.spentByTree).map(([name, points]) => (
+            <span key={name}>
+              <small>{name}</small>
+              <strong>{points}/25</strong>
+            </span>
+          ))}
+        </div>
         <p className="save-progress-note">
-          Pontuação atual vinda do save: <strong>{current.spentTotal} pontos gastos</strong> (
-          {Object.entries(current.spentByTree)
-            .map(([name, points]) => `${name} ${points}/25`)
-            .join(' · ')}
-          ). Dataset de talentos da wiki (29 talentos, extração do PUE 1.0.3); faixas abrem com
-          0/5/15 pontos na árvore e cada árvore soma 25. O nível de treinador não é campo do save
-          (só XP bruto: {saveResumo.treinador?.trainer_exp ?? 'a informar'}), então o orçamento do
-          planejador é <strong>a informar</strong> — preencha seu nível se quiser travar pelo total
-          (1 ponto por nível, até 50).
+          Dataset de talentos da wiki: 29 talentos, extração do PUE 1.0.3. O nível de treinador não
+          é campo do save (só XP bruto: {saveResumo.treinador?.trainer_exp ?? 'a informar'}), então
+          o total disponível fica <strong>a informar</strong>. Se você souber seu nível, preencha
+          abaixo para o planejador avisar quando passar do orçamento (1 ponto por nível, até 50).
           {current.unknown.length
             ? ` Talentos do save fora do dataset: ${current.unknown.join(', ')} (a informar).`
             : ''}
         </p>
         <div className="save-personal-controls">
           <label className="tool-select">
-            <span>Nível de Treinador (opcional)</span>
+            <span>Seu nível de treinador (opcional)</span>
             <input
               aria-label="Nível de Treinador"
               type="number"
@@ -530,7 +607,7 @@ export function DaycareTalents({ saveResumo = null, navigate }) {
             />
           </label>
           <label className="tool-select">
-            <span>Árvore de talentos</span>
+            <span>Árvore que você quer planejar</span>
             <select
               aria-label="Árvore de talentos"
               value={treeName}
@@ -548,13 +625,13 @@ export function DaycareTalents({ saveResumo = null, navigate }) {
           </button>
         </div>
         <p className="save-progress-note" role="status" aria-live="polite">
-          <strong>{spent} pontos no plano</strong>
+          <strong>Plano atual: {spent} pontos</strong>
           {validLevel
             ? remaining >= 0
               ? ` · ${remaining} disponíveis no nível ${trainerLevel}`
               : ` · excede o orçamento em ${-remaining} pontos`
-            : ' · sem nível informado, o plano não trava pelo total'}
-          {ranks ? ' · plano diferente do save (não grava no jogo nem no planejador do Guia)' : ''}
+            : ' · sem nível informado, não dá para conferir o total disponível'}
+          {ranks ? ' · plano diferente do save; nada foi gravado no jogo' : ''}
         </p>
         <ul className="talent-planner-list">
           {tree.map((talent) => {
@@ -573,8 +650,11 @@ export function DaycareTalents({ saveResumo = null, navigate }) {
                     <em className="talent-tier">faixa {talent.tier}</em>
                   </strong>
                   <span>
-                    {talent.cost} {talent.cost === 1 ? 'ponto' : 'pontos'} por nível
-                    {currentRank ? ` · no save: ${currentRank}/${talent.max}` : ''}
+                    Custa {talent.cost} {talent.cost === 1 ? 'ponto' : 'pontos'} por nível · máximo{' '}
+                    {talent.max} {talent.max === 1 ? 'nível' : 'níveis'}
+                    {currentRank
+                      ? ` · hoje no save: ${currentRank}/${talent.max}`
+                      : ' · hoje no save: 0'}
                   </span>
                   <span
                     className="talent-pips"
@@ -585,8 +665,11 @@ export function DaycareTalents({ saveResumo = null, navigate }) {
                       <i key={pip} className={pip < rank ? 'is-on' : ''} />
                     ))}
                   </span>
-                  <p>{talentEffect(talent, rank)}</p>
-                  {block && <small>{block}</small>}
+                  <p>
+                    <strong>{rank ? `Efeito no nível ${rank}:` : 'Ao ativar:'}</strong>{' '}
+                    {talentEffect(talent, rank || 1)}
+                  </p>
+                  {block && <small>Para liberar: {block}</small>}
                 </div>
                 <div className="talent-planner-stepper">
                   <button

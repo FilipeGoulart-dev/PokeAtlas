@@ -27,6 +27,7 @@ test('um encontro escolhido na Pokédex abre no mapa e conserva a captura', asyn
     'Águas da Rota 24 (nado)',
   );
   await expect(page.getByLabel('Horário dos encontros no mapa')).toHaveValue('dia');
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.locator('.sidebar').getByRole('button', { name: 'Roteiro de captura' }).click();
   await list.getByRole('button', { name: 'Marcar captura de Squirtle' }).click();
   await expect(page.locator('.capture-route-overview output')).toHaveText('1 de 1 capturados');
@@ -41,12 +42,14 @@ test('salva pelo mapa, troca o encontro e aceita um alvo sem local conhecido', a
   await page.goto('/#map/encounter?pokemon=7&area=%C3%81guas+da+Rota+24+%28nado%29&period=dia');
   await page.getByRole('button', { name: 'Salvar no roteiro' }).click();
   await expect(page.getByRole('button', { name: 'No roteiro' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.locator('.sidebar').getByRole('button', { name: 'Roteiro de captura' }).click();
   await page
     .getByRole('combobox', { name: 'Encontro de Squirtle' })
     .selectOption({ label: 'Águas da Rota 25 (nado) · Dia' });
   await page.getByRole('link', { name: 'Ver Squirtle no mapa' }).click();
   await expect(page.getByRole('heading', { name: 'Rota 25', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.locator('.sidebar').getByRole('button', { name: 'Roteiro de captura' }).click();
   await page.getByRole('combobox', { name: 'Novo alvo' }).selectOption('1025');
   await page.getByRole('button', { name: 'Adicionar alvo' }).click();
