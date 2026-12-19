@@ -43,7 +43,7 @@ export default function PokemonMoves({ p }) {
   const [view, setView] = useState('level');
   const source = pueBattle.species[p.id];
   const methods = guideReference.learnMethods[p.id];
-  const game = source ? 'PUE ' + (methods ? release.guideVersion : pueBattle.version) : referenceGame(p.id);
+  const game = source ? 'PUE ' + pueBattle.version : referenceGame(p.id);
   const learnset = source
     ? {
         levelUp: source.learnset.map(([level, id]) => ({ ...pueMoves.get(id), level })),
@@ -85,7 +85,7 @@ export default function PokemonMoves({ p }) {
       {source ? (
         <p className="fine-print">
           Fonte: {game} · golpes cadastrados para {p.name}.{' '}
-          {methods && 'Os métodos identificados seguem o Guia do Jogador.'}
+          {methods && `Os métodos TM/tutor identificados seguem o Guia do Jogador · PUE ${release.guideVersion}.`}
         </p>
       ) : (
         game && (

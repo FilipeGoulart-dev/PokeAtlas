@@ -83,7 +83,7 @@ test('PUE 1.0 maps New Bark encounters and shows the new release in the simulato
   await page.getByRole('button', { name: 'Abrir NEW BARK TOWN', exact: true }).click();
   await expect(page.locator('.destination-panel')).toContainText('New Bark Town');
   await page.goto('/#tools');
-  await expect(page.getByText('Dano do PUE 1.0.0')).toBeVisible();
+  await expect(page.getByText('Dano do PUE 1.0.9')).toBeVisible();
   await page.getByRole('tab', { name: /Comparar/ }).click();
   await expect(page.locator('.pue-move-resources').first()).toContainText('PP por uso');
 });

@@ -175,10 +175,10 @@ test('avisos de golpes separam status (esperado) de learnset divergente', () => 
   assert.match(grovyle.warnings.join(' '), /Golpes de status do save \(Leer\)/);
   assert.match(grovyle.warnings.join(' '), /não um erro/);
   assert.doesNotMatch(grovyle.warnings.join(' '), /learnset pode ter mudado/);
-  // Pidgeotto Nv. 16 tem Air Slash, que na base PUE 1.0.0 só vem no Nv. 57:
+  // Pidgeotto Nv. 16 tem Air Slash, que na base PUE 1.0.9 só vem no Nv. 57:
   // aviso de dano fora da lista, apontando atualização da base da wiki.
   const pidgeotto = members[1];
   assert.match(pidgeotto.warnings.join(' '), /Air Slash/);
-  assert.match(pidgeotto.warnings.join(' '), /base de batalha do PUE 1\.0\.0/);
+  assert.match(pidgeotto.warnings.join(' '), /base de batalha do PUE 1\.0\.9/);
   assert.match(pidgeotto.warnings.join(' '), /atualizar a base de batalha da wiki/);
 });
