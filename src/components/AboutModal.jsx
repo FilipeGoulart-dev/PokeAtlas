@@ -36,10 +36,12 @@ export default function AboutModal({ onClose }) {
         <Shield size={21} />
         <p>
           <strong>Cada informação tem sua fonte.</strong>
-          <br />O mapa detalhado e as equipes usam a extração do PUE {release.version}.
-          Os pedidos, as montarias e os dados de consulta também usam o Guia do Jogador do
-          PUE {release.guideVersion}. A Pokédex nacional inclui espécies de referência. A ausência
-          de encontro selvagem não exclui obtenção por presente, evolução ou evento.
+          <br />
+          Golpes, itens, equipes e o guia foram conferidos com o PUE {release.currentVersion} em 19
+          dez 2026. Parte dos textos de consulta vem do Guia do Jogador do PUE{' '}
+          {release.guideVersion}, e cada tela rotula a versão dos seus dados. A Pokédex nacional
+          inclui espécies de referência. A ausência de encontro selvagem não exclui obtenção por
+          presente, evolução ou evento.
         </p>
       </div>
       <h3>Fontes e créditos</h3>
@@ -47,10 +49,10 @@ export default function AboutModal({ onClose }) {
         <li>
           <strong>{source.name} · tabelas de encontros extraídas do jogo</strong>
           <span>
-            O arquivo {source.fileName} reúne {coverage.encounterRecords.toLocaleString('pt-BR')}
-            {' '}registros de encontro de {coverage.speciesWithEncounters.toLocaleString('pt-BR')}
-            {' '}espécies em {coverage.encounterTables.toLocaleString('pt-BR')} tabelas.
-            Os dados de local, nível, peso e horário são consultados localmente.
+            O arquivo {source.fileName} reúne {coverage.encounterRecords.toLocaleString('pt-BR')}{' '}
+            registros de encontro de {coverage.speciesWithEncounters.toLocaleString('pt-BR')}{' '}
+            espécies em {coverage.encounterTables.toLocaleString('pt-BR')} tabelas. Os dados de
+            local, nível, peso e horário são consultados localmente.
           </span>
         </li>
         <li>

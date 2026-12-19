@@ -311,7 +311,7 @@ export function LocationTip({ saveResumo = null, navigate, onPokemon }) {
       <p className="water-warning" role="note">
         <AlertTriangle size={15} /> Cobertura parcial: encontros de terra só existem no dataset para{' '}
         {tip.coberturaTerra.areas.join(', ')} ({tip.coberturaTerra.registros.length} registros, PUE{' '}
-        {PROGRESS._meta.versao_jogo}). Pesca é do PUE 1.0.8 e nadadores do PUE 1.0.3. Sem casamento
+        {PROGRESS._meta.versao_jogo}). Pesca é do PUE 1.0.8 e nadadores do PUE 1.0.9. Sem casamento
         de local, a dica diz isso em vez de inventar proximidade.
       </p>
       <label className="water-check">
@@ -353,7 +353,7 @@ export function LocationTip({ saveResumo = null, navigate, onPokemon }) {
       {tip.nadadores.length > 0 && (
         <section aria-labelledby="tip-swim">
           <h3 id="tip-swim" className="save-progress-title">
-            <Waves size={17} /> Nadadores em {tip.localizacao} <small>(dados PUE 1.0.3)</small>
+            <Waves size={17} /> Nadadores em {tip.localizacao} <small>(dados PUE 1.0.9)</small>
           </h3>
           <TipRows
             rows={tip.nadadores}

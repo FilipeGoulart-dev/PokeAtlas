@@ -781,7 +781,14 @@
     "Seadra",
     "Kingdra",
     "Blastoise",
-    "Poliwrath"
+    "Poliwrath",
+    "Starmie",
+    "Sharpedo",
+    "Mantine",
+    "Dewgong",
+    "Feraligatr",
+    "Swampert",
+    "Tentacruel"
   ],
   "mealsPerDay": 3,
   "mounts": [
@@ -979,14 +986,6 @@
       "name": "Moltres",
       "type": "aérea",
       "speed": 10
-    },
-    {
-      "name": "Mewtwo",
-      "type": "aérea"
-    },
-    {
-      "name": "Entei",
-      "type": "terrestre"
     },
     {
       "name": "Starmie",

@@ -12,6 +12,7 @@ import { FISHING, PROGRESS, SWIMMERS, saveStatusSets, statusOf } from './pueProg
 import { describeResumo, formatDinheiro, formatTempo, mapSpeciesNames } from './saveImport.js';
 import { attemptsForChance } from './shinyHunts.js';
 import { talentPoints, talentTrees, treePoints } from './pueJourneyTools.js';
+import hiddenAbilities from './data/pue-hidden-abilities.json' with { type: 'json' };
 
 // Áreas pessoais do save (equipe no simulador, Caça Shiny personalizada,
 // Creche/Talentos e cartão do treinador). Tudo deriva do resumo local já
@@ -66,9 +67,14 @@ export function teamMemberView(mon) {
   const nature = pueNatures.includes(mon.nature) ? mon.nature : null;
   if (mon.nature && !nature) warnings.push(`Natureza "${mon.nature}" fora da lista do simulador.`);
 
+  // ability_slot 2 é a Habilidade Oculta da espécie (habilidade_oculta.gd);
+  // 0 e 1 são as comuns da ficha de batalha.
+  const hiddenAbilityId = id ? (hiddenAbilities.species[id] ?? null) : null;
   const abilityId =
     species && Number.isInteger(mon.ability_slot)
-      ? (species.abilities[mon.ability_slot] ?? null)
+      ? mon.ability_slot === 2
+        ? hiddenAbilityId
+        : (species.abilities[mon.ability_slot] ?? null)
       : null;
   if (species && !abilityId)
     warnings.push(
@@ -157,6 +163,7 @@ export function teamMemberView(mon) {
     gender: mon.gender || null,
     nature,
     shiny: mon.shiny === true,
+    alfa: mon.alfa === true || mon.pue_alfa === true,
     friend: Number.isInteger(mon.friend) ? mon.friend : null,
     metZone: mon.met_zone || null,
     metLevel: Number.isInteger(mon.met_level) ? mon.met_level : null,
@@ -165,6 +172,7 @@ export function teamMemberView(mon) {
     ability: abilityId
       ? {
           id: abilityId,
+          hidden: mon.ability_slot === 2,
           name: abilityId
             .split('_')
             .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
@@ -230,7 +238,7 @@ function bestBySpecies(registros, chanceKey) {
 /**
  * Caça Shiny personalizada: shinies possuídos (equipe + caixa do resumo) e
  * alvos restantes (todas as espécies sem shiny possuído), com o melhor ponto
- * de pesca (PUE 1.0.8) e de nadadores (PUE 1.0.3) quando os datasets têm a
+ * de pesca (PUE 1.0.8) e de nadadores (PUE 1.0.9) quando os datasets têm a
  * espécie. Chance shiny é 1/4096 por Pokémon encontrado; a chance combinada
  * na pesca é peso dentro da faixa × 1/4096, rotulada como tal na tela.
  */

@@ -5,7 +5,7 @@
     "galactic_grunt": "Equipe Galáctica",
     "team_magma": "Equipe Magma",
     "story_adversary": "Adversários da história",
-    "regional_trainer": "Treinadores de New Bark e Rota 26"
+    "regional_trainer": "Treinadores das áreas expandidas"
   },
   "enemies": [
     {
@@ -2571,6 +2571,949 @@
       ],
       "sprite": "battles/NPC_023_Youngster.png",
       "note": "Os três Pokémon entram juntos. O nível é o do mais forte da sua equipe menos dois, entre 9 e 16."
+    },
+    {
+      "id": "pue_r1l_youngster_gil",
+      "name": "Gil",
+      "sprite": "npc_youngster.png",
+      "faction": "regional_trainer",
+      "area": "Rota 1 leste",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Rattata",
+          "level": 4,
+          "moves": [],
+          "id": 19,
+          "sprite": "19.png"
+        },
+        {
+          "species": "Sentret",
+          "level": 4,
+          "moves": [],
+          "id": 161,
+          "sprite": "161.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r1l_lass_ana",
+      "name": "Ana",
+      "sprite": "npc_lass.png",
+      "faction": "regional_trainer",
+      "area": "Rota 1 leste",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Pidgey",
+          "level": 4,
+          "moves": [],
+          "id": 16,
+          "sprite": "16.png"
+        },
+        {
+          "species": "Hoppip",
+          "level": 5,
+          "moves": [],
+          "id": 187,
+          "sprite": "187.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r1l_youngster_leo",
+      "name": "Leo",
+      "sprite": "hd2d/NPC_056_School_Kid_M.png",
+      "faction": "regional_trainer",
+      "area": "Rota 1 leste",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Zigzagoon",
+          "level": 5,
+          "moves": [],
+          "id": 263,
+          "sprite": "263.png"
+        },
+        {
+          "species": "Starly",
+          "level": 5,
+          "moves": [],
+          "id": 396,
+          "sprite": "396.png"
+        },
+        {
+          "species": "Bidoof",
+          "level": 5,
+          "moves": [],
+          "id": 399,
+          "sprite": "399.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_vcl_trainee_duda",
+      "name": "Duda",
+      "sprite": "hd2d/NPC_009_Battle_Girl.png",
+      "faction": "regional_trainer",
+      "area": "Viridian leste",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Mankey",
+          "level": 7,
+          "moves": [],
+          "id": 56,
+          "sprite": "56.png"
+        },
+        {
+          "species": "Makuhita",
+          "level": 7,
+          "moves": [],
+          "id": 296,
+          "sprite": "296.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_vcl_trainee_ravi",
+      "name": "Ravi",
+      "sprite": "hd2d/NPC_023_Youngster.png",
+      "faction": "regional_trainer",
+      "area": "Viridian leste",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Nidoran M",
+          "level": 6,
+          "moves": [],
+          "id": 32,
+          "sprite": "32.png"
+        },
+        {
+          "species": "Spearow",
+          "level": 7,
+          "moves": [],
+          "id": 21,
+          "sprite": "21.png"
+        },
+        {
+          "species": "Shinx",
+          "level": 7,
+          "moves": [],
+          "id": 403,
+          "sprite": "403.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r2o_camper_enzo",
+      "name": "Enzo",
+      "sprite": "hd2d/NPC_015_Camper.png",
+      "faction": "regional_trainer",
+      "area": "Rota 2 oeste",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Mankey",
+          "level": 7,
+          "moves": [],
+          "id": 56,
+          "sprite": "56.png"
+        },
+        {
+          "species": "Spearow",
+          "level": 7,
+          "moves": [],
+          "id": 21,
+          "sprite": "21.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r2o_picnicker_iara",
+      "name": "Iara",
+      "sprite": "hd2d/NPC_016_Picnicker.png",
+      "faction": "regional_trainer",
+      "area": "Rota 2 oeste",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Nidoran F",
+          "level": 7,
+          "moves": [],
+          "id": 29,
+          "sprite": "29.png"
+        },
+        {
+          "species": "Hoppip",
+          "level": 6,
+          "moves": [],
+          "id": 187,
+          "sprite": "187.png"
+        },
+        {
+          "species": "Pidgey",
+          "level": 7,
+          "moves": [],
+          "id": 16,
+          "sprite": "16.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r2o_bird_saulo",
+      "name": "Saulo",
+      "sprite": "hd2d/NPC_023_Youngster.png",
+      "faction": "regional_trainer",
+      "area": "Rota 2 oeste",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Spearow",
+          "level": 7,
+          "moves": [],
+          "id": 21,
+          "sprite": "21.png"
+        },
+        {
+          "species": "Pidgey",
+          "level": 7,
+          "moves": [],
+          "id": 16,
+          "sprite": "16.png"
+        },
+        {
+          "species": "Pidgey",
+          "level": 8,
+          "moves": [],
+          "id": 16,
+          "sprite": "16.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_vfo_bug_lino",
+      "name": "Lino",
+      "sprite": "npc_bug_catcher.png",
+      "faction": "regional_trainer",
+      "area": "Floresta de Viridian oeste",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Wurmple",
+          "level": 6,
+          "moves": [],
+          "id": 265,
+          "sprite": "265.png"
+        },
+        {
+          "species": "Kricketot",
+          "level": 6,
+          "moves": [],
+          "id": 401,
+          "sprite": "401.png"
+        },
+        {
+          "species": "Sewaddle",
+          "level": 7,
+          "moves": [],
+          "id": 540,
+          "sprite": "540.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_vfo_picnicker_dora",
+      "name": "Dora",
+      "sprite": "npc_lass.png",
+      "faction": "regional_trainer",
+      "area": "Floresta de Viridian oeste",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Budew",
+          "level": 7,
+          "moves": [],
+          "id": 406,
+          "sprite": "406.png"
+        },
+        {
+          "species": "Shroomish",
+          "level": 7,
+          "moves": [],
+          "id": 285,
+          "sprite": "285.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_vfo_camper_raul",
+      "name": "Raul",
+      "sprite": "npc_camper.png",
+      "faction": "regional_trainer",
+      "area": "Floresta de Viridian oeste",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Seedot",
+          "level": 7,
+          "moves": [],
+          "id": 273,
+          "sprite": "273.png"
+        },
+        {
+          "species": "Pineco",
+          "level": 8,
+          "moves": [],
+          "id": 204,
+          "sprite": "204.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_vfo_bug_ze",
+      "name": "Zé",
+      "sprite": "hd2d/NPC_014_Bug_Catcher.png",
+      "faction": "regional_trainer",
+      "area": "Floresta de Viridian oeste",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Venipede",
+          "level": 8,
+          "moves": [],
+          "id": 543,
+          "sprite": "543.png"
+        },
+        {
+          "species": "Combee",
+          "level": 8,
+          "moves": [],
+          "id": 415,
+          "sprite": "415.png"
+        },
+        {
+          "species": "Scyther",
+          "level": 9,
+          "moves": [],
+          "id": 123,
+          "sprite": "123.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_pwn_hiker_cid",
+      "name": "Cid",
+      "sprite": "npc_hiker.png",
+      "faction": "regional_trainer",
+      "area": "Pewter norte",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Geodude",
+          "level": 10,
+          "moves": [],
+          "id": 74,
+          "sprite": "74.png"
+        },
+        {
+          "species": "Sandshrew",
+          "level": 10,
+          "moves": [],
+          "id": 27,
+          "sprite": "27.png"
+        },
+        {
+          "species": "Geodude",
+          "level": 11,
+          "moves": [],
+          "id": 74,
+          "sprite": "74.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r3s_hiker_otoniel",
+      "name": "Otoniel",
+      "sprite": "npc_hiker.png",
+      "faction": "regional_trainer",
+      "area": "Rota 3 sul",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Geodude",
+          "level": 10,
+          "moves": [],
+          "id": 74,
+          "sprite": "74.png"
+        },
+        {
+          "species": "Sandshrew",
+          "level": 10,
+          "moves": [],
+          "id": 27,
+          "sprite": "27.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r3s_camper_ivan",
+      "name": "Ivan",
+      "sprite": "hd2d/NPC_015_Camper.png",
+      "faction": "regional_trainer",
+      "area": "Rota 3 sul",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Mankey",
+          "level": 9,
+          "moves": [],
+          "id": 56,
+          "sprite": "56.png"
+        },
+        {
+          "species": "Spearow",
+          "level": 9,
+          "moves": [],
+          "id": 21,
+          "sprite": "21.png"
+        },
+        {
+          "species": "Nidoran M",
+          "level": 10,
+          "moves": [],
+          "id": 32,
+          "sprite": "32.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r3s_picnicker_lola",
+      "name": "Lola",
+      "sprite": "hd2d/NPC_016_Picnicker.png",
+      "faction": "regional_trainer",
+      "area": "Rota 3 sul",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Jigglypuff",
+          "level": 9,
+          "moves": [],
+          "id": 39,
+          "sprite": "39.png"
+        },
+        {
+          "species": "Nidoran F",
+          "level": 10,
+          "moves": [],
+          "id": 29,
+          "sprite": "29.png"
+        },
+        {
+          "species": "Mareep",
+          "level": 9,
+          "moves": [],
+          "id": 179,
+          "sprite": "179.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r3s_youngster_caue",
+      "name": "Cauê",
+      "sprite": "npc_youngster.png",
+      "faction": "regional_trainer",
+      "area": "Rota 3 sul",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Rattata",
+          "level": 9,
+          "moves": [],
+          "id": 19,
+          "sprite": "19.png"
+        },
+        {
+          "species": "Sandshrew",
+          "level": 10,
+          "moves": [],
+          "id": 27,
+          "sprite": "27.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r4s_hiker_bento",
+      "name": "Bento",
+      "sprite": "npc_hiker.png",
+      "faction": "regional_trainer",
+      "area": "Rota 4 sul",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Geodude",
+          "level": 11,
+          "moves": [],
+          "id": 74,
+          "sprite": "74.png"
+        },
+        {
+          "species": "Machop",
+          "level": 12,
+          "moves": [],
+          "id": 66,
+          "sprite": "66.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r4s_lass_nanda",
+      "name": "Nanda",
+      "sprite": "hd2d/NPC_026_Lass.png",
+      "faction": "regional_trainer",
+      "area": "Rota 4 sul",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Oddish",
+          "level": 11,
+          "moves": [],
+          "id": 43,
+          "sprite": "43.png"
+        },
+        {
+          "species": "Jigglypuff",
+          "level": 12,
+          "moves": [],
+          "id": 39,
+          "sprite": "39.png"
+        },
+        {
+          "species": "Pidgey",
+          "level": 11,
+          "moves": [],
+          "id": 16,
+          "sprite": "16.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r4s_youngster_davi",
+      "name": "Davi",
+      "sprite": "npc_youngster.png",
+      "faction": "regional_trainer",
+      "area": "Rota 4 sul",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Rattata",
+          "level": 11,
+          "moves": [],
+          "id": 19,
+          "sprite": "19.png"
+        },
+        {
+          "species": "Ekans",
+          "level": 12,
+          "moves": [],
+          "id": 23,
+          "sprite": "23.png"
+        },
+        {
+          "species": "Sentret",
+          "level": 11,
+          "moves": [],
+          "id": 161,
+          "sprite": "161.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r4s_maniac_ulisses",
+      "name": "Ulisses",
+      "sprite": "hd2d/NPC_084_Poke_Maniac.png",
+      "faction": "regional_trainer",
+      "area": "Rota 4 sul",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Cubone",
+          "level": 12,
+          "moves": [],
+          "id": 104,
+          "sprite": "104.png"
+        },
+        {
+          "species": "Slowpoke",
+          "level": 12,
+          "moves": [],
+          "id": 79,
+          "sprite": "79.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_ceo_fisher_tales",
+      "name": "Tales",
+      "sprite": "hd2d/NPC_068_Fisherman.png",
+      "faction": "regional_trainer",
+      "area": "Cerulean oeste",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Poliwag",
+          "level": 13,
+          "moves": [],
+          "id": 60,
+          "sprite": "60.png"
+        },
+        {
+          "species": "Goldeen",
+          "level": 13,
+          "moves": [],
+          "id": 118,
+          "sprite": "118.png"
+        },
+        {
+          "species": "Magikarp",
+          "level": 12,
+          "moves": [],
+          "id": 129,
+          "sprite": "129.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_ceo_swimmer_marina",
+      "name": "Marina",
+      "sprite": "hd2d/NPC_029_Swimmer_F.png",
+      "faction": "regional_trainer",
+      "area": "Cerulean oeste",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Psyduck",
+          "level": 13,
+          "moves": [],
+          "id": 54,
+          "sprite": "54.png"
+        },
+        {
+          "species": "Marill",
+          "level": 14,
+          "moves": [],
+          "id": 183,
+          "sprite": "183.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r25n_bird_alceu",
+      "name": "Alceu",
+      "sprite": "npc_cooltrainer_m.png",
+      "faction": "regional_trainer",
+      "area": "Rota 25 norte",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Wingull",
+          "level": 14,
+          "moves": [],
+          "id": 278,
+          "sprite": "278.png"
+        },
+        {
+          "species": "Pidgeotto",
+          "level": 15,
+          "moves": [],
+          "id": 17,
+          "sprite": "17.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r25n_fisher_noronha",
+      "name": "Noronha",
+      "sprite": "hd2d/NPC_068_Fisherman.png",
+      "faction": "regional_trainer",
+      "area": "Rota 25 norte",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Krabby",
+          "level": 14,
+          "moves": [],
+          "id": 98,
+          "sprite": "98.png"
+        },
+        {
+          "species": "Shellder",
+          "level": 14,
+          "moves": [],
+          "id": 90,
+          "sprite": "90.png"
+        },
+        {
+          "species": "Staryu",
+          "level": 15,
+          "moves": [],
+          "id": 120,
+          "sprite": "120.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r25n_ace_lumen",
+      "name": "Lúmen",
+      "sprite": "npc_cooltrainer_f.png",
+      "faction": "regional_trainer",
+      "area": "Rota 25 norte",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Abra",
+          "level": 14,
+          "moves": [],
+          "id": 63,
+          "sprite": "63.png"
+        },
+        {
+          "species": "Mareep",
+          "level": 15,
+          "moves": [],
+          "id": 179,
+          "sprite": "179.png"
+        },
+        {
+          "species": "Staryu",
+          "level": 15,
+          "moves": [],
+          "id": 120,
+          "sprite": "120.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r25n_camper_tobias",
+      "name": "Tobias",
+      "sprite": "hd2d/NPC_015_Camper.png",
+      "faction": "regional_trainer",
+      "area": "Rota 25 norte",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Bellsprout",
+          "level": 14,
+          "moves": [],
+          "id": 69,
+          "sprite": "69.png"
+        },
+        {
+          "species": "Mankey",
+          "level": 14,
+          "moves": [],
+          "id": 56,
+          "sprite": "56.png"
+        },
+        {
+          "species": "Pidgey",
+          "level": 14,
+          "moves": [],
+          "id": 16,
+          "sprite": "16.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r5l_tamer_inacio",
+      "name": "Inácio",
+      "sprite": "npc_cooltrainer_m.png",
+      "faction": "regional_trainer",
+      "area": "Rota 5 leste",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Ponyta",
+          "level": 16,
+          "moves": [],
+          "id": 77,
+          "sprite": "77.png"
+        },
+        {
+          "species": "Growlithe",
+          "level": 16,
+          "moves": [],
+          "id": 58,
+          "sprite": "58.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r5l_lass_olga",
+      "name": "Olga",
+      "sprite": "hd2d/NPC_026_Lass.png",
+      "faction": "regional_trainer",
+      "area": "Rota 5 leste",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Skitty",
+          "level": 15,
+          "moves": [],
+          "id": 300,
+          "sprite": "300.png"
+        },
+        {
+          "species": "Meowth",
+          "level": 16,
+          "moves": [],
+          "id": 52,
+          "sprite": "52.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_r5l_jogger_caio",
+      "name": "Breno",
+      "sprite": "hd2d/NPC_087_Jogger.png",
+      "faction": "regional_trainer",
+      "area": "Rota 5 leste",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Doduo",
+          "level": 16,
+          "moves": [],
+          "id": 84,
+          "sprite": "84.png"
+        },
+        {
+          "species": "Mankey",
+          "level": 15,
+          "moves": [],
+          "id": 56,
+          "sprite": "56.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_ba_hiker_tobias",
+      "name": "Tobias",
+      "sprite": "npc_hiker.png",
+      "faction": "regional_trainer",
+      "area": "Área expandida (ba)",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Geodude",
+          "level": 9,
+          "moves": [],
+          "id": 74,
+          "sprite": "74.png"
+        },
+        {
+          "species": "Roggenrola",
+          "level": 9,
+          "moves": [],
+          "id": 524,
+          "sprite": "524.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_ba_picnicker_lis",
+      "name": "Lis",
+      "sprite": "npc_lass.png",
+      "faction": "regional_trainer",
+      "area": "Área expandida (ba)",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Deerling",
+          "level": 9,
+          "moves": [],
+          "id": 585,
+          "sprite": "585.png"
+        },
+        {
+          "species": "Skiddo",
+          "level": 9,
+          "moves": [],
+          "id": 672,
+          "sprite": "672.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_ba_ruin_ivo",
+      "name": "Ivo",
+      "sprite": "hd2d/NPC_081_Ruin_Maniac.png",
+      "faction": "regional_trainer",
+      "area": "Área expandida (ba)",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Baltoy",
+          "level": 10,
+          "moves": [],
+          "id": 343,
+          "sprite": "343.png"
+        },
+        {
+          "species": "Natu",
+          "level": 10,
+          "moves": [],
+          "id": 177,
+          "sprite": "177.png"
+        }
+      ]
+    },
+    {
+      "id": "pue_dockhand_vermilion",
+      "name": "Dockhand",
+      "sprite": "hd2d/NPC_080_Worker.png",
+      "faction": "regional_trainer",
+      "area": "Porto de Vermilion",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "party": [
+        {
+          "species": "Wingull",
+          "level": 20,
+          "moves": [
+            "water_gun",
+            "wing_attack",
+            "supersonic",
+            "quick_attack"
+          ],
+          "id": 278,
+          "sprite": "278.png"
+        },
+        {
+          "species": "Machop",
+          "level": 20,
+          "moves": [
+            "karate_chop",
+            "low_kick",
+            "focus_energy",
+            "leer"
+          ],
+          "id": 66,
+          "sprite": "66.png"
+        },
+        {
+          "species": "Carvanha",
+          "level": 22,
+          "moves": [
+            "bite",
+            "aqua_jet",
+            "focus_energy",
+            "scary_face"
+          ],
+          "id": 318,
+          "sprite": "318.png"
+        }
+      ]
     }
   ],
   "rivals": {

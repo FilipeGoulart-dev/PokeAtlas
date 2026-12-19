@@ -24,8 +24,8 @@ import SectionTabs from '../components/SectionTabs.jsx';
 import { BASE } from '../assetPath.js';
 import { battleScenarioHref } from '../battleScenario.js';
 import locations from '../data/pba-locations.js';
-import { leaders, elite } from '../data/guide';
-import { characterPortraitPath, classicTrainerPortraits } from '../trainerProfile.js';
+import { teamBuilderTrainers, TEAM_BUILDER_TRAINERS_VERSION } from '../teamBuilderTrainers.js';
+import { characterPortraitPath } from '../trainerProfile.js';
 import { typeNames, typeColors, pad, matchesPokemon, normalizeSearch } from '../lib';
 import { TYPES } from '../typeChart';
 import TypeBadge from '../TypeBadge.jsx';
@@ -46,7 +46,6 @@ import { moveCatalogue } from '../moveCatalogue.js';
 import { formatChance } from '../locations.js';
 
 const finalForms = pokemon.filter((p) => !p.evolution?.next?.length);
-const trainers = [...leaders, ...elite];
 const localTeamArt = new Set([3, 6, 9, 94, 144, 145, 146, 149, 150, 151]);
 const teamTabs = [
   { id: 'assembly', label: 'Montagem', image: 'sprites/25.png' },
@@ -285,8 +284,17 @@ function TeamIndicator({ icon: Icon, title, types, empty, warn, onClick }) {
   );
 }
 
-function TrainerMatchups({ members, attackTypes, onPokemon, trainerId, setTrainerId }) {
-  const trainer = trainers.find((t) => t.id === trainerId);
+function TrainerMatchups({
+  members,
+  attackTypes,
+  onPokemon,
+  trainerId,
+  setTrainerId,
+  mode,
+  setMode,
+}) {
+  const trainers = teamBuilderTrainers(mode);
+  const trainer = trainers.find((t) => t.id === trainerId) ?? trainers[0];
   const enemies = trainer.team.map(([id, level]) => ({ ...byId[id], level }));
   const matchups = teamVsTrainer(
     members.map((m) => m.p),
@@ -297,6 +305,25 @@ function TrainerMatchups({ members, attackTypes, onPokemon, trainerId, setTraine
   const simulation = battleScenarioHref(trainer.name, enemies, members[0]?.p.id);
   return (
     <div className="trainer-matchups">
+      <div className="leader-mode-switch" role="group" aria-label="Versão das equipes">
+        <button
+          type="button"
+          aria-pressed={mode === 'historia'}
+          className={mode === 'historia' ? 'active' : ''}
+          onClick={() => setMode('historia')}
+        >
+          PUE História
+        </button>
+        <button
+          type="button"
+          aria-pressed={mode === 'padrao'}
+          className={mode === 'padrao' ? 'active' : ''}
+          onClick={() => setMode('padrao')}
+        >
+          Equipes padrão
+        </button>
+        <small>Equipes conferidas com o PUE {TEAM_BUILDER_TRAINERS_VERSION}.</small>
+      </div>
       <div className="trainer-picker" role="tablist" aria-label="Escolher adversário">
         {trainers.map((t) => (
           <button
@@ -307,17 +334,13 @@ function TrainerMatchups({ members, attackTypes, onPokemon, trainerId, setTraine
             onClick={() => setTrainerId(t.id)}
             title={t.name}
           >
-            {classicTrainerPortraits[t.id] && (
-              <img src={characterPortraitPath(classicTrainerPortraits[t.id])} alt="" />
-            )}
+            {t.portrait && <img src={characterPortraitPath(t.portrait)} alt="" />}
             <span>{t.name}</span>
           </button>
         ))}
       </div>
       <div className="readiness team-trainer-readiness">
-        {classicTrainerPortraits[trainer.id] && (
-          <img src={characterPortraitPath(classicTrainerPortraits[trainer.id])} alt="" />
-        )}
+        {trainer.portrait && <img src={characterPortraitPath(trainer.portrait)} alt="" />}
         <div>
           <strong>{readiness}%</strong>
           <span>
@@ -424,7 +447,8 @@ function EvSpots({ build }) {
 
 export default function TeamBuilderPage({ team, setTeam, caught, favorites, onPokemon, flash }) {
   const [tab, setTab] = useState('assembly');
-  const [trainerId, setTrainerId] = useState(trainers[0].id);
+  const [trainerId, setTrainerId] = useState('brock');
+  const [trainerMode, setTrainerMode] = useState('historia');
   const [coverageMode, setCoverageMode] = useState('stab');
   const [openBuild, setOpenBuild] = useState(null);
   const [replacementId, setReplacementId] = useState(null);
@@ -752,6 +776,8 @@ export default function TeamBuilderPage({ team, setTeam, caught, favorites, onPo
                     onPokemon={onPokemon}
                     trainerId={trainerId}
                     setTrainerId={setTrainerId}
+                    mode={trainerMode}
+                    setMode={setTrainerMode}
                   />
                 )}
                 {tab === 'builds' && detailed && (

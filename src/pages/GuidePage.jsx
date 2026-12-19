@@ -39,13 +39,15 @@ import {
   Search,
 } from 'lucide-react';
 
-const storyBattles = new Map([
-  ...battles.enemies,
-  ...battles.rivals.story,
-  ...battles.league.story.entrants,
-  ...battles.league.story.exams,
-  battles.league.story.champion,
-].map((trainer) => [trainer.id, trainer]));
+const storyBattles = new Map(
+  [
+    ...battles.enemies,
+    ...battles.rivals.story,
+    ...battles.league.story.entrants,
+    ...battles.league.story.exams,
+    battles.league.story.champion,
+  ].map((trainer) => [trainer.id, trainer]),
+);
 
 function GuideTrainerArt({ portrait, name, className, loading }) {
   const [failedPortrait, setFailedPortrait] = useState(null);
@@ -66,7 +68,11 @@ function GuideStepArt({ figures }) {
     const image = characterPortrait(id, portrait);
     if (!image) return [];
     const label = name ?? storyBattles.get(id)?.name;
-    const prefix = image.illustrative ? 'Retrato ilustrativo de ' : portrait ? 'Retrato de ' : 'Retrato de confronto de ';
+    const prefix = image.illustrative
+      ? 'Retrato ilustrativo de '
+      : portrait
+        ? 'Retrato de '
+        : 'Retrato de confronto de ';
     return [{ key: id ?? label, label, ...image, alt: prefix + label }];
   });
   if (portraits.length === 0) return null;
@@ -75,7 +81,12 @@ function GuideStepArt({ figures }) {
     <div className="chapter-step-art">
       {portraits.map(({ key, label, file, alt, illustrative }) => (
         <figure key={key}>
-          <GuideTrainerArt portrait={file} name={alt} className="chapter-step-image" loading="lazy" />
+          <GuideTrainerArt
+            portrait={file}
+            name={alt}
+            className="chapter-step-image"
+            loading="lazy"
+          />
           <figcaption>
             {label}
             {illustrative && <small className="portrait-note">Retrato ilustrativo</small>}
@@ -244,30 +255,33 @@ function ExplorationGuide() {
   );
 }
 
-function Campaign({
-  progress,
-  onToggleChapter,
-  chapter,
-  setChapter,
-  onPokemon,
-  onLeaders,
-}) {
-  const currentIndex = Math.max(0, chapters.findIndex((c) => c.id === chapter));
+function Campaign({ progress, onToggleChapter, chapter, setChapter, onPokemon, onLeaders }) {
+  const currentIndex = Math.max(
+    0,
+    chapters.findIndex((c) => c.id === chapter),
+  );
   const current = chapters[currentIndex];
   const places = mapNodes.filter((node) => node.chapter === current.id);
   const event = staticEncounters[current.pokemon];
-  const eventHref = event && !event.scripted && places.some(({ id }) => id === event.nodeId)
-    ? encounterMapHref(current.pokemon, { nodeId: event.nodeId, location: event.place })
-    : null;
+  const eventHref =
+    event && !event.scripted && places.some(({ id }) => id === event.nodeId)
+      ? encounterMapHref(current.pokemon, { nodeId: event.nodeId, location: event.place })
+      : null;
   const gymLeader = pbaLeaders.find(({ id }) => id === current.gymLeaderId);
-  const gym = gymTeams[{ lt_surge: 'surge', giovanni: 'giovanni_gym' }[gymLeader?.id] ?? gymLeader?.id];
+  const gym =
+    gymTeams[{ lt_surge: 'surge', giovanni: 'giovanni_gym' }[gymLeader?.id] ?? gymLeader?.id];
   const battle = storyBattles.get(current.battleTrainerId);
   const image = characterPortrait(
     current.portraitId ?? current.battleTrainerId,
     gym?.storyPortrait ?? gymLeader?.pueStoryPortrait ?? current.portrait,
   );
-  const portraitName = gym?.storyName ?? gymLeader?.pueStoryTrainerName ?? gymLeader?.name
-    ?? current.trainerName ?? battle?.name ?? current.trainer.replaceAll('_', ' ');
+  const portraitName =
+    gym?.storyName ??
+    gymLeader?.pueStoryTrainerName ??
+    gymLeader?.name ??
+    current.trainerName ??
+    battle?.name ??
+    current.trainer.replaceAll('_', ' ');
   const previous = chapters[currentIndex - 1];
   const next = chapters[currentIndex + 1];
   return (
@@ -327,7 +341,13 @@ function Campaign({
             <GuideTrainerArt
               key={current.id}
               portrait={image?.file}
-              name={(image?.illustrative ? 'Retrato ilustrativo de ' : current.portrait ? 'Retrato de ' : 'Retrato de confronto de ') + portraitName}
+              name={
+                (image?.illustrative
+                  ? 'Retrato ilustrativo de '
+                  : current.portrait
+                    ? 'Retrato de '
+                    : 'Retrato de confronto de ') + portraitName
+              }
               className="chapter-trainer"
             />
             <PokemonSprite
@@ -356,7 +376,9 @@ function Campaign({
                   name={'Retrato de ' + current.scenePortrait.name}
                   loading="lazy"
                 />
-                <figcaption>{current.scenePortrait.name} · {current.scenePortrait.location}</figcaption>
+                <figcaption>
+                  {current.scenePortrait.name} · {current.scenePortrait.location}
+                </figcaption>
               </figure>
             )}
             <div className="beginner-tip">
@@ -366,7 +388,11 @@ function Campaign({
               <p>{current.tip}</p>
             </div>
             <div className="chapter-related">
-              {eventHref && <a className="secondary-button" href={eventHref}><MapPin size={15} /> Ver encontro de {pokemonById[current.pokemon].name} no mapa</a>}
+              {eventHref && (
+                <a className="secondary-button" href={eventHref}>
+                  <MapPin size={15} /> Ver encontro de {pokemonById[current.pokemon].name} no mapa
+                </a>
+              )}
               {places.map((place) => (
                 <a className="text-button" key={place.id} href={'#map/place/' + place.id}>
                   <MapPin size={14} /> {place.name} no mapa
@@ -393,10 +419,7 @@ function Campaign({
               <button disabled={!previous} onClick={() => previous && setChapter(previous.id)}>
                 <ChevronLeft size={16} /> Etapa anterior
               </button>
-              <button
-                disabled={!next}
-                onClick={() => next && setChapter(next.id)}
-              >
+              <button disabled={!next} onClick={() => next && setChapter(next.id)}>
                 Próxima etapa <ChevronRight size={16} />
               </button>
             </div>
@@ -449,6 +472,8 @@ const explorationLinks = [
   ['concursos', 'Concursos'],
   ['calculadora-captura', 'Calculadora de captura'],
   ['eventos', 'Eventos do mapa'],
+  ['alfa', 'Alfa e Habilidade Oculta'],
+  ['moradores', 'Moradores e prêmios'],
 ];
 
 const progressionLinks = [
@@ -457,6 +482,7 @@ const progressionLinks = [
   ['planejador-talentos', 'Planejador de talentos'],
   ['amizade', 'Amizade'],
   ['evolucao', 'Evolução'],
+  ['rankings', 'Rankings e PvP'],
 ];
 
 function JourneyTopicsNav({ links }) {
@@ -513,7 +539,8 @@ export default function GuidePage(props) {
           <p>Acompanhe a campanha, consulte os pedidos e planeje a evolução do seu time.</p>
         </div>
         <span className="reference-chip">
-          <BookOpen size={14} /> Guia do Jogador · PUE {release.guideVersion}
+          <BookOpen size={14} /> Guia do Jogador · PUE {release.guideVersion} · dados conferidos com
+          o PUE {release.currentVersion}
         </span>
       </div>
       <SectionTabs

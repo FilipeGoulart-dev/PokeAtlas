@@ -8,6 +8,7 @@ import PokemonLocations from '../PokemonLocations';
 import SectionTabs from './SectionTabs.jsx';
 import { daycareSpecies } from '../pueDaycare.js';
 import pueAbilities from '../data/pue-abilities.json' with { type: 'json' };
+import pueHiddenAbilities from '../data/pue-hidden-abilities.json' with { type: 'json' };
 import puePokedex from '../data/pue-pokedex.json' with { type: 'json' };
 import pueTypeChart from '../data/pue-type-chart.json' with { type: 'json' };
 import TypeBadge from '../TypeBadge.jsx';
@@ -35,6 +36,7 @@ function AbilityDetails({ pokemon }) {
   const referenceNames = new Map(
     pokemon.abilities.map((name) => [name.toLowerCase().replace(/[^a-z0-9]/g, ''), name]),
   );
+  const hiddenId = pueHiddenAbilities.species[pokemon.id];
   const abilities =
     gameIds?.map((id) => ({
       name:
@@ -42,28 +44,48 @@ function AbilityDetails({ pokemon }) {
         id.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()),
       effect: pueAbilities.effects[id],
     })) ?? pokemon.abilities.map((name) => ({ name }));
+  if (hiddenId && !gameIds?.includes(hiddenId)) {
+    abilities.push({
+      name:
+        referenceNames.get(hiddenId.replaceAll('_', '')) ||
+        hiddenId.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()),
+      effect: pueAbilities.effects[hiddenId],
+      hidden: true,
+    });
+  }
   return (
     <section>
       <div className="detail-section-label">
         {gameIds ? 'Habilidades cadastradas no PUE' : 'Habilidades de referência'}
       </div>
       <div className="abilities">
-        {abilities.map(({ name }) => (
+        {abilities.map(({ name, hidden }) => (
           <span key={name}>
             <Sparkles size={14} />
             {name}
+            {hidden ? ' (oculta)' : ''}
           </span>
         ))}
       </div>
+      {hiddenId && (
+        <p className="fine-print">
+          Habilidade Oculta: selvagem comum tem 1 em 100 de chance de vir com ela; na creche, a mãe
+          (ou o pai que não é Ditto) com a oculta passa para 60% dos filhotes.
+        </p>
+      )}
       {abilities.some(({ effect }) => effect) && (
         <details className="battle-move-details">
           <summary>Efeitos no combate do PUE</summary>
           <ul>
             {abilities
               .filter(({ effect }) => effect)
-              .map(({ name, effect }) => (
+              .map(({ name, effect, hidden }) => (
                 <li key={name}>
-                  <strong>{name}.</strong> {effect}
+                  <strong>
+                    {name}
+                    {hidden ? ' (oculta)' : ''}.
+                  </strong>{' '}
+                  {effect}
                 </li>
               ))}
           </ul>
@@ -256,7 +278,11 @@ export default function PokemonDetail({
           {favorite ? 'Favorito' : 'Favoritar'}
         </button>
         {onAddCaptureTarget && (
-          <button type="button" className="secondary-button" onClick={captureTarget ? onOpenCaptureRoute : () => onAddCaptureTarget()}>
+          <button
+            type="button"
+            className="secondary-button"
+            onClick={captureTarget ? onOpenCaptureRoute : () => onAddCaptureTarget()}
+          >
             <MapPin size={17} aria-hidden="true" />
             {captureTarget ? 'Abrir roteiro de captura' : 'Adicionar ao roteiro'}
           </button>
@@ -286,146 +312,160 @@ export default function PokemonDetail({
         value={tab}
         onChange={setTab}
       >
-      <div className="detail-content">
-        {tab === 'about' && (
-          <>
-            <p className="pokemon-description">
-              {descriptions[p.id] ||
-                (p.referenceOnly
-                  ? `${p.name} integra a Pokédex nacional. Sua disponibilidade em Pokémon Battle Advanced não foi confirmada.`
-                  : `${p.name} faz parte dos 151 Pokémon originais de Kanto. Consulte os atributos de FireRed/LeafGreen e os locais de encontro nas outras abas para planejar sua equipe.`)}
-            </p>
-            <AbilityDetails pokemon={p} />
-            <h3>
-              Atributos base <span>{game ? 'PUE ' + puePokedex.version : 'Referência'}</span>
-            </h3>
-            <div className="stat-list">
-              {stats.map(([name, value], i) => (
-                <div className="stat" key={name}>
-                  <span>
-                    {['HP', 'Ataque', 'Defesa', 'Atq. especial', 'Def. especial', 'Velocidade'][i]}
-                  </span>
-                  <strong>{value}</strong>
-                  <div>
-                    <i
-                      style={{
-                        width: `${(value / 255) * 100}%`,
-                        background: typeColors[types[0]],
-                      }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="stat-total">
-              Total <strong>{stats.reduce((sum, [, value]) => sum + value, 0)}</strong>
-            </div>
-            <div className="matchup-section">
-              <h3>Fraquezas de tipo</h3>
-              <div className="matchup-list">
-                {matchups
-                  .filter((x) => x.multiplier > 1)
-                  .map((x) => (
-                    <span key={x.type}>
-                      <TypeBadge type={x.type} />
-                      <strong>×{x.multiplier}</strong>
-                    </span>
-                  ))}
-              </div>
-              <p className="fine-print">
-                {game ? 'Tabela de tipos do PUE.' : 'Tabela de referência com o tipo Fada.'}{' '}
-                Habilidades como Levitate podem alterar as imunidades.
+        <div className="detail-content">
+          {tab === 'about' && (
+            <>
+              <p className="pokemon-description">
+                {descriptions[p.id] ||
+                  (p.referenceOnly
+                    ? `${p.name} integra a Pokédex nacional. Sua disponibilidade em Pokémon Battle Advanced não foi confirmada.`
+                    : `${p.name} faz parte dos 151 Pokémon originais de Kanto. Consulte os atributos de FireRed/LeafGreen e os locais de encontro nas outras abas para planejar sua equipe.`)}
               </p>
-            </div>
-          </>
-        )}
-        {tab === 'locations' && (
-          <>
-            <PokemonLocations p={p} onMapLink={onMapLink} onAddCaptureTarget={onAddCaptureTarget} plannedHref={captureTarget?.href} />
-            {p.id === 349 && (
-              <div className="info-note">
-                <h3>Jogos oficiais</h3>
-                <a
-                  className="text-button"
-                  href="#feebas"
-                  onClick={(event) => {
-                    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) onClose();
-                  }}
-                >
-                  Abrir diário dos Pontos de Feebas
-                </a>
+              <AbilityDetails pokemon={p} />
+              <h3>
+                Atributos base <span>{game ? 'PUE ' + puePokedex.version : 'Referência'}</span>
+              </h3>
+              <div className="stat-list">
+                {stats.map(([name, value], i) => (
+                  <div className="stat" key={name}>
+                    <span>
+                      {
+                        ['HP', 'Ataque', 'Defesa', 'Atq. especial', 'Def. especial', 'Velocidade'][
+                          i
+                        ]
+                      }
+                    </span>
+                    <strong>{value}</strong>
+                    <div>
+                      <i
+                        style={{
+                          width: `${(value / 255) * 100}%`,
+                          background: typeColors[types[0]],
+                        }}
+                      />
+                    </div>
+                  </div>
+                ))}
               </div>
-            )}
-            {daycareSpecies[p.id] && onOpenBreeding && (
-              <button type="button" className="secondary-button capture-breeding" onClick={onOpenBreeding}>
-                Simular {p.name} no PokeCriação
-              </button>
-            )}
-          </>
-        )}
-        {(tab === 'moves' || tab === 'build') && (
-          <Suspense fallback={<p className="subtle">Carregando…</p>}>
-            {tab === 'moves' ? (
-              <PokemonMoves p={p} />
-            ) : (
-              <PokemonBuildTab p={p} onOpenTeam={onOpenTeam} />
-            )}
-          </Suspense>
-        )}
-        {tab === 'evolution' && (
-          <>
-            <h3>Linha evolutiva</h3>
-            <p className="subtle">Selecione um Pokémon para abrir sua ficha.</p>
-            <div className="evolution-line">
-              {prev && (
-                <>
-                  <button onClick={() => onSelect(prev.id)}>
-                    <PokemonSprite id={prev.id} alt={prev.name} />
-                    <strong>{prev.name}</strong>
-                    <small>{parent.method}</small>
-                  </button>
-                  <ArrowRight size={19} />
-                </>
+              <div className="stat-total">
+                Total <strong>{stats.reduce((sum, [, value]) => sum + value, 0)}</strong>
+              </div>
+              <div className="matchup-section">
+                <h3>Fraquezas de tipo</h3>
+                <div className="matchup-list">
+                  {matchups
+                    .filter((x) => x.multiplier > 1)
+                    .map((x) => (
+                      <span key={x.type}>
+                        <TypeBadge type={x.type} />
+                        <strong>×{x.multiplier}</strong>
+                      </span>
+                    ))}
+                </div>
+                <p className="fine-print">
+                  {game ? 'Tabela de tipos do PUE.' : 'Tabela de referência com o tipo Fada.'}{' '}
+                  Habilidades como Levitate podem alterar as imunidades.
+                </p>
+              </div>
+            </>
+          )}
+          {tab === 'locations' && (
+            <>
+              <PokemonLocations
+                p={p}
+                onMapLink={onMapLink}
+                onAddCaptureTarget={onAddCaptureTarget}
+                plannedHref={captureTarget?.href}
+              />
+              {p.id === 349 && (
+                <div className="info-note">
+                  <h3>Jogos oficiais</h3>
+                  <a
+                    className="text-button"
+                    href="#feebas"
+                    onClick={(event) => {
+                      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey)
+                        onClose();
+                    }}
+                  >
+                    Abrir diário dos Pontos de Feebas
+                  </a>
+                </div>
               )}
-              <button className="current" onClick={() => {}}>
-                <PokemonSprite id={p.id} alt={p.name} />
-                <strong>{p.name}</strong>
-                <small>Você está aqui</small>
-              </button>
-              {next.map(({ p: np, method }) => (
-                <React.Fragment key={np.id + '-' + method}>
-                  <ArrowRight size={19} />
-                  <button onClick={() => onSelect(np.id)}>
-                    <PokemonSprite id={np.id} alt={np.name} />
-                    <strong>{np.name}</strong>
-                    <small>{method}</small>
-                  </button>
-                </React.Fragment>
-              ))}
-            </div>
-            {!prev && !next.length && (
-              <div className="info-note">
-                <Info size={17} />
-                <p>Nenhuma evolução registrada nesta Pokédex.</p>
+              {daycareSpecies[p.id] && onOpenBreeding && (
+                <button
+                  type="button"
+                  className="secondary-button capture-breeding"
+                  onClick={onOpenBreeding}
+                >
+                  Simular {p.name} no PokeCriação
+                </button>
+              )}
+            </>
+          )}
+          {(tab === 'moves' || tab === 'build') && (
+            <Suspense fallback={<p className="subtle">Carregando…</p>}>
+              {tab === 'moves' ? (
+                <PokemonMoves p={p} />
+              ) : (
+                <PokemonBuildTab p={p} onOpenTeam={onOpenTeam} />
+              )}
+            </Suspense>
+          )}
+          {tab === 'evolution' && (
+            <>
+              <h3>Linha evolutiva</h3>
+              <p className="subtle">Selecione um Pokémon para abrir sua ficha.</p>
+              <div className="evolution-line">
+                {prev && (
+                  <>
+                    <button onClick={() => onSelect(prev.id)}>
+                      <PokemonSprite id={prev.id} alt={prev.name} />
+                      <strong>{prev.name}</strong>
+                      <small>{parent.method}</small>
+                    </button>
+                    <ArrowRight size={19} />
+                  </>
+                )}
+                <button className="current" onClick={() => {}}>
+                  <PokemonSprite id={p.id} alt={p.name} />
+                  <strong>{p.name}</strong>
+                  <small>Você está aqui</small>
+                </button>
+                {next.map(({ p: np, method }) => (
+                  <React.Fragment key={np.id + '-' + method}>
+                    <ArrowRight size={19} />
+                    <button onClick={() => onSelect(np.id)}>
+                      <PokemonSprite id={np.id} alt={np.name} />
+                      <strong>{np.name}</strong>
+                      <small>{method}</small>
+                    </button>
+                  </React.Fragment>
+                ))}
               </div>
-            )}
-          </>
-        )}
-        {['about', 'evolution'].includes(tab) && (
-          <p className="source-note">
-            <Info size={13} />
-            {game
-              ? 'Tipos, atributos e evoluções do PUE ' +
-                puePokedex.version +
-                '. Consulte Onde encontrar para verificar os encontros.'
-              : p.referenceOnly
-                ? 'Dados de referência: PokeAPI. A disponibilidade e as regras no Pokémon Battle Advanced não foram confirmadas. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.'
-                : p.special
-                  ? 'Pokémon adicionado com o mod Pokémon Battle Advanced Coop. Atributos, habilidades e evoluções usam dados oficiais de referência; a implementação do mod pode variar. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.'
-                  : 'Localizações: PBA Wiki, a partir do Markdown fornecido. Atributos de FireRed/LeafGreen; a linha evolutiva inclui as gerações posteriores. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.'}
-          </p>
-        )}
-      </div>
+              {!prev && !next.length && (
+                <div className="info-note">
+                  <Info size={17} />
+                  <p>Nenhuma evolução registrada nesta Pokédex.</p>
+                </div>
+              )}
+            </>
+          )}
+          {['about', 'evolution'].includes(tab) && (
+            <p className="source-note">
+              <Info size={13} />
+              {game
+                ? 'Tipos, atributos e evoluções do PUE ' +
+                  puePokedex.version +
+                  '. Consulte Onde encontrar para verificar os encontros.'
+                : p.referenceOnly
+                  ? 'Dados de referência: PokeAPI. A disponibilidade e as regras no Pokémon Battle Advanced não foram confirmadas. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.'
+                  : p.special
+                    ? 'Pokémon adicionado com o mod Pokémon Battle Advanced Coop. Atributos, habilidades e evoluções usam dados oficiais de referência; a implementação do mod pode variar. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.'
+                    : 'Localizações: PBA Wiki, a partir do Markdown fornecido. Atributos de FireRed/LeafGreen; a linha evolutiva inclui as gerações posteriores. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.'}
+            </p>
+          )}
+        </div>
       </SectionTabs>
       <div className="detail-pagination">
         <button disabled={position === 0} onClick={() => onSelect(pokemon[position - 1].id)}>
