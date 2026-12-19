@@ -392,9 +392,8 @@ test('Kai and Lia story portraits can be previewed and saved as avatars', async 
   const profile = page.getByRole('button', { name: 'Personalizar treinador: Treinador', exact: true });
   await profile.click();
   const dialog = page.getByRole('dialog', { name: 'Personalizar treinador', exact: true });
-  await dialog.getByRole('button', { name: 'Retratos do PUE', exact: true }).click();
   for (const [name, file] of [['Kai · História', 'pue_v1_kai.png'], ['Lia · História', 'pue_v1_lia.png']]) {
-    await dialog.getByRole('radio', { name, exact: true }).check();
+    await dialog.getByRole('radio', { name: name + ' PUE', exact: true }).check();
     const preview = dialog.getByRole('img', { name: 'Avatar: ' + name, exact: true });
     await expect(preview).toHaveAttribute('src', '/trainers/pue/versus/' + file);
     await expect.poll(() => preview.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);

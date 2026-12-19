@@ -1,36 +1,17 @@
-import { useState } from 'react';
 import { Check } from 'lucide-react';
-import { trainerAvatars, trainerAvatarPath } from './trainerProfile.js';
+import { trainerAvatars, trainerAvatarCollection, trainerAvatarPath } from './trainerProfile.js';
 
+// Grade única: retratos clássicos e do PUE juntos, com selo discreto de
+// origem em cada um (também diferencia nomes repetidos, como os dois Brock).
 export default function TrainerAvatarPicker({ avatarId, onChange }) {
-  const [showPue, setShowPue] = useState(() =>
-    trainerAvatars.some((avatar) => avatar.id === avatarId && avatar.id.startsWith('pue_')),
-  );
-  const avatars = trainerAvatars.filter((avatar) => avatar.id.startsWith('pue_') === showPue);
-
   return (
     <fieldset className="trainer-avatar-fieldset">
       <legend>Escolha seu avatar</legend>
-      <div className="trainer-avatar-collections" role="group" aria-label="Estilos de avatar">
-        <button
-          type="button"
-          className="secondary-button"
-          aria-pressed={!showPue}
-          onClick={() => setShowPue(false)}
-        >
-          Retratos clássicos
-        </button>
-        <button
-          type="button"
-          className="secondary-button"
-          aria-pressed={showPue}
-          onClick={() => setShowPue(true)}
-        >
-          Retratos do PUE
-        </button>
-      </div>
+      <p className="subtle trainer-avatar-hint">
+        Retratos clássicos e do PUE, todos juntos — o selo mostra a origem de cada um.
+      </p>
       <div className="trainer-avatar-grid">
-        {avatars.map((avatar) => (
+        {trainerAvatars.map((avatar) => (
           <label
             key={avatar.id}
             className={`trainer-avatar-option ${avatarId === avatar.id ? 'selected' : ''}`}
@@ -50,6 +31,7 @@ export default function TrainerAvatarPicker({ avatarId, onChange }) {
                 loading="lazy"
               />
               <span>{avatar.name}</span>
+              <span className="trainer-avatar-collection">{trainerAvatarCollection(avatar)}</span>
               {avatarId === avatar.id && (
                 <Check size={13} className="trainer-avatar-check" aria-hidden="true" />
               )}

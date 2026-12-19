@@ -87,7 +87,7 @@ test('gym leaders, league, rivals and original sprites', async ({ page }) => {
   await league.getByRole('tab', { name: 'Elite dos Quatro' }).click();
   await expect(league.locator('.trainer-card')).toHaveCount(4);
   await expect(league.getByRole('heading', { name: 'Lorelei' })).toBeVisible();
-  await categories.getByRole('tab', { name: 'Rival', exact: true }).click();
+  await categories.getByRole('tab', { name: 'Rival Clássico', exact: true }).click();
   const rival = page.getByRole('tabpanel', { name: 'Rival' });
   await expect(rival.getByRole('heading', { name: 'Kai' }).first()).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
@@ -357,9 +357,9 @@ test('trainer name and original-game avatar preview, save and persist across pag
     .getByRole('button', { name: 'Personalizar treinador: Treinador', exact: true })
     .click();
   const dialog = page.getByRole('dialog', { name: 'Personalizar treinador', exact: true });
-  await expect(dialog.getByRole('radio')).toHaveCount(17);
+  await expect(dialog.getByRole('radio')).toHaveCount(36);
   await dialog.getByLabel('Nome do treinador').fill('  João de Kanto  ');
-  await dialog.getByRole('radio', { name: 'Leaf', exact: true }).check();
+  await dialog.getByRole('radio', { name: 'Leaf Clássico', exact: true }).check();
   await expect(dialog.locator('.trainer-preview')).toContainText('Olá, João de Kanto!');
   await expect(dialog.locator('.trainer-preview img')).toHaveAttribute(
     'src',
@@ -379,7 +379,7 @@ test('trainer name and original-game avatar preview, save and persist across pag
   await page
     .getByRole('button', { name: 'Personalizar treinador: João de Kanto', exact: true })
     .click();
-  await expect(dialog.getByRole('radio', { name: 'Leaf', exact: true })).toBeChecked();
+  await expect(dialog.getByRole('radio', { name: 'Leaf Clássico', exact: true })).toBeChecked();
   await expect(dialog.getByLabel('Nome do treinador')).toHaveValue('João de Kanto');
   for (const name of ['red_battle', 'green_battle'])
     expect((await request.get(`/trainers/pue/versus/${name}.png`)).status()).toBe(200);
@@ -398,13 +398,13 @@ test('trainer edits cancel without saving and whitespace-only names are rejected
   await expect(dialog.getByRole('alert')).toHaveText('Digite um nome para o seu treinador.');
   await expect(dialog.getByLabel('Nome do treinador')).toBeFocused();
   await dialog.getByLabel('Nome do treinador').fill('Misty fã');
-  await dialog.getByRole('radio', { name: 'Misty', exact: true }).check();
+  await dialog.getByRole('radio', { name: 'Misty Clássico', exact: true }).check();
   await dialog.getByRole('button', { name: 'Cancelar' }).click();
   await expect(page.locator('.profile-text')).toContainText('Olá, Treinador!');
   await page
     .getByRole('button', { name: 'Personalizar treinador: Treinador', exact: true })
     .click();
-  await expect(dialog.getByRole('radio', { name: 'Rival', exact: true })).toBeChecked();
+  await expect(dialog.getByRole('radio', { name: 'Rival Clássico', exact: true })).toBeChecked();
   await dialog.getByLabel('Nome do treinador').fill('Outro nome');
   await page.keyboard.press('Escape');
   await page.reload();
@@ -427,11 +427,11 @@ test('trainer profile works on mobile, with keyboard avatar selection and malfor
   const input = dialog.getByLabel('Nome do treinador');
   await expect(input).toHaveAttribute('maxlength', '24');
   await input.fill('Treinadora Ágata');
-  const red = dialog.getByRole('radio', { name: 'Red', exact: true });
+  const red = dialog.getByRole('radio', { name: 'Red Clássico', exact: true });
   await red.focus();
   await page.keyboard.press('Space');
   await page.keyboard.press('ArrowRight');
-  await expect(dialog.getByRole('radio', { name: 'Leaf', exact: true })).toBeChecked();
+  await expect(dialog.getByRole('radio', { name: 'Leaf Clássico', exact: true })).toBeChecked();
   expect(
     await dialog.evaluate((element) => element.scrollWidth <= element.clientWidth),
   ).toBeTruthy();

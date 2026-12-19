@@ -5,6 +5,10 @@ import {
   trainerAvatars,
   trainerAvatarPath,
   cleanTrainerName,
+  decideSaveTrainerName,
+  sanitizeTrainerNameSource,
+  trainerAvatarCollection,
+  trainerNameSourceOnSave,
   resolveTrainerProfile,
   TRAINER_NAME_LIMIT,
   ONBOARDING_STORAGE_KEY,
@@ -48,6 +52,53 @@ test('invalid stored names and avatar IDs fall back to safe defaults', () => {
     name: 'Filipe',
     avatar: { id: 'leaf', name: 'Leaf', portrait: 'green_battle.png' },
   });
+});
+
+test('avatar collection badge separates classic and PUE portraits in one grid', () => {
+  assert.equal(trainerAvatarCollection({ id: 'brock' }), 'Clássico');
+  assert.equal(trainerAvatarCollection({ id: 'pue_brock' }), 'PUE');
+  assert.equal(trainerAvatars.length, 36);
+});
+
+test('save trainer name is adopted unless a manual name was personalized', () => {
+  // Sem personalização (nome padrão ou vazio): adota o nome do save.
+  assert.deepEqual(decideSaveTrainerName('Treinador', null, 'PHELLPS'), {
+    name: 'PHELLPS',
+    source: 'save',
+  });
+  assert.deepEqual(decideSaveTrainerName('', null, '  PHELLPS  '), {
+    name: 'PHELLPS',
+    source: 'save',
+  });
+  // Nome já vindo de save: reimportação atualiza.
+  assert.deepEqual(decideSaveTrainerName('PHELLPS', 'save', 'NOVO'), {
+    name: 'NOVO',
+    source: 'save',
+  });
+  // Nome personalizado manualmente nunca é sobrescrito.
+  assert.equal(decideSaveTrainerName('Filipe', 'manual', 'PHELLPS'), null);
+  // Nome salvo antes de a origem existir conta como personalização.
+  assert.equal(decideSaveTrainerName('Filipe', null, 'PHELLPS'), null);
+  // Já igual: só registra a origem uma vez.
+  assert.deepEqual(decideSaveTrainerName('PHELLPS', null, 'PHELLPS'), {
+    name: 'PHELLPS',
+    source: 'save',
+  });
+  assert.equal(decideSaveTrainerName('PHELLPS', 'save', 'PHELLPS'), null);
+  // Save sem nome válido não mexe em nada.
+  assert.equal(decideSaveTrainerName('Treinador', null, '   '), null);
+  assert.equal(decideSaveTrainerName('Treinador', null, null), null);
+});
+
+test('trainer name source saved from the editor is predictable', () => {
+  assert.equal(trainerNameSourceOnSave('Filipe', 'PHELLPS'), 'manual');
+  assert.equal(trainerNameSourceOnSave('PHELLPS', 'PHELLPS'), 'save');
+  assert.equal(trainerNameSourceOnSave('Treinador', 'PHELLPS'), null);
+  assert.equal(trainerNameSourceOnSave('Filipe', null), 'manual');
+  assert.equal(sanitizeTrainerNameSource('manual'), 'manual');
+  assert.equal(sanitizeTrainerNameSource('save'), 'save');
+  assert.equal(sanitizeTrainerNameSource('outra'), null);
+  assert.equal(sanitizeTrainerNameSource(null), null);
 });
 
 test('first-time onboarding state starts false and persists true once completed', () => {

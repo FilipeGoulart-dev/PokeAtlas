@@ -11,8 +11,7 @@ test('seleciona uma skin do PUE nas boas-vindas e troca pelo editor de perfil', 
   await page.goto('/');
   const onboarding = page.getByTestId('welcome-onboarding');
   await onboarding.getByLabel(/Nome do treinador/).fill('Marina');
-  await onboarding.getByRole('button', { name: 'Retratos do PUE' }).click();
-  await onboarding.getByRole('radio', { name: 'Kai', exact: true }).check();
+  await onboarding.getByRole('radio', { name: 'Kai PUE', exact: true }).check();
   const preview = onboarding.getByRole('img', { name: 'Avatar: Kai', exact: true });
   await expect.poll(() => preview.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
   await onboarding.getByRole('button', { name: 'Continuar' }).click();
@@ -21,8 +20,8 @@ test('seleciona uma skin do PUE nas boas-vindas e troca pelo editor de perfil', 
   await page.reload();
   await page.getByRole('button', { name: 'Personalizar treinador: Marina', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Personalizar treinador', exact: true });
-  await expect(dialog.getByRole('radio', { name: 'Kai', exact: true })).toBeChecked();
-  await dialog.getByRole('radio', { name: 'Nádia', exact: true }).check();
+  await expect(dialog.getByRole('radio', { name: 'Kai PUE', exact: true })).toBeChecked();
+  await dialog.getByRole('radio', { name: 'Nádia PUE', exact: true }).check();
   await dialog.getByRole('button', { name: 'Salvar perfil' }).click();
   await expect(page.locator('.trainer-profile-button img')).toHaveAttribute('src', /pue_v1_nadia_luta\.png$/);
 });
@@ -92,7 +91,7 @@ test('exibe tela de boas-vindas com personalização seguida de explicação ape
   await expect(onboarding).toBeVisible();
   await expect(onboarding.locator('.onboarding-footer')).toContainText('Filipe Goulart');
   await expect(page.getByRole('heading', { name: 'Boas-vindas ao PokéAtlas!' })).toBeVisible();
-  await expect(onboarding.getByRole('radio')).toHaveCount(17);
+  await expect(onboarding.getByRole('radio')).toHaveCount(36);
 
   // Validação de nome em branco
   const nameInput = onboarding.getByLabel(/Nome do treinador/);
@@ -102,7 +101,7 @@ test('exibe tela de boas-vindas com personalização seguida de explicação ape
 
   // Personaliza nome e avatar
   await nameInput.fill('  Marina  ');
-  await onboarding.getByRole('radio', { name: 'Leaf', exact: true }).check();
+  await onboarding.getByRole('radio', { name: 'Leaf Clássico', exact: true }).check();
   await expect(onboarding.locator('.trainer-preview')).toContainText('Olá, Marina!');
   await expect(onboarding.locator('.trainer-preview img')).toHaveAttribute(
     'src',

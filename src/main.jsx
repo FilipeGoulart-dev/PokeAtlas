@@ -38,6 +38,10 @@ import {
   trainerAvatarPath,
   DEFAULT_TRAINER_NAME,
   DEFAULT_TRAINER_AVATAR,
+  TRAINER_NAME_SOURCE_KEY,
+  decideSaveTrainerName,
+  sanitizeTrainerNameSource,
+  trainerNameSourceOnSave,
   hasCompletedOnboarding,
   markOnboardingCompleted,
 } from './trainerProfile.js';
@@ -156,6 +160,13 @@ function App() {
     [chapter, setChapter] = useState(1),
     [offline, setOffline] = useState(() => !navigator.onLine);
   const [trainerName, setTrainerName] = useSaved('pokeatlas-trainer-name', DEFAULT_TRAINER_NAME);
+  // Origem do nome: 'manual' nunca é sobrescrito pelo save; 'save' acompanha
+  // o save importado; null = ainda sem personalização (nome padrão/legado).
+  const [trainerNameSource, setTrainerNameSource] = useSaved(
+    TRAINER_NAME_SOURCE_KEY,
+    null,
+    sanitizeTrainerNameSource,
+  );
   const [trainerAvatar, setTrainerAvatar] = useSaved(
     'pokeatlas-trainer-avatar',
     DEFAULT_TRAINER_AVATAR,
@@ -182,6 +193,19 @@ function App() {
     sanitizeJourneyEvents,
   );
   const [saveResumo, setSaveResumo] = useSaved(SAVE_RESUMO_KEY, null, sanitizeSaveSummary);
+  // Nome automático do save: adota/atualiza quando não há nome personalizado
+  // manualmente (inclusive para quem já tinha importado antes desta função).
+  useEffect(() => {
+    const adopted = decideSaveTrainerName(
+      trainerName,
+      trainerNameSource,
+      saveResumo?.treinador?.nome,
+    );
+    if (adopted) {
+      setTrainerName(adopted.name);
+      setTrainerNameSource(adopted.source);
+    }
+  }, [saveResumo, trainerName, trainerNameSource]);
   const [captureTargets, setCaptureTargets] = useSaved(
     'pokeatlas-capture-targets',
     [],
@@ -294,9 +318,20 @@ function App() {
     setProgress((old) => [...new Set([...old, ...badgeChapters])]);
     setJourneyEvents((old) => mergeJourneyEvents(old, resumo));
     setSaveResumo(resumo);
+    const adoptedName = decideSaveTrainerName(
+      trainerName,
+      trainerNameSource,
+      resumo?.treinador?.nome,
+    );
+    const saveTrainerName = resumo?.treinador?.nome?.trim();
     flash(
       `Save importado: ${ids.length} capturas e ${badgeChapters.length} insígnias somadas ao Diário` +
-        `${missing.length ? ` · ${missing.length} espécies fora da base do PokéAtlas` : ''}.`,
+        `${missing.length ? ` · ${missing.length} espécies fora da base do PokéAtlas` : ''}.` +
+        (adoptedName
+          ? ` Nome do treinador: ${adoptedName.name} (do save).`
+          : saveTrainerName && saveTrainerName !== trainerName
+            ? ` Seu nome personalizado foi mantido; para usar “${saveTrainerName}”, abra Personalizar treinador.`
+            : ''),
     );
   };
   const toggleChapter = (id) => {
@@ -403,6 +438,7 @@ function App() {
         onToggleDark={() => setDark(!dark)}
         onSaveProfile={(nextName, nextAvatar) => {
           setTrainerName(nextName);
+          setTrainerNameSource(trainerNameSourceOnSave(nextName, saveResumo?.treinador?.nome));
           setTrainerAvatar(nextAvatar);
         }}
         onComplete={completeOnboarding}
@@ -888,9 +924,11 @@ function App() {
         >
           <TrainerProfileEditor
             profile={profile}
+            saveName={saveResumo?.treinador?.nome}
             onCancel={() => setEditingProfile(false)}
             onSave={(name, avatar) => {
               setTrainerName(name);
+              setTrainerNameSource(trainerNameSourceOnSave(name, saveResumo?.treinador?.nome));
               setTrainerAvatar(avatar);
               setEditingProfile(false);
               flash('Perfil do treinador atualizado!');

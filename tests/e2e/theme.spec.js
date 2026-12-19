@@ -177,7 +177,7 @@ test('dark dialogs, encounters and mobile trainer editor use the same readable s
     '.trainer-storage-note',
   ]);
   await expect(page.locator('.trainer-avatar-tile img').first()).toHaveCSS('filter', 'none');
-  const radio = page.getByRole('radio', { name: 'Red', exact: true });
+  const radio = page.getByRole('radio', { name: 'Red Clássico', exact: true });
   await radio.focus();
   await page.keyboard.press('Space');
   await expect(radio).toBeChecked();
