@@ -1,4 +1,4 @@
-import { CloudSun, Footprints, Target, Users, Zap } from 'lucide-react';
+import { CloudSun, Footprints, Shield, Target, Users, Zap } from 'lucide-react';
 import release from '../data/pue-release.json' with { type: 'json' };
 
 function MechanicCard({ title, icon: Icon, children }) {
@@ -16,7 +16,9 @@ function MechanicCard({ title, icon: Icon, children }) {
 export default function PueCombatMechanics() {
   return (
     <>
-      <h2 className="battle-mechanics-title">Mecânicas do PUE {release.guideVersion}</h2>
+      <h2 className="battle-mechanics-title">
+        Mecânicas do PUE {release.guideVersion} · dano conferido com o PUE {release.currentVersion}
+      </h2>
       <div className="battle-mechanics-grid">
         <MechanicCard title="Controles e esquiva" icon={Footprints}>
           <p>
@@ -90,6 +92,21 @@ export default function PueCombatMechanics() {
           <p>
             <a href="#pokedex">Consultar tipos e habilidades na Pokédex</a>
           </p>
+        </MechanicCard>
+        <MechanicCard title="Dano mais longo (desde a 1.0.4)" icon={Shield}>
+          <p>
+            Como os golpes recarregam em 1 a 2,5 s, o dano de golpe é reduzido para a luta durar: o
+            dano calculado é multiplicado por <strong>0,65</strong> e a vantagem de tipo é suavizada
+            — 2× vira cerca de 1,6×, 4× vira cerca de 2,56× e 0,5× vira 0,625×.
+          </p>
+          <p>
+            Além disso, vale a <strong>firmeza</strong>: um único golpe tira no máximo{' '}
+            <strong>65% do HP máximo</strong> do alvo, salvo quando o atacante está mais de 8 níveis
+            acima. Golpes de dano fixo (Dragon Rage, Sonic Boom, Seismic Toss e Night Shade) só
+            recebem o multiplicador de 0,65; golpes de metade da vida, como Super Fang, só respeitam
+            o teto; OHKO e Endeavor ficam fora da regra.
+          </p>
+          <p>O simulador do PokéAtlas já aplica essa regra nas estimativas de dano.</p>
         </MechanicCard>
         <MechanicCard title="Smokescreen e luta no co-op" icon={Users}>
           <p>

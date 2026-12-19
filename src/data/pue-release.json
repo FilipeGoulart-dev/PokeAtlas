@@ -1,1 +1,13 @@
-{"title":"Project Ultimate Evolved","version":"1.0.3","isDemo":false,"extractedAt":"2026-12-16","guideVersion":"1.0.2","guideDate":"2026-12-16","movesItemsVersion":"1.0.9","movesItemsExtractedAt":"2026-12-19"}
+{
+  "title": "Project Ultimate Evolved",
+  "version": "1.0.3",
+  "isDemo": false,
+  "extractedAt": "2026-12-16",
+  "guideVersion": "1.0.2",
+  "guideDate": "2026-12-16",
+  "movesItemsVersion": "1.0.9",
+  "movesItemsExtractedAt": "2026-12-19",
+  "currentVersion": "1.0.9",
+  "leadersVersion": "1.0.9",
+  "auditedAt": "2026-12-19"
+}

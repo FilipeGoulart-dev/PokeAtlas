@@ -23,7 +23,11 @@ function TrainerPortrait({ portrait, name, illustrative, compact }) {
   if (!portrait || portrait === failedPortrait) return null;
 
   return (
-    <div className={compact ? 'battle-participant-portrait' : 'trainer-portrait battle-versus-portrait'}>
+    <div
+      className={
+        compact ? 'battle-participant-portrait' : 'trainer-portrait battle-versus-portrait'
+      }
+    >
       <img
         src={characterPortraitPath(portrait)}
         alt={(illustrative ? 'Retrato ilustrativo de ' : 'Retrato de confronto de ') + name}
@@ -34,11 +38,23 @@ function TrainerPortrait({ portrait, name, illustrative, compact }) {
   );
 }
 
-function BattlePoster({ name, label, area, level, portrait, illustrative, accent, details, children }) {
+function BattlePoster({
+  name,
+  label,
+  area,
+  level,
+  portrait,
+  illustrative,
+  accent,
+  details,
+  children,
+}) {
   return (
     <div className="battle-poster" style={{ '--poster-accent': accent }}>
       <div className="trainer-overview">
-        {portrait && <TrainerPortrait portrait={portrait} name={name} illustrative={illustrative} />}
+        {portrait && (
+          <TrainerPortrait portrait={portrait} name={name} illustrative={illustrative} />
+        )}
         <div className="battle-poster-info">
           {label && <span className="eyebrow">{label}</span>}
           <h3>{name}</h3>
@@ -56,18 +72,29 @@ function BattlePoster({ name, label, area, level, portrait, illustrative, accent
 }
 
 function TrainerCard({ trainer, onPokemon, storyMode, playerId }) {
-  const source = gymTeams[{ lt_surge: 'surge', giovanni: 'giovanni_gym' }[trainer.id] ?? trainer.id];
+  const source =
+    gymTeams[{ lt_surge: 'surge', giovanni: 'giovanni_gym' }[trainer.id] ?? trainer.id];
   const storyTeam = storyMode && source?.storyParty;
   const team = (storyTeam || source?.party)?.map(({ id, level }) => [id, level]) ?? trainer.team;
   const shownName = storyTeam ? source.storyName : trainer.name;
   const portrait = storyTeam ? source.storyPortrait || trainer.pueStoryPortrait : trainer.portrait;
-  const shownStory = storyTeam && trainer.id === 'giovanni'
-    ? 'Blue reabre o ginásio após a Silph Co. e entrega a Insígnia da Terra ao final do desafio.'
-    : storyTeam && trainer.pueStoryStory ? trainer.pueStoryStory : trainer.story;
-  const shownTip = storyTeam && trainer.id === 'giovanni'
-    ? 'Blue usa seis Pokémon do tipo Terra. Confira as tipagens secundárias ao escolher seus golpes.'
-    : storyTeam && trainer.pueStoryTip ? trainer.pueStoryTip : trainer.tip;
-  const simulation = battleScenarioHref(shownName, team.map(([id, level]) => ({ id, level })), playerId);
+  const shownStory =
+    storyTeam && trainer.id === 'giovanni'
+      ? 'Blue reabre o ginásio após a Silph Co. e entrega a Insígnia da Terra ao final do desafio.'
+      : storyTeam && trainer.pueStoryStory
+        ? trainer.pueStoryStory
+        : trainer.story;
+  const shownTip =
+    storyTeam && trainer.id === 'giovanni'
+      ? 'Blue usa seis Pokémon do tipo Terra. Confira as tipagens secundárias ao escolher seus golpes.'
+      : storyTeam && trainer.pueStoryTip
+        ? trainer.pueStoryTip
+        : trainer.tip;
+  const simulation = battleScenarioHref(
+    shownName,
+    team.map(([id, level]) => ({ id, level })),
+    playerId,
+  );
   const levels = team.map(([, level]) => level);
   const levelLabel = `${Math.min(...levels)}–${Math.max(...levels)}`;
   return (
@@ -104,11 +131,14 @@ function TrainerCard({ trainer, onPokemon, storyMode, playerId }) {
         <p>{shownStory}</p>
       </div>
       {trainer.variantNote && <p className="fine-print">{trainer.variantNote}</p>}
-      {simulation && <a className="secondary-button encounter-simulation" href={simulation}>Simular contra {shownName}</a>}
+      {simulation && (
+        <a className="secondary-button encounter-simulation" href={simulation}>
+          Simular contra {shownName}
+        </a>
+      )}
     </article>
   );
 }
-
 
 const enemyLocations = (id) => {
   if (id === 'route24_rocket') return 'Rota 24';
@@ -136,7 +166,11 @@ function BattleCard({ record, onPokemon }) {
   const [partyLevel, setPartyLevel] = useState(30);
   const [progress, setProgress] = useState('4');
   const ceilings = exploration.levelCeilings;
-  const cap = ceilings ? (progress === 'hall' ? ceilings.champion : ceilings.badges[progress]) : 100;
+  const cap = ceilings
+    ? progress === 'hall'
+      ? ceilings.champion
+      : ceilings.badges[progress]
+    : 100;
   const scalingParty = record.scaling?.map(({ line, gap }) => {
     const level = Math.max(2, Math.min(cap, Number(partyLevel) || 2) - gap);
     const slot = line.findLast(({ at }) => at <= level) ?? line[0];
@@ -155,28 +189,52 @@ function BattleCard({ record, onPokemon }) {
         name={record.name}
         label={battles.factionLabels[record.faction]}
         area={record.area || (record.faction ? enemyLocations(record.id) : undefined)}
-        level={party.length > 0 ? record.levelRange ?? levelLabel : undefined}
+        level={party.length > 0 ? (record.levelRange ?? levelLabel) : undefined}
         portrait={image?.file}
         illustrative={image?.illustrative}
         accent={factionAccent[record.faction]}
       >
-        {record.scaling && <label>
-          Nível mais alto da sua equipe{' '}
-          <input type="number" min="2" max="100" value={partyLevel}
-            onChange={(e) => setPartyLevel(e.target.value === '' ? '' : Math.max(2, Math.min(100, Math.trunc(Number(e.target.value)))))} />
-        </label>}
-        {record.scaling && ceilings && <label>
-          Progresso da campanha{' '}
-          <select value={progress} onChange={(e) => setProgress(e.target.value)}>
-            {[4, 5, 6, 7, 8].map((count) => <option key={count} value={count}>{count} insígnias</option>)}
-            <option value="hall">Hall da Fama</option>
-          </select>
-        </label>}
+        {record.scaling && (
+          <label>
+            Nível mais alto da sua equipe{' '}
+            <input
+              type="number"
+              min="2"
+              max="100"
+              value={partyLevel}
+              onChange={(e) =>
+                setPartyLevel(
+                  e.target.value === ''
+                    ? ''
+                    : Math.max(2, Math.min(100, Math.trunc(Number(e.target.value)))),
+                )
+              }
+            />
+          </label>
+        )}
+        {record.scaling && ceilings && (
+          <label>
+            Progresso da campanha{' '}
+            <select value={progress} onChange={(e) => setProgress(e.target.value)}>
+              {[4, 5, 6, 7, 8].map((count) => (
+                <option key={count} value={count}>
+                  {count} insígnias
+                </option>
+              ))}
+              <option value="hall">Hall da Fama</option>
+            </select>
+          </label>
+        )}
         {record.participants && (
           <ul className="battle-participants" aria-label="Participantes do confronto">
             {record.participants.map(({ name }) => (
               <li key={name}>
-                <TrainerPortrait portrait={characterPortrait('guide-' + name.toLowerCase())?.file} name={name} illustrative compact />
+                <TrainerPortrait
+                  portrait={characterPortrait('guide-' + name.toLowerCase())?.file}
+                  name={name}
+                  illustrative
+                  compact
+                />
                 <span>{name}</span>
                 <small className="portrait-note">Retrato ilustrativo</small>
               </li>
@@ -186,18 +244,36 @@ function BattleCard({ record, onPokemon }) {
         {record.teams && (
           <label className="battle-starter">
             Inicial do rival
-            <select value={teamIndex} onChange={(event) => setTeamIndex(Number(event.target.value))}>
-              {record.teams.map(({ label }, index) => <option key={label} value={index}>{label}</option>)}
+            <select
+              value={teamIndex}
+              onChange={(event) => setTeamIndex(Number(event.target.value))}
+            >
+              {record.teams.map(({ label }, index) => (
+                <option key={label} value={index}>
+                  {label}
+                </option>
+              ))}
             </select>
           </label>
         )}
         {party.length > 0 && (
           <div className="trainer-team">
             {party.map(({ species, level, id, sprite }, index) => (
-              <button key={species + index} onClick={() => onPokemon(id)} disabled={!id} title={`Ver ${species}`}>
-                {sprite
-                  ? <img src={BASE + 'trainers/pue/battles/pokemon/' + sprite} alt="" loading="lazy" />
-                  : id ? <PokemonSprite id={id} alt="" /> : null}
+              <button
+                key={species + index}
+                onClick={() => onPokemon(id)}
+                disabled={!id}
+                title={`Ver ${species}`}
+              >
+                {sprite ? (
+                  <img
+                    src={BASE + 'trainers/pue/battles/pokemon/' + sprite}
+                    alt=""
+                    loading="lazy"
+                  />
+                ) : id ? (
+                  <PokemonSprite id={id} alt="" />
+                ) : null}
                 <strong>{species}</strong>
                 <small>Nv. {record.levelRange ?? level}</small>
               </button>
@@ -208,14 +284,21 @@ function BattleCard({ record, onPokemon }) {
       {hasMoves && (
         <details className="battle-move-details">
           <summary>Golpes registrados</summary>
-          {party.map(({ species, moves }, index) => moves.length > 0 && (
-            <div key={species + index}>
-              <strong>{species}</strong>
-              <div className="enemy-moves">
-                {moves.map((move) => <span key={move}>{gameMoveById.get(move)?.name || move.replaceAll('_', ' ')}</span>)}
-              </div>
-            </div>
-          ))}
+          {party.map(
+            ({ species, moves }, index) =>
+              moves.length > 0 && (
+                <div key={species + index}>
+                  <strong>{species}</strong>
+                  <div className="enemy-moves">
+                    {moves.map((move) => (
+                      <span key={move}>
+                        {gameMoveById.get(move)?.name || move.replaceAll('_', ' ')}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ),
+          )}
         </details>
       )}
       {record.note && <p className="fine-print">{record.note}</p>}
@@ -224,46 +307,92 @@ function BattleCard({ record, onPokemon }) {
 }
 
 function BattleGrid({ records, onPokemon }) {
-  return <div className="trainers-grid">
-    {records.map((record) => <BattleCard key={record.id} record={record} onPokemon={onPokemon} />)}
-  </div>;
+  return (
+    <div className="trainers-grid">
+      {records.map((record) => (
+        <BattleCard key={record.id} record={record} onPokemon={onPokemon} />
+      ))}
+    </div>
+  );
 }
 
 function EnemyRoster({ onPokemon }) {
   const [query, setQuery] = useState('');
   const [faction, setFaction] = useState('all');
-  const trainers = useMemo(() => battles.enemies.filter((trainer) => {
-    if (faction !== 'all' && trainer.faction !== faction) return false;
-    const haystack = normalizeSearch([trainer.id, trainer.name, battles.factionLabels[trainer.faction],
-      trainer.area || enemyLocations(trainer.id),
-      ...(trainer.party ?? []).flatMap(({species, moves}) => [species, ...moves.map((move) => gameMoveById.get(move)?.name || move)]),
-      ...(trainer.scaling ?? []).flatMap(({ line }) => line.map(({ name }) => name)),
-    ].join(' '));
-    return haystack.includes(normalizeSearch(query));
-  }), [query, faction]);
-  const appearances = faction === 'all' || faction === 'galactic_grunt'
-    ? battles.appearances.filter(({ name, area }) =>
-      normalizeSearch(`${name} ${area} Equipe Galáctica`).includes(normalizeSearch(query)))
-    : [];
-  return <div className="enemy-roster">
-    <div className="catalogue-filters">
-      <label className="search-box"><Search size={16} aria-hidden="true"/><input type="search" aria-label="Buscar adversários" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar treinador, local, Pokémon ou golpe" /></label>
-      <select value={faction} onChange={(event) => setFaction(event.target.value)} aria-label="Filtrar facção">
-        <option value="all">Todas as facções</option>
-        {Object.entries(battles.factionLabels).map(([id, label]) => (
-          <option key={id} value={id}>{label} · {battles.enemies.filter((trainer) => trainer.faction === id).length}</option>
-        ))}
-      </select>
+  const trainers = useMemo(
+    () =>
+      battles.enemies.filter((trainer) => {
+        if (faction !== 'all' && trainer.faction !== faction) return false;
+        const haystack = normalizeSearch(
+          [
+            trainer.id,
+            trainer.name,
+            battles.factionLabels[trainer.faction],
+            trainer.area || enemyLocations(trainer.id),
+            ...(trainer.party ?? []).flatMap(({ species, moves }) => [
+              species,
+              ...moves.map((move) => gameMoveById.get(move)?.name || move),
+            ]),
+            ...(trainer.scaling ?? []).flatMap(({ line }) => line.map(({ name }) => name)),
+          ].join(' '),
+        );
+        return haystack.includes(normalizeSearch(query));
+      }),
+    [query, faction],
+  );
+  const appearances =
+    faction === 'all' || faction === 'galactic_grunt'
+      ? battles.appearances.filter(({ name, area }) =>
+          normalizeSearch(`${name} ${area} Equipe Galáctica`).includes(normalizeSearch(query)),
+        )
+      : [];
+  return (
+    <div className="enemy-roster">
+      <div className="catalogue-filters">
+        <label className="search-box">
+          <Search size={16} aria-hidden="true" />
+          <input
+            type="search"
+            aria-label="Buscar adversários"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Buscar treinador, local, Pokémon ou golpe"
+          />
+        </label>
+        <select
+          value={faction}
+          onChange={(event) => setFaction(event.target.value)}
+          aria-label="Filtrar facção"
+        >
+          <option value="all">Todas as facções</option>
+          {Object.entries(battles.factionLabels).map(([id, label]) => (
+            <option key={id} value={id}>
+              {label} · {battles.enemies.filter((trainer) => trainer.faction === id).length}
+            </option>
+          ))}
+        </select>
+      </div>
+      <p className="catalogue-results" aria-live="polite">
+        {trainers.length} de {battles.enemies.length} registros de batalha
+      </p>
+      <BattleGrid records={trainers} onPokemon={onPokemon} />
+      {trainers.length === 0 && appearances.length === 0 && (
+        <p className="empty-state">Nenhum treinador encontrado.</p>
+      )}
+      {appearances.length > 0 && (
+        <section className="battle-section">
+          <h2>Aparições da Equipe Galáctica</h2>
+          <p className="info-note">
+            Estes NPCs aparecem em cenas sem equipe de batalha registrada.
+          </p>
+          <BattleGrid
+            records={appearances.map((record) => ({ ...record, id: record.name }))}
+            onPokemon={onPokemon}
+          />
+        </section>
+      )}
     </div>
-    <p className="catalogue-results" aria-live="polite">{trainers.length} de {battles.enemies.length} registros de batalha</p>
-    <BattleGrid records={trainers} onPokemon={onPokemon} />
-    {trainers.length === 0 && appearances.length === 0 && <p className="empty-state">Nenhum treinador encontrado.</p>}
-    {appearances.length > 0 && <section className="battle-section">
-      <h2>Aparições da Equipe Galáctica</h2>
-      <p className="info-note">Estes NPCs aparecem em cenas sem equipe de batalha registrada.</p>
-      <BattleGrid records={appearances.map((record) => ({ ...record, id: record.name }))} onPokemon={onPokemon} />
-    </section>}
-  </div>;
+  );
 }
 
 const leagueTabs = [
@@ -275,7 +404,13 @@ const leagueTabs = [
 function LeagueRoster({ onPokemon }) {
   const [phase, setPhase] = useState('story');
   return (
-    <SectionTabs label="Equipes da Liga" tabs={leagueTabs} value={phase} onChange={setPhase} className="league-tabs">
+    <SectionTabs
+      label="Equipes da Liga"
+      tabs={leagueTabs}
+      value={phase}
+      onChange={setPhase}
+      className="league-tabs"
+    >
       {phase === 'story' && (
         <>
           <p className="info-note">
@@ -289,7 +424,10 @@ function LeagueRoster({ onPokemon }) {
           </section>
           <section className="battle-section">
             <h2>Provas e disputa do título · Nv. 60</h2>
-            <BattleGrid records={[...battles.league.story.exams, battles.league.story.champion]} onPokemon={onPokemon} />
+            <BattleGrid
+              records={[...battles.league.story.exams, battles.league.story.champion]}
+              onPokemon={onPokemon}
+            />
           </section>
         </>
       )}
@@ -297,7 +435,9 @@ function LeagueRoster({ onPokemon }) {
         <>
           {battles.league.rounds.map(({ title, level, entrants }) => (
             <section key={title} className="battle-section">
-              <h2>{title} · Nv. {level}</h2>
+              <h2>
+                {title} · Nv. {level}
+              </h2>
               <BattleGrid records={entrants} onPokemon={onPokemon} />
             </section>
           ))}
@@ -310,7 +450,10 @@ function LeagueRoster({ onPokemon }) {
       {phase === 'elite' && (
         <section className="battle-section">
           <h2>Equipes da Elite dos Quatro</h2>
-          <p className="info-note">Estas equipes estão nos dados de treinadores. Consulte o Roteiro clássico para ver as equipes usadas nas fases do torneio.</p>
+          <p className="info-note">
+            Estas equipes estão nos dados de treinadores. Consulte o Roteiro clássico para ver as
+            equipes usadas nas fases do torneio.
+          </p>
           <BattleGrid records={battles.league.elite} onPokemon={onPokemon} />
         </section>
       )}
@@ -321,19 +464,37 @@ function LeagueRoster({ onPokemon }) {
 function RivalRoster({ onPokemon }) {
   const [mode, setMode] = useState('story');
   const final = battles.league.story.entrants.find(({ id }) => id === 'liga-kai');
-  const records = mode === 'story' && final
-    ? [...battles.rivals.story, { ...final, area: 'Final da Liga Pokémon · Planalto Índigo' }]
-    : battles.rivals[mode];
-  return <>
-    <div className="leader-mode-control">
-      <div><strong>Encontros com o rival</strong><small>O nome do rival pode ser escolhido no jogo.</small></div>
-      <div className="leader-mode-switch" role="group" aria-label="Roteiro do rival">
-        <button aria-pressed={mode === 'story'} className={mode === 'story' ? 'active' : ''} onClick={() => setMode('story')}>História PUE</button>
-        <button aria-pressed={mode === 'original'} className={mode === 'original' ? 'active' : ''} onClick={() => setMode('original')}>Roteiro original</button>
+  const records =
+    mode === 'story' && final
+      ? [...battles.rivals.story, { ...final, area: 'Final da Liga Pokémon · Planalto Índigo' }]
+      : battles.rivals[mode];
+  return (
+    <>
+      <div className="leader-mode-control">
+        <div>
+          <strong>Encontros com o rival</strong>
+          <small>O nome do rival pode ser escolhido no jogo.</small>
+        </div>
+        <div className="leader-mode-switch" role="group" aria-label="Roteiro do rival">
+          <button
+            aria-pressed={mode === 'story'}
+            className={mode === 'story' ? 'active' : ''}
+            onClick={() => setMode('story')}
+          >
+            História PUE
+          </button>
+          <button
+            aria-pressed={mode === 'original'}
+            className={mode === 'original' ? 'active' : ''}
+            onClick={() => setMode('original')}
+          >
+            Roteiro original
+          </button>
+        </div>
       </div>
-    </div>
-    <BattleGrid records={records} onPokemon={onPokemon} />
-  </>;
+      <BattleGrid records={records} onPokemon={onPokemon} />
+    </>
+  );
 }
 
 const trainerTabs = [
@@ -367,7 +528,9 @@ function TrainerTabCard({ id, label, description, portrait }) {
   const [failed, setFailed] = useState(false);
   return (
     <span className={'trainer-tab-card trainer-tab-' + id}>
-      {portrait && !failed && <img src={characterPortraitPath(portrait)} alt="" onError={() => setFailed(true)} />}
+      {portrait && !failed && (
+        <img src={characterPortraitPath(portrait)} alt="" onError={() => setFailed(true)} />
+      )}
       <span className="trainer-tab-caption">
         <strong>{label}</strong>
         <span>{description}</span>
@@ -388,7 +551,7 @@ export default function LeadersPage({ onPokemon, playerId }) {
           <p>Consulte equipes, níveis e golpes dos confrontos de Kanto.</p>
         </div>
         <span className="reference-chip">
-          <Shield size={14} /> Dados do jogo · PUE {release.version}
+          <Shield size={14} /> Dados do jogo · PUE {release.leadersVersion}
         </span>
       </div>
       <SectionTabs
@@ -407,27 +570,47 @@ export default function LeadersPage({ onPokemon, playerId }) {
             <div className="leader-mode-control">
               <div>
                 <strong>Equipes dos líderes</strong>
-                <small>Use PUE História nos saves com a flag pue_historia. Em saves antigos, selecione Equipe padrão.</small>
+                <small>
+                  Use PUE História nos saves com a flag pue_historia. Em saves antigos, selecione
+                  Equipe padrão.
+                </small>
               </div>
               <div className="leader-mode-switch" role="group" aria-label="Versão das equipes">
-                <button type="button" aria-pressed={!storyMode} className={!storyMode ? 'active' : ''} onClick={() => setStoryMode(false)}>
+                <button
+                  type="button"
+                  aria-pressed={!storyMode}
+                  className={!storyMode ? 'active' : ''}
+                  onClick={() => setStoryMode(false)}
+                >
                   Equipe padrão
                 </button>
-                <button type="button" aria-pressed={storyMode} className={storyMode ? 'active' : ''} onClick={() => setStoryMode(true)}>
+                <button
+                  type="button"
+                  aria-pressed={storyMode}
+                  className={storyMode ? 'active' : ''}
+                  onClick={() => setStoryMode(true)}
+                >
                   PUE História
                 </button>
               </div>
             </div>
             <div className="trainers-grid">
               {leaders.map((trainer) => (
-                <TrainerCard trainer={trainer} key={trainer.id} onPokemon={onPokemon} storyMode={storyMode} playerId={playerId} />
+                <TrainerCard
+                  trainer={trainer}
+                  key={trainer.id}
+                  onPokemon={onPokemon}
+                  storyMode={storyMode}
+                  playerId={playerId}
+                />
               ))}
             </div>
           </>
         )}
       </SectionTabs>
       <p className="info-note">
-        Equipes e retratos extraídos de {release.title} {release.version}.
+        Equipes conferidas com {release.title} {release.leadersVersion} (auditoria de 19 dez 2026);
+        retratos da extração original.
       </p>
       <p className="source-note">
         <Info size={14} />

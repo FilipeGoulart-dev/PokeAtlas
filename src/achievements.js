@@ -86,16 +86,16 @@ export function computeAchievements(state) {
     [
       'birds',
       'Aves lendárias',
-      'Capture Articuno, Zapdos e Moltres.',
+      'Tenha Articuno, Zapdos e Moltres (no PUE, as aves deixam um ovo ao serem derrotadas).',
       [144, 145, 146].filter((id) => owned.has(id)).length,
       3,
     ],
     [
       'legends',
-      'Lendas de Kanto',
-      'Capture Mewtwo e Mew.',
-      [150, 151].filter((id) => owned.has(id)).length,
-      2,
+      'Encontro raro',
+      'Capture Relicanth, do encontro único nas Profundezas de Cerulean. (Mew e Mewtwo seguem indisponíveis no PUE.)',
+      has(owned, [369]) ? 1 : 0,
+      1,
     ],
     [
       'coop',

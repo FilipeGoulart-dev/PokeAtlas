@@ -28,10 +28,10 @@ test('datasets versionados batem com as contagens extraídas e rotulam a versão
   assert.equal(FISHING.zonas.length, 42);
   assert.equal(FISHING.exclusivas_da_pesca.length, 16);
   assert.equal(FISHING.varas.length, 3);
-  assert.equal(SWIMMERS._meta.versao_jogo, '1.0.3');
-  assert.equal(SWIMMERS.registros.length, 285);
+  assert.equal(SWIMMERS._meta.versao_jogo, '1.0.9');
+  assert.equal(SWIMMERS.registros.length, 254);
   assert.equal(SWIMMERS.locais.length, 46);
-  assert.match(SWIMMERS._meta.aviso, /254 registros e 52 espécies/);
+  assert.equal(SWIMMERS._meta.contagens.especies, 52);
   assert.equal(PROGRESS.pedidos.length, 38);
   assert.equal(PROGRESS.lugares.total, 37);
   assert.equal(PROGRESS.segredos.total, 32);
@@ -67,7 +67,7 @@ test('nadadores: horário recalcula a chance e exclusivas filtram', () => {
   assert.ok(day.every((r) => r.chance_exibida_pct === r.chance_dia_pct));
   const exclusive = filterSwimmers({ onlyExclusive: true });
   assert.ok(exclusive.length > 0 && exclusive.every((r) => r.exclusivo_da_agua));
-  assert.equal(new Set(exclusive.map((r) => r.especie)).size, 17);
+  assert.equal(new Set(exclusive.map((r) => r.especie)).size, 16); // 1.0.9: uma exclusiva a menos que na 1.0.3
 });
 
 test('Pokédex sincronizada: percentuais sobre a base de 964 e filtros novos', () => {

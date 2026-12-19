@@ -204,8 +204,105 @@ export function ExplorationTopics({ mealsPerDay }) {
           item adequado. Com amizade a partir de 50, é possível oferecer uma bola ao Pokémon amigo.
         </p>
         <p>
+          Os mini eventos aleatórios começam após cerca de 2 min 30 s ao ar livre e depois acontecem
+          a cada 4 min 20 s a 7 min 10 s, ficando no mapa por até 5 minutos: um brilho no chão com
+          item sorteado, um surto de 4 ou 5 Pokémon de uma espécie pouco comum da zona, uma árvore
+          que balança (sacudir derruba frutas, item ou um Pokémon) ou um{' '}
+          <strong>caixeiro-viajante</strong> com banca temporária.
+        </p>
+        <p>
+          Desde a 1.0.6, o estoque do caixeiro depende do tipo de lugar — água, caverna, floresta,
+          campo, cidade ou fim de jornada — e das suas insígnias: menos de 3 insígnias é o estoque
+          inicial; com 3 ou mais, o estoque melhora.
+        </p>
+        <p>
           <a href="#map">Consultar o mapa</a> · <a href="#shiny">Abrir Caça Shiny</a>
         </p>
+      </JourneySection>
+      <JourneySection
+        id="journey-alfa"
+        title="Pokémon Alfa e Habilidade Oculta"
+        image="sprites/25.png"
+      >
+        <p>
+          Desde a 1.0.6, o <strong>líder de uma manada ou horda</strong> pode nascer{' '}
+          <strong>Alfa</strong>: corpo maior, aura vermelha, etiqueta ALFA,{' '}
+          <strong>3 IVs perfeitos</strong> e <strong>5 a 8 níveis acima</strong> do que a zona
+          sorteou. A chance é de <strong>1 em 25 manadas</strong>. Pokémon solitário, de surto, de
+          treinador, presente, inicial, ovo, encontro fixo e lendário nunca são Alfa, e ovo não
+          herda a marca.
+        </p>
+        <p>
+          A <strong>Habilidade Oculta</strong> (Hidden Ability) é a habilidade rara oficial da
+          espécie, quando o jogo a implementa. Um selvagem comum (grama, água, pesca ou surto) tem{' '}
+          <strong>1 em 100</strong> de chance de vir com ela. Na creche, a mãe — ou o pai que não é
+          Ditto — com a Habilidade Oculta passa para o filhote em <strong>60% dos ovos</strong>.
+          Treinador, presente, inicial, encontro fixo e lendário de evento nunca trazem Habilidade
+          Oculta. A ficha de cada espécie na Pokédex mostra a Habilidade Oculta quando ela existe no
+          jogo.
+        </p>
+        <p>
+          <a href="#pokedex">Consultar habilidades na Pokédex</a> ·{' '}
+          <a href="#breeding">Abrir PokeCriação</a>
+        </p>
+      </JourneySection>
+
+      <JourneySection
+        id="journey-moradores"
+        title="Moradores que dão ou trocam itens e prêmios da Pokédex"
+        image="items/lucky-egg.png"
+      >
+        <p>
+          Além dos pedidos, vários moradores dão um item uma vez ou fazem troca sem limite (Guia do
+          Jogador · PUE {release.guideVersion}):
+        </p>
+        <ReferenceTable
+          caption="Moradores que dão ou trocam coisas"
+          columns={['Quem', 'Onde', 'O que faz']}
+          rows={[
+            ['Carpinteiro Anselmo', 'Oficina do Anselmo, Pallet', 'Dá 2× Escape Rope (uma vez)'],
+            [
+              'Doceira Dália',
+              'Casa da Horta, Pallet',
+              'Troca 3× Oran Berry por 1× Sitrus Berry, sem limite',
+            ],
+            ['Sitiante Jurema', 'Casa do Sítio, Rota 1 leste', 'Dá 2× Milk (uma vez)'],
+            ['Pescador Zito', 'Casa do Pescador, Viridian', 'Dá 3× Net Ball (uma vez)'],
+            ['Aprendiz Bela', 'Casa do Canteiro, Pewter', 'Dá 1× Hard Stone (uma vez)'],
+            ['Remador Guto', 'Clube de Remo, Cerulean', 'Dá 2× Net Ball (uma vez)'],
+            ['Capitã Dulce', 'Casa das Marés, Cerulean', 'Dá 1× Dragon Scale (uma vez)'],
+            ['Mecânica Tânia', 'Oficina de Bicicletas, Cerulean', 'Dá 1× Smoke Ball (uma vez)'],
+            [
+              'Artesã Nácar',
+              'Ateliê das Pérolas, Cerulean',
+              'Troca 3× Pearl por 1× Big Pearl, sem limite',
+            ],
+            ['Criadora Benta', 'Berçário, Rota 5 leste', 'Dá 1× Everstone (uma vez)'],
+          ]}
+        />
+        <p>
+          No laboratório do Oak (Ala de Pesquisa, em Pallet), a <strong>Assistente Lena</strong> é a
+          Avaliadora da Pokédex: ela conta quantas espécies você já <strong>capturou</strong> (não
+          só viu) e entrega um prêmio por faixa, uma vez cada:
+        </p>
+        <ReferenceTable
+          caption="Prêmios do Avaliador da Pokédex"
+          columns={['Capturadas', 'Prêmio']}
+          rows={[
+            ['5', '3× Great Ball'],
+            ['10', '3× Super Potion'],
+            ['15', '5× Nest Ball'],
+            ['20', '1× Lucky Egg'],
+            ['30', '2× Rare Candy'],
+            ['40', '5× Ultra Ball'],
+            ['50', '1× PP Up'],
+            ['65', '3× Rare Candy'],
+            ['80', '2× Max Revive'],
+            ['100', '2× Nugget'],
+            ['125', '5× Rare Candy'],
+            ['150', '1× Master Ball'],
+          ]}
+        />
       </JourneySection>
     </>
   );
@@ -229,7 +326,25 @@ export function ProgressionTopics() {
         </p>
         <p>
           Treinadores comuns aceitam até três revanches por semana do jogo, com pelo menos um dia
-          entre lutas. Líderes aceitam uma por semana. Um dia do jogo equivale a 72 minutos jogados.
+          entre lutas. Líderes aceitam uma por semana. Um dia do jogo equivale a 72 minutos jogados,
+          e a contagem é pelo tempo jogado do save. Revanche rende <strong>metade do XP</strong> e
+          não entrega insígnia nem TM de novo.
+        </p>
+        <p>
+          Cada derrota sua sobe a <strong>Revanche Evolutiva</strong> um degrau, até 5: a IA fica
+          mais rápida e esperta, o nível do time adversário acompanha o seu (média da equipe no
+          degrau 1, igual ao seu mais forte no 3, até +2 níveis no 5 — nunca mais que isso), os IVs
+          sobem (mínimo 20 no degrau 2, 26 no 3, 31 no 4), entram evoluções, natureza ideal, golpes
+          de TM, itens de cura na bolsa e item segurado no principal. Desde a 1.0.4, golpe de TM
+          forte só entra quando o nível permite: poder 70+ a partir do nível 25, 85+ do 32 e 100+ do
+          40.
+        </p>
+        <p>
+          Depois do Hall da Fama, a <strong>Lia</strong> tem uma revanche especial própria em
+          Vermilion, com equipe que muda conforme o nível do seu parceiro mais forte: abaixo do
+          nível 55, Pikachu 46, Lanturn 47, Electabuzz 48 e Ampharos 50; a partir do 55, Raichu 51,
+          Lanturn 52, Ampharos 53 e Electivire 55. Para a revanche comum de líder, a média de níveis
+          da sua equipe precisa estar um degrau acima do time original dele.
         </p>
       </JourneySection>
       <JourneySection
@@ -299,6 +414,29 @@ export function ProgressionTopics() {
           <a href="#pokedex">Abrir Pokédex</a> · <a href="#breeding">Abrir PokeCriação</a>
         </p>
       </JourneySection>
+      <JourneySection
+        id="journey-rankings"
+        title="Rankings, PvP ranqueado e Liga online"
+        image="items/poke-ball.png"
+      >
+        <p>
+          O perfil online é opcional: com a conta conectada, o jogo mantém placares de{' '}
+          <strong>Shinies verificados</strong>, <strong>PvP</strong> e <strong>Hall da Fama</strong>
+          , além de um código de recuperação para não perder o perfil. Guarde esse código fora do
+          jogo.
+        </p>
+        <p>
+          No <strong>PvP ranqueado</strong>, cada treinador tem uma classificação Elo (todos começam
+          em 1.000) que sobe e desce conforme os resultados, e os{' '}
+          <strong>talentos de combate ficam desligados</strong> para a luta ser decidida pela
+          equipe. A Liga online e o co-op usam a mesma conta; no co-op, até quatro jogadores com a
+          mesma versão exploram o mundo compartilhado.
+        </p>
+        <p className="fine-print">
+          Resumo do Guia do Jogador · PUE {release.guideVersion}; detalhes de placares e temporadas
+          podem mudar entre versões — confira no menu Online do jogo.
+        </p>
+      </JourneySection>
     </>
   );
 }
@@ -326,11 +464,19 @@ export function SecretsTopics({ onPokemon }) {
       </JourneySection>
       <JourneySection spoiler title="Articuno, Zapdos e Moltres" image="art/144.png">
         <p>
-          Depois do confronto na Silph, cada ave aparece como chefe de nível 55 em seu habitat. Ao
-          derrotá-la pela primeira vez, você recebe um ovo. Nas vitórias posteriores, a chance é de
-          20%. Se a ave for Shiny, o ovo também será.
+          Depois do confronto na Silph, cada ave aparece como chefe de nível 55 em seu habitat, com
+          HP triplicado e dano 30% maior. A luta tem <strong>3 estágios</strong> (viradas a 66% e
+          33% do HP): o campo elemental pune a cada 5 s quem é fraco ao elemento (5% do HP máximo)
+          ou neutro (2,5%), a ave troca de golpes, chama dois reforços por estágio e marca ataques
+          no chão — círculos vermelhos que explodem em cerca de 2 s. Leve Pokémon que resistam ao
+          elemento e esquive dos círculos.
         </p>
-        <p>A ave volta após três dias de jogo. Se o time estiver cheio, o ovo vai para o PC.</p>
+        <p>
+          As aves <strong>não podem ser capturadas</strong> (a bola é recusada). Ao derrotá-la pela
+          primeira vez, você recebe um ovo garantido (choca em 1.280 passos, nível 5). Nas vitórias
+          posteriores, a chance é de 20%. Se a ave for Shiny, o ovo também será. A ave volta após
+          três dias de jogo; se o time estiver cheio, o ovo vai para o PC.
+        </p>
         <div className="chapter-related">
           <button className="text-button" onClick={() => onPokemon(144)}>
             Ver Articuno
@@ -350,16 +496,35 @@ export function SecretsTopics({ onPokemon }) {
       >
         <ul>
           <li>
-            Snorlax da Rota 16 acorda com a Poké Flute. Se for derrotado, volta após três dias de
-            jogo.
+            Snorlax da Rota 16 acorda com a Poké Flute do Sr. Fuji. Se for derrotado sem capturar,
+            volta dormindo após três dias de jogo; capturado, não volta. O da Rota 12 é só cena.
           </li>
-          <li>Reviva Helix Fossil, Dome Fossil e Old Amber no laboratório de Cinnabar.</li>
-          <li>Porygon é um prêmio do Game Corner de Celadon por 9.999 fichas.</li>
           <li>
-            Relicanth tem um encontro único nas Profundezas de Cerulean, acessíveis com mergulho.
+            No Mt. Moon, escolha Helix Fossil (Omanyte) ou Dome Fossil (Kabuto); depois de reviver o
+            primeiro no laboratório de Cinnabar (nível 5), o cientista entrega o fóssil que sobrou.
+            A Nádia entrega o Old Amber (Aerodactyl) após a luta do ginásio. Veios da Pedreira Velha
+            também podem dar os três fósseis (cerca de 1% cada por veio).
           </li>
-          <li>Mew e Mewtwo seguem indisponíveis no PUE {release.guideVersion}.</li>
+          <li>
+            Prêmios de Pokémon do Game Corner de Celadon (fichas a ₽20): Abra nível 9 por 180,
+            Clefairy 8 por 500, Dratini 18 por 2.800, Scyther 25 por 5.500 e Porygon 26 por 9.999
+            fichas. O Porygon só vem daqui; o Up-Grade é vendido no 4º andar da loja de Celadon.
+          </li>
+          <li>
+            Relicanth tem um encontro único nas Profundezas de Cerulean, acessíveis com mergulho; o
+            nível acompanha o do seu Pokémon mais forte, respeitando o teto por insígnias.
+          </li>
+          <li>Mew e Mewtwo seguem indisponíveis no PUE {release.currentVersion}.</li>
         </ul>
+        <p>
+          <strong>Eventos aleatórios do mapa:</strong> ao ar livre (fora do Safári e do Platô
+          Índigo), o primeiro surge após cerca de 2 min 30 s andando e os seguintes a cada 4 a 7
+          minutos, ficando 5 minutos no mapa, com aviso de direção na tela. O brilho no chão dá um
+          item sorteado (com 3+ insígnias, itens melhores); o surto traz 4 ou 5 de uma espécie pouco
+          comum da zona; a árvore que balança derruba frutas, item em cerca de 15% das vezes ou um
+          Pokémon escondido; e o caixeiro-viajante vende itens que a loja comum não tem, com estoque
+          melhor a partir de 3 insígnias.
+        </p>
         <p>
           <a href="#map">Consultar os destinos no mapa</a>
         </p>
@@ -370,25 +535,45 @@ export function SecretsTopics({ onPokemon }) {
 
 export function ReleaseHighlights({ onExploration, onProgression }) {
   return (
-    <JourneySection title={'Novidades da ' + release.guideVersion} image="items/poke-ball.png">
+    <JourneySection
+      title={'Novidades desde a ' + release.guideVersion + ' até a ' + release.currentVersion}
+      image="items/poke-ball.png"
+    >
       <ul>
         <li>
-          Lavender, Celadon e o Safári ganharam áreas, pedidos e novos interiores.{' '}
+          <strong>1.0.2</strong> — Lavender, Celadon e o Safári ganharam áreas, pedidos e novos
+          interiores; Starmie virou montaria aquática; o co-op ganhou lutas conjuntas contra
+          selvagens comuns.{' '}
           <button className="text-button" onClick={onExploration}>
             Ver Exploração
           </button>
         </li>
         <li>
-          Starmie virou montaria aquática, e Vontade e Aversão foram ajustadas.{' '}
+          <strong>1.0.4</strong> — lutas mais longas: dano de golpe reduzido, vantagem de tipo
+          suavizada e firmeza de 65% do HP por golpe; golpes de TM fortes das revanches ganharam
+          nível mínimo. <a href="#tools/mechanics">Ver Mecânicas do PUE</a>
+        </li>
+        <li>
+          <strong>1.0.6</strong> — Pokémon <strong>Alfa</strong> liderando manadas e
+          caixeiro-viajante com estoque por tipo de lugar.{' '}
+          <button className="text-button" onClick={onExploration}>
+            Ver Exploração
+          </button>
+        </li>
+        <li>
+          <strong>Versões recentes (conferido na {release.currentVersion})</strong> — Habilidade
+          Oculta rara em selvagens e herdável na creche, pesca com varas por profundidade, mergulho
+          com 14 espécies e aviso de atualização dentro do jogo.{' '}
           <button className="text-button" onClick={onProgression}>
             Ver Progressão
           </button>
         </li>
-        <li>
-          O co-op ganhou lutas conjuntas contra selvagens comuns, e Smokescreen pode ocultar quem
-          lançou a fumaça. <a href="#tools/mechanics">Ver Mecânicas do PUE</a>
-        </li>
       </ul>
+      <p className="fine-print">
+        Nem toda versão intermediária tem changelog público; esta lista reúne o que os arquivos do
+        jogo {release.currentVersion} e o Guia do Jogador {release.guideVersion} sustentam, sem
+        inventar data para o que não consta.
+      </p>
       <h3>Discord, nuvem e cópia de segurança</h3>
       <p>
         No jogo, abra <strong>Opções → Conta</strong> para conectar o Discord. Com a conta

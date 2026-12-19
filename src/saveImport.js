@@ -172,6 +172,8 @@ function cleanPokemon(mon) {
     gender: cleanString(mon.gender, 10),
     nature: cleanString(mon.nature, 24),
     shiny: mon.shiny === true,
+    // Marca Alfa (1.0.6): o save guarda pue_alfa; no resumo já importado, alfa.
+    alfa: mon.pue_alfa === true || mon.alfa === true,
     friend: cleanInt(mon.friend, 0, 9999) ?? 0,
     met_zone: cleanString(mon.met_zone, 60),
     met_level: cleanInt(mon.met_level, 0, 100),

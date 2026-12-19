@@ -636,10 +636,30 @@ export function estimatePueDamage({
   const split = !mv.power_per_hit && ((mv.hits ?? 1) > 1 || mv.kind === 'stream');
   const sturdy = sturdyBlocks && hp === target.stats.hp && hp > 1;
   const cap = (damage) => (mv.leave_one || (sturdy && !split) ? Math.min(damage, hp - 1) : damage);
+  // Regra de duração do PUE 1.0.4 (arena_advanced/duracao.gd): dano de golpe
+  // x0,65, eficácia de tipo suavizada (eficácia^0,678) e firmeza — um golpe
+  // tira no máximo 65% do HP máximo, salvo atacante mais de 8 níveis acima.
+  // OHKO e Endeavor ficam fora; metade da vida só recebe o teto; golpes de
+  // dano fixo (Dragon Rage, Sonic Boom, Seismic Toss, Night Shade) só o x0,65.
+  const durationCap =
+    user.level - target.level > 8 ? 0 : Math.max(1, Math.ceil(target.stats.hp * 0.65));
+  const applyDuration = (damage) => {
+    if (damage <= 0 || mv.ohko || id === 'endeavor') return damage;
+    let out = damage;
+    if (id === 'super_fang' || mv.half_hp || mv.leave_one) {
+      out = damage;
+    } else if (['dragon_rage', 'sonic_boom', 'seismic_toss', 'night_shade'].includes(id)) {
+      out = Math.max(1, Math.round(damage * 0.65));
+    } else if (effectiveness > 0) {
+      out = Math.max(1, Math.round(damage * 0.65 * (effectiveness ** 0.678 / effectiveness)));
+    }
+    return durationCap > 0 ? Math.min(out, durationCap) : out;
+  };
   return format(
-    cap(fixed ?? roll(Math.min(...powers), 0.85)),
-    cap(fixed ?? roll(Math.max(...powers), 1)),
+    cap(applyDuration(fixed ?? roll(Math.min(...powers), 0.85))),
+    cap(applyDuration(fixed ?? roll(Math.max(...powers), 1))),
     {
+      duration: { factor: 0.65, typeExponent: 0.678, cap: durationCap || null },
       fixed: fixed !== undefined,
       crit: critical,
       critChance,

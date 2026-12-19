@@ -193,7 +193,7 @@ test('uses the PUE stats, dex forms and moves rather than the national game data
 });
 
 test('PUE 1.0 models fixed Sonic Boom, Freeze-Dry and new effectiveness abilities', () => {
-  assert.deepEqual(range(calc(side(81), side(9), 'sonic_boom')), [20, 20]);
+  assert.deepEqual(range(calc(side(81), side(9), 'sonic_boom')), [13, 13]); // fixo 20 x0,65 (1.0.4)
   assert.equal(calc(side(131), side(130), 'freeze_dry').effectiveness, 4);
   assert.equal(calc(side(718), side(6), 'thousand_arrows').effectiveness, 1);
   assert.equal(calc(side(6), side(94, { ability: 'levitate' }), 'earthquake').max, 0);
@@ -219,19 +219,19 @@ test('PUE 1.0 Thunder skips the accuracy roll under rain, with Cloud Nine and de
 
 test('truncates at the end of the PUE damage roll and uses the defender’s own level', () => {
   const result = calc(side(6), side(9), 'flamethrower');
-  assert.deepEqual(range(result), [27, 32]);
+  assert.deepEqual(range(result), [22, 26]); // com a regra de duração da 1.0.4
   assert.equal(result.hp, 154);
   assert.equal(result.effectiveness, 0.5);
   assert.equal(result.stab, 1.5);
-  assert.deepEqual(range(calc(side(6), side(9, { level: 25 }), 'flamethrower')), [51, 60]);
-  assert.deepEqual(range(calc(side(6), side(9), 'flamethrower', { sun: true })), [40, 48]);
+  assert.deepEqual(range(calc(side(6), side(9, { level: 25 }), 'flamethrower')), [41, 49]);
+  assert.deepEqual(range(calc(side(6), side(9), 'flamethrower', { sun: true })), [33, 39]);
 });
 
 test('critical hits ignore adverse stages and screens while retaining burn', () => {
   const attacker = side(6, { stages: { spa: -2 } });
   const defender = side(9, { stages: { spd: 2 }, lightScreen: true });
-  assert.deepEqual(range(calc(attacker, defender, 'flamethrower')), [3, 4]);
-  assert.deepEqual(range(calc(attacker, defender, 'flamethrower', { crit: true })), [40, 48]);
+  assert.deepEqual(range(calc(attacker, defender, 'flamethrower')), [2, 3]); // com a regra de duração da 1.0.4
+  assert.deepEqual(range(calc(attacker, defender, 'flamethrower', { crit: true })), [33, 39]);
   assert.equal(
     calc(attacker, side(9, { ability: 'shell_armor' }), 'flamethrower', { crit: true }).crit,
     false,
@@ -243,10 +243,10 @@ test('critical hits ignore adverse stages and screens while retaining burn', () 
 test('fixed damage bypasses STAB and screens, and immunities still block it', () => {
   assert.deepEqual(
     range(calc(side(6), side(9, { lightScreen: true }), 'dragon_rage', { crit: true })),
-    [40, 40],
+    [26, 26], // fixo 40 x0,65 (1.0.4)
   );
   assert.deepEqual(range(calc(side(6), side(94), 'seismic_toss')), [0, 0]);
-  assert.deepEqual(range(calc(side(6, { level: 51 }), side(9), 'seismic_toss')), [51, 51]);
+  assert.deepEqual(range(calc(side(6, { level: 51 }), side(9), 'seismic_toss')), [33, 33]); // fixo = nível, x0,65 (1.0.4)
   assert.deepEqual(range(calc(side(20), side(9), 'super_fang')), [77, 77]);
   assert.deepEqual(range(calc(side(20, { hpPercent: 50 }), side(9), 'endeavor')), [89, 89]);
 });

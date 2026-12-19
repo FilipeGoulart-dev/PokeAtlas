@@ -93,6 +93,7 @@ function MemberCard({ member, origem, onPokemon, action }) {
           <strong>
             {member.nickname ? `${member.nickname} (${member.species})` : member.species}
             {member.shiny ? ' ✨' : ''}
+            {member.alfa ? ' · ALFA' : ''}
           </strong>
           <small>
             Nv. {member.level}
@@ -104,6 +105,7 @@ function MemberCard({ member, origem, onPokemon, action }) {
           </small>
           <small>
             Habilidade: {member.ability ? member.ability.name : 'a informar'}
+            {member.ability?.hidden ? ' (oculta)' : ''}
             {member.held ? ` · segurando ${member.held}` : ''}
             {member.ball ? ` · ${member.ball}` : ''}
           </small>
@@ -261,11 +263,11 @@ export function ShinyPersonal({ saveResumo = null, navigate, onPokemon }) {
         <p className="save-progress-note">
           Alvos restantes são todas as espécies sem shiny na equipe/caixa do resumo (a caixa do
           resumo guarda até 30 Pokémon). Melhores pontos vêm da pesca do PUE {data.versoes.pesca} e
-          dos nadadores do PUE {data.versoes.nadadores} (rotulado: na 1.0.8 os nadadores caíram para
-          254 registros/52 espécies). A chance do ponto é <strong>peso dentro da faixa</strong>{' '}
-          (pesca) ou <strong>dentro da tabela</strong> (nadadores), não chance por minuto; a
-          combinada com shiny multiplica esse peso por 1/4.096, antes dos 7% de tesouro e do bônus
-          de corrente da pesca (corrente ≥ 20 dá uma 2ª rolagem shiny).
+          dos nadadores do PUE {data.versoes.nadadores} (254 registros/52 espécies). A chance do
+          ponto é <strong>peso dentro da faixa</strong> (pesca) ou <strong>dentro da tabela</strong>{' '}
+          (nadadores), não chance por minuto; a combinada com shiny multiplica esse peso por
+          1/4.096, antes dos 7% de tesouro e do bônus de corrente da pesca (corrente ≥ 20 dá uma 2ª
+          rolagem shiny).
         </p>
 
         <h4 className="save-personal-subtitle">Seus shinies</h4>

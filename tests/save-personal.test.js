@@ -87,7 +87,7 @@ test('caça shiny personalizada: possuídos saem dos alvos e exclusivas têm mel
   assert.ok(feebas.pesca.chanceNaFaixaPct > 0);
   assert.equal(feebas.pesca.shinyNaFaixaPct, feebas.pesca.chanceNaFaixaPct / 4096);
   assert.equal(data.versoes.pesca, '1.0.8');
-  assert.equal(data.versoes.nadadores, '1.0.3');
+  assert.equal(data.versoes.nadadores, '1.0.9');
 
   const withShiny = {
     ...base,
