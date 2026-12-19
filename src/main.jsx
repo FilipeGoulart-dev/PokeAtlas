@@ -690,7 +690,7 @@ function App() {
                               ? 'daycare'
                               : route === 'trainer/cartao'
                                 ? 'card'
-                                : 'achievements'
+                                : 'home'
                 }
                 journeyEvents={journeyEvents}
                 onHatch={recordHatch}

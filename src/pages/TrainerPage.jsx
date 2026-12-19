@@ -11,13 +11,13 @@ import {
   Heart,
   Archive,
   Footprints,
-  Download,
   Compass,
   MapPin,
   Swords,
   Sparkles,
   Sprout,
   IdCard,
+  Home,
 } from 'lucide-react';
 import { pokemon, pokemonById as byId, validPokemonIds, dexCount } from '../pokedex.js';
 import PokemonOptions from '../components/PokemonOptions.jsx';
@@ -32,9 +32,10 @@ import {
   TrainerCard,
 } from '../components/SavePersonalPanel.jsx';
 import PokemonSprite from '../components/PokemonSprite.jsx';
+import TrainerHome, { TrainerHeroCard } from '../components/TrainerHome.jsx';
+import { trainerHomeModel } from '../trainerHome.js';
 import { chapters } from '../data/guide';
 import { typeNames, typeColors, pad } from '../lib';
-import { trainerAvatarPath } from '../trainerProfile.js';
 import { region } from '../mapRegion.js';
 import { missingByGroup } from '../kantoMap.js';
 import { achievementSummary, computeAchievements, typeProgress } from '../achievements.js';
@@ -52,6 +53,41 @@ const validAreas = new Set(encounterAreas.map((g) => g.id));
 
 function Achievements({ achievements }) {
   const summary = achievementSummary(achievements);
+  const homeModel = useMemo(() => trainerHomeModel(saveResumo), [saveResumo]);
+  const manualHome = {
+    capturados: caught.length,
+    totalDex: dexCount,
+    percentualCapturas: dexCount ? (caught.length / dexCount) * 100 : 0,
+    indicadores: [
+      {
+        id: 'conquistas',
+        label: 'Conquistas da wiki',
+        valor: summary.unlocked,
+        total: summary.total,
+        percentual: summary.percent,
+        detalhe: 'medalhas pelo seu progresso no PokéAtlas',
+      },
+      {
+        id: 'etapas',
+        label: 'Etapas da jornada',
+        valor: progress.length,
+        total: chapters.length,
+        percentual: chapters.length ? (progress.length / chapters.length) * 100 : 0,
+        detalhe: 'capítulos do guia marcados como concluídos',
+      },
+      {
+        id: 'destinos',
+        label: 'Destinos completos em Kanto',
+        valor: completedAreas,
+        total: region.groups.filter((g) => g.pokemonIds.length).length,
+        percentual: (() => {
+          const total = region.groups.filter((g) => g.pokemonIds.length).length;
+          return total ? (completedAreas / total) * 100 : 0;
+        })(),
+        detalhe: 'áreas com todos os encontros capturados',
+      },
+    ],
+  };
   return (
     <>
       <div className="readiness">
@@ -306,7 +342,7 @@ export default function TrainerPage({
   setNuzlocke,
   onPokemon,
   onOpenSettings,
-  initialTab = 'achievements',
+  initialTab = 'home',
   journeyEvents,
   onHatch,
   onRemoveHatch,
@@ -334,27 +370,56 @@ export default function TrainerPage({
     nuzlockeEncounters: Object.keys(run.encounters).length,
   });
   const summary = achievementSummary(achievements);
+  const homeModel = useMemo(() => trainerHomeModel(saveResumo), [saveResumo]);
+  const manualHome = {
+    capturados: caught.length,
+    totalDex: dexCount,
+    percentualCapturas: dexCount ? (caught.length / dexCount) * 100 : 0,
+    indicadores: [
+      {
+        id: 'conquistas',
+        label: 'Conquistas da wiki',
+        valor: summary.unlocked,
+        total: summary.total,
+        percentual: summary.percent,
+        detalhe: 'medalhas pelo seu progresso no PokéAtlas',
+      },
+      {
+        id: 'etapas',
+        label: 'Etapas da jornada',
+        valor: progress.length,
+        total: chapters.length,
+        percentual: chapters.length ? (progress.length / chapters.length) * 100 : 0,
+        detalhe: 'capítulos do guia marcados como concluídos',
+      },
+      {
+        id: 'destinos',
+        label: 'Destinos completos em Kanto',
+        valor: completedAreas,
+        total: region.groups.filter((g) => g.pokemonIds.length).length,
+        percentual: (() => {
+          const total = region.groups.filter((g) => g.pokemonIds.length).length;
+          return total ? (completedAreas / total) * 100 : 0;
+        })(),
+        detalhe: 'áreas com todos os encontros capturados',
+      },
+    ],
+  };
   return (
     <section className="trainer-page">
-      <div className="trainer-hero">
-        <img src={trainerAvatarPath(profile.avatar)} alt={`Avatar: ${profile.avatar.name}`} />
-        <div>
-          <div className="eyebrow">PASSE DE TREINADOR</div>
-          <h1>{profile.name}</h1>
-          <p>
-            {caught.length} capturas · {summary.unlocked} conquistas · {progress.length}/
-            {chapters.length} etapas
-          </p>
-        </div>
-        <button className="secondary-button" onClick={onOpenSettings}>
-          <Download size={15} /> Backup do progresso
-        </button>
-      </div>
+      <TrainerHeroCard
+        profile={profile}
+        model={homeModel}
+        manualLine={`${caught.length} capturas · ${summary.unlocked} conquistas · ${progress.length}/${chapters.length} etapas`}
+        onOpenSettings={onOpenSettings}
+        onImportSave={() => setTab('diary')}
+      />
       <SectionTabs
         label="Seções do treinador"
         value={tab}
         onChange={setTab}
         tabs={[
+          { id: 'home', label: 'Início', icon: Home },
           { id: 'achievements', label: 'Conquistas', icon: Award },
           { id: 'diary', label: 'Diário da jornada', icon: Footprints },
           { id: 'missing', label: 'O que falta', icon: Compass },
@@ -367,6 +432,15 @@ export default function TrainerPage({
           { id: 'nuzlocke', label: 'Nuzlocke', icon: Skull },
         ]}
       >
+        {tab === 'home' && (
+          <TrainerHome
+            model={homeModel}
+            manual={manualHome}
+            onSelectTab={setTab}
+            navigate={navigate}
+            onPokemon={onPokemon}
+          />
+        )}
         {tab === 'diary' && (
           <div className="diary-stack">
             <SaveImportPanel resumo={saveResumo} onImport={onImportSave} flash={flash} />
