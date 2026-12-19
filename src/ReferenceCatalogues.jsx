@@ -67,6 +67,11 @@ const namedShops = {
 };
 function shopLabel(id) {
   if (namedShops[id]) return namedShops[id];
+  const caixeiro = id.match(/^pue_caixeiro_(agua|caverna|floresta|campo|cidade|fim)_(\d)$/);
+  if (caixeiro) {
+    const area = { agua: 'águas', caverna: 'cavernas', floresta: 'floresta', campo: 'campo', cidade: 'cidade', fim: 'fim da jornada' }[caixeiro[1]];
+    return `Caixeiro itinerante ${caixeiro[2]} (${area})`;
+  }
   const [town, ...parts] = id.split('_');
   const floor = parts[0]?.match(/^(\d+)f$/)?.[1];
   const area = shopDepartments[parts.slice(floor ? 1 : 0).join('_')];
@@ -426,7 +431,7 @@ export function MovesPage({ onPokemon }) {
           <LoadMore count={limit} total={results.length} onClick={() => setLimit((count) => count + 24)} />
         </>
       ) : <Empty onClear={reset} />}
-      <p className="fine-print">Descrições e TMs atualizados com o Guia do Jogador · PUE {release.guideVersion}.</p>
+      <p className="fine-print">Golpes e learnsets do jogo · PUE {release.movesItemsVersion}. Descrições em PT-BR e métodos TM/tutor do Guia do Jogador · PUE {release.guideVersion}.</p>
       <GameSourceNote />
     </section>
   );
@@ -508,11 +513,14 @@ function ItemCard({ item, gameSource = false }) {
         {gameSource && item.guideObtain?.length > 0 && (
           <>
             <ul>{item.guideObtain.map((place) => <li key={place}>{place}</li>)}</ul>
-            <p className="fine-print">Guia do Jogador · PUE {release.guideVersion}</p>
+            <p className="fine-print">Onde encontrar: arquivos do jogo · PUE {release.movesItemsVersion} e Guia do Jogador · PUE {release.guideVersion}</p>
           </>
         )}
         {gameSource && !item.guideObtain?.length && pueShops[item.id]?.length > 0 && (
-          <ul>{pueShops[item.id].map((place) => <li key={place}>{shopLabel(place)}</li>)}</ul>
+          <ul>{pueShops[item.id].map((place) => <li key={place}>Compra: {shopLabel(place)}</li>)}</ul>
+        )}
+        {gameSource && item.category === 'tm' && !item.guideObtain?.length && !pueShops[item.id]?.length && (
+          <p>Onde encontrar: a informar — localização ainda não confirmada nos arquivos do jogo.</p>
         )}
       </section>
     </article>

@@ -59,7 +59,9 @@
     "galeford",
     "viridian_leste_feira",
     "floresta_pousada",
-    "rota4_parada"
+    "rota4_parada",
+    "pue_caixeiro_caverna_1",
+    "pue_caixeiro_caverna_2"
   ],
   "repel": [
     "pewter",
@@ -68,7 +70,8 @@
     "viridian_leste_feira",
     "floresta_pousada",
     "rota4_parada",
-    "cerulean_oeste_banca"
+    "cerulean_oeste_banca",
+    "pue_caixeiro_caverna_1"
   ],
   "super_potion": [
     "cerulean",
@@ -79,7 +82,11 @@
     "galeford",
     "rota4_parada",
     "cerulean_oeste_banca",
-    "pue_caixeiro_1"
+    "pue_caixeiro_agua_1",
+    "pue_caixeiro_caverna_1",
+    "pue_caixeiro_floresta_1",
+    "pue_caixeiro_campo_1",
+    "pue_caixeiro_cidade_1"
   ],
   "ice_heal": [
     "vermilion",
@@ -96,7 +103,11 @@
     "galeford",
     "rota4_parada",
     "cerulean_oeste_banca",
-    "pue_caixeiro_1"
+    "pue_caixeiro_agua_1",
+    "pue_caixeiro_caverna_1",
+    "pue_caixeiro_floresta_1",
+    "pue_caixeiro_campo_1",
+    "pue_caixeiro_cidade_1"
   ],
   "revive": [
     "lavender",
@@ -105,7 +116,9 @@
     "cinnabar",
     "saffron",
     "indigo_mart",
-    "galeford"
+    "galeford",
+    "pue_caixeiro_fim_1",
+    "pue_caixeiro_fim_2"
   ],
   "super_repel": [
     "lavender",
@@ -204,15 +217,20 @@
   ],
   "x_attack": [
     "celadon_5f_x_items",
-    "indigo_battle"
+    "indigo_battle",
+    "pue_caixeiro_cidade_1",
+    "pue_caixeiro_cidade_2"
   ],
   "x_defense": [
     "celadon_5f_x_items",
-    "indigo_battle"
+    "indigo_battle",
+    "pue_caixeiro_cidade_1",
+    "pue_caixeiro_cidade_2"
   ],
   "x_speed": [
     "celadon_5f_x_items",
-    "indigo_battle"
+    "indigo_battle",
+    "pue_caixeiro_cidade_2"
   ],
   "x_special": [
     "celadon_5f_x_items",
@@ -259,7 +277,13 @@
     "cinnabar",
     "indigo_balls",
     "galeford",
-    "pue_caixeiro_2"
+    "pue_caixeiro_agua_2",
+    "pue_caixeiro_caverna_2",
+    "pue_caixeiro_floresta_2",
+    "pue_caixeiro_campo_2",
+    "pue_caixeiro_cidade_2",
+    "pue_caixeiro_fim_1",
+    "pue_caixeiro_fim_2"
   ],
   "full_heal": [
     "fuchsia",
@@ -267,33 +291,47 @@
     "saffron",
     "indigo_mart",
     "galeford",
-    "cerulean_oeste_banca"
+    "cerulean_oeste_banca",
+    "pue_caixeiro_cidade_1",
+    "pue_caixeiro_cidade_2",
+    "pue_caixeiro_fim_1",
+    "pue_caixeiro_fim_2"
   ],
   "max_repel": [
     "fuchsia",
     "cinnabar",
     "saffron",
     "indigo_mart",
-    "galeford"
+    "galeford",
+    "pue_caixeiro_caverna_2",
+    "pue_caixeiro_fim_1",
+    "pue_caixeiro_fim_2"
   ],
   "hyper_potion": [
     "cinnabar",
     "saffron",
     "indigo_mart",
     "galeford",
-    "pue_caixeiro_2"
+    "pue_caixeiro_agua_2",
+    "pue_caixeiro_caverna_2",
+    "pue_caixeiro_floresta_2",
+    "pue_caixeiro_campo_2",
+    "pue_caixeiro_cidade_2",
+    "pue_caixeiro_fim_1"
   ],
   "full_restore": [
     "indigo_mart"
   ],
   "max_potion": [
-    "indigo_mart"
+    "indigo_mart",
+    "pue_caixeiro_fim_2"
   ],
   "max_revive": [
     "indigo_mart"
   ],
   "max_ether": [
-    "indigo_mart"
+    "indigo_mart",
+    "pue_caixeiro_fim_2"
   ],
   "max_elixir": [
     "indigo_mart"
@@ -358,8 +396,13 @@
     "celadon_berries",
     "saffron_berries",
     "pewter_berries",
-    "pue_caixeiro_1",
-    "pue_caixeiro_2"
+    "pue_caixeiro_agua_1",
+    "pue_caixeiro_agua_2",
+    "pue_caixeiro_floresta_1",
+    "pue_caixeiro_floresta_2",
+    "pue_caixeiro_campo_1",
+    "pue_caixeiro_campo_2",
+    "pue_caixeiro_cidade_1"
   ],
   "pecha_berry": [
     "indigo_berries",
@@ -373,7 +416,8 @@
     "cinnabar_berries",
     "pewter_berries",
     "galeford_berries",
-    "rota5_laticinio"
+    "rota5_laticinio",
+    "pue_caixeiro_floresta_1"
   ],
   "persim_berry": [
     "indigo_berries",
@@ -439,7 +483,12 @@
     "celadon_berries",
     "saffron_berries",
     "cinnabar_berries",
-    "pue_caixeiro_2"
+    "pue_caixeiro_agua_2",
+    "pue_caixeiro_floresta_2",
+    "pue_caixeiro_campo_2",
+    "pue_caixeiro_cidade_2",
+    "pue_caixeiro_fim_1",
+    "pue_caixeiro_fim_2"
   ],
   "leppa_berry": [
     "indigo_berries",
@@ -447,8 +496,12 @@
     "celadon_berries",
     "saffron_berries",
     "galeford_berries",
-    "pue_caixeiro_1",
-    "pue_caixeiro_2"
+    "pue_caixeiro_agua_1",
+    "pue_caixeiro_agua_2",
+    "pue_caixeiro_campo_1",
+    "pue_caixeiro_campo_2",
+    "pue_caixeiro_cidade_1",
+    "pue_caixeiro_fim_1"
   ],
   "pinap_berry": [
     "indigo_berries",
@@ -483,7 +536,8 @@
     "pewter_ingredients",
     "galeford_ingredients",
     "viridian_cafe",
-    "rota5_laticinio"
+    "rota5_laticinio",
+    "pue_caixeiro_campo_1"
   ],
   "honey": [
     "indigo_ingredients",
@@ -499,8 +553,12 @@
     "galeford_ingredients",
     "viridian_cafe",
     "rota5_laticinio",
-    "pue_caixeiro_1",
-    "pue_caixeiro_2"
+    "pue_caixeiro_agua_1",
+    "pue_caixeiro_caverna_1",
+    "pue_caixeiro_floresta_1",
+    "pue_caixeiro_floresta_2",
+    "pue_caixeiro_campo_1",
+    "pue_caixeiro_campo_2"
   ],
   "salt": [
     "indigo_ingredients",
@@ -554,8 +612,8 @@
   "everstone": [
     "galeford_trinkets",
     "viridian_leste_feira",
-    "pue_caixeiro_1",
-    "pue_caixeiro_2"
+    "pue_caixeiro_caverna_1",
+    "pue_caixeiro_caverna_2"
   ],
   "quick_claw": [
     "galeford_trinkets"
@@ -568,11 +626,13 @@
     "viridian_cafe",
     "rota4_parada",
     "cerulean_oeste_banca",
-    "rota5_laticinio"
+    "rota5_laticinio",
+    "pue_caixeiro_agua_1"
   ],
   "soda_pop": [
     "viridian_cafe",
-    "cerulean_oeste_banca"
+    "cerulean_oeste_banca",
+    "pue_caixeiro_cidade_1"
   ],
   "lemonade": [
     "viridian_cafe",
@@ -581,14 +641,42 @@
   ],
   "net_ball": [
     "cerulean_oeste_banca",
-    "pue_caixeiro_1",
-    "pue_caixeiro_2"
+    "pue_caixeiro_agua_1",
+    "pue_caixeiro_agua_2",
+    "pue_caixeiro_campo_1",
+    "pue_caixeiro_campo_2"
   ],
-  "nest_ball": [
-    "pue_caixeiro_1",
-    "pue_caixeiro_2"
+  "mystic_water": [
+    "pue_caixeiro_agua_1",
+    "pue_caixeiro_agua_2"
   ],
   "pp_up": [
-    "pue_caixeiro_2"
+    "pue_caixeiro_agua_2",
+    "pue_caixeiro_caverna_2",
+    "pue_caixeiro_floresta_2",
+    "pue_caixeiro_campo_2",
+    "pue_caixeiro_cidade_2",
+    "pue_caixeiro_fim_1",
+    "pue_caixeiro_fim_2"
+  ],
+  "nest_ball": [
+    "pue_caixeiro_caverna_1",
+    "pue_caixeiro_caverna_2",
+    "pue_caixeiro_floresta_1",
+    "pue_caixeiro_floresta_2",
+    "pue_caixeiro_campo_1",
+    "pue_caixeiro_campo_2"
+  ],
+  "hard_stone": [
+    "pue_caixeiro_caverna_1",
+    "pue_caixeiro_caverna_2"
+  ],
+  "miracle_seed": [
+    "pue_caixeiro_floresta_1",
+    "pue_caixeiro_floresta_2"
+  ],
+  "silver_powder": [
+    "pue_caixeiro_floresta_1",
+    "pue_caixeiro_floresta_2"
   ]
 }
