@@ -26,6 +26,7 @@ import {
   Award,
   WifiOff,
   Target,
+  Fish,
 } from 'lucide-react';
 import { pokemon, pokemonById, sanitizePokemonIds } from './pokedex.js';
 import { chapters } from './data/guide';
@@ -43,7 +44,16 @@ import {
 import { useSaved } from './hooks/useSaved.js';
 import { sanitizeCaptureTargets, saveCaptureTarget } from './captureRoute.js';
 import { recordJourneyEvent, sanitizeJourneyEvents } from './journeyDiary.js';
+import {
+  SAVE_RESUMO_KEY,
+  mapSpeciesNames,
+  mergeJourneyEvents,
+  sanitizeSaveSummary,
+  summaryBadgeChapterIds,
+} from './saveImport.js';
 import { sanitizeTeam, MAX_TEAM } from './teamBuilder.js';
+import { FISHING_EXCLUSIVE_IDS } from './fishingExclusive.js';
+import { saveStatusSets } from './saveStatusSets.js';
 import Pokeball from './components/Pokeball.jsx';
 import Modal from './components/Modal.jsx';
 import PokemonDetail from './components/PokemonDetail.jsx';
@@ -85,6 +95,7 @@ const preloadPages = () =>
 const BattleToolsPage = lazy(() => import('./pages/BattleToolsPage.jsx'));
 const QuizPage = lazy(() => import('./pages/QuizPage.jsx'));
 const TrainerPage = lazy(() => import('./pages/TrainerPage.jsx'));
+const WaterPage = lazy(() => import('./pages/WaterPage.jsx'));
 
 const PAGES = [
   'pokedex',
@@ -99,6 +110,7 @@ const PAGES = [
   'breeding',
   'shiny',
   'feebas',
+  'agua',
   'quiz',
   'trainer',
   'favorites',
@@ -162,15 +174,30 @@ function App() {
     [team, setSavedTeam] = useSaved('pokeatlas-team', [], sanitizeTeam),
     [quizBest, setQuizBest] = useSaved('pokeatlas-quiz-best', 0),
     [nuzlocke, setNuzlocke] = useSaved('pokeatlas-nuzlocke', { startedAt: null, encounters: {} });
-  const [journeyEvents, setJourneyEvents] = useSaved('pokeatlas-journey-diary', [], sanitizeJourneyEvents);
-  const [captureTargets, setCaptureTargets] = useSaved('pokeatlas-capture-targets', [], sanitizeCaptureTargets);
+  const [journeyEvents, setJourneyEvents] = useSaved(
+    'pokeatlas-journey-diary',
+    [],
+    sanitizeJourneyEvents,
+  );
+  const [saveResumo, setSaveResumo] = useSaved(SAVE_RESUMO_KEY, null, sanitizeSaveSummary);
+  const [captureTargets, setCaptureTargets] = useSaved(
+    'pokeatlas-capture-targets',
+    [],
+    sanitizeCaptureTargets,
+  );
   const closePokemonDetail = useCallback(() => {
     setSelected(null);
     setDetailInitialTab('about');
   }, []);
   const addCaptureTarget = (id, href) => {
     setCaptureTargets((previous) => saveCaptureTarget(previous, id, href));
-    flash(href ? 'Encontro salvo no roteiro.' : href === null ? 'Encontro removido do alvo.' : 'Alvo adicionado ao roteiro.');
+    flash(
+      href
+        ? 'Encontro salvo no roteiro.'
+        : href === null
+          ? 'Encontro removido do alvo.'
+          : 'Alvo adicionado ao roteiro.',
+    );
   };
   const removeCaptureTarget = (id) => {
     setCaptureTargets((previous) => previous.filter((target) => target.id !== id));
@@ -237,9 +264,23 @@ function App() {
     addJourneyEvent('hatch', id, 'hatch:' + crypto.randomUUID());
     flash('Eclosão registrada no diário.');
   };
+  // Importação do save do PUE: mescla (nunca substitui) capturas e insígnias
+  // no registro atual e guarda só o resumo no navegador.
+  const applySaveImport = (resumo) => {
+    const { ids, missing } = mapSpeciesNames(resumo?.dex?.capturados);
+    const badgeChapters = summaryBadgeChapterIds(resumo?.insignias);
+    setCaught((old) => [...new Set([...old, ...ids])]);
+    setProgress((old) => [...new Set([...old, ...badgeChapters])]);
+    setJourneyEvents((old) => mergeJourneyEvents(old, resumo));
+    setSaveResumo(resumo);
+    flash(
+      `Save importado: ${ids.length} capturas e ${badgeChapters.length} insígnias somadas ao Diário` +
+        `${missing.length ? ` · ${missing.length} espécies fora da base do PokéAtlas` : ''}.`,
+    );
+  };
   const toggleChapter = (id) => {
     if (!progress.includes(id)) addJourneyEvent('badge', id);
-    setProgress((old) => old.includes(id) ? old.filter((x) => x !== id) : [...old, id]);
+    setProgress((old) => (old.includes(id) ? old.filter((x) => x !== id) : [...old, id]));
   };
   const toggleCaught = (id) => {
     if (!caught.includes(id)) addJourneyEvent('capture', id);
@@ -250,6 +291,7 @@ function App() {
         : `${pokemonById[id].name} registrado. Mais um para a coleção!`,
     );
   };
+  const saveSets = saveStatusSets(saveResumo);
   const list = filterPokemon(pokemon, {
     search,
     type,
@@ -258,6 +300,8 @@ function App() {
     caught,
     favorites,
     sort,
+    seen: saveSets ? [...saveSets.vistos] : [],
+    fishingExclusive: [...FISHING_EXCLUSIVE_IDS],
   });
   const activeChapter =
     chapters.find((c) => !progress.includes(c.id)) || chapters[chapters.length - 1];
@@ -268,6 +312,7 @@ function App() {
         ['pokedex', 'Pokédex', BookOpen],
         ['map', 'Mapa de encontros', Map],
         ['roteiro', 'Roteiro de captura', Target],
+        ['agua', 'Pesca e nadadores', Fish],
         ['guide', 'Guia da jornada', Compass],
       ],
     ],
@@ -312,6 +357,7 @@ function App() {
     breeding: 'PokeCriação',
     shiny: 'Caça Shiny',
     feebas: 'Pontos de Feebas',
+    agua: 'Pesca e nadadores',
     quiz: 'Quem é esse Pokémon?',
     trainer: 'Meu treinador',
   }[navPage];
@@ -526,16 +572,34 @@ function App() {
               setAbout={setAbout}
               onPokemonLocations={openLocations}
               heroSuspended={!!selected || settings || about || editingProfile}
+              saveResumo={saveResumo}
             />
           )}
           <Suspense fallback={<PageLoading />}>
             {page === 'moves' && <MovesPage onPokemon={setSelected} />}
             {page === 'items' && <ItemsPage />}
-            {page === 'breeding' && <BreedingSimulatorPage key={route} initialPokemon={Number(route.split('/')[2])} onPokemon={setSelected}
-              onRecordHatch={(id) => { recordHatch(id); navigate('trainer/diario'); }} />}
-            {page === 'roteiro' && <CaptureRoutePage targets={captureTargets} caught={caught}
-              onAdd={addCaptureTarget} onRemove={removeCaptureTarget} onPokemon={openLocations}
-              onToggleCaught={toggleCaught} onPokedex={() => navigate('pokedex')} />}
+            {page === 'breeding' && (
+              <BreedingSimulatorPage
+                key={route}
+                initialPokemon={Number(route.split('/')[2])}
+                onPokemon={setSelected}
+                onRecordHatch={(id) => {
+                  recordHatch(id);
+                  navigate('trainer/diario');
+                }}
+              />
+            )}
+            {page === 'roteiro' && (
+              <CaptureRoutePage
+                targets={captureTargets}
+                caught={caught}
+                onAdd={addCaptureTarget}
+                onRemove={removeCaptureTarget}
+                onPokemon={openLocations}
+                onToggleCaught={toggleCaught}
+                onPokedex={() => navigate('pokedex')}
+              />
+            )}
             {navPage === 'map' && (
               <WorldMap
                 key={captureRoute ? captureRoute + ':' + captureNavigation : 'map'}
@@ -550,8 +614,18 @@ function App() {
                 }}
               />
             )}
-            {page === 'shiny' && <ShinyHuntsPage />}
+            {page === 'shiny' && (
+              <ShinyHuntsPage saveResumo={saveResumo} navigate={navigate} onPokemon={setSelected} />
+            )}
             {page === 'feebas' && <FeebasPage />}
+            {page === 'agua' && (
+              <WaterPage
+                key={route}
+                initialTab={route === 'agua/nadadores' ? 'nadadores' : 'pesca'}
+                saveResumo={saveResumo}
+                onPokemon={setSelected}
+              />
+            )}
             {page === 'guide' && (
               <GuidePage
                 progress={progress}
@@ -582,7 +656,14 @@ function App() {
                 flash={flash}
               />
             )}
-            {page === 'tools' && <BattleToolsPage key={route} route={route} playerId={team[0]} />}
+            {page === 'tools' && (
+              <BattleToolsPage
+                key={route}
+                route={route}
+                playerId={team[0]}
+                saveResumo={saveResumo}
+              />
+            )}
             {page === 'quiz' && (
               <QuizPage
                 caught={caught}
@@ -594,11 +675,37 @@ function App() {
             {page === 'trainer' && (
               <TrainerPage
                 key={route}
-                initialTab={route === 'trainer/diario' ? 'diary' : 'achievements'}
+                initialTab={
+                  route === 'trainer/diario'
+                    ? 'diary'
+                    : route === 'trainer/falta'
+                      ? 'missing'
+                      : route === 'trainer/dica'
+                        ? 'tip'
+                        : route === 'trainer/equipe'
+                          ? 'team'
+                          : route === 'trainer/shiny'
+                            ? 'shiny'
+                            : route === 'trainer/creche'
+                              ? 'daycare'
+                              : route === 'trainer/cartao'
+                                ? 'card'
+                                : 'achievements'
+                }
                 journeyEvents={journeyEvents}
                 onHatch={recordHatch}
-                onRemoveHatch={(id) => setJourneyEvents((old) => old.filter((entry) => entry.kind !== 'hatch' || entry.id !== id))}
-                onGuide={(id) => { setChapter(id); navigate('guide'); }}
+                onRemoveHatch={(id) =>
+                  setJourneyEvents((old) =>
+                    old.filter((entry) => entry.kind !== 'hatch' || entry.id !== id),
+                  )
+                }
+                onGuide={(id) => {
+                  setChapter(id);
+                  navigate('guide');
+                }}
+                saveResumo={saveResumo}
+                onImportSave={applySaveImport}
+                flash={flash}
                 profile={profile}
                 caught={caught}
                 favorites={favorites}
@@ -609,6 +716,7 @@ function App() {
                 setNuzlocke={setNuzlocke}
                 onPokemon={setSelected}
                 onOpenSettings={() => setSettings(true)}
+                navigate={navigate}
               />
             )}
           </Suspense>
@@ -643,7 +751,10 @@ function App() {
           initialTab={detailInitialTab}
           captureTarget={captureTargets.find(({ id }) => id === selected)}
           onAddCaptureTarget={(href) => addCaptureTarget(selected, href)}
-          onOpenCaptureRoute={() => { closePokemonDetail(); navigate('roteiro'); }}
+          onOpenCaptureRoute={() => {
+            closePokemonDetail();
+            navigate('roteiro');
+          }}
           onOpenBreeding={() => {
             setSelected(null);
             setDetailInitialTab('about');
@@ -717,6 +828,7 @@ function App() {
             setFavorites([]);
             setProgress([]);
             setJourneyEvents((old) => old.filter(({ kind }) => kind === 'hatch'));
+            setSaveResumo(null);
             flash('Seu progresso foi reiniciado. Uma nova aventura começa!');
           }}
           flash={flash}

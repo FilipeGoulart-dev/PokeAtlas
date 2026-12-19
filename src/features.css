@@ -2465,3 +2465,20 @@
   justify-content: center;
   padding: 4px;
 }
+
+/* Pokédex sincronizada com o save (Fase 3). */
+.dex-sync-banner {
+  margin: 10px 0 14px;
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 14px);
+  background: var(--soft-orange);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.dex-sync-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 6px;
+}

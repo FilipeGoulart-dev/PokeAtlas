@@ -1,9 +1,19 @@
 import { pokemonSprite, useSpriteFallback } from '../pokemonSprites.js';
 import TypeBadge from '../TypeBadge.jsx';
 import { typeColors, pad } from '../lib';
-import { Heart, ArrowUpRight, Check } from 'lucide-react';
+import { Heart, ArrowUpRight, Check, Eye, Fish } from 'lucide-react';
 
-export default function PokemonCard({ p, favorite, caught, onFavorite, onOpen, list, still }) {
+export default function PokemonCard({
+  p,
+  favorite,
+  caught,
+  seen,
+  fishingExclusive,
+  onFavorite,
+  onOpen,
+  list,
+  still,
+}) {
   return (
     <article
       className={`pokemon-card ${list ? 'list-card' : ''} card-${p.types[0].toLowerCase()}`}
@@ -12,9 +22,18 @@ export default function PokemonCard({ p, favorite, caught, onFavorite, onOpen, l
       <button className="card-open" aria-label={`Ver detalhes de ${p.name}`} onClick={onOpen}>
         <div className="card-top">
           <span className="dex-number">Nº {pad(p.id)}</span>
-          {caught && (
+          {caught ? (
             <span className="caught-indicator">
               <Check size={12} /> Capturado
+            </span>
+          ) : seen ? (
+            <span className="caught-indicator seen-indicator">
+              <Eye size={12} /> Visto no save
+            </span>
+          ) : null}
+          {fishingExclusive && (
+            <span className="caught-indicator fishing-indicator" title="Exclusivo da pesca no PUE">
+              <Fish size={12} /> Só pescando
             </span>
           )}
         </div>

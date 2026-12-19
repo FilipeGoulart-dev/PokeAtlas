@@ -1,0 +1,788 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  AlertTriangle,
+  Check,
+  Copy,
+  Download,
+  Egg,
+  Fish,
+  IdCard,
+  Search,
+  Sparkles,
+  Sprout,
+  Swords,
+} from 'lucide-react';
+import PokemonSprite from './PokemonSprite.jsx';
+import SaveStatusChip from './SaveStatusChip.jsx';
+import { breedingCatalogue, EGG_GROUP_NAMES } from '../breeding.js';
+import { daycareSpecies, daycareVersion } from '../pueDaycare.js';
+import { FAIXA_LABELS, normalizeSearchText } from '../pueProgress.js';
+import {
+  removeTalentRank,
+  talentBlock,
+  talentEffect,
+  talentPoints,
+  talentTrees,
+  treePoints,
+} from '../pueJourneyTools.js';
+import { localSprite, pokemonSprite } from '../pokemonSprites.js';
+import {
+  currentTalentRanks,
+  daycareCompatibility,
+  daycareView,
+  discordCardText,
+  shinyPersonal,
+  teamViews,
+  trainerCardData,
+} from '../savePersonal.js';
+import './SavePersonalPanel.css';
+
+// Áreas pessoais do save importado. IVs/EVs e vontade/aversão (só a já
+// revelada no jogo) aparecem apenas aqui e no simulador; o cartão do
+// treinador, feito para compartilhar, não inclui esses dados.
+
+const STAT_LABELS = [
+  ['hp', 'HP'],
+  ['atk', 'Ataque'],
+  ['def', 'Defesa'],
+  ['spa', 'Atq. Esp.'],
+  ['spd', 'Def. Esp.'],
+  ['spe', 'Velocidade'],
+];
+
+const formatPct = (value, digits = 1) =>
+  value == null
+    ? 'a informar'
+    : `${Number(value).toLocaleString('pt-BR', { maximumFractionDigits: digits })}%`;
+
+function NoSave({ navigate }) {
+  return (
+    <div className="save-progress-empty">
+      <p>
+        Esta tela usa o resumo do seu save importado. Importe o save na aba{' '}
+        <strong>Diário da jornada</strong> (100% local, nada sai do navegador) e volte aqui.
+      </p>
+      {navigate && (
+        <button className="secondary-button" onClick={() => navigate('trainer/diario')}>
+          Ir para o Diário da jornada
+        </button>
+      )}
+    </div>
+  );
+}
+
+function MemberCard({ member, origem, onPokemon, action }) {
+  return (
+    <article className="save-member">
+      <header>
+        {member.id ? (
+          <button
+            type="button"
+            className="save-member-sprite"
+            onClick={() => onPokemon?.(member.id)}
+            aria-label={`Ver ${member.species} na Pokédex`}
+          >
+            <PokemonSprite id={member.id} alt={member.species} />
+          </button>
+        ) : (
+          <span className="save-member-sprite" aria-hidden="true" />
+        )}
+        <div>
+          <strong>
+            {member.nickname ? `${member.nickname} (${member.species})` : member.species}
+            {member.shiny ? ' ✨' : ''}
+          </strong>
+          <small>
+            Nv. {member.level}
+            {member.nature ? ` · natureza ${member.nature}` : ' · natureza a informar'}
+            {origem ? ` · na ${origem}` : ''}
+            {member.gender
+              ? ` · ${member.gender === 'female' ? 'fêmea' : member.gender === 'male' ? 'macho' : member.gender}`
+              : ''}
+          </small>
+          <small>
+            Habilidade: {member.ability ? member.ability.name : 'a informar'}
+            {member.held ? ` · segurando ${member.held}` : ''}
+            {member.ball ? ` · ${member.ball}` : ''}
+          </small>
+        </div>
+      </header>
+      <p className="save-member-moves">
+        Golpes:{' '}
+        {member.moves.length ? member.moves.map((move) => move.name).join(' · ') : 'a informar'}
+      </p>
+      <div className="save-member-stats" aria-label={`Atributos de ${member.species}`}>
+        {STAT_LABELS.map(([key, label]) => (
+          <span key={key}>
+            <small>{label}</small>
+            <strong>{member.stats ? member.stats[key] : 'a informar'}</strong>
+            <em>
+              IV {member.ivs[key] ?? '—'} · EV {member.evs[key] ?? '—'}
+            </em>
+          </span>
+        ))}
+      </div>
+      <p className="save-member-meta">
+        Soma de IVs {member.ivTotal}/186 · EVs {member.evTotal}/510 · amizade{' '}
+        {member.friend ?? 'a informar'}
+        {member.hp != null && member.stats ? ` · HP atual ${member.hp}/${member.stats.hp}` : ''}
+        {member.metZone
+          ? ` · encontrado em ${member.metZone}${member.metLevel ? ` no Nv. ${member.metLevel}` : ''}`
+          : ''}
+      </p>
+      {member.vontade && (member.vontade.vontade || member.vontade.aversao) && (
+        <p className="save-member-meta">
+          Vontade: <strong>{member.vontade.vontade ?? 'a informar'}</strong> · Aversão:{' '}
+          <strong>{member.vontade.aversao ?? 'a informar'}</strong>{' '}
+          <small>(já revelada no jogo)</small>
+        </p>
+      )}
+      {member.warnings.map((warning) => (
+        <p className="save-member-warning" key={warning}>
+          <AlertTriangle size={13} /> {warning}
+        </p>
+      ))}
+      {action}
+    </article>
+  );
+}
+
+export function MyTeam({ saveResumo = null, navigate, onPokemon }) {
+  const members = useMemo(() => teamViews(saveResumo), [saveResumo]);
+  if (!saveResumo) return <NoSave navigate={navigate} />;
+  return (
+    <div className="save-personal">
+      <section aria-labelledby="my-team-title">
+        <h3 id="my-team-title" className="save-progress-title">
+          <Swords size={17} /> Minha equipe no simulador
+        </h3>
+        <p className="save-progress-note">
+          Equipe real do resumo do save (PUE {saveResumo.pue_version ?? 'a informar'}), com nível,
+          natureza, golpes, IVs e EVs. Os atributos finais são calculados pela wiki a partir da
+          ficha da espécie; a habilidade é cruzada pelo <em>ability_slot</em>, porque o save não
+          guarda o nome dela. Vontade/aversão só aparece quando o jogo já revelou. IVs/EVs ficam
+          nesta área pessoal e no simulador — não vão para ficha pública nem para o cartão.
+        </p>
+        {members.length ? (
+          <div className="save-member-grid">
+            {members.map((member, index) => (
+              <MemberCard
+                key={`${member.species}-${index}`}
+                member={member}
+                onPokemon={onPokemon}
+                action={
+                  navigate && member.side ? (
+                    <button
+                      type="button"
+                      className="primary-button"
+                      onClick={() => navigate(`tools/compare?equipe=${index}`)}
+                    >
+                      <Swords size={15} /> Abrir {member.species} no simulador
+                    </button>
+                  ) : null
+                }
+              />
+            ))}
+          </div>
+        ) : (
+          <p className="save-progress-note">Equipe vazia no resumo importado.</p>
+        )}
+        <p className="save-progress-note">
+          No simulador, o seletor <strong>Minha equipe (save)</strong> troca entre os membros já com
+          natureza, IVs, EVs, habilidade, amizade e HP atual preenchidos; o adversário você escolhe
+          no lado B. Nada é enviado para servidor: o cenário é montado do resumo guardado neste
+          navegador.
+        </p>
+      </section>
+    </div>
+  );
+}
+
+const SHINY_FILTERS = [
+  ['all', 'Todos os alvos restantes'],
+  ['pesca-exclusiva', 'Só exclusivas da pesca'],
+  ['agua-exclusiva', 'Só exclusivas da água (nadadores)'],
+  ['pesca', 'Com ponto de pesca'],
+  ['nadadores', 'Com ponto de nadadores'],
+  ['falta', 'Ainda não capturados'],
+];
+
+export function ShinyPersonal({ saveResumo = null, navigate, onPokemon }) {
+  const data = useMemo(() => (saveResumo ? shinyPersonal(saveResumo) : null), [saveResumo]);
+  const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState('all');
+  const [limit, setLimit] = useState(48);
+  if (!saveResumo || !data) return <NoSave navigate={navigate} />;
+  const query = normalizeSearchText(search);
+  const visible = data.targets.filter((target) => {
+    if (query && !normalizeSearchText(target.name).includes(query)) return false;
+    if (filter === 'pesca-exclusiva') return target.exclusivaPesca;
+    if (filter === 'agua-exclusiva') return target.exclusivaAgua;
+    if (filter === 'pesca') return Boolean(target.pesca);
+    if (filter === 'nadadores') return Boolean(target.nadadores);
+    if (filter === 'falta') return target.status === 'falta';
+    return true;
+  });
+  return (
+    <div className="save-personal">
+      <section aria-labelledby="shiny-personal-title">
+        <h3 id="shiny-personal-title" className="save-progress-title">
+          <Sparkles size={17} /> Caça Shiny personalizada
+        </h3>
+        <div className="save-personal-stats">
+          <article>
+            <strong>{data.owned.length}</strong>
+            <span>shinies na equipe/caixa do resumo</span>
+          </article>
+          <article>
+            <strong>1 / 4.096</strong>
+            <span>chance shiny por Pokémon no PUE</span>
+          </article>
+          <article>
+            <strong>{data.attempts50.toLocaleString('pt-BR')}</strong>
+            <span>encontros da espécie para 50% de chance acumulada</span>
+          </article>
+          <article>
+            <strong>{data.exclusivasPescaRestantes.length}</strong>
+            <span>exclusivas da pesca ainda sem shiny</span>
+          </article>
+        </div>
+        <p className="save-progress-note">
+          Alvos restantes são todas as espécies sem shiny na equipe/caixa do resumo (a caixa do
+          resumo guarda até 30 Pokémon). Melhores pontos vêm da pesca do PUE {data.versoes.pesca} e
+          dos nadadores do PUE {data.versoes.nadadores} (rotulado: na 1.0.8 os nadadores caíram para
+          254 registros/52 espécies). A chance do ponto é <strong>peso dentro da faixa</strong>{' '}
+          (pesca) ou <strong>dentro da tabela</strong> (nadadores), não chance por minuto; a
+          combinada com shiny multiplica esse peso por 1/4.096, antes dos 7% de tesouro e do bônus
+          de corrente da pesca (corrente ≥ 20 dá uma 2ª rolagem shiny).
+        </p>
+
+        <h4 className="save-personal-subtitle">Seus shinies</h4>
+        {data.owned.length ? (
+          <div className="save-member-grid">
+            {data.owned.map((member, index) => (
+              <MemberCard
+                key={`${member.species}-${index}`}
+                member={member}
+                origem={member.origem}
+                onPokemon={onPokemon}
+              />
+            ))}
+          </div>
+        ) : (
+          <p className="save-progress-note">
+            Nenhum shiny na equipe/caixa do resumo ainda — quando capturar um e reimportar o save,
+            ele aparece aqui e a espécie sai dos alvos.
+          </p>
+        )}
+
+        <h4 className="save-personal-subtitle">
+          Exclusivas da pesca restantes ({data.exclusivasPescaRestantes.length})
+        </h4>
+        {data.exclusivasPescaRestantes.length ? (
+          <ul className="save-shiny-rows">
+            {data.exclusivasPescaRestantes.map((target) => (
+              <li key={target.id}>
+                {onPokemon ? (
+                  <button
+                    type="button"
+                    onClick={() => onPokemon(target.id)}
+                    aria-label={`Ver ${target.name}`}
+                  >
+                    <PokemonSprite id={target.id} alt={target.name} />
+                  </button>
+                ) : (
+                  <PokemonSprite id={target.id} alt={target.name} />
+                )}
+                <div>
+                  <strong>
+                    <Fish size={14} /> {target.name}
+                  </strong>{' '}
+                  <SaveStatusChip status={target.status} />
+                  <small>
+                    Melhor ponto: {target.pesca.zona}, água {FAIXA_LABELS[target.pesca.faixa]} (
+                    {target.pesca.varaMinima} ou melhor), Nv. {target.pesca.nivelMin}–
+                    {target.pesca.nivelMax} · {formatPct(target.pesca.chanceNaFaixaPct)} dentro da
+                    faixa · shiny ≈ {formatPct(target.pesca.shinyNaFaixaPct, 5)} por fisgada na
+                    faixa
+                  </small>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="save-progress-note">Todas as exclusivas da pesca já têm shiny no resumo.</p>
+        )}
+
+        <h4 className="save-personal-subtitle">Alvos restantes ({visible.length})</h4>
+        <div className="save-personal-controls">
+          <label className="tool-select">
+            <span>
+              <Search size={14} /> Buscar alvo
+            </span>
+            <input
+              aria-label="Buscar alvo shiny"
+              value={search}
+              onChange={(event) => {
+                setSearch(event.target.value);
+                setLimit(48);
+              }}
+              placeholder="Nome do Pokémon"
+            />
+          </label>
+          <label className="tool-select">
+            <span>Filtrar alvos</span>
+            <select
+              aria-label="Filtrar alvos shiny"
+              value={filter}
+              onChange={(event) => {
+                setFilter(event.target.value);
+                setLimit(48);
+              }}
+            >
+              {SHINY_FILTERS.map(([id, label]) => (
+                <option key={id} value={id}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <ul className="save-shiny-rows">
+          {visible.slice(0, limit).map((target) => (
+            <li key={target.id}>
+              {onPokemon ? (
+                <button
+                  type="button"
+                  onClick={() => onPokemon(target.id)}
+                  aria-label={`Ver ${target.name}`}
+                >
+                  <PokemonSprite id={target.id} alt={target.name} />
+                </button>
+              ) : (
+                <PokemonSprite id={target.id} alt={target.name} />
+              )}
+              <div>
+                <strong>{target.name}</strong> <SaveStatusChip status={target.status} />
+                {target.exclusivaPesca && <span className="water-badge">só pescando</span>}
+                {target.exclusivaAgua && <span className="water-badge">só na água</span>}
+                <small>
+                  {target.pesca
+                    ? `Pesca: ${target.pesca.zona}, água ${FAIXA_LABELS[target.pesca.faixa]} (${target.pesca.varaMinima}+), Nv. ${target.pesca.nivelMin}–${target.pesca.nivelMax} · ${formatPct(target.pesca.chanceNaFaixaPct)} dentro da faixa`
+                    : 'Pesca: sem registro no dataset'}
+                  {' · '}
+                  {target.nadadores
+                    ? `Nadadores: ${target.nadadores.local}, Nv. ${target.nadadores.nivelMin}–${target.nadadores.nivelMax} · ${formatPct(target.nadadores.chanceNaTabelaPct)} dentro da tabela`
+                    : 'Nadadores: sem registro no dataset'}
+                </small>
+              </div>
+            </li>
+          ))}
+        </ul>
+        {visible.length > limit && (
+          <button type="button" className="secondary-button" onClick={() => setLimit(limit + 96)}>
+            Mostrar mais alvos ({visible.length - limit} restantes)
+          </button>
+        )}
+        <p className="save-progress-note">
+          Sem ponto de pesca/nadadores no dataset, o alvo continua na lista: o encontro pode ser em
+          terra, evento ou evolução — a wiki não inventa local. Ordenação: exclusivas da pesca,
+          exclusivas da água, depois maior peso no melhor ponto.
+        </p>
+      </section>
+    </div>
+  );
+}
+
+export function DaycareTalents({ saveResumo = null, navigate }) {
+  const daycare = useMemo(() => daycareView(saveResumo), [saveResumo]);
+  const current = useMemo(() => currentTalentRanks(saveResumo), [saveResumo]);
+  const [ranks, setRanks] = useState(null);
+  const [treeName, setTreeName] = useState('Criador');
+  const [level, setLevel] = useState('');
+  const planned = ranks ?? current.ranks;
+  const catalogueById = useMemo(
+    () => new Map(breedingCatalogue.map((entry) => [entry.id, entry])),
+    [],
+  );
+  const compatibility = useMemo(
+    () => daycareCompatibility(daycare.mons, catalogueById),
+    [daycare.mons, catalogueById],
+  );
+  if (!saveResumo) return <NoSave navigate={navigate} />;
+  const tree = talentTrees[treeName];
+  const spent = talentPoints(planned);
+  const trainerLevel = Number(level);
+  const validLevel = Number.isInteger(trainerLevel) && trainerLevel >= 1 && trainerLevel <= 50;
+  const remaining = validLevel ? trainerLevel - spent : Number.POSITIVE_INFINITY;
+  const eggSpecies =
+    daycare.mons.length === 2
+      ? daycare.mons.map((mon) => (mon.id ? daycareSpecies[mon.id] : null)).find(Boolean)
+      : null;
+  return (
+    <div className="save-personal">
+      <section aria-labelledby="daycare-title">
+        <h3 id="daycare-title" className="save-progress-title">
+          <Egg size={17} /> Creche
+        </h3>
+        {daycare.vazia ? (
+          <p className="save-progress-note">
+            Creche vazia no resumo importado (nenhum Pokémon, ovo ou tempo registrado). XP de
+            criador no save: {daycare.breederExp ?? 'a informar'}. Quando deixar um casal lá e
+            reimportar, esta seção mostra quem está e a compatibilidade pelos grupos de ovo.
+          </p>
+        ) : (
+          <>
+            {daycare.mons.length ? (
+              <div className="save-member-grid">
+                {daycare.mons.map((member, index) => (
+                  <MemberCard key={`${member.species}-${index}`} member={member} />
+                ))}
+              </div>
+            ) : (
+              <p className="save-progress-note">
+                Há registro de creche no resumo, mas nenhum Pokémon reconhecível nele — quem está lá
+                fica <strong>a informar</strong> (formato interno não documentado nos datasets).
+              </p>
+            )}
+            {daycare.campos.length > 0 && (
+              <p className="save-progress-note">
+                Campos do registro:{' '}
+                {daycare.campos.map(({ key, value }) => `${key}: ${value}`).join(' · ')}
+              </p>
+            )}
+            {compatibility ? (
+              <p className="save-progress-note" role="status">
+                Compatibilidade:{' '}
+                <strong>{compatibility.compativel ? 'compatível' : 'não gera ovo'}</strong> —{' '}
+                {compatibility.motivo}
+                {compatibility.sharedGroups.length
+                  ? ` Grupos em comum: ${compatibility.sharedGroups.map((group) => EGG_GROUP_NAMES[group] ?? group).join(', ')}.`
+                  : ''}
+                {eggSpecies
+                  ? ` Espécie do ovo pela mãe no modelo da Creche (PUE ${daycareVersion}): ${eggSpecies.name}.`
+                  : ''}
+              </p>
+            ) : (
+              daycare.mons.length > 0 && (
+                <p className="save-progress-note">
+                  Compatibilidade: <strong>a informar</strong> (é preciso o casal completo com
+                  espécie e sexo no resumo).
+                </p>
+              )
+            )}
+          </>
+        )}
+        <p className="save-progress-note">
+          Regras extraídas do jogo (PUE 1.0.3): ovo só de casal compatível ou Ditto; filhote da
+          família da mãe; 1–3 dias do jogo (mesma espécie) ou 2–4 (espécies diferentes/Ditto); ovo
+          choca em 1.280 passos. O simulador da Creche (herança de IVs, modelo PUE {daycareVersion})
+          fica em <strong>PokeCriação</strong>. Tempo até o ovo do casal atual: a informar — o
+          resumo não guarda esse relógio de forma documentada.
+        </p>
+      </section>
+
+      <section aria-labelledby="talents-title">
+        <h3 id="talents-title" className="save-progress-title">
+          <Sprout size={17} /> Talentos do treinador
+        </h3>
+        <p className="save-progress-note">
+          Pontuação atual vinda do save: <strong>{current.spentTotal} pontos gastos</strong> (
+          {Object.entries(current.spentByTree)
+            .map(([name, points]) => `${name} ${points}/25`)
+            .join(' · ')}
+          ). Dataset de talentos da wiki (29 talentos, extração do PUE 1.0.3); faixas abrem com
+          0/5/15 pontos na árvore e cada árvore soma 25. O nível de treinador não é campo do save
+          (só XP bruto: {saveResumo.treinador?.trainer_exp ?? 'a informar'}), então o orçamento do
+          planejador é <strong>a informar</strong> — preencha seu nível se quiser travar pelo total
+          (1 ponto por nível, até 50).
+          {current.unknown.length
+            ? ` Talentos do save fora do dataset: ${current.unknown.join(', ')} (a informar).`
+            : ''}
+        </p>
+        <div className="save-personal-controls">
+          <label className="tool-select">
+            <span>Nível de Treinador (opcional)</span>
+            <input
+              aria-label="Nível de Treinador"
+              type="number"
+              min="1"
+              max="50"
+              step="1"
+              value={level}
+              placeholder="a informar"
+              onChange={(event) => setLevel(event.target.value)}
+            />
+          </label>
+          <label className="tool-select">
+            <span>Árvore de talentos</span>
+            <select
+              aria-label="Árvore de talentos"
+              value={treeName}
+              onChange={(event) => setTreeName(event.target.value)}
+            >
+              {Object.entries(talentTrees).map(([name, entries]) => (
+                <option key={name} value={name}>
+                  {name} · {treePoints(entries, planned)}/25
+                </option>
+              ))}
+            </select>
+          </label>
+          <button type="button" className="secondary-button" onClick={() => setRanks(null)}>
+            Recomeçar do save
+          </button>
+        </div>
+        <p className="save-progress-note" role="status" aria-live="polite">
+          <strong>{spent} pontos no plano</strong>
+          {validLevel
+            ? remaining >= 0
+              ? ` · ${remaining} disponíveis no nível ${trainerLevel}`
+              : ` · excede o orçamento em ${-remaining} pontos`
+            : ' · sem nível informado, o plano não trava pelo total'}
+          {ranks ? ' · plano diferente do save (não grava no jogo nem no planejador do Guia)' : ''}
+        </p>
+        <ul className="talent-planner-list">
+          {tree.map((talent) => {
+            const rank = planned[talent.id] || 0;
+            const currentRank = current.ranks[talent.id] || 0;
+            const block = talentBlock(talent, tree, planned, remaining);
+            const reduced = removeTalentRank(talent, tree, planned);
+            return (
+              <li key={talent.id} className="talent-planner-row">
+                <div>
+                  <strong>{talent.name}</strong>
+                  <span>
+                    Faixa {talent.tier} · {talent.cost} {talent.cost === 1 ? 'ponto' : 'pontos'} por
+                    nível{currentRank ? ` · no save: ${currentRank}/${talent.max}` : ''}
+                  </span>
+                  <p>{talentEffect(talent, rank)}</p>
+                  {block && <small>{block}</small>}
+                </div>
+                <div className="talent-planner-stepper">
+                  <button
+                    type="button"
+                    className="secondary-button"
+                    aria-label={`Remover nível de ${talent.name}`}
+                    disabled={!reduced}
+                    onClick={() => setRanks(reduced)}
+                  >
+                    −
+                  </button>
+                  <span aria-label={`Nível de ${talent.name}`}>
+                    {rank}/{talent.max}
+                  </span>
+                  <button
+                    type="button"
+                    className="secondary-button"
+                    aria-label={`Adicionar nível de ${talent.name}`}
+                    disabled={Boolean(block)}
+                    onClick={() => setRanks({ ...planned, [talent.id]: rank + 1 })}
+                  >
+                    +
+                  </button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+function loadImage(src) {
+  return new Promise((resolve) => {
+    const image = new Image();
+    if (!src.startsWith(window.location.origin) && !src.startsWith('/'))
+      image.crossOrigin = 'anonymous';
+    const timer = setTimeout(() => resolve(null), 2500);
+    image.onload = () => {
+      clearTimeout(timer);
+      resolve(image);
+    };
+    image.onerror = () => {
+      clearTimeout(timer);
+      resolve(null);
+    };
+    image.src = src;
+  });
+}
+
+async function drawTrainerCard(canvas, card, { withSprites = true } = {}) {
+  const context = canvas.getContext('2d');
+  const width = canvas.width;
+  const height = canvas.height;
+  const gradient = context.createLinearGradient(0, 0, width, height);
+  gradient.addColorStop(0, '#141b33');
+  gradient.addColorStop(1, '#1d2a52');
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, width, height);
+  context.fillStyle = '#ffd23f';
+  context.font = 'bold 30px system-ui, sans-serif';
+  context.fillText('PokéAtlas · Cartão do treinador', 36, 54);
+  context.fillStyle = '#e8ecf8';
+  context.font = 'bold 54px system-ui, sans-serif';
+  context.fillText(card.nome, 36, 124, width - 72);
+  context.font = '22px system-ui, sans-serif';
+  context.fillStyle = '#9aa7c7';
+  context.fillText(
+    `Rival ${card.rival ?? 'a informar'} · Inicial ${card.inicial ?? 'a informar'} · ${card.tempo} de jogo`,
+    36,
+    164,
+    width - 72,
+  );
+  context.fillText(
+    `Insígnias ${card.insigniasTotal}/${card.insignias.length} · Pokédex ${card.dexCapturados} capturados (${formatPct(card.dexPercent)} da base de ${card.dexBase}) · ${card.dexVistos} vistos`,
+    36,
+    200,
+    width - 72,
+  );
+  context.fillText(
+    `Pedidos ${card.pedidos.concluidos}/${card.pedidos.total} · Shinies ${card.shinies} · Salvo em ${card.localizacao ?? 'a informar'} · ${card.dinheiro}`,
+    36,
+    236,
+    width - 72,
+  );
+  // Insígnias na ordem do PUE: cheia = conquistada, vazia = falta.
+  card.insignias.forEach((badge, index) => {
+    const x = 52 + index * 44;
+    context.beginPath();
+    context.arc(x, 276, 16, 0, Math.PI * 2);
+    context.fillStyle = badge.conquistada ? '#ffd23f' : 'transparent';
+    context.fill();
+    context.strokeStyle = '#ffd23f';
+    context.lineWidth = 2;
+    context.stroke();
+    context.fillStyle = '#9aa7c7';
+    context.font = '13px system-ui, sans-serif';
+    context.textAlign = 'center';
+    context.fillText(String(index + 1), x, 306);
+    context.textAlign = 'left';
+  });
+  context.fillStyle = '#e8ecf8';
+  context.font = 'bold 24px system-ui, sans-serif';
+  context.fillText('Equipe', 36, 344);
+  const team = card.equipe.slice(0, 6);
+  const slotWidth = (width - 72) / Math.max(1, team.length);
+  for (const [index, mon] of team.entries()) {
+    const x = 36 + index * slotWidth;
+    if (withSprites && mon.id) {
+      const src = localSprite(mon.id) ?? pokemonSprite(mon.id, true);
+      const image = await loadImage(src);
+      if (image) context.drawImage(image, x, 356, 72, 72);
+    }
+    context.fillStyle = '#e8ecf8';
+    context.font = 'bold 19px system-ui, sans-serif';
+    context.fillText(`${mon.species}${mon.shiny ? ' ✨' : ''}`, x, 452, slotWidth - 8);
+    context.fillStyle = '#9aa7c7';
+    context.font = '17px system-ui, sans-serif';
+    context.fillText(`Nv. ${mon.level}`, x, 476);
+  }
+  if (!team.length) {
+    context.fillStyle = '#9aa7c7';
+    context.font = '20px system-ui, sans-serif';
+    context.fillText('Equipe a informar', 36, 380);
+  }
+}
+
+export function TrainerCard({ saveResumo = null, navigate }) {
+  const card = useMemo(() => trainerCardData(saveResumo), [saveResumo]);
+  const canvasRef = useRef(null);
+  const [message, setMessage] = useState('');
+  const [showText, setShowText] = useState(false);
+  useEffect(() => {
+    if (card && canvasRef.current) drawTrainerCard(canvasRef.current, card);
+  }, [card]);
+  if (!saveResumo || !card) return <NoSave navigate={navigate} />;
+  const text = discordCardText(saveResumo);
+
+  async function download() {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    try {
+      const link = document.createElement('a');
+      link.download = 'cartao-treinador.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      setMessage('Imagem baixada. Nada foi publicado automaticamente.');
+    } catch {
+      // Sprite remoto sem CORS pode travar a exportação: redesenha sem sprites.
+      await drawTrainerCard(canvas, card, { withSprites: false });
+      const link = document.createElement('a');
+      link.download = 'cartao-treinador.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      setMessage(
+        'Imagem baixada sem sprites (o navegador bloqueou a exportação com imagens externas).',
+      );
+      drawTrainerCard(canvas, card);
+    }
+  }
+
+  async function copyText() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setMessage('Texto copiado — é só colar no Discord. Nada foi publicado automaticamente.');
+    } catch {
+      setShowText(true);
+      setMessage('Não deu para copiar automaticamente; o texto está abaixo para copiar à mão.');
+    }
+  }
+
+  return (
+    <div className="save-personal">
+      <section aria-labelledby="trainer-card-title">
+        <h3 id="trainer-card-title" className="save-progress-title">
+          <IdCard size={17} /> Cartão do treinador
+        </h3>
+        <p className="save-progress-note">
+          Gerado localmente do resumo do save (PUE {card.pueVersion ?? 'a informar'}). Sem IVs, EVs
+          ou vontade/aversão — é um cartão para compartilhar, e nada é publicado automaticamente:
+          você baixa/copia e posta onde quiser.
+        </p>
+        <canvas
+          ref={canvasRef}
+          className="trainer-card-canvas"
+          width="880"
+          height="500"
+          role="img"
+          aria-label={`Cartão de ${card.nome}: ${card.insigniasTotal} insígnias, ${card.dexCapturados} capturados, equipe ${card.equipe.map((mon) => `${mon.species} nível ${mon.level}`).join(', ')}`}
+        />
+        <div className="save-personal-actions">
+          <button type="button" className="primary-button" onClick={download}>
+            <Download size={15} /> Baixar como imagem (PNG)
+          </button>
+          <button type="button" className="secondary-button" onClick={copyText}>
+            <Copy size={15} /> Copiar texto para o Discord
+          </button>
+          <button
+            type="button"
+            className="text-button"
+            onClick={() => setShowText((value) => !value)}
+          >
+            {showText ? 'Esconder texto' : 'Ver texto'}
+          </button>
+        </div>
+        {message && (
+          <p className="save-progress-note" role="status" aria-live="polite">
+            <Check size={14} /> {message}
+          </p>
+        )}
+        {showText && (
+          <textarea
+            className="trainer-card-text"
+            aria-label="Texto do cartão para o Discord"
+            readOnly
+            rows={6}
+            value={text}
+            onFocus={(event) => event.target.select()}
+          />
+        )}
+        <p className="save-progress-note">
+          Insígnias na ordem do PUE ({card.insignias.map((badge) => badge.nome_pt).join(' · ')}).
+          Percentual da Pokédex sobre a base de {card.dexBase} números do PUE {card.dexVersao}.
+        </p>
+      </section>
+    </div>
+  );
+}

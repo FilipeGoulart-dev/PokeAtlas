@@ -697,16 +697,27 @@ function DamageBlock({
   );
 }
 
-export default function PueBattleSimulator({ scenario }) {
+export default function PueBattleSimulator({
+  scenario,
+  playerTeam = null,
+  initialMember = 0,
+  teamRequested = false,
+}) {
   const [roster, setRoster] = useState(scenario);
   const [foeIndex, setFoeIndex] = useState(0);
+  const [memberIndex, setMemberIndex] = useState(initialMember);
   const [sides, setSides] = useState(() => [
-    initialSide(pokemonById[scenario?.playerId] ? scenario.playerId : 6),
+    playerTeam
+      ? { ...playerTeam.members[initialMember].side }
+      : initialSide(pokemonById[scenario?.playerId] ? scenario.playerId : 6),
     scenario
       ? { ...initialSide(scenario.foes[0].id), level: scenario.foes[0].level }
       : initialSide(9),
   ]);
-  const [picks, setPicks] = useState([null, null]);
+  const [picks, setPicks] = useState(() => [
+    playerTeam ? playerTeam.members[initialMember].pick : null,
+    null,
+  ]);
   const [criticals, setCriticals] = useState([false, false]);
   const [sun, setSun] = useState(false);
   const [rain, setRain] = useState(false);
@@ -773,6 +784,40 @@ export default function PueBattleSimulator({ scenario }) {
   return (
     <div className="tool-panel pue-battle">
       <SavedBattleScenarios snapshot={snapshot} onLoad={loadSnapshot} />
+      {teamRequested && !playerTeam && (
+        <p className="fine-print" role="status">
+          Equipe do save não encontrada neste navegador: importe o save no Diário da jornada (Meu
+          treinador) e abra o cenário de novo pela aba Minha equipe.
+        </p>
+      )}
+      {playerTeam && (
+        <label className="tool-select scenario-roster">
+          <span>Minha equipe (save){playerTeam.name ? ' · ' + playerTeam.name : ''}</span>
+          <select
+            aria-label="Minha equipe (save)"
+            value={memberIndex}
+            onChange={(event) => {
+              const index = Number(event.target.value);
+              const member = playerTeam.members[index];
+              if (sides[0].id !== member.side.id) changeCritical(0, false);
+              setMemberIndex(index);
+              setSides(([, foe]) => [{ ...member.side }, foe]);
+              setPicks(([, foe]) => [member.pick, foe]);
+            }}
+          >
+            {playerTeam.members.map(({ label }, index) => (
+              <option key={index} value={index}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {playerTeam?.members[memberIndex]?.warnings?.map((warning) => (
+        <p className="fine-print" key={warning}>
+          {warning}
+        </p>
+      ))}
       {roster && (
         <label className="tool-select scenario-roster">
           <span>Equipe adversária{roster.name ? ' · ' + roster.name : ''}</span>
