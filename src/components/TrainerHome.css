@@ -1,0 +1,444 @@
+/* Página inicial visual do Meu Treinador: cartão do treinador, progresso,
+   prévia da equipe e grade de ferramentas. Usa as variáveis do tema
+   (claro/escuro) já existentes; celular primeiro. */
+
+/* ---------- Cartão do treinador (topo) ---------- */
+.trainer-hero-card {
+  display: grid;
+  gap: 14px;
+  background:
+    radial-gradient(420px 180px at 88% -40px, var(--soft-orange), transparent 70%),
+    linear-gradient(120deg, var(--soft-orange), var(--panel) 72%);
+}
+.trainer-hero-main {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.trainer-hero-main > img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.18));
+}
+.trainer-hero-info {
+  flex: 1;
+  min-width: 220px;
+  display: grid;
+  gap: 6px;
+}
+.trainer-hero-info h1 {
+  font-size: 32px;
+  line-height: 1.05;
+  margin: 0;
+}
+.trainer-hero-chips {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.trainer-hero-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+.trainer-hero-empty {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 52ch;
+}
+.trainer-hero-manual {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.trainer-hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.trainer-hero-badges {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.trainer-hero-badges > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+/* ---------- Navegação sem abas ---------- */
+.trainer-page {
+  display: grid;
+  gap: 20px;
+}
+.trainer-tool-view {
+  display: grid;
+  gap: 16px;
+}
+.trainer-back {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.trainer-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+.trainer-back-button:hover {
+  border-color: var(--orange);
+  transform: translateX(-2px);
+}
+.trainer-back-button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+.trainer-current-tool {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* ---------- Seções da página inicial ---------- */
+.trainer-home {
+  display: grid;
+  gap: 26px;
+}
+.trainer-home-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.trainer-home-section-head h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+/* ---------- Progresso ---------- */
+.trainer-progress-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 22px;
+  align-items: center;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+}
+.trainer-progress-overall {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  max-width: 180px;
+}
+.trainer-progress-overall p {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+}
+.trainer-progress-overall small {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.trainer-ring {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+}
+.trainer-ring svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.trainer-ring circle {
+  fill: none;
+  stroke-width: 9;
+}
+.trainer-ring-track {
+  stroke: var(--surface-2);
+}
+.trainer-ring-fill {
+  stroke: var(--orange);
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.5s ease;
+}
+.trainer-ring strong {
+  font:
+    800 22px 'Outfit',
+    sans-serif;
+  color: var(--text);
+}
+.trainer-progress-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.trainer-progress-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+.trainer-progress-head span {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.trainer-progress-track {
+  display: block;
+  height: 9px;
+}
+.trainer-progress-track i {
+  background: linear-gradient(90deg, var(--green), var(--orange));
+}
+.trainer-progress-bars small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Prévia da equipe ---------- */
+.trainer-team-preview {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 10px;
+}
+.trainer-team-slot {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 12px 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(160deg, var(--surface-2), var(--panel) 75%);
+  text-align: center;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease;
+}
+.trainer-team-slot:hover {
+  transform: translateY(-2px);
+  border-color: var(--orange);
+}
+.trainer-team-slot img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.trainer-team-unknown {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  font:
+    800 30px 'Outfit',
+    sans-serif;
+  color: var(--muted);
+}
+.trainer-team-slot strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text);
+}
+.trainer-team-slot strong svg {
+  color: #c9930a;
+}
+.trainer-team-slot small {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Grade de ferramentas ---------- */
+.trainer-tool-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.trainer-tool-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  text-align: left;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.trainer-tool-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--tool-color);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.1);
+}
+.trainer-tool-card.featured {
+  border-color: color-mix(in srgb, var(--tool-color) 55%, var(--line));
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--tool-color) 14%, var(--panel)),
+    var(--panel) 72%
+  );
+}
+.trainer-tool-emoji {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  background: color-mix(in srgb, var(--tool-color) 16%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--tool-color) 35%, var(--line));
+}
+.trainer-tool-text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.trainer-tool-text strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  color: var(--text);
+}
+.trainer-tool-tag {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--tool-color);
+}
+.trainer-tool-text small {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.trainer-tool-arrow {
+  flex: none;
+  color: var(--muted);
+}
+
+/* Foco visível também no tema claro (o escuro já tem regra global). */
+.trainer-tool-card:focus-visible,
+.trainer-team-slot:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .trainer-hero-main {
+    gap: 12px;
+  }
+  .trainer-hero-main > img {
+    width: 72px;
+    height: 72px;
+  }
+  .trainer-hero-info h1 {
+    font-size: 26px;
+  }
+  .trainer-hero-actions {
+    width: 100%;
+    flex-direction: row;
+  }
+  .trainer-hero-actions button {
+    flex: 1;
+    justify-content: center;
+  }
+  .trainer-progress-card {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+  }
+  .trainer-progress-overall {
+    max-width: none;
+  }
+  .trainer-tool-grid {
+    grid-template-columns: 1fr;
+  }
+  .trainer-team-preview {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .trainer-team-slot img,
+  .trainer-team-unknown {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trainer-tool-card,
+  .trainer-team-slot,
+  .trainer-ring-fill,
+  .trainer-back-button {
+    transition: none;
+  }
+  .trainer-tool-card:hover,
+  .trainer-team-slot:hover,
+  .trainer-back-button:hover {
+    transform: none;
+  }
+  /* Efeitos das insígnias param; a textura temática continua visível. */
+  .trainer-badge.won::before,
+  .trainer-badge.won::after {
+    animation: none;
+  }
+}

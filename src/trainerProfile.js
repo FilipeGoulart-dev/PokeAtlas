@@ -65,6 +65,44 @@ export function cleanTrainerName(value) {
     .trim();
 }
 
+/** Origem de um retrato, para o selo discreto na grade única de escolha. */
+export function trainerAvatarCollection(avatar) {
+  return avatar?.id?.startsWith('pue_') ? 'PUE' : 'Clássico';
+}
+
+export const TRAINER_NAME_SOURCE_KEY = 'pokeatlas-trainer-name-source';
+
+/** Origem do nome exibido: 'manual' (personalizado), 'save' (do save) ou null. */
+export function sanitizeTrainerNameSource(value) {
+  return value === 'manual' || value === 'save' ? value : null;
+}
+
+/**
+ * Decide se o nome do save importado deve virar o nome exibido.
+ * Adota quando ainda não há personalização (nome padrão), quando o nome já
+ * veio de um save anterior (reimportação atualiza) ou quando já é igual.
+ * Nome personalizado manualmente (ou salvo antes desta origem existir)
+ * nunca é sobrescrito: retorna null e a pessoa pode adotar o nome do save
+ * pelo botão no editor de perfil.
+ */
+export function decideSaveTrainerName(currentName, nameSource, saveName) {
+  const fromSave = cleanTrainerName(saveName);
+  if (!fromSave) return null;
+  const current = cleanTrainerName(currentName);
+  if (current === fromSave)
+    return nameSource === 'save' ? null : { name: fromSave, source: 'save' };
+  if (!current || current === DEFAULT_TRAINER_NAME || nameSource === 'save')
+    return { name: fromSave, source: 'save' };
+  return null;
+}
+
+/** Origem a gravar quando a pessoa salva o perfil no editor/boas-vindas. */
+export function trainerNameSourceOnSave(name, saveName) {
+  const clean = cleanTrainerName(name);
+  if (!clean || clean === DEFAULT_TRAINER_NAME) return null;
+  return clean === cleanTrainerName(saveName) ? 'save' : 'manual';
+}
+
 export function resolveTrainerProfile(name, avatarId) {
   return {
     name: cleanTrainerName(name) || DEFAULT_TRAINER_NAME,

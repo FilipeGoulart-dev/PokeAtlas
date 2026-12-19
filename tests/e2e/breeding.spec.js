@@ -53,6 +53,7 @@ async function expectReadable(page, selectors) {
 
 test('PokeCriação usa um Pokémon e calcula a herança da Creche', async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page
     .locator('.sidebar nav')
     .getByRole('button', { name: 'PokeCriação', exact: true })

@@ -9,7 +9,9 @@ const GAME_SPRITES = [
   ['generation-viii', 'sword-shield'],
 ];
 
-const EXTRA_LOCAL_SPRITE_IDS = new Set([169, 178, 181, 182, 195, 196, 199, 207, 208, 219, 239, 251, 277, 280, 315, 447]);
+const EXTRA_LOCAL_SPRITE_IDS = new Set([
+  169, 178, 181, 182, 195, 196, 199, 207, 208, 219, 239, 251, 277, 280, 315, 447,
+]);
 
 // Só estes PNGs fazem parte do pacote local; os IDs nacionais não implicam
 // que exista um arquivo correspondente em public/sprites.
@@ -69,4 +71,21 @@ export function useSpriteFallback(event, id, still = false) {
   const placeholder = `${BASE}favicon.svg`;
   if (image.getAttribute('src') !== placeholder) image.src = placeholder;
   return false;
+}
+
+/**
+ * Fontes seguras para desenhar em <canvas> e exportar PNG: só origens com
+ * CORS liberado. O CDN principal (assets.pokestats.gg) não envia
+ * Access-Control-Allow-Origin, então com crossOrigin o navegador recusa a
+ * imagem — era por isso que Pokémon sem PNG local (ex.: Grovyle) sumiam do
+ * cartão do treinador. Os sprites do repositório PokeAPI no GitHub enviam
+ * Access-Control-Allow-Origin: * e cobrem todas as espécies.
+ */
+export function canvasSpriteCandidates(id, { shiny = false } = {}) {
+  const result = [];
+  if (!shiny && localSprite(id)) result.push(localSprite(id));
+  result.push(
+    `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${shiny ? 'shiny/' : ''}${id}.png`,
+  );
+  return result;
 }

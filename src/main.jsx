@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useState, useEffect, useCallback } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useCallback, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   BookOpen,
@@ -38,6 +38,10 @@ import {
   trainerAvatarPath,
   DEFAULT_TRAINER_NAME,
   DEFAULT_TRAINER_AVATAR,
+  TRAINER_NAME_SOURCE_KEY,
+  decideSaveTrainerName,
+  sanitizeTrainerNameSource,
+  trainerNameSourceOnSave,
   hasCompletedOnboarding,
   markOnboardingCompleted,
 } from './trainerProfile.js';
@@ -55,6 +59,7 @@ import { sanitizeTeam, MAX_TEAM } from './teamBuilder.js';
 import { FISHING_EXCLUSIVE_IDS } from './fishingExclusive.js';
 import { saveStatusSets } from './saveStatusSets.js';
 import Pokeball from './components/Pokeball.jsx';
+import { localSprite, pokemonSprite } from './pokemonSprites.js';
 import Modal from './components/Modal.jsx';
 import PokemonDetail from './components/PokemonDetail.jsx';
 import SettingsModal from './components/SettingsModal.jsx';
@@ -66,6 +71,7 @@ import './styles.css';
 import './dark-theme.css';
 import './features.css';
 import './atlasNavigation.css';
+import './polish.css';
 
 // Páginas pesadas carregam sob demanda (code splitting) para abrir a Pokédex mais rápido.
 const CaptureRoutePage = lazy(() => import('./pages/CaptureRoutePage.jsx'));
@@ -136,7 +142,7 @@ function App() {
   const routePage = route.split(/[/?]/)[0];
   const page = routePage === 'map-pba' ? 'map' : PAGES.includes(routePage) ? routePage : 'pokedex';
   const captureRoute = routePage === 'map' && route !== 'map' ? route : '';
-  const [mobileMenu, setMobileMenu] = useState(false),
+  const [menuOpen, setMenuOpen] = useState(false),
     [search, setSearch] = useState(''),
     [type, setType] = useState('all'),
     [status, setStatus] = useState('all'),
@@ -154,6 +160,13 @@ function App() {
     [chapter, setChapter] = useState(1),
     [offline, setOffline] = useState(() => !navigator.onLine);
   const [trainerName, setTrainerName] = useSaved('pokeatlas-trainer-name', DEFAULT_TRAINER_NAME);
+  // Origem do nome: 'manual' nunca é sobrescrito pelo save; 'save' acompanha
+  // o save importado; null = ainda sem personalização (nome padrão/legado).
+  const [trainerNameSource, setTrainerNameSource] = useSaved(
+    TRAINER_NAME_SOURCE_KEY,
+    null,
+    sanitizeTrainerNameSource,
+  );
   const [trainerAvatar, setTrainerAvatar] = useSaved(
     'pokeatlas-trainer-avatar',
     DEFAULT_TRAINER_AVATAR,
@@ -180,11 +193,26 @@ function App() {
     sanitizeJourneyEvents,
   );
   const [saveResumo, setSaveResumo] = useSaved(SAVE_RESUMO_KEY, null, sanitizeSaveSummary);
+  // Nome automático do save: adota/atualiza quando não há nome personalizado
+  // manualmente (inclusive para quem já tinha importado antes desta função).
+  useEffect(() => {
+    const adopted = decideSaveTrainerName(
+      trainerName,
+      trainerNameSource,
+      saveResumo?.treinador?.nome,
+    );
+    if (adopted) {
+      setTrainerName(adopted.name);
+      setTrainerNameSource(adopted.source);
+    }
+  }, [saveResumo, trainerName, trainerNameSource]);
   const [captureTargets, setCaptureTargets] = useSaved(
     'pokeatlas-capture-targets',
     [],
     sanitizeCaptureTargets,
   );
+  const menuButtonRef = useRef(null);
+  const menuCloseRef = useRef(null);
   const closePokemonDetail = useCallback(() => {
     setSelected(null);
     setDetailInitialTab('about');
@@ -217,7 +245,7 @@ function App() {
   const navigate = (p) => {
     setRoute(p);
     window.location.hash = p;
-    setMobileMenu(false);
+    setMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   useEffect(() => {
@@ -239,6 +267,23 @@ function App() {
     window.addEventListener('hashchange', update);
     return () => window.removeEventListener('hashchange', update);
   }, []);
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    menuCloseRef.current?.focus();
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menuOpen]);
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     document
@@ -273,9 +318,20 @@ function App() {
     setProgress((old) => [...new Set([...old, ...badgeChapters])]);
     setJourneyEvents((old) => mergeJourneyEvents(old, resumo));
     setSaveResumo(resumo);
+    const adoptedName = decideSaveTrainerName(
+      trainerName,
+      trainerNameSource,
+      resumo?.treinador?.nome,
+    );
+    const saveTrainerName = resumo?.treinador?.nome?.trim();
     flash(
       `Save importado: ${ids.length} capturas e ${badgeChapters.length} insígnias somadas ao Diário` +
-        `${missing.length ? ` · ${missing.length} espécies fora da base do PokéAtlas` : ''}.`,
+        `${missing.length ? ` · ${missing.length} espécies fora da base do PokéAtlas` : ''}.` +
+        (adoptedName
+          ? ` Nome do treinador: ${adoptedName.name} (do save).`
+          : saveTrainerName && saveTrainerName !== trainerName
+            ? ` Seu nome personalizado foi mantido; para usar “${saveTrainerName}”, abra Personalizar treinador.`
+            : ''),
     );
   };
   const toggleChapter = (id) => {
@@ -309,36 +365,36 @@ function App() {
     [
       'EXPLORAR',
       [
-        ['pokedex', 'Pokédex', BookOpen],
-        ['map', 'Mapa de encontros', Map],
-        ['roteiro', 'Roteiro de captura', Target],
-        ['agua', 'Pesca e nadadores', Fish],
-        ['guide', 'Guia da jornada', Compass],
+        ['pokedex', 'Pokédex', BookOpen, 25],
+        ['map', 'Mapa de encontros', Map, 16],
+        ['roteiro', 'Roteiro de captura', Target, 133],
+        ['agua', 'Pesca e nadadores', Fish, 129],
+        ['guide', 'Guia da jornada', Compass, 1],
       ],
     ],
     [
       'BATALHA',
       [
-        ['leaders', 'Líderes e adversários', Shield],
-        ['team', 'Montador de equipe', Users],
-        ['tools', 'Ferramentas de batalha', Calculator],
+        ['leaders', 'Líderes e adversários', Shield, 95],
+        ['team', 'Montador de equipe', Users, 6],
+        ['tools', 'Ferramentas de batalha', Calculator, 150],
       ],
     ],
     [
       'REFERÊNCIA',
       [
-        ['moves', 'Golpes', Swords],
-        ['items', 'Itens', Backpack],
-        ['breeding', 'PokeCriação', Egg],
-        ['shiny', 'Caça Shiny', Heart],
+        ['moves', 'Golpes', Swords, 68],
+        ['items', 'Itens', Backpack, 52],
+        ['breeding', 'PokeCriação', Egg, 113],
+        ['shiny', 'Caça Shiny', Heart, 196],
       ],
     ],
     [
       'VOCÊ',
       [
-        ['quiz', 'Quem é esse Pokémon?', HelpCircle],
-        ['trainer', 'Meu treinador', Award],
-        ['favorites', 'Meus favoritos', Heart],
+        ['quiz', 'Quem é esse Pokémon?', HelpCircle, 132],
+        ['trainer', 'Meu treinador', Award, 26],
+        ['favorites', 'Meus favoritos', Heart, 39],
       ],
     ],
   ];
@@ -382,6 +438,7 @@ function App() {
         onToggleDark={() => setDark(!dark)}
         onSaveProfile={(nextName, nextAvatar) => {
           setTrainerName(nextName);
+          setTrainerNameSource(trainerNameSourceOnSave(nextName, saveResumo?.treinador?.nome));
           setTrainerAvatar(nextAvatar);
         }}
         onComplete={completeOnboarding}
@@ -390,37 +447,69 @@ function App() {
   }
   return (
     <div className="app">
-      <aside className={`sidebar ${mobileMenu ? 'mobile-open' : ''}`}>
-        <a
-          className="brand"
-          href="#pokedex"
-          onClick={(e) => {
-            e.preventDefault();
-            navigate('pokedex');
-          }}
-        >
-          <span className="brand-mark">
-            <Pokeball size={30} />
-          </span>
-          <span>
-            Poké<span className="brand-light">Atlas</span>
-            <small>ULTIMATE EVOLVED</small>
-          </span>
-        </a>
+      <aside
+        id="atlas-sidebar"
+        className={`sidebar ${menuOpen ? 'menu-open' : ''}`}
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+      >
+        <div className="sidebar-heading">
+          <a
+            className="brand"
+            href="#pokedex"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('pokedex');
+            }}
+          >
+            <span className="brand-mark">
+              <Pokeball size={30} />
+            </span>
+            <span>
+              Poké<span className="brand-light">Atlas</span>
+              <small>ULTIMATE EVOLVED</small>
+            </span>
+          </a>
+          <button
+            ref={menuCloseRef}
+            type="button"
+            className="icon-button sidebar-close"
+            aria-label="Fechar menu"
+            onClick={() => {
+              setMenuOpen(false);
+              menuButtonRef.current?.focus();
+            }}
+          >
+            <X size={21} />
+          </button>
+        </div>
         <div className="sidebar-caption">SEU COMPANHEIRO DE JORNADA</div>
-        <nav>
+        <nav aria-label="Menu principal">
           {navGroups.map(([group, items]) => (
             <div className="nav-group" key={group} role="group" aria-label={group}>
               <span className="nav-group-label">{group}</span>
-              {items.map(([id, label, Icon]) => (
+              {items.map(([id, label, Icon, spriteId]) => (
                 <button
                   key={id}
-                  className={navPage === id ? 'nav-link active' : 'nav-link'}
+                  className={navPage === id ? 'nav-link nav-card active' : 'nav-link nav-card'}
                   onClick={() => navigate(id)}
                   aria-current={navPage === id ? 'page' : undefined}
                 >
                   <Icon size={19} />
-                  <span>{label}</span>
+                  <span className="nav-card-label">{label}</span>
+                  {spriteId && (
+                    <span className="nav-card-sprite" aria-hidden="true">
+                      {/* PNG local quando existe: menu não depende do CDN. */}
+                      <img
+                        src={localSprite(spriteId) ?? pokemonSprite(spriteId, true)}
+                        alt=""
+                        loading="lazy"
+                        onError={(event) => {
+                          event.currentTarget.style.display = 'none';
+                        }}
+                      />
+                    </span>
+                  )}
                   {id === 'pokedex' ? (
                     <span className="nav-count">{pokemon.length}</span>
                   ) : id === 'favorites' && favorites.length > 0 ? (
@@ -463,11 +552,21 @@ function App() {
           </button>
         </div>
         <div className="sidebar-bottom">
-          <button onClick={() => setSettings(true)}>
+          <button
+            onClick={() => {
+              setMenuOpen(false);
+              setSettings(true);
+            }}
+          >
             <Settings size={17} />
             Preferências
           </button>
-          <button onClick={() => setAbout(true)}>
+          <button
+            onClick={() => {
+              setMenuOpen(false);
+              setAbout(true);
+            }}
+          >
             <Info size={17} />
             Sobre o projeto <ArrowUpRight size={14} />
           </button>
@@ -480,26 +579,52 @@ function App() {
           </div>
         </div>
       </aside>
-      {mobileMenu && (
+      {menuOpen && (
         <button
-          className="mobile-scrim"
+          type="button"
+          className="menu-scrim"
           aria-label="Fechar menu"
-          onClick={() => setMobileMenu(false)}
+          onClick={() => {
+            setMenuOpen(false);
+            menuButtonRef.current?.focus();
+          }}
         />
       )}
       <div className="app-body">
         <header className="topbar">
-          <div className="breadcrumb">
+          <div className="topbar-leading">
             <button
-              className="icon-button mobile-toggle"
-              onClick={() => setMobileMenu(!mobileMenu)}
-              aria-label="Abrir menu"
+              ref={menuButtonRef}
+              type="button"
+              className="icon-button menu-toggle"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+              aria-expanded={menuOpen}
+              aria-controls="atlas-sidebar"
             >
-              <Menu size={21} />
+              {menuOpen ? <X size={21} /> : <Menu size={21} />}
             </button>
-            <span>Seu PokéAtlas</span>
-            <ChevronRight size={13} />
-            <strong>{title}</strong>
+            <a
+              className="topbar-brand"
+              href="#pokedex"
+              aria-label="PokéAtlas Ultimate Evolved — ir para a Pokédex"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('pokedex');
+              }}
+            >
+              <span className="brand-mark">
+                <Pokeball size={24} />
+              </span>
+              <span className="topbar-brand-name">
+                Poké<span className="brand-light">Atlas</span>
+                <small>ULTIMATE EVOLVED</small>
+              </span>
+            </a>
+            <div className="breadcrumb" aria-label={`Página atual: ${title}`}>
+              <ChevronRight size={13} />
+              <strong>{title}</strong>
+            </div>
           </div>
           <div className="topbar-right">
             {offline ? (
@@ -690,7 +815,7 @@ function App() {
                               ? 'daycare'
                               : route === 'trainer/cartao'
                                 ? 'card'
-                                : 'achievements'
+                                : 'home'
                 }
                 journeyEvents={journeyEvents}
                 onHatch={recordHatch}
@@ -736,7 +861,12 @@ function App() {
               <span className="build-stamp" title="Versão carregada no seu navegador">
                 build {__BUILD_STAMP__}
               </span>
-              <button onClick={() => setAbout(true)}>
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  setAbout(true);
+                }}
+              >
                 Sobre & créditos <ArrowUpRight size={12} />
               </button>
             </span>
@@ -794,9 +924,11 @@ function App() {
         >
           <TrainerProfileEditor
             profile={profile}
+            saveName={saveResumo?.treinador?.nome}
             onCancel={() => setEditingProfile(false)}
             onSave={(name, avatar) => {
               setTrainerName(name);
+              setTrainerNameSource(trainerNameSourceOnSave(name, saveResumo?.treinador?.nome));
               setTrainerAvatar(avatar);
               setEditingProfile(false);
               flash('Perfil do treinador atualizado!');

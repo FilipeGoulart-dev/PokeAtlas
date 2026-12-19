@@ -280,8 +280,11 @@ test('treinador: conquistas, Nuzlocke e backup com código de transferência', a
     localStorage.setItem('pokeatlas-caught', '[1,4,7]');
   });
   await page.goto('/#trainer');
+  // Sem abas: a navegação do Meu Treinador é pelos cartões de ferramentas.
+  await page.locator('.trainer-tool-card', { hasText: 'Conquistas' }).click();
   await expect(page.locator('.achievement-grid li.unlocked')).toHaveCount(2);
-  await page.getByRole('tab', { name: 'Nuzlocke' }).click();
+  await page.locator('.trainer-back-button').click();
+  await page.locator('.trainer-tool-card', { hasText: 'Nuzlocke' }).click();
   await page.getByLabel('Primeiro encontro em Rota 1', { exact: true }).selectOption({ index: 1 });
   await page.getByLabel('Apelido do encontro em Rota 1', { exact: true }).fill('Birdie');
   await expect(page.locator('.nuzlocke-summary')).toContainText('1 encontros');
@@ -364,13 +367,15 @@ for (const theme of ['light', 'dark']) {
     await page.locator('.quiz-option').first().waitFor();
     await expectReadable(page, ['.quiz-option', '.quiz-side article span', '.quiz-streak']);
     await page.goto('/#trainer');
+    await page.locator('.trainer-tool-card', { hasText: 'Conquistas' }).click();
     await page.locator('.achievement-grid').waitFor();
     await expectReadable(page, [
       '.achievement-grid strong',
       '.achievement-grid small',
       '.trainer-hero p',
     ]);
-    await page.getByRole('tab', { name: 'Nuzlocke' }).click();
+    await page.locator('.trainer-back-button').click();
+    await page.locator('.trainer-tool-card', { hasText: 'Nuzlocke' }).click();
     await expectReadable(page, [
       '.nuzlocke-intro li',
       '.nuzlocke-table tbody th strong',

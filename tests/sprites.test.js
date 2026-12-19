@@ -146,3 +146,18 @@ test('as ferramentas só apontam para arquivos locais existentes e falham com um
   assert.equal(useSpriteFallback({ currentTarget: image }, 1025, true), false);
   assert.equal(src, '/favicon.svg');
 });
+
+test('sprites do cartão (canvas) usam só fontes com CORS, incluindo Grovyle', async () => {
+  const { canvasSpriteCandidates } = await import('../src/pokemonSprites.js');
+  // Grovyle (253) não tem PNG local: a fonte é o repositório PokeAPI (CORS *),
+  // nunca o CDN principal, que o navegador recusa em canvas com crossOrigin.
+  assert.deepEqual(canvasSpriteCandidates(253), [
+    'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/253.png',
+  ]);
+  assert.ok(canvasSpriteCandidates(253).every((url) => !url.includes('pokestats')));
+  // Com PNG local, ele vem primeiro; shiny usa a pasta shiny do repositório.
+  assert.equal(canvasSpriteCandidates(25)[0], '/sprites/25.png');
+  assert.deepEqual(canvasSpriteCandidates(253, { shiny: true }), [
+    'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/253.png',
+  ]);
+});

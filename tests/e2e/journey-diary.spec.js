@@ -24,7 +24,7 @@ test('Diário da jornada registra capturas, a insígnia e uma eclosão em ordem'
   await page.goto('/#breeding');
   await page.getByRole('button', { name: 'Registrar eclosão no diário' }).click();
   await expect(page).toHaveURL(/#trainer\/diario$/);
-  const diary = page.getByRole('tabpanel', { name: 'Diário da jornada' });
+  const diary = page.getByRole('region', { name: 'Diário da jornada' });
   await expect(diary.locator('.diary-entry-info strong')).toHaveText([
     'Eclosão · Charmander',
     'Insígnia · Rocha',
@@ -51,7 +51,7 @@ test('Diário da jornada preserva registros antigos sem inventar datas e permite
     if (!localStorage.getItem('pokeatlas-caught')) localStorage.setItem('pokeatlas-caught', '[25]');
   });
   await page.goto('/#trainer/diario');
-  const diary = page.getByRole('tabpanel', { name: 'Diário da jornada' });
+  const diary = page.getByRole('region', { name: 'Diário da jornada' });
   await expect(diary.getByRole('heading', { name: 'Sem data registrada' })).toBeVisible();
   await expect(diary.locator('time')).toHaveCount(0);
   await diary.getByLabel('Pokémon eclodido').selectOption('4');

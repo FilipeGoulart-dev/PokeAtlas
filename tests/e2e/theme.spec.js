@@ -97,6 +97,7 @@ test('dark palette keeps text readable across the Pokédex, map, guide and train
     '.journey-card h3',
     '.journey-card > p',
   ]);
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Mapa de encontros', exact: true }).click();
   await page.getByRole('tab', { name: 'Battle Advanced e Coop' }).click();
   // Páginas carregam sob demanda: espera o conteúdo antes de medir.
@@ -115,6 +116,7 @@ test('dark palette keeps text readable across the Pokédex, map, guide and train
     'fill',
     'rgb(32, 62, 64)',
   );
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Guia da jornada', exact: true }).click();
   await expectReadable(page, [
     '.guide-intro strong',
@@ -124,6 +126,7 @@ test('dark palette keeps text readable across the Pokédex, map, guide and train
     '.step-list li p',
     '.beginner-tip p',
   ]);
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Líderes e adversários', exact: true }).click();
   await expectReadable(page, [
     '.leaders-banner h3',
@@ -159,6 +162,7 @@ test('dark dialogs, encounters and mobile trainer editor use the same readable s
   ]);
   await expect(page.locator('.modal-close')).toHaveCSS('background-color', 'rgb(38, 56, 49)');
   await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Preferências', exact: true }).click();
   await expectReadable(page, ['.setting-row strong', '.setting-row small', '.danger-button']);
   await page.getByRole('button', { name: /Personalizar nome e avatar/ }).click();
@@ -173,7 +177,7 @@ test('dark dialogs, encounters and mobile trainer editor use the same readable s
     '.trainer-storage-note',
   ]);
   await expect(page.locator('.trainer-avatar-tile img').first()).toHaveCSS('filter', 'none');
-  const radio = page.getByRole('radio', { name: 'Red', exact: true });
+  const radio = page.getByRole('radio', { name: 'Red Clássico', exact: true });
   await radio.focus();
   await page.keyboard.press('Space');
   await expect(radio).toBeChecked();

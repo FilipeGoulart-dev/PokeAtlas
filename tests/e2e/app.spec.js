@@ -27,6 +27,7 @@ test('search, details, captures and favorites persist', async ({ page }) => {
   await page.keyboard.press('Escape');
   await page.reload();
   await expect(page.locator('.collection-label')).toContainText('1');
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Meus favoritos' }).click();
   await expect(page.getByRole('button', { name: 'Ver detalhes de Pikachu' })).toBeVisible();
   expect(errors).toEqual([]);
@@ -68,9 +69,13 @@ test('gym leaders, league, rivals and original sprites', async ({ page }) => {
   const categories = page.getByRole('tablist', { name: 'Categorias de confrontos' });
   const gyms = categories.getByRole('tab', { name: 'Líderes de ginásio' });
   await expect(gyms).toHaveAttribute('aria-selected', 'true');
-  await expect.poll(() => categories.locator('img').evaluateAll((images) =>
-    images.filter((image) => image.naturalWidth > 0).length,
-  )).toBe(4);
+  await expect
+    .poll(() =>
+      categories
+        .locator('img')
+        .evaluateAll((images) => images.filter((image) => image.naturalWidth > 0).length),
+    )
+    .toBe(4);
   await expect(page.locator('.trainer-card')).toHaveCount(8);
   await expect(page.locator('.trainer-card').first()).toContainText('Brock');
   await gyms.press('ArrowRight');
@@ -82,16 +87,21 @@ test('gym leaders, league, rivals and original sprites', async ({ page }) => {
   await league.getByRole('tab', { name: 'Elite dos Quatro' }).click();
   await expect(league.locator('.trainer-card')).toHaveCount(4);
   await expect(league.getByRole('heading', { name: 'Lorelei' })).toBeVisible();
-  await categories.getByRole('tab', { name: 'Rival', exact: true }).click();
+  await categories.getByRole('tab', { name: 'Rival Clássico', exact: true }).click();
   const rival = page.getByRole('tabpanel', { name: 'Rival' });
   await expect(rival.getByRole('heading', { name: 'Kai' }).first()).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.setViewportSize({ width: 1280, height: 720 });
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Preferências' }).click();
   await page.getByRole('checkbox', { name: 'Usar sprites estáticos' }).check();
   await page.keyboard.press('Escape');
-  await page.locator('.sidebar').getByRole('button', { name: /^Pokédex/ }).click();
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
+  await page
+    .locator('.sidebar')
+    .getByRole('button', { name: /^Pokédex/ })
+    .click();
   await expect(page.locator('.pokemon-card img').first()).toHaveAttribute(
     'src',
     'https://assets.pokestats.gg/pokeapi/v1/pokemon/versions/generation-ix/scarlet-violet/1.webp',
@@ -103,9 +113,25 @@ test('mobile menu, no horizontal overflow and theme', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Abrir menu' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Nove gerações.' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await expect(page.locator('.topbar-brand')).toContainText('ULTIMATE EVOLVED');
+  await expect(page.locator('.sidebar')).toBeHidden();
+  await page.getByRole('button', { name: 'Abrir menu' }).click();
+  await expect(page.locator('.menu-toggle')).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
+  await expect(
+    page.locator('.sidebar').getByRole('button', { name: 'Roteiro de captura' }),
+  ).toBeVisible();
+  await expect(
+    page.locator('.sidebar').getByRole('button', { name: 'Mapa de encontros' }),
+  ).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.sidebar')).toBeHidden();
   await page.getByRole('button', { name: 'Abrir menu' }).click();
   await page.locator('.sidebar').getByRole('button', { name: 'Mapa de encontros' }).click();
-  await page.getByRole('tab', { name: 'Battle Advanced e Coop' }).click();
+  await expect(page.locator('.sidebar')).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'Seu próximo destino.' })).toBeVisible();
   await expect(page.locator('.map-main')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.getByRole('button', { name: 'Ativar tema escuro' }).click();
@@ -248,6 +274,7 @@ test('Markdown supplies previously missing locations without any external data r
   await expect(page.locator('.wiki-period')).toHaveText('Qualquer horário');
   await expect(page.locator('.wiki-pending, .wiki-scope-note')).toHaveCount(0);
   await page.getByRole('button', { name: 'Fechar janela' }).click();
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Sobre o projeto' }).click();
   await expect(page.getByRole('dialog')).toContainText('pba_localizacoes_pokemon.md');
   await expect(page.getByRole('dialog')).toContainText('151');
@@ -330,11 +357,14 @@ test('trainer name and original-game avatar preview, save and persist across pag
     .getByRole('button', { name: 'Personalizar treinador: Treinador', exact: true })
     .click();
   const dialog = page.getByRole('dialog', { name: 'Personalizar treinador', exact: true });
-  await expect(dialog.getByRole('radio')).toHaveCount(17);
+  await expect(dialog.getByRole('radio')).toHaveCount(36);
   await dialog.getByLabel('Nome do treinador').fill('  João de Kanto  ');
-  await dialog.getByRole('radio', { name: 'Leaf', exact: true }).check();
+  await dialog.getByRole('radio', { name: 'Leaf Clássico', exact: true }).check();
   await expect(dialog.locator('.trainer-preview')).toContainText('Olá, João de Kanto!');
-  await expect(dialog.locator('.trainer-preview img')).toHaveAttribute('src', '/trainers/pue/versus/green_battle.png');
+  await expect(dialog.locator('.trainer-preview img')).toHaveAttribute(
+    'src',
+    '/trainers/pue/versus/green_battle.png',
+  );
   await dialog.getByRole('button', { name: 'Salvar perfil' }).click();
   await expect(dialog).toHaveCount(0);
   await expect(page.locator('.profile-text')).toContainText('Olá, João de Kanto!');
@@ -342,13 +372,14 @@ test('trainer name and original-game avatar preview, save and persist across pag
     'src',
     '/trainers/pue/versus/green_battle.png',
   );
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Mapa de encontros', exact: true }).click();
   await page.reload();
   await expect(page.locator('.profile-text')).toContainText('João de Kanto');
   await page
     .getByRole('button', { name: 'Personalizar treinador: João de Kanto', exact: true })
     .click();
-  await expect(dialog.getByRole('radio', { name: 'Leaf', exact: true })).toBeChecked();
+  await expect(dialog.getByRole('radio', { name: 'Leaf Clássico', exact: true })).toBeChecked();
   await expect(dialog.getByLabel('Nome do treinador')).toHaveValue('João de Kanto');
   for (const name of ['red_battle', 'green_battle'])
     expect((await request.get(`/trainers/pue/versus/${name}.png`)).status()).toBe(200);
@@ -358,6 +389,7 @@ test('trainer edits cancel without saving and whitespace-only names are rejected
   page,
 }) => {
   await page.goto('/');
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Preferências', exact: true }).click();
   await page.getByRole('button', { name: /Personalizar nome e avatar/ }).click();
   const dialog = page.getByRole('dialog', { name: 'Personalizar treinador', exact: true });
@@ -366,13 +398,13 @@ test('trainer edits cancel without saving and whitespace-only names are rejected
   await expect(dialog.getByRole('alert')).toHaveText('Digite um nome para o seu treinador.');
   await expect(dialog.getByLabel('Nome do treinador')).toBeFocused();
   await dialog.getByLabel('Nome do treinador').fill('Misty fã');
-  await dialog.getByRole('radio', { name: 'Misty', exact: true }).check();
+  await dialog.getByRole('radio', { name: 'Misty Clássico', exact: true }).check();
   await dialog.getByRole('button', { name: 'Cancelar' }).click();
   await expect(page.locator('.profile-text')).toContainText('Olá, Treinador!');
   await page
     .getByRole('button', { name: 'Personalizar treinador: Treinador', exact: true })
     .click();
-  await expect(dialog.getByRole('radio', { name: 'Rival', exact: true })).toBeChecked();
+  await expect(dialog.getByRole('radio', { name: 'Rival Clássico', exact: true })).toBeChecked();
   await dialog.getByLabel('Nome do treinador').fill('Outro nome');
   await page.keyboard.press('Escape');
   await page.reload();
@@ -395,11 +427,11 @@ test('trainer profile works on mobile, with keyboard avatar selection and malfor
   const input = dialog.getByLabel('Nome do treinador');
   await expect(input).toHaveAttribute('maxlength', '24');
   await input.fill('Treinadora Ágata');
-  const red = dialog.getByRole('radio', { name: 'Red', exact: true });
+  const red = dialog.getByRole('radio', { name: 'Red Clássico', exact: true });
   await red.focus();
   await page.keyboard.press('Space');
   await page.keyboard.press('ArrowRight');
-  await expect(dialog.getByRole('radio', { name: 'Leaf', exact: true })).toBeChecked();
+  await expect(dialog.getByRole('radio', { name: 'Leaf Clássico', exact: true })).toBeChecked();
   expect(
     await dialog.evaluate((element) => element.scrollWidth <= element.clientWidth),
   ).toBeTruthy();

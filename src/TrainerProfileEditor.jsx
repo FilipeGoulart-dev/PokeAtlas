@@ -8,12 +8,14 @@ import {
   TRAINER_NAME_LIMIT,
 } from './trainerProfile.js';
 
-export default function TrainerProfileEditor({ profile, onSave, onCancel }) {
+export default function TrainerProfileEditor({ profile, saveName, onSave, onCancel }) {
   const [name, setName] = useState(profile.name);
   const [avatarId, setAvatarId] = useState(profile.avatar.id);
   const [error, setError] = useState('');
   const uid = useId();
   const preview = resolveTrainerProfile(name, avatarId);
+  const cleanSaveName = cleanTrainerName(saveName);
+  const usingSaveName = !!cleanSaveName && cleanTrainerName(name) === cleanSaveName;
 
   function save(event) {
     event.preventDefault();
@@ -66,6 +68,33 @@ export default function TrainerProfileEditor({ profile, onSave, onCancel }) {
       <p id={`${uid}-hint`} className="trainer-name-hint">
         Até {TRAINER_NAME_LIMIT} caracteres. Acentos são bem-vindos.
       </p>
+      {cleanSaveName && (
+        <div className="trainer-save-name">
+          {usingSaveName ? (
+            <p className="trainer-name-hint">
+              Este é o nome do seu save importado — ele se atualiza sozinho se você importar outro
+              save. Se editar o nome, o seu nome personalizado passa a ser mantido.
+            </p>
+          ) : (
+            <>
+              <p className="trainer-name-hint">
+                Seu nome personalizado é mantido mesmo ao importar um save. Quer usar o nome do
+                jogo?
+              </p>
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={() => {
+                  setName(cleanSaveName);
+                  setError('');
+                }}
+              >
+                Usar nome do save ({cleanSaveName})
+              </button>
+            </>
+          )}
+        </div>
+      )}
       {error && (
         <p id={`${uid}-error`} role="alert" className="trainer-name-error">
           {error}

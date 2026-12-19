@@ -9,6 +9,7 @@ test('plaquinhas das nove regiões selecionam encontros ou indicam dados indispo
   page,
 }) => {
   await page.goto('/');
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Mapa de encontros' }).first().click();
   const select = page.getByLabel('Região do mapa');
   await expect(

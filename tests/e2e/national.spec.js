@@ -51,6 +51,7 @@ test('da ficha de Pecharunt à equipe, ao registro de capturas e aos favoritos',
     await expect(page.locator('.team-picker-grid button')).toHaveCount(1);
     await expect(page.locator('.team-picker-grid')).toContainText('Pecharunt');
   }
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Meu treinador' }).click();
   await expect(page.locator('.trainer-hero')).toContainText('1 captur');
   await page.getByRole('tab', { name: 'Estatísticas' }).click();
@@ -148,6 +149,7 @@ test('caças e registros manuais de Nuzlocke não inventam encontros no mapa', a
   await page.getByLabel('Nome da caça').fill('#1025');
   await page.getByRole('button', { name: 'Iniciar caça' }).click();
   await expect(page.locator('.shiny-hunt')).toContainText('Pecharunt');
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Meu treinador' }).click();
   await page.getByRole('tab', { name: 'Nuzlocke' }).click();
   const select = page.getByLabel('Primeiro encontro em Rota 1', { exact: true });
