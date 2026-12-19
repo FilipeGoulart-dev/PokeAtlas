@@ -26,6 +26,7 @@ import {
   Award,
   WifiOff,
   Target,
+  Fish,
 } from 'lucide-react';
 import { pokemon, pokemonById, sanitizePokemonIds } from './pokedex.js';
 import { chapters } from './data/guide';
@@ -51,6 +52,8 @@ import {
   summaryBadgeChapterIds,
 } from './saveImport.js';
 import { sanitizeTeam, MAX_TEAM } from './teamBuilder.js';
+import { FISHING_EXCLUSIVE_IDS } from './fishingExclusive.js';
+import { saveStatusSets } from './saveStatusSets.js';
 import Pokeball from './components/Pokeball.jsx';
 import Modal from './components/Modal.jsx';
 import PokemonDetail from './components/PokemonDetail.jsx';
@@ -92,6 +95,7 @@ const preloadPages = () =>
 const BattleToolsPage = lazy(() => import('./pages/BattleToolsPage.jsx'));
 const QuizPage = lazy(() => import('./pages/QuizPage.jsx'));
 const TrainerPage = lazy(() => import('./pages/TrainerPage.jsx'));
+const WaterPage = lazy(() => import('./pages/WaterPage.jsx'));
 
 const PAGES = [
   'pokedex',
@@ -106,6 +110,7 @@ const PAGES = [
   'breeding',
   'shiny',
   'feebas',
+  'agua',
   'quiz',
   'trainer',
   'favorites',
@@ -286,6 +291,7 @@ function App() {
         : `${pokemonById[id].name} registrado. Mais um para a coleção!`,
     );
   };
+  const saveSets = saveStatusSets(saveResumo);
   const list = filterPokemon(pokemon, {
     search,
     type,
@@ -294,6 +300,8 @@ function App() {
     caught,
     favorites,
     sort,
+    seen: saveSets ? [...saveSets.vistos] : [],
+    fishingExclusive: [...FISHING_EXCLUSIVE_IDS],
   });
   const activeChapter =
     chapters.find((c) => !progress.includes(c.id)) || chapters[chapters.length - 1];
@@ -304,6 +312,7 @@ function App() {
         ['pokedex', 'Pokédex', BookOpen],
         ['map', 'Mapa de encontros', Map],
         ['roteiro', 'Roteiro de captura', Target],
+        ['agua', 'Pesca e nadadores', Fish],
         ['guide', 'Guia da jornada', Compass],
       ],
     ],
@@ -348,6 +357,7 @@ function App() {
     breeding: 'PokeCriação',
     shiny: 'Caça Shiny',
     feebas: 'Pontos de Feebas',
+    agua: 'Pesca e nadadores',
     quiz: 'Quem é esse Pokémon?',
     trainer: 'Meu treinador',
   }[navPage];
@@ -562,6 +572,7 @@ function App() {
               setAbout={setAbout}
               onPokemonLocations={openLocations}
               heroSuspended={!!selected || settings || about || editingProfile}
+              saveResumo={saveResumo}
             />
           )}
           <Suspense fallback={<PageLoading />}>
@@ -605,6 +616,14 @@ function App() {
             )}
             {page === 'shiny' && <ShinyHuntsPage />}
             {page === 'feebas' && <FeebasPage />}
+            {page === 'agua' && (
+              <WaterPage
+                key={route}
+                initialTab={route === 'agua/nadadores' ? 'nadadores' : 'pesca'}
+                saveResumo={saveResumo}
+                onPokemon={setSelected}
+              />
+            )}
             {page === 'guide' && (
               <GuidePage
                 progress={progress}
@@ -647,7 +666,15 @@ function App() {
             {page === 'trainer' && (
               <TrainerPage
                 key={route}
-                initialTab={route === 'trainer/diario' ? 'diary' : 'achievements'}
+                initialTab={
+                  route === 'trainer/diario'
+                    ? 'diary'
+                    : route === 'trainer/falta'
+                      ? 'missing'
+                      : route === 'trainer/dica'
+                        ? 'tip'
+                        : 'achievements'
+                }
                 journeyEvents={journeyEvents}
                 onHatch={recordHatch}
                 onRemoveHatch={(id) =>
@@ -672,6 +699,7 @@ function App() {
                 setNuzlocke={setNuzlocke}
                 onPokemon={setSelected}
                 onOpenSettings={() => setSettings(true)}
+                navigate={navigate}
               />
             )}
           </Suspense>

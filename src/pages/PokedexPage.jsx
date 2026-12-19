@@ -9,6 +9,8 @@ import locations from '../data/pba-locations.js';
 import { nextTargets } from '../kantoMap.js';
 import { formatChance } from '../locations.js';
 import PokemonSprite from '../components/PokemonSprite.jsx';
+import { dexSyncSummary, saveStatusSets } from '../saveStatusSets.js';
+import { FISHING_EXCLUSIVE_IDS } from '../fishingExclusive.js';
 import {
   Target,
   Map,
@@ -102,7 +104,10 @@ export default function PokedexPage({
   setChapter,
   setAbout,
   onPokemonLocations,
+  saveResumo = null,
 }) {
+  const dexSync = dexSyncSummary(saveResumo);
+  const saveSets = saveStatusSets(saveResumo);
   return (
     <>
       <section className="hero">
@@ -189,6 +194,46 @@ export default function PokedexPage({
             </a>
             , com imagens alternativas quando essa versão não está disponível.
           </p>
+          {dexSync && page !== 'favorites' && (
+            <div className="dex-sync-banner" role="status">
+              <strong>Pokédex sincronizada com o seu save:</strong> {dexSync.capturados} capturados
+              ({dexSync.percentualCapturados.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%
+              da base do PUE) · {dexSync.vistos} vistos (
+              {dexSync.percentualVistos.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%) ·
+              exclusivas da pesca {dexSync.exclusivasPescaCapturadas}/{dexSync.exclusivasPescaTotal}
+              . Percentuais sobre a base de {dexSync.base} números de Dex do jogo (dados PUE{' '}
+              {dexSync.baseVersao}); a lista abaixo é a Pokédex nacional de referência.
+              <span className="dex-sync-actions">
+                <button
+                  className="text-button"
+                  onClick={() => {
+                    setStatus('missing');
+                    setShowFilters(true);
+                  }}
+                >
+                  Ver faltantes
+                </button>
+                <button
+                  className="text-button"
+                  onClick={() => {
+                    setStatus('seen');
+                    setShowFilters(true);
+                  }}
+                >
+                  Vistos e não capturados
+                </button>
+                <button
+                  className="text-button"
+                  onClick={() => {
+                    setStatus('fishing');
+                    setShowFilters(true);
+                  }}
+                >
+                  Exclusivas da pesca
+                </button>
+              </span>
+            </div>
+          )}
           <div className="dex-toolbar">
             <label className="search-box">
               <Search size={18} />
@@ -256,7 +301,9 @@ export default function PokedexPage({
                 <select value={status} onChange={(e) => setStatus(e.target.value)}>
                   <option value="all">Todos os Pokémon</option>
                   <option value="caught">Capturados</option>
-                  <option value="missing">Não capturados</option>
+                  <option value="missing">Não capturados (faltantes)</option>
+                  <option value="seen">Vistos no save e não capturados</option>
+                  <option value="fishing">Exclusivas da pesca (16)</option>
                   <option value="favorites">Favoritos</option>
                 </select>
               </label>
@@ -303,6 +350,8 @@ export default function PokedexPage({
                   list={layout === 'list'}
                   favorite={favorites.includes(p.id)}
                   caught={caught.includes(p.id)}
+                  seen={Boolean(saveSets?.vistos.has(p.id))}
+                  fishingExclusive={FISHING_EXCLUSIVE_IDS.has(p.id)}
                   onOpen={() => setSelected(p.id)}
                   onFavorite={() => toggleFavorite(p.id)}
                 />

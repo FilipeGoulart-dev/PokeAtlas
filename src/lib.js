@@ -100,6 +100,8 @@ export function filterPokemon(
     favorites = [],
     sort = 'number',
     generation = 'all',
+    seen = [],
+    fishingExclusive = [],
   },
 ) {
   const q = normalizeSearch(search);
@@ -113,7 +115,11 @@ export function filterPokemon(
           ? caught.includes(p.id)
           : status === 'missing'
             ? !caught.includes(p.id)
-            : favorites.includes(p.id))),
+            : status === 'seen'
+              ? seen.includes(p.id) && !caught.includes(p.id)
+              : status === 'fishing'
+                ? fishingExclusive.includes(p.id)
+                : favorites.includes(p.id))),
   );
   return [...list].sort((a, b) =>
     sort === 'name'

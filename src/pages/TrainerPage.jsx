@@ -12,12 +12,15 @@ import {
   Archive,
   Footprints,
   Download,
+  Compass,
+  MapPin,
 } from 'lucide-react';
 import { pokemon, pokemonById as byId, validPokemonIds, dexCount } from '../pokedex.js';
 import PokemonOptions from '../components/PokemonOptions.jsx';
 import SectionTabs from '../components/SectionTabs.jsx';
 import JourneyDiary from '../components/JourneyDiary.jsx';
 import SaveImportPanel from '../components/SaveImportPanel.jsx';
+import { WhatsMissing, LocationTip } from '../components/SaveProgressPanel.jsx';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import { chapters } from '../data/guide';
 import { typeNames, typeColors, pad } from '../lib';
@@ -301,6 +304,7 @@ export default function TrainerPage({
   saveResumo = null,
   onImportSave,
   flash,
+  navigate,
 }) {
   const [tab, setTab] = useState(initialTab);
   const completedAreas = useMemo(() => {
@@ -343,6 +347,8 @@ export default function TrainerPage({
         tabs={[
           { id: 'achievements', label: 'Conquistas', icon: Award },
           { id: 'diary', label: 'Diário da jornada', icon: Footprints },
+          { id: 'missing', label: 'O que falta', icon: Compass },
+          { id: 'tip', label: 'Dica por localização', icon: MapPin },
           { id: 'stats', label: 'Estatísticas', icon: BarChart3 },
           { id: 'nuzlocke', label: 'Nuzlocke', icon: Skull },
         ]}
@@ -360,6 +366,10 @@ export default function TrainerPage({
               onRemoveHatch={onRemoveHatch}
             />
           </div>
+        )}
+        {tab === 'missing' && <WhatsMissing saveResumo={saveResumo} navigate={navigate} />}
+        {tab === 'tip' && (
+          <LocationTip saveResumo={saveResumo} navigate={navigate} onPokemon={onPokemon} />
         )}
         {tab === 'achievements' && <Achievements achievements={achievements} />}
         {tab === 'stats' && <Stats caught={caught} completedAreas={completedAreas} />}

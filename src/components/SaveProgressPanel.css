@@ -1,0 +1,96 @@
+/* "O que falta" e dica por localização (Fase 3). */
+.save-progress {
+  display: grid;
+  gap: 22px;
+}
+.save-progress-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  margin: 0 0 8px;
+}
+.save-progress-title small {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 12px;
+}
+.save-progress-note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.save-progress-note svg {
+  vertical-align: -3px;
+}
+.save-progress-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.save-progress-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.save-progress-card h3 small {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 12px;
+}
+.save-progress-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 6px 0;
+}
+.save-progress-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.save-progress-empty {
+  background: var(--soft-orange);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.quest-rows {
+  list-style: none;
+  margin: 10px 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.quest-rows li {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+}
+.quest-rows li.is-done {
+  opacity: 0.62;
+}
+.quest-rows strong {
+  font-size: 15px;
+  margin-right: 8px;
+}
+.quest-rows .water-badge {
+  margin-right: 6px;
+}
+.quest-rows small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+.quest-rows p {
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 6px 0 0;
+}
