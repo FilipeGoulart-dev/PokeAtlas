@@ -7,6 +7,7 @@ import battles from '../src/data/pue-battle-rosters.json' with { type: 'json' };
 
 function checkImage(portrait, context) {
   assert.ok(portrait, context);
+  if (portrait.file.startsWith('data:image/')) return; // arte embutida (Galáctica)
   const file = new URL('../public/trainers/pue/versus/' + portrait.file, import.meta.url);
   assert.equal(readFileSync(file).subarray(1, 4).toString(), 'PNG', context);
 }
@@ -52,4 +53,10 @@ test('personagens sem arte canônica usam retratos identificados como ilustrativ
     illustrative: true,
   });
   assert.equal(characterPortrait('guide-bill', 'oak.png').illustrative, false);
+  // Equipe Galáctica: arte própria aprovada, não ilustrativa.
+  for (const id of ['pue_galactic_pewter', 'Recruta Galáctico', 'Saturn']) {
+    const portrait = characterPortrait(id);
+    assert.equal(portrait.illustrative, false, id);
+    assert.ok(portrait.file.startsWith('data:image/webp;base64,'), id);
+  }
 });

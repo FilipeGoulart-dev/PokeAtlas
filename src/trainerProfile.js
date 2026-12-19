@@ -113,6 +113,8 @@ export function resolveTrainerProfile(name, avatarId) {
 }
 
 export function characterPortraitPath(file) {
+  // Retratos embutidos (ex.: Equipe Galáctica) já vêm como data URI.
+  if (file?.startsWith('data:')) return file;
   return BASE + 'trainers/pue/versus/' + file;
 }
 
