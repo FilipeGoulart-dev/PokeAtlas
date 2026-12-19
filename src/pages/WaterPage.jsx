@@ -23,12 +23,12 @@ const formatPct = (value) =>
     ? 'a informar'
     : `${Number(value).toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%`;
 
-function FishingGuide() {
+function FishingGuide({ vara, onVara }) {
   return (
     <div className="water-guide">
-      <div className="water-rods">
+      <div className="water-rods" role="group" aria-label="Filtrar pela vara que você tem">
         {FISHING.varas.map((rod) => (
-          <article key={rod.id}>
+          <article key={rod.id} className={vara === rod.nome ? 'is-selected' : ''}>
             <h3>
               {rod.nome} <small>· {rod.nome_pt}</small>
             </h3>
@@ -41,6 +41,14 @@ function FishingGuide() {
             <p>
               <strong>Requisito:</strong> {rod.requisito}
             </p>
+            <button
+              type="button"
+              className="rod-pick"
+              aria-pressed={vara === rod.nome}
+              onClick={() => onVara(vara === rod.nome ? 'all' : rod.nome)}
+            >
+              {vara === rod.nome ? 'Mostrando até esta vara ✓' : 'Tenho esta vara'}
+            </button>
           </article>
         ))}
       </div>
@@ -80,7 +88,30 @@ function FishingTab({ sets, onPokemon }) {
   );
   return (
     <>
-      <FishingGuide />
+      <FishingGuide vara={vara} onVara={setVara} />
+      <div className="depth-picker" role="group" aria-label="Escolher faixa de profundidade">
+        {[
+          ['all', 'Todas', 'qualquer profundidade'],
+          ['raso', 'Raso', 'Old Rod já alcança'],
+          ['medio', 'Médio', 'Good Rod ou melhor'],
+          ['fundo', 'Fundo', 'só Super Rod'],
+        ].map(([id, label, hint]) => (
+          <button
+            key={id}
+            type="button"
+            className={`depth-card depth-${id}${faixa === id ? ' is-selected' : ''}`}
+            aria-pressed={faixa === id}
+            onClick={() => {
+              setFaixa(id);
+              setLimit(PAGE_SIZE);
+            }}
+          >
+            <strong>{label}</strong>
+            <small>{hint}</small>
+            <span className="depth-waves" aria-hidden="true" />
+          </button>
+        ))}
+      </div>
       <div className="water-toolbar">
         <label className="search-box">
           <Search size={18} />
@@ -165,6 +196,9 @@ function FishingTab({ sets, onPokemon }) {
             </button>
             <span className="water-chance">
               <strong>{formatPct(r.chance_na_faixa_pct)}</strong>
+              <span className="chance-bar" aria-hidden="true">
+                <i style={{ width: `${Math.min(100, r.chance_na_faixa_pct ?? 0)}%` }} />
+              </span>
               <small>dentro da faixa</small>
             </span>
             <SaveStatusChip status={statusOf(sets, r.dex_id)} />
@@ -299,6 +333,9 @@ function SwimmersTab({ sets, onPokemon }) {
             </button>
             <span className="water-chance">
               <strong>{formatPct(r.chance_exibida_pct)}</strong>
+              <span className="chance-bar" aria-hidden="true">
+                <i style={{ width: `${Math.min(100, r.chance_exibida_pct ?? 0)}%` }} />
+              </span>
               <small>
                 {horario === 'day'
                   ? 'na tabela, de dia'
@@ -330,7 +367,7 @@ export default function WaterPage({ initialTab = 'pesca', saveResumo = null, onP
   const [tab, setTab] = useState(initialTab === 'nadadores' ? 'nadadores' : 'pesca');
   const sets = useMemo(() => saveStatusSets(saveResumo), [saveResumo]);
   return (
-    <section className="water-page">
+    <section className="water-page water-visual">
       <div className="eyebrow">ÁGUA DO PUE · PESCA 1.0.8 · NADADORES 1.0.3</div>
       <h1 className="water-title">Pesca e nadadores</h1>
       <p className="water-intro">

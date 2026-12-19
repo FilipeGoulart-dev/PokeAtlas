@@ -25,7 +25,7 @@ import {
   talentTrees,
   treePoints,
 } from '../pueJourneyTools.js';
-import { localSprite, pokemonSprite } from '../pokemonSprites.js';
+import { canvasSpriteCandidates } from '../pokemonSprites.js';
 import {
   currentTalentRanks,
   daycareCompatibility,
@@ -108,8 +108,17 @@ function MemberCard({ member, origem, onPokemon, action }) {
         </div>
       </header>
       <p className="save-member-moves">
-        Golpes:{' '}
-        {member.moves.length ? member.moves.map((move) => move.name).join(' · ') : 'a informar'}
+        <span className="save-member-moves-label">Golpes</span>
+        {member.moves.length ? (
+          member.moves.map((move) => (
+            <span key={move.id} className={`move-chip move-${move.category ?? 'unknown'}`}>
+              {move.name}
+              {move.category === 'status' && <em>status</em>}
+            </span>
+          ))
+        ) : (
+          <span>a informar</span>
+        )}
       </p>
       <div className="save-member-stats" aria-label={`Atributos de ${member.species}`}>
         {STAT_LABELS.map(([key, label]) => (
@@ -426,7 +435,10 @@ export function DaycareTalents({ saveResumo = null, navigate }) {
           <Egg size={17} /> Creche
         </h3>
         {daycare.vazia ? (
-          <p className="save-progress-note">
+          <p className="save-progress-note daycare-empty">
+            <span className="daycare-egg" aria-hidden="true">
+              <Egg size={30} />
+            </span>
             Creche vazia no resumo importado (nenhum Pokémon, ovo ou tempo registrado). XP de
             criador no save: {daycare.breederExp ?? 'a informar'}. Quando deixar um casal lá e
             reimportar, esta seção mostra quem está e a compatibilidade pelos grupos de ovo.
@@ -452,7 +464,10 @@ export function DaycareTalents({ saveResumo = null, navigate }) {
               </p>
             )}
             {compatibility ? (
-              <p className="save-progress-note" role="status">
+              <p
+                className={`save-progress-note compatibility-banner ${compatibility.compativel ? 'is-compatible' : 'is-incompatible'}`}
+                role="status"
+              >
                 Compatibilidade:{' '}
                 <strong>{compatibility.compativel ? 'compatível' : 'não gera ovo'}</strong> —{' '}
                 {compatibility.motivo}
@@ -548,12 +563,27 @@ export function DaycareTalents({ saveResumo = null, navigate }) {
             const block = talentBlock(talent, tree, planned, remaining);
             const reduced = removeTalentRank(talent, tree, planned);
             return (
-              <li key={talent.id} className="talent-planner-row">
+              <li
+                key={talent.id}
+                className={`talent-planner-row tier-${talent.tier}${rank ? ' has-rank' : ''}`}
+              >
                 <div>
-                  <strong>{talent.name}</strong>
+                  <strong>
+                    {talent.name}
+                    <em className="talent-tier">faixa {talent.tier}</em>
+                  </strong>
                   <span>
-                    Faixa {talent.tier} · {talent.cost} {talent.cost === 1 ? 'ponto' : 'pontos'} por
-                    nível{currentRank ? ` · no save: ${currentRank}/${talent.max}` : ''}
+                    {talent.cost} {talent.cost === 1 ? 'ponto' : 'pontos'} por nível
+                    {currentRank ? ` · no save: ${currentRank}/${talent.max}` : ''}
+                  </span>
+                  <span
+                    className="talent-pips"
+                    role="img"
+                    aria-label={`Nível planejado ${rank} de ${talent.max}`}
+                  >
+                    {Array.from({ length: talent.max }, (_, pip) => (
+                      <i key={pip} className={pip < rank ? 'is-on' : ''} />
+                    ))}
                   </span>
                   <p>{talentEffect(talent, rank)}</p>
                   {block && <small>{block}</small>}
@@ -608,15 +638,76 @@ function loadImage(src) {
   });
 }
 
+// Sprite do cartão: só fontes com CORS (local + PokeAPI no GitHub), para o
+// Pokémon aparecer e o PNG continuar exportável. Ver canvasSpriteCandidates.
+async function loadCardSprite(mon) {
+  for (const src of canvasSpriteCandidates(mon.id, { shiny: mon.shiny })) {
+    const image = await loadImage(src);
+    if (image) return image;
+  }
+  return null;
+}
+
 async function drawTrainerCard(canvas, card, { withSprites = true } = {}) {
   const context = canvas.getContext('2d');
   const width = canvas.width;
   const height = canvas.height;
+  // Cartão metalizado: placa de aço escovado com faixa holográfica,
+  // parafusos nos cantos e brilho diagonal — desenhado, sem imagem externa.
   const gradient = context.createLinearGradient(0, 0, width, height);
-  gradient.addColorStop(0, '#141b33');
-  gradient.addColorStop(1, '#1d2a52');
+  gradient.addColorStop(0, '#3a4152');
+  gradient.addColorStop(0.28, '#232936');
+  gradient.addColorStop(0.52, '#454e63');
+  gradient.addColorStop(0.74, '#1c212e');
+  gradient.addColorStop(1, '#333b4d');
   context.fillStyle = gradient;
   context.fillRect(0, 0, width, height);
+  // Escovado horizontal do metal.
+  context.globalAlpha = 0.05;
+  for (let y = 0; y < height; y += 3) {
+    context.fillStyle = y % 6 ? '#ffffff' : '#000000';
+    context.fillRect(0, y, width, 1);
+  }
+  context.globalAlpha = 1;
+  // Faixa holográfica superior.
+  const holo = context.createLinearGradient(0, 0, width, 0);
+  holo.addColorStop(0, '#ffd23f');
+  holo.addColorStop(0.35, '#7ee8fa');
+  holo.addColorStop(0.65, '#d291ff');
+  holo.addColorStop(1, '#ffd23f');
+  context.fillStyle = holo;
+  context.fillRect(0, 0, width, 10);
+  // Brilho diagonal varrendo a placa.
+  const sheen = context.createLinearGradient(0, 0, width, height);
+  sheen.addColorStop(0.32, 'rgba(255,255,255,0)');
+  sheen.addColorStop(0.47, 'rgba(255,255,255,0.14)');
+  sheen.addColorStop(0.58, 'rgba(255,255,255,0)');
+  context.fillStyle = sheen;
+  context.fillRect(0, 0, width, height);
+  // Moldura e parafusos.
+  context.strokeStyle = 'rgba(255,255,255,0.35)';
+  context.lineWidth = 2;
+  context.strokeRect(14, 14, width - 28, height - 28);
+  for (const [cx, cy] of [
+    [30, 30],
+    [width - 30, 30],
+    [30, height - 30],
+    [width - 30, height - 30],
+  ]) {
+    const screw = context.createRadialGradient(cx - 2, cy - 2, 1, cx, cy, 8);
+    screw.addColorStop(0, '#e8ecf4');
+    screw.addColorStop(1, '#6b7488');
+    context.fillStyle = screw;
+    context.beginPath();
+    context.arc(cx, cy, 7, 0, Math.PI * 2);
+    context.fill();
+    context.strokeStyle = 'rgba(0,0,0,0.45)';
+    context.lineWidth = 1.6;
+    context.beginPath();
+    context.moveTo(cx - 4, cy + 4);
+    context.lineTo(cx + 4, cy - 4);
+    context.stroke();
+  }
   context.fillStyle = '#ffd23f';
   context.font = 'bold 30px system-ui, sans-serif';
   context.fillText('PokéAtlas · Cartão do treinador', 36, 54);
@@ -624,7 +715,7 @@ async function drawTrainerCard(canvas, card, { withSprites = true } = {}) {
   context.font = 'bold 54px system-ui, sans-serif';
   context.fillText(card.nome, 36, 124, width - 72);
   context.font = '22px system-ui, sans-serif';
-  context.fillStyle = '#9aa7c7';
+  context.fillStyle = '#c3cbdf';
   context.fillText(
     `Rival ${card.rival ?? 'a informar'} · Inicial ${card.inicial ?? 'a informar'} · ${card.tempo} de jogo`,
     36,
@@ -648,12 +739,21 @@ async function drawTrainerCard(canvas, card, { withSprites = true } = {}) {
     const x = 52 + index * 44;
     context.beginPath();
     context.arc(x, 276, 16, 0, Math.PI * 2);
-    context.fillStyle = badge.conquistada ? '#ffd23f' : 'transparent';
+    const medal = context.createRadialGradient(x - 5, 270, 2, x, 276, 17);
+    if (badge.conquistada) {
+      medal.addColorStop(0, '#fff3b0');
+      medal.addColorStop(0.55, '#ffd23f');
+      medal.addColorStop(1, '#b8860b');
+    } else {
+      medal.addColorStop(0, 'rgba(200,208,224,0.25)');
+      medal.addColorStop(1, 'rgba(120,130,150,0.12)');
+    }
+    context.fillStyle = medal;
     context.fill();
-    context.strokeStyle = '#ffd23f';
+    context.strokeStyle = badge.conquistada ? '#ffe27a' : '#8b95ab';
     context.lineWidth = 2;
     context.stroke();
-    context.fillStyle = '#9aa7c7';
+    context.fillStyle = '#c3cbdf';
     context.font = '13px system-ui, sans-serif';
     context.textAlign = 'center';
     context.fillText(String(index + 1), x, 306);
@@ -667,19 +767,18 @@ async function drawTrainerCard(canvas, card, { withSprites = true } = {}) {
   for (const [index, mon] of team.entries()) {
     const x = 36 + index * slotWidth;
     if (withSprites && mon.id) {
-      const src = localSprite(mon.id) ?? pokemonSprite(mon.id, true);
-      const image = await loadImage(src);
+      const image = await loadCardSprite(mon);
       if (image) context.drawImage(image, x, 356, 72, 72);
     }
     context.fillStyle = '#e8ecf8';
     context.font = 'bold 19px system-ui, sans-serif';
     context.fillText(`${mon.species}${mon.shiny ? ' ✨' : ''}`, x, 452, slotWidth - 8);
-    context.fillStyle = '#9aa7c7';
+    context.fillStyle = '#c3cbdf';
     context.font = '17px system-ui, sans-serif';
     context.fillText(`Nv. ${mon.level}`, x, 476);
   }
   if (!team.length) {
-    context.fillStyle = '#9aa7c7';
+    context.fillStyle = '#c3cbdf';
     context.font = '20px system-ui, sans-serif';
     context.fillText('Equipe a informar', 36, 380);
   }
@@ -740,14 +839,16 @@ export function TrainerCard({ saveResumo = null, navigate }) {
           ou vontade/aversão — é um cartão para compartilhar, e nada é publicado automaticamente:
           você baixa/copia e posta onde quiser.
         </p>
-        <canvas
-          ref={canvasRef}
-          className="trainer-card-canvas"
-          width="880"
-          height="500"
-          role="img"
-          aria-label={`Cartão de ${card.nome}: ${card.insigniasTotal} insígnias, ${card.dexCapturados} capturados, equipe ${card.equipe.map((mon) => `${mon.species} nível ${mon.level}`).join(', ')}`}
-        />
+        <div className="trainer-card-metal">
+          <canvas
+            ref={canvasRef}
+            className="trainer-card-canvas"
+            width="880"
+            height="500"
+            role="img"
+            aria-label={`Cartão de ${card.nome}: ${card.insigniasTotal} insígnias, ${card.dexCapturados} capturados, equipe ${card.equipe.map((mon) => `${mon.species} nível ${mon.level}`).join(', ')}`}
+          />
+        </div>
         <div className="save-personal-actions">
           <button type="button" className="primary-button" onClick={download}>
             <Download size={15} /> Baixar como imagem (PNG)

@@ -1,0 +1,998 @@
+/* Rodada de polimento visual (19 dez 2026): Diário, O que falta (lista de
+   tarefas), Dica compacta, Pesca/Nadadores interativos, Caça Shiny,
+   Creche/Talentos, cartão metalizado, menu lateral em cartões, Conquistas
+   animadas e Nuzlocke interativo. Estatísticas intocadas, a pedido.
+   Animações só de transform/opacity; reduced-motion desliga no fim. */
+
+/* ---------- Diário da jornada ---------- */
+.journey-diary .diary-intro {
+  background:
+    radial-gradient(380px 160px at 92% -30px, var(--soft-orange), transparent 70%),
+    linear-gradient(120deg, var(--soft-orange), var(--panel) 74%);
+  border-radius: 16px;
+}
+.diary-counts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.diary-counts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+.journey-diary .diary-day h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+.journey-diary .diary-day h3::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+.journey-diary .diary-entries {
+  border-left: 0;
+  padding-left: 0;
+  position: relative;
+}
+.journey-diary .diary-entries::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--orange), var(--green), transparent);
+  opacity: 0.55;
+}
+.journey-diary .diary-entry {
+  position: relative;
+  margin-left: 34px;
+  border-radius: 12px;
+  border-left: 4px solid var(--line);
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.journey-diary .diary-entry:hover {
+  transform: translateX(3px);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.08);
+}
+.journey-diary .diary-entry-kind-capture {
+  border-left-color: var(--green);
+}
+.journey-diary .diary-entry-kind-badge {
+  border-left-color: #d9a514;
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, #ffd23f 14%, var(--panel)),
+    var(--panel) 70%
+  );
+}
+.journey-diary .diary-entry-kind-hatch {
+  border-left-color: #e58bb1;
+}
+.journey-diary .diary-entry .trainer-badge {
+  flex: none;
+  width: 42px;
+  height: 42px;
+}
+.journey-diary .diary-entry-icon {
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.journey-diary .diary-filters button {
+  border-radius: 999px;
+  transition: transform 0.15s ease;
+}
+.journey-diary .diary-filters button:hover {
+  transform: translateY(-1px);
+}
+
+/* ---------- O que falta: lista de tarefas ---------- */
+.quest-progress {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--green) 16%, var(--panel));
+  border: 1px solid var(--line);
+  overflow: hidden;
+  margin: 4px 0 12px;
+}
+.quest-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--green), #7fb069);
+  transition: width 0.5s ease;
+}
+.save-progress .quest-rows li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border-radius: 12px;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease;
+}
+.save-progress .quest-rows li:hover {
+  transform: translateX(3px);
+  border-color: var(--green);
+}
+.quest-check {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 2px solid var(--line);
+  color: #fff;
+  background: var(--panel);
+}
+.save-progress .quest-rows li.is-done .quest-check {
+  background: var(--green);
+  border-color: var(--green);
+}
+.save-progress .quest-rows li.is-done strong {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+.place-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 12px;
+  padding: 0;
+}
+.place-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px dashed var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.place-chips li.is-found {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--green) 55%, var(--line));
+  background: color-mix(in srgb, var(--green) 12%, var(--panel));
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- Dica por localização: compacta ---------- */
+.tip-compact .save-progress-title {
+  font-size: 15px;
+  margin-top: 6px;
+}
+.tip-compact .water-rows {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 6px;
+}
+.tip-compact .water-rows li {
+  padding: 4px 10px 4px 4px;
+  gap: 8px;
+  border-radius: 10px;
+}
+.tip-compact .water-row-main {
+  gap: 8px;
+  padding: 0;
+}
+.tip-compact .water-row-main img {
+  width: 34px;
+  height: 34px;
+}
+.tip-compact .water-row-main strong {
+  font-size: 13px;
+}
+.tip-compact .water-row-main small {
+  font-size: 11px;
+  line-height: 1.35;
+}
+.tip-compact .water-chance strong {
+  font-size: 13px;
+}
+.tip-compact .water-chance small {
+  font-size: 10px;
+}
+.tip-compact .save-status {
+  padding: 2px 7px;
+  font-size: 10px;
+}
+
+/* ---------- Pesca e Nadadores ---------- */
+.water-visual .water-title {
+  background: linear-gradient(92deg, #0277bd, #26a69a 60%, var(--green));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.water-visual .water-rods article {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.water-visual .water-rods article::before {
+  content: '🎣';
+  position: absolute;
+  right: 8px;
+  top: 2px;
+  font-size: 34px;
+  opacity: 0.16;
+  transform: rotate(12deg);
+}
+.water-visual .water-rods article:hover {
+  transform: translateY(-2px);
+}
+.water-visual .water-rods article.is-selected {
+  border-color: #29b6f6;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, #29b6f6 45%, transparent),
+    0 8px 20px rgb(2 119 189 / 0.16);
+}
+.rod-pick {
+  margin-top: 10px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid #29b6f6;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.rod-pick:hover,
+.rod-pick[aria-pressed='true'] {
+  background: #0277bd;
+  color: #fff;
+}
+.depth-picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 16px 0 4px;
+}
+.depth-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  padding: 12px 12px 20px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.depth-card:hover {
+  transform: translateY(-2px);
+}
+.depth-card strong {
+  font-size: 15px;
+}
+.depth-card small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.depth-card .depth-waves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34%;
+  background:
+    radial-gradient(circle at 18% 0, transparent 9px, rgb(79 195 247 / 0.5) 10px, transparent 11px),
+    linear-gradient(180deg, rgb(79 195 247 / 0.28), rgb(2 119 189 / 0.5));
+  background-size:
+    26px 12px,
+    100% 100%;
+  animation: depth-wave-slide 3.4s linear infinite;
+  pointer-events: none;
+}
+.depth-card.depth-medio .depth-waves {
+  height: 52%;
+}
+.depth-card.depth-fundo .depth-waves {
+  height: 74%;
+  background:
+    radial-gradient(
+      circle at 18% 0,
+      transparent 9px,
+      rgb(41 182 246 / 0.55) 10px,
+      transparent 11px
+    ),
+    linear-gradient(180deg, rgb(2 119 189 / 0.4), rgb(1 60 110 / 0.75));
+  background-size:
+    26px 12px,
+    100% 100%;
+}
+.depth-card.is-selected {
+  border-color: #29b6f6;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, #29b6f6 45%, transparent),
+    0 8px 18px rgb(2 119 189 / 0.18);
+}
+@keyframes depth-wave-slide {
+  to {
+    background-position:
+      26px 0,
+      0 0;
+  }
+}
+.water-visual .water-rows li {
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.water-visual .water-rows li:hover {
+  transform: translateY(-2px);
+  border-color: #29b6f6;
+  box-shadow: 0 8px 18px rgb(2 119 189 / 0.13);
+}
+.water-visual .water-row-main img {
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 68%, rgb(79 195 247 / 0.35), transparent 68%);
+  padding: 3px;
+}
+.chance-bar {
+  display: block;
+  width: 64px;
+  height: 5px;
+  margin: 3px 0 2px auto;
+  border-radius: 999px;
+  background: color-mix(in srgb, #29b6f6 18%, var(--panel));
+  overflow: hidden;
+}
+.chance-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #4fc3f7, #0277bd);
+}
+@media (max-width: 560px) {
+  .depth-picker {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Minha equipe: chips de golpes ---------- */
+.save-member-moves {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.save-member-moves-label {
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.move-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--panel);
+}
+.move-chip em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  opacity: 0.75;
+}
+.move-chip.move-physical {
+  border-color: color-mix(in srgb, #e97850 60%, var(--line));
+  background: color-mix(in srgb, #e97850 12%, var(--panel));
+}
+.move-chip.move-special {
+  border-color: color-mix(in srgb, #5e35b1 55%, var(--line));
+  background: color-mix(in srgb, #5e35b1 12%, var(--panel));
+}
+.move-chip.move-status {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+/* ---------- Caça Shiny ---------- */
+.save-personal-stats article {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      160px 90px at 90% -20px,
+      color-mix(in srgb, #ffd23f 34%, transparent),
+      transparent 70%
+    ),
+    var(--panel);
+}
+.save-shiny-rows li {
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.save-shiny-rows li:hover {
+  transform: translateY(-2px);
+  border-color: #d9a514;
+  box-shadow: 0 8px 18px rgb(217 165 20 / 0.16);
+}
+.save-shiny-rows img {
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 66%, rgb(255 210 63 / 0.4), transparent 68%);
+  padding: 3px;
+}
+.shiny-page .shiny-hunt {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      240px 130px at 96% -30px,
+      color-mix(in srgb, #ffd23f 30%, transparent),
+      transparent 70%
+    ),
+    var(--panel);
+}
+.shiny-hunt-sprite {
+  position: relative;
+  float: right;
+  width: 84px;
+  height: 84px;
+  margin: 0 0 6px 12px;
+  display: grid;
+  place-items: center;
+}
+.shiny-hunt-sprite img {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.2));
+}
+.shiny-sparkle {
+  position: absolute;
+  font-style: normal;
+  color: #d9a514;
+  animation: shiny-twinkle 1.8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.shiny-sparkle.sparkle-a {
+  top: 2px;
+  right: 8px;
+  font-size: 17px;
+}
+.shiny-sparkle.sparkle-b {
+  bottom: 8px;
+  left: 2px;
+  font-size: 13px;
+  animation-delay: 0.7s;
+}
+@keyframes shiny-twinkle {
+  from {
+    opacity: 0.25;
+    transform: scale(0.8) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.2) rotate(24deg);
+  }
+}
+.shiny-progress {
+  display: block;
+  height: 9px;
+  margin: 12px 0 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #ffd23f 20%, var(--panel));
+  border: 1px solid var(--line);
+  overflow: hidden;
+  clear: both;
+}
+.shiny-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffd23f, #e97850);
+  transition: width 0.4s ease;
+}
+
+/* ---------- Creche e Talentos ---------- */
+.daycare-empty {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(
+      200px 110px at 6% 0,
+      color-mix(in srgb, #e58bb1 22%, transparent),
+      transparent 70%
+    ),
+    var(--panel);
+}
+.daycare-egg {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%;
+  background: linear-gradient(160deg, #fff, #f6d9e4);
+  color: #c2547f;
+  border: 1px solid color-mix(in srgb, #e58bb1 55%, var(--line));
+  animation: egg-wobble 2.6s ease-in-out infinite;
+}
+@keyframes egg-wobble {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+.compatibility-banner {
+  padding: 12px 15px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+.compatibility-banner.is-compatible {
+  border-color: color-mix(in srgb, #e58bb1 65%, var(--line));
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, #e58bb1 18%, var(--panel)),
+    var(--panel) 72%
+  );
+}
+.compatibility-banner.is-incompatible {
+  background: var(--soft-orange);
+}
+.talent-planner-list {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.talent-planner-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.talent-planner-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgb(0 0 0 / 0.09);
+}
+.talent-planner-row.tier-1 {
+  border-left-color: #7fb069;
+}
+.talent-planner-row.tier-2 {
+  border-left-color: #29b6f6;
+}
+.talent-planner-row.tier-3 {
+  border-left-color: #ab47bc;
+}
+.talent-planner-row.has-rank {
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--green) 12%, var(--panel)),
+    var(--panel) 72%
+  );
+}
+.talent-planner-row strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.talent-tier {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.talent-planner-row > div:first-child > span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+.talent-planner-row p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.talent-planner-row small {
+  display: block;
+  margin-top: 4px;
+  color: var(--orange);
+  font-size: 12px;
+}
+.talent-pips {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+}
+.talent-pips i {
+  width: 22px;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--green) 16%, var(--panel));
+  border: 1px solid var(--line);
+  transition: background 0.2s ease;
+}
+.talent-pips i.is-on {
+  background: linear-gradient(90deg, var(--green), #7fb069);
+  border-color: transparent;
+}
+.talent-planner-stepper {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.talent-planner-stepper button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 17px;
+  line-height: 1;
+}
+
+/* ---------- Cartão do treinador metalizado (moldura da página) ---------- */
+.trainer-card-metal {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 8px;
+  background: linear-gradient(135deg, #8b95ab, #e8ecf4 28%, #6b7488 52%, #d5dbe8 76%, #59637a);
+  box-shadow: 0 14px 34px rgb(0 0 0 / 0.28);
+  max-width: 920px;
+}
+.trainer-card-metal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgb(255 255 255 / 0.32) 50%,
+    transparent 58%
+  );
+  transform: translateX(-120%);
+  animation: metal-sheen 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes metal-sheen {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  85%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+.trainer-card-metal .trainer-card-canvas {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+}
+
+/* ---------- Menu lateral em cartões com imagens ---------- */
+.sidebar .nav-link.nav-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 52px;
+  margin-bottom: 5px;
+  padding-right: 46px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--orange) 6%, var(--panel)),
+    var(--panel) 78%
+  );
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    background 0.16s ease;
+}
+.sidebar .nav-link.nav-card > svg,
+.sidebar .nav-link.nav-card > span:not(.nav-count):not(.nav-card-sprite),
+.sidebar .nav-link.nav-card .nav-count {
+  position: relative;
+  z-index: 2;
+}
+.nav-card-sprite {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: -6px;
+  width: 46px;
+  height: 46px;
+  pointer-events: none;
+  opacity: 0.38;
+  filter: saturate(1.05);
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+.nav-card-sprite img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.sidebar .nav-link.nav-card:hover {
+  transform: translateX(3px);
+  border-color: color-mix(in srgb, var(--orange) 55%, var(--line));
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.1);
+}
+.sidebar .nav-link.nav-card:hover .nav-card-sprite {
+  opacity: 0.95;
+  transform: translateY(-4px) scale(1.1) rotate(-3deg);
+}
+.sidebar .nav-link.nav-card.active {
+  border-color: color-mix(in srgb, var(--orange) 70%, var(--line));
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--orange) 20%, var(--panel)),
+    var(--panel) 82%
+  );
+  box-shadow:
+    inset 3px 0 0 var(--orange),
+    0 6px 16px rgb(0 0 0 / 0.08);
+}
+.sidebar .nav-link.nav-card.active .nav-card-sprite {
+  opacity: 0.9;
+}
+.sidebar .nav-link.nav-card:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* ---------- Conquistas animadas ---------- */
+.achievement-grid li {
+  animation: achievement-in 0.5s ease both;
+  animation-delay: var(--ach-delay, 0ms);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    border-color 0.16s ease;
+}
+@keyframes achievement-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.achievement-grid li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgb(0 0 0 / 0.1);
+}
+.achievement-grid li.unlocked {
+  position: relative;
+  overflow: hidden;
+  border-color: color-mix(in srgb, #d9a514 60%, var(--line));
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, #ffd23f 16%, var(--panel)),
+    var(--panel) 72%
+  );
+}
+.achievement-grid li.unlocked::after {
+  content: '✦';
+  position: absolute;
+  right: 10px;
+  top: 6px;
+  color: #d9a514;
+  font-size: 15px;
+  animation: shiny-twinkle 1.9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.achievement-grid li.unlocked .achievement-icon {
+  animation: achievement-medal 2.8s ease-in-out infinite;
+}
+@keyframes achievement-medal {
+  0%,
+  100% {
+    transform: rotate(-5deg) scale(1);
+  }
+  50% {
+    transform: rotate(5deg) scale(1.1);
+  }
+}
+.achievement-grid .achievement-progress .progress-track i {
+  transition: width 0.7s ease;
+}
+
+/* ---------- Nuzlocke interativo ---------- */
+.nuzlocke-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0 10px;
+}
+.nuzlocke-filter {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+.nuzlocke-filter:hover {
+  transform: translateY(-1px);
+}
+.nuzlocke-filter.is-selected {
+  background: var(--text);
+  color: var(--panel);
+  border-color: var(--text);
+}
+.nuzlocke-filter.filter-alive.is-selected {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.nuzlocke-filter.filter-boxed.is-selected {
+  background: #0277bd;
+  border-color: #0277bd;
+  color: #fff;
+}
+.nuzlocke-filter.filter-fainted.is-selected {
+  background: #b3261e;
+  border-color: #b3261e;
+  color: #fff;
+}
+.nuzlocke-filter.filter-missed.is-selected {
+  background: #8d6e00;
+  border-color: #8d6e00;
+  color: #fff;
+}
+.nuzlocke-table tbody tr {
+  transition: background 0.15s ease;
+}
+.nuzlocke-table tbody tr:hover {
+  background: color-mix(in srgb, var(--orange) 7%, transparent);
+}
+.nuzlocke-table tr.status-alive {
+  box-shadow: inset 4px 0 0 var(--green);
+}
+.nuzlocke-table tr.status-boxed {
+  box-shadow: inset 4px 0 0 #29b6f6;
+}
+.nuzlocke-table tr.status-fainted {
+  box-shadow: inset 4px 0 0 #b3261e;
+}
+.nuzlocke-table tr.status-missed {
+  box-shadow: inset 4px 0 0 #d9a514;
+}
+.nuzlocke-table tr.status-fainted .nuzlocke-pokemon img {
+  filter: grayscale(1);
+  opacity: 0.65;
+}
+.nuzlocke-summary > span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.nuzlocke-summary .alive {
+  border-color: color-mix(in srgb, var(--green) 60%, var(--line));
+  background: color-mix(in srgb, var(--green) 12%, var(--panel));
+}
+.nuzlocke-summary .fainted {
+  border-color: color-mix(in srgb, #b3261e 55%, var(--line));
+  background: color-mix(in srgb, #b3261e 10%, var(--panel));
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .depth-card .depth-waves,
+  .shiny-sparkle,
+  .daycare-egg,
+  .trainer-card-metal::after,
+  .achievement-grid li,
+  .achievement-grid li.unlocked::after,
+  .achievement-grid li.unlocked .achievement-icon {
+    animation: none;
+  }
+  .journey-diary .diary-entry,
+  .save-progress .quest-rows li,
+  .water-visual .water-rows li,
+  .water-visual .water-rods article,
+  .depth-card,
+  .save-shiny-rows li,
+  .talent-planner-row,
+  .sidebar .nav-link.nav-card,
+  .nav-card-sprite,
+  .achievement-grid li,
+  .nuzlocke-filter {
+    transition: none;
+  }
+  .journey-diary .diary-entry:hover,
+  .save-progress .quest-rows li:hover,
+  .water-visual .water-rows li:hover,
+  .water-visual .water-rods article:hover,
+  .depth-card:hover,
+  .save-shiny-rows li:hover,
+  .talent-planner-row:hover,
+  .sidebar .nav-link.nav-card:hover,
+  .achievement-grid li:hover,
+  .nuzlocke-filter:hover {
+    transform: none;
+  }
+}

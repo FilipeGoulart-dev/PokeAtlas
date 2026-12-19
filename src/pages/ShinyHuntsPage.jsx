@@ -8,6 +8,7 @@ import { MapPin } from 'lucide-react';
 import { useSaved } from '../hooks/useSaved.js';
 import { shinyChance, attemptsForChance } from '../shinyHunts.js';
 import { ShinyPersonal } from '../components/SavePersonalPanel.jsx';
+import PokemonSprite from '../components/PokemonSprite.jsx';
 
 const PUE_DENOMINATOR = 4096;
 const HORDE_SHORTCUTS = [2, 3, 4, 5, 6];
@@ -162,6 +163,13 @@ export default function ShinyHuntsPage({ saveResumo = null, navigate, onPokemon 
         {hunts.length ? (
           hunts.map((h) => (
             <article className="shiny-hunt" key={h.id}>
+              {(pokemonById[h.pokemonId] ?? huntPokemon(h.name)) && (
+                <span className="shiny-hunt-sprite" aria-hidden="true">
+                  <PokemonSprite id={(pokemonById[h.pokemonId] ?? huntPokemon(h.name)).id} alt="" />
+                  <i className="shiny-sparkle sparkle-a">✦</i>
+                  <i className="shiny-sparkle sparkle-b">✦</i>
+                </span>
+              )}
               <div>
                 <h2>{h.name}</h2>
                 <p>
@@ -225,6 +233,23 @@ export default function ShinyHuntsPage({ saveResumo = null, navigate, onPokemon 
                   Ativar modo PUE
                 </button>
               )}
+              <span
+                className="shiny-progress"
+                role="progressbar"
+                aria-label={`Progresso da caça de ${h.name} até 50% de chance acumulada`}
+                aria-valuenow={Math.min(
+                  100,
+                  Math.round((h.count / (attemptsForChance(0.5, h.denominator) || 1)) * 100),
+                )}
+                aria-valuemin={0}
+                aria-valuemax={100}
+              >
+                <i
+                  style={{
+                    width: `${Math.min(100, (h.count / (attemptsForChance(0.5, h.denominator) || 1)) * 100)}%`,
+                  }}
+                />
+              </span>
               <p>
                 Chance acumulada:{' '}
                 <strong>

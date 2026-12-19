@@ -59,8 +59,12 @@ function Achievements({ achievements }) {
         </span>
       </div>
       <ul className="achievement-grid">
-        {achievements.map((a) => (
-          <li key={a.id} className={a.unlocked ? 'unlocked' : ''}>
+        {achievements.map((a, index) => (
+          <li
+            key={a.id}
+            className={a.unlocked ? 'unlocked' : ''}
+            style={{ '--ach-delay': `${Math.min(index, 14) * 55}ms` }}
+          >
             <span className="achievement-icon">
               {a.unlocked ? <Award size={20} /> : <Lock size={17} />}
             </span>
@@ -136,6 +140,7 @@ function Nuzlocke({ nuzlocke, setNuzlocke, onPokemon }) {
   // Só o seletor ativo precisa montar as opções extras da Pokédex. Não criamos
   // dezenas de milhares de <option> ao abrir a tabela.
   const [activeArea, setActiveArea] = useState(null);
+  const [statusFilter, setStatusFilter] = useState('all');
   const run = sanitizeNuzlocke(nuzlocke, validAreas, validPokemonIds);
   const summary = nuzlockeSummary(run);
   const dupes = duplicateSpecies(run);
@@ -179,6 +184,23 @@ function Nuzlocke({ nuzlocke, setNuzlocke, onPokemon }) {
           )}
         </div>
       </div>
+      <div className="nuzlocke-filters" role="group" aria-label="Filtrar destinos pela situação">
+        {[
+          ['all', 'Todos os destinos'],
+          ['empty', 'Sem encontro'],
+          ...Object.entries(NUZLOCKE_STATUS).map(([id, status]) => [id, status.short]),
+        ].map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            className={`nuzlocke-filter filter-${id}${statusFilter === id ? ' is-selected' : ''}`}
+            aria-pressed={statusFilter === id}
+            onClick={() => setStatusFilter(id)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
       <div className="nuzlocke-table-wrap">
         <table className="nuzlocke-table">
           <thead>
@@ -190,92 +212,98 @@ function Nuzlocke({ nuzlocke, setNuzlocke, onPokemon }) {
             </tr>
           </thead>
           <tbody>
-            {encounterAreas.map((area) => {
-              const entry = run.encounters[area.id];
-              const p = entry && byId[entry.pokemonId];
-              const manual = p && !area.pokemonIds.includes(p.id);
-              return (
-                <tr key={area.id} className={entry ? `status-${entry.status}` : ''}>
-                  <th scope="row">
-                    <strong>{area.name}</strong>
-                    <small>{area.pt}</small>
-                  </th>
-                  <td>
-                    <span className="nuzlocke-pokemon">
-                      {p ? (
-                        <button onClick={() => onPokemon(p.id)} aria-label={`Ver ${p.name}`}>
-                          <PokemonSprite id={p.id} />
-                        </button>
-                      ) : (
-                        <span className="nuzlocke-empty-sprite" aria-hidden="true" />
-                      )}
-                      <select
-                        aria-label={`Primeiro encontro em ${area.name}`}
-                        value={entry?.pokemonId || ''}
-                        onPointerDown={() => setActiveArea(area.id)}
-                        onFocus={() => setActiveArea(area.id)}
-                        onChange={(e) =>
-                          update(
-                            area.id,
-                            e.target.value ? { pokemonId: Number(e.target.value) } : null,
-                          )
-                        }
-                      >
-                        <option value="">— Ainda não —</option>
-                        <optgroup label="Encontros da área · PBA Wiki e Coop">
-                          {area.pokemonIds.map((id) => (
-                            <option key={id} value={id}>
-                              #{pad(id)} {byId[id].name}
-                            </option>
-                          ))}
-                        </optgroup>
-                        <optgroup label="Pokédex nacional · registro manual">
-                          {activeArea === area.id ? (
-                            <PokemonOptions exclude={area.pokemonIds} />
-                          ) : (
-                            manual && (
-                              <option value={p.id}>
-                                #{pad(p.id)} {p.name}
-                              </option>
+            {encounterAreas
+              .filter((area) => {
+                if (statusFilter === 'all') return true;
+                const entry = run.encounters[area.id];
+                return statusFilter === 'empty' ? !entry : entry?.status === statusFilter;
+              })
+              .map((area) => {
+                const entry = run.encounters[area.id];
+                const p = entry && byId[entry.pokemonId];
+                const manual = p && !area.pokemonIds.includes(p.id);
+                return (
+                  <tr key={area.id} className={entry ? `status-${entry.status}` : ''}>
+                    <th scope="row">
+                      <strong>{area.name}</strong>
+                      <small>{area.pt}</small>
+                    </th>
+                    <td>
+                      <span className="nuzlocke-pokemon">
+                        {p ? (
+                          <button onClick={() => onPokemon(p.id)} aria-label={`Ver ${p.name}`}>
+                            <PokemonSprite id={p.id} />
+                          </button>
+                        ) : (
+                          <span className="nuzlocke-empty-sprite" aria-hidden="true" />
+                        )}
+                        <select
+                          aria-label={`Primeiro encontro em ${area.name}`}
+                          value={entry?.pokemonId || ''}
+                          onPointerDown={() => setActiveArea(area.id)}
+                          onFocus={() => setActiveArea(area.id)}
+                          onChange={(e) =>
+                            update(
+                              area.id,
+                              e.target.value ? { pokemonId: Number(e.target.value) } : null,
                             )
-                          )}
-                        </optgroup>
+                          }
+                        >
+                          <option value="">— Ainda não —</option>
+                          <optgroup label="Encontros da área · PBA Wiki e Coop">
+                            {area.pokemonIds.map((id) => (
+                              <option key={id} value={id}>
+                                #{pad(id)} {byId[id].name}
+                              </option>
+                            ))}
+                          </optgroup>
+                          <optgroup label="Pokédex nacional · registro manual">
+                            {activeArea === area.id ? (
+                              <PokemonOptions exclude={area.pokemonIds} />
+                            ) : (
+                              manual && (
+                                <option value={p.id}>
+                                  #{pad(p.id)} {p.name}
+                                </option>
+                              )
+                            )}
+                          </optgroup>
+                        </select>
+                      </span>
+                      {manual && <small>Registro manual</small>}
+                      {p && dupes.has(p.id) && (
+                        <small className="nuzlocke-dupe">
+                          <AlertTriangle size={11} /> Espécie repetida
+                        </small>
+                      )}
+                    </td>
+                    <td>
+                      <input
+                        aria-label={`Apelido do encontro em ${area.name}`}
+                        value={entry?.nickname || ''}
+                        maxLength={16}
+                        disabled={!entry}
+                        placeholder={entry ? 'Apelido' : ''}
+                        onChange={(e) => update(area.id, { nickname: e.target.value })}
+                      />
+                    </td>
+                    <td>
+                      <select
+                        aria-label={`Situação do encontro em ${area.name}`}
+                        value={entry?.status || 'alive'}
+                        disabled={!entry}
+                        onChange={(e) => update(area.id, { status: e.target.value })}
+                      >
+                        {Object.entries(NUZLOCKE_STATUS).map(([id, s]) => (
+                          <option key={id} value={id}>
+                            {s.label}
+                          </option>
+                        ))}
                       </select>
-                    </span>
-                    {manual && <small>Registro manual</small>}
-                    {p && dupes.has(p.id) && (
-                      <small className="nuzlocke-dupe">
-                        <AlertTriangle size={11} /> Espécie repetida
-                      </small>
-                    )}
-                  </td>
-                  <td>
-                    <input
-                      aria-label={`Apelido do encontro em ${area.name}`}
-                      value={entry?.nickname || ''}
-                      maxLength={16}
-                      disabled={!entry}
-                      placeholder={entry ? 'Apelido' : ''}
-                      onChange={(e) => update(area.id, { nickname: e.target.value })}
-                    />
-                  </td>
-                  <td>
-                    <select
-                      aria-label={`Situação do encontro em ${area.name}`}
-                      value={entry?.status || 'alive'}
-                      disabled={!entry}
-                      onChange={(e) => update(area.id, { status: e.target.value })}
-                    >
-                      {Object.entries(NUZLOCKE_STATUS).map(([id, s]) => (
-                        <option key={id} value={id}>
-                          {s.label}
-                        </option>
-                      ))}
-                    </select>
-                  </td>
-                </tr>
-              );
-            })}
+                    </td>
+                  </tr>
+                );
+              })}
           </tbody>
         </table>
       </div>

@@ -117,11 +117,22 @@ export function teamMemberView(mon) {
   const simulatorMoveIds = new Set(simulatorMoves.map((move) => move.id));
   const pick = moves.find((move) => simulatorMoveIds.has(move.id))?.id ?? null;
   const outsideSimulator = moves.filter((move) => !simulatorMoveIds.has(move.id));
-  if (species && outsideSimulator.length)
+  // Duas causas bem diferentes, avisos separados: golpe de status nunca entra
+  // no cálculo de dano (não é erro); golpe de dano fora da lista da espécie
+  // neste nível indica learnset divergente entre o save e a base da wiki.
+  const statusOutside = outsideSimulator.filter((move) => move.category === 'status');
+  const damageOutside = outsideSimulator.filter((move) => move.category !== 'status');
+  if (species && statusOutside.length)
     warnings.push(
-      `Fora da lista de golpes de dano do simulador neste nível: ${outsideSimulator
-        .map((move) => move.name)
-        .join(', ')} (status ou golpe não cadastrado para a espécie).`,
+      `Golpes de status do save (${statusOutside.map((move) => move.name).join(', ')}) ` +
+        'não entram no cálculo de dano do simulador — é o comportamento esperado, não um erro.',
+    );
+  if (species && damageOutside.length)
+    warnings.push(
+      `Golpe(s) de dano fora da lista da espécie neste nível na base de batalha ` +
+        `do PUE ${pueBattle.version} da wiki: ${damageOutside.map((move) => move.name).join(', ')}. ` +
+        'Se o seu jogo está numa versão mais nova, o learnset pode ter mudado lá; ' +
+        'atualizar a base de batalha da wiki para a versão atual do jogo resolve.',
     );
   if (species && moves.length && !pick)
     warnings.push(

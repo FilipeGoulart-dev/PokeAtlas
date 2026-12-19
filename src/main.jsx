@@ -55,6 +55,7 @@ import { sanitizeTeam, MAX_TEAM } from './teamBuilder.js';
 import { FISHING_EXCLUSIVE_IDS } from './fishingExclusive.js';
 import { saveStatusSets } from './saveStatusSets.js';
 import Pokeball from './components/Pokeball.jsx';
+import { localSprite, pokemonSprite } from './pokemonSprites.js';
 import Modal from './components/Modal.jsx';
 import PokemonDetail from './components/PokemonDetail.jsx';
 import SettingsModal from './components/SettingsModal.jsx';
@@ -66,6 +67,7 @@ import './styles.css';
 import './dark-theme.css';
 import './features.css';
 import './atlasNavigation.css';
+import './polish.css';
 
 // Páginas pesadas carregam sob demanda (code splitting) para abrir a Pokédex mais rápido.
 const CaptureRoutePage = lazy(() => import('./pages/CaptureRoutePage.jsx'));
@@ -309,36 +311,36 @@ function App() {
     [
       'EXPLORAR',
       [
-        ['pokedex', 'Pokédex', BookOpen],
-        ['map', 'Mapa de encontros', Map],
-        ['roteiro', 'Roteiro de captura', Target],
-        ['agua', 'Pesca e nadadores', Fish],
-        ['guide', 'Guia da jornada', Compass],
+        ['pokedex', 'Pokédex', BookOpen, 25],
+        ['map', 'Mapa de encontros', Map, 16],
+        ['roteiro', 'Roteiro de captura', Target, 133],
+        ['agua', 'Pesca e nadadores', Fish, 129],
+        ['guide', 'Guia da jornada', Compass, 1],
       ],
     ],
     [
       'BATALHA',
       [
-        ['leaders', 'Líderes e adversários', Shield],
-        ['team', 'Montador de equipe', Users],
-        ['tools', 'Ferramentas de batalha', Calculator],
+        ['leaders', 'Líderes e adversários', Shield, 95],
+        ['team', 'Montador de equipe', Users, 6],
+        ['tools', 'Ferramentas de batalha', Calculator, 150],
       ],
     ],
     [
       'REFERÊNCIA',
       [
-        ['moves', 'Golpes', Swords],
-        ['items', 'Itens', Backpack],
-        ['breeding', 'PokeCriação', Egg],
-        ['shiny', 'Caça Shiny', Heart],
+        ['moves', 'Golpes', Swords, 68],
+        ['items', 'Itens', Backpack, 52],
+        ['breeding', 'PokeCriação', Egg, 113],
+        ['shiny', 'Caça Shiny', Heart, 196],
       ],
     ],
     [
       'VOCÊ',
       [
-        ['quiz', 'Quem é esse Pokémon?', HelpCircle],
-        ['trainer', 'Meu treinador', Award],
-        ['favorites', 'Meus favoritos', Heart],
+        ['quiz', 'Quem é esse Pokémon?', HelpCircle, 132],
+        ['trainer', 'Meu treinador', Award, 26],
+        ['favorites', 'Meus favoritos', Heart, 39],
       ],
     ],
   ];
@@ -412,15 +414,28 @@ function App() {
           {navGroups.map(([group, items]) => (
             <div className="nav-group" key={group} role="group" aria-label={group}>
               <span className="nav-group-label">{group}</span>
-              {items.map(([id, label, Icon]) => (
+              {items.map(([id, label, Icon, spriteId]) => (
                 <button
                   key={id}
-                  className={navPage === id ? 'nav-link active' : 'nav-link'}
+                  className={navPage === id ? 'nav-link nav-card active' : 'nav-link nav-card'}
                   onClick={() => navigate(id)}
                   aria-current={navPage === id ? 'page' : undefined}
                 >
                   <Icon size={19} />
                   <span>{label}</span>
+                  {spriteId && (
+                    <span className="nav-card-sprite" aria-hidden="true">
+                      {/* PNG local quando existe: menu não depende do CDN. */}
+                      <img
+                        src={localSprite(spriteId) ?? pokemonSprite(spriteId, true)}
+                        alt=""
+                        loading="lazy"
+                        onError={(event) => {
+                          event.currentTarget.style.display = 'none';
+                        }}
+                      />
+                    </span>
+                  )}
                   {id === 'pokedex' ? (
                     <span className="nav-count">{pokemon.length}</span>
                   ) : id === 'favorites' && favorites.length > 0 ? (

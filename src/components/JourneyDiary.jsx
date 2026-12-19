@@ -3,6 +3,7 @@ import { Award, BookOpen, Check, Egg, Footprints, Trash2 } from 'lucide-react';
 import { pokemon, pokemonById } from '../pokedex.js';
 import { badgeByChapter, hatchSpecies, journeyTimeline } from '../journeyDiary.js';
 import PokemonSprite from './PokemonSprite.jsx';
+import BadgeSeal, { BADGE_ID_BY_NAME } from './BadgeSeal.jsx';
 import './JourneyDiary.css';
 
 const filters = [
@@ -44,6 +45,20 @@ export default function JourneyDiary({
             Capturas e insígnias acompanham seus registros da Pokédex e do Guia. Registre eclosões
             quando acontecerem no jogo.
           </p>
+          <ul className="diary-counts" aria-label="Resumo do diário">
+            <li>
+              <Check size={14} aria-hidden="true" />{' '}
+              {timeline.filter((e) => e.kind === 'capture').length} capturas
+            </li>
+            <li>
+              <Award size={14} aria-hidden="true" />{' '}
+              {timeline.filter((e) => e.kind === 'badge').length} insígnias
+            </li>
+            <li>
+              <Egg size={14} aria-hidden="true" />{' '}
+              {timeline.filter((e) => e.kind === 'hatch').length} eclosões
+            </li>
+          </ul>
         </div>
         <form
           className="diary-hatch-form"
@@ -99,14 +114,19 @@ export default function JourneyDiary({
                       ? 'Eclosão · ' + name
                       : 'Captura · ' + name;
                 return (
-                  <li key={id}>
-                    <span className={'diary-entry-icon diary-entry-' + kind}>
-                      {kind === 'badge' ? (
-                        <Award size={22} aria-hidden="true" />
-                      ) : (
+                  <li key={id} className={'diary-entry diary-entry-kind-' + kind}>
+                    {kind === 'badge' ? (
+                      <BadgeSeal
+                        id={BADGE_ID_BY_NAME[badge.name] ?? 'boulder'}
+                        won
+                        iconSize={20}
+                        label={'Insígnia ' + badge.name + ' conquistada'}
+                      />
+                    ) : (
+                      <span className={'diary-entry-icon diary-entry-' + kind}>
                         <PokemonSprite id={subject} />
-                      )}
-                    </span>
+                      </span>
+                    )}
                     <div className="diary-entry-info">
                       <strong>{title}</strong>
                       <small>

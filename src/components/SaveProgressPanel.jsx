@@ -1,5 +1,17 @@
 import { useMemo, useState } from 'react';
-import { Compass, MapPin, Search, X, AlertTriangle, Fish, Waves, Trees } from 'lucide-react';
+import {
+  Compass,
+  MapPin,
+  Search,
+  X,
+  AlertTriangle,
+  Fish,
+  Waves,
+  Trees,
+  Check,
+  ListChecks,
+  Sparkles,
+} from 'lucide-react';
 import PokemonSprite from './PokemonSprite.jsx';
 import SaveStatusChip from './SaveStatusChip.jsx';
 import {
@@ -14,6 +26,9 @@ import {
   FAIXA_LABELS,
 } from '../pueProgress.js';
 import './SaveProgressPanel.css';
+// Linhas/chips compartilhados com a página de água (water-rows etc.):
+// importar aqui garante o estilo mesmo sem visitar Pesca antes.
+import '../pages/WaterPage.css';
 
 const formatPct = (value) =>
   value == null
@@ -77,8 +92,23 @@ export function WhatsMissing({ saveResumo = null, navigate }) {
 
       <section aria-labelledby="quests-title">
         <h3 id="quests-title" className="save-progress-title">
-          Pedidos dos moradores — {checklist.concluidos}/{checklist.total} concluídos
+          <ListChecks size={19} aria-hidden="true" /> Pedidos dos moradores — {checklist.concluidos}
+          /{checklist.total} concluídos
         </h3>
+        <span
+          className="quest-progress"
+          role="progressbar"
+          aria-label="Pedidos concluídos"
+          aria-valuenow={checklist.concluidos}
+          aria-valuemin={0}
+          aria-valuemax={checklist.total}
+        >
+          <i
+            style={{
+              width: `${checklist.total ? (checklist.concluidos / checklist.total) * 100 : 0}%`,
+            }}
+          />
+        </span>
         <p className="save-progress-note">
           Os {checklist.total} pedidos com dados reais do PUE {PROGRESS._meta.versao_jogo} (título,
           local, tipo, requisito, recompensa e resumo). Requisito ausente nos dados aparece como “a
@@ -128,6 +158,13 @@ export function WhatsMissing({ saveResumo = null, navigate }) {
         <ul className="quest-rows">
           {visible.map((p) => (
             <li key={p.id} className={p.concluido ? 'is-done' : ''}>
+              <span
+                className="quest-check"
+                role="img"
+                aria-label={p.concluido ? 'Pedido concluído' : 'Pedido pendente'}
+              >
+                {p.concluido && <Check size={15} aria-hidden="true" />}
+              </span>
               <div>
                 <strong>{p.titulo}</strong>
                 <em className="water-badge">{p.tipo}</em>
@@ -155,31 +192,56 @@ export function WhatsMissing({ saveResumo = null, navigate }) {
             {PROGRESS._meta.versao_jogo}); pode mudar entre versões.
           </p>
           <p>
-            <strong>Descobertos:</strong>{' '}
-            {places.lugares.descobertos.length
-              ? places.lugares.descobertos.map(formatPlaceId).join(', ')
-              : 'nenhum no resumo'}
-            {places.lugares.foraDaLista.length > 0 &&
-              ` · fora da lista derivada: ${places.lugares.foraDaLista.join(', ')}`}
+            <strong>Descobertos:</strong>
           </p>
+          {places.lugares.descobertos.length ? (
+            <ul className="place-chips">
+              {places.lugares.descobertos.map((place) => (
+                <li key={place} className="is-found">
+                  <Check size={12} aria-hidden="true" /> {formatPlaceId(place)}
+                </li>
+              ))}
+              {places.lugares.foraDaLista.map((place) => (
+                <li key={place} title="Fora da lista derivada do dataset">
+                  {place} · fora da lista derivada
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>nenhum no resumo</p>
+          )}
           <p>
-            <strong>Ainda faltam:</strong> {places.lugares.faltantes.map(formatPlaceId).join(', ')}
+            <strong>Ainda faltam:</strong>
           </p>
+          <ul className="place-chips">
+            {places.lugares.faltantes.map((place) => (
+              <li key={place}>{formatPlaceId(place)}</li>
+            ))}
+          </ul>
         </article>
         <article className="save-progress-card">
           <h3>
-            Segredos descobertos — {places.segredos.descobertos.length}/{places.segredos.total}
+            <Sparkles size={17} aria-hidden="true" /> Segredos descobertos —{' '}
+            {places.segredos.descobertos.length}/{places.segredos.total}
           </h3>
           <p className="save-progress-note">
             Total derivado da soma das clareiras secretas dos mapas de zona (PUE{' '}
             {PROGRESS._meta.versao_jogo}).
           </p>
           <p>
-            <strong>Descobertos:</strong>{' '}
-            {places.segredos.descobertos.length
-              ? places.segredos.descobertos.join(', ')
-              : 'nenhum no resumo'}
+            <strong>Descobertos:</strong>
           </p>
+          {places.segredos.descobertos.length ? (
+            <ul className="place-chips">
+              {places.segredos.descobertos.map((secret) => (
+                <li key={secret} className="is-found">
+                  <Sparkles size={12} aria-hidden="true" /> {secret}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>nenhum no resumo</p>
+          )}
           <p>
             <strong>Ainda faltam:</strong> a informar — o dataset traz só o total derivado, não a
             lista dos segredos não descobertos.
@@ -240,7 +302,7 @@ export function LocationTip({ saveResumo = null, navigate, onPokemon }) {
   const nothing =
     !tip.pesca.length && !tip.pescaAdiante.length && !tip.nadadores.length && !tip.terra.length;
   return (
-    <div className="save-progress">
+    <div className="save-progress tip-compact">
       <p className="save-progress-note">
         <MapPin size={15} /> Você salvou em <strong>{tip.localizacao}</strong>. Abaixo, o que os
         datasets registram para esse local, cruzado com o que você já capturou/vio. Chance é sempre

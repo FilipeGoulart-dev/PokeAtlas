@@ -1,35 +1,9 @@
-import {
-  ChevronRight,
-  Clock,
-  Download,
-  Droplets,
-  Earth,
-  Flame,
-  Heart,
-  Leaf,
-  MapPin,
-  Mountain,
-  Rainbow,
-  Sparkles,
-  Upload,
-  Wallet,
-  Zap,
-} from 'lucide-react';
+import { ChevronRight, Clock, Download, MapPin, Sparkles, Upload, Wallet } from 'lucide-react';
 import PokemonSprite from './PokemonSprite.jsx';
+import BadgeSeal from './BadgeSeal.jsx';
 import { trainerAvatarPath } from '../trainerProfile.js';
 import { TRAINER_TOOLS } from '../trainerHome.js';
 import './TrainerHome.css';
-
-const BADGE_ICONS = {
-  boulder: Mountain,
-  cascade: Droplets,
-  thunder: Zap,
-  rainbow: Rainbow,
-  soul: Heart,
-  volcano: Flame,
-  marsh: Leaf,
-  earth: Earth,
-};
 
 const formatPercent = (value) => `${value.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`;
 
@@ -37,18 +11,12 @@ function BadgeSeals({ insignias }) {
   return (
     <ul className="trainer-badges" aria-label="Insígnias de ginásio">
       {insignias.map((badge) => {
-        const Icon = BADGE_ICONS[badge.id] ?? Sparkles;
         const label = badge.conquistada
           ? `${badge.nome_pt} — conquistada (${badge.lider}, ${badge.cidade})`
           : `${badge.nome_pt} — ainda não conquistada (${badge.lider}, ${badge.cidade})`;
         return (
-          <li
-            key={badge.id}
-            className={`trainer-badge badge-${badge.id}${badge.conquistada ? ' won' : ''}`}
-            title={label}
-            aria-label={label}
-          >
-            <Icon size={19} aria-hidden="true" />
+          <li key={badge.id}>
+            <BadgeSeal id={badge.id} won={badge.conquistada} label={label} />
           </li>
         );
       })}

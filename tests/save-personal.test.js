@@ -167,3 +167,18 @@ test('cartão do treinador: dados e texto do Discord sem IVs/EVs', () => {
   assert.match(text, /Pedidos: 2\/38/);
   assert.doesNotMatch(text, /\bIVs?\b|\bEVs?\b|vontade/i);
 });
+
+test('avisos de golpes separam status (esperado) de learnset divergente', () => {
+  const members = teamViews(resumo());
+  const grovyle = members[0];
+  // Leer é status: aviso diz que não é erro, sem falar em atualizar base.
+  assert.match(grovyle.warnings.join(' '), /Golpes de status do save \(Leer\)/);
+  assert.match(grovyle.warnings.join(' '), /não um erro/);
+  assert.doesNotMatch(grovyle.warnings.join(' '), /learnset pode ter mudado/);
+  // Pidgeotto Nv. 16 tem Air Slash, que na base PUE 1.0.0 só vem no Nv. 57:
+  // aviso de dano fora da lista, apontando atualização da base da wiki.
+  const pidgeotto = members[1];
+  assert.match(pidgeotto.warnings.join(' '), /Air Slash/);
+  assert.match(pidgeotto.warnings.join(' '), /base de batalha do PUE 1\.0\.0/);
+  assert.match(pidgeotto.warnings.join(' '), /atualizar a base de batalha da wiki/);
+});
