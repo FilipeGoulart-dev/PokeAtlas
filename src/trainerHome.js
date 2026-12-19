@@ -78,7 +78,8 @@ export function trainerHomeModel(resumo) {
 }
 
 /**
- * Cartões de ferramentas da página inicial. `tab` troca a aba dentro do Meu
+ * Cartões de ferramentas da página inicial (a navegação do Meu Treinador é
+ * só por eles, sem barra de abas). `tab` abre a ferramenta dentro do Meu
  * Treinador; `route` navega para outra página da wiki (Pesca/Nadadores).
  */
 export const TRAINER_TOOLS = [

@@ -93,6 +93,9 @@
   flex-wrap: wrap;
 }
 .trainer-badge {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   width: 42px;
   height: 42px;
   border-radius: 50%;
@@ -104,6 +107,14 @@
   opacity: 0.55;
   filter: grayscale(1);
 }
+.trainer-badge svg {
+  position: relative;
+  z-index: 2;
+}
+/* Insígnia conquistada: efeito temático do tipo do ginásio (pedra, água,
+   raio...), não um brilho genérico. Só gradientes CSS em duas camadas
+   (::before/::after) com animações leves de transform/opacity — barato no
+   celular. As faltantes continuam apagadas, sem efeito. */
 .trainer-badge.won {
   opacity: 1;
   filter: none;
@@ -111,31 +122,341 @@
   border-color: rgb(0 0 0 / 0.25);
   box-shadow:
     inset 0 0 0 2px rgb(255 255 255 / 0.35),
+    inset 0 -6px 10px rgb(0 0 0 / 0.28),
     0 3px 8px rgb(0 0 0 / 0.22);
 }
+.trainer-badge.won svg {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.55));
+}
+.trainer-badge.won::before,
+.trainer-badge.won::after {
+  content: '';
+  position: absolute;
+  inset: -45%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Rocha (pedra): granito salpicado com veios/rachaduras, parado como pedra. */
 .trainer-badge.won.badge-boulder {
-  background: radial-gradient(circle at 32% 28%, #b08968, #6f4e37);
+  background: radial-gradient(circle at 34% 26%, #c9a37e, #8a6642 55%, #5d4128);
 }
+.trainer-badge.won.badge-boulder::before {
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 0.4) 1px, transparent 1.7px),
+    radial-gradient(circle, rgb(0 0 0 / 0.4) 1px, transparent 1.9px),
+    radial-gradient(circle, rgb(62 39 35 / 0.55) 1.4px, transparent 2.3px);
+  background-size:
+    7px 7px,
+    11px 11px,
+    15px 15px;
+  background-position:
+    0 0,
+    3px 5px,
+    7px 2px;
+}
+.trainer-badge.won.badge-boulder::after {
+  inset: 0;
+  background:
+    linear-gradient(115deg, transparent 45%, rgb(0 0 0 / 0.38) 47%, transparent 49%),
+    linear-gradient(24deg, transparent 63%, rgb(0 0 0 / 0.32) 65%, transparent 67%),
+    linear-gradient(160deg, rgb(255 255 255 / 0.24), transparent 46%);
+}
+
+/* Cascata (água): ondas concêntricas balançando e bolhas subindo. */
 .trainer-badge.won.badge-cascade {
-  background: radial-gradient(circle at 32% 28%, #64b5f6, #1565c0);
+  background: linear-gradient(180deg, #4fc3f7, #0277bd 68%, #01579b);
 }
+.trainer-badge.won.badge-cascade::before {
+  inset: 0;
+  background: repeating-radial-gradient(
+    circle at 50% 118%,
+    transparent 0 6px,
+    rgb(255 255 255 / 0.3) 6px 8px,
+    transparent 8px 14px
+  );
+  animation: badge-drift 3.2s ease-in-out infinite alternate;
+}
+.trainer-badge.won.badge-cascade::after {
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 30% 72%, rgb(255 255 255 / 0.75) 1.6px, transparent 2.4px),
+    radial-gradient(circle at 62% 84%, rgb(255 255 255 / 0.6) 1.2px, transparent 2px),
+    radial-gradient(circle at 76% 60%, rgb(255 255 255 / 0.7) 1.4px, transparent 2.2px),
+    radial-gradient(circle at 46% 92%, rgb(255 255 255 / 0.55) 1px, transparent 1.8px);
+  animation: badge-rise 2.8s ease-in-out infinite alternate;
+}
+
+/* Trovão (elétrico): núcleo quente, arcos cintilando e halo amarelo. */
 .trainer-badge.won.badge-thunder {
-  background: radial-gradient(circle at 32% 28%, #ffd54f, #e65100);
+  background: radial-gradient(circle at 50% 42%, #fff59d, #fdd835 46%, #f57f17 88%);
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.4),
+    inset 0 -6px 10px rgb(230 81 0 / 0.45),
+    0 0 13px rgb(253 216 53 / 0.8),
+    0 3px 8px rgb(0 0 0 / 0.22);
 }
+.trainer-badge.won.badge-thunder::before {
+  background: conic-gradient(
+    from 12deg,
+    transparent 0 11%,
+    rgb(255 255 255 / 0.9) 12%,
+    transparent 14% 29%,
+    rgb(255 241 118 / 0.95) 30%,
+    transparent 32% 54%,
+    rgb(255 255 255 / 0.85) 55%,
+    transparent 57% 79%,
+    rgb(255 241 118 / 0.9) 80%,
+    transparent 82%
+  );
+  animation: badge-flicker 1.5s steps(1, end) infinite;
+}
+.trainer-badge.won.badge-thunder::after {
+  inset: 0;
+  background: radial-gradient(circle at 50% 46%, rgb(255 255 255 / 0.85), transparent 52%);
+  animation: badge-pulse 1.7s ease-in-out infinite alternate;
+}
+
+/* Arco-Íris (planta): espectro girando devagar com veio de folha. */
 .trainer-badge.won.badge-rainbow {
+  background: #2e7d32;
+}
+.trainer-badge.won.badge-rainbow::before {
   background: conic-gradient(#ef5350, #ffb300, #ffee58, #66bb6a, #42a5f5, #ab47bc, #ef5350);
+  opacity: 0.95;
+  animation: badge-spin 16s linear infinite;
 }
+.trainer-badge.won.badge-rainbow::after {
+  inset: 0;
+  background:
+    radial-gradient(circle at 32% 24%, rgb(255 255 255 / 0.5), transparent 46%),
+    linear-gradient(202deg, transparent 47%, rgb(27 94 32 / 0.4) 50%, transparent 54%);
+}
+
+/* Alma (veneno): redemoinho rosa/roxo com bolhas tóxicas subindo. */
 .trainer-badge.won.badge-soul {
-  background: radial-gradient(circle at 32% 28%, #f48fb1, #ad1457);
+  background: radial-gradient(circle at 36% 28%, #f48fb1, #c2185b 55%, #6a1b4d);
 }
+.trainer-badge.won.badge-soul::before {
+  background: conic-gradient(
+    from 40deg,
+    transparent,
+    rgb(171 71 188 / 0.65),
+    transparent 42%,
+    rgb(240 98 146 / 0.6),
+    transparent 78%
+  );
+  animation: badge-spin-rev 12s linear infinite;
+}
+.trainer-badge.won.badge-soul::after {
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 34% 78%, rgb(252 228 236 / 0.8) 1.7px, transparent 2.6px),
+    radial-gradient(circle at 66% 88%, rgb(206 147 216 / 0.75) 1.3px, transparent 2.1px),
+    radial-gradient(circle at 78% 64%, rgb(252 228 236 / 0.65) 1.1px, transparent 1.9px);
+  animation: badge-rise 3.4s ease-in-out infinite alternate;
+}
+
+/* Vulcão (fogo): rocha escura com rachaduras de lava e chamas na base. */
 .trainer-badge.won.badge-volcano {
-  background: radial-gradient(circle at 32% 28%, #ff8a65, #bf360c);
+  background: radial-gradient(circle at 50% 92%, #ff7043, #d84315 46%, #4e1408 92%);
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.3),
+    inset 0 -6px 10px rgb(0 0 0 / 0.4),
+    0 0 12px rgb(255 112 67 / 0.65),
+    0 3px 8px rgb(0 0 0 / 0.22);
 }
+.trainer-badge.won.badge-volcano::before {
+  inset: 0;
+  background:
+    linear-gradient(118deg, transparent 42%, rgb(255 193 7 / 0.85) 44%, transparent 46%),
+    linear-gradient(28deg, transparent 60%, rgb(255 143 0 / 0.8) 62%, transparent 64%),
+    linear-gradient(168deg, transparent 24%, rgb(255 87 34 / 0.7) 26%, transparent 28%);
+  animation: badge-flicker 2.6s steps(1, end) infinite;
+}
+.trainer-badge.won.badge-volcano::after {
+  inset: 0;
+  transform-origin: 50% 100%;
+  background:
+    radial-gradient(ellipse 62% 34% at 50% 104%, rgb(255 213 79 / 0.95), transparent 70%),
+    radial-gradient(ellipse 88% 46% at 50% 108%, rgb(255 112 67 / 0.85), transparent 72%),
+    radial-gradient(circle at 30% 66%, rgb(255 224 130 / 0.9) 1.2px, transparent 2px),
+    radial-gradient(circle at 70% 58%, rgb(255 183 77 / 0.9) 1px, transparent 1.8px);
+  animation: badge-flame 1.4s ease-in-out infinite alternate;
+}
+
+/* Pântano (psíquico): anéis concêntricos expandindo de um núcleo violeta. */
 .trainer-badge.won.badge-marsh {
-  background: radial-gradient(circle at 32% 28%, #aed581, #33691e);
+  background: radial-gradient(circle at 50% 45%, #b39ddb, #5e35b1 60%, #311b92);
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.35),
+    inset 0 -6px 10px rgb(0 0 0 / 0.35),
+    0 0 12px rgb(149 117 205 / 0.7),
+    0 3px 8px rgb(0 0 0 / 0.22);
 }
+.trainer-badge.won.badge-marsh::before {
+  background: repeating-radial-gradient(
+    circle at 50% 50%,
+    transparent 0 5px,
+    rgb(209 196 233 / 0.6) 5px 7px,
+    transparent 7px 12px
+  );
+  animation: badge-ripple 3.6s ease-out infinite;
+}
+.trainer-badge.won.badge-marsh::after {
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, rgb(255 255 255 / 0.8), transparent 44%);
+  animation: badge-pulse 2.4s ease-in-out infinite alternate;
+}
+
+/* Terra: camadas de solo (estratos) com grão de terra e verde no topo. */
 .trainer-badge.won.badge-earth {
-  background: radial-gradient(circle at 32% 28%, #4db6ac, #004d40);
+  background: linear-gradient(180deg, #26a69a, #00695c 58%, #004d40);
+}
+.trainer-badge.won.badge-earth::before {
+  background: repeating-linear-gradient(
+    178deg,
+    rgb(255 213 79 / 0.35) 0 3px,
+    rgb(62 39 35 / 0.5) 3px 6px,
+    transparent 6px 11px,
+    rgb(0 0 0 / 0.28) 11px 13px,
+    transparent 13px 18px
+  );
+  animation: badge-drift 9s ease-in-out infinite alternate;
+}
+.trainer-badge.won.badge-earth::after {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 30% at 50% -6%, rgb(165 214 167 / 0.65), transparent 70%),
+    radial-gradient(circle, rgb(0 0 0 / 0.3) 1px, transparent 1.8px);
+  background-size:
+    100% 100%,
+    9px 9px;
+}
+
+@keyframes badge-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes badge-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes badge-rise {
+  from {
+    transform: translateY(6px);
+    opacity: 0.55;
+  }
+  to {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+@keyframes badge-drift {
+  from {
+    transform: translateY(-2.5px);
+  }
+  to {
+    transform: translateY(2.5px);
+  }
+}
+@keyframes badge-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.35;
+  }
+  36% {
+    opacity: 0.95;
+  }
+  54% {
+    opacity: 0.5;
+  }
+  72% {
+    opacity: 1;
+  }
+  86% {
+    opacity: 0.65;
+  }
+}
+@keyframes badge-pulse {
+  from {
+    transform: scale(0.82);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+@keyframes badge-flame {
+  from {
+    transform: scaleY(0.88) translateY(2px);
+    opacity: 0.85;
+  }
+  to {
+    transform: scaleY(1.06) translateY(-1px);
+    opacity: 1;
+  }
+}
+@keyframes badge-ripple {
+  from {
+    transform: scale(0.78);
+    opacity: 0.95;
+  }
+  to {
+    transform: scale(1.14);
+    opacity: 0.35;
+  }
+}
+
+/* ---------- Navegação sem abas ---------- */
+.trainer-page {
+  display: grid;
+  gap: 20px;
+}
+.trainer-tool-view {
+  display: grid;
+  gap: 16px;
+}
+.trainer-back {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.trainer-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+.trainer-back-button:hover {
+  border-color: var(--orange);
+  transform: translateX(-2px);
+}
+.trainer-back-button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+.trainer-current-tool {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
 }
 
 /* ---------- Seções da página inicial ---------- */
@@ -437,11 +758,18 @@
 @media (prefers-reduced-motion: reduce) {
   .trainer-tool-card,
   .trainer-team-slot,
-  .trainer-ring-fill {
+  .trainer-ring-fill,
+  .trainer-back-button {
     transition: none;
   }
   .trainer-tool-card:hover,
-  .trainer-team-slot:hover {
+  .trainer-team-slot:hover,
+  .trainer-back-button:hover {
     transform: none;
+  }
+  /* Efeitos das insígnias param; a textura temática continua visível. */
+  .trainer-badge.won::before,
+  .trainer-badge.won::after {
+    animation: none;
   }
 }

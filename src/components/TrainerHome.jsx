@@ -268,10 +268,12 @@ function ToolGrid({ onSelectTab, navigate }) {
   );
 }
 
-/** Conteúdo da aba inicial (Início) do Meu Treinador. */
+/** Página inicial do Meu Treinador: cartões de ferramentas logo abaixo do
+ * cartão do treinador; progresso e equipe vêm depois. Sem barra de abas. */
 export default function TrainerHome({ model, manual, onSelectTab, navigate, onPokemon }) {
   return (
     <div className="trainer-home">
+      <ToolGrid onSelectTab={onSelectTab} navigate={navigate} />
       {model ? (
         <section className="trainer-home-section" aria-labelledby="trainer-home-progress">
           <div className="trainer-home-section-head">
@@ -322,7 +324,6 @@ export default function TrainerHome({ model, manual, onSelectTab, navigate, onPo
           onPokemon={onPokemon}
         />
       )}
-      <ToolGrid onSelectTab={onSelectTab} navigate={navigate} />
     </div>
   );
 }

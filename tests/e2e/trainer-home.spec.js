@@ -9,27 +9,39 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
-test('Meu Treinador abre na página inicial visual, sem save', async ({ page }) => {
+test('Meu Treinador abre na página inicial visual, sem save e sem abas', async ({ page }) => {
   await page.goto('/#trainer');
-  await expect(page.getByRole('tab', { name: 'Início' })).toHaveAttribute('aria-selected', 'true');
+  // Sem barra de abas: a navegação é só pelos cartões de ferramentas.
+  await expect(page.locator('.trainer-page').getByRole('tab')).toHaveCount(0);
   // Estado vazio convidativo, sem números inventados.
   await expect(page.locator('.trainer-hero')).toContainText('Importar meu save');
   await expect(page.locator('.trainer-badge.won')).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'Seu registro na wiki' })).toBeVisible();
   await expect(page.locator('.trainer-tool-card')).toHaveCount(12);
   await expect(page.locator('.trainer-tool-card.featured')).toHaveCount(2);
+  // Cartões logo abaixo do cartão do treinador; progresso vem depois.
+  const heroBox = await page.locator('.trainer-hero').boundingBox();
+  const toolsBox = await page.locator('.trainer-tool-grid').boundingBox();
+  const progressBox = await page
+    .getByRole('heading', { name: 'Seu registro na wiki' })
+    .boundingBox();
+  expect(toolsBox.y).toBeGreaterThan(heroBox.y + heroBox.height - 1);
+  expect(progressBox.y).toBeGreaterThan(toolsBox.y + toolsBox.height - 1);
 
   // Cartão da Pesca navega para a página da água.
   await page.locator('.trainer-tool-card', { hasText: 'Onde pescar cada Pokémon' }).click();
   await expect(page).toHaveURL(/#agua$/);
 
-  // Cartão do Diário troca a aba dentro do Meu Treinador.
+  // Cartão do Diário abre a ferramenta com botão de voltar ao Meu Treinador.
   await page.goto('/#trainer');
   await page.locator('.trainer-tool-card', { hasText: 'Diário da jornada' }).click();
-  await expect(page.getByRole('tab', { name: 'Diário da jornada' })).toHaveAttribute(
-    'aria-selected',
-    'true',
-  );
+  await expect(page.getByRole('region', { name: 'Diário da jornada' })).toBeVisible();
+  await page.locator('.trainer-back').getByRole('button', { name: 'Meu treinador' }).click();
+  await expect(page.locator('.trainer-tool-card')).toHaveCount(12);
+
+  // Link direto continua abrindo a ferramenta certa, também com voltar.
+  await page.goto('/#trainer/falta');
+  await expect(page.locator('.trainer-current-tool')).toContainText('O que falta');
+  await expect(page.locator('.trainer-back-button')).toBeVisible();
 });
 
 test('com save importado, o cartão mostra insígnias, progresso e equipe', async ({ page }) => {
@@ -44,6 +56,8 @@ test('com save importado, o cartão mostra insígnias, progresso e equipe', asyn
   await page.goto('/#trainer');
   await expect(page.locator('.trainer-hero h1')).toHaveText('TESTE');
   await expect(page.locator('.trainer-badge.won')).toHaveCount(1);
+  // A conquistada é a da Rocha, com o efeito temático de pedra.
+  await expect(page.locator('.trainer-badge.won.badge-boulder')).toHaveCount(1);
   await expect(page.locator('.trainer-hero')).toContainText('1 de 8 insígnias');
   await expect(
     page.getByRole('heading', { name: 'Seu progresso no Ultimate Evolved' }),

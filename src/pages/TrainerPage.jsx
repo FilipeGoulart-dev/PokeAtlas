@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
+  ArrowLeft,
   Award,
-  BarChart3,
   Skull,
   Lock,
   CheckCircle2,
@@ -11,17 +11,9 @@ import {
   Heart,
   Archive,
   Footprints,
-  Compass,
-  MapPin,
-  Swords,
-  Sparkles,
-  Sprout,
-  IdCard,
-  Home,
 } from 'lucide-react';
 import { pokemon, pokemonById as byId, validPokemonIds, dexCount } from '../pokedex.js';
 import PokemonOptions from '../components/PokemonOptions.jsx';
-import SectionTabs from '../components/SectionTabs.jsx';
 import JourneyDiary from '../components/JourneyDiary.jsx';
 import SaveImportPanel from '../components/SaveImportPanel.jsx';
 import { WhatsMissing, LocationTip } from '../components/SaveProgressPanel.jsx';
@@ -33,7 +25,7 @@ import {
 } from '../components/SavePersonalPanel.jsx';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import TrainerHome, { TrainerHeroCard } from '../components/TrainerHome.jsx';
-import { trainerHomeModel } from '../trainerHome.js';
+import { TRAINER_TOOLS, trainerHomeModel } from '../trainerHome.js';
 import { chapters } from '../data/guide';
 import { typeNames, typeColors, pad } from '../lib';
 import { region } from '../mapRegion.js';
@@ -53,41 +45,6 @@ const validAreas = new Set(encounterAreas.map((g) => g.id));
 
 function Achievements({ achievements }) {
   const summary = achievementSummary(achievements);
-  const homeModel = useMemo(() => trainerHomeModel(saveResumo), [saveResumo]);
-  const manualHome = {
-    capturados: caught.length,
-    totalDex: dexCount,
-    percentualCapturas: dexCount ? (caught.length / dexCount) * 100 : 0,
-    indicadores: [
-      {
-        id: 'conquistas',
-        label: 'Conquistas da wiki',
-        valor: summary.unlocked,
-        total: summary.total,
-        percentual: summary.percent,
-        detalhe: 'medalhas pelo seu progresso no PokéAtlas',
-      },
-      {
-        id: 'etapas',
-        label: 'Etapas da jornada',
-        valor: progress.length,
-        total: chapters.length,
-        percentual: chapters.length ? (progress.length / chapters.length) * 100 : 0,
-        detalhe: 'capítulos do guia marcados como concluídos',
-      },
-      {
-        id: 'destinos',
-        label: 'Destinos completos em Kanto',
-        valor: completedAreas,
-        total: region.groups.filter((g) => g.pokemonIds.length).length,
-        percentual: (() => {
-          const total = region.groups.filter((g) => g.pokemonIds.length).length;
-          return total ? (completedAreas / total) * 100 : 0;
-        })(),
-        detalhe: 'áreas com todos os encontros capturados',
-      },
-    ],
-  };
   return (
     <>
       <div className="readiness">
@@ -353,6 +310,16 @@ export default function TrainerPage({
   navigate,
 }) {
   const [tab, setTab] = useState(initialTab);
+  const pageRef = useRef(null);
+  // Sem barra de abas: a navegação é pelos cartões de ferramentas da página
+  // inicial, e cada ferramenta tem botão de voltar para o Meu Treinador.
+  const openTool = (id) => {
+    setTab(id);
+    requestAnimationFrame(() =>
+      pageRef.current?.scrollIntoView({ block: 'start', behavior: 'auto' }),
+    );
+  };
+  const currentTool = TRAINER_TOOLS.find((tool) => tool.tab === tab);
   const completedAreas = useMemo(() => {
     const missing = missingByGroup(region.groups, caught);
     return region.groups.filter((g) => g.pokemonIds.length && missing[g.id] === 0).length;
@@ -406,73 +373,69 @@ export default function TrainerPage({
     ],
   };
   return (
-    <section className="trainer-page">
+    <section className="trainer-page" ref={pageRef}>
       <TrainerHeroCard
         profile={profile}
         model={homeModel}
         manualLine={`${caught.length} capturas · ${summary.unlocked} conquistas · ${progress.length}/${chapters.length} etapas`}
         onOpenSettings={onOpenSettings}
-        onImportSave={() => setTab('diary')}
+        onImportSave={() => openTool('diary')}
       />
-      <SectionTabs
-        label="Seções do treinador"
-        value={tab}
-        onChange={setTab}
-        tabs={[
-          { id: 'home', label: 'Início', icon: Home },
-          { id: 'achievements', label: 'Conquistas', icon: Award },
-          { id: 'diary', label: 'Diário da jornada', icon: Footprints },
-          { id: 'missing', label: 'O que falta', icon: Compass },
-          { id: 'tip', label: 'Dica por localização', icon: MapPin },
-          { id: 'team', label: 'Minha equipe', icon: Swords },
-          { id: 'shiny', label: 'Caça Shiny', icon: Sparkles },
-          { id: 'daycare', label: 'Creche e Talentos', icon: Sprout },
-          { id: 'card', label: 'Cartão do treinador', icon: IdCard },
-          { id: 'stats', label: 'Estatísticas', icon: BarChart3 },
-          { id: 'nuzlocke', label: 'Nuzlocke', icon: Skull },
-        ]}
-      >
-        {tab === 'home' && (
-          <TrainerHome
-            model={homeModel}
-            manual={manualHome}
-            onSelectTab={setTab}
-            navigate={navigate}
-            onPokemon={onPokemon}
-          />
-        )}
-        {tab === 'diary' && (
-          <div className="diary-stack">
-            <SaveImportPanel resumo={saveResumo} onImport={onImportSave} flash={flash} />
-            <JourneyDiary
-              events={journeyEvents}
-              caught={caught}
-              progress={progress}
-              onPokemon={onPokemon}
-              onGuide={onGuide}
-              onHatch={onHatch}
-              onRemoveHatch={onRemoveHatch}
-            />
+      {tab === 'home' ? (
+        <TrainerHome
+          model={homeModel}
+          manual={manualHome}
+          onSelectTab={openTool}
+          navigate={navigate}
+          onPokemon={onPokemon}
+        />
+      ) : (
+        <div className="trainer-tool-view">
+          <nav className="trainer-back" aria-label="Navegação do Meu Treinador">
+            <button type="button" className="trainer-back-button" onClick={() => openTool('home')}>
+              <ArrowLeft size={16} aria-hidden="true" /> Meu treinador
+            </button>
+            {currentTool && (
+              <span className="trainer-current-tool" aria-current="page">
+                <span aria-hidden="true">{currentTool.emoji}</span> {currentTool.titulo}
+              </span>
+            )}
+          </nav>
+          <div>
+            {tab === 'diary' && (
+              <div className="diary-stack">
+                <SaveImportPanel resumo={saveResumo} onImport={onImportSave} flash={flash} />
+                <JourneyDiary
+                  events={journeyEvents}
+                  caught={caught}
+                  progress={progress}
+                  onPokemon={onPokemon}
+                  onGuide={onGuide}
+                  onHatch={onHatch}
+                  onRemoveHatch={onRemoveHatch}
+                />
+              </div>
+            )}
+            {tab === 'missing' && <WhatsMissing saveResumo={saveResumo} navigate={navigate} />}
+            {tab === 'tip' && (
+              <LocationTip saveResumo={saveResumo} navigate={navigate} onPokemon={onPokemon} />
+            )}
+            {tab === 'team' && (
+              <MyTeam saveResumo={saveResumo} navigate={navigate} onPokemon={onPokemon} />
+            )}
+            {tab === 'shiny' && (
+              <ShinyPersonal saveResumo={saveResumo} navigate={navigate} onPokemon={onPokemon} />
+            )}
+            {tab === 'daycare' && <DaycareTalents saveResumo={saveResumo} navigate={navigate} />}
+            {tab === 'card' && <TrainerCard saveResumo={saveResumo} navigate={navigate} />}
+            {tab === 'achievements' && <Achievements achievements={achievements} />}
+            {tab === 'stats' && <Stats caught={caught} completedAreas={completedAreas} />}
+            {tab === 'nuzlocke' && (
+              <Nuzlocke nuzlocke={nuzlocke} setNuzlocke={setNuzlocke} onPokemon={onPokemon} />
+            )}
           </div>
-        )}
-        {tab === 'missing' && <WhatsMissing saveResumo={saveResumo} navigate={navigate} />}
-        {tab === 'tip' && (
-          <LocationTip saveResumo={saveResumo} navigate={navigate} onPokemon={onPokemon} />
-        )}
-        {tab === 'team' && (
-          <MyTeam saveResumo={saveResumo} navigate={navigate} onPokemon={onPokemon} />
-        )}
-        {tab === 'shiny' && (
-          <ShinyPersonal saveResumo={saveResumo} navigate={navigate} onPokemon={onPokemon} />
-        )}
-        {tab === 'daycare' && <DaycareTalents saveResumo={saveResumo} navigate={navigate} />}
-        {tab === 'card' && <TrainerCard saveResumo={saveResumo} navigate={navigate} />}
-        {tab === 'achievements' && <Achievements achievements={achievements} />}
-        {tab === 'stats' && <Stats caught={caught} completedAreas={completedAreas} />}
-        {tab === 'nuzlocke' && (
-          <Nuzlocke nuzlocke={nuzlocke} setNuzlocke={setNuzlocke} onPokemon={onPokemon} />
-        )}
-      </SectionTabs>
+        </div>
+      )}
     </section>
   );
 }

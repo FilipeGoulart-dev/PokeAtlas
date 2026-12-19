@@ -34,7 +34,7 @@ test('importa o save do PUE no Diário, preenche o registro e exporta o resumo',
   await expect(panel).toContainText('PUE 1.0.1d');
 
   // Diário automático: 8 capturas + 1 insígnia, datadas pela gravação do save.
-  const diary = page.getByRole('tabpanel', { name: 'Diário da jornada' });
+  const diary = page.getByRole('region', { name: 'Diário da jornada' });
   await expect(diary.locator('.diary-entry-info strong')).toHaveCount(9);
   await expect(diary.getByRole('heading', { name: '16 de dezembro de 2026' })).toBeVisible();
 
@@ -81,5 +81,5 @@ test('recusa arquivos que não são save do PUE sem quebrar a página', async ({
 
   // A página segue funcionando depois dos erros.
   await expect(panel.getByRole('button', { name: 'Escolher arquivo do jogo' })).toBeEnabled();
-  await expect(page.getByRole('tabpanel', { name: 'Diário da jornada' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Diário da jornada' })).toBeVisible();
 });
