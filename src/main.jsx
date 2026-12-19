@@ -614,7 +614,9 @@ function App() {
                 }}
               />
             )}
-            {page === 'shiny' && <ShinyHuntsPage />}
+            {page === 'shiny' && (
+              <ShinyHuntsPage saveResumo={saveResumo} navigate={navigate} onPokemon={setSelected} />
+            )}
             {page === 'feebas' && <FeebasPage />}
             {page === 'agua' && (
               <WaterPage
@@ -654,7 +656,14 @@ function App() {
                 flash={flash}
               />
             )}
-            {page === 'tools' && <BattleToolsPage key={route} route={route} playerId={team[0]} />}
+            {page === 'tools' && (
+              <BattleToolsPage
+                key={route}
+                route={route}
+                playerId={team[0]}
+                saveResumo={saveResumo}
+              />
+            )}
             {page === 'quiz' && (
               <QuizPage
                 caught={caught}
@@ -673,7 +682,15 @@ function App() {
                       ? 'missing'
                       : route === 'trainer/dica'
                         ? 'tip'
-                        : 'achievements'
+                        : route === 'trainer/equipe'
+                          ? 'team'
+                          : route === 'trainer/shiny'
+                            ? 'shiny'
+                            : route === 'trainer/creche'
+                              ? 'daycare'
+                              : route === 'trainer/cartao'
+                                ? 'card'
+                                : 'achievements'
                 }
                 journeyEvents={journeyEvents}
                 onHatch={recordHatch}

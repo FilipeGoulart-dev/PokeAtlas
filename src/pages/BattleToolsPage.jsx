@@ -13,6 +13,7 @@ import { attackProfile, effectivenessLabel } from '../battleTools.js';
 import { pueBattle } from '../pueBattle.js';
 import { BASE } from '../assetPath.js';
 import { readBattleScenario } from '../battleScenario.js';
+import { simulatorPlayerTeam } from '../savePersonal.js';
 import './BattleToolsPage.css';
 const multiplierText = (m) => `×${String(m).replace('.', ',')}`;
 
@@ -211,12 +212,24 @@ function BattleToolCard({ id, label, description, art }) {
   );
 }
 
-export default function BattleToolsPage({ route = window.location.hash.slice(1) }) {
+export default function BattleToolsPage({
+  route = window.location.hash.slice(1),
+  saveResumo = null,
+}) {
   const scenario = readBattleScenario(route);
+  // Cenário da equipe real do save: a URL guarda só o índice do membro; os
+  // dados (natureza/IVs/EVs) vêm do resumo local, nunca da URL compartilhável.
+  const teamParam = route.startsWith('tools/compare?')
+    ? new URLSearchParams(route.slice('tools/compare?'.length)).get('equipe')
+    : null;
+  const playerTeam = teamParam !== null ? simulatorPlayerTeam(saveResumo) : null;
+  const initialMember = playerTeam
+    ? Math.min(Math.max(0, Number(teamParam) || 0), playerTeam.members.length - 1)
+    : 0;
   const [tab, setTab] = useState(() =>
     route === 'tools/mechanics'
       ? 'mechanics'
-      : scenario || route === 'tools/compare'
+      : scenario || teamParam !== null || route === 'tools/compare'
         ? 'compare'
         : 'types',
   );
@@ -240,7 +253,15 @@ export default function BattleToolsPage({ route = window.location.hash.slice(1) 
         renderTab={(item) => <BattleToolCard {...item} />}
         keepMounted
         renderPanel={(id) => {
-          if (id === 'compare') return <PueBattleSimulator scenario={scenario} />;
+          if (id === 'compare')
+            return (
+              <PueBattleSimulator
+                scenario={scenario}
+                playerTeam={playerTeam}
+                initialMember={initialMember}
+                teamRequested={teamParam !== null}
+              />
+            );
           if (id === 'mechanics') return <PueCombatMechanics />;
           return (
             <>

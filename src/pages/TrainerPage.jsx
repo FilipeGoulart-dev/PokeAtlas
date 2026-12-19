@@ -14,6 +14,10 @@ import {
   Download,
   Compass,
   MapPin,
+  Swords,
+  Sparkles,
+  Sprout,
+  IdCard,
 } from 'lucide-react';
 import { pokemon, pokemonById as byId, validPokemonIds, dexCount } from '../pokedex.js';
 import PokemonOptions from '../components/PokemonOptions.jsx';
@@ -21,6 +25,12 @@ import SectionTabs from '../components/SectionTabs.jsx';
 import JourneyDiary from '../components/JourneyDiary.jsx';
 import SaveImportPanel from '../components/SaveImportPanel.jsx';
 import { WhatsMissing, LocationTip } from '../components/SaveProgressPanel.jsx';
+import {
+  MyTeam,
+  ShinyPersonal,
+  DaycareTalents,
+  TrainerCard,
+} from '../components/SavePersonalPanel.jsx';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import { chapters } from '../data/guide';
 import { typeNames, typeColors, pad } from '../lib';
@@ -349,6 +359,10 @@ export default function TrainerPage({
           { id: 'diary', label: 'Diário da jornada', icon: Footprints },
           { id: 'missing', label: 'O que falta', icon: Compass },
           { id: 'tip', label: 'Dica por localização', icon: MapPin },
+          { id: 'team', label: 'Minha equipe', icon: Swords },
+          { id: 'shiny', label: 'Caça Shiny', icon: Sparkles },
+          { id: 'daycare', label: 'Creche e Talentos', icon: Sprout },
+          { id: 'card', label: 'Cartão do treinador', icon: IdCard },
           { id: 'stats', label: 'Estatísticas', icon: BarChart3 },
           { id: 'nuzlocke', label: 'Nuzlocke', icon: Skull },
         ]}
@@ -371,6 +385,14 @@ export default function TrainerPage({
         {tab === 'tip' && (
           <LocationTip saveResumo={saveResumo} navigate={navigate} onPokemon={onPokemon} />
         )}
+        {tab === 'team' && (
+          <MyTeam saveResumo={saveResumo} navigate={navigate} onPokemon={onPokemon} />
+        )}
+        {tab === 'shiny' && (
+          <ShinyPersonal saveResumo={saveResumo} navigate={navigate} onPokemon={onPokemon} />
+        )}
+        {tab === 'daycare' && <DaycareTalents saveResumo={saveResumo} navigate={navigate} />}
+        {tab === 'card' && <TrainerCard saveResumo={saveResumo} navigate={navigate} />}
         {tab === 'achievements' && <Achievements achievements={achievements} />}
         {tab === 'stats' && <Stats caught={caught} completedAreas={completedAreas} />}
         {tab === 'nuzlocke' && (

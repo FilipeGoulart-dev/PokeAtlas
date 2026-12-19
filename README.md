@@ -143,6 +143,14 @@ O mapa 3D exibe os encontros documentados nos arquivos do PUE.
 - **Dica por localização (`#trainer/dica`)**: cruza a localização do resumo com pesca, nadadores e encontros de terra, escondendo já capturados por padrão. Cobertura de terra é **parcial** (Rota 3, Rota 4 e Cerulean) e isso fica explícito na tela; sem casamento de local, nada de proximidade inventada (único caso "logo adiante": Rota 3 → Rota 4/Cerulean, rotulado como sugestão).
 - **Testes**: `tests/pue-progress.test.js` (contagens, filtros e cruzamentos com o fixture do save) e `tests/e2e/water-progress.spec.js` (fluxo completo no navegador).
 
+### 10. Áreas pessoais do save (`#trainer/equipe`, `#trainer/shiny`, `#trainer/creche`, `#trainer/cartao`)
+
+- **Minha equipe (`#trainer/equipe`)**: equipe real do resumo com nível, natureza, golpes, IVs/EVs, amizade e HP atual; atributos finais calculados pela wiki e habilidade cruzada pelo `ability_slot` com a ficha da espécie. Vontade/aversão só quando o jogo já revelou. O botão abre o **simulador existente** (`#tools/compare?equipe=N`, só o índice na URL — os dados vêm do resumo local) com seletor "Minha equipe (save)" para trocar de membro já preenchido.
+- **Caça Shiny personalizada (`#trainer/shiny` e topo de `#shiny`)**: shinies da equipe/caixa do resumo, alvos restantes (espécies sem shiny possuído) com busca/filtros e as **16 exclusivas da pesca** com melhor ponto; regra **1/4.096**, chance do ponto rotulada como peso **dentro da faixa** (pesca, PUE 1.0.8) ou **dentro da tabela** (nadadores, PUE 1.0.3), e combinada com shiny antes de tesouro/corrente.
+- **Creche e Talentos (`#trainer/creche`)**: estado da creche do resumo (leitura defensiva; campo não reconhecido = "a informar"), compatibilidade do casal pelos grupos de ovo e planejador de talentos **começando da pontuação do save** (ids do jogo mapeados para o dataset de 29 talentos, extração 1.0.3), reaproveitando as regras do planejador do Guia. Nível de treinador não é campo do save, então o orçamento é opcional/"a informar".
+- **Cartão do treinador (`#trainer/cartao`)**: imagem PNG via canvas para baixar e texto formatado para copiar no Discord, gerados localmente e **sem IVs/EVs nem vontade/aversão**; nada é publicado automaticamente.
+- **Testes**: `tests/save-personal.test.js` e `tests/e2e/save-personal.spec.js`.
+
 ---
 
 ## Referências e Limites de Precisão

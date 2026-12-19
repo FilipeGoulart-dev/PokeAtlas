@@ -7,6 +7,7 @@ import { normalizeSearch } from '../lib.js';
 import { MapPin } from 'lucide-react';
 import { useSaved } from '../hooks/useSaved.js';
 import { shinyChance, attemptsForChance } from '../shinyHunts.js';
+import { ShinyPersonal } from '../components/SavePersonalPanel.jsx';
 
 const PUE_DENOMINATOR = 4096;
 const HORDE_SHORTCUTS = [2, 3, 4, 5, 6];
@@ -50,7 +51,7 @@ function HuntLocations({ target }) {
   );
 }
 
-export default function ShinyHuntsPage() {
+export default function ShinyHuntsPage({ saveResumo = null, navigate, onPokemon } = {}) {
   const [hunts, setHunts] = useSaved('pokeatlas-shiny-hunts', []);
   const [name, setName] = useState('');
   const [mode, setMode] = useState('pue');
@@ -92,6 +93,8 @@ export default function ShinyHuntsPage() {
           <p>Acompanhe suas tentativas e estime suas chances acumuladas.</p>
         </div>
       </div>
+      <ShinyPersonal saveResumo={saveResumo} navigate={navigate} onPokemon={onPokemon} />
+      <h2 className="save-personal-subtitle">Contador de tentativas</h2>
       <form className="shiny-form" onSubmit={add}>
         <label>
           Pokémon ou nome da caça
