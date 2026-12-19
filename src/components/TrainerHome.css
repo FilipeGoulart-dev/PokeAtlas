@@ -436,9 +436,4 @@
   .trainer-back-button:hover {
     transform: none;
   }
-  /* Efeitos das insígnias param; a textura temática continua visível. */
-  .trainer-badge.won::before,
-  .trainer-badge.won::after {
-    animation: none;
-  }
 }
