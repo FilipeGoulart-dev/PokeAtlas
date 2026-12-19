@@ -610,7 +610,8 @@ export default function LeadersPage({ onPokemon, playerId }) {
       </SectionTabs>
       <p className="info-note">
         Equipes conferidas com {release.title} {release.leadersVersion} (auditoria de 19 dez 2026);
-        retratos da extração original.
+        retratos conferidos com os arquivos do jogo (PUE 1.0.9) — quem não tem arte no jogo aparece
+        como retrato ilustrativo.
       </p>
       <p className="source-note">
         <Info size={14} />

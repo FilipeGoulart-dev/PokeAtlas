@@ -25,7 +25,8 @@ test('personagens sem arte canônica usam retratos identificados como ilustrativ
   ];
   for (const record of records) {
     if (record.participants) {
-      for (const { name } of record.participants) checkImage(characterPortrait('guide-' + name.toLowerCase()), name);
+      for (const { name } of record.participants)
+        checkImage(characterPortrait('guide-' + name.toLowerCase()), name);
     } else {
       checkImage(characterPortrait(record.id ?? record.name), record.name);
     }
@@ -36,7 +37,19 @@ test('personagens sem arte canônica usam retratos identificados como ilustrativ
       checkImage(characterPortrait(id, portrait), chapter.title);
     }
   }
-  assert.deepEqual(characterPortrait('e4_lorelei'), { file: 'pue_v1_lorelei_10_luta.png', illustrative: false });
-  assert.deepEqual(characterPortrait('guide-bill'), { file: 'super_nerd_2.png', illustrative: true });
+  assert.deepEqual(characterPortrait('e4_lorelei'), {
+    file: 'pue_v1_lorelei_10_luta.png',
+    illustrative: false,
+  });
+  // Treinadores regionais têm arte oficial da classe no jogo
+  // (data/trainer_portraits.json do PUE 1.0.9): não são ilustrativos.
+  assert.equal(characterPortrait('pue_r26_camper_davi').illustrative, false);
+  assert.equal(characterPortrait('pue_ceo_swimmer_marina').illustrative, false);
+  assert.equal(characterPortrait('pue_dockhand_vermilion').illustrative, false);
+  // Sem arte no jogo (NPC do guia, Liga História, classe sem retrato): ilustrativo.
+  assert.deepEqual(characterPortrait('guide-bill'), {
+    file: 'super_nerd_2.png',
+    illustrative: true,
+  });
   assert.equal(characterPortrait('guide-bill', 'oak.png').illustrative, false);
 });
