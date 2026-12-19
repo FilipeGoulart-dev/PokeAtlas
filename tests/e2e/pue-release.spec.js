@@ -66,7 +66,7 @@ test('PUE 1.0 scales Route 26 adversaries with the player team', async ({ page }
   const davi = page
     .locator('.trainer-card')
     .filter({ has: page.getByRole('heading', { name: 'Davi', exact: true }) })
-    .filter({ hasText: 'Furret' })
+    .filter({ hasText: 'Rota 26' })
     .first();
   await expect(davi).toContainText('Furret');
   await davi.getByRole('spinbutton').fill('10');
