@@ -17,6 +17,7 @@ import { pokemon, pokemonById as byId, validPokemonIds, dexCount } from '../poke
 import PokemonOptions from '../components/PokemonOptions.jsx';
 import SectionTabs from '../components/SectionTabs.jsx';
 import JourneyDiary from '../components/JourneyDiary.jsx';
+import SaveImportPanel from '../components/SaveImportPanel.jsx';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import { chapters } from '../data/guide';
 import { typeNames, typeColors, pad } from '../lib';
@@ -297,6 +298,9 @@ export default function TrainerPage({
   onHatch,
   onRemoveHatch,
   onGuide,
+  saveResumo = null,
+  onImportSave,
+  flash,
 }) {
   const [tab, setTab] = useState(initialTab);
   const completedAreas = useMemo(() => {
@@ -344,15 +348,18 @@ export default function TrainerPage({
         ]}
       >
         {tab === 'diary' && (
-          <JourneyDiary
-            events={journeyEvents}
-            caught={caught}
-            progress={progress}
-            onPokemon={onPokemon}
-            onGuide={onGuide}
-            onHatch={onHatch}
-            onRemoveHatch={onRemoveHatch}
-          />
+          <div className="diary-stack">
+            <SaveImportPanel resumo={saveResumo} onImport={onImportSave} flash={flash} />
+            <JourneyDiary
+              events={journeyEvents}
+              caught={caught}
+              progress={progress}
+              onPokemon={onPokemon}
+              onGuide={onGuide}
+              onHatch={onHatch}
+              onRemoveHatch={onRemoveHatch}
+            />
+          </div>
         )}
         {tab === 'achievements' && <Achievements achievements={achievements} />}
         {tab === 'stats' && <Stats caught={caught} completedAreas={completedAreas} />}

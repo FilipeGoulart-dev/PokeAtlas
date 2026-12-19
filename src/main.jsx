@@ -43,6 +43,13 @@ import {
 import { useSaved } from './hooks/useSaved.js';
 import { sanitizeCaptureTargets, saveCaptureTarget } from './captureRoute.js';
 import { recordJourneyEvent, sanitizeJourneyEvents } from './journeyDiary.js';
+import {
+  SAVE_RESUMO_KEY,
+  mapSpeciesNames,
+  mergeJourneyEvents,
+  sanitizeSaveSummary,
+  summaryBadgeChapterIds,
+} from './saveImport.js';
 import { sanitizeTeam, MAX_TEAM } from './teamBuilder.js';
 import Pokeball from './components/Pokeball.jsx';
 import Modal from './components/Modal.jsx';
@@ -162,15 +169,30 @@ function App() {
     [team, setSavedTeam] = useSaved('pokeatlas-team', [], sanitizeTeam),
     [quizBest, setQuizBest] = useSaved('pokeatlas-quiz-best', 0),
     [nuzlocke, setNuzlocke] = useSaved('pokeatlas-nuzlocke', { startedAt: null, encounters: {} });
-  const [journeyEvents, setJourneyEvents] = useSaved('pokeatlas-journey-diary', [], sanitizeJourneyEvents);
-  const [captureTargets, setCaptureTargets] = useSaved('pokeatlas-capture-targets', [], sanitizeCaptureTargets);
+  const [journeyEvents, setJourneyEvents] = useSaved(
+    'pokeatlas-journey-diary',
+    [],
+    sanitizeJourneyEvents,
+  );
+  const [saveResumo, setSaveResumo] = useSaved(SAVE_RESUMO_KEY, null, sanitizeSaveSummary);
+  const [captureTargets, setCaptureTargets] = useSaved(
+    'pokeatlas-capture-targets',
+    [],
+    sanitizeCaptureTargets,
+  );
   const closePokemonDetail = useCallback(() => {
     setSelected(null);
     setDetailInitialTab('about');
   }, []);
   const addCaptureTarget = (id, href) => {
     setCaptureTargets((previous) => saveCaptureTarget(previous, id, href));
-    flash(href ? 'Encontro salvo no roteiro.' : href === null ? 'Encontro removido do alvo.' : 'Alvo adicionado ao roteiro.');
+    flash(
+      href
+        ? 'Encontro salvo no roteiro.'
+        : href === null
+          ? 'Encontro removido do alvo.'
+          : 'Alvo adicionado ao roteiro.',
+    );
   };
   const removeCaptureTarget = (id) => {
     setCaptureTargets((previous) => previous.filter((target) => target.id !== id));
@@ -237,9 +259,23 @@ function App() {
     addJourneyEvent('hatch', id, 'hatch:' + crypto.randomUUID());
     flash('Eclosão registrada no diário.');
   };
+  // Importação do save do PUE: mescla (nunca substitui) capturas e insígnias
+  // no registro atual e guarda só o resumo no navegador.
+  const applySaveImport = (resumo) => {
+    const { ids, missing } = mapSpeciesNames(resumo?.dex?.capturados);
+    const badgeChapters = summaryBadgeChapterIds(resumo?.insignias);
+    setCaught((old) => [...new Set([...old, ...ids])]);
+    setProgress((old) => [...new Set([...old, ...badgeChapters])]);
+    setJourneyEvents((old) => mergeJourneyEvents(old, resumo));
+    setSaveResumo(resumo);
+    flash(
+      `Save importado: ${ids.length} capturas e ${badgeChapters.length} insígnias somadas ao Diário` +
+        `${missing.length ? ` · ${missing.length} espécies fora da base do PokéAtlas` : ''}.`,
+    );
+  };
   const toggleChapter = (id) => {
     if (!progress.includes(id)) addJourneyEvent('badge', id);
-    setProgress((old) => old.includes(id) ? old.filter((x) => x !== id) : [...old, id]);
+    setProgress((old) => (old.includes(id) ? old.filter((x) => x !== id) : [...old, id]));
   };
   const toggleCaught = (id) => {
     if (!caught.includes(id)) addJourneyEvent('capture', id);
@@ -531,11 +567,28 @@ function App() {
           <Suspense fallback={<PageLoading />}>
             {page === 'moves' && <MovesPage onPokemon={setSelected} />}
             {page === 'items' && <ItemsPage />}
-            {page === 'breeding' && <BreedingSimulatorPage key={route} initialPokemon={Number(route.split('/')[2])} onPokemon={setSelected}
-              onRecordHatch={(id) => { recordHatch(id); navigate('trainer/diario'); }} />}
-            {page === 'roteiro' && <CaptureRoutePage targets={captureTargets} caught={caught}
-              onAdd={addCaptureTarget} onRemove={removeCaptureTarget} onPokemon={openLocations}
-              onToggleCaught={toggleCaught} onPokedex={() => navigate('pokedex')} />}
+            {page === 'breeding' && (
+              <BreedingSimulatorPage
+                key={route}
+                initialPokemon={Number(route.split('/')[2])}
+                onPokemon={setSelected}
+                onRecordHatch={(id) => {
+                  recordHatch(id);
+                  navigate('trainer/diario');
+                }}
+              />
+            )}
+            {page === 'roteiro' && (
+              <CaptureRoutePage
+                targets={captureTargets}
+                caught={caught}
+                onAdd={addCaptureTarget}
+                onRemove={removeCaptureTarget}
+                onPokemon={openLocations}
+                onToggleCaught={toggleCaught}
+                onPokedex={() => navigate('pokedex')}
+              />
+            )}
             {navPage === 'map' && (
               <WorldMap
                 key={captureRoute ? captureRoute + ':' + captureNavigation : 'map'}
@@ -597,8 +650,18 @@ function App() {
                 initialTab={route === 'trainer/diario' ? 'diary' : 'achievements'}
                 journeyEvents={journeyEvents}
                 onHatch={recordHatch}
-                onRemoveHatch={(id) => setJourneyEvents((old) => old.filter((entry) => entry.kind !== 'hatch' || entry.id !== id))}
-                onGuide={(id) => { setChapter(id); navigate('guide'); }}
+                onRemoveHatch={(id) =>
+                  setJourneyEvents((old) =>
+                    old.filter((entry) => entry.kind !== 'hatch' || entry.id !== id),
+                  )
+                }
+                onGuide={(id) => {
+                  setChapter(id);
+                  navigate('guide');
+                }}
+                saveResumo={saveResumo}
+                onImportSave={applySaveImport}
+                flash={flash}
                 profile={profile}
                 caught={caught}
                 favorites={favorites}
@@ -643,7 +706,10 @@ function App() {
           initialTab={detailInitialTab}
           captureTarget={captureTargets.find(({ id }) => id === selected)}
           onAddCaptureTarget={(href) => addCaptureTarget(selected, href)}
-          onOpenCaptureRoute={() => { closePokemonDetail(); navigate('roteiro'); }}
+          onOpenCaptureRoute={() => {
+            closePokemonDetail();
+            navigate('roteiro');
+          }}
           onOpenBreeding={() => {
             setSelected(null);
             setDetailInitialTab('about');
@@ -717,6 +783,7 @@ function App() {
             setFavorites([]);
             setProgress([]);
             setJourneyEvents((old) => old.filter(({ kind }) => kind === 'hatch'));
+            setSaveResumo(null);
             flash('Seu progresso foi reiniciado. Uma nova aventura começa!');
           }}
           flash={flash}
