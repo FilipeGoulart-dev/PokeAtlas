@@ -63,9 +63,11 @@ test('PUE 1.0 scales Route 26 adversaries with the player team', async ({ page }
   await page.goto('/#leaders');
   await page.getByRole('tab', { name: /Adversários/ }).click();
   await page.getByRole('combobox', { name: 'Filtrar facção' }).selectOption('regional_trainer');
-  const davi = page.locator('.trainer-card').filter({
-    has: page.getByRole('heading', { name: 'Davi', exact: true }),
-  });
+  const davi = page
+    .locator('.trainer-card')
+    .filter({ has: page.getByRole('heading', { name: 'Davi', exact: true }) })
+    .filter({ hasText: 'Furret' })
+    .first();
   await expect(davi).toContainText('Furret');
   await davi.getByRole('spinbutton').fill('10');
   await expect(davi).toContainText('Sentret');
@@ -247,7 +249,7 @@ test('PUE 1.0.3 mostra os pesos e marcos do Safári e os adversários do ginási
   await expect(cora).toContainText('Marowak');
   await expect(bento).toContainText('Dugtrio');
   await expect(bento).toContainText('Golem');
-  await expect(page.getByText('Equipes e retratos extraídos de Project Ultimate Evolved 1.0.3.')).toBeVisible();
+  await expect(page.getByText(/Equipes conferidas com Project Ultimate Evolved 1.0.9/)).toBeVisible();
 });
 
 test('PUE 1.0.2 organizes the journey and combat references into accessible tabs', async ({

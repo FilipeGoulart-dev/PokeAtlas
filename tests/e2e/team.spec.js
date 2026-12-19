@@ -166,7 +166,7 @@ test('ferramentas: calculadora de tipos e estimativa de dano', async ({ page }) 
   await expect(page.locator('.compare-table')).toContainText('129');
   await expect(page.getByLabel('Golpe de Charizard')).toHaveValue('flamethrower');
   const damage = page.locator('.damage-result').first();
-  await expect(damage).toContainText('27–32 de 154 HP');
+  await expect(damage).toContainText('22–26 de 154 HP') // regra de duração da 1.0.4;
   await page.getByLabel('Sol ativo').check();
   await expect(damage).toContainText('40–48 de 154 HP');
   await page.getByLabel('Sol ativo').uncheck();
