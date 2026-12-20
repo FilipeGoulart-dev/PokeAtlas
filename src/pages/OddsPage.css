@@ -1,4 +1,4 @@
-/* Calculadora de odds (shiny, pesca e captura) — celular primeiro. */
+/* Calculadora de odds (shiny, pesca, captura e Alfa) — celular primeiro. */
 .odds-page {
   max-width: 980px;
 }
@@ -138,6 +138,20 @@
 }
 .odds-table tr.is-target {
   background: var(--soft-orange);
+}
+.odds-table small {
+  color: var(--muted);
+  font-weight: 500;
+}
+@media (max-width: 640px) {
+  .odds-table {
+    display: block;
+    overflow-x: auto;
+  }
+  .odds-table th,
+  .odds-table td {
+    padding: 8px 10px;
+  }
 }
 .odds-note {
   margin: 0;

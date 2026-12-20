@@ -226,11 +226,13 @@ export function ExplorationTopics({ mealsPerDay }) {
       >
         <p>
           Desde a 1.0.6, o <strong>líder de uma manada ou horda</strong> pode nascer{' '}
-          <strong>Alfa</strong>: corpo maior, aura vermelha, etiqueta ALFA,{' '}
+          <strong>Alfa</strong>: corpo 1,4× maior, aura vermelha pulsante, etiqueta ALFA,{' '}
           <strong>3 IVs perfeitos</strong> e <strong>5 a 8 níveis acima</strong> do que a zona
-          sorteou. A chance é de <strong>1 em 25 manadas</strong>. Pokémon solitário, de surto, de
-          treinador, presente, inicial, ovo, encontro fixo e lendário nunca são Alfa, e ovo não
-          herda a marca.
+          sorteou. A chance é de <strong>1 em 25 manadas</strong> — conte manadas, não Pokémon
+          individuais. Pokémon solitário, de surto, de treinador, presente, inicial, ovo, encontro
+          fixo e lendário nunca são Alfa, e ovo não herda a marca. Não há amuleto, isca, corrente,
+          talento ou clima que aumente o sorteio: para localizar mais fácil, cace nos campos de
+          horda e no horário em que a espécie alvo lidera mais manadas.
         </p>
         <p>
           A <strong>Habilidade Oculta</strong> (Hidden Ability) é a habilidade rara oficial da
@@ -242,6 +244,7 @@ export function ExplorationTopics({ mealsPerDay }) {
           jogo.
         </p>
         <p>
+          <a href="#odds/alfa">Abrir o localizador Alfa</a> ·{' '}
           <a href="#pokedex">Consultar habilidades na Pokédex</a> ·{' '}
           <a href="#breeding">Abrir PokeCriação</a>
         </p>

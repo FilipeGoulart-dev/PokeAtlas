@@ -151,6 +151,12 @@ O mapa 3D exibe os encontros documentados nos arquivos do PUE.
 - **Cartão do treinador (`#trainer/cartao`)**: imagem PNG via canvas para baixar e texto formatado para copiar no Discord, gerados localmente e **sem IVs/EVs nem vontade/aversão**; nada é publicado automaticamente.
 - **Testes**: `tests/save-personal.test.js` e `tests/e2e/save-personal.spec.js`.
 
+### 11. Calculadora de odds e localizador Alfa (`#odds`, `#odds/alfa`)
+
+- **Odds reais do PUE 1.0.9**: shiny **1/4.096**, pesca com tesouro/corrente/segunda rolagem shiny e captura pela fórmula do jogo.
+- **Localizador Alfa (`#odds/alfa`)**: só o líder de uma manada/horda rola **1/25** para nascer Alfa (corpo 1,4×, aura vermelha pulsante, etiqueta ALFA, 3 IVs perfeitos e +5 a +8 níveis). A aba cruza as **10 tabelas de horda conhecidas** (52 registros, 31 espécies) por espécie e horário, mostra o melhor campo, a chance por manada gerada, a acumulada e os marcos de 50/90/99%. As tabelas são do dataset de encontros **1.0.3** já sincronizado; o mecanismo foi conferido na cópia **1.0.9**. Como a frequência de geração de cada campo não está no dataset, o ranking é por manada, não por minuto.
+- **Testes**: `tests/alpha.test.js`, `tests/odds.test.js` e `tests/e2e/odds.spec.js`.
+
 ---
 
 ## Referências e Limites de Precisão

@@ -751,7 +751,13 @@ function App() {
               <OddsPage
                 key={route}
                 initialTab={
-                  route === 'odds/pesca' ? 'pesca' : route === 'odds/captura' ? 'captura' : 'shiny'
+                  route === 'odds/pesca'
+                    ? 'pesca'
+                    : route === 'odds/captura'
+                      ? 'captura'
+                      : route === 'odds/alfa'
+                        ? 'alfa'
+                        : 'shiny'
                 }
               />
             )}
