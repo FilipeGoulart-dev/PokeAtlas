@@ -284,3 +284,42 @@ test('pinos juntam pesca, nadadores, TMs, pedidos e treinadores no painel do lug
   await expect(unmapped).toContainText('TM51 Submission');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
+
+test('selos ficam dentro da plaquinha e nenhum marcador cobre o vizinho', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#map');
+  await expect(page.locator('.pue-map-marker')).toHaveCount(52);
+  const report = await page.evaluate(() => {
+    const markers = [...document.querySelectorAll('.pue-map-marker')];
+    // Todo selo vive dentro da peça do próprio marcador (plaquinha ou pino),
+    // nunca flutuando sobre o mapa.
+    const floating = [...document.querySelectorAll('.map-pin-badges')].filter(
+      (badge) => !badge.closest('.pue-map-plaque, .pue-route-pin, .pue-poi-pin, .pue-entry-plaque'),
+    ).length;
+    const boxes = markers.map((el) => {
+      const rects = [el, ...el.querySelectorAll('*')]
+        .map((node) => node.getBoundingClientRect())
+        .filter((rect) => rect.width > 0);
+      return {
+        label: el.getAttribute('aria-label'),
+        left: Math.min(...rects.map((rect) => rect.left)),
+        top: Math.min(...rects.map((rect) => rect.top)),
+        right: Math.max(...rects.map((rect) => rect.right)),
+        bottom: Math.max(...rects.map((rect) => rect.bottom)),
+      };
+    });
+    const overlaps = [];
+    for (let i = 0; i < boxes.length; i += 1) {
+      for (let j = i + 1; j < boxes.length; j += 1) {
+        const a = boxes[i];
+        const b = boxes[j];
+        const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (overlapX > 0.5 && overlapY > 0.5) overlaps.push(`${a.label} <> ${b.label}`);
+      }
+    }
+    return { floating, overlaps };
+  });
+  expect(report.floating).toBe(0);
+  expect(report.overlaps).toEqual([]);
+});

@@ -41,27 +41,187 @@
   opacity: 0.75;
 }
 
-/* Selos de camada no canto do marcador (pesca, nadadores, TM, segredo,
-   pedidos/treinadores). Decorativos: o conteúdo está no painel do pino. */
-.map-pin-badges {
-  position: absolute;
-  top: -9px;
-  right: -7px;
+/* Marcadores em peça única: os selos das camadas (pesca, nadadores, TM,
+   segredo, pedidos/treinadores) vivem numa faixa inferior DENTRO da própria
+   plaquinha/pino, separados por um fio — nenhum selo flutua sobre a
+   plaquinha ou o ponto vizinho. As plaquinhas ficam um pouco mais compactas
+   e as cidades têm prioridade de camada sobre rotas/POIs, para as áreas
+   densas respirarem. Decorativos: o conteúdo está no painel do pino. */
+.pue-map-marker {
+  z-index: 2;
+}
+.pue-map-marker.city {
+  z-index: 4;
+}
+.pue-map-marker.poi:has(.pue-entry-plaque) {
   z-index: 3;
+}
+.pue-map-marker:hover,
+.pue-map-marker:focus-visible,
+.pue-map-marker.selected {
+  z-index: 6;
+}
+.map-pin-badges {
   display: flex;
-  gap: 1px;
-  padding: 2px 3px;
-  border: 1px solid #31504a55;
-  border-radius: 999px;
-  background: #fffdf0;
-  color: #31504a;
-  box-shadow: 0 1px 4px #10291c66;
+  align-items: center;
+  gap: 3px;
+  margin-top: 3px;
+  padding-top: 3px;
+  border-top: 1px solid #31504a2e;
+  color: #4a6b5d;
   pointer-events: none;
 }
 .map-pin-badges svg {
   display: block;
+  opacity: 0.85;
 }
+.map-pin-badges svg.pin-badge-active {
+  color: #b3541e;
+  opacity: 1;
+  stroke-width: 2.6;
+}
+
+/* Cidade/vila: plaquinha compacta, selos sob o nome sem alargar a peça. */
+.pue-map-marker .pue-map-plaque {
+  gap: 4px;
+  padding: 3px 7px 4px 4px;
+  border-radius: 7px;
+}
+.pue-map-marker .pue-plaque-emblem {
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+}
+.pue-map-marker .pue-plaque-label {
+  gap: 2px;
+}
+.pue-map-marker .pue-map-plaque small {
+  font-size: 6px;
+}
+.pue-map-marker .pue-map-plaque strong {
+  font-size: 9.5px;
+}
+
+/* Rota: pílula única com o número em cima e os selos embaixo. */
+.pue-map-marker .pue-route-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: auto;
+  min-width: 24px;
+  height: auto;
+  padding: 2px 5px 3px;
+  border-radius: 11px;
+  line-height: 1;
+}
+.pue-route-number {
+  font-size: 9px;
+  font-weight: 900;
+}
+.pue-map-marker .pue-route-pin .map-pin-badges {
+  margin-top: 2px;
+  padding-top: 2px;
+  border-top-color: #17252d33;
+  color: #31504a;
+}
+
+/* Ponto de interesse sem plaquinha: mesma pílula, em azul. */
+.pue-map-marker .pue-poi-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: auto;
+  min-width: 22px;
+  height: auto;
+  padding: 3px 5px;
+  border-radius: 11px;
+  line-height: 1;
+}
+.pue-map-marker .pue-poi-pin .map-pin-badges {
+  margin-top: 2px;
+  padding-top: 2px;
+  border-top-color: #ffffff55;
+  color: #eaf6fb;
+}
+
+/* Entrada com plaquinha: nome em cima, selos embaixo, mesma largura. */
+.pue-map-marker .pue-entry-plaque {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 3px 6px 4px;
+}
+.pue-entry-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.pue-map-marker .pue-entry-plaque .map-pin-badges {
+  align-self: stretch;
+  color: #477b96;
+}
+
+/* Redistribuição fina das plaquinhas nas áreas densas: deslocamentos de
+   poucos pixels só do rótulo (a posição do lugar no mapa não muda), para
+   nenhuma peça cobrir a vizinha — R24 acima de Cerulean, R19 abaixo de
+   Fuchsia e as rotas laterais afastadas das plaquinhas das cidades. */
+.pue-map-marker[data-place='rt_24'] {
+  transform: translate(calc(-50% + 7px), calc(-50% - 11px));
+}
+.pue-map-marker[data-place='rt_19'] {
+  transform: translate(-50%, calc(-50% + 11px));
+}
+.pue-map-marker[data-place='entrance-cerulean-cave'] {
+  transform: translate(calc(-50% - 8px), calc(-50% - 3px));
+}
+.pue-map-marker[data-place='entrance-diglett-north'] {
+  transform: translate(calc(-50% - 14px), -50%);
+}
+.pue-map-marker[data-place='rt_2'] {
+  transform: translate(-50%, calc(-50% - 2px));
+}
+.pue-map-marker[data-place='rt_4'] {
+  transform: translate(calc(-50% - 5px), -50%);
+}
+.pue-map-marker[data-place='rt_9'] {
+  transform: translate(calc(-50% + 4px), -50%);
+}
+.pue-map-marker[data-place='rt_3'] {
+  transform: translate(calc(-50% + 3px), -50%);
+}
+.pue-map-marker[data-place='rt_22'] {
+  transform: translate(calc(-50% - 3px), -50%);
+}
+.pue-map-marker[data-place='rt_16'] {
+  transform: translate(calc(-50% - 3px), -50%);
+}
+.pue-map-marker[data-place='rt_8'] {
+  transform: translate(calc(-50% + 2px), -50%);
+}
+.pue-map-marker[data-place='rt_18'] {
+  transform: translate(calc(-50% - 4px), -50%);
+}
+.pue-map-marker[data-place='rt_7'] {
+  transform: translate(calc(-50% - 4px), -50%);
+}
+.pue-map-marker[data-place='rt_20'] {
+  transform: translate(calc(-50% + 6px), calc(-50% - 2px));
+}
+.pue-map-marker[data-place='seafoam_islands'] {
+  transform: translate(calc(-50% - 5px), calc(-50% + 3px));
+}
+.pue-map-marker[data-place='mill_hill'] {
+  transform: translate(-50%, calc(-50% - 5px));
+}
+.pue-map-marker[data-place='indigo_plateau'] {
+  transform: translate(-50%, calc(-50% - 3px));
+}
+.pue-map-marker[data-place='viridian_forest'] {
+  transform: translate(-50%, calc(-50% - 4px));
+}
+
 .pue-map-marker.pin-filtered-out {
+  z-index: 1;
   opacity: 0.28;
   filter: grayscale(0.7);
 }
