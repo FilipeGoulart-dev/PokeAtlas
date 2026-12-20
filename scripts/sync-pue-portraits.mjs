@@ -11,9 +11,11 @@
 // - data/trainers.json: classe e sprite de cada treinador.
 //
 // Regra da wiki: quem tem arte oficial no jogo fica em
-// src/data/pue-versus-portraits.json; só quem NÃO tem arte no jogo (classe sem
-// retrato, Liga História, NPCs do guia) fica em
-// src/data/pue-illustrative-portraits.json, rotulado "Retrato ilustrativo".
+// src/data/pue-versus-portraits.json; quem NÃO tem arte no jogo (classe sem
+// retrato, Liga História, NPCs do guia) usa arte própria do PokéAtlas
+// (src/data/galacticPortraits.js e src/data/pokeatlasPortraits.js), rotulada
+// "Arte própria do PokéAtlas". O pue-illustrative-portraits.json ficou vazio
+// e só volta a ser usado se surgir personagem sem arte própria ainda.
 // Este script só relata divergências; não altera os JSONs.
 import { readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
@@ -30,6 +32,12 @@ const portraits = readJson(join(gameDir, 'data/trainer_portraits.json'));
 const versus = readJson(new URL('../src/data/pue-versus-portraits.json', import.meta.url));
 const illustrative = readJson(
   new URL('../src/data/pue-illustrative-portraits.json', import.meta.url),
+);
+// Ids com arte própria embutida (base64): só as chaves interessam aqui.
+const ownIds = ['galacticPortraits.js', 'pokeatlasPortraits.js'].flatMap((file) =>
+  [...readFileSync(new URL('../src/data/' + file, import.meta.url), 'utf8').matchAll(
+    /^ {2}'?([\w-]+)'?:$/gm,
+  )].map((match) => match[1]),
 );
 
 function officialFiles(trainerId) {
@@ -61,9 +69,18 @@ for (const [trainerId, file] of Object.entries(illustrative)) {
     problems += 1;
   }
 }
+for (const trainerId of ownIds) {
+  const files = officialFiles(trainerId);
+  if (files) {
+    console.log(
+      `PROMOVER ${trainerId}: o jogo ganhou arte oficial (${files.join('/')}.png); trocar a arte própria pela do jogo`,
+    );
+    problems += 1;
+  }
+}
 console.log(
   problems
     ? `${problems} divergência(s) encontrada(s).`
-    : 'Retratos conferem com o jogo: oficiais em versus, ilustrativos só sem arte no jogo.',
+    : 'Retratos conferem com o jogo: oficiais em versus, arte própria só sem arte no jogo.',
 );
 process.exit(problems ? 1 : 0);

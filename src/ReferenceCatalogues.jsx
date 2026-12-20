@@ -368,8 +368,8 @@ const moveTypes = [...new Set(gameMoves.map((move) => move.type))]
   .map((type) => ({ value: type ?? 'unknown', label: typeNames[type] || 'Não informado' }))
   .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'));
 
-export function MovesPage({ onPokemon }) {
-  const [filters, setFilters] = useState(initialMoveFilters);
+export function MovesPage({ onPokemon, initialQuery = '' }) {
+  const [filters, setFilters] = useState({ ...initialMoveFilters, query: initialQuery });
   const [limit, setLimit] = useState(24);
   const update = (key, value) => {
     setFilters((old) => ({ ...old, [key]: value }));
@@ -437,8 +437,8 @@ export function MovesPage({ onPokemon }) {
   );
 }
 const initialItemFilters = { query: '', category: 'all', sort: 'name' };
-export function ItemsPage() {
-  const [filters, setFilters] = useState(initialItemFilters);
+export function ItemsPage({ initialQuery = '' }) {
+  const [filters, setFilters] = useState({ ...initialItemFilters, query: initialQuery });
   const [limit, setLimit] = useState(24);
   const update = (key, value) => { setFilters((old) => ({ ...old, [key]: value })); setLimit(24); };
   const reset = () => { setFilters(initialItemFilters); setLimit(24); };
@@ -520,7 +520,7 @@ function ItemCard({ item, gameSource = false }) {
           <ul>{pueShops[item.id].map((place) => <li key={place}>Compra: {shopLabel(place)}</li>)}</ul>
         )}
         {gameSource && item.category === 'tm' && !item.guideObtain?.length && !pueShops[item.id]?.length && (
-          <p>Onde encontrar: a informar — localização ainda não confirmada nos arquivos do jogo.</p>
+          <p>Onde encontrar: a informar — sem fonte conhecida nos arquivos do PUE {release.movesItemsVersion} (lojas, ginásios, NPCs, pickups, pedidos e eventos conferidos).</p>
         )}
       </section>
     </article>

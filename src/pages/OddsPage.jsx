@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Fish, Info, Sparkles, Target } from 'lucide-react';
+import { Crown, Fish, Info, Sparkles, Target } from 'lucide-react';
 import SectionTabs from '../components/SectionTabs.jsx';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import { pokemon, pokemonById } from '../pokedex.js';
@@ -23,6 +23,16 @@ import {
   rareWeightMultiplier,
   shinyChancePerEncounter,
 } from '../odds.js';
+import {
+  ALPHA_CHANCE,
+  ALPHA_HORDE_TABLES,
+  ALPHA_TABLE_SOURCE,
+  alphaCumulative,
+  alphaGroupsFor,
+  alphaRoutesForSpecies,
+  alphaSpeciesIds,
+  alphaTableEntries,
+} from '../alpha.js';
 import './OddsPage.css';
 
 const int = (value) => (value == null ? '—' : Math.round(value).toLocaleString('pt-BR'));
@@ -586,22 +596,208 @@ function CaptureTab() {
   );
 }
 
-export default function OddsPage({ initialTab = 'shiny' } = {}) {
+const ALPHA_PERIOD_LABELS = { dia: 'Dia', noite: 'Noite', sempre: 'Qualquer horário' };
+
+function AlphaTab() {
+  const speciesIds = useMemo(() => alphaSpeciesIds(), []);
+  const [speciesId, setSpeciesId] = useState(43); // Oddish: melhor rota conhecida à noite.
+  const [period, setPeriod] = useState('all');
+  const [groups, setGroups] = useState(25);
+  const target = pokemonById[speciesId];
+  const routes = useMemo(() => alphaRoutesForSpecies(speciesId, period), [speciesId, period]);
+  const best = routes[0];
+  const totalGroups = Math.max(0, Math.min(100000, Math.floor(Number(groups)) || 0));
+  const anyAlpha = alphaCumulative(totalGroups);
+  const targetAlpha = best ? alphaCumulative(totalGroups, best.alphaChance) : 0;
+
+  return (
+    <div className="odds-panel">
+      <p className="odds-explain">
+        Pokémon Alfa não aparece em encontro solitário: só o{' '}
+        <strong>líder de uma manada ou horda</strong> pode nascer Alfa, com{' '}
+        <strong>1 em 25 manadas ({pct(ALPHA_CHANCE)} por manada)</strong>. Ele é{' '}
+        <strong>1,4× maior</strong>, tem <strong>aura vermelha pulsante</strong>, etiqueta{' '}
+        <strong>ALFA</strong>, <strong>3 IVs perfeitos</strong> e nasce{' '}
+        <strong>5 a 8 níveis acima</strong> do nível sorteado pela zona. Surto, treinador, presente,
+        inicial, ovo, encontro fixo e lendário nunca geram Alfa. Não há amuleto, isca, corrente,
+        talento ou clima no sorteio: o que muda é o <strong>campo de horda</strong> e o{' '}
+        <strong>horário</strong>, porque eles mudam a espécie que lidera a manada.
+      </p>
+
+      <div className="odds-controls odds-controls-grid">
+        <label className="odds-field" htmlFor="odds-alpha-species">
+          <span>Espécie alvo</span>
+          <select
+            id="odds-alpha-species"
+            value={speciesId}
+            onChange={(event) => setSpeciesId(Number(event.target.value))}
+          >
+            {speciesIds.map((id) => (
+              <option key={id} value={id}>
+                {pokemonById[id]?.name ?? `#${id}`}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="odds-field" htmlFor="odds-alpha-period">
+          <span>Horário da caça</span>
+          <select
+            id="odds-alpha-period"
+            value={period}
+            onChange={(event) => setPeriod(event.target.value)}
+          >
+            <option value="all">Melhor horário</option>
+            <option value="dia">Dia</option>
+            <option value="noite">Noite</option>
+          </select>
+        </label>
+        <label className="odds-field" htmlFor="odds-alpha-groups">
+          <span>Manadas que você pretende ver</span>
+          <input
+            id="odds-alpha-groups"
+            type="number"
+            min="0"
+            max="100000"
+            step="1"
+            inputMode="numeric"
+            value={groups}
+            onChange={(event) => setGroups(event.target.value)}
+          />
+        </label>
+      </div>
+
+      {best ? (
+        <>
+          <div className="odds-results" aria-live="polite">
+            <ResultCard
+              highlight
+              label={`Melhor ponto para ${target?.name ?? 'a espécie'} Alfa`}
+              value={`${best.place} · ${ALPHA_PERIOD_LABELS[best.huntPeriod]}`}
+              detail={`${best.area}. ${target?.name} lidera ${pct(best.tableShare)} das manadas desse horário; com o sorteio Alfa, são ${pct(best.alphaChance)} por manada (${oneIn(best.alphaChance)}).`}
+            />
+            <ResultCard
+              label={`Pelo menos 1 ${target?.name} Alfa em ${int(totalGroups)} manadas`}
+              value={pct(targetAlpha)}
+              detail={`Conta só manadas geradas nesse ponto e horário. Média esperada: ${int(1 / best.alphaChance)} manadas.`}
+            />
+            <ResultCard
+              label={`Pelo menos 1 Alfa qualquer em ${int(totalGroups)} manadas`}
+              value={pct(anyAlpha)}
+              detail="Vale em qualquer campo de horda: 17 manadas passam de 50%, 25 chegam a 64% e 57 passam de 90%."
+            />
+            <ResultCard
+              label="Nível do Alfa nesse ponto"
+              value={`Nv. ${best.alphaLevelMin}–${best.alphaLevelMax}`}
+              detail={`A tabela sorteia Nv. ${best.min}–${best.max}; o Alfa soma +5 a +8 níveis (teto 100).`}
+            />
+          </div>
+
+          <Milestones
+            unit="manadas"
+            rows={[0.5, 0.9, 0.99].map((goal) => [goal, alphaGroupsFor(goal, best.alphaChance)])}
+          />
+
+          <table className="odds-table">
+            <caption>Onde caçar {target?.name} Alfa — ranking por manada gerada</caption>
+            <thead>
+              <tr>
+                <th scope="col">Campo de horda</th>
+                <th scope="col">Horário</th>
+                <th scope="col">Na tabela</th>
+                <th scope="col">Alfa por manada</th>
+                <th scope="col">Nível Alfa</th>
+              </tr>
+            </thead>
+            <tbody>
+              {routes.map((route) => (
+                <tr
+                  key={`${route.tableId}-${route.huntPeriod}`}
+                  className={route === best ? 'is-target' : ''}
+                >
+                  <th scope="row">
+                    {route.place} <small>· {route.area}</small>
+                    {route.safari ? <small> · sessão do Safári</small> : null}
+                  </th>
+                  <td>{ALPHA_PERIOD_LABELS[route.huntPeriod]}</td>
+                  <td>{pct(route.tableShare)}</td>
+                  <td>
+                    {pct(route.alphaChance)} <small>({oneIn(route.alphaChance)})</small>
+                  </td>
+                  <td>
+                    {route.alphaLevelMin}–{route.alphaLevelMax}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      ) : (
+        <p className="odds-note" role="status">
+          {target?.name ?? 'Essa espécie'} não lidera nenhuma das tabelas de horda conhecidas nesse
+          horário. Troque o horário ou escolha outra espécie.
+        </p>
+      )}
+
+      <table className="odds-table">
+        <caption>Campos de horda conhecidos e espécies que podem liderar</caption>
+        <thead>
+          <tr>
+            <th scope="col">Campo</th>
+            <th scope="col">De dia</th>
+            <th scope="col">À noite</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ALPHA_HORDE_TABLES.map((table) => {
+            const names = (huntPeriod) =>
+              alphaTableEntries(table, huntPeriod)
+                .map((entry) => pokemonById[entry.pokemonId]?.name ?? `#${entry.pokemonId}`)
+                .join(', ');
+            return (
+              <tr key={table.id}>
+                <th scope="row">
+                  {table.place} <small>· {table.area}</small>
+                </th>
+                <td>{names('dia')}</td>
+                <td>{names('noite')}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+
+      <p className="odds-note">
+        <Info size={15} aria-hidden="true" /> Como caçar: fique nos campos acima e conte{' '}
+        <strong>manadas</strong>, não Pokémon individuais — só o líder rola o 1/25. Ao ver uma
+        manada, procure o corpo maior com aura vermelha e etiqueta ALFA antes de entrar na luta. O
+        mecanismo e as tabelas de horda foram reverificados ao vivo nos arquivos do PUE{' '}
+        {ALPHA_TABLE_SOURCE.encounterVersion} em 20/12/2026. Abaixo do teto de manadas do campo, uma
+        manada nova nasce após 8 a 12 segundos; como o teto varia por campo, o ranking é{' '}
+        <strong>por manada gerada</strong>, não por minuto. No Safári, a sessão e a captura seguem
+        as regras próprias do Safári.
+      </p>
+    </div>
+  );
+}
+
+export default function OddsPage({ initialTab = 'shiny', embedded = false } = {}) {
   const [tab, setTab] = useState(
-    ['shiny', 'pesca', 'captura'].includes(initialTab) ? initialTab : 'shiny',
+    ['shiny', 'pesca', 'captura', 'alfa'].includes(initialTab) ? initialTab : 'shiny',
   );
   return (
     <section className="odds-page">
-      <div className="page-title">
-        <div>
-          <div className="eyebrow">FERRAMENTAS · PUE {PUE_VERSION}</div>
-          <h1>Calculadora de odds</h1>
-          <p>
-            As chances reais do Project Ultimate Evolved {PUE_VERSION} — shiny, pesca e captura —
-            com as fórmulas conferidas nos arquivos do jogo, sem chute.
-          </p>
+      {!embedded && (
+        <div className="page-title">
+          <div>
+            <div className="eyebrow">FERRAMENTAS · PUE {PUE_VERSION}</div>
+            <h1>Calculadora de odds</h1>
+            <p>
+              As chances reais do Project Ultimate Evolved {PUE_VERSION} — shiny, pesca, captura e
+              Pokémon Alfa — com as fórmulas conferidas nos arquivos do jogo, sem chute.
+            </p>
+          </div>
         </div>
-      </div>
+      )}
       <SectionTabs
         label="Calculadora de odds"
         value={tab}
@@ -610,9 +806,18 @@ export default function OddsPage({ initialTab = 'shiny' } = {}) {
           { id: 'shiny', label: 'Shiny', icon: Sparkles },
           { id: 'pesca', label: 'Pesca', icon: Fish },
           { id: 'captura', label: 'Captura', icon: Target },
+          { id: 'alfa', label: 'Alfa', icon: Crown },
         ]}
       >
-        {tab === 'shiny' ? <ShinyTab /> : tab === 'pesca' ? <FishingTab /> : <CaptureTab />}
+        {tab === 'shiny' ? (
+          <ShinyTab />
+        ) : tab === 'pesca' ? (
+          <FishingTab />
+        ) : tab === 'alfa' ? (
+          <AlphaTab />
+        ) : (
+          <CaptureTab />
+        )}
       </SectionTabs>
     </section>
   );

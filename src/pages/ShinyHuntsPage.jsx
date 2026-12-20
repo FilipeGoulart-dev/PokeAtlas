@@ -52,7 +52,12 @@ function HuntLocations({ target }) {
   );
 }
 
-export default function ShinyHuntsPage({ saveResumo = null, navigate, onPokemon } = {}) {
+export default function ShinyHuntsPage({
+  saveResumo = null,
+  navigate,
+  onPokemon,
+  embedded = false,
+} = {}) {
   const [hunts, setHunts] = useSaved('pokeatlas-shiny-hunts', []);
   const [name, setName] = useState('');
   const [mode, setMode] = useState('pue');
@@ -87,14 +92,16 @@ export default function ShinyHuntsPage({ saveResumo = null, navigate, onPokemon 
     }));
   return (
     <section className="shiny-page">
-      <div className="page-title">
-        <div>
-          <div className="eyebrow">CONTADOR E PROBABILIDADES</div>
-          <h1>Caça Shiny</h1>
-          <p>Acompanhe suas tentativas e estime suas chances acumuladas.</p>
+      {!embedded && (
+        <div className="page-title">
+          <div>
+            <div className="eyebrow">CONTADOR E PROBABILIDADES</div>
+            <h1>Caça Shiny</h1>
+            <p>Acompanhe suas tentativas e estime suas chances acumuladas.</p>
+          </div>
         </div>
-      </div>
-      <a className="odds-link-card" href="#odds">
+      )}
+      <a className="odds-link-card" href="#roteiro/odds">
         <Dices size={22} aria-hidden="true" />
         <span>
           <strong>Calculadora de odds</strong>

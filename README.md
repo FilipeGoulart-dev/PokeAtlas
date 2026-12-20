@@ -126,9 +126,9 @@ O mapa 3D exibe os encontros documentados nos arquivos do PUE.
 
 ### 7. PWA, Backup e Desempenho
 
-- **Instalável e offline** (`vite-plugin-pwa`): aplicação, dados, sprites locais, itens, fontes e mapa de Kanto ficam em cache após a primeira visita. Outras imagens são carregadas sob demanda. Um selo “Modo offline” aparece sem conexão.
+- **Instalável e offline** (`vite-plugin-pwa`): aplicação, dados, sprites locais, itens, fontes e mapa de Kanto ficam em cache após a primeira visita; retratos, artes e sprites externos já vistos entram em cache sob demanda. Um selo “Modo offline” aparece sem conexão e um cartão discreto oferece **instalar** quando o navegador permite (dispensar segura o convite por 30 dias). Save importado e progresso já são locais e seguem funcionando offline.
 - **Backup do progresso** (Preferências): exportar/importar arquivo JSON ou **código de transferência** `PKA1.` para copiar e colar entre aparelhos, com validação e confirmação antes de restaurar.
-- **Atualização automática do app publicado**: o service worker usa `skipWaiting` + `clientsClaim`, assume as abas abertas na hora e recarrega a página uma única vez para trocar o `index.html` e os chunks antigos pelos novos. O rodapé mostra um carimbo `build AAAA-MM-DD HH:MM UTC`, útil para confirmar qual versão o navegador carregou. Detalhes em [`docs/pwa-atualizacao.md`](docs/pwa-atualizacao.md).
+- **Atualização automática do app publicado**: o service worker usa `skipWaiting` + `clientsClaim` e assume as abas abertas na hora; em vez de recarregar no meio da leitura, um cartão discreto avisa **“Nova versão disponível”** com botão de recarregar (quem deixar para depois já abre na versão nova na próxima visita). O rodapé mostra um carimbo `build AAAA-MM-DD HH:MM UTC`, útil para confirmar qual versão o navegador carregou. Detalhes em [`docs/pwa-atualizacao.md`](docs/pwa-atualizacao.md).
 - **Code splitting**: mapa, catálogos, PokeCriação, montador, ferramentas, quiz e treinador carregam sob demanda (e são pré-carregados quando o navegador fica ocioso). O mapa de fundo foi convertido para **WebP** (3,1 MB → 433 KB).
 - `main.jsx` foi dividido em `src/pages/`, `src/components/` e `src/hooks/`.
 
@@ -156,6 +156,12 @@ O mapa 3D exibe os encontros documentados nos arquivos do PUE.
 - **Creche e Talentos (`#trainer/creche`)**: estado da creche do resumo (leitura defensiva; campo não reconhecido = "a informar"), compatibilidade do casal pelos grupos de ovo e planejador de talentos **começando da pontuação do save** (ids do jogo mapeados para o dataset de 29 talentos, extração 1.0.3), reaproveitando as regras do planejador do Guia. Nível de treinador não é campo do save, então o orçamento é opcional/"a informar".
 - **Cartão do treinador (`#trainer/cartao`)**: imagem PNG via canvas para baixar e texto formatado para copiar no Discord, gerados localmente e **sem IVs/EVs nem vontade/aversão**; nada é publicado automaticamente.
 - **Testes**: `tests/save-personal.test.js` e `tests/e2e/save-personal.spec.js`.
+
+### 11. Calculadora de odds e localizador Alfa (`#odds`, `#odds/alfa`)
+
+- **Odds reais do PUE 1.0.9**: shiny **1/4.096**, pesca com tesouro/corrente/segunda rolagem shiny e captura pela fórmula do jogo.
+- **Localizador Alfa (`#odds/alfa`)**: só o líder de uma manada/horda rola **1/25** para nascer Alfa (corpo 1,4×, aura vermelha pulsante, etiqueta ALFA, 3 IVs perfeitos e +5 a +8 níveis). A aba cruza as **10 tabelas de horda** (50 registros, 31 espécies) por espécie e horário, mostra o melhor campo, a chance por manada gerada, a acumulada e os marcos de 50/90/99%. Mecanismo e tabelas foram reverificados ao vivo nos arquivos do PUE **1.0.9** em 20/12/2026 (as tabelas mudaram desde a base 1.0.3: pesos normalizados, Cerulean sem Wingull/Oddish e Tauros do Safári de 60 para 10 de peso). Abaixo do teto de manadas do campo, uma manada nova nasce após 8–12 s; como o teto varia por campo, o ranking é por manada, não por minuto.
+- **Testes**: `tests/alpha.test.js`, `tests/odds.test.js` e `tests/e2e/odds.spec.js`.
 
 ---
 

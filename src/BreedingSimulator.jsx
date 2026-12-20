@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronRight, Dna, Egg, RotateCcw, Search } from 'lucide-react';
 import { pokemon, pokemonById } from './pokedex.js';
 import PokemonSprite from './components/PokemonSprite.jsx';
@@ -14,6 +14,8 @@ import {
   simulateDaycare,
 } from './pueDaycare.js';
 import './daycare.css';
+
+const EggPlannerPage = lazy(() => import('./pages/EggPlannerPage.jsx'));
 
 const catalogue = pokemon.filter(({ id }) => daycareSpecies[id]);
 const defaultIVs = () => Object.fromEntries(daycareStats.map(([key]) => [key, '20']));
@@ -34,6 +36,12 @@ const daycareTabs = [
     label: 'Herança de IVs',
     description: 'Chances por atributo e bônus de Criador',
     icon: Dna,
+  },
+  {
+    id: 'planner',
+    label: 'Planejador de ovos',
+    description: 'Casal, filhote e Habilidade Oculta',
+    art: 'egg.png',
   },
   {
     id: 'guide',
@@ -86,11 +94,11 @@ function DaycareGuide() {
           <dl className="daycare-timing">
             <div>
               <dt>Mesma espécie</dt>
-              <dd>1 a 3 dias de jogo</dd>
+              <dd>0,5 a 1 dia de jogo</dd>
             </div>
             <div>
               <dt>Espécies diferentes ou Ditto</dt>
-              <dd>2 a 4 dias de jogo</dd>
+              <dd>0,75 a 1,25 dia de jogo</dd>
             </div>
             <div>
               <dt>Para chocar na equipe</dt>
@@ -178,8 +186,20 @@ function StatChances({ stat }) {
   );
 }
 
-export function BreedingSimulatorPage({ onPokemon, initialPokemon, onRecordHatch }) {
-  const [tab, setTab] = useState('simulator');
+export function BreedingSimulatorPage({
+  onPokemon,
+  initialPokemon,
+  onRecordHatch,
+  initialTab = 'simulator',
+  eggTarget = null,
+  navigate,
+}) {
+  const [tab, setTab] = useState(initialTab);
+  const [plannerTarget, setPlannerTarget] = useState(eggTarget);
+  useEffect(() => {
+    setTab(initialTab);
+    if (eggTarget) setPlannerTarget(eggTarget);
+  }, [initialTab, eggTarget]);
   const pageRef = useRef(null);
   const [selected, setSelected] = useState(() =>
     daycareSpecies[initialPokemon] && pokemonById[initialPokemon] ? initialPokemon : 6,
@@ -220,8 +240,8 @@ export function BreedingSimulatorPage({ onPokemon, initialPokemon, onRecordHatch
       <div className="page-title">
         <div>
           <div className="eyebrow">CRECHE DA ROTA 5</div>
-          <h1>Simulador de PokeCriação.</h1>
-          <p>Descubra o filhote da Creche e calcule a herança dos IVs com os bônus de Criador.</p>
+          <h1>PokeCriação.</h1>
+          <p>Simule a Creche, planeje o casal e a Habilidade Oculta e calcule a herança dos IVs.</p>
         </div>
         <span className="reference-chip">
           <Egg size={14} /> Modelo PUE {daycareVersion}
@@ -346,6 +366,16 @@ export function BreedingSimulatorPage({ onPokemon, initialPokemon, onRecordHatch
               <button
                 type="button"
                 className="daycare-action"
+                onClick={() => {
+                  setPlannerTarget(selected);
+                  openTab('planner');
+                }}
+              >
+                Planejar casal e Habilidade Oculta <ArrowRight size={16} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="daycare-action"
                 onClick={() => openTab('inheritance')}
               >
                 Ver chances de herança <ArrowRight size={16} aria-hidden="true" />
@@ -381,6 +411,17 @@ export function BreedingSimulatorPage({ onPokemon, initialPokemon, onRecordHatch
               </>
             )}
           </section>
+        )}
+        {tab === 'planner' && (
+          <Suspense fallback={<p role="status">Carregando planejador de ovos…</p>}>
+            <EggPlannerPage
+              key={plannerTarget || 'planner'}
+              embedded
+              initialTarget={plannerTarget}
+              navigate={navigate}
+              onPokemon={onPokemon}
+            />
+          </Suspense>
         )}
         {tab === 'guide' && <DaycareGuide />}
       </SectionTabs>

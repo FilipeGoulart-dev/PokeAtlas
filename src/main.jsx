@@ -27,7 +27,6 @@ import {
   WifiOff,
   Target,
   Fish,
-  Dices,
   Languages,
 } from 'lucide-react';
 import { getStoredLang, setStoredLang, startEnglishTranslation } from './i18n.js';
@@ -67,15 +66,17 @@ import Modal from './components/Modal.jsx';
 import PokemonDetail from './components/PokemonDetail.jsx';
 import SettingsModal from './components/SettingsModal.jsx';
 import AboutModal from './components/AboutModal.jsx';
+import PwaPrompts from './components/PwaPrompts.jsx';
+import { PWA_OFFLINE_READY_EVENT, PWA_UPDATE_EVENT } from './pwa.js';
 import PokedexPage from './pages/PokedexPage.jsx';
-import GuidePage from './pages/GuidePage.jsx';
-import LeadersPage from './pages/LeadersPage.jsx';
+import GlobalSearch from './components/GlobalSearch.jsx';
 import './styles.css';
 import './dark-theme.css';
 import './features.css';
 import './atlasNavigation.css';
 import './polish.css';
 import './i18n.css';
+import './pwa.css';
 
 // Páginas pesadas carregam sob demanda (code splitting) para abrir a Pokédex mais rápido.
 const CaptureRoutePage = lazy(() => import('./pages/CaptureRoutePage.jsx'));
@@ -107,6 +108,10 @@ const QuizPage = lazy(() => import('./pages/QuizPage.jsx'));
 const TrainerPage = lazy(() => import('./pages/TrainerPage.jsx'));
 const WaterPage = lazy(() => import('./pages/WaterPage.jsx'));
 const OddsPage = lazy(() => import('./pages/OddsPage.jsx'));
+// Guia e Líderes também sob demanda: carregam os retratos próprios embutidos
+// (arte do PokéAtlas), que não devem pesar a abertura da Pokédex.
+const GuidePage = lazy(() => import('./pages/GuidePage.jsx'));
+const LeadersPage = lazy(() => import('./pages/LeadersPage.jsx'));
 
 const PAGES = [
   'pokedex',
@@ -119,6 +124,7 @@ const PAGES = [
   'moves',
   'items',
   'breeding',
+  'ovos',
   'shiny',
   'odds',
   'feebas',
@@ -146,8 +152,18 @@ function App() {
   const [route, setRoute] = useState(() => window.location.hash.slice(1));
   const [captureNavigation, setCaptureNavigation] = useState(0);
   const routePage = route.split(/[/?]/)[0];
-  const page = routePage === 'map-pba' ? 'map' : PAGES.includes(routePage) ? routePage : 'pokedex';
+  const page =
+    routePage === 'map-pba'
+      ? 'map'
+      : routePage === 'ovos'
+        ? 'breeding'
+        : routePage === 'shiny' || routePage === 'odds'
+          ? 'roteiro'
+          : PAGES.includes(routePage)
+            ? routePage
+            : 'pokedex';
   const captureRoute = routePage === 'map' && route !== 'map' ? route : '';
+  const routeQuery = new URLSearchParams(route.split('?')[1] ?? '');
   const [menuOpen, setMenuOpen] = useState(false),
     [search, setSearch] = useState(''),
     [type, setType] = useState('all'),
@@ -416,8 +432,6 @@ function App() {
         ['moves', 'Golpes', Swords, 68],
         ['items', 'Itens', Backpack, 52],
         ['breeding', 'PokeCriação', Egg, 113],
-        ['shiny', 'Caça Shiny', Heart, 196],
-        ['odds', 'Calculadora de odds', Dices, 196],
       ],
     ],
     [
@@ -442,8 +456,6 @@ function App() {
     moves: 'Golpes',
     items: 'Itens',
     breeding: 'PokeCriação',
-    shiny: 'Caça Shiny',
-    odds: 'Calculadora de odds',
     feebas: 'Pontos de Feebas',
     agua: 'Pesca e nadadores',
     quiz: 'Quem é esse Pokémon?',
@@ -659,6 +671,7 @@ function App() {
             </div>
           </div>
           <div className="topbar-right">
+            <GlobalSearch onNavigate={navigate} onPokemon={setSelected} />
             {offline ? (
               <span className="edition-label offline-label" role="status">
                 <WifiOff size={13} /> Modo offline
@@ -775,12 +788,33 @@ function App() {
             />
           )}
           <Suspense fallback={<PageLoading />}>
-            {page === 'moves' && <MovesPage onPokemon={setSelected} />}
-            {page === 'items' && <ItemsPage />}
+            {page === 'moves' && (
+              <MovesPage
+                key={route}
+                initialQuery={routeQuery.get('q') ?? ''}
+                onPokemon={setSelected}
+              />
+            )}
+            {page === 'items' && <ItemsPage key={route} initialQuery={routeQuery.get('q') ?? ''} />}
             {page === 'breeding' && (
               <BreedingSimulatorPage
                 key={route}
-                initialPokemon={Number(route.split('/')[2])}
+                initialPokemon={
+                  route.startsWith('breeding/pokemon/') ? Number(route.split('/')[2]) : null
+                }
+                initialTab={
+                  routePage === 'ovos' || route.startsWith('breeding/ovos')
+                    ? 'planner'
+                    : 'simulator'
+                }
+                eggTarget={
+                  routePage === 'ovos'
+                    ? Number(route.split('/')[1]) || null
+                    : route.startsWith('breeding/ovos/')
+                      ? Number(route.split('/')[2]) || null
+                      : null
+                }
+                navigate={navigate}
                 onPokemon={setSelected}
                 onRecordHatch={(id) => {
                   recordHatch(id);
@@ -797,6 +831,37 @@ function App() {
                 onPokemon={openLocations}
                 onToggleCaught={toggleCaught}
                 onPokedex={() => navigate('pokedex')}
+                initialTab={
+                  routePage === 'shiny' || route === 'roteiro/shiny'
+                    ? 'shiny'
+                    : routePage === 'odds' || route.startsWith('roteiro/odds')
+                      ? 'odds'
+                      : 'roteiro'
+                }
+                onTabChange={(next) => navigate(next === 'roteiro' ? 'roteiro' : 'roteiro/' + next)}
+                shinyContent={
+                  <ShinyHuntsPage
+                    embedded
+                    saveResumo={saveResumo}
+                    navigate={navigate}
+                    onPokemon={setSelected}
+                  />
+                }
+                oddsContent={
+                  <OddsPage
+                    key={route}
+                    embedded
+                    initialTab={
+                      route.endsWith('/pesca')
+                        ? 'pesca'
+                        : route.endsWith('/captura')
+                          ? 'captura'
+                          : route.endsWith('/alfa')
+                            ? 'alfa'
+                            : 'shiny'
+                    }
+                  />
+                }
               />
             )}
             {navPage === 'map' && (
@@ -811,17 +876,6 @@ function App() {
                   setChapter(id);
                   navigate('guide');
                 }}
-              />
-            )}
-            {page === 'shiny' && (
-              <ShinyHuntsPage saveResumo={saveResumo} navigate={navigate} onPokemon={setSelected} />
-            )}
-            {page === 'odds' && (
-              <OddsPage
-                key={route}
-                initialTab={
-                  route === 'odds/pesca' ? 'pesca' : route === 'odds/captura' ? 'captura' : 'shiny'
-                }
               />
             )}
             {page === 'feebas' && <FeebasPage />}
@@ -845,6 +899,9 @@ function App() {
             )}
             {page === 'leaders' && (
               <LeadersPage
+                key={route}
+                initialTab={routeQuery.get('tab') ?? 'gyms'}
+                initialQuery={routeQuery.get('q') ?? ''}
                 playerId={team[0]}
                 onPokemon={setSelected}
                 onGuideChapter={(id) => {
@@ -855,6 +912,7 @@ function App() {
             )}
             {page === 'team' && (
               <TeamBuilderPage
+                route={route}
                 team={team}
                 setTeam={setTeam}
                 caught={caught}
@@ -972,6 +1030,11 @@ function App() {
             setDetailInitialTab('about');
             navigate('breeding/pokemon/' + selected);
           }}
+          onOpenEggPlanner={() => {
+            setSelected(null);
+            setDetailInitialTab('about');
+            navigate('breeding/ovos/' + selected);
+          }}
           onMapLink={(event) => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
@@ -1049,6 +1112,7 @@ function App() {
         />
       )}
       {about && <AboutModal onClose={() => setAbout(false)} />}
+      <PwaPrompts />
       {toast && (
         <div className="toast" role="status">
           <CheckCircle2 size={19} />
@@ -1066,11 +1130,12 @@ createRoot(document.getElementById('root')).render(<App />);
 // Service worker (apenas no build de produção): app instalável e offline.
 //
 // `registerType: 'autoUpdate'` + skipWaiting/clientsClaim no vite.config.js
-// fazem o SW novo assumir na hora; o `virtual:pwa-register` então recarrega a
-// página uma única vez (evento `activated` com `isUpdate`). Sem isso o SW
-// novo ficava em "waiting" e o navegador seguia servindo o index.html e os
-// chunks antigos do precache — o site publicado parecia "não carregar" as
-// mudanças.
+// fazem o SW novo assumir na hora — sem isso ele ficava em "waiting" e o
+// navegador seguia servindo o index.html e os chunks antigos do precache, e
+// o site publicado parecia "não carregar" as mudanças. Em vez de recarregar
+// a página no meio da leitura, o `onNeedReload` avisa com um cartão discreto
+// ("Nova versão disponível · Recarregar"); quem deixar para depois já abre
+// na versão nova na próxima visita, porque o SW novo já está no controle.
 //
 // Além do check automático do navegador (a cada navegação), verificamos se há
 // versão nova de hora em hora, para quem deixa a aba aberta não ficar preso.
@@ -1080,9 +1145,27 @@ if (
   import.meta.env.BASE_URL === '/PokeAtlas/' &&
   'serviceWorker' in navigator
 ) {
+  // Se uma página sob demanda tentar carregar um chunk da versão anterior
+  // (apagado do cache na atualização), recarrega uma vez para a versão nova
+  // em vez de mostrar erro.
+  window.addEventListener('vite:preloadError', () => {
+    try {
+      if (sessionStorage.getItem('pokeatlas-preload-reload')) return;
+      sessionStorage.setItem('pokeatlas-preload-reload', '1');
+    } catch {
+      // Sem sessionStorage, recarrega mesmo assim: é melhor que a tela quebrada.
+    }
+    window.location.reload();
+  });
   import('virtual:pwa-register').then(({ registerSW }) =>
     registerSW({
       immediate: true,
+      onNeedReload() {
+        window.dispatchEvent(new Event(PWA_UPDATE_EVENT));
+      },
+      onOfflineReady() {
+        window.dispatchEvent(new Event(PWA_OFFLINE_READY_EVENT));
+      },
       onRegisteredSW(_swUrl, registration) {
         if (!registration) return;
         setInterval(() => registration.update().catch(() => {}), 60 * 60 * 1000);

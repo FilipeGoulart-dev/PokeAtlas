@@ -756,7 +756,133 @@
 .team-toolbar {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
   margin-top: 6px;
+}
+
+.team-share-banner {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border: 1px solid var(--accent-strong);
+  border-radius: 14px;
+  background: var(--panel);
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.team-share-banner > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent-strong);
+}
+
+.team-share-banner.team-share-error {
+  border-color: var(--bad);
+}
+
+.team-share-banner.team-share-error > svg {
+  color: var(--bad);
+}
+
+.team-share-banner > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.team-share-banner p {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.team-share-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 8px;
+}
+
+.team-share-members span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.team-share-members img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.team-share-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  flex: none;
+}
+
+.team-share-panel {
+  display: grid;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  padding: 14px;
+  margin-top: 10px;
+}
+
+.team-share-panel p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.team-share-link {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.team-share-link input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.team-share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .team-share-banner {
+    flex-wrap: wrap;
+  }
+
+  .team-share-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .team-share-buttons .secondary-button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
 }
 
 .team-layout {

@@ -6,18 +6,24 @@ test.beforeEach(async ({ page }) => {
 
 test('alternador EN traduz menu e ferramenta, persiste e mantém a rota', async ({ page }) => {
   await page.goto('/#odds');
-  await expect(page.getByRole('heading', { name: 'Calculadora de odds' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Roteiro de captura.' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Calculadora de odds' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
 
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await expect(page).toHaveURL(/#odds$/);
-  await expect(page.getByRole('heading', { name: 'Odds Calculator' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Capture Route.' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Odds Calculator' })).toBeVisible();
   await expect(page.getByText('English version in progress')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
   // Persiste após recarregar e a rota continua a mesma.
   await page.reload();
   await expect(page).toHaveURL(/#odds$/);
-  await expect(page.getByRole('heading', { name: 'Odds Calculator' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Capture Route.' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Odds Calculator' })).toBeVisible();
 
   // Menu em inglês.
   await page.getByRole('button', { name: 'Open menu' }).click();
@@ -27,7 +33,11 @@ test('alternador EN traduz menu e ferramenta, persiste e mantém a rota', async 
   // Voltar para PT restaura o português.
   await page.getByRole('button', { name: 'Close menu' }).first().click();
   await page.getByRole('button', { name: 'PT', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Calculadora de odds' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Roteiro de captura.' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Calculadora de odds' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
 });
 

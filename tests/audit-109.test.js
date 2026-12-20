@@ -88,6 +88,10 @@ test('nadadores sincronizados com a 1.0.9 e treinadores regionais catalogados', 
   const regionals = rosters.enemies.filter((e) => e.faction === 'regional_trainer');
   assert.ok(regionals.length >= 34);
   assert.ok(regionals.every((e) => e.area && (e.party?.length > 0 || e.scaling?.length > 0)));
+  // Área "ba": spawns ba_* ficam na zona OLD WOODS do world.json.
+  const bosque = regionals.filter((e) => e.id.startsWith('pue_ba_'));
+  assert.deepEqual(bosque.map((e) => e.name).sort(), ['Ivo', 'Lis', 'Tobias']);
+  assert.ok(bosque.every((e) => e.area === 'Bosque Antigo (Old Woods)'));
 });
 
 test('conquistas não pedem Mew/Mewtwo e aves são pelo ovo', () => {

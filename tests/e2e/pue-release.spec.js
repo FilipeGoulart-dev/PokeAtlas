@@ -48,7 +48,7 @@ test('PUE 1.0.3 shows scripted locations on the map, Pokédex and Guide', async 
   await page.goto('/#guide');
   await page.getByRole('button', { name: /O Fantasma da Pousada/ }).click();
   await expect(page.locator('.chapter-content')).toContainText('Roda dos Cogumelos');
-  await expect(page.getByRole('img', { name: 'Retrato ilustrativo de Otto' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Retrato próprio do PokéAtlas de Otto' })).toBeVisible();
   await page.getByRole('button', { name: /A Grota do Rochedo/ }).click();
   await expect(page.locator('.step-list')).toContainText('Tuca e Biel');
   await page.goto('/#leaders');
@@ -56,7 +56,7 @@ test('PUE 1.0.3 shows scripted locations on the map, Pokédex and Guide', async 
   await page.getByPlaceholder('Buscar treinador, local, Pokémon ou golpe').fill('Vado');
   await expect(page.getByRole('heading', { name: 'Vado, Tuca e Biel' })).toBeVisible();
   const participants = page.getByRole('list', { name: 'Participantes do confronto' });
-  await expect(participants.getByRole('img', { name: 'Retrato ilustrativo de Tuca' })).toBeVisible();
+  await expect(participants.getByRole('img', { name: 'Retrato próprio do PokéAtlas de Tuca' })).toBeVisible();
 });
 
 test('PUE 1.0 scales Route 26 adversaries with the player team', async ({ page }) => {
@@ -121,7 +121,7 @@ test('PUE 1.0 leaves Misty’s card usable when her portrait fails to load', asy
   await expect(page.locator('.step-list')).toContainText('Misty');
 });
 
-test('PUE 1.0 shows the League portraits and labels illustrative portraits', async ({ page }) => {
+test('PUE 1.0 shows the League portraits and labels own PokéAtlas art', async ({ page }) => {
   await page.goto('/#leaders');
   await page.getByRole('tab', { name: 'Liga Pokémon' }).click();
   for (const [name, file] of Object.entries({
@@ -139,11 +139,13 @@ test('PUE 1.0 shows the League portraits and labels illustrative portraits', asy
   }
   const elisa = page.locator('.trainer-card').filter({ has: page.getByRole('heading', { name: 'Elisa', exact: true }) });
   await expect(elisa).toBeVisible();
-  await expect(elisa.getByRole('img', { name: 'Retrato ilustrativo de Elisa' })).toHaveAttribute('src', /ace_2\.png$/);
-  await expect(elisa.getByText('Retrato ilustrativo', { exact: true })).toBeVisible();
+  const elisaPortrait = elisa.getByRole('img', { name: 'Retrato próprio do PokéAtlas de Elisa' });
+  await expect(elisaPortrait).toHaveAttribute('src', /^data:image\/webp;base64,/);
+  await expect.poll(() => elisaPortrait.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(elisa.getByText('Arte própria do PokéAtlas', { exact: true })).toBeVisible();
 });
 
-test('PUE 1.0 shows Kai’s final portrait and illustrative portraits for the Galactic opponents', async ({ page }) => {
+test('PUE 1.0 shows Kai’s final portrait and own PokéAtlas portraits for the Galactic opponents', async ({ page }) => {
   await page.route('**/pue_v1_proton_10_luta.png', (route) => route.abort());
   await page.goto('/#leaders');
   await page.getByRole('tab', { name: 'Rival', exact: true }).click();
@@ -166,7 +168,7 @@ test('PUE 1.0 shows Kai’s final portrait and illustrative portraits for the Ga
   await expect(page.getByRole('heading', { name: 'Recruta Galáctica', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Saturn', exact: true })).toBeVisible();
   for (const name of ['Recruta Galáctica', 'Recruta Galáctico', 'Saturn']) {
-    await expect(page.getByRole('img', { name: 'Retrato ilustrativo de ' + name, exact: true })).toBeVisible();
+    await expect(page.getByRole('img', { name: 'Retrato próprio do PokéAtlas de ' + name, exact: true })).toBeVisible();
   }
 });
 
@@ -184,7 +186,7 @@ test('PUE 1.0 illustrates the League rounds and exams in the journey guide', asy
   await dora.scrollIntoViewIfNeeded();
   await expect.poll(() => dora.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
   await expect(bracket).toContainText('Celso');
-  await expect(bracket.getByRole('img', { name: 'Retrato ilustrativo de Celso' })).toHaveAttribute('src', /ace_5\.png$/);
+  await expect(bracket.getByRole('img', { name: 'Retrato próprio do PokéAtlas de Celso' })).toHaveAttribute('src', /^data:image\/webp;base64,/);
 
   await page.getByRole('button', { name: /As quatro assinaturas e Lance/ }).click();
   for (const name of ['Lorelei', 'Bruno', 'Agatha', 'Will', 'Lance']) {
@@ -379,13 +381,13 @@ test('uses Oak’s portrait and labels the illustrations of Daisy, Bill and Fuji
   await expect.poll(() => oak.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
   await expect(cover.getByRole('img', { name: 'Pikachu', exact: true })).toBeVisible();
   await expect(chapter.locator('.step-list')).toContainText('Daisy');
-  await expect(chapter.getByRole('img', { name: 'Retrato ilustrativo de Daisy' })).toBeVisible();
+  await expect(chapter.getByRole('img', { name: 'Retrato próprio do PokéAtlas de Daisy' })).toBeVisible();
   for (const [title, name] of [['O Gyarados do cabo', 'Bill'], ['A Torre Pokémon e o catálogo', 'Sr. Fuji']]) {
     await page.getByRole('button', { name: new RegExp(title) }).click();
-    const illustration = chapter.getByRole('img', { name: 'Retrato ilustrativo de ' + name });
+    const illustration = chapter.getByRole('img', { name: 'Retrato próprio do PokéAtlas de ' + name });
     await expect(illustration).toBeVisible();
     await expect.poll(() => illustration.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
-    await expect(chapter.getByText('Retrato ilustrativo', { exact: true })).toBeVisible();
+    await expect(chapter.getByText('Arte própria do PokéAtlas', { exact: true })).toBeVisible();
   }
 });
 
