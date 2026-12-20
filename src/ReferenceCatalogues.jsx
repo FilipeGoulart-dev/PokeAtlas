@@ -520,7 +520,7 @@ function ItemCard({ item, gameSource = false }) {
           <ul>{pueShops[item.id].map((place) => <li key={place}>Compra: {shopLabel(place)}</li>)}</ul>
         )}
         {gameSource && item.category === 'tm' && !item.guideObtain?.length && !pueShops[item.id]?.length && (
-          <p>Onde encontrar: a informar — localização ainda não confirmada nos arquivos do jogo.</p>
+          <p>Onde encontrar: a informar — sem fonte conhecida nos arquivos do PUE {release.movesItemsVersion} (lojas, ginásios, NPCs, pickups, pedidos e eventos conferidos).</p>
         )}
       </section>
     </article>

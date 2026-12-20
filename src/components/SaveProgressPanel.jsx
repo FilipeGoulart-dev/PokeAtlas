@@ -189,7 +189,9 @@ export function WhatsMissing({ saveResumo = null, navigate }) {
           </h3>
           <p className="save-progress-note">
             Total derivado da regra de elegibilidade das zonas do jogo (PUE{' '}
-            {PROGRESS._meta.versao_jogo}); pode mudar entre versões.
+            {PROGRESS._meta.versao_jogo}): 37 das 43 zonas do world.json — fora da
+            lista ficam Indigo Plateau, Pallet Woods, Safari Zone, Viridian Forest,
+            Old Woods e Safari Vale. Pode mudar entre versões.
           </p>
           <p>
             <strong>Descobertos:</strong>
@@ -226,7 +228,8 @@ export function WhatsMissing({ saveResumo = null, navigate }) {
           </h3>
           <p className="save-progress-note">
             Total derivado da soma das clareiras secretas dos mapas de zona (PUE{' '}
-            {PROGRESS._meta.versao_jogo}).
+            {PROGRESS._meta.versao_jogo}); sem campo de segredos derivável nos dados
+            da 1.0.9, segue rotulado pela base antiga.
           </p>
           <p>
             <strong>Descobertos:</strong>
