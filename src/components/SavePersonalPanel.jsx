@@ -27,6 +27,7 @@ import {
 } from '../pueJourneyTools.js';
 import { canvasSpriteCandidates } from '../pokemonSprites.js';
 import { BADGE_ART } from './badgeArt.js';
+import { BADGE_GEM_ART } from '../data/badgeGemArt.js';
 import { PUE_LOGO_PATH } from '../pueLogoMark.js';
 import {
   currentTalentRanks,
@@ -733,7 +734,7 @@ export function DaycareTalents({ saveResumo = null, navigate }) {
 function loadImage(src) {
   return new Promise((resolve) => {
     const image = new Image();
-    if (!src.startsWith(window.location.origin) && !src.startsWith('/'))
+    if (!src.startsWith('data:') && !src.startsWith(window.location.origin) && !src.startsWith('/'))
       image.crossOrigin = 'anonymous';
     const timer = setTimeout(() => resolve(null), 2500);
     image.onload = () => {
@@ -758,8 +759,50 @@ async function loadCardSprite(mon) {
   return null;
 }
 
-// Desenha uma insígnia (badgeArt.js) no canvas: conquistada colorida em
-// esmalte, faltante só o contorno branco — igual ao selo da página.
+// Desenha a pedra preciosa da insígnia conquistada no cartão exportável:
+// arte semi-realista (badgeGemArt.js) com um brilho fixo bonito varrendo as
+// facetas (o cartão é estático, sem animação) e uma cintilação pontual.
+// A faixa de luz é recortada pela silhueta num canvas temporário
+// (source-atop), igual à máscara do selo da página.
+function drawBadgeGem(context, image, x, y, size) {
+  const scale = 3;
+  const off = document.createElement('canvas');
+  off.width = size * scale;
+  off.height = size * scale;
+  const offContext = off.getContext('2d');
+  offContext.drawImage(image, 0, 0, off.width, off.height);
+  offContext.globalCompositeOperation = 'source-atop';
+  const band = offContext.createLinearGradient(0, 0, off.width, off.height * 0.55);
+  band.addColorStop(0.3, 'rgba(255,255,255,0)');
+  band.addColorStop(0.44, 'rgba(255,252,235,0.28)');
+  band.addColorStop(0.52, 'rgba(255,252,240,0.55)');
+  band.addColorStop(0.6, 'rgba(255,255,255,0.12)');
+  band.addColorStop(0.72, 'rgba(255,255,255,0)');
+  offContext.fillStyle = band;
+  offContext.fillRect(0, 0, off.width, off.height);
+  // Cintilação fixa de 4 pontas sobre uma faceta.
+  const sx = off.width * 0.38;
+  const sy = off.height * 0.3;
+  const r = off.width * 0.13;
+  offContext.fillStyle = 'rgba(255,255,245,0.9)';
+  offContext.beginPath();
+  offContext.moveTo(sx, sy - r);
+  offContext.quadraticCurveTo(sx, sy, sx + r, sy);
+  offContext.quadraticCurveTo(sx, sy, sx, sy + r);
+  offContext.quadraticCurveTo(sx, sy, sx - r, sy);
+  offContext.quadraticCurveTo(sx, sy, sx, sy - r);
+  offContext.fill();
+  context.save();
+  context.shadowColor = 'rgba(0,0,0,0.35)';
+  context.shadowBlur = 5;
+  context.shadowOffsetY = 3;
+  context.drawImage(off, x, y, size, size);
+  context.restore();
+}
+
+// Desenha uma insígnia vetorial (badgeArt.js) no canvas: faltante só o
+// contorno branco, sem cor e sem brilho — igual ao selo da página. O ramo
+// colorido fica só como reserva se a arte da pedra não carregar.
 function drawBadgeArt(context, id, x, y, size, won) {
   const parts = BADGE_ART[id] ?? BADGE_ART.boulder;
   context.save();
@@ -962,11 +1005,20 @@ async function drawTrainerCard(canvas, card, { withSprites = true } = {}) {
     236,
     width - 72,
   );
-  // Insígnias na ordem do PUE, com a arte nova: colorida = conquistada,
-  // contorno branco = falta.
+  // Insígnias na ordem do PUE: conquistada é a pedra preciosa com brilho
+  // fixo, faltante só o contorno branco — igual ao selo da página.
+  const gemImages = await Promise.all(
+    card.insignias.map((badge) =>
+      badge.conquistada ? loadImage(BADGE_GEM_ART[badge.id] ?? BADGE_GEM_ART.boulder) : null,
+    ),
+  );
   card.insignias.forEach((badge, index) => {
     const x = 34 + index * 56;
-    drawBadgeArt(context, badge.id, x, 250, 48, badge.conquistada);
+    if (badge.conquistada && gemImages[index]) {
+      drawBadgeGem(context, gemImages[index], x, 250, 48);
+    } else {
+      drawBadgeArt(context, badge.id, x, 250, 48, badge.conquistada);
+    }
     context.fillStyle = '#3d4659';
     context.font = '13px system-ui, sans-serif';
     context.textAlign = 'center';

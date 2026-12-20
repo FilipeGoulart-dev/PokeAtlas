@@ -1,6 +1,9 @@
 /* Insígnia de ginásio reutilizável (Meu Treinador e Diário da jornada).
-   Arte SVG estilo esmalte 3D (badgeArt.js): conquistada colorida, com a cor
-   dela e um brilho suave; faltante só o desenho em contorno branco. */
+   Conquistada: pedra preciosa semi-realista (badgeGemArt.js), parada, com
+   brilho de luz varrendo as facetas e cintilações pontuais — a amostra v2
+   aprovada pelo Filipe em 20 dez 2026. Sem aura, sem raios, sem flutuação:
+   só a faixa de luz se move, mascarada pela silhueta da própria pedra.
+   Faltante: só o desenho vetorial em contorno branco, sem cor e sem brilho. */
 
 .trainer-badges {
   list-style: none;
@@ -17,6 +20,8 @@
   width: 46px;
   height: 46px;
   flex: none;
+  /* Tempos desencontrados entre insígnias (atraso negativo por id, abaixo). */
+  --badge-shine-delay: 0s;
 }
 
 .trainer-badge svg {
@@ -26,25 +31,139 @@
   overflow: visible;
 }
 
-/* Conquistada: cor cheia, relevo de esmalte e halo discreto da cor dela. */
-.trainer-badge.won svg {
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35)) drop-shadow(0 0 7px rgb(255 210 63 / 0.25));
+.badge-cascade {
+  --badge-shine-delay: -1.15s;
 }
-.trainer-badge.won.badge-cascade svg {
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35)) drop-shadow(0 0 7px rgb(63 183 236 / 0.45));
+.badge-thunder {
+  --badge-shine-delay: -2.3s;
 }
-.trainer-badge.won.badge-soul svg {
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35)) drop-shadow(0 0 7px rgb(236 95 168 / 0.45));
+.badge-rainbow {
+  --badge-shine-delay: -0.6s;
 }
-.trainer-badge.won.badge-volcano svg {
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35)) drop-shadow(0 0 7px rgb(242 98 31 / 0.5));
+.badge-soul {
+  --badge-shine-delay: -3.4s;
 }
-.trainer-badge.won.badge-earth svg {
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35)) drop-shadow(0 0 7px rgb(76 175 80 / 0.45));
+.badge-volcano {
+  --badge-shine-delay: -1.8s;
+}
+.badge-marsh {
+  --badge-shine-delay: -2.9s;
+}
+.badge-earth {
+  --badge-shine-delay: -0.35s;
+}
+
+/* Conquistada: a pedra em si, com sombra suave de contato (nada de halo). */
+.badge-gem {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.badge-gem img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Varredura diagonal de luz: faixa larga suave + fio mais forte logo atrás,
+   recortada pela silhueta da pedra (máscara = a própria arte). O ciclo tem
+   pausa elegante: a luz atravessa e a pedra descansa até a próxima passada. */
+.badge-gem-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 44%, rgb(255 252 240 / 0.55) 50%, transparent 56%),
+    linear-gradient(
+      115deg,
+      transparent 38%,
+      rgb(255 255 255 / 0.16) 46%,
+      rgb(255 252 235 / 0.5) 50%,
+      rgb(255 255 255 / 0.16) 54%,
+      transparent 62%
+    );
+  background-size:
+    260% 100%,
+    260% 100%;
+  background-position:
+    115% 0,
+    115% 0;
+  -webkit-mask-image: var(--badge-gem-art);
+  mask-image: var(--badge-gem-art);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  mix-blend-mode: screen;
+  animation: badge-gem-sweep 5.2s ease-in-out infinite;
+  animation-delay: var(--badge-shine-delay);
+}
+
+@keyframes badge-gem-sweep {
+  0% {
+    background-position:
+      115% 0,
+      115% 0;
+  }
+  42%,
+  100% {
+    background-position:
+      -15% 0,
+      -15% 0;
+  }
+}
+
+/* Cintilações pontuais nas facetas: estrelinha de 4 pontas que acende e
+   apaga, em dois pontos desencontrados da varredura e entre insígnias. */
+.badge-gem-spark {
+  position: absolute;
+  width: 34%;
+  height: 34%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(255 255 245 / 0.95) 0 8%, transparent 42%);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  opacity: 0;
+  transform: scale(0.35);
+  animation: badge-gem-sparkle 2.6s ease-in-out infinite;
+}
+
+.badge-gem-spark-a {
+  left: 24%;
+  top: 12%;
+  animation-delay: calc(var(--badge-shine-delay) + 0.9s);
+}
+
+.badge-gem-spark-b {
+  left: 46%;
+  top: 44%;
+  width: 26%;
+  height: 26%;
+  animation-delay: calc(var(--badge-shine-delay) + 1.9s);
+}
+
+@keyframes badge-gem-sparkle {
+  0%,
+  72%,
+  100% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  84% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
 }
 
 /* Faltante: só o desenho, em contorno branco (sombra leve para o traço
-   branco continuar legível também no tema claro). */
+   branco continuar legível também no tema claro). Sem brilho nenhum. */
 .trainer-badge:not(.won) svg {
   filter: drop-shadow(0 0 1px rgb(30 36 48 / 0.85)) drop-shadow(0 1.5px 1.5px rgb(30 36 48 / 0.45));
 }
@@ -57,4 +176,20 @@
   fill: none;
   stroke: rgb(255 255 255 / 0.65);
   stroke-width: 2;
+}
+
+/* Movimento reduzido: pedra parada com um brilho fixo bonito sobre as
+   facetas, sem varredura e sem cintilação. */
+@media (prefers-reduced-motion: reduce) {
+  .badge-gem-shine {
+    animation: none;
+    background-position:
+      68% 0,
+      68% 0;
+    opacity: 0.75;
+  }
+  .badge-gem-spark {
+    animation: none;
+    opacity: 0;
+  }
 }
