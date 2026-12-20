@@ -586,22 +586,24 @@ function CaptureTab() {
   );
 }
 
-export default function OddsPage({ initialTab = 'shiny' } = {}) {
+export default function OddsPage({ initialTab = 'shiny', embedded = false } = {}) {
   const [tab, setTab] = useState(
     ['shiny', 'pesca', 'captura'].includes(initialTab) ? initialTab : 'shiny',
   );
   return (
     <section className="odds-page">
-      <div className="page-title">
-        <div>
-          <div className="eyebrow">FERRAMENTAS · PUE {PUE_VERSION}</div>
-          <h1>Calculadora de odds</h1>
-          <p>
-            As chances reais do Project Ultimate Evolved {PUE_VERSION} — shiny, pesca e captura —
-            com as fórmulas conferidas nos arquivos do jogo, sem chute.
-          </p>
+      {!embedded && (
+        <div className="page-title">
+          <div>
+            <div className="eyebrow">FERRAMENTAS · PUE {PUE_VERSION}</div>
+            <h1>Calculadora de odds</h1>
+            <p>
+              As chances reais do Project Ultimate Evolved {PUE_VERSION} — shiny, pesca e captura —
+              com as fórmulas conferidas nos arquivos do jogo, sem chute.
+            </p>
+          </div>
         </div>
-      </div>
+      )}
       <SectionTabs
         label="Calculadora de odds"
         value={tab}

@@ -496,7 +496,7 @@ export function DaycareTalents({ saveResumo = null, navigate }) {
                   <button
                     type="button"
                     className="secondary-button"
-                    onClick={() => navigate('ovos')}
+                    onClick={() => navigate('breeding/ovos')}
                   >
                     Planejar ovos e Habilidade Oculta
                   </button>
@@ -575,7 +575,11 @@ export function DaycareTalents({ saveResumo = null, navigate }) {
               >
                 Simular herança no PokeCriação
               </button>
-              <button type="button" className="secondary-button" onClick={() => navigate('ovos')}>
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={() => navigate('breeding/ovos')}
+              >
                 Planejar ovos e Habilidade Oculta
               </button>
             </>

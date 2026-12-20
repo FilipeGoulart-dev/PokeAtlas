@@ -6,7 +6,11 @@ test.beforeEach(async ({ page }) => {
 
 test('planejador mostra Pichu e 60% de oculta com mãe Pikachu + Ditto', async ({ page }) => {
   await page.goto('/#ovos');
-  await expect(page.getByRole('heading', { name: 'Planejador de ovos.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'PokeCriação.' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Planejador de ovos' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
   await expect(page.getByLabel('Mãe', { exact: true })).toHaveValue('25');
   await expect(page.getByLabel('Pai', { exact: true })).toHaveValue('132');
   await expect(page.locator('.egg-result')).toContainText('Casal compatível');

@@ -618,7 +618,7 @@ function ReversePlanner({ initialTarget, onUsePair }) {
   );
 }
 
-export default function EggPlannerPage({ navigate, onPokemon, initialTarget }) {
+export default function EggPlannerPage({ navigate, onPokemon, initialTarget, embedded = false }) {
   const [tab, setTab] = useState(initialTarget ? 'reverse' : 'pair');
   const [preset, setPreset] = useState(null);
   const [pairKey, setPairKey] = useState(0);
@@ -628,19 +628,21 @@ export default function EggPlannerPage({ navigate, onPokemon, initialTarget }) {
   ];
   return (
     <section className="egg-page">
-      <div className="page-title">
-        <div>
-          <div className="eyebrow">CRECHE E HABILIDADE OCULTA</div>
-          <h1>Planejador de ovos.</h1>
-          <p>
-            Monte o casal, veja o filhote e entenda a chance de Habilidade Oculta com as regras
-            reais do jogo.
-          </p>
+      {!embedded && (
+        <div className="page-title">
+          <div>
+            <div className="eyebrow">CRECHE E HABILIDADE OCULTA</div>
+            <h1>Planejador de ovos.</h1>
+            <p>
+              Monte o casal, veja o filhote e entenda a chance de Habilidade Oculta com as regras
+              reais do jogo.
+            </p>
+          </div>
+          <span className="reference-chip">
+            <Egg size={14} /> Regras PUE {EGG_PLANNER_VERSION}
+          </span>
         </div>
-        <span className="reference-chip">
-          <Egg size={14} /> Regras PUE {EGG_PLANNER_VERSION}
-        </span>
-      </div>
+      )}
       <SectionTabs label="Funções do planejador de ovos" tabs={tabs} value={tab} onChange={setTab}>
         {tab === 'pair' ? (
           <PairPlanner

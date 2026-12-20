@@ -6,7 +6,11 @@ test.beforeEach(async ({ page }) => {
 
 test('aba shiny calcula a chance acumulada e os marcos 50/90/99', async ({ page }) => {
   await page.goto('/#odds');
-  await expect(page.getByRole('heading', { name: 'Calculadora de odds' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Roteiro de captura.' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Calculadora de odds' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
   await page.getByLabel('Encontros (tentativas)').fill('4096');
   await expect(page.locator('.odds-results')).toContainText('63,2%');
   await expect(page.locator('.odds-table')).toContainText('2.839');

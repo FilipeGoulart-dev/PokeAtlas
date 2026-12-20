@@ -216,7 +216,7 @@ export function ExplorationTopics({ mealsPerDay }) {
           inicial; com 3 ou mais, o estoque melhora.
         </p>
         <p>
-          <a href="#map">Consultar o mapa</a> · <a href="#shiny">Abrir Caça Shiny</a>
+          <a href="#map">Consultar o mapa</a> · <a href="#roteiro/shiny">Abrir Caça Shiny</a>
         </p>
       </JourneySection>
       <JourneySection

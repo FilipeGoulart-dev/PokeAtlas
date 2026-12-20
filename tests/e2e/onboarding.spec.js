@@ -197,7 +197,7 @@ test('permite pular introdução, abrir seção direta na explicação e rever v
   await page.getByRole('button', { name: 'Continuar' }).click();
   await page.getByRole('button', { name: /Testar a PokeCriação/ }).click();
   await expect(page).toHaveURL(/#breeding$/);
-  await expect(page.getByRole('heading', { name: 'Simulador de PokeCriação.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'PokeCriação.' })).toBeVisible();
 });
 
 test('boas-vindas e explicação mantêm contraste WCAG >= 4.5 (claro/escuro) e zero overflow em 390x844', async ({

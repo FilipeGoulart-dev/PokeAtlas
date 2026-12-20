@@ -59,11 +59,11 @@ test('PokeCriação usa um Pokémon e calcula a herança da Creche', async ({ pa
     .getByRole('button', { name: 'PokeCriação', exact: true })
     .click();
   await expect(page).toHaveURL(/#breeding$/);
-  await expect(page.getByRole('heading', { name: 'Simulador de PokeCriação.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'PokeCriação.' })).toBeVisible();
   const parent = page.getByRole('combobox', { name: 'Pokémon depositado', exact: true });
   await expect(parent).toHaveCount(1);
   const tabs = page.getByRole('tablist', { name: 'Funções do PokeCriação' });
-  await expect(tabs.getByRole('tab')).toHaveCount(3);
+  await expect(tabs.getByRole('tab')).toHaveCount(4);
   await expect
     .poll(() =>
       tabs
@@ -89,6 +89,8 @@ test('PokeCriação usa um Pokémon e calcula a herança da Creche', async ({ pa
   await page.locator('.daycare-stat').first().getByText('Distribuição dos IVs').click();
   await expect(page.getByRole('meter', { name: 'Chance de IV 31' })).toBeVisible();
   await inheritance.press('ArrowRight');
+  await expect(tabs.getByRole('tab', { name: 'Planejador de ovos' })).toBeFocused();
+  await tabs.getByRole('tab', { name: 'Planejador de ovos' }).press('ArrowRight');
   await expect(
     page.getByRole('heading', { name: 'Como funciona a Creche no PUE 1.0.2' }),
   ).toBeVisible();
@@ -146,7 +148,7 @@ test('PokeCriação mantém contraste WCAG >= 4.5 no tema claro/escuro e layout 
     .locator('.sidebar nav')
     .getByRole('button', { name: 'PokeCriação', exact: true })
     .click();
-  await expect(page.getByRole('heading', { name: 'Simulador de PokeCriação.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'PokeCriação.' })).toBeVisible();
 
   for (const name of ['Simulador', 'Herança de IVs', 'Guia da Creche']) {
     await tabs.getByRole('tab', { name, exact: true }).click();

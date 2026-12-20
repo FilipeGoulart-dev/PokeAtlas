@@ -27,7 +27,6 @@ import {
   WifiOff,
   Target,
   Fish,
-  Dices,
 } from 'lucide-react';
 import { pokemon, pokemonById, sanitizePokemonIds } from './pokedex.js';
 import { chapters } from './data/guide';
@@ -104,7 +103,6 @@ const QuizPage = lazy(() => import('./pages/QuizPage.jsx'));
 const TrainerPage = lazy(() => import('./pages/TrainerPage.jsx'));
 const WaterPage = lazy(() => import('./pages/WaterPage.jsx'));
 const OddsPage = lazy(() => import('./pages/OddsPage.jsx'));
-const EggPlannerPage = lazy(() => import('./pages/EggPlannerPage.jsx'));
 
 const PAGES = [
   'pokedex',
@@ -145,7 +143,16 @@ function App() {
   const [route, setRoute] = useState(() => window.location.hash.slice(1));
   const [captureNavigation, setCaptureNavigation] = useState(0);
   const routePage = route.split(/[/?]/)[0];
-  const page = routePage === 'map-pba' ? 'map' : PAGES.includes(routePage) ? routePage : 'pokedex';
+  const page =
+    routePage === 'map-pba'
+      ? 'map'
+      : routePage === 'ovos'
+        ? 'breeding'
+        : routePage === 'shiny' || routePage === 'odds'
+          ? 'roteiro'
+          : PAGES.includes(routePage)
+            ? routePage
+            : 'pokedex';
   const captureRoute = routePage === 'map' && route !== 'map' ? route : '';
   const [menuOpen, setMenuOpen] = useState(false),
     [search, setSearch] = useState(''),
@@ -391,9 +398,6 @@ function App() {
         ['moves', 'Golpes', Swords, 68],
         ['items', 'Itens', Backpack, 52],
         ['breeding', 'PokeCriação', Egg, 113],
-        ['ovos', 'Planejador de ovos', Egg, 172],
-        ['shiny', 'Caça Shiny', Heart, 196],
-        ['odds', 'Calculadora de odds', Dices, 196],
       ],
     ],
     [
@@ -418,9 +422,6 @@ function App() {
     moves: 'Golpes',
     items: 'Itens',
     breeding: 'PokeCriação',
-    ovos: 'Planejador de ovos',
-    shiny: 'Caça Shiny',
-    odds: 'Calculadora de odds',
     feebas: 'Pontos de Feebas',
     agua: 'Pesca e nadadores',
     quiz: 'Quem é esse Pokémon?',
@@ -715,7 +716,22 @@ function App() {
             {page === 'breeding' && (
               <BreedingSimulatorPage
                 key={route}
-                initialPokemon={Number(route.split('/')[2])}
+                initialPokemon={
+                  route.startsWith('breeding/pokemon/') ? Number(route.split('/')[2]) : null
+                }
+                initialTab={
+                  routePage === 'ovos' || route.startsWith('breeding/ovos')
+                    ? 'planner'
+                    : 'simulator'
+                }
+                eggTarget={
+                  routePage === 'ovos'
+                    ? Number(route.split('/')[1]) || null
+                    : route.startsWith('breeding/ovos/')
+                      ? Number(route.split('/')[2]) || null
+                      : null
+                }
+                navigate={navigate}
                 onPokemon={setSelected}
                 onRecordHatch={(id) => {
                   recordHatch(id);
@@ -732,6 +748,35 @@ function App() {
                 onPokemon={openLocations}
                 onToggleCaught={toggleCaught}
                 onPokedex={() => navigate('pokedex')}
+                initialTab={
+                  routePage === 'shiny' || route === 'roteiro/shiny'
+                    ? 'shiny'
+                    : routePage === 'odds' || route.startsWith('roteiro/odds')
+                      ? 'odds'
+                      : 'roteiro'
+                }
+                onTabChange={(next) => navigate(next === 'roteiro' ? 'roteiro' : 'roteiro/' + next)}
+                shinyContent={
+                  <ShinyHuntsPage
+                    embedded
+                    saveResumo={saveResumo}
+                    navigate={navigate}
+                    onPokemon={setSelected}
+                  />
+                }
+                oddsContent={
+                  <OddsPage
+                    key={route}
+                    embedded
+                    initialTab={
+                      route.endsWith('/pesca')
+                        ? 'pesca'
+                        : route.endsWith('/captura')
+                          ? 'captura'
+                          : 'shiny'
+                    }
+                  />
+                }
               />
             )}
             {navPage === 'map' && (
@@ -746,25 +791,6 @@ function App() {
                   setChapter(id);
                   navigate('guide');
                 }}
-              />
-            )}
-            {page === 'ovos' && (
-              <EggPlannerPage
-                key={route}
-                initialTarget={Number(route.split('/')[1]) || null}
-                navigate={navigate}
-                onPokemon={setSelected}
-              />
-            )}
-            {page === 'shiny' && (
-              <ShinyHuntsPage saveResumo={saveResumo} navigate={navigate} onPokemon={setSelected} />
-            )}
-            {page === 'odds' && (
-              <OddsPage
-                key={route}
-                initialTab={
-                  route === 'odds/pesca' ? 'pesca' : route === 'odds/captura' ? 'captura' : 'shiny'
-                }
               />
             )}
             {page === 'feebas' && <FeebasPage />}
@@ -918,7 +944,7 @@ function App() {
           onOpenEggPlanner={() => {
             setSelected(null);
             setDetailInitialTab('about');
-            navigate('ovos/' + selected);
+            navigate('breeding/ovos/' + selected);
           }}
           onMapLink={(event) => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

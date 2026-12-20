@@ -134,7 +134,7 @@ export const TRAINER_TOOLS = [
   },
   {
     id: 'eggs',
-    route: 'ovos',
+    route: 'breeding/ovos',
     emoji: '🥚',
     titulo: 'Planejador de ovos',
     descricao: 'Casal compatível, filhote e chance de Habilidade Oculta.',
@@ -168,7 +168,7 @@ export const TRAINER_TOOLS = [
   },
   {
     id: 'odds',
-    route: 'odds',
+    route: 'roteiro/odds',
     emoji: '🎲',
     titulo: 'Calculadora de odds',
     descricao: 'Chances reais de shiny, pesca e captura no PUE 1.0.9.',
