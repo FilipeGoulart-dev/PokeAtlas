@@ -863,16 +863,20 @@ function drawBadgeArt(context, id, x, y, size, won) {
   context.restore();
 }
 
-// Marcação prensada no metal: silhueta da logo do jogo + nome, gravados em
-// relevo (sombra escura deslocada para cima, luz embaixo) num cantinho.
+// Marcação prensada no metal: silhueta da logo ORIGINAL do jogo + nome,
+// gravados em relevo com a profundidade do metal semi-realista (luz embaixo,
+// sombra funda em cima e um meio-tom no meio) num cantinho. O desenho é o
+// mesmo de sempre — só o relevo ficou mais convincente.
 function drawPressedMark(context, width) {
   const size = 62;
   const x = width - 44 - size;
   const y = 36;
   const path = new Path2D(PUE_LOGO_PATH);
   for (const [dx, dy, color] of [
-    [0, 1.6, 'rgba(255,255,255,0.65)'],
-    [0, 0, 'rgba(38,45,60,0.58)'],
+    [0, 2.2, 'rgba(255,255,255,0.75)'],
+    [0, 1.1, 'rgba(120,130,150,0.55)'],
+    [0, 0, 'rgba(30,37,52,0.66)'],
+    [0, -0.9, 'rgba(20,26,40,0.35)'],
   ]) {
     context.save();
     context.translate(x + dx, y + dy);
@@ -910,9 +914,11 @@ function drawPressedMark(context, width) {
   } catch {
     // letterSpacing nem sempre existe; o texto sai sem espaçamento extra.
   }
-  context.fillStyle = 'rgba(255,255,255,0.65)';
-  context.fillText('POKÉMON ULTIMATE EVOLVED', width - 36, y + size + 20);
-  context.fillStyle = 'rgba(38,45,60,0.55)';
+  context.fillStyle = 'rgba(255,255,255,0.75)';
+  context.fillText('POKÉMON ULTIMATE EVOLVED', width - 36, y + size + 20.6);
+  context.fillStyle = 'rgba(120,130,150,0.5)';
+  context.fillText('POKÉMON ULTIMATE EVOLVED', width - 36, y + size + 19.4);
+  context.fillStyle = 'rgba(30,37,52,0.62)';
   context.fillText('POKÉMON ULTIMATE EVOLVED', width - 36, y + size + 18.4);
   try {
     context.letterSpacing = '0px';
@@ -926,23 +932,54 @@ async function drawTrainerCard(canvas, card, { withSprites = true } = {}) {
   const context = canvas.getContext('2d');
   const width = canvas.width;
   const height = canvas.height;
-  // Cartão de metal liso (titânio/alumínio polido, sem escovado): gradiente
-  // suave, faixa holográfica fina, parafusos e marcação prensada no canto.
+  // Cartão de metal semi-realista (titânio renderizado, no nível das
+  // insígnias-pedras): gradiente diagonal de luz, escovado fino horizontal,
+  // iridescência fria, bordas chanfradas, faixa holográfica, parafusos e a
+  // marcação prensada original no canto. Reflexo fixo bonito (exportável).
   const gradient = context.createLinearGradient(0, 0, width, height);
-  gradient.addColorStop(0, '#e6eaf0');
-  gradient.addColorStop(0.3, '#c3cad6');
-  gradient.addColorStop(0.52, '#dde2ea');
-  gradient.addColorStop(0.76, '#aeb6c4');
-  gradient.addColorStop(1, '#ccd2dd');
+  gradient.addColorStop(0, '#eef1f6');
+  gradient.addColorStop(0.26, '#c9d0db');
+  gradient.addColorStop(0.48, '#e6eaf0');
+  gradient.addColorStop(0.72, '#aeb6c4');
+  gradient.addColorStop(0.88, '#dde2ea');
+  gradient.addColorStop(1, '#9aa3b3');
   context.fillStyle = gradient;
   context.fillRect(0, 0, width, height);
-  // Reflexo diagonal largo e suave do metal polido.
+  // Iridescência fria nos cantos.
+  for (const [gx, gy, radius, color] of [
+    [width * 0.88, -60, 520, 'rgba(126,232,250,0.26)'],
+    [-40, height * 1.1, 420, 'rgba(210,145,255,0.15)'],
+  ]) {
+    const glow = context.createRadialGradient(gx, gy, 0, gx, gy, radius);
+    glow.addColorStop(0, color);
+    glow.addColorStop(1, 'rgba(255,255,255,0)');
+    context.fillStyle = glow;
+    context.fillRect(0, 0, width, height);
+  }
+  // Escovado fino horizontal do metal.
+  for (let y = 0; y < height; y += 3) {
+    context.fillStyle = 'rgba(255,255,255,0.05)';
+    context.fillRect(0, y, width, 1);
+    context.fillStyle = 'rgba(38,45,60,0.035)';
+    context.fillRect(0, y + 1, width, 1);
+  }
+  // Reflexo diagonal fixo do metal (a página anima a varredura; aqui é foto).
   const sheen = context.createLinearGradient(0, 0, width, height);
-  sheen.addColorStop(0.3, 'rgba(255,255,255,0)');
-  sheen.addColorStop(0.48, 'rgba(255,255,255,0.35)');
-  sheen.addColorStop(0.62, 'rgba(255,255,255,0)');
+  sheen.addColorStop(0.34, 'rgba(255,255,255,0)');
+  sheen.addColorStop(0.48, 'rgba(255,255,255,0.38)');
+  sheen.addColorStop(0.56, 'rgba(255,252,235,0.22)');
+  sheen.addColorStop(0.66, 'rgba(255,255,255,0)');
   context.fillStyle = sheen;
   context.fillRect(0, 0, width, height);
+  // Bordas chanfradas: luz no topo/esquerda, sombra embaixo/direita.
+  context.fillStyle = 'rgba(255,255,255,0.85)';
+  context.fillRect(0, 0, width, 2);
+  context.fillStyle = 'rgba(255,255,255,0.45)';
+  context.fillRect(0, 0, 2, height);
+  context.fillStyle = 'rgba(38,45,60,0.4)';
+  context.fillRect(0, height - 2, width, 2);
+  context.fillStyle = 'rgba(38,45,60,0.28)';
+  context.fillRect(width - 2, 0, 2, height);
   // Faixa holográfica superior.
   const holo = context.createLinearGradient(0, 0, width, 0);
   holo.addColorStop(0, '#ffd23f');
@@ -979,27 +1016,35 @@ async function drawTrainerCard(canvas, card, { withSprites = true } = {}) {
     context.stroke();
   }
   drawPressedMark(context, width);
+  // Texto gravado no metal: luz deslocada embaixo, cor por cima.
+  const engraved = (text, x, y, maxWidth) => {
+    const color = context.fillStyle;
+    context.fillStyle = 'rgba(255,255,255,0.55)';
+    context.fillText(text, x, y + 1.2, maxWidth);
+    context.fillStyle = color;
+    context.fillText(text, x, y, maxWidth);
+  };
   context.fillStyle = '#8a5f06';
   context.font = 'bold 30px system-ui, sans-serif';
-  context.fillText('PokéAtlas · Cartão do treinador', 36, 54, width - 340);
+  engraved('PokéAtlas · Cartão do treinador', 36, 54, width - 340);
   context.fillStyle = '#1d2432';
   context.font = 'bold 54px system-ui, sans-serif';
-  context.fillText(card.nome, 36, 124, width - 72);
+  engraved(card.nome, 36, 124, width - 72);
   context.font = '22px system-ui, sans-serif';
   context.fillStyle = '#3d4659';
-  context.fillText(
+  engraved(
     `Rival ${card.rival ?? 'a informar'} · Inicial ${card.inicial ?? 'a informar'} · ${card.tempo} de jogo`,
     36,
     164,
     width - 72,
   );
-  context.fillText(
+  engraved(
     `Insígnias ${card.insigniasTotal}/${card.insignias.length} · Pokédex ${card.dexCapturados} capturados (${formatPct(card.dexPercent)} da base de ${card.dexBase}) · ${card.dexVistos} vistos`,
     36,
     200,
     width - 72,
   );
-  context.fillText(
+  engraved(
     `Pedidos ${card.pedidos.concluidos}/${card.pedidos.total} · Shinies ${card.shinies} · Salvo em ${card.localizacao ?? 'a informar'} · ${card.dinheiro}`,
     36,
     236,
