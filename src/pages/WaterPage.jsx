@@ -169,7 +169,7 @@ function FishingTab({ sets, onPokemon }) {
         {rows.length} registros de pesca
         {sets
           ? ' · status vindo do seu save importado'
-          : ' · importe o save no Diário para ver capturado/visto'}
+          : ' · importe o save em Personalizar treinador para ver capturado/visto'}
       </p>
       <ul className="water-rows">
         {rows.slice(0, limit).map((r, i) => (
@@ -300,7 +300,7 @@ function SwimmersTab({ sets, onPokemon }) {
         {rows.length} registros de nadadores
         {sets
           ? ' · status vindo do seu save importado'
-          : ' · importe o save no Diário para ver capturado/visto'}
+          : ' · importe o save em Personalizar treinador para ver capturado/visto'}
       </p>
       <ul className="water-rows">
         {rows.slice(0, limit).map((r, i) => (

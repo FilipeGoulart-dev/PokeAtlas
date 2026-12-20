@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function importSave(page) {
-  await page.goto('/#trainer/diario');
+  await page.goto('/#trainer/personalizar');
   await page.setInputFiles('[aria-label="Arquivo save do jogo PUE"]', SAVE_FIXTURE);
   await page
     .locator('.save-import')

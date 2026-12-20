@@ -16,6 +16,8 @@ import { pokemon, pokemonById as byId, validPokemonIds, dexCount } from '../poke
 import PokemonOptions from '../components/PokemonOptions.jsx';
 import JourneyDiary from '../components/JourneyDiary.jsx';
 import SaveImportPanel from '../components/SaveImportPanel.jsx';
+import BackupPanel from '../components/BackupPanel.jsx';
+import TrainerProfileEditor from '../TrainerProfileEditor.jsx';
 import { WhatsMissing, LocationTip } from '../components/SaveProgressPanel.jsx';
 import {
   MyTeam,
@@ -326,7 +328,7 @@ export default function TrainerPage({
   nuzlocke,
   setNuzlocke,
   onPokemon,
-  onOpenSettings,
+  onSaveProfile,
   initialTab = 'home',
   journeyEvents,
   onHatch,
@@ -406,8 +408,7 @@ export default function TrainerPage({
         profile={profile}
         model={homeModel}
         manualLine={`${caught.length} capturas · ${summary.unlocked} conquistas · ${progress.length}/${chapters.length} etapas`}
-        onOpenSettings={onOpenSettings}
-        onImportSave={() => openTool('diary')}
+        onCustomize={() => openTool('customize')}
       />
       {tab === 'home' ? (
         <TrainerHome
@@ -430,9 +431,19 @@ export default function TrainerPage({
             )}
           </nav>
           <div>
+            {tab === 'customize' && (
+              <div className="diary-stack trainer-customize">
+                <TrainerProfileEditor
+                  profile={profile}
+                  saveName={saveResumo?.treinador?.nome}
+                  onSave={onSaveProfile}
+                />
+                <SaveImportPanel resumo={saveResumo} onImport={onImportSave} flash={flash} />
+                <BackupPanel flash={flash} />
+              </div>
+            )}
             {tab === 'diary' && (
               <div className="diary-stack">
-                <SaveImportPanel resumo={saveResumo} onImport={onImportSave} flash={flash} />
                 <JourneyDiary
                   events={journeyEvents}
                   caught={caught}

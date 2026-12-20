@@ -12,12 +12,12 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
-test('importa o save do PUE no Diário, preenche o registro e exporta o resumo', async ({
+test('importa o save do PUE na personalização, preenche o Diário e exporta o resumo', async ({
   page,
 }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/#trainer/diario');
+  await page.goto('/#trainer/personalizar');
   const panel = page.locator('.save-import');
   await expect(panel.getByRole('heading', { name: 'Importar save do jogo' })).toBeVisible();
   await expect(panel).toContainText('save.json, save1.json e save2.json');
@@ -37,10 +37,11 @@ test('importa o save do PUE no Diário, preenche o registro e exporta o resumo',
 
   // Sem nome personalizado, o nome do treinador vem do save automaticamente.
   await expect(
-    page.getByRole('button', { name: 'Personalizar treinador: TESTE', exact: true }),
+    page.getByRole('button', { name: 'Meu treinador: TESTE', exact: true }),
   ).toBeVisible();
 
   // Diário automático: 8 capturas + 1 insígnia, datadas pela gravação do save.
+  await page.goto('/#trainer/diario');
   const diary = page.getByRole('region', { name: 'Diário da jornada' });
   await expect(diary.locator('.diary-entry-info strong')).toHaveCount(9);
   await expect(diary.getByRole('heading', { name: '16 de dezembro de 2026' })).toBeVisible();
@@ -49,7 +50,7 @@ test('importa o save do PUE no Diário, preenche o registro e exporta o resumo',
   await page.goto('/#pokedex');
   await expect(page.locator('.collection-label strong')).toContainText('8');
   await page.reload();
-  await page.goto('/#trainer/diario');
+  await page.goto('/#trainer/personalizar');
   await expect(panel.getByRole('heading', { name: 'Save importado' })).toBeVisible();
 
   // Backup do resumo: exporta arquivo só com o resumo.
@@ -62,7 +63,7 @@ test('importa o save do PUE no Diário, preenche o registro e exporta o resumo',
 });
 
 test('recusa arquivos que não são save do PUE sem quebrar a página', async ({ page }) => {
-  await page.goto('/#trainer/diario');
+  await page.goto('/#trainer/personalizar');
   const panel = page.locator('.save-import');
 
   await page.setInputFiles('[aria-label="Arquivo save do jogo PUE"]', {
@@ -88,7 +89,10 @@ test('recusa arquivos que não são save do PUE sem quebrar a página', async ({
 
   // A página segue funcionando depois dos erros.
   await expect(panel.getByRole('button', { name: 'Escolher arquivo do jogo' })).toBeEnabled();
+  // O Diário fica só com a informação já puxada, sem a importação.
+  await page.goto('/#trainer/diario');
   await expect(page.getByRole('region', { name: 'Diário da jornada' })).toBeVisible();
+  await expect(page.locator('.save-import')).toHaveCount(0);
 });
 
 test('nome personalizado é mantido ao importar e pode adotar o nome do save no editor', async ({
@@ -97,15 +101,14 @@ test('nome personalizado é mantido ao importar e pode adotar o nome do save no 
   await page.addInitScript(() =>
     localStorage.setItem('pokeatlas-trainer-name', JSON.stringify('Marina')),
   );
-  await page.goto('/#trainer/diario');
+  await page.goto('/#trainer/personalizar');
   const panel = page.locator('.save-import');
   await page.setInputFiles('[aria-label="Arquivo save do jogo PUE"]', SAVE_FIXTURE);
   await panel.getByRole('button', { name: 'Importar e preencher o Diário' }).click();
   await expect(panel.getByRole('heading', { name: 'Save importado' })).toBeVisible();
 
   // Nome manual não é sobrescrito pela importação.
-  await page.getByRole('button', { name: 'Personalizar treinador: Marina', exact: true }).click();
-  const dialog = page.getByRole('dialog', { name: 'Personalizar treinador', exact: true });
+  const dialog = page.locator('.trainer-customize');
   await expect(dialog).toContainText('Seu nome personalizado é mantido');
   // Grade única: clássicos e PUE juntos, com selo de origem.
   await expect(dialog.getByRole('radio')).toHaveCount(36);
@@ -115,6 +118,6 @@ test('nome personalizado é mantido ao importar e pode adotar o nome do save no 
   await expect(dialog.getByLabel('Nome do treinador')).toHaveValue('TESTE');
   await dialog.getByRole('button', { name: 'Salvar perfil' }).click();
   await expect(
-    page.getByRole('button', { name: 'Personalizar treinador: TESTE', exact: true }),
+    page.getByRole('button', { name: 'Meu treinador: TESTE', exact: true }),
   ).toBeVisible();
 });

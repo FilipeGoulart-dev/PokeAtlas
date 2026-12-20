@@ -33,7 +33,6 @@ import { getStoredLang, setStoredLang, startEnglishTranslation } from './i18n.js
 import { pokemon, pokemonById, sanitizePokemonIds } from './pokedex.js';
 import { chapters } from './data/guide';
 import { filterPokemon } from './lib';
-import TrainerProfileEditor from './TrainerProfileEditor.jsx';
 import WelcomeOnboarding from './WelcomeOnboarding.jsx';
 import {
   resolveTrainerProfile,
@@ -176,7 +175,6 @@ function App() {
     [selected, setSelected] = useState(null),
     [detailInitialTab, setDetailInitialTab] = useState('about'),
     [settings, setSettings] = useState(false),
-    [editingProfile, setEditingProfile] = useState(false),
     [about, setAbout] = useState(false),
     [toast, setToast] = useState(''),
     [chapter, setChapter] = useState(1),
@@ -713,9 +711,9 @@ function App() {
             </button>
             <button
               className="trainer-profile-button"
-              onClick={() => setEditingProfile(true)}
-              aria-label={`Personalizar treinador: ${profile.name}`}
-              title="Personalizar nome e avatar"
+              onClick={() => navigate('trainer')}
+              aria-label={`Meu treinador: ${profile.name}`}
+              title="Meu treinador"
             >
               <span className="profile-avatar">
                 <img
@@ -726,7 +724,7 @@ function App() {
               <span className="profile-text">
                 <strong>Olá, {profile.name}!</strong>
                 <small>
-                  Editar meu treinador <ChevronDown size={10} />
+                  Meu treinador <ChevronDown size={10} />
                 </small>
               </span>
             </button>
@@ -783,7 +781,7 @@ function App() {
               setChapter={setChapter}
               setAbout={setAbout}
               onPokemonLocations={openLocations}
-              heroSuspended={!!selected || settings || about || editingProfile}
+              heroSuspended={!!selected || settings || about}
               saveResumo={saveResumo}
             />
           )}
@@ -941,21 +939,23 @@ function App() {
               <TrainerPage
                 key={route}
                 initialTab={
-                  route === 'trainer/diario'
-                    ? 'diary'
-                    : route === 'trainer/falta'
-                      ? 'missing'
-                      : route === 'trainer/dica'
-                        ? 'tip'
-                        : route === 'trainer/equipe'
-                          ? 'team'
-                          : route === 'trainer/shiny'
-                            ? 'shiny'
-                            : route === 'trainer/creche'
-                              ? 'daycare'
-                              : route === 'trainer/cartao'
-                                ? 'card'
-                                : 'home'
+                  route === 'trainer/personalizar'
+                    ? 'customize'
+                    : route === 'trainer/diario'
+                      ? 'diary'
+                      : route === 'trainer/falta'
+                        ? 'missing'
+                        : route === 'trainer/dica'
+                          ? 'tip'
+                          : route === 'trainer/equipe'
+                            ? 'team'
+                            : route === 'trainer/shiny'
+                              ? 'shiny'
+                              : route === 'trainer/creche'
+                                ? 'daycare'
+                                : route === 'trainer/cartao'
+                                  ? 'card'
+                                  : 'home'
                 }
                 journeyEvents={journeyEvents}
                 onHatch={recordHatch}
@@ -980,7 +980,12 @@ function App() {
                 nuzlocke={nuzlocke}
                 setNuzlocke={setNuzlocke}
                 onPokemon={setSelected}
-                onOpenSettings={() => setSettings(true)}
+                onSaveProfile={(name, avatar) => {
+                  setTrainerName(name);
+                  setTrainerNameSource(trainerNameSourceOnSave(name, saveResumo?.treinador?.nome));
+                  setTrainerAvatar(avatar);
+                  flash('Perfil do treinador atualizado!');
+                }}
                 navigate={navigate}
               />
             )}
@@ -1061,26 +1066,6 @@ function App() {
           }}
         />
       )}
-      {editingProfile && (
-        <Modal
-          onClose={() => setEditingProfile(false)}
-          label="Personalizar treinador"
-          className="trainer-profile-modal"
-        >
-          <TrainerProfileEditor
-            profile={profile}
-            saveName={saveResumo?.treinador?.nome}
-            onCancel={() => setEditingProfile(false)}
-            onSave={(name, avatar) => {
-              setTrainerName(name);
-              setTrainerNameSource(trainerNameSourceOnSave(name, saveResumo?.treinador?.nome));
-              setTrainerAvatar(avatar);
-              setEditingProfile(false);
-              flash('Perfil do treinador atualizado!');
-            }}
-          />
-        </Modal>
-      )}
       {settings && (
         <SettingsModal
           onClose={() => setSettings(false)}
@@ -1094,7 +1079,7 @@ function App() {
           progress={progress}
           onEditProfile={() => {
             setSettings(false);
-            setEditingProfile(true);
+            navigate('trainer/personalizar');
           }}
           onReplayOnboarding={() => {
             setSettings(false);
@@ -1108,7 +1093,6 @@ function App() {
             setSaveResumo(null);
             flash('Seu progresso foi reiniciado. Uma nova aventura começa!');
           }}
-          flash={flash}
         />
       )}
       {about && <AboutModal onClose={() => setAbout(false)} />}

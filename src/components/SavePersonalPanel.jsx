@@ -62,12 +62,12 @@ function NoSave({ navigate }) {
   return (
     <div className="save-progress-empty">
       <p>
-        Esta tela usa o resumo do seu save importado. Importe o save na aba{' '}
-        <strong>Diário da jornada</strong> (100% local, nada sai do navegador) e volte aqui.
+        Esta tela usa o resumo do seu save importado. Importe o save em{' '}
+        <strong>Personalizar treinador</strong> (100% local, nada sai do navegador) e volte aqui.
       </p>
       {navigate && (
-        <button className="secondary-button" onClick={() => navigate('trainer/diario')}>
-          Ir para o Diário da jornada
+        <button className="secondary-button" onClick={() => navigate('trainer/personalizar')}>
+          Ir para Personalizar treinador
         </button>
       )}
     </div>
@@ -482,8 +482,8 @@ export function DaycareTalents({ saveResumo = null, navigate }) {
               </p>
               <p>
                 <strong>O que fazer:</strong> no jogo, deixe um casal compatível ou um Pokémon com
-                Ditto na Creche, salve e reimporte o save no Diário. Para testar combinações antes,
-                abra o simulador de PokeCriação.
+                Ditto na Creche, salve e reimporte o save em Personalizar treinador. Para testar
+                combinações antes, abra o simulador de PokeCriação.
               </p>
               {navigate && (
                 <>

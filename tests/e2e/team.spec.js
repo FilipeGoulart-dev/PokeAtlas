@@ -166,7 +166,7 @@ test('ferramentas: calculadora de tipos e estimativa de dano', async ({ page }) 
   await expect(page.locator('.compare-table')).toContainText('129');
   await expect(page.getByLabel('Golpe de Charizard')).toHaveValue('flamethrower');
   const damage = page.locator('.damage-result').first();
-  await expect(damage).toContainText('22–26 de 154 HP') // regra de duração da 1.0.4;
+  await expect(damage).toContainText('22–26 de 154 HP'); // regra de duração da 1.0.4;
   await page.getByLabel('Sol ativo').check();
   await expect(damage).toContainText('40–48 de 154 HP');
   await page.getByLabel('Sol ativo').uncheck();
@@ -289,7 +289,7 @@ test('treinador: conquistas, Nuzlocke e backup com código de transferência', a
   await page.getByLabel('Apelido do encontro em Rota 1', { exact: true }).fill('Birdie');
   await expect(page.locator('.nuzlocke-summary')).toContainText('1 encontros');
 
-  await page.getByRole('button', { name: 'Backup do progresso' }).click();
+  await page.getByRole('button', { name: 'Personalizar treinador' }).click();
   await page.getByRole('button', { name: 'Copiar código' }).click();
   const code = await page.locator('.transfer-code textarea').first().inputValue();
   expect(code).toMatch(/^PKA1\./);
@@ -299,7 +299,7 @@ test('treinador: conquistas, Nuzlocke e backup com código de transferência', a
     localStorage.removeItem('pokeatlas-nuzlocke');
   });
   await page.reload();
-  await page.getByRole('button', { name: 'Backup do progresso' }).click();
+  await page.goto('/#trainer/personalizar');
   await page.getByRole('button', { name: 'Colar código' }).click();
   await page.getByLabel('Código de transferência').fill(code);
   await page.getByRole('button', { name: 'Ler código' }).click();

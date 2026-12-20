@@ -287,3 +287,21 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Personalização do Meu Treinador: perfil, importação do save e backup
+   empilhados como painéis, no lugar do antigo botão de backup. */
+.trainer-customize .trainer-editor {
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.trainer-customize .trainer-editor h2 {
+  margin-top: 8px;
+}
+.trainer-customize .backup-panel {
+  margin: 0;
+  border-radius: 14px;
+  padding: clamp(14px, 3vw, 24px);
+  background: var(--panel);
+}

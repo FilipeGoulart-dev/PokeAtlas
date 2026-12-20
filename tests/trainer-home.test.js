@@ -52,6 +52,7 @@ test('grade de ferramentas cobre todas as rotas e destaca Pesca e Caça Shiny', 
     [
       'achievements',
       'card',
+      'customize',
       'daycare',
       'diary',
       'missing',

@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function importSave(page) {
-  await page.goto('/#trainer/diario');
+  await page.goto('/#trainer/personalizar');
   await page.setInputFiles('[aria-label="Arquivo save do jogo PUE"]', SAVE_FIXTURE);
   await page
     .locator('.save-import')
@@ -89,9 +89,11 @@ test('caça shiny personalizada, creche/talentos e cartão do treinador', async 
   expect(errors).toEqual([]);
 });
 
-test('sem save importado, áreas pessoais pedem a importação no Diário', async ({ page }) => {
+test('sem save importado, áreas pessoais pedem a importação na personalização', async ({
+  page,
+}) => {
   await page.goto('/#trainer/equipe');
-  await expect(page.getByText(/Importe o save na aba/)).toBeVisible();
+  await expect(page.getByText(/Importe o save em/)).toBeVisible();
   await page.goto('/#tools/compare?equipe=0');
   await expect(page.getByText(/Equipe do save não encontrada neste navegador/)).toBeVisible();
 });

@@ -105,9 +105,11 @@ export default function TrainerProfileEditor({ profile, saveName, onSave, onCanc
         Nome e avatar ficam salvos apenas neste navegador. Nenhuma conta é criada.
       </p>
       <div className="trainer-editor-actions">
-        <button type="button" className="secondary-button" onClick={onCancel}>
-          Cancelar
-        </button>
+        {onCancel && (
+          <button type="button" className="secondary-button" onClick={onCancel}>
+            Cancelar
+          </button>
+        )}
         <button type="submit" className="primary-button">
           <Save size={15} /> Salvar perfil
         </button>
