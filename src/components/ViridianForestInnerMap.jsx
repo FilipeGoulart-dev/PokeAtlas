@@ -7,11 +7,63 @@ import './ViridianForestInnerMap.css';
 // Deer Glade), desenhado das coordenadas reais do PUE 1.0.9
 // (data/minimap.json e data/maps/*.json do jogo). Nada aqui é posição
 // inventada: caminhos, grama alta, árvores, paredes e pinos vêm dos arquivos.
+// O visual é ilustrado (formas orgânicas, copas em camadas, luz nas
+// clareiras), mas cada forma nasce do retângulo/ponto real do jogo.
 const { bounds } = data;
 const W = bounds.maxX - bounds.minX;
 const H = bounds.maxZ - bounds.minZ;
 const sx = (x) => ((x - bounds.minX) / W) * 1000;
 const sy = (z) => ((z - bounds.minZ) / H) * 1000;
+
+// Pseudo-aleatório determinístico a partir das coordenadas: o desenho é
+// orgânico, mas idêntico a cada carregamento.
+const hash = (a, b, c = 0) => {
+  const h = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453;
+  return h - Math.floor(h);
+};
+
+// Curva fechada suave (Catmull-Rom → Bézier) passando pelos pontos.
+const smoothClosed = (points) => {
+  const n = points.length;
+  let d = `M ${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
+  for (let i = 0; i < n; i += 1) {
+    const p0 = points[(i - 1 + n) % n];
+    const p1 = points[i];
+    const p2 = points[(i + 1) % n];
+    const p3 = points[(i + 2) % n];
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return `${d} Z`;
+};
+
+// Transforma o retângulo real do jogo numa forma orgânica de bordas suaves,
+// sem sair da área dele: os pontos do perímetro tremem só um pouquinho.
+const blobPath = ([gx, gz, gw, gh], seed, wobble = 5) => {
+  const x = sx(gx);
+  const y = sy(gz);
+  const w = (gw / W) * 1000;
+  const h = (gh / H) * 1000;
+  const amp = Math.min(wobble, Math.min(w, h) * 0.22 + 1.2);
+  const stepsX = Math.max(2, Math.min(9, Math.round(w / 26)));
+  const stepsY = Math.max(2, Math.min(9, Math.round(h / 26)));
+  const points = [];
+  const push = (px, py, i) => {
+    const jx = (hash(gx, gz, seed + i * 3) - 0.5) * 2 * amp;
+    const jy = (hash(gz, gx, seed + i * 5) - 0.5) * 2 * amp;
+    points.push([px + jx, py + jy]);
+  };
+  let i = 0;
+  for (let s = 0; s <= stepsX; s += 1) push(x + (w * s) / stepsX, y, i++);
+  for (let s = 1; s <= stepsY; s += 1) push(x + w, y + (h * s) / stepsY, i++);
+  for (let s = 1; s <= stepsX; s += 1) push(x + w - (w * s) / stepsX, y + h, i++);
+  for (let s = 1; s < stepsY; s += 1) push(x, y + h - (h * s) / stepsY, i++);
+  return smoothClosed(points);
+};
+
 const rect = ([x, z, w, h], key, className) => (
   <rect
     key={key}
@@ -20,9 +72,25 @@ const rect = ([x, z, w, h], key, className) => (
     y={sy(z)}
     width={(w / W) * 1000}
     height={(h / H) * 1000}
-    rx="4"
+    rx="6"
   />
 );
+
+// Manchas naturais do chão e pedrinhas, espalhadas de forma determinística.
+const groundMottle = Array.from({ length: 110 }, (_, i) => ({
+  cx: hash(i, 11) * 1000,
+  cy: hash(i, 23) * 1000,
+  rx: 26 + hash(i, 37) * 74,
+  ry: 16 + hash(i, 41) * 44,
+  tone: i % 3,
+  opacity: 0.05 + hash(i, 53) * 0.09,
+}));
+const groundSpeckles = Array.from({ length: 170 }, (_, i) => ({
+  cx: hash(i, 61) * 1000,
+  cy: hash(i, 71) * 1000,
+  r: 1 + hash(i, 83) * 1.8,
+  light: hash(i, 97) > 0.5,
+}));
 
 const LAYERS = [
   { id: 'sublocal', label: 'Sublocais e clareiras', Icon: Sparkles },
@@ -35,20 +103,240 @@ const LAYERS = [
 const pinIcon = Object.fromEntries(LAYERS.map(({ id, Icon }) => [id, Icon]));
 const periodLabel = { day: 'Dia', night: 'Noite', any: 'Dia e noite' };
 
-function Geometry({ zone, showGrass }) {
+// Clareiras que ganham luz quente filtrada entre as copas.
+const GLOW_CLEARINGS = new Set([
+  'vf_butterfree',
+  'vf_beedrill',
+  'vfo_cogumelos',
+  'vfo_carvalho',
+  'vfo_clareira_ralts',
+  'swarm-glade',
+  'deer-glade',
+]);
+
+function MapDefs() {
   return (
-    <g>
-      {zone.ground.map((r, i) => rect(r, `g${i}`, 'vf-ground'))}
-      {zone.water.map((r, i) => rect(r, `w${i}`, 'vf-water'))}
-      {zone.paths.map((r, i) => rect(r, `p${i}`, 'vf-path'))}
-      {showGrass && zone.grass.map((r, i) => rect(r, `gr${i}`, 'vf-grass'))}
-      {zone.walls.map((r, i) => rect(r, `wa${i}`, 'vf-wall'))}
-      {zone.buildings.map((r, i) => rect(r, `b${i}`, 'vf-building'))}
-      {zone.trees.map(([x, z], i) => (
-        <circle key={`t${i}`} className="vf-tree" cx={sx(x)} cy={sy(z)} r="7" />
+    <defs>
+      <radialGradient id="vf-ground-grad" cx="42%" cy="38%" r="85%">
+        <stop offset="0%" stopColor="#3d6443" />
+        <stop offset="55%" stopColor="#2e4f36" />
+        <stop offset="100%" stopColor="#1d3626" />
+      </radialGradient>
+      <linearGradient id="vf-path-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#dcc493" />
+        <stop offset="55%" stopColor="#c9ab74" />
+        <stop offset="100%" stopColor="#b08d55" />
+      </linearGradient>
+      <radialGradient id="vf-grass-grad" cx="50%" cy="42%" r="75%">
+        <stop offset="0%" stopColor="#6fae5f" />
+        <stop offset="70%" stopColor="#4d8a4c" />
+        <stop offset="100%" stopColor="#3a7040" />
+      </radialGradient>
+      <radialGradient id="vf-canopy-a" cx="36%" cy="30%" r="80%">
+        <stop offset="0%" stopColor="#5d9a5e" />
+        <stop offset="55%" stopColor="#33663f" />
+        <stop offset="100%" stopColor="#1c3d27" />
+      </radialGradient>
+      <radialGradient id="vf-canopy-b" cx="38%" cy="28%" r="80%">
+        <stop offset="0%" stopColor="#74a95c" />
+        <stop offset="55%" stopColor="#40734a" />
+        <stop offset="100%" stopColor="#22452d" />
+      </radialGradient>
+      <radialGradient id="vf-canopy-c" cx="34%" cy="32%" r="80%">
+        <stop offset="0%" stopColor="#4c8a63" />
+        <stop offset="55%" stopColor="#2a5a3c" />
+        <stop offset="100%" stopColor="#173322" />
+      </radialGradient>
+      <radialGradient id="vf-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stopColor="#ffe9a8" stopOpacity="0.85" />
+        <stop offset="45%" stopColor="#f7cf72" stopOpacity="0.38" />
+        <stop offset="100%" stopColor="#f7cf72" stopOpacity="0" />
+      </radialGradient>
+      <radialGradient id="vf-mist" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stopColor="#eef4ee" stopOpacity="0.5" />
+        <stop offset="70%" stopColor="#eef4ee" stopOpacity="0.18" />
+        <stop offset="100%" stopColor="#eef4ee" stopOpacity="0" />
+      </radialGradient>
+      <linearGradient id="vf-beam" x1="0" y1="0" x2="0.35" y2="1">
+        <stop offset="0%" stopColor="#fff3c4" stopOpacity="0.55" />
+        <stop offset="100%" stopColor="#fff3c4" stopOpacity="0" />
+      </linearGradient>
+      <radialGradient id="vf-vignette" cx="50%" cy="46%" r="78%">
+        <stop offset="62%" stopColor="#000000" stopOpacity="0" />
+        <stop offset="100%" stopColor="#06130b" stopOpacity="0.55" />
+      </radialGradient>
+      <clipPath id="vf-ground-clip">
+        {[...data.forest.ground, ...data.oldWoods.ground].map(([x, z, w, h], i) => (
+          <rect
+            key={i}
+            x={sx(x)}
+            y={sy(z)}
+            width={(w / W) * 1000}
+            height={(h / H) * 1000}
+            rx="10"
+          />
+        ))}
+      </clipPath>
+      <linearGradient id="vf-roof" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="#b06a44" />
+        <stop offset="55%" stopColor="#8a4f30" />
+        <stop offset="100%" stopColor="#6e3c24" />
+      </linearGradient>
+      {/* Copas em camadas: sombra no chão, três massas de folhas e um
+          brilho no canto onde a luz bate. Seis variantes reaproveitadas. */}
+      {[
+        ['vf-tree-0', 'vf-canopy-a', -6, -3, 6, 2, 0, -7],
+        ['vf-tree-1', 'vf-canopy-b', 6, -4, -6, 3, -1, -8],
+        ['vf-tree-2', 'vf-canopy-c', -5, 3, 7, -2, 1, -6],
+        ['vf-tree-3', 'vf-canopy-b', 5, 4, -7, -3, 0, -7],
+        ['vf-tree-4', 'vf-canopy-a', -7, 0, 5, -5, 2, -8],
+        ['vf-tree-5', 'vf-canopy-c', 7, 1, -5, -5, -2, -6],
+      ].map(([id, grad, ax, ay, bx, by, cx, cy]) => (
+        <g key={id} id={id}>
+          <ellipse cx="3" cy="8" rx="13" ry="4.6" fill="#0a1d11" opacity="0.38" />
+          <circle cx={ax} cy={ay} r="9.5" fill={`url(#${grad})`} />
+          <circle cx={bx} cy={by} r="8.5" fill={`url(#${grad})`} />
+          <circle cx={cx} cy={cy} r="8" fill={`url(#${grad})`} />
+          <circle cx={cx - 3} cy={cy - 3.4} r="3.1" fill="#cfe8a8" opacity="0.5" />
+          <circle cx={ax + 2.4} cy={ay - 3} r="2.2" fill="#e6f2bc" opacity="0.4" />
+        </g>
       ))}
+      {[
+        ['vf-flower-0', '#f2d06b'],
+        ['vf-flower-1', '#e58bb1'],
+        ['vf-flower-2', '#f4efe2'],
+      ].map(([id, petal]) => (
+        <g key={id} id={id}>
+          {[0, 72, 144, 216, 288].map((deg) => (
+            <circle
+              key={deg}
+              cx={3.4 * Math.cos((deg * Math.PI) / 180)}
+              cy={3.4 * Math.sin((deg * Math.PI) / 180)}
+              r="2.7"
+              fill={petal}
+              opacity="0.95"
+            />
+          ))}
+          <circle r="1.9" fill="#e8a33d" />
+        </g>
+      ))}
+    </defs>
+  );
+}
+
+function GrassTufts({ zone }) {
+  const tufts = [];
+  zone.grass.forEach(([gx, gz, gw, gh], gi) => {
+    const count = Math.max(2, Math.min(13, Math.round((gw * gh) / 7)));
+    for (let i = 0; i < count; i += 1) {
+      const x = sx(gx + hash(gx, gz, gi * 31 + i) * gw);
+      const y = sy(gz + hash(gz, gx, gi * 37 + i) * gh);
+      tufts.push(
+        <path
+          key={`tuft-${gi}-${i}`}
+          className="vf-tuft"
+          d={`M ${x.toFixed(1)} ${y.toFixed(1)} q -2.4 -7 -4.6 -9.4 M ${x.toFixed(1)} ${y.toFixed(1)} q -0.4 -8.4 0.8 -11.6 M ${x.toFixed(1)} ${y.toFixed(1)} q 2.2 -7 5 -9.2`}
+        />,
+      );
+    }
+  });
+  return <g aria-hidden="true">{tufts}</g>;
+}
+
+function Lodge({ building }) {
+  const [gx, gz, gw, gh] = building;
+  const x = sx(gx);
+  const y = sy(gz);
+  const w = (gw / W) * 1000;
+  const h = (gh / H) * 1000;
+  return (
+    <g aria-hidden="true">
+      <ellipse
+        cx={x + w / 2 + 3}
+        cy={y + h + 3}
+        rx={w / 2 + 4}
+        ry="6"
+        fill="#0a1d11"
+        opacity="0.4"
+      />
+      <rect className="vf-building" x={x} y={y + h * 0.22} width={w} height={h * 0.78} rx="4" />
+      <polygon
+        className="vf-roof"
+        points={`${x - 4},${y + h * 0.34} ${x + w / 2},${y - h * 0.16} ${x + w + 4},${y + h * 0.34} ${x + w - 3},${y + h * 0.46} ${x + 3},${y + h * 0.46}`}
+      />
+      <rect
+        className="vf-chimney"
+        x={x + w * 0.68}
+        y={y - h * 0.1}
+        width={w * 0.13}
+        height={h * 0.3}
+        rx="2"
+      />
+      {[0.18, 0.44, 0.7].map((fx) => (
+        <rect
+          key={fx}
+          className="vf-window"
+          x={x + w * fx}
+          y={y + h * 0.58}
+          width={w * 0.14}
+          height={h * 0.2}
+          rx="2"
+        />
+      ))}
+    </g>
+  );
+}
+
+function Geometry({ zone, showGrass, oldWoods = false }) {
+  return (
+    <g className={oldWoods ? 'vf-zone-old-woods' : undefined}>
+      {zone.ground.map((r, i) => rect(r, `g${i}`, 'vf-ground'))}
+      {zone.water.map((r, i) => (
+        <path key={`w${i}`} className="vf-water" d={blobPath(r, 7)} />
+      ))}
+      {zone.paths.map((r, i) => (
+        <g key={`p${i}`}>
+          <path className="vf-path" d={blobPath(r, 11 + i)} />
+          {Array.from({ length: 3 }, (_, s) => (
+            <circle
+              key={s}
+              className="vf-path-stone"
+              cx={sx(r[0] + hash(r[0], r[1], i * 13 + s) * r[2])}
+              cy={sy(r[1] + hash(r[1], r[0], i * 17 + s) * r[3])}
+              r={1 + hash(i, s, 3) * 1.7}
+            />
+          ))}
+        </g>
+      ))}
+      {showGrass &&
+        zone.grass.map((r, i) => (
+          <path key={`gr${i}`} className="vf-grass" d={blobPath(r, 101 + i, 10)} />
+        ))}
+      {showGrass && <GrassTufts zone={zone} />}
+      {zone.walls.map((r, i) => (
+        <path key={`wa${i}`} className="vf-wall" d={blobPath(r, 211 + i, 3.4)} />
+      ))}
+      {zone.buildings.map((r, i) => (
+        <Lodge key={`b${i}`} building={r} />
+      ))}
+      {zone.trees.map(([x, z], i) => {
+        const variant = Math.floor(hash(x, z, 5) * 6);
+        const scale = 0.82 + hash(x, z, 9) * 0.55;
+        const rotate = Math.floor(hash(z, x, 13) * 360);
+        return (
+          <use
+            key={`t${i}`}
+            href={`#vf-tree-${variant}`}
+            transform={`translate(${sx(x).toFixed(1)} ${sy(z).toFixed(1)}) rotate(${rotate}) scale(${scale.toFixed(2)})`}
+          />
+        );
+      })}
       {zone.flowers.map(([x, z], i) => (
-        <circle key={`f${i}`} className="vf-flower" cx={sx(x)} cy={sy(z)} r="3" />
+        <use
+          key={`f${i}`}
+          href={`#vf-flower-${i % 3}`}
+          transform={`translate(${sx(x).toFixed(1)} ${sy(z).toFixed(1)}) rotate(${Math.floor(hash(x, z, 21) * 360)}) scale(${(0.75 + hash(z, x, 27) * 0.5).toFixed(2)})`}
+        />
       ))}
     </g>
   );
@@ -74,6 +362,7 @@ export default function ViridianForestInnerMap() {
       return next;
     });
   const strip = data.oldWoodsStrip;
+  const glows = data.pins.filter((pin) => GLOW_CLEARINGS.has(pin.id));
 
   return (
     <section className="vf-inner" aria-label="Mapa interno da Floresta de Viridian">
@@ -104,14 +393,92 @@ export default function ViridianForestInnerMap() {
           role="img"
           aria-label="Desenho interno da Floresta de Viridian e da faixa do Bosque Antigo"
         >
+          <MapDefs />
+          <rect className="vf-backdrop" x="0" y="0" width="1000" height="1000" />
           <Geometry zone={data.forest} showGrass={layers.has('grass')} />
-          <Geometry zone={data.oldWoods} showGrass={layers.has('grass')} />
+          <Geometry zone={data.oldWoods} showGrass={layers.has('grass')} oldWoods />
+          <g aria-hidden="true" clipPath="url(#vf-ground-clip)">
+            {groundMottle.map((m, i) => (
+              <ellipse
+                key={`m${i}`}
+                className={`vf-mottle vf-mottle-${m.tone}`}
+                cx={m.cx}
+                cy={m.cy}
+                rx={m.rx}
+                ry={m.ry}
+                opacity={m.opacity}
+              />
+            ))}
+            {groundSpeckles.map((s, i) => (
+              <circle
+                key={`s${i}`}
+                className={s.light ? 'vf-speckle-light' : 'vf-speckle-dark'}
+                cx={s.cx}
+                cy={s.cy}
+                r={s.r}
+              />
+            ))}
+          </g>
+          {/* Luz quente filtrada nas clareiras + vaga-lumes discretos */}
+          <g aria-hidden="true">
+            {glows.map((pin, gi) => (
+              <g key={pin.id}>
+                <ellipse
+                  className="vf-clearing-glow"
+                  cx={sx(pin.pos[0])}
+                  cy={sy(pin.pos[1])}
+                  rx="60"
+                  ry="48"
+                  style={{ animationDelay: `${gi * 0.9}s` }}
+                />
+                {Array.from({ length: 4 }, (_, fi) => (
+                  <circle
+                    key={fi}
+                    className="vf-firefly"
+                    cx={sx(pin.pos[0]) + (hash(gi, fi, 31) - 0.5) * 74}
+                    cy={sy(pin.pos[1]) + (hash(fi, gi, 37) - 0.5) * 58}
+                    r="2.1"
+                    style={{
+                      animationDelay: `${hash(gi, fi, 41) * 6}s`,
+                      '--vf-dx': `${(hash(gi, fi, 43) - 0.5) * 26}px`,
+                      '--vf-dy': `${-6 - hash(fi, gi, 47) * 14}px`,
+                    }}
+                  />
+                ))}
+              </g>
+            ))}
+          </g>
+          {/* Feixes de luz atravessando as copas */}
+          <g className="vf-beams" aria-hidden="true">
+            <polygon points="120,0 300,0 520,1000 300,1000" />
+            <polygon points="520,0 640,0 860,1000 720,1000" />
+            <polygon points="820,0 920,0 1000,620 1000,1000 940,1000" />
+          </g>
+          {/* Névoa leve sobre a faixa do Bosque Antigo */}
+          <g aria-hidden="true">
+            {[
+              [0.22, 0.3, 190, 42, 0],
+              [0.58, 0.55, 230, 50, 6],
+              [0.34, 0.82, 200, 44, 12],
+            ].map(([fx, fz, rx, ry, delay], i) => (
+              <ellipse
+                key={i}
+                className="vf-mist"
+                cx={sx(strip.minX + (strip.maxX - strip.minX) * fx)}
+                cy={sy(strip.minZ + (strip.maxZ - strip.minZ) * fz)}
+                rx={rx}
+                ry={ry}
+                style={{ animationDelay: `${delay}s` }}
+              />
+            ))}
+          </g>
           <rect
             className="vf-strip"
             x={sx(strip.minX)}
             y={sy(strip.minZ)}
             width={((strip.maxX - strip.minX) / W) * 1000}
             height={((strip.maxZ - strip.minZ) / H) * 1000}
+            rx="14"
           />
           <line
             className="vf-boundary"
@@ -120,6 +487,7 @@ export default function ViridianForestInnerMap() {
             y1={sy(strip.maxZ)}
             y2={sy(strip.maxZ)}
           />
+          <rect className="vf-vignette" x="0" y="0" width="1000" height="1000" aria-hidden="true" />
         </svg>
         <span className="vf-zone-label vf-zone-old" aria-hidden="true">
           Bosque Antigo
