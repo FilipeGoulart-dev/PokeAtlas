@@ -786,8 +786,8 @@ export default function PueBattleSimulator({
       <SavedBattleScenarios snapshot={snapshot} onLoad={loadSnapshot} />
       {teamRequested && !playerTeam && (
         <p className="fine-print" role="status">
-          Equipe do save não encontrada neste navegador: importe o save no Diário da jornada (Meu
-          treinador) e abra o cenário de novo pela aba Minha equipe.
+          Equipe do save não encontrada neste navegador: importe o save em Personalizar treinador
+          (Meu treinador) e abra o cenário de novo pela aba Minha equipe.
         </p>
       )}
       {playerTeam && (

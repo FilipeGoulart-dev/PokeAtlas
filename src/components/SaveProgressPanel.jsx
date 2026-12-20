@@ -39,12 +39,12 @@ function NoSave({ navigate }) {
   return (
     <div className="save-progress-empty">
       <p>
-        Esta tela cruza o resumo do seu save com os dados do jogo. Importe o save na aba{' '}
-        <strong>Diário da jornada</strong> (100% local, nada sai do navegador) e volte aqui.
+        Esta tela cruza o resumo do seu save com os dados do jogo. Importe o save em{' '}
+        <strong>Personalizar treinador</strong> (100% local, nada sai do navegador) e volte aqui.
       </p>
       {navigate && (
-        <button className="secondary-button" onClick={() => navigate('trainer/diario')}>
-          Ir para o Diário da jornada
+        <button className="secondary-button" onClick={() => navigate('trainer/personalizar')}>
+          Ir para Personalizar treinador
         </button>
       )}
     </div>
@@ -189,9 +189,9 @@ export function WhatsMissing({ saveResumo = null, navigate }) {
           </h3>
           <p className="save-progress-note">
             Total derivado da regra de elegibilidade das zonas do jogo (PUE{' '}
-            {PROGRESS._meta.versao_jogo}): 37 das 43 zonas do world.json — fora da
-            lista ficam Indigo Plateau, Pallet Woods, Safari Zone, Viridian Forest,
-            Old Woods e Safari Vale. Pode mudar entre versões.
+            {PROGRESS._meta.versao_jogo}): 37 das 43 zonas do world.json — fora da lista ficam
+            Indigo Plateau, Pallet Woods, Safari Zone, Viridian Forest, Old Woods e Safari Vale.
+            Pode mudar entre versões.
           </p>
           <p>
             <strong>Descobertos:</strong>
@@ -228,8 +228,8 @@ export function WhatsMissing({ saveResumo = null, navigate }) {
           </h3>
           <p className="save-progress-note">
             Total derivado da soma das clareiras secretas dos mapas de zona (PUE{' '}
-            {PROGRESS._meta.versao_jogo}); sem campo de segredos derivável nos dados
-            da 1.0.9, segue rotulado pela base antiga.
+            {PROGRESS._meta.versao_jogo}); sem campo de segredos derivável nos dados da 1.0.9, segue
+            rotulado pela base antiga.
           </p>
           <p>
             <strong>Descobertos:</strong>
@@ -298,8 +298,8 @@ export function LocationTip({ saveResumo = null, navigate, onPokemon }) {
   if (!tip)
     return (
       <p className="water-empty">
-        O resumo importado não traz a localização do save (campo a informar). Reimporte o save no
-        Diário para atualizar.
+        O resumo importado não traz a localização do save (campo a informar). Reimporte o save em
+        Personalizar treinador para atualizar.
       </p>
     );
   const nothing =

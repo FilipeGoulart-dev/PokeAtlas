@@ -127,6 +127,7 @@ const TYPE_NAMES = {
 const PATTERNS = [
   [/^Página atual: (.+)$/, (_, title) => `Current page: ${translateText(title)}`],
   [/^Personalizar treinador: (.+)$/, (_, name) => `Customize trainer: ${name}`],
+  [/^Meu treinador: (.+)$/, (_, name) => `My Trainer: ${name}`],
   [/^Avatar: (.+)$/, (_, name) => `Avatar: ${name}`],
   [/^Olá, (.+)!$/, (_, name) => `Hi, ${name}!`],
   [/^Nv\.?\s*(\d+)$/, (_, level) => `Lv. ${level}`],

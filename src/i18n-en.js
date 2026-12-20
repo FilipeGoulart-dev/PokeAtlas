@@ -82,8 +82,8 @@ export const EN_DICTIONARY = {
   '· hoje no save:': '· today in the save:',
   '· hoje no save: 0': '· today in the save: 0',
   '· HP atual': '· Current HP',
-  '· importe o save no Diário para ver capturado/visto':
-    '· import the save in the Journal to see caught/seen',
+  '· importe o save em Personalizar treinador para ver capturado/visto':
+    '· import your save under Customize Trainer to see caught/seen',
   '· inicial': '· starter',
   '· Inicial': '· Starter',
   '· Inicial:': '· Starter:',
@@ -1760,8 +1760,8 @@ export const EN_DICTIONARY = {
   'Equipe completa. Abra a build de um membro para trocá-lo.':
     "Team complete. Open a member's build to swap it.",
   'Equipe do save': 'Save team',
-  'Equipe do save não encontrada neste navegador: importe o save no Diário da jornada (Meu treinador) e abra o cenário de novo pela aba Minha equipe.':
-    'Save team not found in this browser: import your save in the Journey Diary (My Trainer) and open the scenario again from the My Team tab.',
+  'Equipe do save não encontrada neste navegador: importe o save em Personalizar treinador (Meu treinador) e abra o cenário de novo pela aba Minha equipe.':
+    'Save team not found in this browser: import your save under Customize Trainer (My Trainer) and open the scenario again from the My Team tab.',
   'Equipe Galáctica': 'Team Galactic',
   'Equipe padrão': 'Default team',
   'Equipe registrada: Rhyhorn, Dugtrio, Nidoqueen, Nidoking e Rhydon. Ao perder, Giovanni declara o fim da Equipe Rocket.':
@@ -2844,8 +2844,8 @@ export const EN_DICTIONARY = {
   'No depósito de serviço, enfrente o encarregado e examine a mesa de expedição para obter o Catálogo do Leilão. Na saída, converse com Looker.':
     'In the service storeroom, face the overseer and examine the shipping desk to obtain the Auction Catalog. On your way out, talk to Looker.',
   'No jogo, abra': 'In-game, open',
-  'no jogo, deixe um casal compatível ou um Pokémon com Ditto na Creche, salve e reimporte o save no Diário. Para testar combinações antes, abra o simulador de PokeCriação.':
-    'in the game, leave a compatible pair or a Pokémon with Ditto at the Day Care, save and reimport the save in the Diary. To test combinations beforehand, open the PokéBreeding simulator.',
+  'no jogo, deixe um casal compatível ou um Pokémon com Ditto na Creche, salve e reimporte o save em Personalizar treinador. Para testar combinações antes, abra o simulador de PokeCriação.':
+    'in the game, leave a compatible pair or a Pokémon with Ditto at the Day Care, save and re-import your save under Customize Trainer. To test combinations beforehand, open the PokéBreeding simulator.',
   'No laboratório do Oak (Ala de Pesquisa, em Pallet), a':
     'At Oak’s lab (Research Wing, in Pallet), the',
   'No laboratório, entregue a encomenda. Oak chama você e o rival para receber a Pokédex e ferramentas para capturar Pokémon selvagens.':
@@ -3141,8 +3141,8 @@ export const EN_DICTIONARY = {
   'O resumo está incompleto ou corrompido.': 'The summary is incomplete or corrupted.',
   'O resumo fica só neste navegador e entra no Backup do progresso (Preferências). Reimportar substitui o resumo e preserva suas anotações manuais do Diário.':
     'The summary stays only in this browser and is included in the progress Backup (Preferences). Reimporting replaces the summary and preserves your manual Diary notes.',
-  'O resumo importado não traz a localização do save (campo a informar). Reimporte o save no Diário para atualizar.':
-    "The imported summary doesn't include the save location (field to be provided). Re-import your save in the Diary to update it.",
+  'O resumo importado não traz a localização do save (campo a informar). Reimporte o save em Personalizar treinador para atualizar.':
+    "The imported summary doesn't include the save location (field to be provided). Re-import your save under Customize Trainer to update it.",
   'O save é lido': 'The save is read',
   'O save marca': 'The save marks',
   'O SEU GUIA PARA POKÉMON BATTLE ADVANCED': 'YOUR GUIDE TO POKÉMON BATTLE ADVANCED',
@@ -5976,4 +5976,14 @@ export const EN_DICTIONARY = {
   '— talento Natureza Herdada usa a natureza da mãe (com Ditto, a do outro Pokémon).':
     "— the Inherited Nature talent uses the mother's nature (with Ditto, the other Pokémon's).",
   '🎒 **Minha equipe no PokéAtlas**': '🎒 **My team on PokéAtlas**',
+  'Nome, avatar, importação do save e backup do progresso.':
+    'Name, avatar, save import and progress backup.',
+  'Nome, avatar, importar save e backup': 'Name, avatar, save import and backup',
+  'Sua jornada registrada automaticamente a partir do save importado.':
+    'Your journey recorded automatically from your imported save.',
+  'Registros da sua jornada': 'Records of your journey',
+  'Ir para Personalizar treinador': 'Go to Customize Trainer',
+  'Importe o save em': 'Import your save under',
+  'O resumo fica só neste navegador e entra no Backup do progresso (logo abaixo). Reimportar substitui o resumo e preserva suas anotações manuais do Diário.':
+    'The summary stays only in this browser and is included in the Progress backup (right below). Re-importing replaces the summary and keeps your manual Diary notes.',
 };

@@ -239,8 +239,14 @@ const toolEntries = [
   [
     'trainer/diario',
     'Diário da jornada',
-    'Importar save e registros',
-    'diario jornada importar save backup',
+    'Registros da sua jornada',
+    'diario jornada registros progresso',
+  ],
+  [
+    'trainer/personalizar',
+    'Personalizar treinador',
+    'Nome, avatar, importar save e backup',
+    'personalizar treinador avatar nome importar save backup progresso',
   ],
   [
     'trainer/creche',

@@ -16,8 +16,8 @@ test('Meu Treinador abre na página inicial visual, sem save e sem abas', async 
   // Estado vazio convidativo, sem números inventados.
   await expect(page.locator('.trainer-hero')).toContainText('Importar meu save');
   await expect(page.locator('.trainer-badge.won')).toHaveCount(0);
-  await expect(page.locator('.trainer-tool-card')).toHaveCount(12);
-  await expect(page.locator('.trainer-tool-card.featured')).toHaveCount(2);
+  await expect(page.locator('.trainer-tool-card')).toHaveCount(15);
+  await expect(page.locator('.trainer-tool-card.featured')).toHaveCount(3);
   // Cartões logo abaixo do cartão do treinador; progresso vem depois.
   const heroBox = await page.locator('.trainer-hero').boundingBox();
   const toolsBox = await page.locator('.trainer-tool-grid').boundingBox();
@@ -36,7 +36,7 @@ test('Meu Treinador abre na página inicial visual, sem save e sem abas', async 
   await page.locator('.trainer-tool-card', { hasText: 'Diário da jornada' }).click();
   await expect(page.getByRole('region', { name: 'Diário da jornada' })).toBeVisible();
   await page.locator('.trainer-back').getByRole('button', { name: 'Meu treinador' }).click();
-  await expect(page.locator('.trainer-tool-card')).toHaveCount(12);
+  await expect(page.locator('.trainer-tool-card')).toHaveCount(15);
 
   // Link direto continua abrindo a ferramenta certa, também com voltar.
   await page.goto('/#trainer/falta');
@@ -45,7 +45,7 @@ test('Meu Treinador abre na página inicial visual, sem save e sem abas', async 
 });
 
 test('com save importado, o cartão mostra insígnias, progresso e equipe', async ({ page }) => {
-  await page.goto('/#trainer/diario');
+  await page.goto('/#trainer/personalizar');
   await page.setInputFiles('[aria-label="Arquivo save do jogo PUE"]', SAVE_FIXTURE);
   await page
     .locator('.save-import')

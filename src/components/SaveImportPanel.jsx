@@ -347,7 +347,7 @@ export default function SaveImportPanel({ resumo, onImport, flash }) {
           </div>
           <p className="save-resumo-fineprint">
             <Sparkles size={12} aria-hidden="true" /> O resumo fica só neste navegador e entra no
-            Backup do progresso (Preferências). Reimportar substitui o resumo e preserva suas
+            Backup do progresso (logo abaixo). Reimportar substitui o resumo e preserva suas
             anotações manuais do Diário.
           </p>
         </div>

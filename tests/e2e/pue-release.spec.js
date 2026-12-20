@@ -40,15 +40,19 @@ test('PUE 1.0.3 shows scripted locations on the map, Pokédex and Guide', async 
   await search.fill('Riolu');
   await page.getByRole('button', { name: 'Abrir Rota 3', exact: true }).press('Enter');
   await expect(page.locator('.destination-panel')).toContainText('Grota do Rochedo');
-  await page.getByRole('region', { name: 'Pokémon em Rota 3' })
-    .getByRole('button', { name: 'Ver captura de Riolu' }).click();
+  await page
+    .getByRole('region', { name: 'Pokémon em Rota 3' })
+    .getByRole('button', { name: 'Ver captura de Riolu' })
+    .click();
   await expect(page.getByRole('dialog')).toContainText('Aceite levá-lo', { ignoreCase: true });
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.goto('/#guide');
   await page.getByRole('button', { name: /O Fantasma da Pousada/ }).click();
   await expect(page.locator('.chapter-content')).toContainText('Roda dos Cogumelos');
-  await expect(page.getByRole('img', { name: 'Retrato próprio do PokéAtlas de Otto' })).toBeVisible();
+  await expect(
+    page.getByRole('img', { name: 'Retrato próprio do PokéAtlas de Otto' }),
+  ).toBeVisible();
   await page.getByRole('button', { name: /A Grota do Rochedo/ }).click();
   await expect(page.locator('.step-list')).toContainText('Tuca e Biel');
   await page.goto('/#leaders');
@@ -56,7 +60,9 @@ test('PUE 1.0.3 shows scripted locations on the map, Pokédex and Guide', async 
   await page.getByPlaceholder('Buscar treinador, local, Pokémon ou golpe').fill('Vado');
   await expect(page.getByRole('heading', { name: 'Vado, Tuca e Biel' })).toBeVisible();
   const participants = page.getByRole('list', { name: 'Participantes do confronto' });
-  await expect(participants.getByRole('img', { name: 'Retrato próprio do PokéAtlas de Tuca' })).toBeVisible();
+  await expect(
+    participants.getByRole('img', { name: 'Retrato próprio do PokéAtlas de Tuca' }),
+  ).toBeVisible();
 });
 
 test('PUE 1.0 scales Route 26 adversaries with the player team', async ({ page }) => {
@@ -90,7 +96,9 @@ test('PUE 1.0 maps New Bark encounters and shows the new release in the simulato
   await expect(page.locator('.pue-move-resources').first()).toContainText('PP por uso');
 });
 
-test('PUE 1.0 keeps the right portraits for each gym roster and the lighthouse scene', async ({ page }) => {
+test('PUE 1.0 keeps the right portraits for each gym roster and the lighthouse scene', async ({
+  page,
+}) => {
   await page.goto('/#leaders');
   await page.getByRole('button', { name: 'Equipe padrão' }).click();
   const giovanni = page.getByRole('img', { name: 'Retrato de confronto de Giovanni' });
@@ -111,7 +119,9 @@ test('PUE 1.0 keeps the right portraits for each gym roster and the lighthouse s
 test('PUE 1.0 leaves Misty’s card usable when her portrait fails to load', async ({ page }) => {
   await page.route('**/pue_v1_misty_10_luta.png', (route) => route.abort());
   await page.goto('/#leaders');
-  const misty = page.locator('.trainer-card').filter({ has: page.getByRole('heading', { name: 'Misty', exact: true }) });
+  const misty = page
+    .locator('.trainer-card')
+    .filter({ has: page.getByRole('heading', { name: 'Misty', exact: true }) });
   await misty.scrollIntoViewIfNeeded();
   await expect(misty.locator('.trainer-portrait')).toHaveCount(0);
   await expect(misty).toContainText('Misty');
@@ -137,7 +147,9 @@ test('PUE 1.0 shows the League portraits and labels own PokéAtlas art', async (
     await expect(image).toHaveAttribute('src', `/trainers/pue/versus/${file}`);
     await expect.poll(() => image.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
   }
-  const elisa = page.locator('.trainer-card').filter({ has: page.getByRole('heading', { name: 'Elisa', exact: true }) });
+  const elisa = page
+    .locator('.trainer-card')
+    .filter({ has: page.getByRole('heading', { name: 'Elisa', exact: true }) });
   await expect(elisa).toBeVisible();
   const elisaPortrait = elisa.getByRole('img', { name: 'Retrato próprio do PokéAtlas de Elisa' });
   await expect(elisaPortrait).toHaveAttribute('src', /^data:image\/webp;base64,/);
@@ -145,11 +157,15 @@ test('PUE 1.0 shows the League portraits and labels own PokéAtlas art', async (
   await expect(elisa.getByText('Arte própria do PokéAtlas', { exact: true })).toBeVisible();
 });
 
-test('PUE 1.0 shows Kai’s final portrait and own PokéAtlas portraits for the Galactic opponents', async ({ page }) => {
+test('PUE 1.0 shows Kai’s final portrait and own PokéAtlas portraits for the Galactic opponents', async ({
+  page,
+}) => {
   await page.route('**/pue_v1_proton_10_luta.png', (route) => route.abort());
   await page.goto('/#leaders');
   await page.getByRole('tab', { name: 'Rival', exact: true }).click();
-  const final = page.locator('.trainer-card').filter({ hasText: 'Final da Liga Pokémon · Planalto Índigo' });
+  const final = page
+    .locator('.trainer-card')
+    .filter({ hasText: 'Final da Liga Pokémon · Planalto Índigo' });
   const portrait = final.getByRole('img', { name: 'Retrato de confronto de Kai', exact: true });
   await portrait.scrollIntoViewIfNeeded();
   await expect(portrait).toHaveAttribute('src', /pue_v1_kai_liga_luta\.png$/);
@@ -162,31 +178,41 @@ test('PUE 1.0 shows Kai’s final portrait and own PokéAtlas portraits for the 
   await search.fill('rocket_proton');
   const proton = page.getByRole('heading', { name: 'Proton', exact: true });
   await proton.scrollIntoViewIfNeeded();
-  await expect(page.locator('.trainer-card').filter({ has: proton }).locator('.trainer-portrait')).toHaveCount(0);
+  await expect(
+    page.locator('.trainer-card').filter({ has: proton }).locator('.trainer-portrait'),
+  ).toHaveCount(0);
   await search.clear();
   await page.getByRole('combobox', { name: 'Filtrar facção' }).selectOption('galactic_grunt');
   await expect(page.getByRole('heading', { name: 'Recruta Galáctica', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Saturn', exact: true })).toBeVisible();
   for (const name of ['Recruta Galáctica', 'Recruta Galáctico', 'Saturn']) {
-    await expect(page.getByRole('img', { name: 'Retrato próprio do PokéAtlas de ' + name, exact: true })).toBeVisible();
+    await expect(
+      page.getByRole('img', { name: 'Retrato próprio do PokéAtlas de ' + name, exact: true }),
+    ).toBeVisible();
   }
 });
 
 test('PUE 1.0 illustrates the League rounds and exams in the journey guide', async ({ page }) => {
   await page.goto('/#guide');
   await page.getByRole('button', { name: /Da fase de grupos à final com Kai/ }).click();
-  await expect(page.getByRole('img', { name: 'Retrato de confronto de Kai' }))
-    .toHaveAttribute('src', /pue_v1_kai_liga_luta\.png$/);
+  await expect(page.getByRole('img', { name: 'Retrato de confronto de Kai' })).toHaveAttribute(
+    'src',
+    /pue_v1_kai_liga_luta\.png$/,
+  );
   const groups = page.locator('.step-list > li').nth(0);
   for (const name of ['Iara', 'Rael', 'Marcos', 'Vítor', 'Paula']) {
-    await expect(groups.getByRole('img', { name: `Retrato de confronto de ${name}` })).toBeVisible();
+    await expect(
+      groups.getByRole('img', { name: `Retrato de confronto de ${name}` }),
+    ).toBeVisible();
   }
   const bracket = page.locator('.step-list > li').nth(1);
   const dora = bracket.getByRole('img', { name: 'Retrato de confronto de Dora' });
   await dora.scrollIntoViewIfNeeded();
   await expect.poll(() => dora.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
   await expect(bracket).toContainText('Celso');
-  await expect(bracket.getByRole('img', { name: 'Retrato próprio do PokéAtlas de Celso' })).toHaveAttribute('src', /^data:image\/webp;base64,/);
+  await expect(
+    bracket.getByRole('img', { name: 'Retrato próprio do PokéAtlas de Celso' }),
+  ).toHaveAttribute('src', /^data:image\/webp;base64,/);
 
   await page.getByRole('button', { name: /As quatro assinaturas e Lance/ }).click();
   for (const name of ['Lorelei', 'Bruno', 'Agatha', 'Will', 'Lance']) {
@@ -198,23 +224,30 @@ test('PUE 1.0 uses the Rocket and Kai art for their own guide encounters', async
   await page.route('**/pue_v1_giovanni_10_luta.png', (route) => route.abort());
   await page.goto('/#guide');
   const chapter = page.locator('.chapter-content');
-  await expect(chapter.getByRole('img', { name: 'Retrato de confronto de Kai' }))
-    .toHaveAttribute('src', /pue_v1_kai_luta\.png$/);
+  await expect(chapter.getByRole('img', { name: 'Retrato de confronto de Kai' })).toHaveAttribute(
+    'src',
+    /pue_v1_kai_luta\.png$/,
+  );
 
   await page.getByRole('button', { name: /Escavação em Mt. Moon/ }).click();
-  await expect(chapter.getByRole('img', { name: 'Retrato de confronto de Proton' }))
-    .toHaveAttribute('src', /pue_v1_proton_10_luta\.png$/);
-  await expect(chapter.getByRole('img', { name: 'Retrato de confronto de Recruta da Equipe Rocket' })).toBeVisible();
+  await expect(
+    chapter.getByRole('img', { name: 'Retrato de confronto de Proton' }),
+  ).toHaveAttribute('src', /pue_v1_proton_10_luta\.png$/);
+  await expect(
+    chapter.getByRole('img', { name: 'Retrato de confronto de Recruta da Equipe Rocket' }),
+  ).toBeVisible();
 
   await page.getByRole('button', { name: /O Gyarados do cabo/ }).click();
   await expect(chapter.getByRole('img', { name: 'Retrato de confronto de Kai' })).toBeVisible();
-  await expect(chapter.getByRole('img', { name: 'Retrato de confronto de Proton' }))
-    .toHaveAttribute('src', /\/proton\.png$/);
+  await expect(
+    chapter.getByRole('img', { name: 'Retrato de confronto de Proton' }),
+  ).toHaveAttribute('src', /\/proton\.png$/);
 
   await page.getByRole('button', { name: /O leilão e Giovanni/ }).click();
   await expect(chapter.locator('.chapter-trainer')).toHaveCount(0);
-  await expect(chapter.getByRole('img', { name: 'Retrato de Ariana', exact: true }))
-    .toHaveAttribute('src', /ariana\.png$/);
+  await expect(
+    chapter.getByRole('img', { name: 'Retrato de Ariana', exact: true }),
+  ).toHaveAttribute('src', /ariana\.png$/);
 });
 
 test('PUE 1.0.2 links Skill Swap to TM48', async ({ page }) => {
@@ -230,7 +263,9 @@ test('PUE 1.0.2 links Skill Swap to TM48', async ({ page }) => {
   await expect(page.locator('.item-taught-move strong')).toHaveText('Skill Swap');
 });
 
-test('PUE 1.0.3 mostra os pesos e marcos do Safári e os adversários do ginásio de Blue', async ({ page }) => {
+test('PUE 1.0.3 mostra os pesos e marcos do Safári e os adversários do ginásio de Blue', async ({
+  page,
+}) => {
   await page.goto('/#map');
   await page.getByRole('button', { name: 'Abrir Zona Safari', exact: true }).click();
   const safari = page.getByRole('complementary', { name: 'Detalhes do destino' });
@@ -239,19 +274,26 @@ test('PUE 1.0.3 mostra os pesos e marcos do Safári e os adversários do ginási
   await safari.getByLabel('Área de encontro no destino').selectOption({
     label: 'Zona Safari · Vale da Grande Travessia (manada) (todos os modos de encontro)',
   });
-  await expect(safari.getByRole('button', { name: /Ver captura de Tauros em.*manada/ }))
-    .toContainText('Peso 60');
+  await expect(
+    safari.getByRole('button', { name: /Ver captura de Tauros em.*manada/ }),
+  ).toContainText('Peso 60');
 
   await page.goto('/#leaders');
   await page.getByRole('tab', { name: /^Adversários/ }).click();
   await page.getByPlaceholder('Buscar treinador, local, Pokémon ou golpe').fill('arena de Blue');
-  const cora = page.locator('.trainer-card').filter({ has: page.getByRole('heading', { name: 'Cora', exact: true }) });
-  const bento = page.locator('.trainer-card').filter({ has: page.getByRole('heading', { name: 'Bento', exact: true }) });
+  const cora = page
+    .locator('.trainer-card')
+    .filter({ has: page.getByRole('heading', { name: 'Cora', exact: true }) });
+  const bento = page
+    .locator('.trainer-card')
+    .filter({ has: page.getByRole('heading', { name: 'Bento', exact: true }) });
   await expect(cora).toContainText('Sandslash');
   await expect(cora).toContainText('Marowak');
   await expect(bento).toContainText('Dugtrio');
   await expect(bento).toContainText('Golem');
-  await expect(page.getByText(/Equipes conferidas com Project Ultimate Evolved 1.0.9/)).toBeVisible();
+  await expect(
+    page.getByText(/Equipes conferidas com Project Ultimate Evolved 1.0.9/),
+  ).toBeVisible();
 });
 
 test('PUE 1.0.2 organizes the journey and combat references into accessible tabs', async ({
@@ -366,11 +408,15 @@ test('the three PUE 1.0.2 planning tools use guide data and preserve talent poin
   await expect(page.getByLabel('Nível de Treinador', { exact: true })).toHaveValue('10');
 });
 
-test('uses Oak’s portrait and labels the illustrations of Daisy, Bill and Fuji', async ({ page }) => {
+test('uses Oak’s portrait and labels the illustrations of Daisy, Bill and Fuji', async ({
+  page,
+}) => {
   await page.goto('/#guide');
   const chapter = page.locator('.chapter-content');
   await page.getByRole('button', { name: /A luz sobre Pallet/ }).click();
-  const stepOak = chapter.locator('.step-list').getByRole('img', { name: 'Retrato de Professor Oak', exact: true });
+  const stepOak = chapter
+    .locator('.step-list')
+    .getByRole('img', { name: 'Retrato de Professor Oak', exact: true });
   await expect(stepOak).toHaveAttribute('src', '/trainers/pue/versus/oak.png');
 
   await page.getByRole('button', { name: /A encomenda e a Pokédex/ }).click();
@@ -381,10 +427,17 @@ test('uses Oak’s portrait and labels the illustrations of Daisy, Bill and Fuji
   await expect.poll(() => oak.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
   await expect(cover.getByRole('img', { name: 'Pikachu', exact: true })).toBeVisible();
   await expect(chapter.locator('.step-list')).toContainText('Daisy');
-  await expect(chapter.getByRole('img', { name: 'Retrato próprio do PokéAtlas de Daisy' })).toBeVisible();
-  for (const [title, name] of [['O Gyarados do cabo', 'Bill'], ['A Torre Pokémon e o catálogo', 'Sr. Fuji']]) {
+  await expect(
+    chapter.getByRole('img', { name: 'Retrato próprio do PokéAtlas de Daisy' }),
+  ).toBeVisible();
+  for (const [title, name] of [
+    ['O Gyarados do cabo', 'Bill'],
+    ['A Torre Pokémon e o catálogo', 'Sr. Fuji'],
+  ]) {
     await page.getByRole('button', { name: new RegExp(title) }).click();
-    const illustration = chapter.getByRole('img', { name: 'Retrato próprio do PokéAtlas de ' + name });
+    const illustration = chapter.getByRole('img', {
+      name: 'Retrato próprio do PokéAtlas de ' + name,
+    });
     await expect(illustration).toBeVisible();
     await expect.poll(() => illustration.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
     await expect(chapter.getByText('Arte própria do PokéAtlas', { exact: true })).toBeVisible();
@@ -393,10 +446,14 @@ test('uses Oak’s portrait and labels the illustrations of Daisy, Bill and Fuji
 
 test('Kai and Lia story portraits can be previewed and saved as avatars', async ({ page }) => {
   await page.goto('/#guide');
-  const profile = page.getByRole('button', { name: 'Personalizar treinador: Treinador', exact: true });
+  const profile = page.getByRole('button', { name: 'Meu treinador: Treinador', exact: true });
   await profile.click();
-  const dialog = page.getByRole('dialog', { name: 'Personalizar treinador', exact: true });
-  for (const [name, file] of [['Kai · História', 'pue_v1_kai.png'], ['Lia · História', 'pue_v1_lia.png']]) {
+  await page.getByRole('button', { name: 'Personalizar treinador', exact: true }).click();
+  const dialog = page.locator('.trainer-customize');
+  for (const [name, file] of [
+    ['Kai · História', 'pue_v1_kai.png'],
+    ['Lia · História', 'pue_v1_lia.png'],
+  ]) {
     await dialog.getByRole('radio', { name: name + ' PUE', exact: true }).check();
     const preview = dialog.getByRole('img', { name: 'Avatar: ' + name, exact: true });
     await expect(preview).toHaveAttribute('src', '/trainers/pue/versus/' + file);
@@ -404,8 +461,7 @@ test('Kai and Lia story portraits can be previewed and saved as avatars', async 
   }
   await dialog.getByRole('button', { name: 'Salvar perfil', exact: true }).click();
   await page.reload();
-  await expect(profile.getByRole('img', { name: 'Avatar: Lia · História', exact: true })).toHaveAttribute(
-    'src',
-    '/trainers/pue/versus/pue_v1_lia.png',
-  );
+  await expect(
+    profile.getByRole('img', { name: 'Avatar: Lia · História', exact: true }),
+  ).toHaveAttribute('src', '/trainers/pue/versus/pue_v1_lia.png');
 });

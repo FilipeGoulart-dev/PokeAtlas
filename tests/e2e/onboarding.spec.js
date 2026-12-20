@@ -6,7 +6,9 @@ const { source: encounterSource, coverage } = JSON.parse(
   readFileSync(new URL('../../src/data/game-locations.json', import.meta.url), 'utf8'),
 );
 
-test('seleciona uma skin do PUE nas boas-vindas e troca pelo editor de perfil', async ({ page }) => {
+test('seleciona uma skin do PUE nas boas-vindas e troca pelo editor de perfil', async ({
+  page,
+}) => {
   await mockSprites(page);
   await page.goto('/');
   const onboarding = page.getByTestId('welcome-onboarding');
@@ -16,14 +18,21 @@ test('seleciona uma skin do PUE nas boas-vindas e troca pelo editor de perfil', 
   await expect.poll(() => preview.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
   await onboarding.getByRole('button', { name: 'Continuar' }).click();
   await page.getByRole('button', { name: /Começar minha jornada/ }).click();
-  await expect(page.locator('.trainer-profile-button img')).toHaveAttribute('src', /pue_v1_kai_luta\.png$/);
+  await expect(page.locator('.trainer-profile-button img')).toHaveAttribute(
+    'src',
+    /pue_v1_kai_luta\.png$/,
+  );
   await page.reload();
-  await page.getByRole('button', { name: 'Personalizar treinador: Marina', exact: true }).click();
-  const dialog = page.getByRole('dialog', { name: 'Personalizar treinador', exact: true });
+  await page.getByRole('button', { name: 'Meu treinador: Marina', exact: true }).click();
+  await page.getByRole('button', { name: 'Personalizar treinador', exact: true }).click();
+  const dialog = page.locator('.trainer-customize');
   await expect(dialog.getByRole('radio', { name: 'Kai PUE', exact: true })).toBeChecked();
   await dialog.getByRole('radio', { name: 'Nádia PUE', exact: true }).check();
   await dialog.getByRole('button', { name: 'Salvar perfil' }).click();
-  await expect(page.locator('.trainer-profile-button img')).toHaveAttribute('src', /pue_v1_nadia_luta\.png$/);
+  await expect(page.locator('.trainer-profile-button img')).toHaveAttribute(
+    'src',
+    /pue_v1_nadia_luta\.png$/,
+  );
 });
 
 async function expectReadable(page, selectors) {
@@ -151,12 +160,17 @@ test('exibe tela de boas-vindas com personalização seguida de explicação ape
   await expect(
     aboutDialog.getByText('Filipe Goularte de Andrade Resende', { exact: true }),
   ).toBeVisible();
-  const encounterSummary = aboutDialog.getByRole('listitem').filter({ hasText: encounterSource.name });
+  const encounterSummary = aboutDialog
+    .getByRole('listitem')
+    .filter({ hasText: encounterSource.name });
   await expect(encounterSummary).toContainText(encounterSource.fileName);
   await expect(encounterSummary).toContainText(
-    coverage.encounterRecords.toLocaleString('pt-BR') + ' registros de encontro de ' +
-      coverage.speciesWithEncounters.toLocaleString('pt-BR') + ' espécies em ' +
-      coverage.encounterTables.toLocaleString('pt-BR') + ' tabelas',
+    coverage.encounterRecords.toLocaleString('pt-BR') +
+      ' registros de encontro de ' +
+      coverage.speciesWithEncounters.toLocaleString('pt-BR') +
+      ' espécies em ' +
+      coverage.encounterTables.toLocaleString('pt-BR') +
+      ' tabelas',
   );
   await expect(aboutDialog.getByRole('link', { name: /@FilipeGoulart-dev/ })).toHaveAttribute(
     'href',

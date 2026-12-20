@@ -88,7 +88,7 @@ export const TRAINER_TOOLS = [
     tab: 'diary',
     emoji: '📓',
     titulo: 'Diário da jornada',
-    descricao: 'Importe seu save e veja sua jornada registrada automaticamente.',
+    descricao: 'Sua jornada registrada automaticamente a partir do save importado.',
     cor: '#e97850',
   },
   {
@@ -189,6 +189,14 @@ export const TRAINER_TOOLS = [
     titulo: 'Estatísticas',
     descricao: 'Suas capturas por tipo e destinos completos.',
     cor: '#546e7a',
+  },
+  {
+    id: 'customize',
+    tab: 'customize',
+    emoji: '🎨',
+    titulo: 'Personalizar treinador',
+    descricao: 'Nome, avatar, importação do save e backup do progresso.',
+    cor: '#ad1457',
   },
   {
     id: 'nuzlocke',

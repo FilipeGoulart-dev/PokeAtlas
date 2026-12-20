@@ -116,10 +116,7 @@ test('mobile menu, no horizontal overflow and theme', async ({ page }) => {
   await expect(page.locator('.topbar-brand')).toContainText('ULTIMATE EVOLVED');
   await expect(page.locator('.sidebar')).toBeHidden();
   await page.getByRole('button', { name: 'Abrir menu' }).click();
-  await expect(page.locator('.menu-toggle')).toHaveAttribute(
-    'aria-expanded',
-    'true',
-  );
+  await expect(page.locator('.menu-toggle')).toHaveAttribute('aria-expanded', 'true');
   await expect(
     page.locator('.sidebar').getByRole('button', { name: 'Roteiro de captura' }),
   ).toBeVisible();
@@ -353,10 +350,9 @@ test('trainer name and original-game avatar preview, save and persist across pag
   request,
 }) => {
   await page.goto('/');
-  await page
-    .getByRole('button', { name: 'Personalizar treinador: Treinador', exact: true })
-    .click();
-  const dialog = page.getByRole('dialog', { name: 'Personalizar treinador', exact: true });
+  await page.getByRole('button', { name: 'Meu treinador: Treinador', exact: true }).click();
+  await page.getByRole('button', { name: 'Personalizar treinador', exact: true }).click();
+  const dialog = page.locator('.trainer-customize');
   await expect(dialog.getByRole('radio')).toHaveCount(36);
   await dialog.getByLabel('Nome do treinador').fill('  João de Kanto  ');
   await dialog.getByRole('radio', { name: 'Leaf Clássico', exact: true }).check();
@@ -366,7 +362,7 @@ test('trainer name and original-game avatar preview, save and persist across pag
     '/trainers/pue/versus/green_battle.png',
   );
   await dialog.getByRole('button', { name: 'Salvar perfil' }).click();
-  await expect(dialog).toHaveCount(0);
+  await expect(page.locator('.toast')).toContainText('Perfil do treinador atualizado!');
   await expect(page.locator('.profile-text')).toContainText('Olá, João de Kanto!');
   await expect(page.locator('.trainer-profile-button img')).toHaveAttribute(
     'src',
@@ -376,37 +372,33 @@ test('trainer name and original-game avatar preview, save and persist across pag
   await page.getByRole('button', { name: 'Mapa de encontros', exact: true }).click();
   await page.reload();
   await expect(page.locator('.profile-text')).toContainText('João de Kanto');
-  await page
-    .getByRole('button', { name: 'Personalizar treinador: João de Kanto', exact: true })
-    .click();
+  await page.getByRole('button', { name: 'Meu treinador: João de Kanto', exact: true }).click();
+  await page.getByRole('button', { name: 'Personalizar treinador', exact: true }).click();
   await expect(dialog.getByRole('radio', { name: 'Leaf Clássico', exact: true })).toBeChecked();
   await expect(dialog.getByLabel('Nome do treinador')).toHaveValue('João de Kanto');
   for (const name of ['red_battle', 'green_battle'])
     expect((await request.get(`/trainers/pue/versus/${name}.png`)).status()).toBe(200);
 });
 
-test('trainer edits cancel without saving and whitespace-only names are rejected', async ({
+test('trainer edits without saving are discarded and whitespace-only names are rejected', async ({
   page,
 }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Preferências', exact: true }).click();
   await page.getByRole('button', { name: /Personalizar nome e avatar/ }).click();
-  const dialog = page.getByRole('dialog', { name: 'Personalizar treinador', exact: true });
+  const dialog = page.locator('.trainer-customize');
   await dialog.getByLabel('Nome do treinador').fill('   ');
   await dialog.getByRole('button', { name: 'Salvar perfil' }).click();
   await expect(dialog.getByRole('alert')).toHaveText('Digite um nome para o seu treinador.');
   await expect(dialog.getByLabel('Nome do treinador')).toBeFocused();
   await dialog.getByLabel('Nome do treinador').fill('Misty fã');
   await dialog.getByRole('radio', { name: 'Misty Clássico', exact: true }).check();
-  await dialog.getByRole('button', { name: 'Cancelar' }).click();
+  await page.locator('.trainer-back').getByRole('button', { name: 'Meu treinador' }).click();
   await expect(page.locator('.profile-text')).toContainText('Olá, Treinador!');
-  await page
-    .getByRole('button', { name: 'Personalizar treinador: Treinador', exact: true })
-    .click();
+  await page.getByRole('button', { name: 'Personalizar treinador', exact: true }).click();
   await expect(dialog.getByRole('radio', { name: 'Rival Clássico', exact: true })).toBeChecked();
   await dialog.getByLabel('Nome do treinador').fill('Outro nome');
-  await page.keyboard.press('Escape');
   await page.reload();
   await expect(page.locator('.profile-text')).toContainText('Olá, Treinador!');
 });
@@ -420,10 +412,9 @@ test('trainer profile works on mobile, with keyboard avatar selection and malfor
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await page
-    .getByRole('button', { name: 'Personalizar treinador: Treinador', exact: true })
-    .click();
-  const dialog = page.getByRole('dialog', { name: 'Personalizar treinador', exact: true });
+  await page.getByRole('button', { name: 'Meu treinador: Treinador', exact: true }).click();
+  await page.getByRole('button', { name: 'Personalizar treinador', exact: true }).click();
+  const dialog = page.locator('.trainer-customize');
   const input = dialog.getByLabel('Nome do treinador');
   await expect(input).toHaveAttribute('maxlength', '24');
   await input.fill('Treinadora Ágata');
@@ -438,7 +429,7 @@ test('trainer profile works on mobile, with keyboard avatar selection and malfor
   await dialog.getByRole('button', { name: 'Salvar perfil' }).click();
   await expect(
     page.getByRole('button', {
-      name: 'Personalizar treinador: Treinadora Ágata',
+      name: 'Meu treinador: Treinadora Ágata',
       exact: true,
     }),
   ).toBeVisible();

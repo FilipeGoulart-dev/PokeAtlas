@@ -1,4 +1,4 @@
-import { ChevronRight, Clock, Download, MapPin, Sparkles, Upload, Wallet } from 'lucide-react';
+import { ChevronRight, Clock, MapPin, Palette, Sparkles, Upload, Wallet } from 'lucide-react';
 import PokemonSprite from './PokemonSprite.jsx';
 import BadgeSeal from './BadgeSeal.jsx';
 import { trainerAvatarPath } from '../trainerProfile.js';
@@ -46,7 +46,7 @@ const EMPTY_BADGES = [
  * Com save importado mostra nome do jogo, insígnias, tempo e localização;
  * sem save, convida a importar — sem nenhum número inventado.
  */
-export function TrainerHeroCard({ profile, model, manualLine, onOpenSettings, onImportSave }) {
+export function TrainerHeroCard({ profile, model, manualLine, onCustomize }) {
   return (
     <div className="trainer-hero trainer-hero-card">
       <div className="trainer-hero-main">
@@ -84,12 +84,12 @@ export function TrainerHeroCard({ profile, model, manualLine, onOpenSettings, on
         </div>
         <div className="trainer-hero-actions">
           {!model && (
-            <button className="primary-button" onClick={onImportSave}>
+            <button className="primary-button" onClick={onCustomize}>
               <Upload size={15} aria-hidden="true" /> Importar meu save
             </button>
           )}
-          <button className="secondary-button" onClick={onOpenSettings}>
-            <Download size={15} aria-hidden="true" /> Backup do progresso
+          <button className="secondary-button" onClick={onCustomize}>
+            <Palette size={15} aria-hidden="true" /> Personalizar treinador
           </button>
         </div>
       </div>
