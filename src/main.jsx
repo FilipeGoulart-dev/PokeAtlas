@@ -65,6 +65,8 @@ import Modal from './components/Modal.jsx';
 import PokemonDetail from './components/PokemonDetail.jsx';
 import SettingsModal from './components/SettingsModal.jsx';
 import AboutModal from './components/AboutModal.jsx';
+import PwaPrompts from './components/PwaPrompts.jsx';
+import { PWA_OFFLINE_READY_EVENT, PWA_UPDATE_EVENT } from './pwa.js';
 import PokedexPage from './pages/PokedexPage.jsx';
 import GuidePage from './pages/GuidePage.jsx';
 import LeadersPage from './pages/LeadersPage.jsx';
@@ -73,6 +75,7 @@ import './dark-theme.css';
 import './features.css';
 import './atlasNavigation.css';
 import './polish.css';
+import './pwa.css';
 
 // Páginas pesadas carregam sob demanda (code splitting) para abrir a Pokédex mais rápido.
 const CaptureRoutePage = lazy(() => import('./pages/CaptureRoutePage.jsx'));
@@ -980,6 +983,7 @@ function App() {
         />
       )}
       {about && <AboutModal onClose={() => setAbout(false)} />}
+      <PwaPrompts />
       {toast && (
         <div className="toast" role="status">
           <CheckCircle2 size={19} />
@@ -997,11 +1001,12 @@ createRoot(document.getElementById('root')).render(<App />);
 // Service worker (apenas no build de produção): app instalável e offline.
 //
 // `registerType: 'autoUpdate'` + skipWaiting/clientsClaim no vite.config.js
-// fazem o SW novo assumir na hora; o `virtual:pwa-register` então recarrega a
-// página uma única vez (evento `activated` com `isUpdate`). Sem isso o SW
-// novo ficava em "waiting" e o navegador seguia servindo o index.html e os
-// chunks antigos do precache — o site publicado parecia "não carregar" as
-// mudanças.
+// fazem o SW novo assumir na hora — sem isso ele ficava em "waiting" e o
+// navegador seguia servindo o index.html e os chunks antigos do precache, e
+// o site publicado parecia "não carregar" as mudanças. Em vez de recarregar
+// a página no meio da leitura, o `onNeedReload` avisa com um cartão discreto
+// ("Nova versão disponível · Recarregar"); quem deixar para depois já abre
+// na versão nova na próxima visita, porque o SW novo já está no controle.
 //
 // Além do check automático do navegador (a cada navegação), verificamos se há
 // versão nova de hora em hora, para quem deixa a aba aberta não ficar preso.
@@ -1011,9 +1016,27 @@ if (
   import.meta.env.BASE_URL === '/PokeAtlas/' &&
   'serviceWorker' in navigator
 ) {
+  // Se uma página sob demanda tentar carregar um chunk da versão anterior
+  // (apagado do cache na atualização), recarrega uma vez para a versão nova
+  // em vez de mostrar erro.
+  window.addEventListener('vite:preloadError', () => {
+    try {
+      if (sessionStorage.getItem('pokeatlas-preload-reload')) return;
+      sessionStorage.setItem('pokeatlas-preload-reload', '1');
+    } catch {
+      // Sem sessionStorage, recarrega mesmo assim: é melhor que a tela quebrada.
+    }
+    window.location.reload();
+  });
   import('virtual:pwa-register').then(({ registerSW }) =>
     registerSW({
       immediate: true,
+      onNeedReload() {
+        window.dispatchEvent(new Event(PWA_UPDATE_EVENT));
+      },
+      onOfflineReady() {
+        window.dispatchEvent(new Event(PWA_OFFLINE_READY_EVENT));
+      },
       onRegisteredSW(_swUrl, registration) {
         if (!registration) return;
         setInterval(() => registration.update().catch(() => {}), 60 * 60 * 1000);

@@ -120,9 +120,9 @@ O mapa 3D exibe os encontros documentados nos arquivos do PUE.
 
 ### 7. PWA, Backup e Desempenho
 
-- **Instalável e offline** (`vite-plugin-pwa`): aplicação, dados, sprites locais, itens, fontes e mapa de Kanto ficam em cache após a primeira visita. Outras imagens são carregadas sob demanda. Um selo “Modo offline” aparece sem conexão.
+- **Instalável e offline** (`vite-plugin-pwa`): aplicação, dados, sprites locais, itens, fontes e mapa de Kanto ficam em cache após a primeira visita; retratos, artes e sprites externos já vistos entram em cache sob demanda. Um selo “Modo offline” aparece sem conexão e um cartão discreto oferece **instalar** quando o navegador permite (dispensar segura o convite por 30 dias). Save importado e progresso já são locais e seguem funcionando offline.
 - **Backup do progresso** (Preferências): exportar/importar arquivo JSON ou **código de transferência** `PKA1.` para copiar e colar entre aparelhos, com validação e confirmação antes de restaurar.
-- **Atualização automática do app publicado**: o service worker usa `skipWaiting` + `clientsClaim`, assume as abas abertas na hora e recarrega a página uma única vez para trocar o `index.html` e os chunks antigos pelos novos. O rodapé mostra um carimbo `build AAAA-MM-DD HH:MM UTC`, útil para confirmar qual versão o navegador carregou. Detalhes em [`docs/pwa-atualizacao.md`](docs/pwa-atualizacao.md).
+- **Atualização automática do app publicado**: o service worker usa `skipWaiting` + `clientsClaim` e assume as abas abertas na hora; em vez de recarregar no meio da leitura, um cartão discreto avisa **“Nova versão disponível”** com botão de recarregar (quem deixar para depois já abre na versão nova na próxima visita). O rodapé mostra um carimbo `build AAAA-MM-DD HH:MM UTC`, útil para confirmar qual versão o navegador carregou. Detalhes em [`docs/pwa-atualizacao.md`](docs/pwa-atualizacao.md).
 - **Code splitting**: mapa, catálogos, PokeCriação, montador, ferramentas, quiz e treinador carregam sob demanda (e são pré-carregados quando o navegador fica ocioso). O mapa de fundo foi convertido para **WebP** (3,1 MB → 433 KB).
 - `main.jsx` foi dividido em `src/pages/`, `src/components/` e `src/hooks/`.
 

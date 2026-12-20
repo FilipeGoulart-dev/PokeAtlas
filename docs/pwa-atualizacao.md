@@ -42,8 +42,13 @@ Com `registerType: 'autoUpdate'` (já configurado), o fluxo passa a ser:
 2. O SW novo instala, chama `self.skipWaiting()` e ativa na hora.
 3. `clientsClaim()` faz o SW novo assumir as abas já abertas.
 4. `cleanupOutdatedCaches()` (padrão do `generateSW`) apaga o precache antigo.
-5. O evento `activated` com `isUpdate` dispara **um** reload da página, que
-   passa a usar o `index.html` e os chunks novos.
+5. O evento `activated` com `isUpdate` chama o `onNeedReload` do registro
+   (`src/main.jsx`), que mostra um cartão discreto **“Nova versão do
+   PokéAtlas disponível”** com botão **Recarregar** (`PwaPrompts.jsx`) — sem
+   recarregar a página no meio da leitura. Quem deixar para depois já abre
+   na versão nova na próxima visita, porque o SW novo já está no controle;
+   se uma página sob demanda pedir um chunk da versão anterior, o
+   `vite:preloadError` recarrega uma vez para a versão nova.
 
 ### Carimbo de versão
 
@@ -71,3 +76,21 @@ Uma vez só, no navegador:
    necessário, limpar os dados do site nas configurações do navegador.
 
 Depois desta correção o app se atualiza sozinho, sem passo manual.
+
+## Modo offline (o que fica em cache)
+
+- **Precache** (primeira visita): app, datasets da wiki (dentro dos chunks),
+  sprites locais, itens, fontes, ícones, mapa de Kanto, mapa-múndi, artes da
+  creche/guia e retratos clássicos de treinadores.
+- **Cache sob demanda**: retratos de adversários, GIFs/artes grandes e
+  **sprites externos já vistos** (CDN PokeStats e repositório PokeAPI, até
+  800 imagens por 30 dias). Sprite externo nunca visto continua precisando
+  de conexão; a interface cai para o sprite local/placeholder.
+- **Instalação**: manifest preso ao escopo `/PokeAtlas/` (o app instalado
+  sempre abre a produção, nunca um preview) com atalhos para Pokédex, Mapa
+  e Meu treinador. O convite de instalação é um cartão discreto que só
+  aparece quando o navegador oferece o prompt; dispensar segura por 30 dias.
+- **Previews de PR** não registram service worker próprio e a navegação
+  deles está fora do fallback do SW de produção
+  (`navigateFallbackDenylist`), então preview nunca é servido com cache da
+  produção.

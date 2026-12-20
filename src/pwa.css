@@ -1,0 +1,72 @@
+/* Avisos discretos do PWA (instalar / nova versão / pronto offline).
+   Mesmo espírito visual do toast: cartão flutuante, sem bloquear a leitura. */
+.pwa-prompt {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 190;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(420px, calc(100vw - 36px));
+  padding: 14px 16px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 40px rgb(20 30 29 / 18%);
+  animation: fadeIn 0.2s;
+}
+.pwa-prompt > svg {
+  flex: none;
+  color: var(--green);
+}
+.pwa-prompt p {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.pwa-prompt p span {
+  color: var(--muted);
+}
+.pwa-prompt-primary {
+  flex: none;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--green);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pwa-prompt-primary:hover {
+  filter: brightness(1.08);
+}
+.pwa-prompt-close {
+  flex: none;
+  display: flex;
+  padding: 6px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.pwa-prompt-close:hover {
+  color: var(--text);
+}
+[data-theme='dark'] .pwa-prompt-primary {
+  color: #14251c;
+}
+@media (max-width: 640px) {
+  .pwa-prompt {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+}
