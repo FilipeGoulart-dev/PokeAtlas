@@ -66,8 +66,6 @@ import PokemonDetail from './components/PokemonDetail.jsx';
 import SettingsModal from './components/SettingsModal.jsx';
 import AboutModal from './components/AboutModal.jsx';
 import PokedexPage from './pages/PokedexPage.jsx';
-import GuidePage from './pages/GuidePage.jsx';
-import LeadersPage from './pages/LeadersPage.jsx';
 import './styles.css';
 import './dark-theme.css';
 import './features.css';
@@ -104,6 +102,10 @@ const QuizPage = lazy(() => import('./pages/QuizPage.jsx'));
 const TrainerPage = lazy(() => import('./pages/TrainerPage.jsx'));
 const WaterPage = lazy(() => import('./pages/WaterPage.jsx'));
 const OddsPage = lazy(() => import('./pages/OddsPage.jsx'));
+// Guia e Líderes também sob demanda: carregam os retratos próprios embutidos
+// (arte do PokéAtlas), que não devem pesar a abertura da Pokédex.
+const GuidePage = lazy(() => import('./pages/GuidePage.jsx'));
+const LeadersPage = lazy(() => import('./pages/LeadersPage.jsx'));
 
 const PAGES = [
   'pokedex',

@@ -18,7 +18,7 @@ import { ChevronRight, Shield, Sparkles, Info, Search } from 'lucide-react';
 import '../catalogues.css';
 import './LeadersPage.css';
 
-function TrainerPortrait({ portrait, name, illustrative, compact }) {
+function TrainerPortrait({ portrait, name, illustrative, own, compact }) {
   const [failedPortrait, setFailedPortrait] = useState(null);
   if (!portrait || portrait === failedPortrait) return null;
 
@@ -30,7 +30,13 @@ function TrainerPortrait({ portrait, name, illustrative, compact }) {
     >
       <img
         src={characterPortraitPath(portrait)}
-        alt={(illustrative ? 'Retrato ilustrativo de ' : 'Retrato de confronto de ') + name}
+        alt={
+          (illustrative
+            ? 'Retrato ilustrativo de '
+            : own
+              ? 'Retrato próprio do PokéAtlas de '
+              : 'Retrato de confronto de ') + name
+        }
         loading="lazy"
         onError={() => setFailedPortrait(portrait)}
       />
@@ -45,6 +51,7 @@ function BattlePoster({
   level,
   portrait,
   illustrative,
+  own,
   accent,
   details,
   children,
@@ -53,13 +60,14 @@ function BattlePoster({
     <div className="battle-poster" style={{ '--poster-accent': accent }}>
       <div className="trainer-overview">
         {portrait && (
-          <TrainerPortrait portrait={portrait} name={name} illustrative={illustrative} />
+          <TrainerPortrait portrait={portrait} name={name} illustrative={illustrative} own={own} />
         )}
         <div className="battle-poster-info">
           {label && <span className="eyebrow">{label}</span>}
           <h3>{name}</h3>
           {area && <p>{area}</p>}
           {illustrative && <small className="portrait-note">Retrato ilustrativo</small>}
+          {own && <small className="portrait-note">Arte própria do PokéAtlas</small>}
           <div className="battle-poster-meta">
             {details}
             {level && <span className="trainer-level">Nv. {level}</span>}
@@ -192,6 +200,7 @@ function BattleCard({ record, onPokemon }) {
         level={party.length > 0 ? (record.levelRange ?? levelLabel) : undefined}
         portrait={image?.file}
         illustrative={image?.illustrative}
+        own={image?.own}
         accent={factionAccent[record.faction]}
       >
         {record.scaling && (
@@ -227,18 +236,27 @@ function BattleCard({ record, onPokemon }) {
         )}
         {record.participants && (
           <ul className="battle-participants" aria-label="Participantes do confronto">
-            {record.participants.map(({ name }) => (
-              <li key={name}>
-                <TrainerPortrait
-                  portrait={characterPortrait('guide-' + name.toLowerCase())?.file}
-                  name={name}
-                  illustrative
-                  compact
-                />
-                <span>{name}</span>
-                <small className="portrait-note">Retrato ilustrativo</small>
-              </li>
-            ))}
+            {record.participants.map(({ name }) => {
+              const participant = characterPortrait('guide-' + name.toLowerCase());
+              return (
+                <li key={name}>
+                  <TrainerPortrait
+                    portrait={participant?.file}
+                    name={name}
+                    illustrative={participant?.illustrative}
+                    own={participant?.own}
+                    compact
+                  />
+                  <span>{name}</span>
+                  {participant?.illustrative && (
+                    <small className="portrait-note">Retrato ilustrativo</small>
+                  )}
+                  {participant?.own && (
+                    <small className="portrait-note">Arte própria do PokéAtlas</small>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
         {record.teams && (
@@ -610,8 +628,9 @@ export default function LeadersPage({ onPokemon, playerId }) {
       </SectionTabs>
       <p className="info-note">
         Equipes conferidas com {release.title} {release.leadersVersion} (auditoria de 19 dez 2026);
-        retratos conferidos com os arquivos do jogo (PUE 1.0.9); a Equipe Galáctica, sem arte no
-        jogo, usa retrato próprio do PokéAtlas — quem não tem arte aparece como retrato ilustrativo.
+        retratos conferidos com os arquivos do jogo (PUE 1.0.9); quem não tem arte no jogo (Equipe
+        Galáctica, Liga História, regionais sem classe mapeada e NPCs do guia) usa retrato próprio
+        do PokéAtlas, identificado no cartão.
       </p>
       <p className="source-note">
         <Info size={14} />
