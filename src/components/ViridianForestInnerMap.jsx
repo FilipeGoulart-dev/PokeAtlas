@@ -7,8 +7,11 @@ import './ViridianForestInnerMap.css';
 // Deer Glade), desenhado das coordenadas reais do PUE 1.0.9
 // (data/minimap.json e data/maps/*.json do jogo). Nada aqui é posição
 // inventada: caminhos, grama alta, árvores, paredes e pinos vêm dos arquivos.
-// O visual é ilustrado (formas orgânicas, copas em camadas, luz nas
-// clareiras), mas cada forma nasce do retângulo/ponto real do jogo.
+// O visual é ilustração pintada de fantasia (aquarela/gouache, mapa de
+// RPG — Modelo 1 aprovado pelo Filipe): copas pintadas com pincelada,
+// caminhos de areia clara, luz dourada nas clareiras e névoa fria no
+// Bosque Antigo. É só estilo: cada forma nasce do retângulo/ponto real
+// do jogo, sem elemento inventado da imagem de referência.
 const { bounds } = data;
 const W = bounds.maxX - bounds.minX;
 const H = bounds.maxZ - bounds.minZ;
@@ -118,38 +121,38 @@ function MapDefs() {
   return (
     <defs>
       <radialGradient id="vf-ground-grad" cx="42%" cy="38%" r="85%">
-        <stop offset="0%" stopColor="#3d6443" />
-        <stop offset="55%" stopColor="#2e4f36" />
-        <stop offset="100%" stopColor="#1d3626" />
+        <stop offset="0%" stopColor="#8fbc67" />
+        <stop offset="55%" stopColor="#5d8f52" />
+        <stop offset="100%" stopColor="#33573c" />
       </radialGradient>
       <linearGradient id="vf-path-grad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#dcc493" />
-        <stop offset="55%" stopColor="#c9ab74" />
-        <stop offset="100%" stopColor="#b08d55" />
+        <stop offset="0%" stopColor="#f2e2b2" />
+        <stop offset="55%" stopColor="#e3c88d" />
+        <stop offset="100%" stopColor="#c8a468" />
       </linearGradient>
       <radialGradient id="vf-grass-grad" cx="50%" cy="42%" r="75%">
-        <stop offset="0%" stopColor="#6fae5f" />
-        <stop offset="70%" stopColor="#4d8a4c" />
-        <stop offset="100%" stopColor="#3a7040" />
+        <stop offset="0%" stopColor="#a8cf6d" />
+        <stop offset="70%" stopColor="#6fa855" />
+        <stop offset="100%" stopColor="#4c7f45" />
       </radialGradient>
       <radialGradient id="vf-canopy-a" cx="36%" cy="30%" r="80%">
-        <stop offset="0%" stopColor="#5d9a5e" />
-        <stop offset="55%" stopColor="#33663f" />
-        <stop offset="100%" stopColor="#1c3d27" />
+        <stop offset="0%" stopColor="#8fbf6a" />
+        <stop offset="55%" stopColor="#477c4c" />
+        <stop offset="100%" stopColor="#234a30" />
       </radialGradient>
       <radialGradient id="vf-canopy-b" cx="38%" cy="28%" r="80%">
-        <stop offset="0%" stopColor="#74a95c" />
-        <stop offset="55%" stopColor="#40734a" />
-        <stop offset="100%" stopColor="#22452d" />
+        <stop offset="0%" stopColor="#a5c96e" />
+        <stop offset="55%" stopColor="#568c52" />
+        <stop offset="100%" stopColor="#2b5436" />
       </radialGradient>
       <radialGradient id="vf-canopy-c" cx="34%" cy="32%" r="80%">
-        <stop offset="0%" stopColor="#4c8a63" />
-        <stop offset="55%" stopColor="#2a5a3c" />
-        <stop offset="100%" stopColor="#173322" />
+        <stop offset="0%" stopColor="#79b273" />
+        <stop offset="55%" stopColor="#3c6e49" />
+        <stop offset="100%" stopColor="#1d4230" />
       </radialGradient>
       <radialGradient id="vf-glow" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stopColor="#ffe9a8" stopOpacity="0.85" />
-        <stop offset="45%" stopColor="#f7cf72" stopOpacity="0.38" />
+        <stop offset="0%" stopColor="#fff0b0" stopOpacity="0.95" />
+        <stop offset="45%" stopColor="#f7cf72" stopOpacity="0.5" />
         <stop offset="100%" stopColor="#f7cf72" stopOpacity="0" />
       </radialGradient>
       <radialGradient id="vf-mist" cx="50%" cy="50%" r="50%">
@@ -165,6 +168,18 @@ function MapDefs() {
         <stop offset="62%" stopColor="#000000" stopOpacity="0" />
         <stop offset="100%" stopColor="#06130b" stopOpacity="0.55" />
       </radialGradient>
+      {/* Grão de papel de aquarela e pinceladas: textura pintada sobre o
+          desenho, sem mover nenhuma forma real. */}
+      <filter id="vf-paper" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" />
+        <feColorMatrix type="matrix" values="0 0 0 0 0.23  0 0 0 0 0.18  0 0 0 0 0.08  0 0 0 0.55 0" />
+      </filter>
+      <pattern id="vf-brush" width="90" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+        <ellipse cx="18" cy="14" rx="17" ry="4.6" fill="#ffffff" opacity="0.16" />
+        <ellipse cx="58" cy="34" rx="21" ry="5.2" fill="#1d4230" opacity="0.14" />
+        <ellipse cx="30" cy="56" rx="15" ry="4" fill="#ffeeb2" opacity="0.15" />
+        <ellipse cx="76" cy="62" rx="13" ry="3.6" fill="#ffffff" opacity="0.12" />
+      </pattern>
       <clipPath id="vf-ground-clip">
         {[...data.forest.ground, ...data.oldWoods.ground].map(([x, z, w, h], i) => (
           <rect
@@ -178,9 +193,9 @@ function MapDefs() {
         ))}
       </clipPath>
       <linearGradient id="vf-roof" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#b06a44" />
-        <stop offset="55%" stopColor="#8a4f30" />
-        <stop offset="100%" stopColor="#6e3c24" />
+        <stop offset="0%" stopColor="#cf7f47" />
+        <stop offset="55%" stopColor="#b05f33" />
+        <stop offset="100%" stopColor="#8a4526" />
       </linearGradient>
       {/* Copas em camadas: sombra no chão, três massas de folhas e um
           brilho no canto onde a luz bate. Seis variantes reaproveitadas. */}
@@ -193,12 +208,17 @@ function MapDefs() {
         ['vf-tree-5', 'vf-canopy-c', 7, 1, -5, -5, -2, -6],
       ].map(([id, grad, ax, ay, bx, by, cx, cy]) => (
         <g key={id} id={id}>
-          <ellipse cx="3" cy="8" rx="13" ry="4.6" fill="#0a1d11" opacity="0.38" />
+          <ellipse cx="3" cy="8" rx="13" ry="4.6" fill="#1d4230" opacity="0.34" />
           <circle cx={ax} cy={ay} r="9.5" fill={`url(#${grad})`} />
           <circle cx={bx} cy={by} r="8.5" fill={`url(#${grad})`} />
           <circle cx={cx} cy={cy} r="8" fill={`url(#${grad})`} />
-          <circle cx={cx - 3} cy={cy - 3.4} r="3.1" fill="#cfe8a8" opacity="0.5" />
-          <circle cx={ax + 2.4} cy={ay - 3} r="2.2" fill="#e6f2bc" opacity="0.4" />
+          <circle cx={cx - 3} cy={cy - 3.4} r="3.1" fill="#eaf3b2" opacity="0.65" />
+          <circle cx={ax + 2.4} cy={ay - 3} r="2.2" fill="#f4f6c4" opacity="0.55" />
+          {/* Pinceladas visíveis: dabs claros e escuros sobre a copa */}
+          <ellipse cx={ax - 2} cy={ay + 2.6} rx="4.6" ry="1.7" fill="#173322" opacity="0.35" transform={`rotate(-24 ${ax - 2} ${ay + 2.6})`} />
+          <ellipse cx={bx + 1.6} cy={by - 2.8} rx="4.2" ry="1.6" fill="#cfe89a" opacity="0.5" transform={`rotate(-18 ${bx + 1.6} ${by - 2.8})`} />
+          <ellipse cx={cx + 2.8} cy={cy + 2.2} rx="3.8" ry="1.5" fill="#2b5436" opacity="0.4" transform={`rotate(14 ${cx + 2.8} ${cy + 2.2})`} />
+          <ellipse cx={bx - 3} cy={by + 3.4} rx="3.4" ry="1.4" fill="#9cc96e" opacity="0.45" transform={`rotate(-30 ${bx - 3} ${by + 3.4})`} />
         </g>
       ))}
       {[
@@ -272,6 +292,20 @@ function Lodge({ building }) {
         height={h * 0.3}
         rx="2"
       />
+      {[0.3, 0.52, 0.74].map((fy) => (
+        <line
+          key={fy}
+          className="vf-roof-tile"
+          x1={x + w * (0.5 - fy * 0.62)}
+          x2={x + w * (0.5 + fy * 0.62)}
+          y1={y + h * (-0.16 + fy * 0.62)}
+          y2={y + h * (-0.16 + fy * 0.62)}
+        />
+      ))}
+      <path
+        className="vf-smoke"
+        d={`M ${x + w * 0.745} ${y - h * 0.12} q ${w * 0.1} ${-h * 0.22} ${w * 0.02} ${-h * 0.4} q ${-w * 0.06} ${-h * 0.16} ${w * 0.08} ${-h * 0.3}`}
+      />
       {[0.18, 0.44, 0.7].map((fx) => (
         <rect
           key={fx}
@@ -321,7 +355,7 @@ function Geometry({ zone, showGrass, oldWoods = false }) {
       ))}
       {zone.trees.map(([x, z], i) => {
         const variant = Math.floor(hash(x, z, 5) * 6);
-        const scale = 0.82 + hash(x, z, 9) * 0.55;
+        const scale = 1.22 + hash(x, z, 9) * 0.78;
         const rotate = Math.floor(hash(z, x, 13) * 360);
         return (
           <use
@@ -424,6 +458,13 @@ export default function ViridianForestInnerMap() {
             {glows.map((pin, gi) => (
               <g key={pin.id}>
                 <ellipse
+                  className="vf-clearing-pool"
+                  cx={sx(pin.pos[0])}
+                  cy={sy(pin.pos[1])}
+                  rx="46"
+                  ry="36"
+                />
+                <ellipse
                   className="vf-clearing-glow"
                   cx={sx(pin.pos[0])}
                   cy={sy(pin.pos[1])}
@@ -487,6 +528,29 @@ export default function ViridianForestInnerMap() {
             y1={sy(strip.maxZ)}
             y2={sy(strip.maxZ)}
           />
+          {/* Cogumelos pintados na Roda dos Cogumelos (sublocal real) */}
+          <g aria-hidden="true">
+            {data.pins
+              .filter((pin) => pin.id === 'vfo_cogumelos')
+              .flatMap((pin) =>
+                Array.from({ length: 7 }, (_, mi) => {
+                  const mx = sx(pin.pos[0]) + (hash(mi, 3, 61) - 0.5) * 64;
+                  const my = sy(pin.pos[1]) + (hash(3, mi, 67) - 0.5) * 48;
+                  const ms = 0.7 + hash(mi, 9, 71) * 0.7;
+                  return (
+                    <g key={mi} transform={`translate(${mx.toFixed(1)} ${my.toFixed(1)}) scale(${ms.toFixed(2)})`}>
+                      <rect x="-1.6" y="0" width="3.2" height="6" rx="1.4" fill="#f2e4c4" />
+                      <path d="M -6 1 Q 0 -8 6 1 Z" fill="#c94f38" />
+                      <circle cx="-2.2" cy="-2.6" r="1.1" fill="#f7ead0" />
+                      <circle cx="2" cy="-3.4" r="0.9" fill="#f7ead0" />
+                    </g>
+                  );
+                }),
+              )}
+          </g>
+          {/* Pincelada e grão de papel sobre a pintura inteira */}
+          <rect className="vf-brush-overlay" x="0" y="0" width="1000" height="1000" aria-hidden="true" />
+          <rect className="vf-paper-overlay" x="0" y="0" width="1000" height="1000" filter="url(#vf-paper)" aria-hidden="true" />
           <rect className="vf-vignette" x="0" y="0" width="1000" height="1000" aria-hidden="true" />
         </svg>
         <span className="vf-zone-label vf-zone-old" aria-hidden="true">
