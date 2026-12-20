@@ -1,27 +1,31 @@
 // Localizador Alfa do PokéAtlas.
 //
-// Mecanismo conferido na cópia de arena_advanced/alfa.gd do PUE 1.0.9:
+// Mecanismo reverificado ao vivo em arena_advanced/alfa.gd do PUE 1.0.9
+// (20/12/2026, PC do Filipe ligado):
 // somente o primeiro corpo (líder) de uma manada/horda com 2+ Pokémon pode
 // nascer Alfa, com UM_EM = 25. O Alfa fica 1,4× maior, ganha aura vermelha
 // pulsante e etiqueta ALFA, recebe 3 IVs perfeitos e +5 a +8 níveis sobre o
 // nível sorteado pela zona (teto 100). Solitário, surto, treinador, presente,
 // inicial, ovo, encontro fixo e lendário nunca são Alfa; ovo não herda.
 //
-// As tabelas abaixo são as 10 tabelas de horda/manada identificadas no
-// dataset de encontros já sincronizado na wiki (game-locations.json, PUE
-// 1.0.3, extraído em 2026-12-16): 52 registros e 31 espécies. O peso é
+// As tabelas abaixo são as 10 tabelas de horda/manada lidas ao vivo dos
+// arquivos do PUE 1.0.9 em 20/12/2026 (data/encounters/*_horda.json e
+// safari_vale_manada.json): 50 registros e 31 espécies. Elas mudaram desde
+// o dataset 1.0.3 da wiki (pesos normalizados; Cerulean perdeu Wingull e
+// Oddish; no Safári, Doduo lidera com 80 e Tauros caiu para 10). O peso é
 // relativo dentro da tabela e do horário elegível: a participação da espécie
-// é peso / soma dos pesos daquele horário. A frequência com que cada campo
-// gera uma nova manada (rate da tabela) não está no dataset da wiki, então
-// os rankings são por manada gerada, não por minuto de caça.
+// é peso / soma dos pesos daquele horário. Todas as tabelas têm rate 21,
+// mas quem repõe manada é spawn_zone.gd: abaixo do teto de manadas do campo
+// (max_herds da zona), uma nova manada nasce após 8 a 12 s. Como o teto e o
+// tempo de visita variam por campo, o ranking segue por manada gerada.
 
 export const ALPHA_ONE_IN = 25;
 export const ALPHA_CHANCE = 1 / ALPHA_ONE_IN;
 export const ALPHA_LEVEL_BONUS = [5, 8];
 export const ALPHA_TABLE_SOURCE = {
   mechanismVersion: '1.0.9',
-  encounterVersion: '1.0.3',
-  extractedAt: '2026-12-16',
+  encounterVersion: '1.0.9',
+  extractedAt: '2026-12-20',
 };
 
 export const ALPHA_HORDE_TABLES = [
@@ -31,12 +35,12 @@ export const ALPHA_HORDE_TABLES = [
     area: 'Prado das Hordas',
     entries: [
       { pokemonId: 16, weight: 40, min: 3, max: 5, period: 'dia' }, // Pidgey
-      { pokemonId: 19, weight: 30, min: 3, max: 5, period: 'dia' }, // Rattata
-      { pokemonId: 161, weight: 30, min: 3, max: 5, period: 'dia' }, // Sentret
-      { pokemonId: 396, weight: 20, min: 3, max: 5, period: 'dia' }, // Starly
-      { pokemonId: 41, weight: 40, min: 3, max: 5, period: 'noite' }, // Zubat
-      { pokemonId: 163, weight: 25, min: 3, max: 5, period: 'noite' }, // Hoothoot
-      { pokemonId: 261, weight: 25, min: 3, max: 5, period: 'noite' }, // Poochyena
+      { pokemonId: 19, weight: 40, min: 3, max: 5, period: 'dia' }, // Rattata
+      { pokemonId: 161, weight: 10, min: 3, max: 5, period: 'dia' }, // Sentret
+      { pokemonId: 396, weight: 10, min: 3, max: 5, period: 'dia' }, // Starly
+      { pokemonId: 41, weight: 80, min: 3, max: 5, period: 'noite' }, // Zubat
+      { pokemonId: 163, weight: 10, min: 3, max: 5, period: 'noite' }, // Hoothoot
+      { pokemonId: 261, weight: 10, min: 3, max: 5, period: 'noite' }, // Poochyena
     ],
   },
   {
@@ -44,12 +48,12 @@ export const ALPHA_HORDE_TABLES = [
     place: 'Rota 2',
     area: 'Rebanhos do Prado',
     entries: [
-      { pokemonId: 16, weight: 28, min: 5, max: 7, period: 'dia' }, // Pidgey
-      { pokemonId: 21, weight: 28, min: 5, max: 7, period: 'dia' }, // Spearow
+      { pokemonId: 16, weight: 10, min: 5, max: 7, period: 'dia' }, // Pidgey
+      { pokemonId: 21, weight: 30, min: 5, max: 7, period: 'dia' }, // Spearow
       { pokemonId: 29, weight: 30, min: 5, max: 7, period: 'dia' }, // Nidoran♀
       { pokemonId: 32, weight: 30, min: 5, max: 7, period: 'dia' }, // Nidoran♂
-      { pokemonId: 41, weight: 30, min: 5, max: 7, period: 'noite' }, // Zubat
-      { pokemonId: 163, weight: 30, min: 5, max: 7, period: 'noite' }, // Hoothoot
+      { pokemonId: 41, weight: 90, min: 5, max: 7, period: 'noite' }, // Zubat
+      { pokemonId: 163, weight: 10, min: 5, max: 7, period: 'noite' }, // Hoothoot
     ],
   },
   {
@@ -57,11 +61,11 @@ export const ALPHA_HORDE_TABLES = [
     place: 'Floresta de Viridian',
     area: 'Clareira dos Cervos',
     entries: [
-      { pokemonId: 43, weight: 25, min: 6, max: 8, period: 'dia' }, // Oddish
-      { pokemonId: 190, weight: 15.62, min: 6, max: 9, period: 'dia' }, // Aipom
-      { pokemonId: 234, weight: 21.88, min: 7, max: 9, period: 'dia' }, // Stantler
-      { pokemonId: 41, weight: 30, min: 6, max: 8, period: 'noite' }, // Zubat
-      { pokemonId: 92, weight: 40, min: 7, max: 9, period: 'noite' }, // Gastly
+      { pokemonId: 43, weight: 86, min: 6, max: 8, period: 'dia' }, // Oddish
+      { pokemonId: 190, weight: 4, min: 6, max: 9, period: 'dia' }, // Aipom
+      { pokemonId: 234, weight: 10, min: 7, max: 9, period: 'dia' }, // Stantler
+      { pokemonId: 41, weight: 50, min: 6, max: 8, period: 'noite' }, // Zubat
+      { pokemonId: 92, weight: 50, min: 7, max: 9, period: 'noite' }, // Gastly
     ],
   },
   {
@@ -70,9 +74,9 @@ export const ALPHA_HORDE_TABLES = [
     area: 'Piso da Pedreira',
     entries: [
       { pokemonId: 27, weight: 30, min: 8, max: 10, period: 'sempre' }, // Sandshrew
-      { pokemonId: 66, weight: 24.15, min: 8, max: 10, period: 'sempre' }, // Machop
-      { pokemonId: 74, weight: 60, min: 8, max: 10, period: 'sempre' }, // Geodude
-      { pokemonId: 524, weight: 20, min: 8, max: 10, period: 'sempre' }, // Roggenrola
+      { pokemonId: 66, weight: 30, min: 8, max: 10, period: 'sempre' }, // Machop
+      { pokemonId: 74, weight: 30, min: 8, max: 10, period: 'sempre' }, // Geodude
+      { pokemonId: 524, weight: 10, min: 8, max: 10, period: 'sempre' }, // Roggenrola
     ],
   },
   {
@@ -80,12 +84,12 @@ export const ALPHA_HORDE_TABLES = [
     place: 'Rota 3',
     area: 'Campo do Sopé',
     entries: [
-      { pokemonId: 19, weight: 20, min: 8, max: 10, period: 'dia' }, // Rattata
-      { pokemonId: 21, weight: 34, min: 8, max: 10, period: 'dia' }, // Spearow
-      { pokemonId: 27, weight: 24, min: 8, max: 10, period: 'dia' }, // Sandshrew
-      { pokemonId: 56, weight: 28, min: 8, max: 10, period: 'dia' }, // Mankey
-      { pokemonId: 23, weight: 24, min: 8, max: 10, period: 'noite' }, // Ekans
-      { pokemonId: 41, weight: 40, min: 8, max: 10, period: 'noite' }, // Zubat
+      { pokemonId: 19, weight: 10, min: 8, max: 10, period: 'dia' }, // Rattata
+      { pokemonId: 21, weight: 30, min: 8, max: 10, period: 'dia' }, // Spearow
+      { pokemonId: 27, weight: 30, min: 8, max: 10, period: 'dia' }, // Sandshrew
+      { pokemonId: 56, weight: 30, min: 8, max: 10, period: 'dia' }, // Mankey
+      { pokemonId: 23, weight: 50, min: 8, max: 10, period: 'noite' }, // Ekans
+      { pokemonId: 41, weight: 50, min: 8, max: 10, period: 'noite' }, // Zubat
     ],
   },
   {
@@ -93,12 +97,12 @@ export const ALPHA_HORDE_TABLES = [
     place: 'Rota 4',
     area: 'Campo do Vale',
     entries: [
-      { pokemonId: 16, weight: 26, min: 10, max: 12, period: 'dia' }, // Pidgey
-      { pokemonId: 19, weight: 34, min: 10, max: 12, period: 'dia' }, // Rattata
-      { pokemonId: 161, weight: 28, min: 10, max: 12, period: 'dia' }, // Sentret
-      { pokemonId: 263, weight: 20, min: 10, max: 12, period: 'dia' }, // Zigzagoon
-      { pokemonId: 23, weight: 34, min: 10, max: 12, period: 'noite' }, // Ekans
-      { pokemonId: 163, weight: 30, min: 10, max: 12, period: 'noite' }, // Hoothoot
+      { pokemonId: 16, weight: 40, min: 10, max: 12, period: 'dia' }, // Pidgey
+      { pokemonId: 19, weight: 40, min: 10, max: 12, period: 'dia' }, // Rattata
+      { pokemonId: 161, weight: 10, min: 10, max: 12, period: 'dia' }, // Sentret
+      { pokemonId: 263, weight: 10, min: 10, max: 12, period: 'dia' }, // Zigzagoon
+      { pokemonId: 23, weight: 90, min: 10, max: 12, period: 'noite' }, // Ekans
+      { pokemonId: 163, weight: 10, min: 10, max: 12, period: 'noite' }, // Hoothoot
     ],
   },
   {
@@ -106,11 +110,9 @@ export const ALPHA_HORDE_TABLES = [
     place: 'Cidade de Cerulean',
     area: 'Margem dos Juncos · hordas',
     entries: [
-      { pokemonId: 54, weight: 34, min: 12, max: 14, period: 'dia' }, // Psyduck
-      { pokemonId: 278, weight: 24, min: 12, max: 14, period: 'dia' }, // Wingull
-      { pokemonId: 399, weight: 30, min: 12, max: 14, period: 'dia' }, // Bidoof
-      { pokemonId: 43, weight: 26, min: 12, max: 14, period: 'noite' }, // Oddish
-      { pokemonId: 194, weight: 40, min: 12, max: 14, period: 'noite' }, // Wooper
+      { pokemonId: 54, weight: 90, min: 12, max: 14, period: 'dia' }, // Psyduck
+      { pokemonId: 399, weight: 10, min: 12, max: 14, period: 'dia' }, // Bidoof
+      { pokemonId: 194, weight: 100, min: 12, max: 14, period: 'noite' }, // Wooper
     ],
   },
   {
@@ -118,11 +120,11 @@ export const ALPHA_HORDE_TABLES = [
     place: 'Rota 5',
     area: 'Campo das Ovelhas',
     entries: [
-      { pokemonId: 52, weight: 26, min: 14, max: 16, period: 'dia' }, // Meowth
-      { pokemonId: 84, weight: 28, min: 14, max: 16, period: 'dia' }, // Doduo
-      { pokemonId: 179, weight: 34, min: 14, max: 16, period: 'dia' }, // Mareep
-      { pokemonId: 43, weight: 34, min: 14, max: 16, period: 'noite' }, // Oddish
-      { pokemonId: 228, weight: 18, min: 15, max: 17, period: 'noite' }, // Houndour
+      { pokemonId: 52, weight: 33.33, min: 14, max: 16, period: 'dia' }, // Meowth
+      { pokemonId: 84, weight: 33.33, min: 14, max: 16, period: 'dia' }, // Doduo
+      { pokemonId: 179, weight: 33.33, min: 14, max: 16, period: 'dia' }, // Mareep
+      { pokemonId: 43, weight: 90, min: 14, max: 16, period: 'noite' }, // Oddish
+      { pokemonId: 228, weight: 10, min: 15, max: 17, period: 'noite' }, // Houndour
     ],
   },
   {
@@ -130,11 +132,11 @@ export const ALPHA_HORDE_TABLES = [
     place: 'Rota 25',
     area: 'Campo dos Ventos',
     entries: [
-      { pokemonId: 16, weight: 28, min: 13, max: 15, period: 'dia' }, // Pidgey
-      { pokemonId: 179, weight: 24, min: 13, max: 15, period: 'dia' }, // Mareep
-      { pokemonId: 278, weight: 36, min: 13, max: 15, period: 'dia' }, // Wingull
-      { pokemonId: 43, weight: 26, min: 13, max: 15, period: 'noite' }, // Oddish
-      { pokemonId: 163, weight: 36, min: 13, max: 15, period: 'noite' }, // Hoothoot
+      { pokemonId: 16, weight: 80, min: 13, max: 15, period: 'dia' }, // Pidgey
+      { pokemonId: 179, weight: 10, min: 13, max: 15, period: 'dia' }, // Mareep
+      { pokemonId: 278, weight: 10, min: 13, max: 15, period: 'dia' }, // Wingull
+      { pokemonId: 43, weight: 90, min: 13, max: 15, period: 'noite' }, // Oddish
+      { pokemonId: 163, weight: 10, min: 13, max: 15, period: 'noite' }, // Hoothoot
     ],
   },
   {
@@ -143,9 +145,9 @@ export const ALPHA_HORDE_TABLES = [
     area: 'Manadas da planície',
     safari: true,
     entries: [
-      { pokemonId: 84, weight: 25, min: 26, max: 28, period: 'sempre' }, // Doduo
-      { pokemonId: 111, weight: 15, min: 26, max: 28, period: 'sempre' }, // Rhyhorn
-      { pokemonId: 128, weight: 60, min: 26, max: 30, period: 'sempre' }, // Tauros
+      { pokemonId: 84, weight: 80, min: 26, max: 28, period: 'sempre' }, // Doduo
+      { pokemonId: 111, weight: 10, min: 26, max: 28, period: 'sempre' }, // Rhyhorn
+      { pokemonId: 128, weight: 10, min: 26, max: 30, period: 'sempre' }, // Tauros
     ],
   },
 ];

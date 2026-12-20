@@ -154,7 +154,7 @@ O mapa 3D exibe os encontros documentados nos arquivos do PUE.
 ### 11. Calculadora de odds e localizador Alfa (`#odds`, `#odds/alfa`)
 
 - **Odds reais do PUE 1.0.9**: shiny **1/4.096**, pesca com tesouro/corrente/segunda rolagem shiny e captura pela fórmula do jogo.
-- **Localizador Alfa (`#odds/alfa`)**: só o líder de uma manada/horda rola **1/25** para nascer Alfa (corpo 1,4×, aura vermelha pulsante, etiqueta ALFA, 3 IVs perfeitos e +5 a +8 níveis). A aba cruza as **10 tabelas de horda conhecidas** (52 registros, 31 espécies) por espécie e horário, mostra o melhor campo, a chance por manada gerada, a acumulada e os marcos de 50/90/99%. As tabelas são do dataset de encontros **1.0.3** já sincronizado; o mecanismo foi conferido na cópia **1.0.9**. Como a frequência de geração de cada campo não está no dataset, o ranking é por manada, não por minuto.
+- **Localizador Alfa (`#odds/alfa`)**: só o líder de uma manada/horda rola **1/25** para nascer Alfa (corpo 1,4×, aura vermelha pulsante, etiqueta ALFA, 3 IVs perfeitos e +5 a +8 níveis). A aba cruza as **10 tabelas de horda** (50 registros, 31 espécies) por espécie e horário, mostra o melhor campo, a chance por manada gerada, a acumulada e os marcos de 50/90/99%. Mecanismo e tabelas foram reverificados ao vivo nos arquivos do PUE **1.0.9** em 20/12/2026 (as tabelas mudaram desde a base 1.0.3: pesos normalizados, Cerulean sem Wingull/Oddish e Tauros do Safári de 60 para 10 de peso). Abaixo do teto de manadas do campo, uma manada nova nasce após 8–12 s; como o teto varia por campo, o ranking é por manada, não por minuto.
 - **Testes**: `tests/alpha.test.js`, `tests/odds.test.js` e `tests/e2e/odds.spec.js`.
 
 ---

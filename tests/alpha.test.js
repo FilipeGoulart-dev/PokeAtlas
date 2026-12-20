@@ -10,7 +10,6 @@ import {
   alphaSpeciesIds,
   alphaTableEntries,
 } from '../src/alpha.js';
-import locations from '../src/data/game-locations.json' with { type: 'json' };
 
 const close = (actual, expected, epsilon = 1e-12) =>
   assert.ok(Math.abs(actual - expected) < epsilon, `${actual} ≈ ${expected}`);
@@ -25,14 +24,14 @@ test('Alfa é 1 em 25 manadas e a acumulada conta manadas, não indivíduos', ()
   assert.equal(alphaGroupsFor(0.99), 113);
 });
 
-test('tabelas de horda conhecidas fecham com o dataset de encontros da wiki', () => {
+test('tabelas de horda conferidas ao vivo nos arquivos do PUE 1.0.9', () => {
   assert.equal(ALPHA_TABLE_SOURCE.mechanismVersion, '1.0.9');
-  assert.equal(ALPHA_TABLE_SOURCE.encounterVersion, '1.0.3');
-  assert.equal(locations.source.name, 'Project Ultimate Evolved 1.0.3');
+  assert.equal(ALPHA_TABLE_SOURCE.encounterVersion, '1.0.9');
+  assert.equal(ALPHA_TABLE_SOURCE.extractedAt, '2026-12-20');
   assert.equal(ALPHA_HORDE_TABLES.length, 10);
   assert.equal(
     ALPHA_HORDE_TABLES.reduce((sum, table) => sum + table.entries.length, 0),
-    52,
+    50,
   );
   assert.equal(alphaSpeciesIds().length, 31);
   for (const table of ALPHA_HORDE_TABLES) {
@@ -47,26 +46,31 @@ test('tabelas de horda conhecidas fecham com o dataset de encontros da wiki', ()
   }
 });
 
-test('melhor rota conhecida: Oddish à noite na Rota 5', () => {
-  const [best] = alphaRoutesForSpecies(43);
-  assert.equal(best.tableId, 'route_5_pasto_horda');
+test('melhor rota conhecida: Wooper à noite em Cerulean lidera sozinho', () => {
+  const [best] = alphaRoutesForSpecies(194);
+  assert.equal(best.tableId, 'cerulean_juncos_horda');
   assert.equal(best.huntPeriod, 'noite');
-  close(best.tableShare, 34 / 52);
-  close(best.alphaChance, 34 / 52 / 25);
-  assert.deepEqual([best.alphaLevelMin, best.alphaLevelMax], [19, 24]);
-  assert.equal(alphaGroupsFor(0.5, best.alphaChance), 27);
+  close(best.tableShare, 1);
+  close(best.alphaChance, 1 / 25);
+  assert.deepEqual([best.alphaLevelMin, best.alphaLevelMax], [17, 22]);
+
+  const [oddish] = alphaRoutesForSpecies(43);
+  assert.equal(oddish.huntPeriod, 'noite');
+  close(oddish.tableShare, 0.9);
+  close(oddish.alphaChance, 0.036);
+  assert.equal(alphaGroupsFor(0.5, oddish.alphaChance), 19);
 });
 
 test('horário muda a espécie líder e a chance por manada', () => {
   const zubatNight = alphaRoutesForSpecies(41, 'noite')[0];
-  assert.equal(zubatNight.tableId, 'route_3_sope_horda');
-  close(zubatNight.tableShare, 40 / 64);
-  close(zubatNight.alphaChance, 0.025);
+  assert.equal(zubatNight.tableId, 'route_2_prado_horda');
+  close(zubatNight.tableShare, 0.9);
+  close(zubatNight.alphaChance, 0.036);
   assert.equal(alphaRoutesForSpecies(41, 'dia').length, 0);
 
   const tauros = alphaRoutesForSpecies(128)[0];
   assert.equal(tauros.tableId, 'safari_vale_manada');
   assert.equal(tauros.safari, true);
-  close(tauros.tableShare, 0.6);
-  close(tauros.alphaChance, 0.024);
+  close(tauros.tableShare, 0.1);
+  close(tauros.alphaChance, 0.004);
 });

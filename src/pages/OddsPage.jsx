@@ -770,10 +770,9 @@ function AlphaTab() {
         <Info size={15} aria-hidden="true" /> Como caçar: fique nos campos acima e conte{' '}
         <strong>manadas</strong>, não Pokémon individuais — só o líder rola o 1/25. Ao ver uma
         manada, procure o corpo maior com aura vermelha e etiqueta ALFA antes de entrar na luta. O
-        mecanismo foi conferido no PUE {ALPHA_TABLE_SOURCE.mechanismVersion}; as tabelas de horda
-        são as do dataset de encontros {ALPHA_TABLE_SOURCE.encounterVersion} já sincronizado na wiki
-        (extraído em 16/12/2026) e não foram reverificadas ao vivo nesta rodada. A frequência com
-        que cada campo gera uma nova manada não está nesse dataset, então o ranking é{' '}
+        mecanismo e as tabelas de horda foram reverificados ao vivo nos arquivos do PUE{' '}
+        {ALPHA_TABLE_SOURCE.encounterVersion} em 20/12/2026. Abaixo do teto de manadas do campo,
+        uma manada nova nasce após 8 a 12 segundos; como o teto varia por campo, o ranking é{' '}
         <strong>por manada gerada</strong>, não por minuto. No Safári, a sessão e a captura seguem
         as regras próprias do Safári.
       </p>

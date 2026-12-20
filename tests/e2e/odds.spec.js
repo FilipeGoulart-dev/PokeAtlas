@@ -38,12 +38,12 @@ test('aba Alfa localiza o melhor campo de horda e calcula por manada', async ({ 
   await page.goto('/#odds/alfa');
   await expect(page.getByRole('tab', { name: 'Alfa' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByLabel('Espécie alvo')).toHaveValue('43');
-  await expect(page.locator('.odds-results')).toContainText('Rota 5 · Noite');
-  await expect(page.locator('.odds-results')).toContainText('2,62%');
+  await expect(page.locator('.odds-results')).toContainText('Rota 25 · Noite');
+  await expect(page.locator('.odds-results')).toContainText('3,6%');
   await expect(page.locator('.odds-results')).toContainText('64%');
   await page.getByLabel('Espécie alvo').selectOption('41');
   await page.getByLabel('Horário da caça').selectOption('noite');
-  await expect(page.locator('.odds-results')).toContainText('Rota 3 · Noite');
-  await expect(page.locator('.odds-results')).toContainText('2,5%');
+  await expect(page.locator('.odds-results')).toContainText('Rota 2 · Noite');
+  await expect(page.locator('.odds-results')).toContainText('3,6%');
   await expect(page.getByText('Campos de horda conhecidos')).toBeVisible();
 });
