@@ -10,6 +10,7 @@ import {
   User,
 } from 'lucide-react';
 import './InnerMap.css';
+import { floorIdForTable } from './innerMapFloors.js';
 
 // Mapa interno genérico por zona (lote 1: cavernas clássicas), no espírito
 // do Modelo 1 aprovado para a Floresta de Viridian — ilustração pintada de
@@ -23,6 +24,8 @@ import './InnerMap.css';
 // componente com outro dataset/tema, sem tocar no mapa da floresta.
 
 export const periodLabel = { day: 'Dia', night: 'Noite', any: 'Dia e noite' };
+
+export { floorIdForTable } from './innerMapFloors.js';
 
 // Lista de encontros compartilhada com o mapa da Floresta de Viridian.
 export function EncounterList({ table, classPrefix = 'im' }) {
@@ -342,6 +345,15 @@ export default function InnerMap({ zone, version }) {
     const next = zone.floors.find((entry) => entry.id === id);
     setSelectedId(next?.pins[0]?.id ?? null);
   };
+  const chooseArea = (id) => {
+    setAreaTable(id);
+    const targetFloorId = floorIdForTable(zone, id);
+    if (targetFloorId && targetFloorId !== floor.id) {
+      setFloorId(targetFloorId);
+      const next = zone.floors.find((entry) => entry.id === targetFloorId);
+      setSelectedId(next?.pins[0]?.id ?? null);
+    }
+  };
 
   return (
     <section className="im-inner" aria-label={`Mapa interno de ${zone.name}`}>
@@ -353,16 +365,18 @@ export default function InnerMap({ zone, version }) {
       </div>
       <p className="im-inner-intro">{zone.intro}</p>
       {zone.floors.length > 1 && (
-        <div className="im-floors" role="group" aria-label="Andar">
-          <span>Andar:</span>
+        <div className="im-floors" role="group" aria-label="Mapa do andar">
+          <span>Mapa do andar:</span>
           {zone.floors.map((entry) => (
             <button
               key={entry.id}
               type="button"
               aria-pressed={entry.id === floor.id}
+              aria-label={`Ver o mapa do andar ${entry.label}`}
               onClick={() => chooseFloor(entry.id)}
             >
               {entry.label}
+              <small>{entry.pins.length} pinos</small>
             </button>
           ))}
         </div>
@@ -379,9 +393,17 @@ export default function InnerMap({ zone, version }) {
         className={`im-map-wrap im-theme-${zone.theme ?? 'cave'}`}
         style={{ aspectRatio: `${floor.cols} / ${floor.rows.length}` }}
       >
-        <FloorArt zone={zone} floor={floor} showHabitat={layers.has('habitat')} />
+        {/* key por andar: cada andar é um mapa inteiro próprio (grade,
+            pinos e desenho daquele andar) e a troca anima para ficar
+            claro que o desenho mudou. */}
+        <div key={floor.id} className="im-floor-stage">
+          <FloorArt zone={zone} floor={floor} showHabitat={layers.has('habitat')} />
+        </div>
         <span className="im-floor-label" aria-hidden="true">
-          {zone.name} · {floor.label}
+          <small>
+            {zone.name} · Andar
+          </small>
+          <strong>{floor.label}</strong>
         </span>
         <span className="im-north" aria-hidden="true">
           N ↑
@@ -427,7 +449,7 @@ export default function InnerMap({ zone, version }) {
             key={id}
             type="button"
             aria-pressed={tableId === id}
-            onClick={() => setAreaTable(id)}
+            onClick={() => chooseArea(id)}
           >
             {entry.areaPt ?? entry.area}
           </button>

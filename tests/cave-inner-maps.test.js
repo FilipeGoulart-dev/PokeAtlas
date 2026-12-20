@@ -90,3 +90,33 @@ test('encontros por andar e área incluem as tabelas das três cavernas', () => 
   }
   assert.ok(data.zones.rock.tables.rock_tunnel_water.entries.some((e) => e.species === 'Poliwag'));
 });
+
+import { floorIdForTable } from '../src/components/innerMapFloors.js';
+
+test('cada andar tem grade e pinos próprios, diferentes dos outros andares', () => {
+  for (const zone of Object.values(data.zones)) {
+    const grids = zone.floors.map((floor) => floor.rows.join('\n'));
+    assert.equal(new Set(grids).size, grids.length, `${zone.id}: grades repetidas entre andares`);
+    const pinSets = zone.floors.map((floor) => floor.pins.map((pin) => pin.id).join(','));
+    assert.equal(new Set(pinSets).size, pinSets.length, `${zone.id}: pinos repetidos entre andares`);
+  }
+  // Mt. Moon B1F é quase só pedra (304 tiles de chão) contra 1.157 no 1F:
+  // o desenho de cada andar é outro mapa, não o mesmo com outro rótulo.
+  const moonFloor = Object.fromEntries(
+    data.zones.moon.floors.map((floor) => [
+      floor.label,
+      floor.rows.join('').split('.').length - 1,
+    ]),
+  );
+  assert.deepEqual(moonFloor, { '1F': 1157, B1F: 304, B2F: 889 });
+});
+
+test('tabela de encontros aponta para o andar dela (troca o mapa junto)', () => {
+  assert.equal(floorIdForTable(data.zones.moon, 'mt_moon_1f'), '1f');
+  assert.equal(floorIdForTable(data.zones.moon, 'mt_moon_b1f'), 'b1f');
+  assert.equal(floorIdForTable(data.zones.moon, 'mt_moon_b2f'), 'b2f');
+  assert.equal(floorIdForTable(data.zones.moon, 'mt_moon_den'), null);
+  assert.equal(floorIdForTable(data.zones.rock, 'rock_tunnel'), '1f');
+  assert.equal(floorIdForTable(data.zones.rock, 'rock_tunnel_b1f'), 'b1f');
+  assert.equal(floorIdForTable(data.zones.power, 'power_plant'), '1f');
+});

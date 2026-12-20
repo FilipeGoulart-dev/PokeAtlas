@@ -68,6 +68,16 @@
 .im-layers button small {
   opacity: 0.75;
 }
+.im-floors button {
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.im-floors button small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.75;
+}
 .im-floors button[aria-pressed='true'],
 .im-layers button[aria-pressed='true'],
 .im-areas button[aria-pressed='true'] {
@@ -97,6 +107,28 @@
   inset: 0;
   width: 100%;
   height: 100%;
+}
+/* Cada andar entra como um mapa inteiro novo, com transição curta para a
+   troca de desenho ficar evidente. */
+.im-floor-stage {
+  position: absolute;
+  inset: 0;
+  animation: im-floor-in 0.45s ease both;
+}
+@keyframes im-floor-in {
+  from {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .im-floor-stage {
+    animation: none;
+  }
 }
 .im-wall-cell {
   fill: rgb(16 10 7 / 0.16);
@@ -204,6 +236,34 @@
 .im-floor-label {
   left: 3%;
   top: 2.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 5px 14px 7px;
+  border-radius: 14px;
+  line-height: 1.05;
+}
+.im-floor-label small {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+}
+.im-floor-label strong {
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+}
+@media (max-width: 640px) {
+  .im-floor-label {
+    padding: 3px 10px 4px;
+    border-radius: 10px;
+  }
+  .im-floor-label small {
+    font-size: 0.55rem;
+  }
+  .im-floor-label strong {
+    font-size: 1rem;
+  }
 }
 .im-north {
   right: 3%;
