@@ -36,6 +36,7 @@
     "format": "prettier --write src tests scripts/*.js *.js *.json index.html README.md",
     "format:check": "prettier --check src tests scripts/*.js *.js *.json index.html README.md",
     "validate:locations": "node scripts/validate-locations.js",
+    "map:pins": "node scripts/build-map-pins.mjs",
     "sprites": "node scripts/fetch-sprites.mjs",
     "prebuild": "npm run validate:locations && npm run validate:guides",
     "validate:guides": "node scripts/validate-guides.js",

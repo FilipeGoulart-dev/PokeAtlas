@@ -231,3 +231,56 @@ test('eventos mapeados têm link e áreas sem posição mantêm o registro legí
   await expect(details.locator('.map-encounter').first()).toContainText('Resgate');
   await expect(details.locator('.map-encounter').first()).toContainText('Atrás do Prado da Lua');
 });
+
+test('pinos juntam pesca, nadadores, TMs, pedidos e treinadores no painel do lugar', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#map');
+  const filters = page.getByRole('group', { name: 'Filtrar pinos do mapa por tipo' });
+  await expect(filters.getByRole('button', { name: /Todos os pinos/ })).toContainText('51 lugares');
+  await filters.getByRole('button', { name: /Pesca/ }).click();
+  await expect(filters.getByRole('button', { name: /Pesca/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  // Pino sem pesca fica atenuado, mas continua no mapa e clicável.
+  await expect(page.getByRole('button', { name: 'Abrir PALLET TOWN' })).toHaveClass(
+    /pin-filtered-out/,
+  );
+  await expect(page.getByRole('button', { name: 'Abrir CERULEAN CITY' })).not.toHaveClass(
+    /pin-filtered-out/,
+  );
+
+  await page.getByRole('button', { name: 'Abrir CERULEAN CITY' }).focus();
+  await page.keyboard.press('Enter');
+  const preview = page.getByRole('region', { name: 'Pokémon em Cerulean City' });
+  await expect(preview).toBeVisible();
+  await expect(preview.locator('.map-preview-layers')).toContainText('Pesca:');
+  await expect(preview.locator('.map-preview-layers')).toContainText('TMs: TM03');
+  await expect(preview.locator('.map-preview-layers')).toContainText('Pedidos:');
+  await page.keyboard.press('Escape');
+  await expect(preview).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Abrir CERULEAN CITY' })).toBeFocused();
+
+  await page.getByRole('button', { name: 'Abrir CERULEAN CITY' }).press('Enter');
+  await preview.getByRole('button', { name: 'Ver lista completa' }).click();
+  const details = page.getByRole('complementary', { name: 'Detalhes do destino' });
+  await expect(details.getByRole('heading', { name: /Pesca/ })).toBeVisible();
+  await expect(details.getByRole('heading', { name: /Nadadores/ })).toBeVisible();
+  await expect(details.getByRole('heading', { name: /TMs neste lugar/ })).toBeVisible();
+  await expect(details).toContainText('TM03 Water Pulse');
+  await expect(details.getByRole('heading', { name: /^Pedidos/ })).toBeVisible();
+  await expect(details.getByRole('heading', { name: /Treinadores regionais/ })).toBeVisible();
+  const fishingZone = details
+    .locator('.map-pin-zone summary', { hasText: 'Cerulean Lake · Lago · Nv.' })
+    .first();
+  await fishingZone.click();
+  await expect(details.locator('.map-pin-species').first()).toBeVisible();
+
+  const unmapped = page.getByRole('region', { name: 'Registros sem posição no mapa' });
+  await expect(unmapped).toContainText('Sem posição no mapa');
+  await expect(unmapped).toContainText('Pond swimmers');
+  await expect(unmapped).toContainText('TM51 Submission');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});
