@@ -316,8 +316,8 @@ function BattleGrid({ records, onPokemon }) {
   );
 }
 
-function EnemyRoster({ onPokemon }) {
-  const [query, setQuery] = useState('');
+function EnemyRoster({ onPokemon, initialQuery = '' }) {
+  const [query, setQuery] = useState(initialQuery);
   const [faction, setFaction] = useState('all');
   const trainers = useMemo(
     () =>
@@ -540,8 +540,15 @@ function TrainerTabCard({ id, label, description, portrait }) {
   );
 }
 
-export default function LeadersPage({ onPokemon, playerId }) {
-  const [trainerTab, setTrainerTab] = useState('gyms');
+export default function LeadersPage({
+  onPokemon,
+  playerId,
+  initialTab = 'gyms',
+  initialQuery = '',
+}) {
+  const [trainerTab, setTrainerTab] = useState(
+    ['gyms', 'enemies', 'rivals', 'elite'].includes(initialTab) ? initialTab : 'gyms',
+  );
   const [storyMode, setStoryMode] = useState(true);
   return (
     <section className="leaders-page">
@@ -562,7 +569,9 @@ export default function LeadersPage({ onPokemon, playerId }) {
         onChange={setTrainerTab}
         renderTab={(tab) => <TrainerTabCard {...tab} />}
       >
-        {trainerTab === 'enemies' && <EnemyRoster onPokemon={onPokemon} />}
+        {trainerTab === 'enemies' && (
+          <EnemyRoster onPokemon={onPokemon} initialQuery={initialQuery} />
+        )}
         {trainerTab === 'rivals' && <RivalRoster onPokemon={onPokemon} />}
         {trainerTab === 'elite' && <LeagueRoster onPokemon={onPokemon} />}
         {trainerTab === 'gyms' && (
@@ -595,15 +604,23 @@ export default function LeadersPage({ onPokemon, playerId }) {
               </div>
             </div>
             <div className="trainers-grid">
-              {leaders.map((trainer) => (
-                <TrainerCard
-                  trainer={trainer}
-                  key={trainer.id}
-                  onPokemon={onPokemon}
-                  storyMode={storyMode}
-                  playerId={playerId}
-                />
-              ))}
+              {leaders
+                .filter(
+                  (trainer) =>
+                    !initialQuery ||
+                    normalizeSearch(
+                      `${trainer.name} ${trainer.pueStoryTrainerName ?? ''} ${gymTeams[{ lt_surge: 'surge', giovanni: 'giovanni_gym' }[trainer.id] ?? trainer.id]?.storyName ?? ''} ${trainer.city} ${trainer.badge}`,
+                    ).includes(normalizeSearch(initialQuery)),
+                )
+                .map((trainer) => (
+                  <TrainerCard
+                    trainer={trainer}
+                    key={trainer.id}
+                    onPokemon={onPokemon}
+                    storyMode={storyMode}
+                    playerId={playerId}
+                  />
+                ))}
             </div>
           </>
         )}

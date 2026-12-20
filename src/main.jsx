@@ -66,6 +66,7 @@ import PokemonDetail from './components/PokemonDetail.jsx';
 import SettingsModal from './components/SettingsModal.jsx';
 import AboutModal from './components/AboutModal.jsx';
 import PokedexPage from './pages/PokedexPage.jsx';
+import GlobalSearch from './components/GlobalSearch.jsx';
 import GuidePage from './pages/GuidePage.jsx';
 import LeadersPage from './pages/LeadersPage.jsx';
 import './styles.css';
@@ -145,6 +146,7 @@ function App() {
   const routePage = route.split(/[/?]/)[0];
   const page = routePage === 'map-pba' ? 'map' : PAGES.includes(routePage) ? routePage : 'pokedex';
   const captureRoute = routePage === 'map' && route !== 'map' ? route : '';
+  const routeQuery = new URLSearchParams(route.split('?')[1] ?? '');
   const [menuOpen, setMenuOpen] = useState(false),
     [search, setSearch] = useState(''),
     [type, setType] = useState('all'),
@@ -632,6 +634,7 @@ function App() {
             </div>
           </div>
           <div className="topbar-right">
+            <GlobalSearch onNavigate={navigate} onPokemon={setSelected} />
             {offline ? (
               <span className="edition-label offline-label" role="status">
                 <WifiOff size={13} /> Modo offline
@@ -706,8 +709,14 @@ function App() {
             />
           )}
           <Suspense fallback={<PageLoading />}>
-            {page === 'moves' && <MovesPage onPokemon={setSelected} />}
-            {page === 'items' && <ItemsPage />}
+            {page === 'moves' && (
+              <MovesPage
+                key={route}
+                initialQuery={routeQuery.get('q') ?? ''}
+                onPokemon={setSelected}
+              />
+            )}
+            {page === 'items' && <ItemsPage key={route} initialQuery={routeQuery.get('q') ?? ''} />}
             {page === 'breeding' && (
               <BreedingSimulatorPage
                 key={route}
@@ -776,6 +785,9 @@ function App() {
             )}
             {page === 'leaders' && (
               <LeadersPage
+                key={route}
+                initialTab={routeQuery.get('tab') ?? 'gyms'}
+                initialQuery={routeQuery.get('q') ?? ''}
                 playerId={team[0]}
                 onPokemon={setSelected}
                 onGuideChapter={(id) => {
