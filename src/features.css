@@ -2482,3 +2482,26 @@
   gap: 14px;
   margin-top: 6px;
 }
+
+/* Cartão-link para a Calculadora de odds (Caça Shiny e Pesca). */
+.odds-link-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--orange);
+  border-radius: var(--radius);
+  background: var(--soft-orange);
+  color: var(--text);
+  text-decoration: none;
+  line-height: 1.45;
+  font-size: 14px;
+}
+.odds-link-card strong {
+  display: block;
+  font-size: 15px;
+}
+.odds-link-card svg {
+  flex: none;
+}

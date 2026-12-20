@@ -158,6 +158,14 @@ export const TRAINER_TOOLS = [
     cor: '#00838f',
   },
   {
+    id: 'odds',
+    route: 'odds',
+    emoji: '🎲',
+    titulo: 'Calculadora de odds',
+    descricao: 'Chances reais de shiny, pesca e captura no PUE 1.0.9.',
+    cor: '#6a1b9a',
+  },
+  {
     id: 'achievements',
     tab: 'achievements',
     emoji: '🏆',
