@@ -3,8 +3,11 @@
 // externa). Formatos e cores fiéis às insígnias originais do anime/jogos:
 // Rocha octogonal cinza, gota azul da Cascata, sol laranja do Trovão, flor
 // Arco-Íris, coração da Alma, chama do Vulcão, disco dourado do Pântano e
-// folha da Terra. Cada parte é um caminho num viewBox 0 0 100 100, reusado
-// no selo da página (BadgeSeal) e no cartão exportável (canvas/Path2D).
+// folha da Terra. Cada parte é um caminho num viewBox 0 0 100 100. Desde
+// 20 dez 2026 a insígnia conquistada usa a pedra preciosa semi-realista de
+// badgeGemArt.js; este desenho vetorial segue como o contorno apagado da
+// insígnia faltante no selo da página (BadgeSeal) e no cartão exportável
+// (canvas/Path2D), e como reserva colorida se a arte da pedra não carregar.
 //
 // Parte: { d, g?: [claro, médio, escuro] (gradiente), fill?: cor sólida,
 //          stroke?: cor do contorno, w?: largura do contorno,
