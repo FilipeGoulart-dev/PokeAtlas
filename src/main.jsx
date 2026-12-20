@@ -786,6 +786,7 @@ function App() {
             )}
             {page === 'team' && (
               <TeamBuilderPage
+                route={route}
                 team={team}
                 setTeam={setTeam}
                 caught={caught}
