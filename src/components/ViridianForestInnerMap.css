@@ -1,0 +1,268 @@
+/* Mapa interno da Floresta de Viridian: desenho SVG das coordenadas do jogo,
+   pinos HTML acessíveis por cima. Cores próprias do mapa (floresta) que
+   funcionam nos temas claro e escuro; o resto usa as variáveis do tema. */
+.vf-inner {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.vf-inner-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.vf-inner-heading h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.vf-inner-heading span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.vf-inner-intro,
+.vf-inner-note {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.vf-layers,
+.vf-areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.vf-layers button,
+.vf-areas button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.vf-layers button small {
+  opacity: 0.75;
+}
+.vf-layers button[aria-pressed='true'],
+.vf-areas button[aria-pressed='true'] {
+  border-color: var(--green, #426956);
+  color: var(--green, #426956);
+  background: color-mix(in srgb, var(--green, #426956) 10%, var(--panel));
+  font-weight: 600;
+}
+.vf-areas span {
+  align-self: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.vf-map-wrap {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 14px);
+  overflow: hidden;
+  background: #20392b;
+  aspect-ratio: 128 / 140;
+}
+.vf-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.vf-ground {
+  fill: #2c4a36;
+}
+.vf-path {
+  fill: #c9b183;
+  opacity: 0.85;
+}
+.vf-grass {
+  fill: #57a05a;
+  opacity: 0.75;
+}
+.vf-wall {
+  fill: #17291e;
+  opacity: 0.65;
+}
+.vf-water {
+  fill: #4d7fa8;
+}
+.vf-building {
+  fill: #a9714b;
+  stroke: #6e452a;
+  stroke-width: 2;
+}
+.vf-tree {
+  fill: #1d3a28;
+  stroke: #3f7a4e;
+  stroke-width: 1.5;
+}
+.vf-flower {
+  fill: #e8d27a;
+}
+.vf-strip {
+  fill: none;
+  stroke: #e8d27a;
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+  opacity: 0.8;
+}
+.vf-boundary {
+  stroke: #e8d27a;
+  stroke-width: 2;
+  opacity: 0.55;
+}
+.vf-zone-label,
+.vf-north {
+  position: absolute;
+  color: #f3ecd8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.8);
+  pointer-events: none;
+}
+.vf-zone-old {
+  left: 4%;
+  top: 2%;
+}
+.vf-zone-west {
+  left: 6%;
+  top: 56%;
+}
+.vf-north {
+  right: 3%;
+  top: 2%;
+}
+.vf-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.55);
+  z-index: 2;
+}
+.vf-pin:focus-visible {
+  outline: 3px solid #ffd75e;
+  outline-offset: 1px;
+  z-index: 5;
+}
+.vf-pin.active {
+  outline: 3px solid #ffd75e;
+  z-index: 4;
+}
+.vf-pin-sublocal {
+  background: #b8860b;
+  width: 26px;
+  height: 26px;
+}
+.vf-pin-item {
+  background: #c0392b;
+}
+.vf-pin-trainer {
+  background: #6c3483;
+}
+.vf-pin-npc {
+  background: #2471a3;
+}
+.vf-pin-entrance {
+  background: #1e8449;
+  border-radius: 6px;
+}
+.vf-pin-label {
+  position: absolute;
+  left: 130%;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  color: #fff8e1;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-shadow:
+    0 1px 3px rgb(0 0 0 / 0.9),
+    0 0 6px rgb(0 0 0 / 0.7);
+  pointer-events: none;
+}
+.vf-detail {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 14px);
+  background: color-mix(in srgb, var(--green, #426956) 6%, var(--panel));
+}
+.vf-detail > strong {
+  display: block;
+  font-size: 1rem;
+}
+.vf-detail > strong small {
+  color: var(--muted);
+  font-weight: 500;
+}
+.vf-detail-zone {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.vf-detail p {
+  margin: 8px 0 0;
+  line-height: 1.45;
+  font-size: 0.9rem;
+}
+.vf-encounters {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.vf-encounters li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  font-size: 0.88rem;
+}
+.vf-encounters span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.vf-weight-note {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+@media (max-width: 560px) {
+  .vf-pin {
+    width: 20px;
+    height: 20px;
+  }
+  .vf-pin-sublocal {
+    width: 24px;
+    height: 24px;
+  }
+  .vf-pin-label {
+    font-size: 0.6rem;
+  }
+}
+
+.vf-pin-label-left {
+  left: auto;
+  right: 130%;
+}

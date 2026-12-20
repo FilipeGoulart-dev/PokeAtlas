@@ -29,6 +29,7 @@ import mapPlaces from './data/pue-world-map.json';
 import mapPins from './data/map-pins.json' with { type: 'json' };
 import { PIN_TYPES, pinTypesFor, pinSummary } from './mapPins.js';
 import MapPinLayers from './components/MapPinLayers.jsx';
+import ViridianForestInnerMap from './components/ViridianForestInnerMap.jsx';
 import exploration from './data/pue-exploration.json' with { type: 'json' };
 import { BASE } from './assetPath.js';
 import PokemonSprite from './components/PokemonSprite.jsx';
@@ -1008,6 +1009,7 @@ export default function WorldMap({
               <p className="map-weight-note">{encounterCeilingNote}</p>
             )}
             <MapPinLayers entry={townPins} onPokemon={onPokemon} />
+            {town.id === 'forest' && <ViridianForestInnerMap />}
           </div>
         </aside>
       </div>
