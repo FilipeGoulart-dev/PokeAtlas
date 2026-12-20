@@ -1,0 +1,349 @@
+/* Mapa interno genérico (cavernas/usina): ilustração pintada de fantasia
+   (Modelo 1) desenhada da grade de tiles do jogo, pinos HTML acessíveis
+   por cima. Cores próprias do desenho, legíveis nos temas claro e escuro;
+   o resto usa as variáveis do tema. Celular primeiro. */
+.im-inner {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.im-inner-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.im-inner-heading h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.im-inner-heading span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.im-inner-intro,
+.im-inner-note {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.im-floors,
+.im-layers,
+.im-areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+  align-items: center;
+}
+.im-floors span,
+.im-areas span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.im-floors button,
+.im-layers button,
+.im-areas button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.im-floors button:focus-visible,
+.im-layers button:focus-visible,
+.im-areas button:focus-visible {
+  outline: 3px solid #ffd75e;
+  outline-offset: 1px;
+}
+.im-layers button small {
+  opacity: 0.75;
+}
+.im-floors button[aria-pressed='true'],
+.im-layers button[aria-pressed='true'],
+.im-areas button[aria-pressed='true'] {
+  border-color: var(--green, #426956);
+  color: var(--green, #426956);
+  background: color-mix(in srgb, var(--green, #426956) 10%, var(--panel));
+  font-weight: 600;
+}
+.im-map-wrap {
+  position: relative;
+  border: 2px solid #5d4630;
+  border-radius: calc(var(--radius, 14px) + 4px);
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 42% 30%, #4a3b31 0%, #2e231c 58%, #17100c 100%);
+  box-shadow:
+    0 14px 34px rgb(20 12 4 / 0.45),
+    inset 0 0 0 3px rgb(246 232 196 / 0.35),
+    inset 0 0 0 5px rgb(93 70 48 / 0.6),
+    inset 0 -28px 44px rgb(0 0 0 / 0.4);
+}
+.im-theme-plant {
+  border-color: #33505e;
+  background: radial-gradient(120% 90% at 42% 30%, #3d4a52 0%, #27333b 58%, #141d23 100%);
+}
+.im-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.im-wall-cell {
+  fill: rgb(16 10 7 / 0.16);
+}
+.im-theme-plant .im-wall-cell {
+  fill: rgb(8 14 18 / 0.18);
+}
+.im-speckle-light {
+  fill: #f4e2b8;
+  opacity: 0.45;
+}
+.im-speckle-dark {
+  fill: #241a12;
+  opacity: 0.5;
+}
+.im-stalagmite {
+  fill: #6b5138;
+  stroke: #3a2a1c;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  opacity: 0.92;
+}
+.im-crystal polygon {
+  fill: #9fd8e8;
+  stroke: #d9f4fb;
+  stroke-width: 0.7;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 3px rgb(140 220 245 / 0.85));
+}
+.im-crystal .im-crystal-small {
+  fill: #c9a8e8;
+  stroke: #eadcff;
+}
+.im-crystal {
+  animation: im-crystal-twinkle 5.5s ease-in-out infinite alternate;
+}
+@keyframes im-crystal-twinkle {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.im-rivet {
+  fill: #c8d6da;
+  opacity: 0.65;
+}
+.im-glow {
+  mix-blend-mode: screen;
+  animation: im-glow-pulse 6.5s ease-in-out infinite alternate;
+}
+@keyframes im-glow-pulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+.im-spark {
+  fill: #ffd75e;
+  filter: drop-shadow(0 0 4px rgb(255 205 60 / 0.95));
+  animation: im-spark-flicker 3.8s ease-in-out infinite alternate;
+}
+@keyframes im-spark-flicker {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.im-habitat rect {
+  fill: rgb(94 196 178 / 0.2);
+}
+.im-brush-overlay {
+  mix-blend-mode: overlay;
+  opacity: 0.34;
+  pointer-events: none;
+}
+.im-paper-overlay {
+  opacity: 0.15;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.im-floor-label,
+.im-north {
+  position: absolute;
+  padding: 2px 9px;
+  border: 1px solid rgb(138 106 62 / 0.75);
+  border-radius: 999px;
+  background: rgb(246 232 196 / 0.88);
+  backdrop-filter: blur(3px);
+  color: #4a3418;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 7px rgb(0 0 0 / 0.4);
+  pointer-events: none;
+  z-index: 3;
+}
+.im-floor-label {
+  left: 3%;
+  top: 2.5%;
+}
+.im-north {
+  right: 3%;
+  top: 2.5%;
+}
+.im-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.6);
+  z-index: 2;
+}
+.im-pin:focus-visible {
+  outline: 3px solid #ffd75e;
+  outline-offset: 1px;
+  z-index: 6;
+}
+.im-pin.active {
+  outline: 3px solid #ffd75e;
+  z-index: 5;
+}
+.im-pin-sublocal {
+  background: radial-gradient(circle at 35% 30%, #e0aa2e, #b8860b 70%);
+  width: 26px;
+  height: 26px;
+}
+.im-pin-item {
+  background: radial-gradient(circle at 35% 30%, #e0574a, #c0392b 70%);
+}
+.im-pin-trainer {
+  background: radial-gradient(circle at 35% 30%, #8e4fa8, #6c3483 70%);
+}
+.im-pin-npc {
+  background: radial-gradient(circle at 35% 30%, #3d8fc4, #2471a3 70%);
+}
+.im-pin-entrance {
+  background: radial-gradient(circle at 35% 30%, #2ca866, #1e8449 70%);
+  border-radius: 6px;
+}
+.im-pin-rock {
+  background: radial-gradient(circle at 35% 30%, #9a7b5a, #6e5136 70%);
+  border-radius: 7px;
+}
+.im-pin-label {
+  position: absolute;
+  left: 130%;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid rgb(138 106 62 / 0.55);
+  background: rgb(246 232 196 / 0.92);
+  backdrop-filter: blur(2px);
+  white-space: nowrap;
+  color: #4a3418;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  box-shadow: 0 1px 5px rgb(0 0 0 / 0.4);
+  pointer-events: none;
+}
+.im-pin-label-left {
+  left: auto;
+  right: 130%;
+}
+.im-detail {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 14px);
+  background: color-mix(in srgb, var(--green, #426956) 6%, var(--panel));
+}
+.im-detail > strong {
+  display: block;
+  font-size: 1rem;
+}
+.im-detail > strong small {
+  color: var(--muted);
+  font-weight: 500;
+}
+.im-detail-zone {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.im-detail p {
+  margin: 8px 0 0;
+  line-height: 1.45;
+  font-size: 0.9rem;
+}
+.im-encounters {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.im-encounters li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  font-size: 0.88rem;
+}
+.im-encounters span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.im-weight-note {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+@media (max-width: 560px) {
+  .im-pin {
+    width: 20px;
+    height: 20px;
+  }
+  .im-pin-sublocal {
+    width: 24px;
+    height: 24px;
+  }
+  .im-pin-label {
+    font-size: 0.6rem;
+  }
+  .im-floor-label {
+    font-size: 0.62rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .im-glow,
+  .im-crystal,
+  .im-spark {
+    animation: none;
+  }
+}

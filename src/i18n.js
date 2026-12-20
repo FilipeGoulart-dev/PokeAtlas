@@ -149,6 +149,8 @@ const PATTERNS = [
   ],
   [/^Rota (\d+)(.*)$/, (_, n, rest) => `Route ${n}${translateText(rest)}`],
   [/^Feito por fãs, para treinadores\.$/, () => 'Made by fans, for trainers.'],
+  [/^Ver (.+)$/, (_, name) => `View ${translateText(name)}`],
+  [/^(\S+) · tile X ([\d.]+) · Y ([\d.]+)$/, (_, floor, x, y) => `${floor} · tile X ${x} · Y ${y}`],
 ];
 
 export function translateText(text, dictionary = EN_DICTIONARY) {

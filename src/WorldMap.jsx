@@ -30,6 +30,8 @@ import mapPins from './data/map-pins.json' with { type: 'json' };
 import { PIN_TYPES, pinTypesFor, pinSummary } from './mapPins.js';
 import MapPinLayers from './components/MapPinLayers.jsx';
 import ViridianForestInnerMap from './components/ViridianForestInnerMap.jsx';
+import InnerMap from './components/InnerMap.jsx';
+import caveInnerMaps from './data/cave-inner-maps.json' with { type: 'json' };
 import exploration from './data/pue-exploration.json' with { type: 'json' };
 import { BASE } from './assetPath.js';
 import PokemonSprite from './components/PokemonSprite.jsx';
@@ -1010,6 +1012,9 @@ export default function WorldMap({
             )}
             <MapPinLayers entry={townPins} onPokemon={onPokemon} />
             {town.id === 'forest' && <ViridianForestInnerMap />}
+            {caveInnerMaps.zones[town.id] && (
+              <InnerMap zone={caveInnerMaps.zones[town.id]} version={caveInnerMaps.version} />
+            )}
           </div>
         </aside>
       </div>
