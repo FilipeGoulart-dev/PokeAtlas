@@ -8,7 +8,8 @@
       "Lugares: total 37 derivado da regra de elegibilidade das zonas do jogo; segredos: total 32 derivado da soma das clareiras secretas dos mapas de zona. Totais derivados, podem mudar entre versões.",
       "Base da Pokédex do PUE: 968 entradas = 964 números de Dex + 4 formas extras; 61 dos 1025 números não estão na base do jogo (dados 1.0.3).",
       "Encontros de terra: cobertura PARCIAL — só Rota 3, Rota 4 e Cerulean City (107 registros). Fora dessas áreas a dica por localização usa pesca e nadadores e diz que não há tabela de terra no dataset.",
-      "Conferido com o PUE 1.0.9 em 19 dez 2026: pedidos seguem 38 (resumos completados); base da Pokédex segue 968 espécies. Totais de lugares (37) e segredos (32) são derivados da 1.0.3 e não foram recalculados — o world.json da 1.0.9 tem 43 zonas e nenhum campo de segredos derivável."
+      "Conferido com o PUE 1.0.9 em 19 dez 2026: pedidos seguem 38 (resumos completados); base da Pokédex segue 968 espécies. Totais de lugares (37) e segredos (32) são derivados da 1.0.3 e não foram recalculados — o world.json da 1.0.9 tem 43 zonas e nenhum campo de segredos derivável.",
+      "Reinvestigação em 20 dez 2026: world.json tem 43 zonas; o total de lugares (37) exclui Indigo Plateau, Pallet Woods, Safari Zone, Viridian Forest, Old Woods e Safari Vale. Sem campo de segredos derivável nos dados disponíveis, o total de segredos (32) segue rotulado como derivado da 1.0.3."
     ]
   },
   "pedidos": [

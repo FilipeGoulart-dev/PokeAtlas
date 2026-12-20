@@ -133,6 +133,15 @@ export const TRAINER_TOOLS = [
     cor: '#2f7a4f',
   },
   {
+    id: 'eggs',
+    route: 'breeding/ovos',
+    emoji: '🥚',
+    titulo: 'Planejador de ovos',
+    descricao: 'Casal compatível, filhote e chance de Habilidade Oculta.',
+    cor: '#d2691e',
+    destaque: true,
+  },
+  {
     id: 'card',
     tab: 'card',
     emoji: '🪪',
@@ -159,10 +168,10 @@ export const TRAINER_TOOLS = [
   },
   {
     id: 'odds',
-    route: 'odds',
+    route: 'roteiro/odds',
     emoji: '🎲',
     titulo: 'Calculadora de odds',
-    descricao: 'Chances reais de shiny, pesca e captura no PUE 1.0.9.',
+    descricao: 'Chances reais de shiny, pesca, captura e Pokémon Alfa no PUE 1.0.9.',
     cor: '#6a1b9a',
   },
   {

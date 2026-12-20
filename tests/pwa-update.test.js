@@ -64,6 +64,35 @@ test('o cache de artes é restrito à origem e aos caminhos da produção', () =
   assert.match(viteConfig, /\^\\\/PokeAtlas\\\/\(\?:pokemon\|art\)\\\//);
 });
 
+test('nova versão avisa com botão de recarregar em vez de recarregar sozinha', () => {
+  assert.match(mainSource, /onNeedReload\(\)/, 'main.jsx deve tratar onNeedReload');
+  assert.match(mainSource, /PWA_UPDATE_EVENT/, 'o aviso de atualização deve ser disparado');
+  assert.match(mainSource, /onOfflineReady\(\)/, 'main.jsx deve tratar onOfflineReady');
+  const prompts = readFileSync(
+    new URL('../src/components/PwaPrompts.jsx', import.meta.url),
+    'utf8',
+  );
+  assert.match(prompts, /Nova versão do PokéAtlas disponível/);
+  assert.match(prompts, /Recarregar/);
+  assert.match(prompts, /beforeinstallprompt/, 'o convite de instalação deve ser capturado');
+  assert.match(prompts, /Instalar o PokéAtlas/);
+});
+
+test('sprites externos têm cache oportunista com expiração', () => {
+  assert.match(viteConfig, /assets\.pokestats\.gg/);
+  assert.match(viteConfig, /pokeatlas-sprites-externos/);
+  assert.match(viteConfig, /statuses: \[0, 200\]/, 'respostas opacas do CDN precisam entrar');
+  assert.match(viteConfig, /maxAgeSeconds/, 'cache de sprites externos precisa expirar');
+});
+
+test('manifest é completo e preso ao escopo de produção', () => {
+  assert.match(viteConfig, /id: '\/PokeAtlas\/'/);
+  assert.match(viteConfig, /display: 'standalone'/);
+  assert.match(viteConfig, /maskable-512\.png/);
+  assert.match(viteConfig, /shortcuts:/);
+  assert.match(viteConfig, /url: '\/PokeAtlas\/#map'/);
+});
+
 // Se um dist/ existir localmente, confere que o SW gerado realmente carrega os
 // dois flags — é o artefato que vai para o GitHub Pages.
 const swPath = new URL('../dist/sw.js', import.meta.url);

@@ -22,6 +22,9 @@ export default defineConfig(({ command, isPreview }) => ({
       injectRegister: false,
       includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
+        // id/start_url/scope explícitos no escopo de produção: o app
+        // instalado sempre abre a produção, nunca um preview de PR.
+        id: '/PokeAtlas/',
         name: 'PokéAtlas · Project Ultimate Evolved',
         short_name: 'PokéAtlas',
         description:
@@ -30,14 +33,35 @@ export default defineConfig(({ command, isPreview }) => ({
         theme_color: '#f8f9f6',
         background_color: '#f8f9f6',
         display: 'standalone',
+        categories: ['games', 'entertainment', 'education'],
         icons: [
-          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
           {
             src: 'icons/maskable-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
+          },
+        ],
+        shortcuts: [
+          {
+            name: 'Pokédex',
+            short_name: 'Pokédex',
+            url: '/PokeAtlas/#pokedex',
+            icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
+          },
+          {
+            name: 'Mapa de encontros',
+            short_name: 'Mapa',
+            url: '/PokeAtlas/#map',
+            icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
+          },
+          {
+            name: 'Meu treinador',
+            short_name: 'Treinador',
+            url: '/PokeAtlas/#trainer',
+            icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
           },
         ],
       },
@@ -53,7 +77,8 @@ export default defineConfig(({ command, isPreview }) => ({
         // aqui o registro é manual (virtual:pwa-register), então declaramos
         // explicitamente. Com skipWaiting + clientsClaim o SW novo ativa na
         // hora, o `cleanupOutdatedCaches()` abaixo apaga o precache antigo e o
-        // registro recarrega a página uma única vez (ver src/main.jsx).
+        // registro avisa "nova versão disponível" com botão de recarregar,
+        // sem interromper a leitura (ver src/main.jsx e PwaPrompts.jsx).
         skipWaiting: true,
         clientsClaim: true,
         // App, sprites, ícones de itens, fontes e mapa ficam disponíveis offline.
@@ -61,10 +86,14 @@ export default defineConfig(({ command, isPreview }) => ({
           '**/*.{js,css,html,svg,woff2,ttf}',
           'sprites/*.png',
           'items/*.png',
+          'trainers/*.png',
           'trainers/pue/versus/blue.png',
           'trainers/pue/versus/oak.png',
           'icons/*.png',
           'art/kanto-map.webp',
+          'maps/*.jpg',
+          'guide/*.png',
+          'daycare/*.png',
         ],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         navigateFallback: 'index.html',
@@ -73,13 +102,14 @@ export default defineConfig(({ command, isPreview }) => ({
         navigateFallbackDenylist: [/^\/PokeAtlas\/preview(?:\/|$|\?)/],
         runtimeCaching: [
           {
+            // Retratos de treinadores/adversários da produção: cache sob
+            // demanda (são dezenas de MB no total, não cabem no precache).
             urlPattern: ({ url }) =>
-              url.origin === self.location.origin &&
-              /^\/PokeAtlas\/trainers\/pue\/versus\//.test(url.pathname),
+              url.origin === self.location.origin && /^\/PokeAtlas\/trainers\//.test(url.pathname),
             handler: 'StaleWhileRevalidate',
             options: {
               cacheName: 'pokeatlas-character-portraits',
-              expiration: { maxEntries: 100 },
+              expiration: { maxEntries: 160 },
             },
           },
           {
@@ -92,6 +122,26 @@ export default defineConfig(({ command, isPreview }) => ({
             options: {
               cacheName: 'pokeatlas-artwork',
               expiration: { maxEntries: 220 },
+            },
+          },
+          {
+            // Sprites externos (CDN PokeStats e repositório PokeAPI): cache
+            // oportunista do que a pessoa já viu, para a Pokédex continuar
+            // com imagem offline. Respostas opacas (status 0) entram porque
+            // o CDN não envia CORS; sprite nunca visto continua precisando
+            // de conexão — a interface já cai para o sprite local/placeholder.
+            urlPattern: ({ url }) =>
+              url.origin === 'https://assets.pokestats.gg' ||
+              (url.origin === 'https://raw.githubusercontent.com' &&
+                url.pathname.startsWith('/PokeAPI/sprites/')),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'pokeatlas-sprites-externos',
+              expiration: {
+                maxEntries: 800,
+                maxAgeSeconds: 30 * 24 * 60 * 60,
+              },
+              cacheableResponse: { statuses: [0, 200] },
             },
           },
         ],

@@ -17,6 +17,9 @@ import {
   ArrowLeftRight,
   ArrowRight,
   Lightbulb,
+  Share2,
+  Copy,
+  Check,
 } from 'lucide-react';
 import { pokemon, pokemonById as byId, dexCount } from '../pokedex.js';
 import PokemonSprite from '../components/PokemonSprite.jsx';
@@ -41,6 +44,7 @@ import {
   teamVsTrainer,
   trainerReadiness,
 } from '../teamBuilder.js';
+import { TEAM_SHARE_ERRORS, discordTeamText, readTeamShare, teamShareHref } from '../teamShare.js';
 import { learnableMoves, evYield } from '../learnsets.js';
 import { moveCatalogue } from '../moveCatalogue.js';
 import { formatChance } from '../locations.js';
@@ -445,8 +449,19 @@ function EvSpots({ build }) {
   );
 }
 
-export default function TeamBuilderPage({ team, setTeam, caught, favorites, onPokemon, flash }) {
+export default function TeamBuilderPage({
+  team,
+  setTeam,
+  caught,
+  favorites,
+  onPokemon,
+  flash,
+  route = 'team',
+}) {
   const [tab, setTab] = useState('assembly');
+  const [shareOpen, setShareOpen] = useState(false);
+  const [copied, setCopied] = useState(null);
+  const [dismissedShare, setDismissedShare] = useState(null);
   const [trainerId, setTrainerId] = useState('brock');
   const [trainerMode, setTrainerMode] = useState('historia');
   const [coverageMode, setCoverageMode] = useState('stab');
@@ -489,6 +504,57 @@ export default function TeamBuilderPage({ team, setTeam, caught, favorites, onPo
   const detailed = members.find((member) => member.p.id === shown);
   const replacement = team.includes(replacementId) ? byId[replacementId] : null;
 
+  // Equipe compartilhada por link (#team?equipe=v1-...): nunca sobrescreve a
+  // equipe da pessoa sem ela confirmar no banner.
+  const shared = readTeamShare(route);
+  const showShared = shared && shared.code !== dismissedShare;
+  const sharedIsCurrent =
+    showShared &&
+    shared.ok &&
+    shared.team.length === team.length &&
+    shared.team.every((id, i) => id === team[i]);
+  const shareHref = teamShareHref(team);
+  const shareUrl = shareHref
+    ? `${window.location.origin}${window.location.pathname}${shareHref}`
+    : '';
+  const dismissShared = () => {
+    setDismissedShare(shared.code);
+    window.location.hash = 'team';
+  };
+  const useSharedTeam = () => {
+    if (team.length && !window.confirm('Substituir a sua equipe atual pela equipe compartilhada?'))
+      return;
+    setTeam(shared.team);
+    setTab('assembly');
+    flash?.('Equipe compartilhada carregada no montador.');
+    dismissShared();
+  };
+  const copyText = async (text, kind, message) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+    }
+    setCopied(kind);
+    flash?.(message);
+    window.setTimeout(() => setCopied((current) => (current === kind ? null : current)), 2400);
+  };
+  const discordText = discordTeamText(
+    members.map(({ p, build }) => ({
+      name: p.name,
+      typesLabel: p.types.map((type) => typeNames[type]).join('/'),
+      roleLabel: build.role.label,
+    })),
+    shareUrl,
+  );
+
   function openAnalysis(nextTab) {
     setTab(nextTab);
     requestAnimationFrame(() => {
@@ -525,6 +591,56 @@ export default function TeamBuilderPage({ team, setTeam, caught, favorites, onPo
           <Users size={14} /> {team.length} / {MAX_TEAM} na equipe
         </span>
       </div>
+
+      {showShared && !shared.ok && (
+        <div className="team-share-banner team-share-error" role="alert">
+          <ShieldAlert size={18} aria-hidden="true" />
+          <div>
+            <strong>Link de equipe não carregado</strong>
+            <p>{TEAM_SHARE_ERRORS[shared.reason] ?? TEAM_SHARE_ERRORS.invalid}</p>
+          </div>
+          <button type="button" className="secondary-button" onClick={dismissShared}>
+            Entendi
+          </button>
+        </div>
+      )}
+      {showShared && shared.ok && (
+        <div className="team-share-banner" role="status">
+          <Share2 size={18} aria-hidden="true" />
+          <div>
+            <strong>
+              {sharedIsCurrent
+                ? 'Esta já é a sua equipe atual'
+                : 'Você abriu uma equipe compartilhada'}
+            </strong>
+            <div className="team-share-members">
+              {shared.team.map((id) => (
+                <span key={id}>
+                  <PokemonSprite id={id} />
+                  {byId[id].name}
+                </span>
+              ))}
+            </div>
+            {!sharedIsCurrent && (
+              <p>
+                {team.length
+                  ? 'Usar esta equipe substitui a sua equipe atual do montador.'
+                  : 'Use esta equipe para começar a analisar no montador.'}
+              </p>
+            )}
+          </div>
+          <div className="team-share-actions">
+            {!sharedIsCurrent && (
+              <button type="button" className="secondary-button" onClick={useSharedTeam}>
+                Usar esta equipe
+              </button>
+            )}
+            <button type="button" className="text-button" onClick={dismissShared}>
+              {sharedIsCurrent ? 'Entendi' : 'Manter a minha'}
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="team-slots" aria-label="Sua equipe">
         {Array.from({ length: MAX_TEAM }, (_, i) => {
@@ -580,10 +696,19 @@ export default function TeamBuilderPage({ team, setTeam, caught, favorites, onPo
       {team.length > 0 && (
         <div className="team-toolbar">
           <button
+            type="button"
+            className="secondary-button"
+            aria-expanded={shareOpen}
+            onClick={() => setShareOpen((open) => !open)}
+          >
+            <Share2 size={14} aria-hidden="true" /> Compartilhar equipe
+          </button>
+          <button
             className="text-button"
             onClick={() => {
               if (window.confirm('Esvaziar a equipe atual?')) {
                 setTeam([]);
+                setShareOpen(false);
                 openPicker();
               }
             }}
@@ -591,6 +716,64 @@ export default function TeamBuilderPage({ team, setTeam, caught, favorites, onPo
             <Trash2 size={14} /> Esvaziar equipe
           </button>
         </div>
+      )}
+      {team.length > 0 && shareOpen && (
+        <section className="team-share-panel" aria-label="Compartilhar equipe por link">
+          <p>
+            A equipe viaja no próprio link, sem servidor: quem abrir vê os mesmos{' '}
+            {team.length === 1 ? 'Pokémon' : `${team.length} Pokémon`} no montador e escolhe se quer
+            usar.
+          </p>
+          <label className="team-share-link">
+            <span>Link da equipe</span>
+            <input
+              type="text"
+              readOnly
+              value={shareUrl}
+              aria-label="Link da equipe"
+              onFocus={(event) => event.target.select()}
+            />
+          </label>
+          <div className="team-share-buttons">
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => copyText(shareUrl, 'link', 'Link da equipe copiado!')}
+            >
+              {copied === 'link' ? (
+                <Check size={14} aria-hidden="true" />
+              ) : (
+                <Copy size={14} aria-hidden="true" />
+              )}
+              {copied === 'link' ? 'Link copiado' : 'Copiar link'}
+            </button>
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => copyText(discordText, 'discord', 'Texto para o Discord copiado!')}
+            >
+              {copied === 'discord' ? (
+                <Check size={14} aria-hidden="true" />
+              ) : (
+                <Copy size={14} aria-hidden="true" />
+              )}
+              {copied === 'discord' ? 'Texto copiado' : 'Copiar texto para Discord'}
+            </button>
+            {typeof navigator !== 'undefined' && navigator.share && (
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={() =>
+                  navigator
+                    .share({ title: 'Minha equipe no PokéAtlas', text: discordText, url: shareUrl })
+                    .catch(() => {})
+                }
+              >
+                <Share2 size={14} aria-hidden="true" /> Enviar…
+              </button>
+            )}
+          </div>
+        </section>
       )}
 
       <div className="team-layout" ref={analysisPanel}>

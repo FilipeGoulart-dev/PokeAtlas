@@ -70,16 +70,18 @@ function GuideStepArt({ figures }) {
     const label = name ?? storyBattles.get(id)?.name;
     const prefix = image.illustrative
       ? 'Retrato ilustrativo de '
-      : portrait
-        ? 'Retrato de '
-        : 'Retrato de confronto de ';
+      : image.own
+        ? 'Retrato próprio do PokéAtlas de '
+        : portrait
+          ? 'Retrato de '
+          : 'Retrato de confronto de ';
     return [{ key: id ?? label, label, ...image, alt: prefix + label }];
   });
   if (portraits.length === 0) return null;
 
   return (
     <div className="chapter-step-art">
-      {portraits.map(({ key, label, file, alt, illustrative }) => (
+      {portraits.map(({ key, label, file, alt, illustrative, own }) => (
         <figure key={key}>
           <GuideTrainerArt
             portrait={file}
@@ -90,6 +92,7 @@ function GuideStepArt({ figures }) {
           <figcaption>
             {label}
             {illustrative && <small className="portrait-note">Retrato ilustrativo</small>}
+            {own && <small className="portrait-note">Arte própria do PokéAtlas</small>}
           </figcaption>
         </figure>
       ))}
@@ -337,6 +340,7 @@ function Campaign({ progress, onToggleChapter, chapter, setChapter, onPokemon, o
                 {current.area}
               </p>
               {image?.illustrative && <small className="portrait-note">Retrato ilustrativo</small>}
+              {image?.own && <small className="portrait-note">Arte própria do PokéAtlas</small>}
             </div>
             <GuideTrainerArt
               key={current.id}
@@ -344,9 +348,11 @@ function Campaign({ progress, onToggleChapter, chapter, setChapter, onPokemon, o
               name={
                 (image?.illustrative
                   ? 'Retrato ilustrativo de '
-                  : current.portrait
-                    ? 'Retrato de '
-                    : 'Retrato de confronto de ') + portraitName
+                  : image?.own
+                    ? 'Retrato próprio do PokéAtlas de '
+                    : current.portrait
+                      ? 'Retrato de '
+                      : 'Retrato de confronto de ') + portraitName
               }
               className="chapter-trainer"
             />

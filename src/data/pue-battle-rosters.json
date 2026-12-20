@@ -3402,7 +3402,7 @@
       "name": "Tobias",
       "sprite": "npc_hiker.png",
       "faction": "regional_trainer",
-      "area": "Área expandida (ba)",
+      "area": "Bosque Antigo (Old Woods)",
       "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
       "party": [
         {
@@ -3426,7 +3426,7 @@
       "name": "Lis",
       "sprite": "npc_lass.png",
       "faction": "regional_trainer",
-      "area": "Área expandida (ba)",
+      "area": "Bosque Antigo (Old Woods)",
       "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
       "party": [
         {
@@ -3450,7 +3450,7 @@
       "name": "Ivo",
       "sprite": "hd2d/NPC_081_Ruin_Maniac.png",
       "faction": "regional_trainer",
-      "area": "Área expandida (ba)",
+      "area": "Bosque Antigo (Old Woods)",
       "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
       "party": [
         {

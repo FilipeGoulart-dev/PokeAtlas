@@ -19,22 +19,43 @@ import {
   MapPinOff,
   ArrowRight,
   CircleDashed,
+  Fish,
+  Waves,
+  Disc3,
+  Sparkles,
+  ScrollText,
 } from 'lucide-react';
 import mapPlaces from './data/pue-world-map.json';
+import mapPins from './data/map-pins.json' with { type: 'json' };
+import { PIN_TYPES, pinTypesFor, pinSummary } from './mapPins.js';
+import MapPinLayers from './components/MapPinLayers.jsx';
 import exploration from './data/pue-exploration.json' with { type: 'json' };
 import { BASE } from './assetPath.js';
 import PokemonSprite from './components/PokemonSprite.jsx';
 import Pokeball from './components/Pokeball.jsx';
 import locations from './data/pba-locations.js';
-import { matchesMapName, searchMapGroups, filterMapRecords, missingByGroup, encounterMapHref } from './kantoMap.js';
-import { encounterCeilingNote, encounterLevelLabel, formatChance, periodLabels } from './locations.js';
+import {
+  matchesMapName,
+  searchMapGroups,
+  filterMapRecords,
+  missingByGroup,
+  encounterMapHref,
+} from './kantoMap.js';
+import {
+  encounterCeilingNote,
+  encounterLevelLabel,
+  formatChance,
+  periodLabels,
+} from './locations.js';
 import { region, resolveMapEncounter } from './mapRegion.js';
 import './captureMap.css';
+import './mapPins.css';
 
 // Espaço mínimo do mapa para manter as placas legíveis e separadas em telas menores.
 const MIN_MAP_WIDTH = 1000;
 const coordinateFormat = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 });
-const formatWorldPosition = ([x, z]) => 'X ' + coordinateFormat.format(x) + ' · Z ' + coordinateFormat.format(z);
+const formatWorldPosition = ([x, z]) =>
+  'X ' + coordinateFormat.format(x) + ' · Z ' + coordinateFormat.format(z);
 const routeCount = mapPlaces.filter((place) => place.kind === 'route').length;
 const groupsById = new Map(region.groups.map((group) => [group.id, group]));
 const destinationsWithMarkers = new Set(mapPlaces.map(({ mapId }) => mapId));
@@ -67,15 +88,74 @@ const iconFor = (node) =>
           ? MapPin
           : Mountain;
 
-export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute = '', captureTargets = [], onAddCaptureTarget }) {
+// Selos das camadas de cada pino (além dos encontros, que são a base do mapa).
+const pinBadgeIcons = {
+  fishing: Fish,
+  swimmers: Waves,
+  tms: Disc3,
+  secrets: Sparkles,
+  quests: ScrollText,
+};
+const pinTypeLabel = Object.fromEntries(PIN_TYPES.map(({ id, label }) => [id, label]));
+
+// Selos das camadas dentro da própria plaquinha/pino (faixa inferior da
+// peça), para nenhum selo flutuar sobre a plaquinha ou o ponto vizinho.
+function PinBadges({ badges, activeType }) {
+  if (!badges.length) return null;
+  return (
+    <span className="map-pin-badges" aria-hidden="true">
+      {badges.map((type) => {
+        const Icon = pinBadgeIcons[type];
+        return (
+          <Icon
+            key={type}
+            size={8}
+            className={activeType === type ? 'pin-badge-active' : undefined}
+          />
+        );
+      })}
+    </span>
+  );
+}
+const positionedDestinationIds = [...new Set(mapPlaces.map(({ mapId }) => mapId))];
+const pinTypesByDestination = new Map(
+  positionedDestinationIds.map((id) => [
+    id,
+    pinTypesFor(mapPins.destinations[id], groupsById.get(id)?.records.length ?? 0),
+  ]),
+);
+const pinTypeCounts = Object.fromEntries(
+  PIN_TYPES.map(({ id }) => [
+    id,
+    positionedDestinationIds.filter((destinationId) =>
+      pinTypesByDestination.get(destinationId).includes(id),
+    ).length,
+  ]),
+);
+// Registros cujos dados não nomeiam um destino posicionado: ficam listados
+// como "sem posição no mapa", nunca num pino inventado.
+const unmappedEncounterAreas = groupsById.get('unmapped')?.areas ?? [];
+
+export default function WorldMap({
+  onGuide,
+  onPokemon,
+  caught = [],
+  captureRoute = '',
+  captureTargets = [],
+  onAddCaptureTarget,
+}) {
   const [initialEncounter] = useState(() => resolveMapEncounter(captureRoute));
-  const placeId = captureRoute.startsWith('map/place/') ? captureRoute.slice('map/place/'.length) : '';
+  const placeId = captureRoute.startsWith('map/place/')
+    ? captureRoute.slice('map/place/'.length)
+    : '';
   const linkedPlace = groupsById.has(placeId) ? placeId : null;
   const initialQuery = captureRoute.startsWith('map/search?')
-    ? new URLSearchParams(captureRoute.slice('map/search?'.length)).get('q') ?? ''
+    ? (new URLSearchParams(captureRoute.slice('map/search?'.length)).get('q') ?? '')
     : '';
   const [focusedEncounter, setFocusedEncounter] = useState(initialEncounter);
-  const [selected, setSelected] = useState(initialEncounter?.destinationId ?? linkedPlace ?? 'pallet');
+  const [selected, setSelected] = useState(
+    initialEncounter?.destinationId ?? linkedPlace ?? 'pallet',
+  );
   const [selectedMarker, setSelectedMarker] = useState(null);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -93,6 +173,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
   const [speciesLimit, setSpeciesLimit] = useState(24);
   const [missingOnly, setMissingOnly] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [pinType, setPinType] = useState('all');
   const missing = missingByGroup(region.groups, caught, period);
   const owned = new Set(caught);
   const results = searchMapGroups(region.groups, { query, layer, period, method }).filter(
@@ -100,20 +181,28 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
   );
   const matchingDestinations = new Set(results.map(({ id }) => id));
   const town =
-    (matchingDestinations.has(selected) && groupsById.get(selected)) || results[0] || groupsById.get(selected);
+    (matchingDestinations.has(selected) && groupsById.get(selected)) ||
+    results[0] ||
+    groupsById.get(selected);
   const visiblePlaces = mapPlaces.flatMap((place) => {
-    const matchingNearby = place.nearby?.filter((id) =>
-      !destinationsWithMarkers.has(id) && matchingDestinations.has(id),
-    ) ?? [];
+    const matchingNearby =
+      place.nearby?.filter(
+        (id) => !destinationsWithMarkers.has(id) && matchingDestinations.has(id),
+      ) ?? [];
     const target = matchingDestinations.has(place.mapId)
       ? place.mapId
-      : matchingNearby.includes(town.id) ? town.id : matchingNearby[0];
+      : matchingNearby.includes(town.id)
+        ? town.id
+        : matchingNearby[0];
     return target ? [{ ...place, target }] : [];
   });
-  const point = mapPlaces.find(({ id, mapId }) => id === selectedMarker && mapId === town.id)
-    ?? mapPlaces.find(({ mapId }) => mapId === town.id);
+  const point =
+    mapPlaces.find(({ id, mapId }) => id === selectedMarker && mapId === town.id) ??
+    mapPlaces.find(({ mapId }) => mapId === town.id);
   const references = referencesByDestination.get(town.id) ?? (point ? [point] : []);
-  const related = [...new Set(references.flatMap(({ mapId, nearby }) => [mapId, ...(nearby ?? [])]))]
+  const related = [
+    ...new Set(references.flatMap(({ mapId, nearby }) => [mapId, ...(nearby ?? [])])),
+  ]
     .filter((id) => id !== town.id && matchingDestinations.has(id))
     .map((id) => groupsById.get(id));
   const records = filterMapRecords(town.records, {
@@ -121,16 +210,26 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
     area,
     method,
     query: matchesMapName(town, query) ? '' : query,
-  }).filter((record) =>
-    (!missingOnly || !owned.has(record.pokemonId)) &&
-    (!focusedEncounter || record.pokemonId === focusedEncounter.pokemonId),
+  }).filter(
+    (record) =>
+      (!missingOnly || !owned.has(record.pokemonId)) &&
+      (!focusedEncounter || record.pokemonId === focusedEncounter.pokemonId),
   );
-  const captureHref = focusedEncounter && records.length ? encounterMapHref(focusedEncounter.pokemonId, records[0]) : null;
-  const capturePlanned = captureHref && captureTargets.some(({ id, href }) => id === focusedEncounter.pokemonId && href === captureHref);
+  const captureHref =
+    focusedEncounter && records.length
+      ? encounterMapHref(focusedEncounter.pokemonId, records[0])
+      : null;
+  const capturePlanned =
+    captureHref &&
+    captureTargets.some(
+      ({ id, href }) => id === focusedEncounter.pokemonId && href === captureHref,
+    );
   const previewSpecies = [...new Map(records.map((record) => [record.pokemonId, record])).values()];
   const speciesCount = previewSpecies.length;
   const townSpecies = new Set(filterMapRecords(town.records, { period }).map((e) => e.pokemonId));
   const townMissing = missing[town.id] || 0;
+  const townPins = mapPins.destinations[town.id];
+  const townPinSummary = pinSummary(townPins);
 
   function clampPan(x, y, scale = zoom) {
     const canvas = canvasRef.current;
@@ -155,6 +254,19 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
     setLimit(6);
     setSpeciesLimit(24);
   }
+  function closePreview() {
+    setPreviewOpen(false);
+    activeMarkerRef.current?.focus({ preventScroll: true });
+  }
+  // Esc fecha o painel do pino e devolve o foco ao marcador.
+  useEffect(() => {
+    if (!previewOpen) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') closePreview();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [previewOpen]);
   // Keep keyboard-focused markers visible inside the clipped, pannable viewport.
   function revealFocusedMarker(event) {
     const marker = event.currentTarget.getBoundingClientRect();
@@ -195,10 +307,12 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
       const marker = activeMarkerRef.current?.getBoundingClientRect();
       const canvas = canvasRef.current?.getBoundingClientRect();
       if (marker && canvas) {
-        setPan(clampPan(
-          canvas.left + canvas.width / 2 - marker.left - marker.width / 2,
-          canvas.top + canvas.height / 2 - marker.top - marker.height / 2,
-        ));
+        setPan(
+          clampPan(
+            canvas.left + canvas.width / 2 - marker.left - marker.width / 2,
+            canvas.top + canvas.height / 2 - marker.top - marker.height / 2,
+          ),
+        );
       }
       destinationRef.current?.focus({ preventScroll: true });
       destinationRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -219,6 +333,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
     setMethod('all');
     setArea('all');
     setMissingOnly(false);
+    setPinType('all');
   }
   function resetView() {
     setZoom(1);
@@ -301,7 +416,11 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
           <option value="dia">Dia</option>
           <option value="noite">Noite</option>
         </select>
-        <select aria-label="Método de encontro" value={method} onChange={(event) => setMethod(event.target.value)}>
+        <select
+          aria-label="Método de encontro"
+          value={method}
+          onChange={(event) => setMethod(event.target.value)}
+        >
           <option value="all">Todos os métodos</option>
           <option value="fishing">Pesca</option>
           <option value="water">Nado ou mergulho</option>
@@ -318,6 +437,25 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
           <CircleDashed size={15} />
           Só o que falta capturar
         </label>
+      </div>
+      <div className="pin-type-filters" role="group" aria-label="Filtrar pinos do mapa por tipo">
+        <button type="button" aria-pressed={pinType === 'all'} onClick={() => setPinType('all')}>
+          Todos os pinos <small>{positionedDestinationIds.length} lugares</small>
+        </button>
+        {PIN_TYPES.map(({ id, label }) => {
+          const Icon = pinBadgeIcons[id];
+          return (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={pinType === id}
+              onClick={() => setPinType(pinType === id ? 'all' : id)}
+            >
+              {Icon && <Icon size={13} aria-hidden="true" />}
+              {label} <small>{pinTypeCounts[id]} lugares</small>
+            </button>
+          );
+        })}
       </div>
       <div className="map-workspace">
         <div className="map-main">
@@ -393,21 +531,32 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
                   const route = place.kind === 'route';
                   const marker = place.marker ?? place;
                   const active = point ? point.id === place.id : place.target === town.id;
-                  const title = place.target === place.mapId
-                    ? place.display
-                    : `${groupsById.get(place.target).pt} · ${place.display}`;
+                  const title =
+                    place.target === place.mapId
+                      ? place.display
+                      : `${groupsById.get(place.target).pt} · ${place.display}`;
+                  const types = pinTypesByDestination.get(place.target) ?? [];
+                  const badges = types.filter((type) => type !== 'encounters');
+                  const filteredOut = pinType !== 'all' && !types.includes(pinType);
                   return (
                     <button
                       key={place.id}
                       type="button"
-                      className={`pue-map-marker ${city ? 'city' : route ? 'route' : 'poi'} ${active ? 'selected' : ''}`}
+                      data-place={place.id}
+                      className={`pue-map-marker ${city ? 'city' : route ? 'route' : 'poi'} ${active ? 'selected' : ''} ${filteredOut ? 'pin-filtered-out' : ''}`}
                       style={{ left: `${marker.x * 100}%`, top: `${marker.y * 100}%` }}
-                      title={title}
+                      title={
+                        types.length
+                          ? `${title} · ${types.map((type) => pinTypeLabel[type]).join(' · ')}`
+                          : title
+                      }
                       aria-label={`Abrir ${title}`}
                       aria-pressed={active}
                       ref={active ? activeMarkerRef : undefined}
                       onFocus={revealFocusedMarker}
-                      onClick={() => selectDestination(place.target, { preview: true, markerId: place.id })}
+                      onClick={() =>
+                        selectDestination(place.target, { preview: true, markerId: place.id })
+                      }
                     >
                       {city ? (
                         <span className="pue-map-plaque">
@@ -416,23 +565,35 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
                           </span>
                           <span className="pue-plaque-label">
                             <small>
-                              {place.mapId === 'cinnabar' ? 'ILHA'
-                                : place.mapId === 'indigo' ? 'LIGA POKÉMON'
-                                  : place.kind === 'town' ? 'VILA' : 'CIDADE'}
+                              {place.mapId === 'cinnabar'
+                                ? 'ILHA'
+                                : place.mapId === 'indigo'
+                                  ? 'LIGA POKÉMON'
+                                  : place.kind === 'town'
+                                    ? 'VILA'
+                                    : 'CIDADE'}
                             </small>
                             <strong>{place.plaque}</strong>
+                            <PinBadges badges={badges} activeType={pinType} />
                           </span>
                         </span>
                       ) : route ? (
-                        <span className="pue-route-pin">{place.plaque}</span>
+                        <span className="pue-route-pin">
+                          <span className="pue-route-number">{place.plaque}</span>
+                          <PinBadges badges={badges} activeType={pinType} />
+                        </span>
                       ) : place.entrance ? (
                         <span className="pue-entry-plaque">
-                          <MapPin size={11} aria-hidden="true" />
-                          {place.plaque}
+                          <span className="pue-entry-label">
+                            <MapPin size={11} aria-hidden="true" />
+                            {place.plaque}
+                          </span>
+                          <PinBadges badges={badges} activeType={pinType} />
                         </span>
                       ) : (
                         <span className="pue-poi-pin">
                           <MapPin size={12} />
+                          <PinBadges badges={badges} activeType={pinType} />
                         </span>
                       )}
                     </button>
@@ -458,10 +619,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
                     <span>POKÉMON NO LOCAL</span>
                     <strong>{town.name}</strong>
                   </div>
-                  <button
-                    aria-label="Fechar lista de Pokémon"
-                    onClick={() => setPreviewOpen(false)}
-                  >
+                  <button aria-label="Fechar lista de Pokémon" onClick={closePreview}>
                     <X size={16} />
                   </button>
                 </div>
@@ -490,6 +648,13 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
                       ? 'Nenhum encontro corresponde aos filtros.'
                       : 'Sem encontros registrados para este local.'}
                   </p>
+                )}
+                {townPinSummary.length > 0 && (
+                  <ul className="map-preview-layers" aria-label="Também neste lugar">
+                    {townPinSummary.map((item) => (
+                      <li key={item.id}>{item.label}</li>
+                    ))}
+                  </ul>
                 )}
                 <button
                   className="map-preview-more"
@@ -538,6 +703,17 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
             <span>
               <i className="legend-poi" /> Pontos de interesse
             </span>
+            {PIN_TYPES.filter(({ id }) => pinBadgeIcons[id]).map(({ id, label }) => {
+              const Icon = pinBadgeIcons[id];
+              return (
+                <span key={id}>
+                  <i className="legend-pin-badge">
+                    <Icon size={10} aria-hidden="true" />
+                  </i>{' '}
+                  {label}
+                </span>
+              );
+            })}
           </div>
           <div className="map-selected-destination">
             <div>
@@ -557,33 +733,52 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
             </button>
           </div>
           <p className="map-disclaimer">
-            Mapa 3D sem escala. Arraste para explorar. As linhas indicam a posição aproximada das
-            entradas e dos pontos com plaquinhas deslocadas.
+            Mapa 3D sem escala. Arraste para explorar. Toque num pino para ver tudo do lugar:
+            encontros, pesca, nadadores, TMs, segredos, pedidos e treinadores. As linhas indicam a
+            posição aproximada das entradas e dos pontos com plaquinhas deslocadas; lugares sem
+            posição conhecida ficam na lista, sem pino inventado.
           </p>
         </div>
-        <aside className="destination-panel" aria-label="Detalhes do destino" ref={destinationRef} tabIndex={-1}>
+        <aside
+          className="destination-panel"
+          aria-label="Detalhes do destino"
+          ref={destinationRef}
+          tabIndex={-1}
+        >
           {focusedEncounter && (
             <div className="map-capture-context">
-              <span className="map-capture-icon"><MapPin size={20} aria-hidden="true" /></span>
+              <span className="map-capture-icon">
+                <MapPin size={20} aria-hidden="true" />
+              </span>
               <div className="map-capture-copy">
                 <span>Encontro da Pokédex</span>
-                <strong>{focusedEncounter.pokemonName} · {area === 'all' ? town.pt : area}</strong>
+                <strong>
+                  {focusedEncounter.pokemonName} · {area === 'all' ? town.pt : area}
+                </strong>
                 {period !== 'all' && <small>{periodLabels[period]}</small>}
               </div>
               <div className="map-capture-actions">
                 {captureHref && onAddCaptureTarget && (
-                  <button type="button" className="text-button" disabled={capturePlanned}
-                    onClick={() => onAddCaptureTarget(focusedEncounter.pokemonId, captureHref)}>
+                  <button
+                    type="button"
+                    className="text-button"
+                    disabled={capturePlanned}
+                    onClick={() => onAddCaptureTarget(focusedEncounter.pokemonId, captureHref)}
+                  >
                     {capturePlanned ? 'No roteiro' : 'Salvar no roteiro'}
                   </button>
                 )}
                 <button type="button" className="text-button" onClick={showFocusedMarker}>
                   Ver ponto no mapa <ArrowUpRight size={14} aria-hidden="true" />
                 </button>
-                <button type="button" className="text-button" onClick={() => {
-                  setFocusedEncounter(null);
-                  destinationRef.current?.focus({ preventScroll: true });
-                }}>
+                <button
+                  type="button"
+                  className="text-button"
+                  onClick={() => {
+                    setFocusedEncounter(null);
+                    destinationRef.current?.focus({ preventScroll: true });
+                  }}
+                >
                   Mostrar outras espécies
                 </button>
               </div>
@@ -611,10 +806,14 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
                 <p>Posições X e Z da extração do PUE.</p>
                 <ul>
                   {point.entrance && (
-                    <li>{point.display} · {formatWorldPosition(point.entrance.world)}</li>
+                    <li>
+                      {point.display} · {formatWorldPosition(point.entrance.world)}
+                    </li>
                   )}
                   {point.landmarks?.map(({ id, name, world }) => (
-                    <li key={id}>{name} · {formatWorldPosition(world)}</li>
+                    <li key={id}>
+                      {name} · {formatWorldPosition(world)}
+                    </li>
                   ))}
                 </ul>
               </details>
@@ -622,7 +821,11 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
             {related.length > 0 && (
               <nav className="map-related-destinations" aria-label="Locais vinculados neste ponto">
                 {related.map((group) => (
-                  <button className="text-button" key={group.id} onClick={() => selectDestination(group.id)}>
+                  <button
+                    className="text-button"
+                    key={group.id}
+                    onClick={() => selectDestination(group.id)}
+                  >
                     {group.kind === 'route' ? group.name : group.pt} <ArrowRight size={13} />
                   </button>
                 ))}
@@ -696,7 +899,9 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
           <div className="destination-results">
             <div className="destination-encounter-heading">
               <h4>{missingOnly ? 'Ainda não capturados' : 'Pokémon do local'}</h4>
-              <span>{speciesCount} {speciesCount === 1 ? 'espécie' : 'espécies'}</span>
+              <span>
+                {speciesCount} {speciesCount === 1 ? 'espécie' : 'espécies'}
+              </span>
             </div>
             {records.length ? (
               <>
@@ -753,20 +958,22 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
                           <small>{e.location}</small>
                           {e.note && <small>{e.note}</small>}
                           <span className="map-encounter-values">
-                            <span>
-                              {encounterLevelLabel(e)}
-                            </span>
+                            <span>{encounterLevelLabel(e)}</span>
                             <b>
-                              {e.note ? e.method : Number.isFinite(e.weight)
-                                ? `Peso ${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(e.weight)}`
-                                : `${formatChance(e.chance)}${e.estimated ? ' estimada · Coop' : ''}`}
+                              {e.note
+                                ? e.method
+                                : Number.isFinite(e.weight)
+                                  ? `Peso ${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(e.weight)}`
+                                  : `${formatChance(e.chance)}${e.estimated ? ' estimada · Coop' : ''}`}
                             </b>
-                            {!e.note && <span title={periodLabels[e.period]}>
-                              <PeriodIcon size={10} />
-                              {e.period === 'sempre'
-                                ? 'Sempre'
-                                : periodLabels[e.period] || 'Horário não informado'}
-                            </span>}
+                            {!e.note && (
+                              <span title={periodLabels[e.period]}>
+                                <PeriodIcon size={10} />
+                                {e.period === 'sempre'
+                                  ? 'Sempre'
+                                  : periodLabels[e.period] || 'Horário não informado'}
+                              </span>
+                            )}
                           </span>
                         </span>
                       </button>
@@ -800,6 +1007,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
             {records.some(({ scalesWithParty }) => scalesWithParty) && (
               <p className="map-weight-note">{encounterCeilingNote}</p>
             )}
+            <MapPinLayers entry={townPins} onPokemon={onPokemon} />
           </div>
         </aside>
       </div>
@@ -811,7 +1019,7 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
               Encontre seu caminho <span>{results.length} destinos</span>
             </h2>
           </div>
-          {(query || layer !== 'all' || period !== 'all' || missingOnly) && (
+          {(query || layer !== 'all' || period !== 'all' || missingOnly || pinType !== 'all') && (
             <button className="text-button" onClick={clearFilters}>
               Limpar filtros <X size={13} />
             </button>
@@ -834,10 +1042,19 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
                   <strong>{t.name}</strong>
                   <small>
                     {t.areas.length} áreas · {t.pokemonIds.length} Pokémon
+                    {t.id === 'unmapped' && ' · sem posição no mapa'}
                     {missing[t.id] > 0 && caught.length > 0 && (
                       <b className="destination-missing-count"> · {missing[t.id]} faltando</b>
                     )}
                   </small>
+                  {(pinTypesByDestination.get(t.id) ?? []).length > 1 && (
+                    <span className="destination-pin-types">
+                      {pinTypesByDestination
+                        .get(t.id)
+                        .map((type) => pinTypeLabel[type])
+                        .join(' · ')}
+                    </span>
+                  )}
                 </span>
                 <ArrowRight size={14} />
               </button>
@@ -846,11 +1063,52 @@ export default function WorldMap({ onGuide, onPokemon, caught = [], captureRoute
         </div>
         {!results.length && (
           <p className="empty-inline">
-            Nenhum destino encontrado nos dados do PUE. Tente outro nome ou
-            limpe os filtros.
+            Nenhum destino encontrado nos dados do PUE. Tente outro nome ou limpe os filtros.
           </p>
         )}
       </div>
+      <section className="map-unmapped" aria-label="Registros sem posição no mapa">
+        <h3>
+          <MapPinOff size={16} aria-hidden="true" /> Sem posição no mapa
+        </h3>
+        <p>
+          Estes registros existem nos dados, mas não nomeiam um lugar posicionado com segurança —
+          por isso ficam nesta lista, sem pino inventado. Os encontros terrestres dessas áreas
+          continuam no destino “Sem posição definida” da lista acima.
+        </p>
+        <ul>
+          {unmappedEncounterAreas.length > 0 && (
+            <li>
+              Encontros: {unmappedEncounterAreas.length} áreas sem posição (
+              {unmappedEncounterAreas
+                .slice(0, 4)
+                .map((area) => area.name)
+                .join(', ')}
+              {unmappedEncounterAreas.length > 4 ? '…' : ''})
+            </li>
+          )}
+          {mapPins.unmapped.fishing.map((zone) => (
+            <li key={`fishing-${zone.zone}`}>
+              Pesca: {zone.name} · {zone.records.length} registros — a zona não nomeia o lugar
+            </li>
+          ))}
+          {mapPins.unmapped.swimmers.map((zone) => (
+            <li key={`swimmers-${zone.zone}`}>
+              Nadadores: {zone.name} · {zone.records.length} registros — a tabela não nomeia o lugar
+            </li>
+          ))}
+          {mapPins.unmapped.tms.map((tm, index) => (
+            <li key={`tm-${tm.id}-${index}`}>
+              {tm.name}: {tm.obtain ?? 'sem forma de obtenção conhecida nos dados'}
+            </li>
+          ))}
+          {mapPins.unmapped.trainers.map((trainer, index) => (
+            <li key={`trainer-${trainer.name}-${index}`}>
+              Treinador regional {trainer.name} · {trainer.area}
+            </li>
+          ))}
+        </ul>
+      </section>
     </section>
   );
 }

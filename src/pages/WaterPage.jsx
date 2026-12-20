@@ -374,7 +374,7 @@ export default function WaterPage({ initialTab = 'pesca', saveResumo = null, onP
         nadadores visíveis. Com o save importado no Diário, cada linha mostra se você já capturou ou
         viu a espécie.
       </p>
-      <a className="odds-link-card" href="#odds/pesca">
+      <a className="odds-link-card" href="#roteiro/odds/pesca">
         <Dices size={22} aria-hidden="true" />
         <span>
           <strong>Calculadora de odds da pesca</strong>
