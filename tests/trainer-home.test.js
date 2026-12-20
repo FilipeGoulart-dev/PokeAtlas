@@ -63,9 +63,9 @@ test('grade de ferramentas cobre todas as rotas e destaca Pesca e Caça Shiny', 
     ].sort(),
   );
   const routes = TRAINER_TOOLS.filter((tool) => tool.route).map((tool) => tool.route);
-  assert.deepEqual(routes, ['agua', 'agua/nadadores', 'odds']);
+  assert.deepEqual(routes, ['ovos', 'agua', 'agua/nadadores', 'odds']);
   assert.deepEqual(
     TRAINER_TOOLS.filter((tool) => tool.destaque).map((tool) => tool.id),
-    ['shiny', 'pesca'],
+    ['shiny', 'eggs', 'pesca'],
   );
 });

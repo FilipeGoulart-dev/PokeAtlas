@@ -31,7 +31,7 @@ import {
   Info,
 } from 'lucide-react';
 
-function AbilityDetails({ pokemon }) {
+function AbilityDetails({ pokemon, onOpenEggPlanner }) {
   const gameIds = pueAbilities.species[pokemon.id];
   const referenceNames = new Map(
     pokemon.abilities.map((name) => [name.toLowerCase().replace(/[^a-z0-9]/g, ''), name]),
@@ -68,10 +68,21 @@ function AbilityDetails({ pokemon }) {
         ))}
       </div>
       {hiddenId && (
-        <p className="fine-print">
-          Habilidade Oculta: selvagem comum tem 1 em 100 de chance de vir com ela; na creche, a mãe
-          (ou o pai que não é Ditto) com a oculta passa para 60% dos filhotes.
-        </p>
+        <>
+          <p className="fine-print">
+            Habilidade Oculta: selvagem comum tem 1 em 100 de chance de vir com ela; na creche, a
+            mãe (ou o pai que não é Ditto) com a oculta passa para 60% dos filhotes.
+          </p>
+          {onOpenEggPlanner && (
+            <button
+              type="button"
+              className="secondary-button capture-breeding"
+              onClick={onOpenEggPlanner}
+            >
+              Planejar ovo com a oculta de {pokemon.name}
+            </button>
+          )}
+        </>
       )}
       {abilities.some(({ effect }) => effect) && (
         <details className="battle-move-details">
@@ -202,6 +213,7 @@ export default function PokemonDetail({
   onAddCaptureTarget,
   onOpenCaptureRoute,
   onOpenBreeding,
+  onOpenEggPlanner,
 }) {
   const [tab, setTab] = useState(initialTab);
   const position = pokemon.findIndex((entry) => entry.id === p.id);
@@ -321,7 +333,7 @@ export default function PokemonDetail({
                     ? `${p.name} integra a Pokédex nacional. Sua disponibilidade em Pokémon Battle Advanced não foi confirmada.`
                     : `${p.name} faz parte dos 151 Pokémon originais de Kanto. Consulte os atributos de FireRed/LeafGreen e os locais de encontro nas outras abas para planejar sua equipe.`)}
               </p>
-              <AbilityDetails pokemon={p} />
+              <AbilityDetails pokemon={p} onOpenEggPlanner={onOpenEggPlanner} />
               <h3>
                 Atributos base <span>{game ? 'PUE ' + puePokedex.version : 'Referência'}</span>
               </h3>

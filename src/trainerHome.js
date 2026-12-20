@@ -133,6 +133,15 @@ export const TRAINER_TOOLS = [
     cor: '#2f7a4f',
   },
   {
+    id: 'eggs',
+    route: 'ovos',
+    emoji: '🥚',
+    titulo: 'Planejador de ovos',
+    descricao: 'Casal compatível, filhote e chance de Habilidade Oculta.',
+    cor: '#d2691e',
+    destaque: true,
+  },
+  {
     id: 'card',
     tab: 'card',
     emoji: '🪪',

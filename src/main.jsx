@@ -104,6 +104,7 @@ const QuizPage = lazy(() => import('./pages/QuizPage.jsx'));
 const TrainerPage = lazy(() => import('./pages/TrainerPage.jsx'));
 const WaterPage = lazy(() => import('./pages/WaterPage.jsx'));
 const OddsPage = lazy(() => import('./pages/OddsPage.jsx'));
+const EggPlannerPage = lazy(() => import('./pages/EggPlannerPage.jsx'));
 
 const PAGES = [
   'pokedex',
@@ -116,6 +117,7 @@ const PAGES = [
   'moves',
   'items',
   'breeding',
+  'ovos',
   'shiny',
   'odds',
   'feebas',
@@ -389,6 +391,7 @@ function App() {
         ['moves', 'Golpes', Swords, 68],
         ['items', 'Itens', Backpack, 52],
         ['breeding', 'PokeCriação', Egg, 113],
+        ['ovos', 'Planejador de ovos', Egg, 172],
         ['shiny', 'Caça Shiny', Heart, 196],
         ['odds', 'Calculadora de odds', Dices, 196],
       ],
@@ -415,6 +418,7 @@ function App() {
     moves: 'Golpes',
     items: 'Itens',
     breeding: 'PokeCriação',
+    ovos: 'Planejador de ovos',
     shiny: 'Caça Shiny',
     odds: 'Calculadora de odds',
     feebas: 'Pontos de Feebas',
@@ -744,6 +748,14 @@ function App() {
                 }}
               />
             )}
+            {page === 'ovos' && (
+              <EggPlannerPage
+                key={route}
+                initialTarget={Number(route.split('/')[1]) || null}
+                navigate={navigate}
+                onPokemon={setSelected}
+              />
+            )}
             {page === 'shiny' && (
               <ShinyHuntsPage saveResumo={saveResumo} navigate={navigate} onPokemon={setSelected} />
             )}
@@ -902,6 +914,11 @@ function App() {
             setSelected(null);
             setDetailInitialTab('about');
             navigate('breeding/pokemon/' + selected);
+          }}
+          onOpenEggPlanner={() => {
+            setSelected(null);
+            setDetailInitialTab('about');
+            navigate('ovos/' + selected);
           }}
           onMapLink={(event) => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

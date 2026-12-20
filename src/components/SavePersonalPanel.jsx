@@ -485,13 +485,22 @@ export function DaycareTalents({ saveResumo = null, navigate }) {
                 abra o simulador de PokeCriação.
               </p>
               {navigate && (
-                <button
-                  type="button"
-                  className="secondary-button"
-                  onClick={() => navigate('breeding')}
-                >
-                  Testar um casal no PokeCriação
-                </button>
+                <>
+                  <button
+                    type="button"
+                    className="secondary-button"
+                    onClick={() => navigate('breeding')}
+                  >
+                    Testar um casal no PokeCriação
+                  </button>
+                  <button
+                    type="button"
+                    className="secondary-button"
+                    onClick={() => navigate('ovos')}
+                  >
+                    Planejar ovos e Habilidade Oculta
+                  </button>
+                </>
               )}
             </div>
           </div>
@@ -541,11 +550,12 @@ export function DaycareTalents({ saveResumo = null, navigate }) {
           </>
         )}
         <p className="save-progress-note">
-          Regras extraídas do jogo (PUE 1.0.3): ovo só de casal compatível ou Ditto; filhote da
-          família da mãe; 1–3 dias do jogo (mesma espécie) ou 2–4 (espécies diferentes/Ditto); ovo
-          choca em 1.280 passos. O simulador da Creche (herança de IVs, modelo PUE {daycareVersion})
-          fica em <strong>PokeCriação</strong>. Tempo até o ovo do casal atual: a informar — o
-          resumo não guarda esse relógio de forma documentada.
+          Regras conferidas no jogo (PUE 1.0.9): ovo só de casal compatível ou Ditto; filhote da
+          família da mãe; 0,5–1 dia do jogo (mesma espécie) ou 0,75–1,25 (espécies
+          diferentes/Ditto); ovo choca em 1.280 passos. O simulador de herança de IVs fica em{' '}
+          <strong>PokeCriação</strong> e o casal/Habilidade Oculta no{' '}
+          <strong>Planejador de ovos</strong>. Tempo até o ovo do casal atual: a informar — o resumo
+          não guarda esse relógio de forma documentada.
         </p>
         <div className="daycare-next-step">
           <p>
@@ -557,9 +567,18 @@ export function DaycareTalents({ saveResumo = null, navigate }) {
                 : 'adicione um segundo Pokémon compatível (ou Ditto) no jogo se a ideia for gerar ovo; depois salve e reimporte.'}
           </p>
           {navigate && (
-            <button type="button" className="secondary-button" onClick={() => navigate('breeding')}>
-              Simular herança no PokeCriação
-            </button>
+            <>
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={() => navigate('breeding')}
+              >
+                Simular herança no PokeCriação
+              </button>
+              <button type="button" className="secondary-button" onClick={() => navigate('ovos')}>
+                Planejar ovos e Habilidade Oculta
+              </button>
+            </>
           )}
         </div>
       </section>

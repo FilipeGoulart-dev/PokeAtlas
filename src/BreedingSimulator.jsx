@@ -86,11 +86,11 @@ function DaycareGuide() {
           <dl className="daycare-timing">
             <div>
               <dt>Mesma espécie</dt>
-              <dd>1 a 3 dias de jogo</dd>
+              <dd>0,5 a 1 dia de jogo</dd>
             </div>
             <div>
               <dt>Espécies diferentes ou Ditto</dt>
-              <dd>2 a 4 dias de jogo</dd>
+              <dd>0,75 a 1,25 dia de jogo</dd>
             </div>
             <div>
               <dt>Para chocar na equipe</dt>
@@ -343,6 +343,9 @@ export function BreedingSimulatorPage({ onPokemon, initialPokemon, onRecordHatch
                 </button>
               )}
               <DaycareRule result={result} />
+              <a className="daycare-action" href={'#ovos/' + selected}>
+                Planejar casal e Habilidade Oculta <ArrowRight size={16} aria-hidden="true" />
+              </a>
               <button
                 type="button"
                 className="daycare-action"
