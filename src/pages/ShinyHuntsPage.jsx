@@ -4,7 +4,7 @@ import { pokemon, pokemonById } from '../pokedex.js';
 import locations from '../data/pba-locations.js';
 import { encounterMapHref } from '../kantoMap.js';
 import { normalizeSearch } from '../lib.js';
-import { MapPin } from 'lucide-react';
+import { Dices, MapPin } from 'lucide-react';
 import { useSaved } from '../hooks/useSaved.js';
 import { shinyChance, attemptsForChance } from '../shinyHunts.js';
 import { ShinyPersonal } from '../components/SavePersonalPanel.jsx';
@@ -94,6 +94,13 @@ export default function ShinyHuntsPage({ saveResumo = null, navigate, onPokemon 
           <p>Acompanhe suas tentativas e estime suas chances acumuladas.</p>
         </div>
       </div>
+      <a className="odds-link-card" href="#odds">
+        <Dices size={22} aria-hidden="true" />
+        <span>
+          <strong>Calculadora de odds</strong>
+          Chance acumulada da caça, pesca com corrente e captura — fórmulas do PUE 1.0.9.
+        </span>
+      </a>
       <ShinyPersonal saveResumo={saveResumo} navigate={navigate} onPokemon={onPokemon} />
       <h2 className="save-personal-subtitle">Contador de tentativas</h2>
       <form className="shiny-form" onSubmit={add}>

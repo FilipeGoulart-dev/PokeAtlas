@@ -1,0 +1,619 @@
+import { useMemo, useState } from 'react';
+import { Fish, Info, Sparkles, Target } from 'lucide-react';
+import SectionTabs from '../components/SectionTabs.jsx';
+import PokemonSprite from '../components/PokemonSprite.jsx';
+import { pokemon, pokemonById } from '../pokedex.js';
+import { normalizeSearch } from '../lib.js';
+import { FISHING, FAIXA_LABELS, RARITY_LABELS } from '../pueProgress.js';
+import catchRates from '../data/pue-catch-rates.json' with { type: 'json' };
+import {
+  BALLS,
+  BOTTLE_CHANCE,
+  PUE_VERSION,
+  SECOND_ROLL_CHAIN,
+  SHINY_BASE,
+  TREASURE_CHANCE,
+  attemptsFor,
+  bandChances,
+  captureChance,
+  cumulativeChance,
+  fishingCastsFor,
+  fishingCumulative,
+  fishingPerCast,
+  rareWeightMultiplier,
+  shinyChancePerEncounter,
+} from '../odds.js';
+import './OddsPage.css';
+
+const int = (value) => (value == null ? '—' : Math.round(value).toLocaleString('pt-BR'));
+
+/** Percentual em pt-BR com casas conforme o tamanho (chance minúscula não vira 0%). */
+function pct(p) {
+  if (p == null || !Number.isFinite(p)) return '—';
+  const percent = p * 100;
+  const decimals = percent >= 10 ? 1 : percent >= 1 ? 2 : percent >= 0.01 ? 3 : 4;
+  return `${percent.toLocaleString('pt-BR', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: decimals,
+  })}%`;
+}
+
+/** "1 em 4.096" a partir de uma chance. */
+function oneIn(p) {
+  if (!(p > 0)) return '—';
+  return `1 em ${int(1 / p)}`;
+}
+
+function ResultCard({ label, value, detail, highlight = false }) {
+  return (
+    <article className={`odds-result${highlight ? ' is-highlight' : ''}`}>
+      <span className="odds-result-label">{label}</span>
+      <strong className="odds-result-value">{value}</strong>
+      {detail && <span className="odds-result-detail">{detail}</span>}
+    </article>
+  );
+}
+
+function Milestones({ rows, unit }) {
+  return (
+    <table className="odds-table">
+      <caption>Quantas {unit} para chegar a cada chance acumulada</caption>
+      <thead>
+        <tr>
+          <th scope="col">Chance acumulada</th>
+          <th scope="col">{unit[0].toUpperCase() + unit.slice(1)}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([goal, amount]) => (
+          <tr key={goal}>
+            <th scope="row">{pct(goal)}</th>
+            <td>{amount == null ? 'acima do teto calculado' : int(amount)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+const SHINY_SHORTCUTS = [100, 500, 1000, 2839, 4096, 9431];
+
+function ShinyTab() {
+  const [attempts, setAttempts] = useState(1000);
+  const total = Math.max(0, Math.min(1000000, Math.floor(Number(attempts)) || 0));
+  const accumulated = cumulativeChance(SHINY_BASE, total);
+  return (
+    <div className="odds-panel">
+      <p className="odds-explain">
+        No PUE {PUE_VERSION}, cada Pokémon selvagem que aparece tem{' '}
+        <strong>
+          {oneIn(SHINY_BASE)} ({pct(SHINY_BASE)})
+        </strong>{' '}
+        de ser shiny — é a regra base do jogo, conferida nos arquivos dele. Cada encontro é um
+        sorteio novo: a chance não “guarda” os encontros anteriores, mas a chance de{' '}
+        <em>pelo menos um</em> shiny soma ao longo da caça.
+      </p>
+      <div className="odds-controls">
+        <label className="odds-field" htmlFor="odds-shiny-attempts">
+          <span>Encontros (tentativas)</span>
+          <input
+            id="odds-shiny-attempts"
+            type="number"
+            min="0"
+            max="1000000"
+            step="1"
+            inputMode="numeric"
+            value={attempts}
+            onChange={(event) => setAttempts(event.target.value)}
+          />
+        </label>
+        <div className="odds-chips" role="group" aria-label="Atalhos de tentativas">
+          {SHINY_SHORTCUTS.map((value) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={total === value}
+              onClick={() => setAttempts(value)}
+            >
+              {int(value)}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="odds-results" aria-live="polite">
+        <ResultCard
+          highlight
+          label={`Chance de pelo menos 1 shiny em ${int(total)} encontros`}
+          value={pct(accumulated)}
+          detail={
+            total === 0
+              ? 'Informe quantos encontros você já fez ou pretende fazer.'
+              : `Mesmo depois de ${int(total)} encontros sem shiny, o próximo continua ${oneIn(SHINY_BASE)}.`
+          }
+        />
+        <ResultCard
+          label="Chance por encontro"
+          value={pct(SHINY_BASE)}
+          detail={`${oneIn(SHINY_BASE)} — vale para selvagens do mapa, nadadores e peixes.`}
+        />
+        <ResultCard
+          label="Média esperada"
+          value={`${int(1 / SHINY_BASE)} encontros`}
+          detail="Média de longo prazo: metade das caças termina antes de 2.839 encontros."
+        />
+      </div>
+      <Milestones
+        unit="encontros"
+        rows={[0.5, 0.9, 0.99].map((goal) => [goal, attemptsFor(SHINY_BASE, goal)])}
+      />
+      <p className="odds-note">
+        <Info size={15} aria-hidden="true" /> Nos arquivos do PUE {PUE_VERSION} não há amuleto, isca
+        ou método que aumente a chance shiny dos encontros comuns. A única exceção é a{' '}
+        <strong>pesca</strong>: com corrente de {SECOND_ROLL_CHAIN} ou mais, cada peixe ganha uma
+        segunda rolagem shiny ({pct(shinyChancePerEncounter(2))} por peixe) — veja na aba Pesca. Com
+        o ranking ativo, o servidor pode decidir o shiny por um “bilhete” de encontro; sem bilhete
+        (offline ou sem perfil), vale exatamente esta rolagem.
+      </p>
+    </div>
+  );
+}
+
+const FAIXAS = ['raso', 'medio', 'fundo'];
+const VARA_DA_FAIXA = {
+  raso: 'Old Rod (Vara Velha)',
+  medio: 'Good Rod (Vara Boa)',
+  fundo: 'Super Rod',
+};
+
+function FishingTab() {
+  const feebas = FISHING.registros.find((entry) => entry.especie === 'Feebas');
+  const [zoneId, setZoneId] = useState(feebas?.zona_id ?? FISHING.zonas[0].id);
+  const [faixa, setFaixa] = useState(feebas?.faixa ?? 'raso');
+  const [species, setSpecies] = useState(feebas?.especie ?? '');
+  const [chain, setChain] = useState(0);
+  const [casts, setCasts] = useState(100);
+
+  const zone = FISHING.zonas.find((entry) => entry.id === zoneId) ?? FISHING.zonas[0];
+  const availableFaixas = FAIXAS.filter((id) =>
+    FISHING.registros.some((entry) => entry.zona_id === zone.id && entry.faixa === id),
+  );
+  const activeFaixa = availableFaixas.includes(faixa) ? faixa : availableFaixas[0];
+  const entries = useMemo(
+    () =>
+      FISHING.registros.filter((entry) => entry.zona_id === zone.id && entry.faixa === activeFaixa),
+    [zone.id, activeFaixa],
+  );
+  const activeSpecies = entries.some((entry) => entry.especie === species)
+    ? species
+    : entries[0]?.especie;
+  const corrente = Math.max(0, Math.min(999, Math.floor(Number(chain)) || 0));
+  const fisgadas = Math.max(0, Math.min(100000, Math.floor(Number(casts)) || 0));
+  const band = bandChances(entries, corrente);
+  const target = band.find((entry) => entry.especie === activeSpecies);
+  const perCast = fishingPerCast({ entries, species: activeSpecies, chain: corrente });
+  const accumulated = fishingCumulative({
+    entries,
+    species: activeSpecies,
+    chain: corrente,
+    casts: fisgadas,
+  });
+  const shinyPerCast = fishingPerCast({ entries, chain: corrente, target: 'shiny' });
+  const shinyAccumulated = fishingCumulative({
+    entries,
+    chain: corrente,
+    casts: fisgadas,
+    target: 'shiny',
+  });
+  const speciesShinyPerCast = fishingPerCast({
+    entries,
+    species: activeSpecies,
+    chain: corrente,
+    target: 'species-shiny',
+  });
+  const mult = rareWeightMultiplier(corrente);
+
+  return (
+    <div className="odds-panel">
+      <p className="odds-explain">
+        Cada fisgada que chega ao sorteio tem{' '}
+        <strong>{pct(TREASURE_CHANCE)} de virar tesouro</strong> em vez de Pokémon. Nos outros{' '}
+        {pct(1 - TREASURE_CHANCE)}, o jogo sorteia um Pokémon da <strong>faixa</strong> (água rasa,
+        média ou funda) daquela zona pelo peso de cada espécie. Pescas seguidas na mesma zona formam
+        a <strong>corrente</strong>: ela aumenta o peso dos raros (até 2×) e, a partir de{' '}
+        {SECOND_ROLL_CHAIN}, dá uma segunda rolagem shiny por peixe.
+      </p>
+      <div className="odds-controls odds-controls-grid">
+        <label className="odds-field" htmlFor="odds-fishing-zone">
+          <span>Zona de pesca</span>
+          <select
+            id="odds-fishing-zone"
+            value={zone.id}
+            onChange={(event) => setZoneId(event.target.value)}
+          >
+            {FISHING.zonas.map((entry) => (
+              <option key={entry.id} value={entry.id}>
+                {entry.nome}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="odds-field" htmlFor="odds-fishing-faixa">
+          <span>Faixa (profundidade do lançamento)</span>
+          <select
+            id="odds-fishing-faixa"
+            value={activeFaixa}
+            onChange={(event) => setFaixa(event.target.value)}
+          >
+            {availableFaixas.map((id) => (
+              <option key={id} value={id}>
+                Água {FAIXA_LABELS[id]} · {VARA_DA_FAIXA[id]} ou melhor
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="odds-field" htmlFor="odds-fishing-species">
+          <span>Espécie alvo</span>
+          <select
+            id="odds-fishing-species"
+            value={activeSpecies}
+            onChange={(event) => setSpecies(event.target.value)}
+          >
+            {entries.map((entry) => (
+              <option key={entry.especie} value={entry.especie}>
+                {entry.especie} · {RARITY_LABELS[entry.raridade] ?? entry.raridade} · nível{' '}
+                {entry.nivel_min}–{entry.nivel_max}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="odds-field" htmlFor="odds-fishing-chain">
+          <span>Corrente atual (pescas seguidas na zona)</span>
+          <input
+            id="odds-fishing-chain"
+            type="number"
+            min="0"
+            max="999"
+            step="1"
+            inputMode="numeric"
+            value={chain}
+            onChange={(event) => setChain(event.target.value)}
+          />
+        </label>
+        <label className="odds-field" htmlFor="odds-fishing-casts">
+          <span>Fisgadas que você pretende fazer</span>
+          <input
+            id="odds-fishing-casts"
+            type="number"
+            min="0"
+            max="100000"
+            step="1"
+            inputMode="numeric"
+            value={casts}
+            onChange={(event) => setCasts(event.target.value)}
+          />
+        </label>
+      </div>
+
+      <div className="odds-results" aria-live="polite">
+        <ResultCard
+          highlight
+          label={`${activeSpecies} por fisgada`}
+          value={pct(perCast)}
+          detail={`${oneIn(perCast)} por fisgada sorteada, já descontados os ${pct(TREASURE_CHANCE)} de tesouro.`}
+        />
+        <ResultCard
+          label={`Pelo menos 1 ${activeSpecies} em ${int(fisgadas)} fisgadas`}
+          value={pct(accumulated)}
+          detail="Supondo que nenhum peixe escape: a corrente sobe a cada fisgada vencida."
+        />
+        <ResultCard
+          label="Peso dentro da faixa"
+          value={pct(target?.chanceNaFaixa)}
+          detail={
+            mult > 1
+              ? `Com corrente ${int(corrente)}, raros pesam ${mult.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}×. Sem corrente seria ${pct(bandChances(entries, 0).find((entry) => entry.especie === activeSpecies)?.chanceNaFaixa)}.`
+              : 'É o peso da espécie entre os Pokémon da faixa, antes de descontar o tesouro.'
+          }
+        />
+        <ResultCard
+          label="Shiny (qualquer peixe) por fisgada"
+          value={pct(shinyPerCast)}
+          detail={
+            corrente >= SECOND_ROLL_CHAIN
+              ? `Corrente ≥ ${SECOND_ROLL_CHAIN}: segunda rolagem ativa (${pct(shinyChancePerEncounter(2))} por peixe).`
+              : `Com corrente ${SECOND_ROLL_CHAIN}+, a segunda rolagem sobe para ${pct(fishingPerCast({ entries, chain: SECOND_ROLL_CHAIN, target: 'shiny' }))} por fisgada.`
+          }
+        />
+        <ResultCard
+          label={`Pelo menos 1 shiny em ${int(fisgadas)} fisgadas`}
+          value={pct(shinyAccumulated)}
+          detail={`Shiny justamente de ${activeSpecies}: ${pct(speciesShinyPerCast)} por fisgada (${oneIn(speciesShinyPerCast)}).`}
+        />
+        <ResultCard
+          label="Tesouro por fisgada"
+          value={pct(TREASURE_CHANCE)}
+          detail={`Pearl, Stardust e afins. A garrafa com mensagem é ${pct(TREASURE_CHANCE * BOTTLE_CHANCE)} das fisgadas (${pct(BOTTLE_CHANCE)} dentro do tesouro), quando ela pode aparecer.`}
+        />
+      </div>
+
+      <Milestones
+        unit="fisgadas"
+        rows={[0.5, 0.9].map((goal) => [
+          goal,
+          fishingCastsFor({ entries, species: activeSpecies, chain: corrente }, goal),
+        ])}
+      />
+
+      <table className="odds-table">
+        <caption>
+          {zone.nome} · água {FAIXA_LABELS[activeFaixa]} · corrente {int(corrente)} — chance de cada
+          espécie por fisgada
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Espécie</th>
+            <th scope="col">Raridade</th>
+            <th scope="col">Na faixa</th>
+            <th scope="col">Por fisgada</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[...band]
+            .sort((a, b) => b.chanceNaFaixa - a.chanceNaFaixa)
+            .map((entry) => (
+              <tr
+                key={entry.especie}
+                className={entry.especie === activeSpecies ? 'is-target' : ''}
+              >
+                <th scope="row">
+                  <PokemonSprite id={entry.dex_id} alt="" width="28" height="28" /> {entry.especie}
+                </th>
+                <td>{RARITY_LABELS[entry.raridade] ?? entry.raridade}</td>
+                <td>{pct(entry.chanceNaFaixa)}</td>
+                <td>{pct((1 - TREASURE_CHANCE) * entry.chanceNaFaixa)}</td>
+              </tr>
+            ))}
+          <tr>
+            <th scope="row">Tesouro (item)</th>
+            <td>—</td>
+            <td>—</td>
+            <td>{pct(TREASURE_CHANCE)}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p className="odds-note">
+        <Info size={15} aria-hidden="true" /> Premissas, para o número não enganar: “fisgada” aqui é
+        o lançamento que chega ao sorteio (a sombra mordeu). Errar o tempo da fisgada ou perder o
+        cabo de guerra não entra na conta — e, se o peixe fugir, a corrente zera. A corrente também
+        zera ao trocar de zona e só existe na sessão. Se a faixa escolhida estiver vazia numa zona,
+        o jogo sorteia na faixa mais rasa seguinte. Pesos e zonas são os dados de pesca já
+        sincronizados na wiki (PUE {FISHING._meta.versao_jogo}, conferidos idênticos aos da{' '}
+        {PUE_VERSION}: {FISHING._meta.contagens.registros} registros em{' '}
+        {FISHING._meta.contagens.zonas} zonas).
+      </p>
+    </div>
+  );
+}
+
+const STATUS_OPTIONS = [
+  ['nenhum', 'Sem status'],
+  ['sleep', 'Dormindo (×2,5)'],
+  ['freeze', 'Congelado (×2,5)'],
+  ['paralysis', 'Paralisado (×1,5)'],
+  ['poison', 'Envenenado (×1,5)'],
+  ['burn', 'Queimado (×1,5)'],
+];
+
+function CaptureTab() {
+  const [name, setName] = useState('Pikachu');
+  const [hp, setHp] = useState(100);
+  const [status, setStatus] = useState('nenhum');
+  const [ballId, setBallId] = useState('poke_ball');
+  const [level, setLevel] = useState(20);
+
+  const target = useMemo(() => {
+    const input = String(name || '').trim();
+    const id = input.match(/^#?(\d+)$/)?.[1];
+    return id
+      ? pokemonById[Number(id)]
+      : pokemon.find((entry) => normalizeSearch(entry.name) === normalizeSearch(input));
+  }, [name]);
+  const catchRate = target ? catchRates.taxas[String(target.id)] : undefined;
+  const hpPercent = Math.min(100, Math.max(1, Number(hp) || 100));
+  const lv = Math.min(100, Math.max(1, Math.floor(Number(level)) || 20));
+  const result =
+    catchRate != null
+      ? captureChance({
+          catchRate,
+          hpPercent,
+          ballId,
+          status,
+          level: lv,
+          types: target.types,
+        })
+      : null;
+
+  return (
+    <div className="odds-panel">
+      <p className="odds-explain">
+        A captura do PUE {PUE_VERSION} usa a fórmula clássica dos arquivos do jogo: a taxa base da
+        espécie é ajustada pelo HP restante, pela bola, pelo status e por um bônus para Pokémon
+        abaixo do nível 20; depois a bola precisa “segurar” em 4 balanços seguidos. Aqui você vê a
+        chance exata de <strong>uma</strong> bola — e quantas bolas, em média, até capturar.
+      </p>
+      <div className="odds-controls odds-controls-grid">
+        <label className="odds-field" htmlFor="odds-capture-species">
+          <span>Pokémon selvagem</span>
+          <input
+            id="odds-capture-species"
+            type="text"
+            list="odds-capture-list"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            placeholder="Ex.: Pikachu ou 25"
+            autoComplete="off"
+          />
+          <datalist id="odds-capture-list">
+            {pokemon
+              .filter((entry) => catchRates.taxas[String(entry.id)] != null)
+              .map((entry) => (
+                <option key={entry.id} value={entry.name} />
+              ))}
+          </datalist>
+        </label>
+        <label className="odds-field" htmlFor="odds-capture-hp">
+          <span>HP restante: {int(hpPercent)}%</span>
+          <input
+            id="odds-capture-hp"
+            type="range"
+            min="1"
+            max="100"
+            step="1"
+            value={hpPercent}
+            onChange={(event) => setHp(event.target.value)}
+          />
+        </label>
+        <label className="odds-field" htmlFor="odds-capture-status">
+          <span>Status</span>
+          <select
+            id="odds-capture-status"
+            value={status}
+            onChange={(event) => setStatus(event.target.value)}
+          >
+            {STATUS_OPTIONS.map(([id, label]) => (
+              <option key={id} value={id}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="odds-field" htmlFor="odds-capture-ball">
+          <span>Bola</span>
+          <select
+            id="odds-capture-ball"
+            value={ballId}
+            onChange={(event) => setBallId(event.target.value)}
+          >
+            {BALLS.map((ball) => (
+              <option key={ball.id} value={ball.id}>
+                {ball.nome}
+                {ball.guaranteed
+                  ? ' · captura certa'
+                  : ball.netTypes
+                    ? ' · ×3 em Água/Inseto'
+                    : ball.nest
+                      ? ' · melhor em nível baixo'
+                      : ` · ×${ball.catchMult.toLocaleString('pt-BR')}`}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="odds-field" htmlFor="odds-capture-level">
+          <span>Nível do selvagem</span>
+          <input
+            id="odds-capture-level"
+            type="number"
+            min="1"
+            max="100"
+            step="1"
+            inputMode="numeric"
+            value={level}
+            onChange={(event) => setLevel(event.target.value)}
+          />
+        </label>
+      </div>
+
+      {!target && (
+        <p className="odds-note" role="status">
+          Escolha um Pokémon da lista para ver a chance de captura.
+        </p>
+      )}
+      {target && catchRate == null && (
+        <p className="odds-note" role="status">
+          {target.name} não está nos dados de espécies do PUE {PUE_VERSION}, então não há taxa de
+          captura dele nos arquivos do jogo — a calculadora não inventa um valor.
+        </p>
+      )}
+      {target && result && (
+        <>
+          <div className="odds-results" aria-live="polite">
+            <ResultCard
+              highlight
+              label={`Chance de capturar ${target.name} com 1 ${result.ball.nome}`}
+              value={pct(result.chance)}
+              detail={
+                result.guaranteed
+                  ? 'Captura garantida nestas condições.'
+                  : `${oneIn(result.chance)} por bola, com HP em ${int(hpPercent)}% e nível ${int(lv)}.`
+              }
+            />
+            <ResultCard
+              label="Taxa base da espécie"
+              value={int(catchRate)}
+              detail="Catch rate do PUE: quanto maior, mais fácil (255 é o teto; lendários ficam em 3)."
+            />
+            <ResultCard
+              label="Multiplicadores aplicados"
+              value={`bola ×${result.ballMult.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}`}
+              detail={`Status ×${result.statusMult.toLocaleString('pt-BR')}${
+                result.levelMult > 1
+                  ? ` · bônus de nível baixo ×${result.levelMult.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} (abaixo do nível 20)`
+                  : ' · sem bônus de nível (20 ou mais)'
+              }.`}
+            />
+            <ResultCard
+              label="Chance de cada balanço segurar"
+              value={pct(result.shake)}
+              detail="A bola precisa segurar 4 balanços seguidos; a chance final é esse valor elevado a 4."
+            />
+          </div>
+          <Milestones
+            unit="bolas"
+            rows={[0.5, 0.9].map((goal) => [goal, attemptsFor(result.chance, goal)])}
+          />
+        </>
+      )}
+      <p className="odds-note">
+        <Info size={15} aria-hidden="true" /> O HP entra em % porque a fórmula do jogo só usa a
+        razão entre HP atual e HP máximo — o resultado é exato, não uma estimativa. Dormir e
+        congelar são os status mais fortes (×2,5). A Net Ball vale ×3 contra Água/Inseto e a Nest
+        Ball rende mais quanto menor o nível. Taxas base de{' '}
+        {catchRates._meta.contagens.dex_com_taxa} espécies sincronizadas dos arquivos do PUE{' '}
+        {PUE_VERSION}; espécies fora dos dados do jogo ficam sem número, de propósito.
+      </p>
+    </div>
+  );
+}
+
+export default function OddsPage({ initialTab = 'shiny' } = {}) {
+  const [tab, setTab] = useState(
+    ['shiny', 'pesca', 'captura'].includes(initialTab) ? initialTab : 'shiny',
+  );
+  return (
+    <section className="odds-page">
+      <div className="page-title">
+        <div>
+          <div className="eyebrow">FERRAMENTAS · PUE {PUE_VERSION}</div>
+          <h1>Calculadora de odds</h1>
+          <p>
+            As chances reais do Project Ultimate Evolved {PUE_VERSION} — shiny, pesca e captura —
+            com as fórmulas conferidas nos arquivos do jogo, sem chute.
+          </p>
+        </div>
+      </div>
+      <SectionTabs
+        label="Calculadora de odds"
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { id: 'shiny', label: 'Shiny', icon: Sparkles },
+          { id: 'pesca', label: 'Pesca', icon: Fish },
+          { id: 'captura', label: 'Captura', icon: Target },
+        ]}
+      >
+        {tab === 'shiny' ? <ShinyTab /> : tab === 'pesca' ? <FishingTab /> : <CaptureTab />}
+      </SectionTabs>
+    </section>
+  );
+}

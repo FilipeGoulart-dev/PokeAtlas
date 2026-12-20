@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Fish, Waves, Search, X, AlertTriangle, Info, Plus } from 'lucide-react';
+import { Dices, Fish, Waves, Search, X, AlertTriangle, Info, Plus } from 'lucide-react';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import SaveStatusChip from '../components/SaveStatusChip.jsx';
 import SectionTabs from '../components/SectionTabs.jsx';
@@ -374,6 +374,13 @@ export default function WaterPage({ initialTab = 'pesca', saveResumo = null, onP
         nadadores visíveis. Com o save importado no Diário, cada linha mostra se você já capturou ou
         viu a espécie.
       </p>
+      <a className="odds-link-card" href="#odds/pesca">
+        <Dices size={22} aria-hidden="true" />
+        <span>
+          <strong>Calculadora de odds da pesca</strong>
+          Chance por fisgada com tesouro, corrente e segunda rolagem shiny — fórmulas do PUE 1.0.9.
+        </span>
+      </a>
       <SectionTabs
         label="Pesca e nadadores"
         value={tab}

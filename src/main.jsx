@@ -27,6 +27,7 @@ import {
   WifiOff,
   Target,
   Fish,
+  Dices,
 } from 'lucide-react';
 import { pokemon, pokemonById, sanitizePokemonIds } from './pokedex.js';
 import { chapters } from './data/guide';
@@ -102,6 +103,7 @@ const BattleToolsPage = lazy(() => import('./pages/BattleToolsPage.jsx'));
 const QuizPage = lazy(() => import('./pages/QuizPage.jsx'));
 const TrainerPage = lazy(() => import('./pages/TrainerPage.jsx'));
 const WaterPage = lazy(() => import('./pages/WaterPage.jsx'));
+const OddsPage = lazy(() => import('./pages/OddsPage.jsx'));
 
 const PAGES = [
   'pokedex',
@@ -115,6 +117,7 @@ const PAGES = [
   'items',
   'breeding',
   'shiny',
+  'odds',
   'feebas',
   'agua',
   'quiz',
@@ -387,6 +390,7 @@ function App() {
         ['items', 'Itens', Backpack, 52],
         ['breeding', 'PokeCriação', Egg, 113],
         ['shiny', 'Caça Shiny', Heart, 196],
+        ['odds', 'Calculadora de odds', Dices, 196],
       ],
     ],
     [
@@ -412,6 +416,7 @@ function App() {
     items: 'Itens',
     breeding: 'PokeCriação',
     shiny: 'Caça Shiny',
+    odds: 'Calculadora de odds',
     feebas: 'Pontos de Feebas',
     agua: 'Pesca e nadadores',
     quiz: 'Quem é esse Pokémon?',
@@ -741,6 +746,14 @@ function App() {
             )}
             {page === 'shiny' && (
               <ShinyHuntsPage saveResumo={saveResumo} navigate={navigate} onPokemon={setSelected} />
+            )}
+            {page === 'odds' && (
+              <OddsPage
+                key={route}
+                initialTab={
+                  route === 'odds/pesca' ? 'pesca' : route === 'odds/captura' ? 'captura' : 'shiny'
+                }
+              />
             )}
             {page === 'feebas' && <FeebasPage />}
             {page === 'agua' && (
