@@ -28,7 +28,9 @@ import {
   Target,
   Fish,
   Dices,
+  Languages,
 } from 'lucide-react';
+import { getStoredLang, setStoredLang, startEnglishTranslation } from './i18n.js';
 import { pokemon, pokemonById, sanitizePokemonIds } from './pokedex.js';
 import { chapters } from './data/guide';
 import { filterPokemon } from './lib';
@@ -73,6 +75,7 @@ import './dark-theme.css';
 import './features.css';
 import './atlasNavigation.css';
 import './polish.css';
+import './i18n.css';
 
 // Páginas pesadas carregam sob demanda (code splitting) para abrir a Pokédex mais rápido.
 const CaptureRoutePage = lazy(() => import('./pages/CaptureRoutePage.jsx'));
@@ -161,7 +164,31 @@ function App() {
     [about, setAbout] = useState(false),
     [toast, setToast] = useState(''),
     [chapter, setChapter] = useState(1),
+    [lang] = useState(() => getStoredLang()),
+    [i18nNoticeDismissed, setI18nNoticeDismissed] = useState(
+      () => sessionStorage.getItem('pokeatlas-i18n-notice') === 'dismissed',
+    ),
     [offline, setOffline] = useState(() => !navigator.onLine);
+  // Versão em inglês: traduz a interface renderizada sem mudar rotas.
+  // Trocar de idioma recarrega preservando o hash (links intactos).
+  useEffect(() => {
+    if (lang !== 'en') return undefined;
+    let stop;
+    let cancelled = false;
+    startEnglishTranslation(document.body).then((cleanup) => {
+      if (cancelled) cleanup();
+      else stop = cleanup;
+    });
+    return () => {
+      cancelled = true;
+      stop?.();
+    };
+  }, [lang]);
+  const changeLang = (next) => {
+    if (next === lang) return;
+    setStoredLang(next);
+    window.location.reload();
+  };
   const [trainerName, setTrainerName] = useSaved('pokeatlas-trainer-name', DEFAULT_TRAINER_NAME);
   // Origem do nome: 'manual' nunca é sobrescrito pelo save; 'save' acompanha
   // o save importado; null = ainda sem personalização (nome padrão/legado).
@@ -641,6 +668,29 @@ function App() {
                 <span className="live-dot" /> Pokédex nacional
               </span>
             )}
+            <div
+              className="lang-toggle"
+              role="group"
+              aria-label={lang === 'en' ? 'Language' : 'Idioma'}
+            >
+              <Languages size={14} aria-hidden="true" />
+              <button
+                type="button"
+                className={lang === 'pt-BR' ? 'active' : ''}
+                aria-pressed={lang === 'pt-BR'}
+                onClick={() => changeLang('pt-BR')}
+              >
+                PT
+              </button>
+              <button
+                type="button"
+                className={lang === 'en' ? 'active' : ''}
+                aria-pressed={lang === 'en'}
+                onClick={() => changeLang('en')}
+              >
+                EN
+              </button>
+            </div>
             <button
               className="icon-button theme-toggle"
               onClick={() => setDark(!dark)}
@@ -669,6 +719,25 @@ function App() {
             </button>
           </div>
         </header>
+        {lang === 'en' && !i18nNoticeDismissed && (
+          <div className="i18n-notice" role="note">
+            <Languages size={14} aria-hidden="true" />
+            <span>
+              English version in progress: the interface and tools are translated, but some long
+              guide and story texts may still appear in Portuguese.
+            </span>
+            <button
+              type="button"
+              aria-label="Dismiss English version notice"
+              onClick={() => {
+                sessionStorage.setItem('pokeatlas-i18n-notice', 'dismissed');
+                setI18nNoticeDismissed(true);
+              }}
+            >
+              <X size={14} />
+            </button>
+          </div>
+        )}
         <main className="main-content">
           {(page === 'pokedex' || page === 'favorites') && (
             <PokedexPage

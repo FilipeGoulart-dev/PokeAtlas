@@ -32,6 +32,12 @@ O **PokéAtlas** combina o guia de Kanto com ferramentas para as **1.025 espéci
 
 O destaque da Pokédex alterna a cada 8 segundos entre dez Pokémon de Kanto usando artes locais. As setas permitem navegar e pausam a rotação; o botão central pausa ou retoma. Movimento reduzido do sistema ou a preferência de sprites estáticos desativa a rotação automática.
 
+## English Version / Versão em inglês
+
+Use the **PT | EN** switch in the top bar. The choice is saved in the browser (`pokeatlas-lang`), routes and links stay the same, and Portuguese remains the default. The interface, tools, move/item names and descriptions are translated; some long guide and story texts may still appear in Portuguese, with a notice at the top of the English version. To translate new texts, add the PT→EN entry to `src/i18n-en.js` (see `src/i18n.js`).
+
+Use o alternador **PT | EN** na barra superior. A escolha fica salva no navegador, as rotas e links não mudam e o português continua sendo o padrão.
+
 ## Como Executar Localmente
 
 Requer **Node.js 22+** e **npm**.
