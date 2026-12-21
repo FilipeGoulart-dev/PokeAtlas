@@ -473,3 +473,73 @@
     animation: none;
   }
 }
+
+/* Acabamento de atlas para as áreas de Viridian. Os pinos ficam acima da arte. */
+.vf-paint-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vf-inner :is(.vf-map-wrap, .im-map-wrap) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: min(660px, 64vh);
+  margin-inline: auto;
+  border: 1px solid #74654d;
+  border-radius: 20px;
+  box-shadow: 0 8px 22px rgb(37 34 22 / 0.2);
+}
+
+.vf-inner .vf-map-wrap,
+.vf-inner .vf-backdrop {
+  background: #789371;
+  fill: #789371;
+}
+
+.vf-inner .vf-ground,
+.vf-inner .im-theme-woods .im-map > rect:first-of-type {
+  fill: #a9be8e;
+}
+
+.vf-inner :is(.vf-path, .im-theme-woods .im-path) {
+  fill: #ead5a7;
+  stroke: none;
+}
+
+.vf-inner :is(.vf-grass, .im-theme-woods .im-tall-grass) {
+  fill: url(#viridian-map-grass);
+  opacity: 1;
+  stroke: none;
+}
+
+.vf-inner :is(.vf-wall, .im-theme-woods .im-walls) {
+  fill: #6d8966;
+  stroke: none;
+}
+
+.vf-inner :is(.vf-beams, .vf-vignette, .vf-paper-overlay, .vf-brush-overlay,
+  .vf-mottle, .vf-speckle-light, .vf-speckle-dark, .vf-clearing-glow,
+  .vf-clearing-pool, .vf-firefly, .vf-tuft, .im-theme-woods .im-meadow,
+  .im-theme-woods .im-brush-overlay, .im-theme-woods .im-paper-overlay) {
+  display: none;
+}
+
+.vf-inner :is(.vf-area-label, .im-floor-label, .vf-north, .im-north) {
+  box-shadow: none;
+}
+
+.vf-inner :is(.vf-pin-item, .im-pin-item) {
+  background: #9a462d;
+  color: #fff8e8;
+  border-color: #fff4d7;
+}
+
+@media (max-width: 560px) {
+  .vf-inner :is(.vf-map-wrap, .im-map-wrap) {
+    max-width: 100%;
+    border-radius: 14px;
+  }
+}

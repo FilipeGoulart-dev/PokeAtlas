@@ -3,6 +3,7 @@ import { DoorOpen, Leaf, MapPin, Package, Sparkles, Swords, User } from 'lucide-
 import data from '../data/viridian-forest-inner.json' with { type: 'json' };
 import woodsData from '../data/woods-inner-maps.json' with { type: 'json' };
 import './ViridianForestInnerMap.css';
+import { TerrainSymbols, terrainPath } from './InnerMapTerrain.jsx';
 import InnerMap, { EncounterList } from './InnerMap.jsx';
 
 // Mapa interno unificado da Floresta de Viridian: Floresta, Bosque Oeste
@@ -409,20 +410,12 @@ function Geometry({ zone, showGrass }) {
       {zone.water.map((r, i) => (
         <path key={`w${i}`} className="vf-water" d={blobPath(r, 7)} />
       ))}
-      {zone.paths.map((r, i) => (
-        <g key={`p${i}`}>
-          <path className="vf-path" d={blobPath(r, 11 + i)} />
-          {Array.from({ length: 3 }, (_, s) => (
-            <circle
-              key={s}
-              className="vf-path-stone"
-              cx={sx(r[0] + hash(r[0], r[1], i * 13 + s) * r[2])}
-              cy={sy(r[1] + hash(r[1], r[0], i * 17 + s) * r[3])}
-              r={1 + hash(i, s, 3) * 1.7}
-            />
-          ))}
-        </g>
-      ))}
+      <path
+        className="vf-path"
+        d={terrainPath(
+          zone.paths.map(([x, z, w, h]) => [sx(x), sy(z), (w / W) * 1000, (h / H) * 1000]),
+        )}
+      />
       {showGrass &&
         zone.grass.map((r, i) => (
           <path key={`gr${i}`} className="vf-grass" d={blobPath(r, 101 + i, 10)} />
@@ -434,18 +427,13 @@ function Geometry({ zone, showGrass }) {
       {zone.buildings.map((r, i) => (
         <Lodge key={`b${i}`} building={r} />
       ))}
-      {zone.trees.map(([x, z], i) => {
-        const variant = Math.floor(hash(x, z, 5) * 6);
-        const scale = 1.22 + hash(x, z, 9) * 0.78;
-        const rotate = Math.floor(hash(z, x, 13) * 360);
-        return (
-          <use
-            key={`t${i}`}
-            href={`#vf-tree-${variant}`}
-            transform={`translate(${sx(x).toFixed(1)} ${sy(z).toFixed(1)}) rotate(${rotate}) scale(${scale.toFixed(2)})`}
-          />
-        );
-      })}
+      {zone.trees.map(([x, z], i) => (
+        <use
+          key={i}
+          href="#viridian-map-tree"
+          transform={`translate(${sx(x)} ${sy(z)}) scale(1.13)`}
+        />
+      ))}
       {zone.flowers.map(([x, z], i) => (
         <use
           key={`f${i}`}
@@ -515,6 +503,11 @@ export default function ViridianForestInnerMap({ highlightTable = null }) {
       className="vf-inner"
       aria-label="Mapa interno da Floresta de Viridian"
     >
+      <svg className="vf-paint-defs" aria-hidden="true" focusable="false">
+        <defs>
+          <TerrainSymbols id="viridian-map" />
+        </defs>
+      </svg>
       <div className="vf-inner-heading">
         <h4>
           <MapPin size={15} aria-hidden="true" /> Mapa interno
