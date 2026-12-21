@@ -407,3 +407,130 @@
     animation: none;
   }
 }
+
+/* Lote 2 (Safári/Vale): savana pintada, lagoas e grama alta sobre a
+   geometria real; mesma moldura de aquarela das cavernas. */
+.im-theme-safari,
+.im-theme-vale {
+  border-color: #6d5a33;
+  background: radial-gradient(120% 90% at 44% 30%, #b5c46e 0%, #8cab57 55%, #5d7f3e 100%);
+}
+.im-outdoor-rock {
+  fill: #86704f;
+  opacity: 0.92;
+}
+.im-raised {
+  fill: #93b45e;
+  stroke: rgb(70 96 40 / 0.55);
+  stroke-width: 3;
+}
+.im-path {
+  fill: #e3cf9e;
+  opacity: 0.9;
+}
+.im-bridge {
+  fill: #9a6b42;
+  stroke: #6e4a2a;
+  stroke-width: 2;
+}
+.im-water {
+  stroke: rgb(246 232 196 / 0.5);
+  stroke-width: 3;
+}
+.im-ripple {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-width: 2.4;
+}
+.im-tall-grass {
+  fill: #4e7d33;
+  opacity: 0.55;
+}
+.im-flowers circle {
+  fill: rgb(244 180 200 / 0.35);
+}
+.im-flowers .im-flower-dot {
+  fill: #f6d365;
+  opacity: 0.9;
+}
+.im-fence {
+  stroke: #7a5a36;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+.im-tree circle {
+  fill: #4a7a35;
+  opacity: 0.95;
+}
+.im-tree .im-tree-top {
+  fill: #63924a;
+}
+.im-tree .im-tree-shadow {
+  fill: rgb(30 50 18 / 0.35);
+}
+.im-building rect {
+  fill: #f2e3c2;
+  stroke: #8a6a3e;
+  stroke-width: 2.4;
+}
+.im-building .im-roof {
+  fill: #b5563c;
+  stroke: #7e3a28;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.im-cave-mouth {
+  fill: #241a12;
+  stroke: #5d4a33;
+  stroke-width: 4;
+}
+.im-tent {
+  fill: #d98e4a;
+  stroke: #96602c;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.im-berry {
+  fill: #5d8a3c;
+  stroke: #c0392b;
+  stroke-width: 2;
+  stroke-dasharray: 3 5;
+}
+.im-prop-rock {
+  fill: #9a8a72;
+  opacity: 0.9;
+}
+.im-prop-log {
+  fill: #8a6742;
+  opacity: 0.9;
+}
+.im-habitat-outdoor rect {
+  fill: rgb(255 190 60 / 0.32);
+  stroke: rgb(255 215 94 / 0.85);
+  stroke-width: 9;
+  stroke-dasharray: 30 18;
+}
+.im-pin-building {
+  background: radial-gradient(circle at 35% 30%, #d98e4a, #a85f24 70%);
+  border-radius: 7px;
+}
+.im-pin-sign {
+  background: radial-gradient(circle at 35% 30%, #8a6742, #5d4630 70%);
+  border-radius: 7px;
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 560px) {
+  .im-pin-sign {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.im-meadow path {
+  fill: none;
+  stroke: rgb(46 84 30 / 0.35);
+  stroke-width: 2;
+  stroke-linecap: round;
+}

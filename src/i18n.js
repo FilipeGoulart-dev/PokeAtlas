@@ -151,6 +151,11 @@ const PATTERNS = [
   [/^Feito por fãs, para treinadores\.$/, () => 'Made by fans, for trainers.'],
   [/^Ver (.+)$/, (_, name) => `View ${translateText(name)}`],
   [/^(\S+) · tile X ([\d.]+) · Y ([\d.]+)$/, (_, floor, x, y) => `${floor} · tile X ${x} · Y ${y}`],
+  [
+    /^(.+) · posição no mundo X ([\d.-]+) · Y ([\d.-]+)$/,
+    (_, floor, x, y) => `${translateText(floor)} · world position X ${x} · Y ${y}`,
+  ],
+  [/^bando de (\d+)–(\d+)$/, (_, a, b) => `herd of ${a}–${b}`],
 ];
 
 export function translateText(text, dictionary = EN_DICTIONARY) {
