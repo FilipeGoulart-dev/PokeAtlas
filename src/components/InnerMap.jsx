@@ -592,6 +592,9 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
             />
           </g>
         ))}
+        {/* Areia real (praia da Rota 19, ilhotas da Rota 20, calçada da
+            Estrada da Bicicleta) por cima da água das bordas. */}
+        {rects(art.sand ?? [], 'im-sand', 40)}
         {/* Pontes e passarelas por cima da água (a passarela da Rota 12
             só aparece assim; nos demais mapas a ponte cruza o rio). */}
         {rects(art.bridges, 'im-bridge', 6)}

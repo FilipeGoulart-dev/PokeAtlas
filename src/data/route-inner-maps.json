@@ -1,6 +1,6 @@
 {
  "version": "PUE 1.0.11",
- "source": "data/maps/route_1.json a route_16.json, data/encounters/route_*.json, pond_swim.json, power_plant_lot.json e data/trainers.json do PUE 1.0.11",
+ "source": "data/maps/route_1.json a route_20.json, data/encounters/route_*.json, pond_swim.json, power_plant_lot.json e data/trainers.json do PUE 1.0.11",
  "zones": {
   "route-1": {
    "id": "route-1",
@@ -51019,6 +51019,10181 @@
        "min": 22,
        "max": 26,
        "weight": 4.12,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      }
+     ]
+    }
+   }
+  },
+  "route-17": {
+   "id": "route-17",
+   "name": "Route 17",
+   "pt": "Rota 17",
+   "theme": "route",
+   "unit": "trecho",
+   "intro": "A Rota 17 inteira, desenhada da geometria do jogo: a Estrada da Bicicleta em faixa vertical longa, da Rota 16, ao norte, à descida que termina na Rota 18, ao sul — a Clareira do Corredor do Dodrio atrás das árvores junto ao mar, os campos do norte, as faixas cercadas dos dois lados dos canais e a lagoa do centro-sul. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.",
+   "note": "Entradas marcadas “nadando” são dos canais, da lagoa e das costas leste e oeste. Todos os treinadores estão marcados como evitáveis nos dados. A placa do centro-sul avisa para segurar o botão B para ficar parado na descida.",
+   "defaultFloor": "norte",
+   "defaultPin": "static-r17_boss",
+   "floors": [
+    {
+     "id": "norte",
+     "label": "Norte (clareira e campos)",
+     "pt": "Trecho norte da Rota 17",
+     "origin": [
+      168,
+      -246
+     ],
+     "width": 48,
+     "height": 80,
+     "art": {
+      "paths": [
+       [
+        6,
+        0,
+        4,
+        28
+       ],
+       [
+        6.5,
+        26.5,
+        8.6,
+        3
+       ],
+       [
+        12.1,
+        28,
+        3,
+        30
+       ],
+       [
+        4.9,
+        56.5,
+        10.2,
+        3
+       ],
+       [
+        4.9,
+        58,
+        3,
+        22
+       ],
+       [
+        20.5,
+        3,
+        3,
+        27
+       ],
+       [
+        20.5,
+        28.5,
+        7.2,
+        3
+       ],
+       [
+        24.7,
+        30,
+        3,
+        27
+       ],
+       [
+        20.5,
+        55.5,
+        7.2,
+        3
+       ],
+       [
+        20.5,
+        57,
+        3,
+        23
+       ],
+       [
+        34.5,
+        60,
+        3,
+        20
+       ]
+      ],
+      "water": [
+       [
+        0,
+        0,
+        3.6,
+        80
+       ],
+       [
+        44.4,
+        18,
+        3.6,
+        62
+       ],
+       [
+        34,
+        4,
+        14,
+        14
+       ],
+       [
+        26.4,
+        60,
+        7,
+        20
+       ]
+      ],
+      "grass": [
+       [
+        30.4,
+        34.4,
+        6,
+        9.4
+       ],
+       [
+        38.4,
+        34.4,
+        5,
+        9.4
+       ]
+      ],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "sand": [],
+      "buildings": [],
+      "walls": [
+       [
+        30.6,
+        32.9,
+        5.8,
+        0.6
+       ],
+       [
+        38.4,
+        32.9,
+        5.6,
+        0.6
+       ],
+       [
+        30.3,
+        19.4,
+        0.6,
+        13.8
+       ],
+       [
+        0,
+        0,
+        4,
+        80
+       ],
+       [
+        44,
+        0,
+        4,
+        80
+       ],
+       [
+        30.6,
+        0,
+        13.4,
+        19.4
+       ]
+      ],
+      "trees": [
+       [
+        32.6,
+        1.1
+       ],
+       [
+        35.4,
+        1.3
+       ],
+       [
+        38.2,
+        1.7
+       ],
+       [
+        41,
+        1.2
+       ],
+       [
+        43,
+        1
+       ],
+       [
+        31.6,
+        33.4
+       ],
+       [
+        34.4,
+        33.4
+       ],
+       [
+        40.4,
+        33.4
+       ],
+       [
+        43,
+        33.4
+       ],
+       [
+        30.4,
+        21
+       ],
+       [
+        30.4,
+        24.6
+       ],
+       [
+        30.4,
+        28.2
+       ],
+       [
+        30.4,
+        31.6
+       ],
+       [
+        31.8,
+        17.6
+       ],
+       [
+        32.8,
+        15.6
+       ]
+      ],
+      "flowers": [],
+      "fences": [
+       [
+        [
+         4,
+         0
+        ],
+        [
+         4,
+         271
+        ]
+       ],
+       [
+        [
+         44,
+         19.4
+        ],
+        [
+         44,
+         271
+        ]
+       ],
+       [
+        [
+         30.6,
+         0
+        ],
+        [
+         30.6,
+         19.4
+        ]
+       ],
+       [
+        [
+         30.6,
+         19.4
+        ],
+        [
+         44,
+         19.4
+        ]
+       ]
+      ],
+      "props": [
+       {
+        "kind": "berry",
+        "pos": [
+         32.6,
+         21
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         42.6,
+         20.8
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         11.8,
+         14
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         13.4,
+         13.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         16.4,
+         52
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         42.8,
+         59.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         9.6,
+         71.6
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         43,
+         71
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        5,
+        2,
+        24,
+        18
+       ],
+       "table": "route_17"
+      },
+      {
+       "rect": [
+        12,
+        42,
+        17,
+        32
+       ],
+       "table": "route_17_grove"
+      },
+      {
+       "rect": [
+        30.6,
+        45,
+        12.8,
+        13
+       ],
+       "table": "route_17"
+      },
+      {
+       "rect": [
+        34.2,
+        64,
+        9.4,
+        16
+       ],
+       "table": "route_17"
+      },
+      {
+       "rect": [
+        0,
+        0.5,
+        3.1,
+        59.5
+       ],
+       "table": "route_17_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        44.9,
+        18.5,
+        3.1,
+        59.5
+       ],
+       "table": "route_17_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        34.5,
+        4.5,
+        13.5,
+        13
+       ],
+       "table": "route_17_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        26.9,
+        60.5,
+        6,
+        19.5
+       ],
+       "table": "route_17_water",
+       "mode": "swim"
+      }
+     ],
+     "pins": [
+      {
+       "id": "r17_boss",
+       "category": "sublocal",
+       "name": "Runner's Glade",
+       "pt": "Clareira do Corredor",
+       "pos": [
+        37.4,
+        26
+       ],
+       "world": [
+        205.4,
+        -220
+       ],
+       "label": true,
+       "detail": "Clareira secreta atrás das árvores, junto ao mar no trecho norte: “um Dodrio corre para cima e para baixo atrás daquelas árvores; há uma brecha onde a grama está pisada — ele odeia ser seguido”, conta a ciclista do campo."
+      },
+      {
+       "id": "north-field",
+       "category": "sublocal",
+       "name": "North field",
+       "pt": "Campo norte",
+       "pos": [
+        17,
+        11
+       ],
+       "world": [
+        185,
+        -235
+       ],
+       "label": true,
+       "table": "route_17",
+       "detail": "Campo aberto na entrada norte (centro da zona de spawn): Ponyta, Doduo em manada e Voltorb de dia, o Fearow agressivo, e à noite Grimer, Koffing e os raros Weezing e Muk de peso 1."
+      },
+      {
+       "id": "field",
+       "category": "sublocal",
+       "name": "Field",
+       "pt": "Campo das faixas",
+       "pos": [
+        20.5,
+        58
+       ],
+       "world": [
+        188.5,
+        -188
+       ],
+       "label": true,
+       "table": "route_17_grove",
+       "detail": "Campo ao sul da clareira (centro da zona de spawn): encontros visíveis de Doduo e Spearow em manada e Rattata de dia, Bellsprout e Venonat à noite."
+      },
+      {
+       "id": "static-r17_boss",
+       "category": "npc",
+       "name": "Dodrio (estático)",
+       "pt": "Dodrio da Clareira do Corredor",
+       "pos": [
+        37.4,
+        26
+       ],
+       "world": [
+        205.4,
+        -220
+       ],
+       "detail": "Encontro estático de nv. 34 na Clareira do Corredor, atrás das árvores junto ao mar, com arena marcada nos dados. A Great Ball escondida está na clareira."
+      },
+      {
+       "id": "npc-cyclist-r17",
+       "category": "npc",
+       "name": "Cyclist",
+       "pos": [
+        23.2,
+        46
+       ],
+       "world": [
+        191.2,
+        -200
+       ],
+       "detail": "Ciclista no campo do trecho norte: um Dodrio corre para cima e para baixo atrás das árvores junto ao mar, há uma brecha onde a grama está pisada e ele odeia ser seguido."
+      },
+      {
+       "id": "route17_isaiah",
+       "category": "trainer",
+       "name": "Cue Ball Isaiah",
+       "pos": [
+        23,
+        29
+       ],
+       "world": [
+        191,
+        -217
+       ],
+       "detail": "Na estrada do trecho norte — dá para passar sem batalhar. Equipe: Machop nv. 29, Machamp nv. 29."
+      },
+      {
+       "id": "route17_virgil",
+       "category": "trainer",
+       "name": "Biker Virgil",
+       "pos": [
+        8,
+        38
+       ],
+       "world": [
+        176,
+        -208
+       ],
+       "detail": "Na faixa oeste do trecho norte — dá para passar sem batalhar. Equipe: Weezing nv. 28, Koffing nv. 28, Weezing nv. 28."
+      },
+      {
+       "id": "route17_raul",
+       "category": "trainer",
+       "name": "Cue Ball Raul",
+       "pos": [
+        33,
+        50
+       ],
+       "world": [
+        201,
+        -196
+       ],
+       "detail": "Na grama alta do leste do trecho norte — dá para passar sem batalhar. Equipe: Mankey nv. 29, Primeape nv. 29."
+      },
+      {
+       "id": "route17_billy",
+       "category": "trainer",
+       "name": "Biker Billy",
+       "pos": [
+        16,
+        75
+       ],
+       "world": [
+        184,
+        -171
+       ],
+       "detail": "Na estrada, ao sul do campo — dá para passar sem batalhar. Equipe: Muk nv. 33."
+      },
+      {
+       "id": "r17_great_ball",
+       "category": "item",
+       "name": "Great Ball",
+       "pos": [
+        42.8,
+        30.8
+       ],
+       "world": [
+        210.8,
+        -215.2
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r17_super_potion",
+       "category": "item",
+       "name": "Super Potion",
+       "pos": [
+        13,
+        12.6
+       ],
+       "world": [
+        181,
+        -233.4
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r17_north",
+       "category": "entrance",
+       "name": "Entrada norte (Rota 16)",
+       "pos": [
+        8,
+        6
+       ],
+       "world": [
+        176,
+        -240
+       ],
+       "detail": "Chegada nomeada no extremo norte da estrada: segue para a Rota 16 e Celadon City."
+      }
+     ]
+    },
+    {
+     "id": "centro-norte",
+     "label": "Centro-norte (faixas e canais)",
+     "pt": "Trecho centro-norte da Rota 17",
+     "origin": [
+      168,
+      -166
+     ],
+     "width": 48,
+     "height": 80,
+     "art": {
+      "paths": [
+       [
+        4.9,
+        0,
+        3,
+        11
+       ],
+       [
+        4.9,
+        9.5,
+        7.2,
+        3
+       ],
+       [
+        9.1,
+        11,
+        3,
+        33
+       ],
+       [
+        4.9,
+        42.5,
+        7.2,
+        3
+       ],
+       [
+        4.9,
+        44,
+        3,
+        33
+       ],
+       [
+        4.9,
+        75.5,
+        7.2,
+        3
+       ],
+       [
+        9.1,
+        77,
+        3,
+        3
+       ],
+       [
+        20.5,
+        0,
+        3,
+        4
+       ],
+       [
+        34.5,
+        0,
+        3,
+        10
+       ],
+       [
+        34.5,
+        8.5,
+        7.6,
+        3
+       ],
+       [
+        39.1,
+        10,
+        3,
+        30
+       ],
+       [
+        34.5,
+        38.5,
+        7.6,
+        3
+       ],
+       [
+        34.5,
+        40,
+        3,
+        30
+       ],
+       [
+        34.5,
+        68.5,
+        7.6,
+        3
+       ],
+       [
+        39.1,
+        70,
+        3,
+        10
+       ]
+      ],
+      "water": [
+       [
+        0,
+        0,
+        3.6,
+        80
+       ],
+       [
+        44.4,
+        0,
+        3.6,
+        80
+       ],
+       [
+        12.6,
+        8,
+        7.4,
+        72
+       ],
+       [
+        26.4,
+        0,
+        7,
+        80
+       ]
+      ],
+      "grass": [],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "sand": [
+       [
+        20,
+        8,
+        6.4,
+        72
+       ]
+      ],
+      "buildings": [],
+      "walls": [
+       [
+        0,
+        0,
+        4,
+        80
+       ],
+       [
+        44,
+        0,
+        4,
+        80
+       ]
+      ],
+      "trees": [],
+      "flowers": [],
+      "fences": [],
+      "props": [
+       {
+        "kind": "log",
+        "pos": [
+         37.6,
+         25
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         21,
+         23.5
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         21,
+         69.5
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        20.6,
+        12,
+        5.2,
+        23
+       ],
+       "table": "route_17_grove"
+      },
+      {
+       "rect": [
+        20.6,
+        35,
+        5.2,
+        23
+       ],
+       "table": "route_17_grove"
+      },
+      {
+       "rect": [
+        20.6,
+        58,
+        5.2,
+        22
+       ],
+       "table": "route_17_grove"
+      },
+      {
+       "rect": [
+        4.8,
+        12,
+        7.2,
+        23
+       ],
+       "table": "route_17"
+      },
+      {
+       "rect": [
+        4.8,
+        35,
+        7.2,
+        23
+       ],
+       "table": "route_17"
+      },
+      {
+       "rect": [
+        4.8,
+        58,
+        7.2,
+        22
+       ],
+       "table": "route_17"
+      },
+      {
+       "rect": [
+        34.2,
+        0,
+        9.4,
+        14
+       ],
+       "table": "route_17"
+      },
+      {
+       "rect": [
+        34.2,
+        14,
+        9.4,
+        30
+       ],
+       "table": "route_17"
+      },
+      {
+       "rect": [
+        34.2,
+        44,
+        9.4,
+        30
+       ],
+       "table": "route_17"
+      },
+      {
+       "rect": [
+        34.2,
+        74,
+        9.4,
+        6
+       ],
+       "table": "route_17"
+      },
+      {
+       "rect": [
+        13.1,
+        8.5,
+        6.4,
+        59.5
+       ],
+       "table": "route_17_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        26.9,
+        0,
+        6,
+        40
+       ],
+       "table": "route_17_water",
+       "mode": "swim"
+      }
+     ],
+     "pins": [
+      {
+       "id": "causeway",
+       "category": "sublocal",
+       "name": "Causeway",
+       "pt": "Faixa central de areia",
+       "pos": [
+        23.2,
+        58
+       ],
+       "world": [
+        191.2,
+        -108
+       ],
+       "label": true,
+       "table": "route_17_grove",
+       "detail": "Faixa central de areia entre os dois canais (centro das zonas de spawn): encontros visíveis de Doduo, Spearow e Rattata de dia, Bellsprout e Venonat à noite. As placas de dicas ficam nesta faixa."
+      },
+      {
+       "id": "east-lane",
+       "category": "sublocal",
+       "name": "East lane",
+       "pt": "Faixa leste",
+       "pos": [
+        38.9,
+        44
+       ],
+       "world": [
+        206.9,
+        -122
+       ],
+       "label": true,
+       "table": "route_17",
+       "detail": "Faixa cercada a leste dos canais (centro da zona de spawn): a mesma tabela dos campos — Ponyta e Doduo de dia, Grimer e Koffing à noite, e o Ditto furtivo de peso 0."
+      },
+      {
+       "id": "route17_nikolas",
+       "category": "trainer",
+       "name": "Biker Nikolas",
+       "pos": [
+        38,
+        3
+       ],
+       "world": [
+        206,
+        -163
+       ],
+       "detail": "Na faixa leste, ao norte dos canais — dá para passar sem batalhar. Equipe: Voltorb nv. 29, Voltorb nv. 29."
+      },
+      {
+       "id": "route17_jamal",
+       "category": "trainer",
+       "name": "Cue Ball Jamal",
+       "pos": [
+        7.8,
+        43
+       ],
+       "world": [
+        175.8,
+        -123
+       ],
+       "detail": "Na faixa oeste do centro-norte — dá para passar sem batalhar. Equipe: Mankey nv. 26, Mankey nv. 26, Machamp nv. 26, Machop nv. 26."
+      },
+      {
+       "id": "route17_zeek",
+       "category": "trainer",
+       "name": "Cue Ball Zeek",
+       "pos": [
+        42.4,
+        43
+       ],
+       "world": [
+        210.4,
+        -123
+       ],
+       "detail": "Na faixa leste do centro-norte — dá para passar sem batalhar. Equipe: Machoke nv. 33."
+      },
+      {
+       "id": "sign-Route17NoticeSign",
+       "category": "sign",
+       "name": "Placa: It's a notice.",
+       "pos": [
+        25.6,
+        27
+       ],
+       "world": [
+        193.6,
+        -139
+       ],
+       "detail": "Texto da placa: “It's a notice. — Watch out for discarded items.”."
+      },
+      {
+       "id": "sign-Route17TipsSign1",
+       "category": "sign",
+       "name": "Placa: TRAINER TIPS",
+       "pos": [
+        25.6,
+        57
+       ],
+       "world": [
+        193.6,
+        -109
+       ],
+       "detail": "Texto da placa: “TRAINER TIPS — All POKéMON are unique. — Even POKéMON of the same species and level grow at different rates.”."
+      },
+      {
+       "id": "r17_full_restore",
+       "category": "item",
+       "name": "Full Restore",
+       "pos": [
+        21,
+        27
+       ],
+       "world": [
+        189,
+        -139
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r17_pp_up",
+       "category": "item",
+       "name": "PP Up",
+       "pos": [
+        9,
+        57
+       ],
+       "world": [
+        177,
+        -109
+       ],
+       "detail": "Item escondido no chão."
+      }
+     ]
+    },
+    {
+     "id": "centro-sul",
+     "label": "Centro-sul (faixas e lagoa)",
+     "pt": "Trecho centro-sul da Rota 17",
+     "origin": [
+      168,
+      -86
+     ],
+     "width": 48,
+     "height": 80,
+     "art": {
+      "paths": [
+       [
+        9.1,
+        0,
+        3,
+        30
+       ],
+       [
+        4.9,
+        28.5,
+        7.2,
+        3
+       ],
+       [
+        4.9,
+        30,
+        3,
+        32
+       ],
+       [
+        4.9,
+        60.5,
+        8.2,
+        3
+       ],
+       [
+        10.1,
+        62,
+        3,
+        18
+       ],
+       [
+        39.1,
+        0,
+        3,
+        20
+       ],
+       [
+        34.5,
+        18.5,
+        7.6,
+        3
+       ],
+       [
+        34.5,
+        20,
+        3,
+        30
+       ],
+       [
+        34.5,
+        48.5,
+        7.6,
+        3
+       ],
+       [
+        39.1,
+        50,
+        3,
+        30
+       ],
+       [
+        34.5,
+        78.5,
+        7.6,
+        1.5
+       ]
+      ],
+      "water": [
+       [
+        0,
+        0,
+        3.6,
+        80
+       ],
+       [
+        44.4,
+        0,
+        3.6,
+        80
+       ],
+       [
+        12.6,
+        0,
+        7.4,
+        28
+       ],
+       [
+        26.4,
+        0,
+        7,
+        36
+       ],
+       [
+        16.4,
+        36,
+        17,
+        44
+       ]
+      ],
+      "grass": [],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "sand": [
+       [
+        20,
+        0,
+        6.4,
+        36
+       ],
+       [
+        12.6,
+        28,
+        7.4,
+        8
+       ]
+      ],
+      "buildings": [],
+      "walls": [
+       [
+        0,
+        0,
+        4,
+        80
+       ],
+       [
+        44,
+        0,
+        4,
+        80
+       ]
+      ],
+      "trees": [],
+      "flowers": [],
+      "fences": [],
+      "props": [
+       {
+        "kind": "log",
+        "pos": [
+         15,
+         56
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         43,
+         44
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         43,
+         42
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        20.6,
+        0,
+        5.2,
+        1
+       ],
+       "table": "route_17_grove"
+      },
+      {
+       "rect": [
+        20.6,
+        1,
+        5.2,
+        23
+       ],
+       "table": "route_17_grove"
+      },
+      {
+       "rect": [
+        4.8,
+        0,
+        7.2,
+        1
+       ],
+       "table": "route_17"
+      },
+      {
+       "rect": [
+        4.8,
+        1,
+        7.2,
+        23
+       ],
+       "table": "route_17"
+      },
+      {
+       "rect": [
+        34.2,
+        0,
+        9.4,
+        24
+       ],
+       "table": "route_17"
+      },
+      {
+       "rect": [
+        4.8,
+        38,
+        11.2,
+        22
+       ],
+       "table": "route_17_grove"
+      },
+      {
+       "rect": [
+        4.8,
+        60,
+        11.2,
+        20
+       ],
+       "table": "route_17_grove"
+      },
+      {
+       "rect": [
+        34.2,
+        38,
+        9.4,
+        24
+       ],
+       "table": "route_17_grove"
+      },
+      {
+       "rect": [
+        34.2,
+        62,
+        9.4,
+        18
+       ],
+       "table": "route_17_grove"
+      },
+      {
+       "rect": [
+        16.9,
+        36.5,
+        16,
+        43.5
+       ],
+       "table": "route_17_water",
+       "mode": "swim"
+      }
+     ],
+     "pins": [
+      {
+       "id": "canals",
+       "category": "sublocal",
+       "name": "Canals and pool",
+       "pt": "Canais e lagoa (nadando)",
+       "pos": [
+        24.9,
+        60
+       ],
+       "world": [
+        192.9,
+        -26
+       ],
+       "label": true,
+       "table": "route_17_water",
+       "detail": "Canais e lagoa do centro-sul (centro da zona de natação): Magikarp, Krabby e Horsea nadando, e o Starmie de peso 4."
+      },
+      {
+       "id": "route17_corey",
+       "category": "trainer",
+       "name": "Cue Ball Corey",
+       "pos": [
+        38,
+        29
+       ],
+       "world": [
+        206,
+        -57
+       ],
+       "detail": "Na faixa leste do centro-sul — dá para passar sem batalhar. Equipe: Primeape nv. 29, Machoke nv. 29."
+      },
+      {
+       "id": "route17_jaxon",
+       "category": "trainer",
+       "name": "Biker Jaxon",
+       "pos": [
+        8,
+        73
+       ],
+       "world": [
+        176,
+        -13
+       ],
+       "detail": "Na faixa oeste, ao sul da lagoa — dá para passar sem batalhar. Equipe: Weezing nv. 29, Muk nv. 29."
+      },
+      {
+       "id": "sign-Route17TipsSign2",
+       "category": "sign",
+       "name": "Placa: TRAINER TIPS",
+       "pos": [
+        25.6,
+        7
+       ],
+       "world": [
+        193.6,
+        -79
+       ],
+       "detail": "Texto da placa: “TRAINER TIPS — Press the B Button to stay in place while on a slope.”."
+      },
+      {
+       "id": "sign-Route17Sign",
+       "category": "sign",
+       "name": "Placa: ROUTE 17",
+       "pos": [
+        25.6,
+        33.4
+       ],
+       "world": [
+        193.6,
+        -52.6
+       ],
+       "detail": "Texto da placa: “ROUTE 17 — CELADON CITY - FUCHSIA CITY”."
+      },
+      {
+       "id": "r17_rare_candy",
+       "category": "item",
+       "name": "Rare Candy",
+       "pos": [
+        37,
+        7
+       ],
+       "world": [
+        205,
+        -79
+       ],
+       "detail": "Item escondido no chão."
+      }
+     ]
+    },
+    {
+     "id": "sul",
+     "label": "Sul (descida)",
+     "pt": "Trecho sul da Rota 17",
+     "origin": [
+      168,
+      -6
+     ],
+     "width": 48,
+     "height": 80,
+     "art": {
+      "paths": [
+       [
+        10.1,
+        0,
+        3,
+        5
+       ],
+       [
+        4.9,
+        3.5,
+        8.2,
+        3
+       ],
+       [
+        4.9,
+        5,
+        3,
+        21.5
+       ],
+       [
+        4.9,
+        25,
+        16.2,
+        3
+       ],
+       [
+        18.1,
+        26.5,
+        3,
+        21.5
+       ],
+       [
+        34.5,
+        0,
+        7.6,
+        1.5
+       ],
+       [
+        34.5,
+        0,
+        3,
+        26.5
+       ],
+       [
+        29.5,
+        25,
+        8,
+        3
+       ],
+       [
+        29.5,
+        26.5,
+        3,
+        29.5
+       ],
+       [
+        18.1,
+        46.5,
+        7.4,
+        3
+       ],
+       [
+        22,
+        48,
+        4,
+        32
+       ],
+       [
+        22,
+        54.5,
+        10.5,
+        3
+       ]
+      ],
+      "water": [
+       [
+        0,
+        0,
+        3.6,
+        80
+       ],
+       [
+        44.4,
+        0,
+        3.6,
+        80
+       ],
+       [
+        16.4,
+        0,
+        17,
+        4
+       ],
+       [
+        16.4,
+        12,
+        17,
+        12
+       ],
+       [
+        3.6,
+        31.6,
+        11,
+        48.4
+       ],
+       [
+        35.8,
+        31.6,
+        8.6,
+        48.4
+       ]
+      ],
+      "grass": [],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "sand": [],
+      "buildings": [],
+      "walls": [
+       [
+        0,
+        0,
+        4,
+        80
+       ],
+       [
+        44,
+        0,
+        4,
+        80
+       ],
+       [
+        4,
+        31,
+        11.2,
+        49
+       ],
+       [
+        35.2,
+        31,
+        8.8,
+        49
+       ]
+      ],
+      "trees": [],
+      "flowers": [],
+      "fences": [
+       [
+        [
+         4,
+         -240
+        ],
+        [
+         4,
+         31
+        ]
+       ],
+       [
+        [
+         44,
+         -220.6
+        ],
+        [
+         44,
+         31
+        ]
+       ],
+       [
+        [
+         4,
+         31
+        ],
+        [
+         16.2,
+         31
+        ]
+       ],
+       [
+        [
+         22.6,
+         31
+        ],
+        [
+         27.8,
+         31
+        ]
+       ],
+       [
+        [
+         34.2,
+         31
+        ],
+        [
+         44,
+         31
+        ]
+       ],
+       [
+        [
+         15.2,
+         31
+        ],
+        [
+         15.2,
+         80
+        ]
+       ],
+       [
+        [
+         35.2,
+         31
+        ],
+        [
+         35.2,
+         80
+        ]
+       ]
+      ],
+      "props": [
+       {
+        "kind": "log",
+        "pos": [
+         28,
+         40
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         15,
+         3
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        4.8,
+        0,
+        11.2,
+        2
+       ],
+       "table": "route_17_grove"
+      },
+      {
+       "rect": [
+        34.2,
+        0,
+        9.4,
+        6
+       ],
+       "table": "route_17_grove"
+      },
+      {
+       "rect": [
+        16.6,
+        34,
+        18,
+        32
+       ],
+       "table": "route_17_grove"
+      },
+      {
+       "rect": [
+        16.9,
+        0,
+        16,
+        3.5
+       ],
+       "table": "route_17_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        16.9,
+        12.5,
+        16,
+        11
+       ],
+       "table": "route_17_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        4.1,
+        32.1,
+        10,
+        47.4
+       ],
+       "table": "route_17_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        36.3,
+        32.1,
+        7.6,
+        47.4
+       ],
+       "table": "route_17_water",
+       "mode": "swim"
+      }
+     ],
+     "pins": [
+      {
+       "id": "slope",
+       "category": "sublocal",
+       "name": "Slope",
+       "pt": "Descida sul",
+       "pos": [
+        25.6,
+        50
+       ],
+       "world": [
+        193.6,
+        44
+       ],
+       "label": true,
+       "table": "route_17_grove",
+       "detail": "Descida da Estrada da Bicicleta no trecho sul (centro da zona de spawn): encontros visíveis de Doduo, Spearow e Rattata de dia, Bellsprout e Venonat à noite. A placa no fim avisa que a descida acaba ali."
+      },
+      {
+       "id": "route17_william",
+       "category": "trainer",
+       "name": "Biker William",
+       "pos": [
+        31,
+        28.6
+       ],
+       "world": [
+        199,
+        22.6
+       ],
+       "detail": "Na descida do trecho sul — dá para passar sem batalhar. Equipe: Koffing nv. 25, Weezing nv. 25, Koffing nv. 25, Weezing nv. 25, Koffing nv. 25."
+      },
+      {
+       "id": "sign-Route17ThrowSign",
+       "category": "sign",
+       "name": "Placa: It's a notice!",
+       "pos": [
+        25,
+        10.4
+       ],
+       "world": [
+        193,
+        4.4
+       ],
+       "detail": "Texto da placa: “It's a notice! — Don't throw the game, throw POKé BALLS instead!”."
+      },
+      {
+       "id": "sign-CyclingRoadEndSign",
+       "category": "sign",
+       "name": "Placa: CYCLING ROAD",
+       "pos": [
+        20.4,
+        75
+       ],
+       "world": [
+        188.4,
+        69
+       ],
+       "detail": "Texto da placa: “CYCLING ROAD — Slope ends here!”."
+      },
+      {
+       "id": "r17_max_revive",
+       "category": "item",
+       "name": "Max Revive",
+       "pos": [
+        9,
+        11
+       ],
+       "world": [
+        177,
+        5
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r17_max_elixir",
+       "category": "item",
+       "name": "Max Elixir",
+       "pos": [
+        29,
+        75
+       ],
+       "world": [
+        197,
+        69
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r17_south",
+       "category": "entrance",
+       "name": "Saída sul (Rota 18)",
+       "pos": [
+        24,
+        66
+       ],
+       "world": [
+        192,
+        60
+       ],
+       "detail": "Chegada nomeada no fim da descida: a Estrada da Bicicleta termina e a Rota 18 segue para Fuchsia City."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "route_17": {
+     "area": "Route 17",
+     "areaPt": "Rota 17 (campos e faixas)",
+     "floor": "norte",
+     "entries": [
+      {
+       "species": "Ponyta",
+       "min": 24,
+       "max": 28,
+       "weight": 20,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Doduo",
+       "min": 24,
+       "max": 28,
+       "weight": 20,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Voltorb",
+       "min": 23,
+       "max": 27,
+       "weight": 20,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Magnemite",
+       "min": 23,
+       "max": 27,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Fearow",
+       "min": 25,
+       "max": 29,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Slugma",
+       "min": 24,
+       "max": 28,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Yamper",
+       "min": 22,
+       "max": 26,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Grimer",
+       "min": 24,
+       "max": 28,
+       "weight": 26,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Koffing",
+       "min": 24,
+       "max": 28,
+       "weight": 26,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Voltorb",
+       "min": 23,
+       "max": 27,
+       "weight": 26,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Houndour",
+       "min": 23,
+       "max": 27,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Weezing",
+       "min": 35,
+       "max": 35,
+       "weight": 1,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Muk",
+       "min": 38,
+       "max": 38,
+       "weight": 1,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Ditto",
+       "min": 22,
+       "max": 38,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "route_17_grove": {
+     "area": "Route 17 lanes",
+     "areaPt": "Faixas da estrada (visíveis)",
+     "floor": "centro-norte",
+     "note": "Encontros visíveis no campo, na faixa central de areia, nas faixas baixas e na descida.",
+     "entries": [
+      {
+       "species": "Doduo",
+       "min": 24,
+       "max": 28,
+       "weight": 30,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Spearow",
+       "min": 20,
+       "max": 22,
+       "weight": 30,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Rattata",
+       "min": 22,
+       "max": 22,
+       "weight": 30,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Oddish",
+       "min": 22,
+       "max": 26,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Bellsprout",
+       "min": 22,
+       "max": 26,
+       "weight": 50,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Venonat",
+       "min": 24,
+       "max": 26,
+       "weight": 50,
+       "time": "night",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "route_17_water": {
+     "area": "Route 17 shore",
+     "areaPt": "Canais e costa (nadando)",
+     "floor": "centro-sul",
+     "entries": [
+      {
+       "species": "Magikarp",
+       "min": 19,
+       "max": 25,
+       "weight": 22,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Krabby",
+       "min": 19,
+       "max": 25,
+       "weight": 22,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Horsea",
+       "min": 18,
+       "max": 25,
+       "weight": 22,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Slowpoke",
+       "min": 24,
+       "max": 28,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Tentacool",
+       "min": 20,
+       "max": 28,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Staryu",
+       "min": 22,
+       "max": 26,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Starmie",
+       "min": 28,
+       "max": 30,
+       "weight": 4,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      }
+     ]
+    }
+   }
+  },
+  "route-18": {
+   "id": "route-18",
+   "name": "Route 18",
+   "pt": "Rota 18",
+   "theme": "route",
+   "unit": "trecho",
+   "intro": "A Rota 18 inteira, desenhada da geometria do jogo: o fim da Estrada da Bicicleta, da descida da Rota 17, a oeste, a Fuchsia City, a leste — o Oco Sonolento do Lickitung atrás das árvores, os gramados da costa, o portão da Estrada da Bicicleta e o lote de grama alta ao sul dele. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.",
+   "note": "Entradas marcadas “nadando” são da baía, da costa sul e da lagoa do lote. Os três treinadores estão marcados como evitáveis nos dados. O interior do portão não entra neste mapa.",
+   "defaultFloor": "oeste",
+   "defaultPin": "static-r18_boss",
+   "floors": [
+    {
+     "id": "oeste",
+     "label": "Oeste (oco e gramados)",
+     "pt": "Trecho oeste da Rota 18",
+     "origin": [
+      168,
+      74
+     ],
+     "width": 60,
+     "height": 40,
+     "art": {
+      "paths": [
+       [
+        22,
+        0,
+        4,
+        21.6
+       ],
+       [
+        22,
+        18.6,
+        30,
+        3
+       ],
+       [
+        49,
+        15.6,
+        3,
+        6
+       ],
+       [
+        49,
+        15.6,
+        11,
+        3
+       ]
+      ],
+      "water": [
+       [
+        0,
+        0,
+        7.4,
+        23.2
+       ],
+       [
+        0,
+        23.2,
+        60,
+        16.8
+       ],
+       [
+        35.8,
+        0,
+        24.2,
+        14
+       ]
+      ],
+      "grass": [],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "sand": [],
+      "buildings": [],
+      "walls": [
+       [
+        19.7,
+        0,
+        0.6,
+        15.4
+       ],
+       [
+        7.4,
+        15.1,
+        7.2,
+        0.6
+       ],
+       [
+        17,
+        15.1,
+        3,
+        0.6
+       ],
+       [
+        35,
+        0,
+        1,
+        1
+       ],
+       [
+        35,
+        1,
+        1,
+        1
+       ],
+       [
+        35,
+        2,
+        1,
+        1
+       ],
+       [
+        35,
+        3,
+        1,
+        1
+       ],
+       [
+        35,
+        4,
+        1,
+        1
+       ],
+       [
+        35,
+        5,
+        1,
+        1
+       ],
+       [
+        35,
+        6,
+        1,
+        1
+       ],
+       [
+        35,
+        7,
+        1,
+        1
+       ],
+       [
+        35,
+        8,
+        1,
+        1
+       ],
+       [
+        35,
+        9,
+        1,
+        1
+       ],
+       [
+        35,
+        10,
+        1,
+        1
+       ],
+       [
+        35,
+        11,
+        1,
+        1
+       ],
+       [
+        35,
+        12,
+        1,
+        1
+       ],
+       [
+        35,
+        13,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        7.4,
+        23.2
+       ],
+       [
+        0,
+        23.2,
+        60,
+        16.8
+       ],
+       [
+        35.8,
+        0,
+        24.2,
+        14
+       ]
+      ],
+      "trees": [
+       [
+        19.8,
+        2.3
+       ],
+       [
+        19.8,
+        5.7
+       ],
+       [
+        19.8,
+        9.7
+       ],
+       [
+        19.8,
+        12.8
+       ],
+       [
+        8.6,
+        15.6
+       ],
+       [
+        11.8,
+        15.6
+       ],
+       [
+        18.4,
+        15.6
+       ],
+       [
+        9.6,
+        0.7
+       ],
+       [
+        13.2,
+        0.7
+       ],
+       [
+        17,
+        0.7
+       ]
+      ],
+      "flowers": [],
+      "fences": [
+       [
+        [
+         35.2,
+         0
+        ],
+        [
+         35.2,
+         14
+        ]
+       ]
+      ],
+      "props": [
+       {
+        "kind": "berry",
+        "pos": [
+         8.4,
+         1.6
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         18.6,
+         14
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         40,
+         15.6
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         42.4,
+         15.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         35,
+         22.4
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        26.8,
+        0.8,
+        7.8,
+        13.8
+       ],
+       "table": "route_18_grove"
+      },
+      {
+       "rect": [
+        27,
+        15.6,
+        21,
+        7
+       ],
+       "table": "route_18_grove"
+      },
+      {
+       "rect": [
+        53,
+        19,
+        7,
+        3.6
+       ],
+       "table": "route_18_grove"
+      },
+      {
+       "rect": [
+        1.5,
+        1.5,
+        4.9,
+        20.6
+       ],
+       "table": "route_18_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        8.5,
+        24.3,
+        51.5,
+        14.8
+       ],
+       "table": "route_18_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        36.3,
+        0.5,
+        23.7,
+        13
+       ],
+       "table": "route_18_water",
+       "mode": "swim"
+      }
+     ],
+     "pins": [
+      {
+       "id": "r18_boss",
+       "category": "sublocal",
+       "name": "Drowsy Hollow",
+       "pt": "Oco Sonolento",
+       "pos": [
+        13.6,
+        7.6
+       ],
+       "world": [
+        181.6,
+        81.6
+       ],
+       "label": true,
+       "detail": "Clareira secreta atrás das árvores no extremo oeste: “um Lickitung enorme dorme no oco atrás daquelas árvores; ele entra e sai onde a areia passa entre os troncos — não acorde ele”, conta o pescador da costa."
+      },
+      {
+       "id": "shore-lawns",
+       "category": "sublocal",
+       "name": "Shore lawns",
+       "pt": "Gramados da costa",
+       "pos": [
+        30.7,
+        7.7
+       ],
+       "world": [
+        198.7,
+        81.7
+       ],
+       "label": true,
+       "table": "route_18_grove",
+       "detail": "Gramado ao norte da estrada (centro da zona de spawn): encontros visíveis de Doduo e Spearow em manada e Rattata de dia, Bellsprout e Venonat à noite."
+      },
+      {
+       "id": "bay",
+       "category": "sublocal",
+       "name": "Bay",
+       "pt": "Baía (nadando)",
+       "pos": [
+        49.9,
+        7
+       ],
+       "world": [
+        217.9,
+        81
+       ],
+       "label": true,
+       "table": "route_18_water",
+       "detail": "Baía ao norte da estrada (centro da zona de natação): Magikarp, Krabby e Horsea nadando, e o Starmie de peso 4."
+      },
+      {
+       "id": "static-r18_boss",
+       "category": "npc",
+       "name": "Lickitung (estático)",
+       "pt": "Lickitung do Oco Sonolento",
+       "pos": [
+        13.6,
+        7.6
+       ],
+       "world": [
+        181.6,
+        81.6
+       ],
+       "detail": "Encontro estático de nv. 34 no Oco Sonolento, atrás das árvores no extremo oeste, com arena marcada nos dados. O Ether escondido está no oco."
+      },
+      {
+       "id": "npc-fisherman-r18",
+       "category": "npc",
+       "name": "Fisherman",
+       "pos": [
+        18,
+        21.8
+       ],
+       "world": [
+        186,
+        95.8
+       ],
+       "detail": "Pescador na costa do trecho oeste: um Lickitung enorme dorme no oco atrás das árvores e entra e sai onde a areia passa entre os troncos — não acorde ele."
+      },
+      {
+       "id": "r18_ether",
+       "category": "item",
+       "name": "Ether",
+       "pos": [
+        18.6,
+        1.8
+       ],
+       "world": [
+        186.6,
+        75.8
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r18_north",
+       "category": "entrance",
+       "name": "Entrada norte (Rota 17)",
+       "pos": [
+        24,
+        6
+       ],
+       "world": [
+        192,
+        80
+       ],
+       "detail": "Chegada nomeada no norte do trecho oeste: a descida da Estrada da Bicicleta vem da Rota 17."
+      }
+     ]
+    },
+    {
+     "id": "leste",
+     "label": "Leste (portão e lote)",
+     "pt": "Trecho leste da Rota 18",
+     "origin": [
+      228,
+      74
+     ],
+     "width": 60,
+     "height": 40,
+     "art": {
+      "paths": [
+       [
+        0,
+        15.6,
+        27.4,
+        3
+       ],
+       [
+        34.6,
+        16,
+        25.4,
+        4
+       ],
+       [
+        35.6,
+        20,
+        3,
+        5.6
+       ]
+      ],
+      "water": [
+       [
+        0,
+        23.2,
+        4,
+        16.8
+       ],
+       [
+        4,
+        39.8,
+        32,
+        0.2
+       ],
+       [
+        0,
+        0,
+        4,
+        14
+       ],
+       [
+        36,
+        36,
+        16,
+        4
+       ]
+      ],
+      "grass": [
+       [
+        13,
+        26.5,
+        10.6,
+        10
+       ]
+      ],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "sand": [],
+      "buildings": [
+       [
+        27,
+        14.1,
+        8,
+        6
+       ]
+      ],
+      "walls": [
+       [
+        4,
+        0,
+        56,
+        1
+       ],
+       [
+        4,
+        1,
+        56,
+        1
+       ],
+       [
+        4,
+        2,
+        56,
+        1
+       ],
+       [
+        4,
+        3,
+        56,
+        1
+       ],
+       [
+        4,
+        4,
+        56,
+        1
+       ],
+       [
+        4,
+        5,
+        56,
+        1
+       ],
+       [
+        4,
+        6,
+        56,
+        1
+       ],
+       [
+        4,
+        7,
+        56,
+        1
+       ],
+       [
+        4,
+        8,
+        56,
+        1
+       ],
+       [
+        4,
+        9,
+        56,
+        1
+       ],
+       [
+        4,
+        10,
+        56,
+        1
+       ],
+       [
+        4,
+        11,
+        56,
+        1
+       ],
+       [
+        4,
+        12,
+        32,
+        1
+       ],
+       [
+        46,
+        12,
+        14,
+        1
+       ],
+       [
+        4,
+        13,
+        32,
+        1
+       ],
+       [
+        46,
+        13,
+        14,
+        1
+       ],
+       [
+        4,
+        14,
+        23,
+        1
+       ],
+       [
+        35,
+        14,
+        1,
+        1
+       ],
+       [
+        46,
+        14,
+        14,
+        1
+       ],
+       [
+        27,
+        20,
+        8,
+        1
+       ],
+       [
+        27,
+        21,
+        8,
+        1
+       ],
+       [
+        27,
+        22,
+        8,
+        1
+       ],
+       [
+        40,
+        23,
+        20,
+        1
+       ],
+       [
+        40,
+        24,
+        20,
+        1
+       ],
+       [
+        40,
+        25,
+        20,
+        1
+       ],
+       [
+        40,
+        26,
+        20,
+        1
+       ],
+       [
+        40,
+        27,
+        20,
+        1
+       ],
+       [
+        35,
+        28,
+        25,
+        1
+       ],
+       [
+        35,
+        29,
+        25,
+        1
+       ],
+       [
+        35,
+        30,
+        25,
+        1
+       ],
+       [
+        35,
+        31,
+        25,
+        1
+       ],
+       [
+        35,
+        32,
+        25,
+        1
+       ],
+       [
+        35,
+        33,
+        25,
+        1
+       ],
+       [
+        35,
+        34,
+        25,
+        1
+       ],
+       [
+        35,
+        35,
+        25,
+        1
+       ],
+       [
+        35,
+        36,
+        1,
+        1
+       ],
+       [
+        52,
+        36,
+        8,
+        1
+       ],
+       [
+        35,
+        37,
+        1,
+        1
+       ],
+       [
+        52,
+        37,
+        8,
+        1
+       ],
+       [
+        35,
+        38,
+        1,
+        1
+       ],
+       [
+        52,
+        38,
+        8,
+        1
+       ],
+       [
+        4,
+        39,
+        32,
+        1
+       ],
+       [
+        52,
+        39,
+        8,
+        1
+       ],
+       [
+        0,
+        23.2,
+        4,
+        16.8
+       ],
+       [
+        4,
+        39.8,
+        32,
+        0.2
+       ],
+       [
+        0,
+        0,
+        4,
+        14
+       ],
+       [
+        36,
+        36,
+        16,
+        4
+       ]
+      ],
+      "trees": [
+       [
+        57.3,
+        31
+       ],
+       [
+        55.5,
+        5.5
+       ],
+       [
+        19.1,
+        4.3
+       ],
+       [
+        53.9,
+        33.3
+       ],
+       [
+        20.1,
+        13.8
+       ],
+       [
+        49.3,
+        31.7
+       ],
+       [
+        54.9,
+        37
+       ],
+       [
+        20.7,
+        9.2
+       ],
+       [
+        49.8,
+        5.6
+       ],
+       [
+        56.7,
+        10
+       ],
+       [
+        25.1,
+        4.9
+       ],
+       [
+        50.3,
+        11.4
+       ],
+       [
+        35.2,
+        2.6
+       ],
+       [
+        30.3,
+        6
+       ],
+       [
+        47,
+        32.9
+       ],
+       [
+        45.3,
+        31.7
+       ],
+       [
+        12.4,
+        7.5
+       ],
+       [
+        5.9,
+        6.1
+       ],
+       [
+        25,
+        8.4
+       ],
+       [
+        51,
+        2.9
+       ],
+       [
+        15.4,
+        7.2
+       ],
+       [
+        40.3,
+        8.2
+       ],
+       [
+        9.9,
+        6.4
+       ],
+       [
+        52.8,
+        8.5
+       ],
+       [
+        46.7,
+        3.2
+       ],
+       [
+        43.6,
+        4.7
+       ],
+       [
+        33.8,
+        6.8
+       ],
+       [
+        25.9,
+        11.5
+       ],
+       [
+        5.4,
+        9.8
+       ],
+       [
+        50,
+        35.1
+       ],
+       [
+        39.1,
+        2.3
+       ],
+       [
+        43.3,
+        33
+       ],
+       [
+        21.2,
+        11.6
+       ],
+       [
+        22.9,
+        9.6
+       ],
+       [
+        20.8,
+        6.5
+       ],
+       [
+        51.4,
+        33.2
+       ],
+       [
+        29.9,
+        8.6
+       ],
+       [
+        10.1,
+        9.2
+       ],
+       [
+        57.3,
+        34.5
+       ],
+       [
+        14.5,
+        11.2
+       ],
+       [
+        32,
+        5.2
+       ],
+       [
+        37.1,
+        5.6
+       ],
+       [
+        8.7,
+        3.3
+       ],
+       [
+        27.7,
+        3.7
+       ],
+       [
+        30.6,
+        11
+       ],
+       [
+        16.1,
+        4
+       ],
+       [
+        57.4,
+        4.7
+       ],
+       [
+        47.7,
+        14.1
+       ],
+       [
+        27.7,
+        10.5
+       ],
+       [
+        5.7,
+        11.7
+       ],
+       [
+        17.1,
+        6.4
+       ],
+       [
+        48.4,
+        9.8
+       ],
+       [
+        45,
+        34.4
+       ],
+       [
+        32.3,
+        2.5
+       ],
+       [
+        17.7,
+        8.7
+       ],
+       [
+        38.8,
+        9.7
+       ],
+       [
+        43.1,
+        6.6
+       ],
+       [
+        36.2,
+        7.6
+       ],
+       [
+        14.9,
+        9.2
+       ],
+       [
+        43.6,
+        30.8
+       ],
+       [
+        29.6,
+        3.8
+       ],
+       [
+        33.4,
+        9.6
+       ],
+       [
+        52.6,
+        35.1
+       ],
+       [
+        56.5,
+        8
+       ],
+       [
+        55.4,
+        2.5
+       ],
+       [
+        42.5,
+        10.2
+       ],
+       [
+        9.7,
+        11.4
+       ],
+       [
+        24.3,
+        13.3
+       ],
+       [
+        23.6,
+        6.5
+       ],
+       [
+        34.4,
+        4
+       ],
+       [
+        6.3,
+        2.2
+       ],
+       [
+        53.2,
+        30.9
+       ],
+       [
+        26.9,
+        6.6
+       ],
+       [
+        55.6,
+        12.1
+       ],
+       [
+        41.8,
+        34.4
+       ],
+       [
+        13.7,
+        5.8
+       ],
+       [
+        7.6,
+        11.7
+       ],
+       [
+        28.2,
+        8
+       ],
+       [
+        49.1,
+        3.3
+       ],
+       [
+        47.2,
+        31.2
+       ],
+       [
+        19.8,
+        2.4
+       ],
+       [
+        24.6,
+        2.9
+       ],
+       [
+        57.7,
+        36.8
+       ],
+       [
+        31.4,
+        7.3
+       ],
+       [
+        34,
+        11.4
+       ],
+       [
+        18.8,
+        6.7
+       ],
+       [
+        22.4,
+        7.9
+       ],
+       [
+        5.8,
+        4
+       ],
+       [
+        10.1,
+        2
+       ],
+       [
+        46.4,
+        8.5
+       ],
+       [
+        7.7,
+        4.7
+       ],
+       [
+        31.6,
+        9.2
+       ],
+       [
+        49,
+        13
+       ],
+       [
+        39.2,
+        6.6
+       ],
+       [
+        37.5,
+        8.6
+       ],
+       [
+        54.8,
+        31.4
+       ],
+       [
+        16.2,
+        12.4
+       ],
+       [
+        53.1,
+        3
+       ],
+       [
+        16.6,
+        10.1
+       ],
+       [
+        50.9,
+        9.6
+       ],
+       [
+        23.1,
+        4.7
+       ],
+       [
+        55.6,
+        35.4
+       ],
+       [
+        11.3,
+        5.1
+       ],
+       [
+        36.1,
+        4.1
+       ],
+       [
+        43.9,
+        2.7
+       ],
+       [
+        11.6,
+        12.6
+       ],
+       [
+        13.8,
+        12.7
+       ],
+       [
+        17.7,
+        2.6
+       ],
+       [
+        23.7,
+        11.6
+       ],
+       [
+        32.3,
+        11.5
+       ],
+       [
+        35.7,
+        9.5
+       ],
+       [
+        41.5,
+        5.7
+       ],
+       [
+        46.7,
+        34.7
+       ],
+       [
+        47.5,
+        5.4
+       ],
+       [
+        54.3,
+        13.6
+       ],
+       [
+        57.5,
+        2.8
+       ]
+      ],
+      "flowers": [],
+      "fences": [
+       [
+        [
+         4,
+         14.8
+        ],
+        [
+         13.8,
+         14.8
+        ]
+       ],
+       [
+        [
+         16.2,
+         14.8
+        ],
+        [
+         27,
+         14.8
+        ]
+       ],
+       [
+        [
+         46,
+         14.8
+        ],
+        [
+         60,
+         14.8
+        ]
+       ],
+       [
+        [
+         40,
+         22.8
+        ],
+        [
+         60,
+         22.8
+        ]
+       ],
+       [
+        [
+         4.4,
+         23
+        ],
+        [
+         35.4,
+         23
+        ]
+       ],
+       [
+        [
+         35.4,
+         27.6
+        ],
+        [
+         35.4,
+         39.4
+        ]
+       ],
+       [
+        [
+         4.4,
+         39.4
+        ],
+        [
+         35.4,
+         39.4
+        ]
+       ],
+       [
+        [
+         4.4,
+         23
+        ],
+        [
+         4.4,
+         39.4
+        ]
+       ]
+      ],
+      "props": [
+       {
+        "kind": "log",
+        "pos": [
+         23.8,
+         38.6
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         40.8,
+         14.4
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        0,
+        19,
+        3.4,
+        3.6
+       ],
+       "table": "route_18_grove"
+      },
+      {
+       "rect": [
+        4.4,
+        19,
+        22.2,
+        3.4
+       ],
+       "table": "route_18_grove"
+      },
+      {
+       "rect": [
+        13,
+        26.5,
+        10.6,
+        10
+       ],
+       "table": "route_18"
+      },
+      {
+       "rect": [
+        40,
+        20.2,
+        19.4,
+        2.2
+       ],
+       "table": "route_18_grove"
+      },
+      {
+       "rect": [
+        36.4,
+        12.4,
+        9.2,
+        3.2
+       ],
+       "table": "route_18_grove"
+      },
+      {
+       "rect": [
+        0,
+        24.3,
+        2.5,
+        14.8
+       ],
+       "table": "route_18_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        0,
+        0.5,
+        3.5,
+        13
+       ],
+       "table": "route_18_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        37,
+        37,
+        14,
+        2.1
+       ],
+       "table": "route_18_water",
+       "mode": "swim"
+      }
+     ],
+     "pins": [
+      {
+       "id": "lot",
+       "category": "sublocal",
+       "name": "Lot",
+       "pt": "Lote de grama alta",
+       "pos": [
+        18.3,
+        31.5
+       ],
+       "world": [
+        246.3,
+        105.5
+       ],
+       "label": true,
+       "table": "route_18",
+       "detail": "Lote de grama alta ao sul do portão (centro da zona de spawn): Doduo em manada, Lickitung e o Fearow agressivo de dia, o Pidgeot de peso 1, e à noite Drowzee, Venomoth e o Noctowl agressivo."
+      },
+      {
+       "id": "r18_cycling_gate",
+       "category": "building",
+       "name": "Cycling Road gate",
+       "pt": "Portão da Estrada da Bicicleta",
+       "pos": [
+        31,
+        17.1
+       ],
+       "world": [
+        259,
+        91.1
+       ],
+       "detail": "Guarita do portão da Estrada da Bicicleta no trecho leste: “sem pedestres”, avisa a placa ao lado. O interior não entra neste mapa."
+      },
+      {
+       "id": "route18_jacob",
+       "category": "trainer",
+       "name": "Bird Keeper Jacob",
+       "pos": [
+        33.8,
+        29.6
+       ],
+       "world": [
+        261.8,
+        103.6
+       ],
+       "detail": "No lote de grama alta, a leste — dá para passar sem batalhar. Equipe: Spearow nv. 26, Spearow nv. 26, Fearow nv. 26, Spearow nv. 26."
+      },
+      {
+       "id": "route18_wilton",
+       "category": "trainer",
+       "name": "Bird Keeper Wilton",
+       "pos": [
+        10.8,
+        26.6
+       ],
+       "world": [
+        238.8,
+        100.6
+       ],
+       "detail": "Na entrada oeste do lote — dá para passar sem batalhar. Equipe: Spearow nv. 29, Fearow nv. 29."
+      },
+      {
+       "id": "route18_ramiro",
+       "category": "trainer",
+       "name": "Bird Keeper Ramiro",
+       "pos": [
+        11.8,
+        34.6
+       ],
+       "world": [
+        239.8,
+        108.6
+       ],
+       "detail": "No sul do lote, com um Dodrio só — dá para passar sem batalhar. Equipe: Dodrio nv. 34."
+      },
+      {
+       "id": "sign-CyclingRoadEntranceSign",
+       "category": "sign",
+       "name": "Placa: CYCLING ROAD",
+       "pos": [
+        15,
+        14.6
+       ],
+       "world": [
+        243,
+        88.6
+       ],
+       "detail": "Texto da placa: “CYCLING ROAD — No pedestrians permitted!”."
+      },
+      {
+       "id": "sign-Route18Sign",
+       "category": "sign",
+       "name": "Placa: ROUTE 18",
+       "pos": [
+        45,
+        14.4
+       ],
+       "world": [
+        273,
+        88.4
+       ],
+       "detail": "Texto da placa: “ROUTE 18 — CELADON CITY - FUCHSIA CITY”."
+      },
+      {
+       "id": "r18_hyper_potion",
+       "category": "item",
+       "name": "Hyper Potion",
+       "pos": [
+        18.4,
+        38.4
+       ],
+       "world": [
+        246.4,
+        112.4
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r18_great_ball",
+       "category": "item",
+       "name": "Great Ball",
+       "pos": [
+        37.2,
+        12.8
+       ],
+       "world": [
+        265.2,
+        86.8
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r18_east",
+       "category": "entrance",
+       "name": "Saída leste (Fuchsia City)",
+       "pos": [
+        48,
+        18
+       ],
+       "world": [
+        276,
+        92
+       ],
+       "detail": "Chegada nomeada no extremo leste da estrada: Fuchsia City fica a leste, como diz a placa."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "route_18": {
+     "area": "Route 18",
+     "areaPt": "Rota 18 (lote de grama alta)",
+     "floor": "leste",
+     "entries": [
+      {
+       "species": "Doduo",
+       "min": 24,
+       "max": 28,
+       "weight": 47,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Lickitung",
+       "min": 27,
+       "max": 30,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Fearow",
+       "min": 25,
+       "max": 29,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Pidgeotto",
+       "min": 27,
+       "max": 29,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "flee"
+      },
+      {
+       "species": "Exeggcute",
+       "min": 24,
+       "max": 27,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Nidorina",
+       "min": 28,
+       "max": 30,
+       "weight": 4,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Nidorino",
+       "min": 28,
+       "max": 30,
+       "weight": 4,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Vulpix",
+       "min": 24,
+       "max": 27,
+       "weight": 4,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Pidgeot",
+       "min": 36,
+       "max": 37,
+       "weight": 1,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Drowzee",
+       "min": 24,
+       "max": 28,
+       "weight": 31,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Venonat",
+       "min": 24,
+       "max": 26,
+       "weight": 31,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Weepinbell",
+       "min": 27,
+       "max": 29,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Venomoth",
+       "min": 31,
+       "max": 32,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Noctowl",
+       "min": 25,
+       "max": 28,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Hypno",
+       "min": 28,
+       "max": 30,
+       "weight": 4,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Ditto",
+       "min": 24,
+       "max": 37,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "route_18_grove": {
+     "area": "Route 18 shore lawns",
+     "areaPt": "Gramados da costa (visíveis)",
+     "floor": "oeste",
+     "note": "Encontros visíveis nos gramados, na areia e nas beiras da estrada.",
+     "entries": [
+      {
+       "species": "Doduo",
+       "min": 24,
+       "max": 28,
+       "weight": 30,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Spearow",
+       "min": 20,
+       "max": 22,
+       "weight": 30,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Rattata",
+       "min": 22,
+       "max": 22,
+       "weight": 30,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Oddish",
+       "min": 22,
+       "max": 26,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Bellsprout",
+       "min": 22,
+       "max": 26,
+       "weight": 50,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Venonat",
+       "min": 24,
+       "max": 26,
+       "weight": 50,
+       "time": "night",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "route_18_water": {
+     "area": "Route 18 shore",
+     "areaPt": "Baía e costa (nadando)",
+     "floor": "oeste",
+     "entries": [
+      {
+       "species": "Magikarp",
+       "min": 19,
+       "max": 25,
+       "weight": 22,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Krabby",
+       "min": 19,
+       "max": 25,
+       "weight": 22,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Horsea",
+       "min": 20,
+       "max": 26,
+       "weight": 22,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Slowpoke",
+       "min": 26,
+       "max": 30,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Tentacool",
+       "min": 22,
+       "max": 30,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Staryu",
+       "min": 24,
+       "max": 28,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Starmie",
+       "min": 28,
+       "max": 30,
+       "weight": 4,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      }
+     ]
+    }
+   }
+  },
+  "route-19": {
+   "id": "route-19",
+   "name": "Route 19",
+   "pt": "Rota 19",
+   "theme": "route",
+   "unit": "trecho",
+   "intro": "A Rota 19 inteira, desenhada da geometria do jogo: a rota do mar da praia de Fuchsia City, ao norte, rumo às Ilhas Seafoam e à Rota 20, ao sul, recortada no canal entre as pedras — o retângulo da rota nos arquivos é bem mais largo que o canal navegável. Toque num pino para ver o que há ali; o botão de encontro destaca as zonas de spawn da tabela do mar.",
+   "note": "Não há clareira secreta nesta rota nos arquivos do jogo; a única tabela é a do mar, nadando. “Fique entre as pedras: além delas as correntes são fortes demais, até para um Pokémon grande”, avisa o salva-vidas da praia. Ao sul, o canal segue para a Rota 20 sem chegada nomeada nos dados.",
+   "defaultFloor": "norte",
+   "defaultPin": "beach",
+   "floors": [
+    {
+     "id": "norte",
+     "label": "Norte (praia de Fuchsia)",
+     "pt": "Trecho norte da Rota 19",
+     "origin": [
+      352,
+      134
+     ],
+     "width": 30,
+     "height": 40,
+     "art": {
+      "paths": [
+       [
+        12.5,
+        0,
+        3,
+        17
+       ]
+      ],
+      "water": [
+       [
+        0,
+        26,
+        30,
+        14
+       ]
+      ],
+      "grass": [],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "sand": [
+       [
+        6,
+        16,
+        16,
+        10.5
+       ]
+      ],
+      "buildings": [],
+      "walls": [
+       [
+        0,
+        0,
+        8.6,
+        16
+       ],
+       [
+        19.4,
+        0,
+        10.6,
+        16
+       ],
+       [
+        0,
+        16,
+        5.6,
+        10
+       ],
+       [
+        22.4,
+        16,
+        7.6,
+        10
+       ],
+       [
+        4.3,
+        24.1,
+        1.8,
+        1.8
+       ],
+       [
+        4.3,
+        25.4,
+        1.8,
+        1.8
+       ],
+       [
+        4.3,
+        26.8,
+        1.8,
+        1.8
+       ],
+       [
+        4.3,
+        28.1,
+        1.8,
+        1.8
+       ],
+       [
+        4.3,
+        28.1,
+        1.8,
+        1.8
+       ],
+       [
+        3.8,
+        29.4,
+        1.8,
+        1.8
+       ],
+       [
+        3.2,
+        30.8,
+        1.8,
+        1.8
+       ],
+       [
+        2.7,
+        32.1,
+        1.8,
+        1.8
+       ],
+       [
+        2.7,
+        32.1,
+        1.8,
+        1.8
+       ],
+       [
+        2.2,
+        33.4,
+        1.8,
+        1.8
+       ],
+       [
+        1.6,
+        34.8,
+        1.8,
+        1.8
+       ],
+       [
+        1.1,
+        36.1,
+        1.8,
+        1.8
+       ],
+       [
+        1.1,
+        36.1,
+        1.8,
+        1.8
+       ],
+       [
+        2.2,
+        36.8,
+        1.8,
+        1.8
+       ],
+       [
+        3.2,
+        37.4,
+        1.8,
+        1.8
+       ],
+       [
+        4.3,
+        38.1,
+        1.8,
+        1.8
+       ],
+       [
+        4.3,
+        38.1,
+        1.8,
+        1.8
+       ],
+       [
+        3.3,
+        38.9,
+        1.8,
+        1.1
+       ],
+       [
+        2.4,
+        39.7,
+        1.8,
+        0.3
+       ],
+       [
+        23.5,
+        24.1,
+        1.8,
+        1.8
+       ],
+       [
+        23.5,
+        25.4,
+        1.8,
+        1.8
+       ],
+       [
+        23.5,
+        26.8,
+        1.8,
+        1.8
+       ],
+       [
+        23.5,
+        28.1,
+        1.8,
+        1.8
+       ],
+       [
+        23.5,
+        28.1,
+        1.8,
+        1.8
+       ],
+       [
+        24.6,
+        28.8,
+        1.8,
+        1.8
+       ],
+       [
+        25.6,
+        29.4,
+        1.8,
+        1.8
+       ],
+       [
+        26.7,
+        30.1,
+        1.8,
+        1.8
+       ],
+       [
+        26.7,
+        30.1,
+        1.8,
+        1.8
+       ],
+       [
+        26.7,
+        31.4,
+        1.8,
+        1.8
+       ],
+       [
+        26.7,
+        32.8,
+        1.8,
+        1.8
+       ],
+       [
+        26.7,
+        34.1,
+        1.8,
+        1.8
+       ],
+       [
+        26.7,
+        34.1,
+        1.8,
+        1.8
+       ],
+       [
+        26.2,
+        35.4,
+        1.8,
+        1.8
+       ],
+       [
+        25.6,
+        36.8,
+        1.8,
+        1.8
+       ],
+       [
+        25.1,
+        38.1,
+        1.8,
+        1.8
+       ],
+       [
+        25.1,
+        38.1,
+        1.8,
+        1.8
+       ],
+       [
+        26.7,
+        38.1,
+        1.8,
+        1.8
+       ],
+       [
+        28.3,
+        38.1,
+        1.7,
+        1.8
+       ],
+       [
+        28.3,
+        38.1,
+        1.7,
+        1.8
+       ],
+       [
+        28.8,
+        39.4,
+        1.2,
+        0.6
+       ],
+       [
+        4.3,
+        16.1,
+        1.8,
+        1.8
+       ],
+       [
+        4.3,
+        17.2,
+        1.8,
+        1.8
+       ],
+       [
+        4.3,
+        18.4,
+        1.8,
+        1.8
+       ],
+       [
+        4.3,
+        19.5,
+        1.8,
+        1.8
+       ],
+       [
+        4.3,
+        20.7,
+        1.8,
+        1.8
+       ],
+       [
+        4.3,
+        21.8,
+        1.8,
+        1.8
+       ],
+       [
+        4.3,
+        23,
+        1.8,
+        1.8
+       ],
+       [
+        4.3,
+        24.1,
+        1.8,
+        1.8
+       ],
+       [
+        23.5,
+        16.1,
+        1.8,
+        1.8
+       ],
+       [
+        23.5,
+        17.2,
+        1.8,
+        1.8
+       ],
+       [
+        23.5,
+        18.4,
+        1.8,
+        1.8
+       ],
+       [
+        23.5,
+        19.5,
+        1.8,
+        1.8
+       ],
+       [
+        23.5,
+        20.7,
+        1.8,
+        1.8
+       ],
+       [
+        23.5,
+        21.8,
+        1.8,
+        1.8
+       ],
+       [
+        23.5,
+        23,
+        1.8,
+        1.8
+       ],
+       [
+        23.5,
+        24.1,
+        1.8,
+        1.8
+       ]
+      ],
+      "trees": [],
+      "flowers": [],
+      "fences": [],
+      "props": [
+       {
+        "kind": "berry",
+        "pos": [
+         8.6,
+         1
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         8.7,
+         3.6
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         8.5,
+         5.9
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         8.5,
+         7.7
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         8.7,
+         10
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         8.6,
+         12.3
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         8.8,
+         14.1
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         19.4,
+         1
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         19.3,
+         2.8
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         19.1,
+         4.7
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         19.4,
+         7.2
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         19.5,
+         8.9
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         19.2,
+         11.1
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         19.5,
+         12.9
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         19.4,
+         15.2
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        6,
+        36,
+        6,
+        4
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        12,
+        28,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        12,
+        36,
+        6,
+        4
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        18,
+        36,
+        6,
+        4
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      }
+     ],
+     "pins": [
+      {
+       "id": "beach",
+       "category": "sublocal",
+       "name": "Fuchsia beach",
+       "pt": "Praia de Fuchsia",
+       "pos": [
+        14,
+        21.3
+       ],
+       "world": [
+        366,
+        155.3
+       ],
+       "label": true,
+       "detail": "Faixa de areia ao sul de Fuchsia City (centro da areia nos dados): a banhista, a criança do castelo de areia e o salva-vidas ficam aqui, e o Max Elixir escondido está na areia."
+      },
+      {
+       "id": "npc-beauty-r19",
+       "category": "npc",
+       "name": "Beauty",
+       "pos": [
+        9.4,
+        19.6
+       ],
+       "world": [
+        361.4,
+        153.6
+       ],
+       "detail": "Banhista na praia de Fuchsia: o sol da praia é o melhor de Kanto, e os nadadores vão até as Ilhas Seafoam — ela, não."
+      },
+      {
+       "id": "npc-tuber-r19",
+       "category": "npc",
+       "name": "Tuber",
+       "pos": [
+        14.2,
+        22.6
+       ],
+       "world": [
+        366.2,
+        156.6
+       ],
+       "detail": "Criança na areia da praia: está fazendo um castelo de areia e, quando crescer, vai atravessar o mar num Lapras."
+      },
+      {
+       "id": "npc-lifeguard-r19",
+       "category": "npc",
+       "name": "Lifeguard",
+       "pos": [
+        20.8,
+        20.6
+       ],
+       "world": [
+        372.8,
+        154.6
+       ],
+       "detail": "Salva-vidas na praia: fique entre as pedras, porque além delas as correntes são fortes demais até para um Pokémon grande; cansado, volte para a areia e descanse."
+      },
+      {
+       "id": "route19_richard",
+       "category": "trainer",
+       "name": "Swimmer Richard",
+       "pos": [
+        12.6,
+        24.6
+       ],
+       "world": [
+        364.6,
+        158.6
+       ],
+       "detail": "Na beira da praia, aquecendo antes de nadar. Equipe: Tentacool nv. 38, Shellder nv. 38."
+      },
+      {
+       "id": "route19_reece",
+       "category": "trainer",
+       "name": "Swimmer Reece",
+       "pos": [
+        19.4,
+        24.6
+       ],
+       "world": [
+        371.4,
+        158.6
+       ],
+       "detail": "Na beira da praia, a leste do Richard. Equipe: Goldeen nv. 37, Horsea nv. 37, Staryu nv. 37."
+      },
+      {
+       "id": "route19_tony",
+       "category": "trainer",
+       "name": "Swimmer Tony",
+       "pos": [
+        14.8,
+        35
+       ],
+       "world": [
+        366.8,
+        169
+       ],
+       "detail": "Nadando no começo do canal. Equipe: Horsea nv. 38, Horsea nv. 38."
+      },
+      {
+       "id": "sign-Route19Sign",
+       "category": "sign",
+       "name": "Placa: SEA ROUTE 19",
+       "pos": [
+        16.4,
+        25.4
+       ],
+       "world": [
+        368.4,
+        159.4
+       ],
+       "detail": "Texto da placa: “SEA ROUTE 19 — FUCHSIA CITY - SEAFOAM ISLANDS — CINNABAR ISLAND: on across the sea, then west.”."
+      },
+      {
+       "id": "r19_max_elixir",
+       "category": "item",
+       "name": "Max Elixir",
+       "pos": [
+        6.9,
+        17.4
+       ],
+       "world": [
+        358.9,
+        151.4
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r19_start",
+       "category": "entrance",
+       "name": "Entrada norte (Fuchsia City)",
+       "pos": [
+        14,
+        3.5
+       ],
+       "world": [
+        366,
+        137.5
+       ],
+       "detail": "Chegada nomeada no caminho ao norte da praia: Fuchsia City fica ao norte, como diz a placa da rota do mar."
+      }
+     ]
+    },
+    {
+     "id": "centro",
+     "label": "Centro (canal do mar)",
+     "pt": "Trecho centro da Rota 19",
+     "origin": [
+      352,
+      174
+     ],
+     "width": 30,
+     "height": 40,
+     "art": {
+      "paths": [],
+      "water": [
+       [
+        0,
+        0,
+        30,
+        40
+       ]
+      ],
+      "grass": [],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "sand": [],
+      "buildings": [],
+      "walls": [
+       [
+        3.3,
+        0,
+        1.8,
+        0.7
+       ],
+       [
+        2.4,
+        0,
+        1.8,
+        1.5
+       ],
+       [
+        1.4,
+        0.5,
+        1.8,
+        1.8
+       ],
+       [
+        0.5,
+        1.3,
+        1.8,
+        1.8
+       ],
+       [
+        0,
+        2.1,
+        1.3,
+        1.8
+       ],
+       [
+        0,
+        2.1,
+        1.3,
+        1.8
+       ],
+       [
+        0,
+        3.4,
+        0.8,
+        1.8
+       ],
+       [
+        0,
+        4.8,
+        0.2,
+        1.8
+       ],
+       [
+        28.8,
+        0,
+        1.2,
+        1.2
+       ],
+       [
+        29.4,
+        0.8,
+        0.6,
+        1.8
+       ],
+       [
+        29.9,
+        2.1,
+        0.1,
+        1.8
+       ],
+       [
+        29.9,
+        2.1,
+        0.1,
+        1.8
+       ],
+       [
+        29.9,
+        3.4,
+        0.1,
+        1.8
+       ],
+       [
+        29.9,
+        4.8,
+        0.1,
+        1.8
+       ],
+       [
+        29.9,
+        6.1,
+        0.1,
+        1.8
+       ],
+       [
+        29.9,
+        6.1,
+        0.1,
+        1.8
+       ],
+       [
+        29.6,
+        7.3,
+        0.4,
+        1.8
+       ],
+       [
+        29.3,
+        8.5,
+        0.7,
+        1.8
+       ],
+       [
+        28.9,
+        9.7,
+        1.1,
+        1.8
+       ],
+       [
+        28.6,
+        10.9,
+        1.4,
+        1.8
+       ],
+       [
+        28.3,
+        12.1,
+        1.7,
+        1.8
+       ],
+       [
+        28.3,
+        12.1,
+        1.7,
+        1.8
+       ],
+       [
+        28.8,
+        13.4,
+        1.2,
+        1.8
+       ],
+       [
+        29.4,
+        14.8,
+        0.6,
+        1.8
+       ],
+       [
+        29.9,
+        16.1,
+        0.1,
+        1.8
+       ],
+       [
+        29.9,
+        16.1,
+        0.1,
+        1.8
+       ],
+       [
+        29.9,
+        17.4,
+        0.1,
+        1.8
+       ],
+       [
+        29.9,
+        18.8,
+        0.1,
+        1.8
+       ],
+       [
+        29.9,
+        20.1,
+        0.1,
+        1.8
+       ],
+       [
+        29.9,
+        20.1,
+        0.1,
+        1.8
+       ],
+       [
+        29.1,
+        21.1,
+        0.9,
+        1.8
+       ],
+       [
+        28.3,
+        22.1,
+        1.7,
+        1.8
+       ],
+       [
+        28.3,
+        22.1,
+        1.7,
+        1.8
+       ],
+       [
+        29.1,
+        23.1,
+        0.9,
+        1.8
+       ],
+       [
+        29.9,
+        24.1,
+        0.1,
+        1.8
+       ],
+       [
+        29.9,
+        30.1,
+        0.1,
+        1.8
+       ],
+       [
+        29.9,
+        30.1,
+        0.1,
+        1.8
+       ],
+       [
+        28.8,
+        30.8,
+        1.2,
+        1.8
+       ],
+       [
+        27.8,
+        31.4,
+        1.8,
+        1.8
+       ],
+       [
+        26.7,
+        32.1,
+        1.8,
+        1.8
+       ],
+       [
+        26.7,
+        32.1,
+        1.8,
+        1.8
+       ],
+       [
+        26.2,
+        33.4,
+        1.8,
+        1.8
+       ],
+       [
+        25.6,
+        34.8,
+        1.8,
+        1.8
+       ],
+       [
+        25.1,
+        36.1,
+        1.8,
+        1.8
+       ],
+       [
+        25.1,
+        36.1,
+        1.8,
+        1.8
+       ],
+       [
+        26.2,
+        36.8,
+        1.8,
+        1.8
+       ],
+       [
+        27.2,
+        37.4,
+        1.8,
+        1.8
+       ],
+       [
+        28.3,
+        38.1,
+        1.7,
+        1.8
+       ],
+       [
+        28.3,
+        38.1,
+        1.7,
+        1.8
+       ],
+       [
+        28.8,
+        39.4,
+        1.2,
+        0.6
+       ],
+       [
+        8.8,
+        25.8,
+        2.4,
+        2.4
+       ],
+       [
+        21.6,
+        15.8,
+        2.4,
+        2.4
+       ],
+       [
+        4,
+        33.8,
+        2.4,
+        2.4
+       ],
+       [
+        20,
+        19.8,
+        2.4,
+        2.4
+       ]
+      ],
+      "trees": [],
+      "flowers": [],
+      "fences": [],
+      "props": []
+     },
+     "habitat": [
+      {
+       "rect": [
+        6,
+        0,
+        6,
+        4
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        6,
+        4,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        6,
+        12,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        6,
+        20,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        6,
+        28,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        6,
+        36,
+        6,
+        4
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        12,
+        0,
+        6,
+        4
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        12,
+        4,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        12,
+        12,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        12,
+        20,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        12,
+        28,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        12,
+        36,
+        6,
+        4
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        18,
+        0,
+        6,
+        4
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        18,
+        4,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        18,
+        12,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        18,
+        20,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        18,
+        28,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        18,
+        36,
+        6,
+        4
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      }
+     ],
+     "pins": [
+      {
+       "id": "sea-channel",
+       "category": "sublocal",
+       "name": "Sea channel",
+       "pt": "Canal do mar (nadando)",
+       "pos": [
+        15,
+        20
+       ],
+       "world": [
+        367,
+        194
+       ],
+       "label": true,
+       "table": "route_19_water",
+       "detail": "Canal do mar entre as pedras (centro das zonas de natação): Staryu, Tentacool e Krabby nadando, Kingler, e à noite o Starmie e o Clamperl de peso 4."
+      },
+      {
+       "id": "route19_david",
+       "category": "trainer",
+       "name": "Swimmer David",
+       "pos": [
+        21.2,
+        5
+       ],
+       "world": [
+        373.2,
+        179
+       ],
+       "detail": "Nadando no leste do canal. Equipe: Goldeen nv. 37, Shellder nv. 37, Seaking nv. 37."
+      },
+      {
+       "id": "route19_douglas",
+       "category": "trainer",
+       "name": "Swimmer Douglas",
+       "pos": [
+        8.4,
+        15
+       ],
+       "world": [
+        360.4,
+        189
+       ],
+       "detail": "Nadando no oeste do canal. Equipe: Horsea nv. 35, Tentacool nv. 35, Tentacool nv. 35, Goldeen nv. 35."
+      },
+      {
+       "id": "route19_matthew",
+       "category": "trainer",
+       "name": "Swimmer Matthew",
+       "pos": [
+        24.4,
+        27
+       ],
+       "world": [
+        376.4,
+        201
+       ],
+       "detail": "Nadando no leste do centro do canal. Equipe: Poliwag nv. 38, Poliwhirl nv. 38."
+      }
+     ]
+    },
+    {
+     "id": "sul",
+     "label": "Sul (Lapras)",
+     "pt": "Trecho sul da Rota 19",
+     "origin": [
+      352,
+      214
+     ],
+     "width": 30,
+     "height": 40,
+     "art": {
+      "paths": [],
+      "water": [
+       [
+        0,
+        0,
+        30,
+        40
+       ]
+      ],
+      "grass": [],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "sand": [],
+      "buildings": [],
+      "walls": [
+       [
+        0,
+        2.1,
+        1.3,
+        1.8
+       ],
+       [
+        0,
+        34.1,
+        1.3,
+        1.8
+       ],
+       [
+        0,
+        34.8,
+        0.2,
+        1.8
+       ],
+       [
+        28.8,
+        0,
+        1.2,
+        1.2
+       ],
+       [
+        29.4,
+        0.8,
+        0.6,
+        1.8
+       ],
+       [
+        29.9,
+        2.1,
+        0.1,
+        1.8
+       ],
+       [
+        29.9,
+        2.1,
+        0.1,
+        1.8
+       ],
+       [
+        29.1,
+        3.1,
+        0.9,
+        1.8
+       ],
+       [
+        28.3,
+        4.1,
+        1.7,
+        1.8
+       ],
+       [
+        27.5,
+        5.1,
+        1.8,
+        1.8
+       ],
+       [
+        26.7,
+        6.1,
+        1.8,
+        1.8
+       ],
+       [
+        26.7,
+        6.1,
+        1.8,
+        1.8
+       ],
+       [
+        27.2,
+        7.1,
+        1.8,
+        1.8
+       ],
+       [
+        27.8,
+        8.1,
+        1.8,
+        1.8
+       ],
+       [
+        28.3,
+        9.1,
+        1.7,
+        1.8
+       ],
+       [
+        28.8,
+        10.1,
+        1.2,
+        1.8
+       ],
+       [
+        29.4,
+        11.1,
+        0.6,
+        1.8
+       ],
+       [
+        29.9,
+        12.1,
+        0.1,
+        1.8
+       ],
+       [
+        29.9,
+        12.1,
+        0.1,
+        1.8
+       ],
+       [
+        29.7,
+        13.2,
+        0.3,
+        1.8
+       ],
+       [
+        29.4,
+        14.4,
+        0.6,
+        1.8
+       ],
+       [
+        29.2,
+        15.5,
+        0.8,
+        1.8
+       ],
+       [
+        29,
+        16.7,
+        1,
+        1.8
+       ],
+       [
+        28.8,
+        17.8,
+        1.2,
+        1.8
+       ],
+       [
+        28.5,
+        19,
+        1.5,
+        1.8
+       ],
+       [
+        28.3,
+        20.1,
+        1.7,
+        1.8
+       ],
+       [
+        28.3,
+        20.1,
+        1.7,
+        1.8
+       ],
+       [
+        27.5,
+        21.1,
+        1.8,
+        1.8
+       ],
+       [
+        26.7,
+        22.1,
+        1.8,
+        1.8
+       ],
+       [
+        25.9,
+        23.1,
+        1.8,
+        1.8
+       ],
+       [
+        25.1,
+        24.1,
+        1.8,
+        1.8
+       ],
+       [
+        25.1,
+        24.1,
+        1.8,
+        1.8
+       ],
+       [
+        24.6,
+        25.4,
+        1.8,
+        1.8
+       ],
+       [
+        24,
+        26.8,
+        1.8,
+        1.8
+       ],
+       [
+        23.5,
+        28.1,
+        1.8,
+        1.8
+       ],
+       [
+        23.5,
+        28.1,
+        1.8,
+        1.8
+       ],
+       [
+        24.6,
+        28.8,
+        1.8,
+        1.8
+       ],
+       [
+        25.6,
+        29.4,
+        1.8,
+        1.8
+       ],
+       [
+        26.7,
+        30.1,
+        1.8,
+        1.8
+       ],
+       [
+        26.7,
+        30.1,
+        1.8,
+        1.8
+       ],
+       [
+        27.5,
+        31.1,
+        1.8,
+        1.8
+       ],
+       [
+        28.3,
+        32.1,
+        1.7,
+        1.8
+       ],
+       [
+        29.1,
+        33.1,
+        0.9,
+        1.8
+       ],
+       [
+        29.9,
+        34.1,
+        0.1,
+        1.8
+       ],
+       [
+        29.9,
+        34.1,
+        0.1,
+        1.8
+       ],
+       [
+        29.9,
+        35.4,
+        0.1,
+        1.8
+       ],
+       [
+        29.9,
+        36.8,
+        0.1,
+        1.8
+       ],
+       [
+        29.9,
+        38.1,
+        0.1,
+        1.8
+       ],
+       [
+        0,
+        7.1,
+        0.2,
+        1.8
+       ],
+       [
+        0,
+        7.1,
+        1.3,
+        1.8
+       ],
+       [
+        0,
+        2.1,
+        1.3,
+        1.8
+       ],
+       [
+        0,
+        3.3,
+        1.3,
+        1.8
+       ],
+       [
+        0,
+        4.6,
+        1.3,
+        1.8
+       ],
+       [
+        0,
+        5.8,
+        1.3,
+        1.8
+       ],
+       [
+        0,
+        7.1,
+        1.3,
+        1.8
+       ],
+       [
+        0,
+        34.3,
+        0.2,
+        1.8
+       ],
+       [
+        0,
+        34.3,
+        1.3,
+        1.8
+       ],
+       [
+        0,
+        37.1,
+        0.3,
+        1.8
+       ],
+       [
+        0,
+        37.1,
+        1.5,
+        1.8
+       ],
+       [
+        0.8,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        1.9,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        3,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        4.1,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        5.3,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        6.4,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        7.5,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        8.6,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        9.7,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        10.9,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        12,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        13.1,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        14.2,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        15.3,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        16.5,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        17.6,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        18.7,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        19.8,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        20.9,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        22.1,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        23.2,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        24.3,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        25.4,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        26.5,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        27.7,
+        37.1,
+        1.8,
+        1.8
+       ],
+       [
+        28.8,
+        37.1,
+        1.2,
+        1.8
+       ],
+       [
+        29.9,
+        37.1,
+        0.1,
+        1.8
+       ],
+       [
+        0,
+        39,
+        30,
+        1
+       ]
+      ],
+      "trees": [],
+      "flowers": [],
+      "fences": [],
+      "props": []
+     },
+     "habitat": [
+      {
+       "rect": [
+        6,
+        0,
+        6,
+        4
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        6,
+        4,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        6,
+        12,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        6,
+        20,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        12,
+        0,
+        6,
+        4
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        12,
+        4,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        12,
+        12,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        18,
+        0,
+        6,
+        4
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        18,
+        4,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        18,
+        12,
+        6,
+        8
+       ],
+       "table": "route_19_water",
+       "mode": "swim"
+      }
+     ],
+     "pins": [
+      {
+       "id": "static-r19_boss",
+       "category": "npc",
+       "name": "Lapras (estático)",
+       "pt": "Lapras do sul do canal",
+       "pos": [
+        17.5,
+        29.5
+       ],
+       "world": [
+        369.5,
+        243.5
+       ],
+       "detail": "Encontro estático de nv. 36 na água, no sul do canal, com arena marcada nos dados — no caminho da Rota 20."
+      },
+      {
+       "id": "route19_lia",
+       "category": "trainer",
+       "name": "Swimmer Lia",
+       "pos": [
+        8.4,
+        3
+       ],
+       "world": [
+        360.4,
+        217
+       ],
+       "detail": "Nadando no oeste do sul, cuidando do irmão Luc. Equipe: Goldeen nv. 38."
+      },
+      {
+       "id": "route19_luc",
+       "category": "trainer",
+       "name": "Swimmer Luc",
+       "pos": [
+        10,
+        3
+       ],
+       "world": [
+        362,
+        217
+       ],
+       "detail": "Nadando ao lado da irmã Lia. Equipe: Seaking nv. 38."
+      },
+      {
+       "id": "route19_axle",
+       "category": "trainer",
+       "name": "Swimmer Axle",
+       "pos": [
+        13.2,
+        15
+       ],
+       "world": [
+        365.2,
+        229
+       ],
+       "detail": "Nadando no sul do canal: “estas águas são traiçoeiras”. Equipe: Tentacool nv. 35, Tentacool nv. 35, Staryu nv. 35, Horsea nv. 35, Tentacruel nv. 35."
+      },
+      {
+       "id": "route19_alice",
+       "category": "trainer",
+       "name": "Swimmer Alice",
+       "pos": [
+        18,
+        17
+       ],
+       "world": [
+        370,
+        231
+       ],
+       "detail": "Nadando no leste do sul do canal. Equipe: Goldeen nv. 38, Seaking nv. 38."
+      },
+      {
+       "id": "route19_anya",
+       "category": "trainer",
+       "name": "Swimmer Anya",
+       "pos": [
+        10,
+        17
+       ],
+       "world": [
+        362,
+        231
+       ],
+       "detail": "Nadando no oeste do sul do canal. Equipe: Poliwag nv. 35, Goldeen nv. 35, Seaking nv. 35, Goldeen nv. 35, Poliwag nv. 35."
+      },
+      {
+       "id": "route19_connie",
+       "category": "trainer",
+       "name": "Swimmer Connie",
+       "pos": [
+        14.8,
+        19
+       ],
+       "world": [
+        366.8,
+        233
+       ],
+       "detail": "Nadando no sul do canal, cansada de nadar com os amigos. Equipe: Staryu nv. 37, Staryu nv. 37, Staryu nv. 37."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "route_19_water": {
+     "area": "Route 19 sea",
+     "areaPt": "Mar da Rota 19 (nadando)",
+     "floor": "centro",
+     "entries": [
+      {
+       "species": "Staryu",
+       "min": 23,
+       "max": 27,
+       "weight": 17.33,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Tentacool",
+       "min": 24,
+       "max": 28,
+       "weight": 17.33,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Krabby",
+       "min": 22,
+       "max": 27,
+       "weight": 17.33,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Horsea",
+       "min": 22,
+       "max": 27,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Magikarp",
+       "min": 20,
+       "max": 26,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Shellder",
+       "min": 22,
+       "max": 28,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Kingler",
+       "min": 28,
+       "max": 32,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Corsola",
+       "min": 26,
+       "max": 30,
+       "weight": 4,
+       "time": "day",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Luvdisc",
+       "min": 24,
+       "max": 28,
+       "weight": 4,
+       "time": "day",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Corsola",
+       "min": 26,
+       "max": 30,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Starmie",
+       "min": 30,
+       "max": 34,
+       "weight": 4,
+       "time": "night",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Clamperl",
+       "min": 25,
+       "max": 29,
+       "weight": 4,
+       "time": "night",
+       "behaviour": "passive",
+       "mode": "swim"
+      }
+     ]
+    }
+   }
+  },
+  "route-20": {
+   "id": "route-20",
+   "name": "Route 20",
+   "pt": "Rota 20",
+   "theme": "route",
+   "unit": "trecho",
+   "intro": "A Rota 20 inteira, desenhada da geometria do jogo: a rota do mar em faixa horizontal longa, de Cinnabar Island, a oeste, à Rota 19, a leste — as ilhotas de areia do oeste e do centro e as duas entradas das Ilhas Seafoam no trecho centro. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.",
+   "note": "Não há clareira secreta, estático nem NPC nesta rota nos arquivos do jogo. As entradas das Ilhas Seafoam levam ao mapa interno das ilhas, já na wiki. Nas pontas oeste e leste não há chegada nomeada nos dados: o mar segue para Cinnabar Island e para a Rota 19.",
+   "defaultFloor": "centro",
+   "defaultPin": "seafoam_east",
+   "floors": [
+    {
+     "id": "oeste",
+     "label": "Oeste (ilhotas)",
+     "pt": "Trecho oeste da Rota 20",
+     "origin": [
+      88,
+      214
+     ],
+     "width": 80,
+     "height": 40,
+     "art": {
+      "paths": [],
+      "water": [
+       [
+        0,
+        29.6,
+        80,
+        10.4
+       ],
+       [
+        0,
+        0,
+        80,
+        10.4
+       ],
+       [
+        0,
+        10.4,
+        42,
+        14.4
+       ],
+       [
+        68,
+        23.2,
+        12,
+        6.4
+       ],
+       [
+        56,
+        10.4,
+        24,
+        12.8
+       ],
+       [
+        42,
+        18,
+        14,
+        11.6
+       ],
+       [
+        0,
+        24.8,
+        30,
+        4.8
+       ],
+       [
+        56,
+        23.2,
+        6,
+        6.4
+       ],
+       [
+        38,
+        24.8,
+        4,
+        4.8
+       ],
+       [
+        62,
+        28,
+        6,
+        1.6
+       ]
+      ],
+      "grass": [],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "sand": [
+       [
+        42,
+        10.4,
+        14,
+        7.6
+       ],
+       [
+        62,
+        23.2,
+        6,
+        4.8
+       ],
+       [
+        30,
+        24.8,
+        8,
+        4.8
+       ]
+      ],
+      "buildings": [],
+      "walls": [
+       [
+        0,
+        13.5,
+        0.9,
+        1.8
+       ],
+       [
+        1.1,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        1.1,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        2.4,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        3.8,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        5.1,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        5.1,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        6.4,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        7.8,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        9.1,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        9.1,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        10.4,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        11.8,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        13.1,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        13.1,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        14.4,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        15.8,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        17.1,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        17.1,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        17.9,
+        12.5,
+        1.8,
+        1.8
+       ],
+       [
+        18.7,
+        11.6,
+        1.8,
+        1.8
+       ],
+       [
+        19.5,
+        10.6,
+        1.8,
+        1.8
+       ],
+       [
+        20.3,
+        9.7,
+        1.8,
+        1.8
+       ],
+       [
+        21.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        21.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        22.4,
+        8.2,
+        1.8,
+        1.8
+       ],
+       [
+        23.8,
+        7.6,
+        1.8,
+        1.8
+       ],
+       [
+        25.1,
+        7.1,
+        1.8,
+        1.8
+       ],
+       [
+        25.1,
+        7.1,
+        1.8,
+        1.8
+       ],
+       [
+        26.4,
+        7.6,
+        1.8,
+        1.8
+       ],
+       [
+        27.8,
+        8.2,
+        1.8,
+        1.8
+       ],
+       [
+        29.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        29.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        30.2,
+        8.5,
+        1.8,
+        1.8
+       ],
+       [
+        31.4,
+        8.2,
+        1.8,
+        1.8
+       ],
+       [
+        32.5,
+        8,
+        1.8,
+        1.8
+       ],
+       [
+        33.7,
+        7.8,
+        1.8,
+        1.8
+       ],
+       [
+        34.8,
+        7.6,
+        1.8,
+        1.8
+       ],
+       [
+        36,
+        7.3,
+        1.8,
+        1.8
+       ],
+       [
+        37.1,
+        7.1,
+        1.8,
+        1.8
+       ],
+       [
+        37.1,
+        7.1,
+        1.8,
+        1.8
+       ],
+       [
+        38.4,
+        7.1,
+        1.8,
+        1.8
+       ],
+       [
+        39.8,
+        7.1,
+        1.8,
+        1.8
+       ],
+       [
+        41.1,
+        7.1,
+        1.8,
+        1.8
+       ],
+       [
+        41.1,
+        7.1,
+        1.8,
+        1.8
+       ],
+       [
+        42.4,
+        6.6,
+        1.8,
+        1.8
+       ],
+       [
+        43.8,
+        6,
+        1.8,
+        1.8
+       ],
+       [
+        45.1,
+        5.5,
+        1.8,
+        1.8
+       ],
+       [
+        45.1,
+        5.5,
+        1.8,
+        1.8
+       ],
+       [
+        46.4,
+        6,
+        1.8,
+        1.8
+       ],
+       [
+        47.8,
+        6.6,
+        1.8,
+        1.8
+       ],
+       [
+        49.1,
+        7.1,
+        1.8,
+        1.8
+       ],
+       [
+        49.1,
+        7.1,
+        1.8,
+        1.8
+       ],
+       [
+        50.4,
+        7.6,
+        1.8,
+        1.8
+       ],
+       [
+        51.8,
+        8.2,
+        1.8,
+        1.8
+       ],
+       [
+        53.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        53.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        54.2,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        55.4,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        56.5,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        57.7,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        58.8,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        60,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        61.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        61.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        62.1,
+        9.3,
+        1.8,
+        1.8
+       ],
+       [
+        63.1,
+        9.9,
+        1.8,
+        1.8
+       ],
+       [
+        64.1,
+        10.5,
+        1.8,
+        1.8
+       ],
+       [
+        65.1,
+        11.1,
+        1.8,
+        1.8
+       ],
+       [
+        66.1,
+        11.7,
+        1.8,
+        1.8
+       ],
+       [
+        67.1,
+        12.3,
+        1.8,
+        1.8
+       ],
+       [
+        68.1,
+        12.9,
+        1.8,
+        1.8
+       ],
+       [
+        69.1,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        69.1,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        70.1,
+        12.9,
+        1.8,
+        1.8
+       ],
+       [
+        71.1,
+        12.3,
+        1.8,
+        1.8
+       ],
+       [
+        72.1,
+        11.7,
+        1.8,
+        1.8
+       ],
+       [
+        73.1,
+        11.1,
+        1.8,
+        1.8
+       ],
+       [
+        74.1,
+        10.5,
+        1.8,
+        1.8
+       ],
+       [
+        75.1,
+        9.9,
+        1.8,
+        1.8
+       ],
+       [
+        76.1,
+        9.3,
+        1.8,
+        1.8
+       ],
+       [
+        77.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        77.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        78.4,
+        8.2,
+        1.6,
+        1.8
+       ],
+       [
+        79.8,
+        7.6,
+        0.2,
+        1.8
+       ],
+       [
+        0,
+        34.3,
+        0.9,
+        1.8
+       ],
+       [
+        0.3,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        1.5,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        2.7,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        3.9,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        5.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        5.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        6.4,
+        33.8,
+        1.8,
+        1.8
+       ],
+       [
+        7.8,
+        33.2,
+        1.8,
+        1.8
+       ],
+       [
+        9.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        9.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        10.4,
+        32.2,
+        1.8,
+        1.8
+       ],
+       [
+        11.8,
+        31.6,
+        1.8,
+        1.8
+       ],
+       [
+        13.1,
+        31.1,
+        1.8,
+        1.8
+       ],
+       [
+        13.1,
+        31.1,
+        1.8,
+        1.8
+       ],
+       [
+        14.2,
+        31.3,
+        1.8,
+        1.8
+       ],
+       [
+        15.4,
+        31.6,
+        1.8,
+        1.8
+       ],
+       [
+        16.5,
+        31.8,
+        1.8,
+        1.8
+       ],
+       [
+        17.7,
+        32,
+        1.8,
+        1.8
+       ],
+       [
+        18.8,
+        32.2,
+        1.8,
+        1.8
+       ],
+       [
+        20,
+        32.5,
+        1.8,
+        1.8
+       ],
+       [
+        21.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        21.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        21.9,
+        31.7,
+        1.8,
+        1.8
+       ],
+       [
+        22.7,
+        30.8,
+        1.8,
+        1.8
+       ],
+       [
+        23.5,
+        29.8,
+        1.8,
+        1.8
+       ],
+       [
+        24.3,
+        28.9,
+        1.8,
+        1.8
+       ],
+       [
+        25.1,
+        27.9,
+        1.8,
+        1.8
+       ],
+       [
+        25.1,
+        27.9,
+        1.8,
+        1.8
+       ],
+       [
+        25.9,
+        28.9,
+        1.8,
+        1.8
+       ],
+       [
+        26.7,
+        29.8,
+        1.8,
+        1.8
+       ],
+       [
+        27.5,
+        30.8,
+        1.8,
+        1.8
+       ],
+       [
+        28.3,
+        31.7,
+        1.8,
+        1.8
+       ],
+       [
+        29.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        29.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        30.4,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        31.8,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        33.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        33.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        34.2,
+        32.9,
+        1.8,
+        1.8
+       ],
+       [
+        35.4,
+        33.2,
+        1.8,
+        1.8
+       ],
+       [
+        36.5,
+        33.4,
+        1.8,
+        1.8
+       ],
+       [
+        37.7,
+        33.6,
+        1.8,
+        1.8
+       ],
+       [
+        38.8,
+        33.8,
+        1.8,
+        1.8
+       ],
+       [
+        40,
+        34.1,
+        1.8,
+        1.8
+       ],
+       [
+        41.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        41.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        42.4,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        43.8,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        45.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        45.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        46.4,
+        33.8,
+        1.8,
+        1.8
+       ],
+       [
+        47.8,
+        33.2,
+        1.8,
+        1.8
+       ],
+       [
+        49.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        49.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        50.4,
+        32.2,
+        1.8,
+        1.8
+       ],
+       [
+        51.8,
+        31.6,
+        1.8,
+        1.8
+       ],
+       [
+        53.1,
+        31.1,
+        1.8,
+        1.8
+       ],
+       [
+        53.1,
+        31.1,
+        1.8,
+        1.8
+       ],
+       [
+        54.2,
+        31.6,
+        1.8,
+        1.8
+       ],
+       [
+        55.4,
+        32,
+        1.8,
+        1.8
+       ],
+       [
+        56.5,
+        32.5,
+        1.8,
+        1.8
+       ],
+       [
+        57.7,
+        32.9,
+        1.8,
+        1.8
+       ],
+       [
+        58.8,
+        33.4,
+        1.8,
+        1.8
+       ],
+       [
+        60,
+        33.8,
+        1.8,
+        1.8
+       ],
+       [
+        61.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        61.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        62.2,
+        34,
+        1.8,
+        1.8
+       ],
+       [
+        63.3,
+        33.7,
+        1.8,
+        1.8
+       ],
+       [
+        64.4,
+        33.4,
+        1.8,
+        1.8
+       ],
+       [
+        65.5,
+        33.1,
+        1.8,
+        1.8
+       ],
+       [
+        66.6,
+        32.8,
+        1.8,
+        1.8
+       ],
+       [
+        67.7,
+        32.6,
+        1.8,
+        1.8
+       ],
+       [
+        68.7,
+        32.3,
+        1.8,
+        1.8
+       ],
+       [
+        69.8,
+        32,
+        1.8,
+        1.8
+       ],
+       [
+        70.9,
+        31.7,
+        1.8,
+        1.8
+       ],
+       [
+        72,
+        31.4,
+        1.8,
+        1.8
+       ],
+       [
+        73.1,
+        31.1,
+        1.8,
+        1.8
+       ],
+       [
+        73.1,
+        31.1,
+        1.8,
+        1.8
+       ],
+       [
+        74.4,
+        31.6,
+        1.8,
+        1.8
+       ],
+       [
+        75.8,
+        32.2,
+        1.8,
+        1.8
+       ],
+       [
+        77.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        77.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        78.3,
+        32.7,
+        1.7,
+        1.8
+       ],
+       [
+        79.5,
+        32.7,
+        0.5,
+        1.8
+       ]
+      ],
+      "trees": [],
+      "flowers": [],
+      "fences": [],
+      "props": [
+       {
+        "kind": "berry",
+        "pos": [
+         45.5,
+         11.1
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         63.5,
+         23.9
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         32,
+         25.5
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        2,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        2,
+        22,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        8,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        8,
+        22,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        14,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        14,
+        22,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        20,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        26,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        32,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        44,
+        22,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        50,
+        22,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        44,
+        11.7,
+        10,
+        5
+       ],
+       "table": "route_20_grove"
+      }
+     ],
+     "pins": [
+      {
+       "id": "big-islet",
+       "category": "sublocal",
+       "name": "Big islet",
+       "pt": "Ilhota grande",
+       "pos": [
+        49,
+        14.2
+       ],
+       "world": [
+        137,
+        228.2
+       ],
+       "label": true,
+       "table": "route_20_grove",
+       "detail": "Ilhota de areia do trecho oeste (centro da zona de spawn): Krabby, Seel e Slowpoke em terra, e de dia o Kingler e o Dewgong de peso 10. A Stardust escondida está na ilhota."
+      },
+      {
+       "id": "route20_nora",
+       "category": "trainer",
+       "name": "Swimmer Nora",
+       "pos": [
+        69,
+        16
+       ],
+       "world": [
+        157,
+        230
+       ],
+       "detail": "Nadando no oeste, a leste da ilhota grande. Equipe: Shellder nv. 38, Shellder nv. 38, Cloyster nv. 38."
+      },
+      {
+       "id": "route20_dean",
+       "category": "trainer",
+       "name": "Swimmer Dean",
+       "pos": [
+        47,
+        20.8
+       ],
+       "world": [
+        135,
+        234.8
+       ],
+       "detail": "Nadando ao sul da ilhota grande. Equipe: Staryu nv. 42."
+      },
+      {
+       "id": "route20_missy",
+       "category": "trainer",
+       "name": "Picnicker Missy",
+       "pos": [
+        33,
+        27.2
+       ],
+       "world": [
+        121,
+        241.2
+       ],
+       "detail": "Na ilhotinha do sudoeste: nadou desde Cinnabar Island. Equipe: Goldeen nv. 39, Seaking nv. 39."
+      },
+      {
+       "id": "route20_melissa",
+       "category": "trainer",
+       "name": "Swimmer Melissa",
+       "pos": [
+        17,
+        22.4
+       ],
+       "world": [
+        105,
+        236.4
+       ],
+       "detail": "Nadando no extremo oeste, vinda de Cinnabar. Equipe: Poliwag nv. 39, Seaking nv. 39."
+      },
+      {
+       "id": "r20_stardust",
+       "category": "item",
+       "name": "Stardust",
+       "pos": [
+        47,
+        14.4
+       ],
+       "world": [
+        135,
+        228.4
+       ],
+       "detail": "Item escondido no chão."
+      }
+     ]
+    },
+    {
+     "id": "centro",
+     "label": "Centro (Ilhas Seafoam)",
+     "pt": "Trecho centro da Rota 20",
+     "origin": [
+      168,
+      214
+     ],
+     "width": 80,
+     "height": 40,
+     "art": {
+      "paths": [],
+      "water": [
+       [
+        78,
+        0,
+        2,
+        40
+       ],
+       [
+        0,
+        29.6,
+        48,
+        10.4
+       ],
+       [
+        0,
+        0,
+        30,
+        10.4
+       ],
+       [
+        0,
+        23.2,
+        48,
+        6.4
+       ],
+       [
+        54,
+        29.2,
+        24,
+        10.8
+       ],
+       [
+        12,
+        10.4,
+        18,
+        12.8
+       ],
+       [
+        0,
+        10.4,
+        12,
+        4.8
+       ],
+       [
+        72,
+        24,
+        6,
+        5.2
+       ],
+       [
+        30,
+        22.8,
+        18,
+        0.4
+       ]
+      ],
+      "grass": [],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "sand": [
+       [
+        0,
+        15.2,
+        12,
+        8
+       ],
+       [
+        30,
+        18,
+        18,
+        4.8
+       ],
+       [
+        54,
+        24,
+        18,
+        5.2
+       ]
+      ],
+      "buildings": [],
+      "walls": [
+       [
+        0,
+        8.2,
+        0.2,
+        1.8
+       ],
+       [
+        0,
+        7.6,
+        1.6,
+        1.8
+       ],
+       [
+        1.1,
+        7.1,
+        1.8,
+        1.8
+       ],
+       [
+        1.1,
+        7.1,
+        1.8,
+        1.8
+       ],
+       [
+        2.2,
+        7.6,
+        1.8,
+        1.8
+       ],
+       [
+        3.4,
+        8,
+        1.8,
+        1.8
+       ],
+       [
+        4.5,
+        8.5,
+        1.8,
+        1.8
+       ],
+       [
+        5.7,
+        8.9,
+        1.8,
+        1.8
+       ],
+       [
+        6.8,
+        9.4,
+        1.8,
+        1.8
+       ],
+       [
+        8,
+        9.8,
+        1.8,
+        1.8
+       ],
+       [
+        9.1,
+        10.3,
+        1.8,
+        1.8
+       ],
+       [
+        9.1,
+        10.3,
+        1.8,
+        1.8
+       ],
+       [
+        10.1,
+        9.5,
+        1.8,
+        1.8
+       ],
+       [
+        11.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        12.1,
+        7.9,
+        1.8,
+        1.8
+       ],
+       [
+        13.1,
+        7.1,
+        1.8,
+        1.8
+       ],
+       [
+        13.1,
+        7.1,
+        1.8,
+        1.8
+       ],
+       [
+        13.9,
+        8.1,
+        1.8,
+        1.8
+       ],
+       [
+        14.7,
+        9,
+        1.8,
+        1.8
+       ],
+       [
+        15.5,
+        10,
+        1.8,
+        1.8
+       ],
+       [
+        16.3,
+        10.9,
+        1.8,
+        1.8
+       ],
+       [
+        17.1,
+        11.9,
+        1.8,
+        1.8
+       ],
+       [
+        17.1,
+        11.9,
+        1.8,
+        1.8
+       ],
+       [
+        18.1,
+        11.1,
+        1.8,
+        1.8
+       ],
+       [
+        19.1,
+        10.3,
+        1.8,
+        1.8
+       ],
+       [
+        20.1,
+        9.5,
+        1.8,
+        1.8
+       ],
+       [
+        21.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        21.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        21.9,
+        9.7,
+        1.8,
+        1.8
+       ],
+       [
+        22.7,
+        10.6,
+        1.8,
+        1.8
+       ],
+       [
+        23.5,
+        11.6,
+        1.8,
+        1.8
+       ],
+       [
+        24.3,
+        12.5,
+        1.8,
+        1.8
+       ],
+       [
+        25.1,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        25.1,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        26.4,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        27.8,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        29.1,
+        13.5,
+        1.8,
+        1.8
+       ],
+       [
+        73.1,
+        7.1,
+        1.8,
+        1.8
+       ],
+       [
+        74.2,
+        7.3,
+        1.8,
+        1.8
+       ],
+       [
+        75.4,
+        7.6,
+        1.8,
+        1.8
+       ],
+       [
+        76.5,
+        7.8,
+        1.8,
+        1.8
+       ],
+       [
+        77.7,
+        8,
+        1.8,
+        1.8
+       ],
+       [
+        78.8,
+        8.2,
+        1.2,
+        1.8
+       ],
+       [
+        80,
+        8.5,
+        0,
+        1.8
+       ],
+       [
+        0,
+        32.7,
+        0.1,
+        1.8
+       ],
+       [
+        0,
+        32.7,
+        1.3,
+        1.8
+       ],
+       [
+        0.7,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        1.9,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        3.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        4.3,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        5.5,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        6.7,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        7.9,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        9.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        9.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        10.1,
+        31.9,
+        1.8,
+        1.8
+       ],
+       [
+        11.1,
+        31.1,
+        1.8,
+        1.8
+       ],
+       [
+        12.1,
+        30.3,
+        1.8,
+        1.8
+       ],
+       [
+        13.1,
+        29.5,
+        1.8,
+        1.8
+       ],
+       [
+        13.1,
+        29.5,
+        1.8,
+        1.8
+       ],
+       [
+        14.1,
+        30.3,
+        1.8,
+        1.8
+       ],
+       [
+        15.1,
+        31.1,
+        1.8,
+        1.8
+       ],
+       [
+        16.1,
+        31.9,
+        1.8,
+        1.8
+       ],
+       [
+        17.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        17.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        18.4,
+        33.2,
+        1.8,
+        1.8
+       ],
+       [
+        19.8,
+        33.8,
+        1.8,
+        1.8
+       ],
+       [
+        21.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        21.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        22.4,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        23.8,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        25.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        25.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        25.8,
+        33.2,
+        1.8,
+        1.8
+       ],
+       [
+        26.4,
+        32.2,
+        1.8,
+        1.8
+       ],
+       [
+        27.1,
+        31.1,
+        1.8,
+        1.8
+       ],
+       [
+        27.8,
+        30,
+        1.8,
+        1.8
+       ],
+       [
+        28.4,
+        29,
+        1.8,
+        1.8
+       ],
+       [
+        29.1,
+        27.9,
+        1.8,
+        1.8
+       ],
+       [
+        29.1,
+        27.9,
+        1.8,
+        1.8
+       ],
+       [
+        30.4,
+        27.9,
+        1.8,
+        1.8
+       ],
+       [
+        31.8,
+        27.9,
+        1.8,
+        1.8
+       ],
+       [
+        33.1,
+        27.9,
+        1.8,
+        1.8
+       ],
+       [
+        33.1,
+        27.9,
+        1.8,
+        1.8
+       ],
+       [
+        34.4,
+        27.9,
+        1.8,
+        1.8
+       ],
+       [
+        35.8,
+        27.9,
+        1.8,
+        1.8
+       ],
+       [
+        37.1,
+        27.9,
+        1.8,
+        1.8
+       ],
+       [
+        37.1,
+        27.9,
+        1.8,
+        1.8
+       ],
+       [
+        37.8,
+        29,
+        1.8,
+        1.8
+       ],
+       [
+        38.4,
+        30,
+        1.8,
+        1.8
+       ],
+       [
+        39.1,
+        31.1,
+        1.8,
+        1.8
+       ],
+       [
+        39.8,
+        32.2,
+        1.8,
+        1.8
+       ],
+       [
+        40.4,
+        33.2,
+        1.8,
+        1.8
+       ],
+       [
+        41.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        41.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        42.4,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        43.8,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        45.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        45.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        46.2,
+        34.8,
+        1.8,
+        1.8
+       ],
+       [
+        47.4,
+        35.2,
+        1.8,
+        1.8
+       ],
+       [
+        48.5,
+        35.7,
+        1.8,
+        1.8
+       ],
+       [
+        49.7,
+        36.1,
+        1.8,
+        1.8
+       ],
+       [
+        50.8,
+        36.6,
+        1.8,
+        1.8
+       ],
+       [
+        52,
+        37,
+        1.8,
+        1.8
+       ],
+       [
+        53.1,
+        37.5,
+        1.8,
+        1.8
+       ],
+       [
+        53.1,
+        37.5,
+        1.8,
+        1.8
+       ],
+       [
+        54.3,
+        37.5,
+        1.8,
+        1.8
+       ],
+       [
+        55.5,
+        37.5,
+        1.8,
+        1.8
+       ],
+       [
+        56.7,
+        37.6,
+        1.8,
+        1.8
+       ],
+       [
+        57.9,
+        37.6,
+        1.8,
+        1.8
+       ],
+       [
+        59.1,
+        37.6,
+        1.8,
+        1.8
+       ],
+       [
+        60.3,
+        37.6,
+        1.8,
+        1.8
+       ],
+       [
+        61.5,
+        37.6,
+        1.8,
+        1.8
+       ],
+       [
+        62.7,
+        37.7,
+        1.8,
+        1.8
+       ],
+       [
+        63.9,
+        37.7,
+        1.8,
+        1.8
+       ],
+       [
+        65.1,
+        37.7,
+        1.8,
+        1.8
+       ],
+       [
+        65.1,
+        37.7,
+        1.8,
+        1.8
+       ],
+       [
+        66.2,
+        37.7,
+        1.8,
+        1.8
+       ],
+       [
+        67.3,
+        37.6,
+        1.8,
+        1.8
+       ],
+       [
+        68.4,
+        37.6,
+        1.8,
+        1.8
+       ],
+       [
+        69.5,
+        37.5,
+        1.8,
+        1.8
+       ],
+       [
+        70.7,
+        37.5,
+        1.8,
+        1.8
+       ],
+       [
+        71.8,
+        37.4,
+        1.8,
+        1.8
+       ],
+       [
+        72.9,
+        37.4,
+        1.8,
+        1.8
+       ],
+       [
+        74,
+        37.3,
+        1.8,
+        1.8
+       ],
+       [
+        75.1,
+        37.3,
+        1.8,
+        1.8
+       ],
+       [
+        75.1,
+        37.3,
+        1.8,
+        1.8
+       ],
+       [
+        76,
+        36.7,
+        1.8,
+        1.8
+       ],
+       [
+        77,
+        36.1,
+        1.8,
+        1.8
+       ],
+       [
+        77.9,
+        35.4,
+        1.8,
+        1.8
+       ],
+       [
+        78.8,
+        34.8,
+        1.2,
+        1.8
+       ],
+       [
+        79.8,
+        34.2,
+        0.2,
+        1.8
+       ],
+       [
+        26,
+        26.2,
+        2,
+        2
+       ],
+       [
+        28,
+        26.2,
+        2,
+        2
+       ],
+       [
+        30,
+        0,
+        48,
+        17.6
+       ],
+       [
+        48,
+        18,
+        30,
+        5.6
+       ],
+       [
+        48,
+        23.6,
+        6,
+        16.4
+       ]
+      ],
+      "trees": [],
+      "flowers": [],
+      "fences": [],
+      "props": [
+       {
+        "kind": "berry",
+        "pos": [
+         3,
+         15.9
+        ]
+       },
+       {
+        "kind": "rock",
+        "pos": [
+         39,
+         17
+        ]
+       },
+       {
+        "kind": "rock",
+        "pos": [
+         63,
+         23
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        18,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        18,
+        22,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        2,
+        16.7,
+        8,
+        5
+       ],
+       "table": "route_20_grove"
+      }
+     ],
+     "pins": [
+      {
+       "id": "roger-islet",
+       "category": "sublocal",
+       "name": "Roger islet",
+       "pt": "Ilhota do Roger",
+       "pos": [
+        6,
+        19.2
+       ],
+       "world": [
+        174,
+        233.2
+       ],
+       "label": true,
+       "table": "route_20_grove",
+       "detail": "Ilhota de areia do trecho centro (centro da zona de spawn), onde o Bird Keeper Roger pousou com o Pokémon pássaro dele: Krabby, Seel e Slowpoke em terra."
+      },
+      {
+       "id": "seafoam_west",
+       "category": "entrance",
+       "name": "Seafoam Islands west entrance",
+       "pt": "Entrada oeste das Ilhas Seafoam",
+       "pos": [
+        39,
+        18.1
+       ],
+       "world": [
+        207,
+        232.1
+       ],
+       "detail": "Entrada oeste das Ilhas Seafoam, na ilha do trecho centro — o mapa interno das ilhas já está na wiki."
+      },
+      {
+       "id": "seafoam_east",
+       "category": "entrance",
+       "name": "Seafoam Islands east entrance",
+       "pt": "Entrada leste das Ilhas Seafoam",
+       "pos": [
+        63,
+        24.1
+       ],
+       "world": [
+        231,
+        238.1
+       ],
+       "detail": "Entrada leste das Ilhas Seafoam, na ilha do trecho centro — o mapa interno das ilhas já está na wiki."
+      },
+      {
+       "id": "route20_tiffany",
+       "category": "trainer",
+       "name": "Swimmer Tiffany",
+       "pos": [
+        29,
+        22.4
+       ],
+       "world": [
+        197,
+        236.4
+       ],
+       "detail": "Nadando a oeste das Ilhas Seafoam. Equipe: Seaking nv. 42."
+      },
+      {
+       "id": "route20_irene",
+       "category": "trainer",
+       "name": "Picnicker Irene",
+       "pos": [
+        66.6,
+        26
+       ],
+       "world": [
+        234.6,
+        240
+       ],
+       "detail": "Na ilha das Ilhas Seafoam, perto da entrada leste. Equipe: Tentacool nv. 38, Horsea nv. 38, Seel nv. 38."
+      },
+      {
+       "id": "route20_roger",
+       "category": "trainer",
+       "name": "Bird Keeper Roger",
+       "pos": [
+        6,
+        19
+       ],
+       "world": [
+        174,
+        233
+       ],
+       "detail": "Na ilhota do centro, aonde veio no Pokémon pássaro. Equipe: Fearow nv. 38, Fearow nv. 38, Pidgeotto nv. 38."
+      },
+      {
+       "id": "sign-SeafoamSignW",
+       "category": "sign",
+       "name": "Placa: SEAFOAM ISLANDS",
+       "pos": [
+        44.6,
+        19.4
+       ],
+       "world": [
+        212.6,
+        233.4
+       ],
+       "detail": "Texto da placa: “SEAFOAM ISLANDS”."
+      },
+      {
+       "id": "sign-SeafoamSignE",
+       "category": "sign",
+       "name": "Placa: SEAFOAM ISLANDS",
+       "pos": [
+        58.2,
+        25.4
+       ],
+       "world": [
+        226.2,
+        239.4
+       ],
+       "detail": "Texto da placa: “SEAFOAM ISLANDS”."
+      },
+      {
+       "id": "r20_pearl",
+       "category": "item",
+       "name": "Pearl",
+       "pos": [
+        9.6,
+        22
+       ],
+       "world": [
+        177.6,
+        236
+       ],
+       "detail": "Item escondido no chão."
+      }
+     ]
+    },
+    {
+     "id": "leste",
+     "label": "Leste (mar aberto)",
+     "pt": "Trecho leste da Rota 20",
+     "origin": [
+      248,
+      214
+     ],
+     "width": 80,
+     "height": 40,
+     "art": {
+      "paths": [],
+      "water": [
+       [
+        0,
+        0,
+        80,
+        40
+       ]
+      ],
+      "grass": [],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "sand": [],
+      "buildings": [],
+      "walls": [
+       [
+        0,
+        8.2,
+        0.6,
+        1.8
+       ],
+       [
+        0,
+        8.5,
+        1.8,
+        1.8
+       ],
+       [
+        1.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        1.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        2.2,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        3.4,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        4.5,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        5.7,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        6.8,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        8,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        9.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        9.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        10.4,
+        9.2,
+        1.8,
+        1.8
+       ],
+       [
+        11.8,
+        9.8,
+        1.8,
+        1.8
+       ],
+       [
+        13.1,
+        10.3,
+        1.8,
+        1.8
+       ],
+       [
+        13.1,
+        10.3,
+        1.8,
+        1.8
+       ],
+       [
+        14.4,
+        10.3,
+        1.8,
+        1.8
+       ],
+       [
+        15.8,
+        10.3,
+        1.8,
+        1.8
+       ],
+       [
+        17.1,
+        10.3,
+        1.8,
+        1.8
+       ],
+       [
+        17.1,
+        10.3,
+        1.8,
+        1.8
+       ],
+       [
+        18.2,
+        10.2,
+        1.8,
+        1.8
+       ],
+       [
+        19.3,
+        10,
+        1.8,
+        1.8
+       ],
+       [
+        20.4,
+        9.9,
+        1.8,
+        1.8
+       ],
+       [
+        21.5,
+        9.7,
+        1.8,
+        1.8
+       ],
+       [
+        22.6,
+        9.6,
+        1.8,
+        1.8
+       ],
+       [
+        23.6,
+        9.4,
+        1.8,
+        1.8
+       ],
+       [
+        24.7,
+        9.3,
+        1.8,
+        1.8
+       ],
+       [
+        25.8,
+        9.1,
+        1.8,
+        1.8
+       ],
+       [
+        26.9,
+        9,
+        1.8,
+        1.8
+       ],
+       [
+        28,
+        8.8,
+        1.8,
+        1.8
+       ],
+       [
+        29.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        29.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        30.1,
+        9.5,
+        1.8,
+        1.8
+       ],
+       [
+        31.1,
+        10.3,
+        1.8,
+        1.8
+       ],
+       [
+        32.1,
+        11.1,
+        1.8,
+        1.8
+       ],
+       [
+        33.1,
+        11.9,
+        1.8,
+        1.8
+       ],
+       [
+        33.1,
+        11.9,
+        1.8,
+        1.8
+       ],
+       [
+        34.1,
+        11.1,
+        1.8,
+        1.8
+       ],
+       [
+        35.1,
+        10.3,
+        1.8,
+        1.8
+       ],
+       [
+        36.1,
+        9.5,
+        1.8,
+        1.8
+       ],
+       [
+        37.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        37.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        38.3,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        39.5,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        40.7,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        41.9,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        43.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        44.3,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        45.5,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        46.7,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        47.9,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        49.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        49.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        50.4,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        51.8,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        53.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        53.1,
+        8.7,
+        1.8,
+        1.8
+       ],
+       [
+        54.4,
+        9.2,
+        1.8,
+        1.8
+       ],
+       [
+        55.8,
+        9.8,
+        1.8,
+        1.8
+       ],
+       [
+        57.1,
+        10.3,
+        1.8,
+        1.8
+       ],
+       [
+        57.1,
+        10.3,
+        1.8,
+        1.8
+       ],
+       [
+        58.4,
+        10.3,
+        1.8,
+        1.8
+       ],
+       [
+        59.8,
+        10.3,
+        1.8,
+        1.8
+       ],
+       [
+        61.1,
+        10.3,
+        1.8,
+        1.8
+       ],
+       [
+        61.1,
+        10.3,
+        1.8,
+        1.8
+       ],
+       [
+        62.2,
+        10.5,
+        1.8,
+        1.8
+       ],
+       [
+        63.4,
+        10.8,
+        1.8,
+        1.8
+       ],
+       [
+        64.5,
+        11,
+        1.8,
+        1.8
+       ],
+       [
+        65.7,
+        11.2,
+        1.8,
+        1.8
+       ],
+       [
+        66.8,
+        11.4,
+        1.8,
+        1.8
+       ],
+       [
+        68,
+        11.7,
+        1.8,
+        1.8
+       ],
+       [
+        69.1,
+        11.9,
+        1.8,
+        1.8
+       ],
+       [
+        69.1,
+        11.9,
+        1.8,
+        1.8
+       ],
+       [
+        70.4,
+        11.9,
+        1.8,
+        1.8
+       ],
+       [
+        71.8,
+        11.9,
+        1.8,
+        1.8
+       ],
+       [
+        73.1,
+        11.9,
+        1.8,
+        1.8
+       ],
+       [
+        73.1,
+        11.9,
+        1.8,
+        1.8
+       ],
+       [
+        73.9,
+        10.9,
+        1.8,
+        1.8
+       ],
+       [
+        74.7,
+        10,
+        1.8,
+        1.8
+       ],
+       [
+        75.5,
+        9,
+        1.8,
+        1.8
+       ],
+       [
+        76.3,
+        8.1,
+        1.8,
+        1.8
+       ],
+       [
+        77.1,
+        7.1,
+        1.8,
+        1.8
+       ],
+       [
+        77.1,
+        7.1,
+        1.8,
+        1.8
+       ],
+       [
+        79.1,
+        7.1,
+        0.9,
+        1.8
+       ],
+       [
+        0,
+        34.8,
+        0.6,
+        1.8
+       ],
+       [
+        0,
+        34.2,
+        1.6,
+        1.8
+       ],
+       [
+        0.7,
+        33.5,
+        1.8,
+        1.8
+       ],
+       [
+        1.6,
+        32.9,
+        1.8,
+        1.8
+       ],
+       [
+        2.6,
+        32.3,
+        1.8,
+        1.8
+       ],
+       [
+        3.5,
+        31.7,
+        1.8,
+        1.8
+       ],
+       [
+        4.4,
+        31,
+        1.8,
+        1.8
+       ],
+       [
+        5.4,
+        30.4,
+        1.8,
+        1.8
+       ],
+       [
+        6.3,
+        29.8,
+        1.8,
+        1.8
+       ],
+       [
+        7.2,
+        29.2,
+        1.8,
+        1.8
+       ],
+       [
+        8.2,
+        28.5,
+        1.8,
+        1.8
+       ],
+       [
+        9.1,
+        27.9,
+        1.8,
+        1.8
+       ],
+       [
+        9.1,
+        27.9,
+        1.8,
+        1.8
+       ],
+       [
+        10.2,
+        28.1,
+        1.8,
+        1.8
+       ],
+       [
+        11.4,
+        28.4,
+        1.8,
+        1.8
+       ],
+       [
+        12.5,
+        28.6,
+        1.8,
+        1.8
+       ],
+       [
+        13.7,
+        28.8,
+        1.8,
+        1.8
+       ],
+       [
+        14.8,
+        29,
+        1.8,
+        1.8
+       ],
+       [
+        16,
+        29.3,
+        1.8,
+        1.8
+       ],
+       [
+        17.1,
+        29.5,
+        1.8,
+        1.8
+       ],
+       [
+        17.1,
+        29.5,
+        1.8,
+        1.8
+       ],
+       [
+        17.9,
+        30.5,
+        1.8,
+        1.8
+       ],
+       [
+        18.7,
+        31.4,
+        1.8,
+        1.8
+       ],
+       [
+        19.5,
+        32.4,
+        1.8,
+        1.8
+       ],
+       [
+        20.3,
+        33.3,
+        1.8,
+        1.8
+       ],
+       [
+        21.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        21.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        22.2,
+        34,
+        1.8,
+        1.8
+       ],
+       [
+        23.2,
+        33.7,
+        1.8,
+        1.8
+       ],
+       [
+        24.3,
+        33.3,
+        1.8,
+        1.8
+       ],
+       [
+        25.4,
+        33,
+        1.8,
+        1.8
+       ],
+       [
+        26.4,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        27.5,
+        32.4,
+        1.8,
+        1.8
+       ],
+       [
+        28.6,
+        32.1,
+        1.8,
+        1.8
+       ],
+       [
+        29.6,
+        31.7,
+        1.8,
+        1.8
+       ],
+       [
+        30.7,
+        31.4,
+        1.8,
+        1.8
+       ],
+       [
+        31.8,
+        31.1,
+        1.8,
+        1.8
+       ],
+       [
+        32.8,
+        30.8,
+        1.8,
+        1.8
+       ],
+       [
+        33.9,
+        30.5,
+        1.8,
+        1.8
+       ],
+       [
+        35,
+        30.1,
+        1.8,
+        1.8
+       ],
+       [
+        36,
+        29.8,
+        1.8,
+        1.8
+       ],
+       [
+        37.1,
+        29.5,
+        1.8,
+        1.8
+       ],
+       [
+        37.1,
+        29.5,
+        1.8,
+        1.8
+       ],
+       [
+        38.1,
+        30.3,
+        1.8,
+        1.8
+       ],
+       [
+        39.1,
+        31.1,
+        1.8,
+        1.8
+       ],
+       [
+        40.1,
+        31.9,
+        1.8,
+        1.8
+       ],
+       [
+        41.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        41.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        42.2,
+        32.5,
+        1.8,
+        1.8
+       ],
+       [
+        43.4,
+        32.2,
+        1.8,
+        1.8
+       ],
+       [
+        44.5,
+        32,
+        1.8,
+        1.8
+       ],
+       [
+        45.7,
+        31.8,
+        1.8,
+        1.8
+       ],
+       [
+        46.8,
+        31.6,
+        1.8,
+        1.8
+       ],
+       [
+        48,
+        31.3,
+        1.8,
+        1.8
+       ],
+       [
+        49.1,
+        31.1,
+        1.8,
+        1.8
+       ],
+       [
+        49.1,
+        31.1,
+        1.8,
+        1.8
+       ],
+       [
+        50.4,
+        31.6,
+        1.8,
+        1.8
+       ],
+       [
+        51.8,
+        32.2,
+        1.8,
+        1.8
+       ],
+       [
+        53.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        53.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        54.4,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        55.8,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        57.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        57.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        58.1,
+        31.9,
+        1.8,
+        1.8
+       ],
+       [
+        59.1,
+        31.1,
+        1.8,
+        1.8
+       ],
+       [
+        60.1,
+        30.3,
+        1.8,
+        1.8
+       ],
+       [
+        61.1,
+        29.5,
+        1.8,
+        1.8
+       ],
+       [
+        61.1,
+        29.5,
+        1.8,
+        1.8
+       ],
+       [
+        62.4,
+        29.5,
+        1.8,
+        1.8
+       ],
+       [
+        63.8,
+        29.5,
+        1.8,
+        1.8
+       ],
+       [
+        65.1,
+        29.5,
+        1.8,
+        1.8
+       ],
+       [
+        65.1,
+        29.5,
+        1.8,
+        1.8
+       ],
+       [
+        66.1,
+        30.3,
+        1.8,
+        1.8
+       ],
+       [
+        67.1,
+        31.1,
+        1.8,
+        1.8
+       ],
+       [
+        68.1,
+        31.9,
+        1.8,
+        1.8
+       ],
+       [
+        69.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        69.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        70.4,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        71.8,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        73.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        73.1,
+        32.7,
+        1.8,
+        1.8
+       ],
+       [
+        74.4,
+        33.2,
+        1.8,
+        1.8
+       ],
+       [
+        75.8,
+        33.8,
+        1.8,
+        1.8
+       ],
+       [
+        77.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        77.1,
+        34.3,
+        1.8,
+        1.8
+       ],
+       [
+        79.1,
+        34.3,
+        0.9,
+        1.8
+       ],
+       [
+        4,
+        23,
+        2,
+        2
+       ],
+       [
+        6,
+        23,
+        2,
+        2
+       ],
+       [
+        0,
+        24.6,
+        2,
+        2
+       ],
+       [
+        12,
+        24.6,
+        2,
+        2
+       ],
+       [
+        14,
+        24.6,
+        2,
+        2
+       ]
+      ],
+      "trees": [],
+      "flowers": [],
+      "fences": [],
+      "props": []
+     },
+     "habitat": [
+      {
+       "rect": [
+        4,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        10,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        16,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        16,
+        22,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        22,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        22,
+        22,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        28,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        28,
+        22,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        34,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        34,
+        22,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        40,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        40,
+        22,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        46,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        46,
+        22,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        52,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        52,
+        22,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        58,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        58,
+        22,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        64,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        64,
+        22,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        70,
+        16,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        70,
+        22,
+        6,
+        6
+       ],
+       "table": "route_20_water",
+       "mode": "swim"
+      }
+     ],
+     "pins": [
+      {
+       "id": "east-sea",
+       "category": "sublocal",
+       "name": "East sea",
+       "pt": "Mar do leste (nadando)",
+       "pos": [
+        37,
+        22
+       ],
+       "world": [
+        285,
+        236
+       ],
+       "label": true,
+       "table": "route_20_water",
+       "detail": "Mar aberto do trecho leste (centro das zonas de natação): Seel, Shellder e Tentacool nadando, o Mantine de peso 4, o Lapras de peso 1 e o Wartortle de peso 0,3."
+      },
+      {
+       "id": "route20_barry",
+       "category": "trainer",
+       "name": "Swimmer Barry",
+       "pos": [
+        63,
+        19.2
+       ],
+       "world": [
+        311,
+        233.2
+       ],
+       "detail": "Nadando no mar raso do leste. Equipe: Shellder nv. 39, Cloyster nv. 39."
+      },
+      {
+       "id": "route20_darrin",
+       "category": "trainer",
+       "name": "Swimmer Darrin",
+       "pos": [
+        53,
+        22.4
+       ],
+       "world": [
+        301,
+        236.4
+       ],
+       "detail": "Nadando no leste, a oeste do Barry. Equipe: Horsea nv. 36, Horsea nv. 36, Horsea nv. 36, Seadra nv. 36."
+      },
+      {
+       "id": "route20_shirley",
+       "category": "trainer",
+       "name": "Swimmer Shirley",
+       "pos": [
+        27,
+        20.8
+       ],
+       "world": [
+        275,
+        234.8
+       ],
+       "detail": "Nadando no leste, de férias perto das Ilhas Seafoam. Equipe: Seadra nv. 38, Horsea nv. 38, Seadra nv. 38."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "route_20_grove": {
+     "area": "Route 20 islands",
+     "areaPt": "Ilhotas (em terra)",
+     "floor": "oeste",
+     "note": "Encontros em terra na ilhota grande e na ilhota do Roger.",
+     "entries": [
+      {
+       "species": "Krabby",
+       "min": 24,
+       "max": 30,
+       "weight": 26.67,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Seel",
+       "min": 24,
+       "max": 30,
+       "weight": 26.67,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Slowpoke",
+       "min": 24,
+       "max": 30,
+       "weight": 26.67,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Kingler",
+       "min": 30,
+       "max": 34,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Dewgong",
+       "min": 34,
+       "max": 37,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Krabby",
+       "min": 24,
+       "max": 30,
+       "weight": 33.33,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Slowpoke",
+       "min": 24,
+       "max": 30,
+       "weight": 33.33,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Seel",
+       "min": 24,
+       "max": 30,
+       "weight": 33.33,
+       "time": "night",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "route_20_water": {
+     "area": "Route 20 sea",
+     "areaPt": "Mar da Rota 20 (nadando)",
+     "floor": "leste",
+     "entries": [
+      {
+       "species": "Seel",
+       "min": 26,
+       "max": 32,
+       "weight": 16.9,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Shellder",
+       "min": 24,
+       "max": 30,
+       "weight": 16.9,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Tentacool",
+       "min": 26,
+       "max": 30,
+       "weight": 16.9,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Horsea",
+       "min": 24,
+       "max": 29,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Dewgong",
+       "min": 34,
+       "max": 36,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Tentacruel",
+       "min": 32,
+       "max": 36,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Seadra",
+       "min": 32,
+       "max": 36,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Cloyster",
+       "min": 32,
+       "max": 36,
+       "weight": 4,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Mantine",
+       "min": 30,
+       "max": 34,
+       "weight": 4,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Lapras",
+       "min": 32,
+       "max": 36,
+       "weight": 1,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Wartortle",
+       "min": 30,
+       "max": 33,
+       "weight": 0.3,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
