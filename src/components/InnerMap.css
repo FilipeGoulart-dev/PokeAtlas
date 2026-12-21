@@ -433,6 +433,10 @@
   fill: #e3cf9e;
   opacity: 0.9;
 }
+.im-sand {
+  fill: #ecd9a8;
+  opacity: 0.95;
+}
 .im-bridge {
   fill: #9a6b42;
   stroke: #6e4a2a;

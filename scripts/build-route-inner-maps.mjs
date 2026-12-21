@@ -1,20 +1,26 @@
 // Gera src/data/route-inner-maps.json (mapas internos do lote 5: Rotas
 // 1, 2, 3 e 4; lote 6: Rotas 5, 6, 7 e 8; lote 7: Rotas 9, 10, 11 e 12;
-// lote 8: Rotas 13, 14, 15 e 16 — um mapa inteiro por trecho) a partir
-// dos arquivos do Pokémon Ultimate Evolved 1.0.11, somente leitura.
-// As zonas das Rotas 1 a 12 já publicadas são preservadas como estão
-// (geometria e pinos regenerados conferem idênticos; as tabelas
-// publicadas são as efetivas curadas dos lotes anteriores, que os
-// arquivos brutos de data/encounters não reproduzem sozinhos).
+// lote 8: Rotas 13, 14, 15 e 16; lote 9: Rotas 17, 18, 19 e 20 — um
+// mapa inteiro por trecho) a partir dos arquivos do Pokémon Ultimate
+// Evolved 1.0.11, somente leitura.
+// As zonas já publicadas (Rotas 1 a 16) são preservadas como estão, sem
+// reler os arquivos delas: as tabelas publicadas são as efetivas curadas
+// dos lotes anteriores, que os arquivos brutos de data/encounters não
+// reproduzem sozinhos. Para regenerar tudo dos arquivos (ex.: versão
+// nova do jogo), rode com PUE_REGEN_ALL=1 e confira o diff das zonas
+// antigas antes de aceitar.
 //
 // Uso: PUE_DATA_DIR=/caminho/para/JogoExtraido/data node scripts/build-route-inner-maps.mjs
 //
 // Fontes (nada de posição inventada):
-// - data/maps/route_1.json … route_16.json  retângulos 128×85,5 (Rota 1),
+// - data/maps/route_1.json … route_20.json  retângulos 128×85,5 (Rota 1),
 //   146×188 (Rota 2), 216×74 (Rota 3), 168×76 (Rota 4), 156×80 (Rota 5),
 //   48×80 (Rota 6), 48×40 (Rota 7), 144×40 (Rota 8), 144×40 (Rota 9),
 //   96×160 (Rota 10), 184×40 (Rota 11), 48×270 (Rota 12), 144×48
-//   (Rota 13), 48×120 (Rota 14), 128×40 (Rota 15) e 96×40 (Rota 16):
+//   (Rota 13), 48×120 (Rota 14), 128×40 (Rota 15), 96×40 (Rota 16),
+//   48×320 (Rota 17, Estrada da Bicicleta em faixa vertical longa),
+//   120×40 (Rota 18), 90×120 (Rota 19, canal do mar recortado entre as
+//   pedras nos trechos) e 240×40 (Rota 20, mar com ilhotas de areia):
 //   clareiras
 //   secretas nomeadas, construções, portas, placas com o texto real,
 //   itens (incl. escondidos), treinadores, NPCs, chegadas, estáticos,
@@ -105,6 +111,14 @@ function artOf(map, origin, width, height) {
     ),
     bridges: clipAll(
       (map.bridges ?? []).map((b) => b.rect),
+      origin,
+      width,
+      height,
+    ),
+    // Areia real do arquivo (praia da Rota 19, ilhotas da Rota 20,
+    // calçada da Estrada da Bicicleta na Rota 17).
+    sand: clipAll(
+      (map.floor ?? []).filter((f) => f.tex === 'sand').map((f) => f.rect),
       origin,
       width,
       height,
@@ -208,6 +222,9 @@ const ITEM_NAMES = {
   zinc: 'Zinc',
   pinap_berry: 'Pinap Berry',
   tm18: 'TM18 Rain Dance',
+  full_restore: 'Full Restore',
+  max_revive: 'Max Revive',
+  max_elixir: 'Max Elixir',
 };
 const itemPin = (item, origin) => ({
   id: item.uid,
@@ -400,8 +417,20 @@ function zone(mapFile, config) {
   };
 }
 
+// Zona já publicada no dataset: preserva como está (ver cabeçalho).
+let publishedZones = {};
+try {
+  publishedZones = JSON.parse(
+    readFileSync(new URL('../src/data/route-inner-maps.json', import.meta.url), 'utf8'),
+  ).zones;
+} catch {
+  // Sem dataset publicado: gera todas as zonas dos arquivos.
+}
+const preservedZone = (id) =>
+  process.env.PUE_REGEN_ALL ? undefined : publishedZones[id];
+
 // ---------- Rota 1 ----------
-const route1 = zone('route_1', {
+const route1 = preservedZone('route-1') ?? zone('route_1', {
   id: 'route-1',
   name: 'Route 1',
   pt: 'Rota 1',
@@ -593,7 +622,7 @@ const route1 = zone('route_1', {
 });
 
 // ---------- Rota 2 ----------
-const route2 = zone('route_2', {
+const route2 = preservedZone('route-2') ?? zone('route_2', {
   id: 'route-2',
   name: 'Route 2',
   pt: 'Rota 2',
@@ -859,7 +888,7 @@ const route2 = zone('route_2', {
 });
 
 // ---------- Rota 3 ----------
-const route3 = zone('route_3', {
+const route3 = preservedZone('route-3') ?? zone('route_3', {
   id: 'route-3',
   name: 'Route 3',
   pt: 'Rota 3',
@@ -1084,7 +1113,7 @@ const route3 = zone('route_3', {
 });
 
 // ---------- Rota 4 ----------
-const route4 = zone('route_4', {
+const route4 = preservedZone('route-4') ?? zone('route_4', {
   id: 'route-4',
   name: 'Route 4',
   pt: 'Rota 4',
@@ -1285,7 +1314,7 @@ const route4 = zone('route_4', {
 });
 
 // ---------- Rota 5 ----------
-const route5 = zone('route_5', {
+const route5 = preservedZone('route-5') ?? zone('route_5', {
   id: 'route-5',
   name: 'Route 5',
   pt: 'Rota 5',
@@ -1600,7 +1629,7 @@ const route5 = zone('route_5', {
 });
 
 // ---------- Rota 6 ----------
-const route6 = zone('route_6', {
+const route6 = preservedZone('route-6') ?? zone('route_6', {
   id: 'route-6',
   name: 'Route 6',
   pt: 'Rota 6',
@@ -1750,7 +1779,7 @@ const route6 = zone('route_6', {
 });
 
 // ---------- Rota 7 ----------
-const route7 = zone('route_7', {
+const route7 = preservedZone('route-7') ?? zone('route_7', {
   id: 'route-7',
   name: 'Route 7',
   pt: 'Rota 7',
@@ -1840,7 +1869,7 @@ const route7 = zone('route_7', {
 });
 
 // ---------- Rota 8 ----------
-const route8 = zone('route_8', {
+const route8 = preservedZone('route-8') ?? zone('route_8', {
   id: 'route-8',
   name: 'Route 8',
   pt: 'Rota 8',
@@ -2025,7 +2054,7 @@ const route8 = zone('route_8', {
 });
 
 // ---------- Rota 9 ----------
-const route9 = zone('route_9', {
+const route9 = preservedZone('route-9') ?? zone('route_9', {
   id: 'route-9',
   name: 'Route 9',
   pt: 'Rota 9',
@@ -2170,7 +2199,7 @@ const route9 = zone('route_9', {
 });
 
 // ---------- Rota 10 ----------
-const route10 = zone('route_10', {
+const route10 = preservedZone('route-10') ?? zone('route_10', {
   id: 'route-10',
   name: 'Route 10',
   pt: 'Rota 10',
@@ -2361,7 +2390,7 @@ const route10 = zone('route_10', {
 });
 
 // ---------- Rota 11 ----------
-const route11 = zone('route_11', {
+const route11 = preservedZone('route-11') ?? zone('route_11', {
   id: 'route-11',
   name: 'Route 11',
   pt: 'Rota 11',
@@ -2491,7 +2520,7 @@ const route11 = zone('route_11', {
 });
 
 // ---------- Rota 12 ----------
-const route12 = zone('route_12', {
+const route12 = preservedZone('route-12') ?? zone('route_12', {
   id: 'route-12',
   name: 'Route 12',
   pt: 'Rota 12',
@@ -2653,7 +2682,7 @@ const route12 = zone('route_12', {
 });
 
 // ---------- Rota 13 ----------
-const route13 = zone('route_13', {
+const route13 = preservedZone('route-13') ?? zone('route_13', {
   id: 'route-13',
   name: 'Route 13',
   pt: 'Rota 13',
@@ -2778,7 +2807,7 @@ const route13 = zone('route_13', {
 });
 
 // ---------- Rota 14 ----------
-const route14 = zone('route_14', {
+const route14 = preservedZone('route-14') ?? zone('route_14', {
   id: 'route-14',
   name: 'Route 14',
   pt: 'Rota 14',
@@ -2938,7 +2967,7 @@ const route14 = zone('route_14', {
 });
 
 // ---------- Rota 15 ----------
-const route15 = zone('route_15', {
+const route15 = preservedZone('route-15') ?? zone('route_15', {
   id: 'route-15',
   name: 'Route 15',
   pt: 'Rota 15',
@@ -3093,7 +3122,7 @@ const route15 = zone('route_15', {
 });
 
 // ---------- Rota 16 ----------
-const route16 = zone('route_16', {
+const route16 = preservedZone('route-16') ?? zone('route_16', {
   id: 'route-16',
   name: 'Route 16',
   pt: 'Rota 16',
@@ -3267,10 +3296,563 @@ const route16 = zone('route_16', {
   },
 });
 
+// ---------- Rota 17 ----------
+const route17 = zone('route_17', {
+  id: 'route-17',
+  name: 'Route 17',
+  pt: 'Rota 17',
+  defaultPin: 'static-r17_boss',
+  defaultFloor: 'norte',
+  floors: [
+    {
+      id: 'norte',
+      label: 'Norte (clareira e campos)',
+      pt: 'Trecho norte da Rota 17',
+      rect: [168, -246, 48, 80],
+    },
+    {
+      id: 'centro-norte',
+      label: 'Centro-norte (faixas e canais)',
+      pt: 'Trecho centro-norte da Rota 17',
+      rect: [168, -166, 48, 80],
+    },
+    {
+      id: 'centro-sul',
+      label: 'Centro-sul (faixas e lagoa)',
+      pt: 'Trecho centro-sul da Rota 17',
+      rect: [168, -86, 48, 80],
+    },
+    {
+      id: 'sul',
+      label: 'Sul (descida)',
+      pt: 'Trecho sul da Rota 17',
+      rect: [168, -6, 48, 80],
+    },
+  ],
+  intro:
+    'A Rota 17 inteira, desenhada da geometria do jogo: a Estrada da Bicicleta em faixa vertical longa, da Rota 16, ao norte, à descida que termina na Rota 18, ao sul — a Clareira do Corredor do Dodrio atrás das árvores junto ao mar, os campos do norte, as faixas cercadas dos dois lados dos canais e a lagoa do centro-sul. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Entradas marcadas “nadando” são dos canais, da lagoa e das costas leste e oeste. Todos os treinadores estão marcados como evitáveis nos dados. A placa do centro-sul avisa para segurar o botão B para ficar parado na descida.',
+  pins: (map, origin) => [
+    clearingPin(
+      map,
+      origin,
+      'r17_boss',
+      'Clareira do Corredor',
+      'Clareira secreta atrás das árvores, junto ao mar no trecho norte: “um Dodrio corre para cima e para baixo atrás daquelas árvores; há uma brecha onde a grama está pisada — ele odeia ser seguido”, conta a ciclista do campo.',
+    ),
+    sublocalPin(
+      origin,
+      'north-field',
+      'North field',
+      'Campo norte',
+      [185, -235],
+      'Campo aberto na entrada norte (centro da zona de spawn): Ponyta, Doduo em manada e Voltorb de dia, o Fearow agressivo, e à noite Grimer, Koffing e os raros Weezing e Muk de peso 1.',
+      'route_17',
+    ),
+    sublocalPin(
+      origin,
+      'field',
+      'Field',
+      'Campo das faixas',
+      [188.5, -188],
+      'Campo ao sul da clareira (centro da zona de spawn): encontros visíveis de Doduo e Spearow em manada e Rattata de dia, Bellsprout e Venonat à noite.',
+      'route_17_grove',
+    ),
+    sublocalPin(
+      origin,
+      'causeway',
+      'Causeway',
+      'Faixa central de areia',
+      [191.2, -108],
+      'Faixa central de areia entre os dois canais (centro das zonas de spawn): encontros visíveis de Doduo, Spearow e Rattata de dia, Bellsprout e Venonat à noite. As placas de dicas ficam nesta faixa.',
+      'route_17_grove',
+    ),
+    sublocalPin(
+      origin,
+      'east-lane',
+      'East lane',
+      'Faixa leste',
+      [206.9, -122],
+      'Faixa cercada a leste dos canais (centro da zona de spawn): a mesma tabela dos campos — Ponyta e Doduo de dia, Grimer e Koffing à noite, e o Ditto furtivo de peso 0.',
+      'route_17',
+    ),
+    sublocalPin(
+      origin,
+      'canals',
+      'Canals and pool',
+      'Canais e lagoa (nadando)',
+      [192.9, -26],
+      'Canais e lagoa do centro-sul (centro da zona de natação): Magikarp, Krabby e Horsea nadando, e o Starmie de peso 4.',
+      'route_17_water',
+    ),
+    sublocalPin(
+      origin,
+      'slope',
+      'Slope',
+      'Descida sul',
+      [193.6, 44],
+      'Descida da Estrada da Bicicleta no trecho sul (centro da zona de spawn): encontros visíveis de Doduo, Spearow e Rattata de dia, Bellsprout e Venonat à noite. A placa no fim avisa que a descida acaba ali.',
+      'route_17_grove',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r17_boss',
+      'Dodrio (estático)',
+      'Dodrio da Clareira do Corredor',
+      'Encontro estático de nv. 34 na Clareira do Corredor, atrás das árvores junto ao mar, com arena marcada nos dados. A Great Ball escondida está na clareira.',
+    ),
+    ...map.npcs.map((npc) => {
+      const info = {
+        Cyclist: [
+          'npc-cyclist-r17',
+          'Cyclist',
+          'Ciclista no campo do trecho norte: um Dodrio corre para cima e para baixo atrás das árvores junto ao mar, há uma brecha onde a grama está pisada e ele odeia ser seguido.',
+        ],
+      }[npc.name];
+      if (!info) throw new Error(`NPC sem descrição na Rota 17: ${npc.name}`);
+      return npcPin(npc, origin, ...info);
+    }),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          route17_isaiah: [
+            'Cue Ball Isaiah',
+            'Na estrada do trecho norte — dá para passar sem batalhar.',
+          ],
+          route17_virgil: [
+            'Biker Virgil',
+            'Na faixa oeste do trecho norte — dá para passar sem batalhar.',
+          ],
+          route17_raul: [
+            'Cue Ball Raul',
+            'Na grama alta do leste do trecho norte — dá para passar sem batalhar.',
+          ],
+          route17_billy: [
+            'Biker Billy',
+            'Na estrada, ao sul do campo — dá para passar sem batalhar.',
+          ],
+          route17_nikolas: [
+            'Biker Nikolas',
+            'Na faixa leste, ao norte dos canais — dá para passar sem batalhar.',
+          ],
+          route17_jamal: [
+            'Cue Ball Jamal',
+            'Na faixa oeste do centro-norte — dá para passar sem batalhar.',
+          ],
+          route17_zeek: [
+            'Cue Ball Zeek',
+            'Na faixa leste do centro-norte — dá para passar sem batalhar.',
+          ],
+          route17_corey: [
+            'Cue Ball Corey',
+            'Na faixa leste do centro-sul — dá para passar sem batalhar.',
+          ],
+          route17_jaxon: [
+            'Biker Jaxon',
+            'Na faixa oeste, ao sul da lagoa — dá para passar sem batalhar.',
+          ],
+          route17_william: [
+            'Biker William',
+            'Na descida do trecho sul — dá para passar sem batalhar.',
+          ],
+        }[trainer.id],
+      ),
+    ),
+    ...signPins(map, origin),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r17_north',
+      'Entrada norte (Rota 16)',
+      'Chegada nomeada no extremo norte da estrada: segue para a Rota 16 e Celadon City.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r17_south',
+      'Saída sul (Rota 18)',
+      'Chegada nomeada no fim da descida: a Estrada da Bicicleta termina e a Rota 18 segue para Fuchsia City.',
+    ),
+  ],
+  tables: {
+    route_17: table('route_17', 'Rota 17 (campos e faixas)', 'norte'),
+    route_17_grove: table(
+      'route_17_grove',
+      'Faixas da estrada (visíveis)',
+      'centro-norte',
+      'Encontros visíveis no campo, na faixa central de areia, nas faixas baixas e na descida.',
+    ),
+    route_17_water: table('route_17_water', 'Canais e costa (nadando)', 'centro-sul'),
+  },
+});
+
+// ---------- Rota 18 ----------
+const route18 = zone('route_18', {
+  id: 'route-18',
+  name: 'Route 18',
+  pt: 'Rota 18',
+  defaultPin: 'static-r18_boss',
+  defaultFloor: 'oeste',
+  floors: [
+    {
+      id: 'oeste',
+      label: 'Oeste (oco e gramados)',
+      pt: 'Trecho oeste da Rota 18',
+      rect: [168, 74, 60, 40],
+    },
+    {
+      id: 'leste',
+      label: 'Leste (portão e lote)',
+      pt: 'Trecho leste da Rota 18',
+      rect: [228, 74, 60, 40],
+    },
+  ],
+  intro:
+    'A Rota 18 inteira, desenhada da geometria do jogo: o fim da Estrada da Bicicleta, da descida da Rota 17, a oeste, a Fuchsia City, a leste — o Oco Sonolento do Lickitung atrás das árvores, os gramados da costa, o portão da Estrada da Bicicleta e o lote de grama alta ao sul dele. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Entradas marcadas “nadando” são da baía, da costa sul e da lagoa do lote. Os três treinadores estão marcados como evitáveis nos dados. O interior do portão não entra neste mapa.',
+  pins: (map, origin) => [
+    clearingPin(
+      map,
+      origin,
+      'r18_boss',
+      'Oco Sonolento',
+      'Clareira secreta atrás das árvores no extremo oeste: “um Lickitung enorme dorme no oco atrás daquelas árvores; ele entra e sai onde a areia passa entre os troncos — não acorde ele”, conta o pescador da costa.',
+    ),
+    sublocalPin(
+      origin,
+      'shore-lawns',
+      'Shore lawns',
+      'Gramados da costa',
+      [198.7, 81.7],
+      'Gramado ao norte da estrada (centro da zona de spawn): encontros visíveis de Doduo e Spearow em manada e Rattata de dia, Bellsprout e Venonat à noite.',
+      'route_18_grove',
+    ),
+    sublocalPin(
+      origin,
+      'bay',
+      'Bay',
+      'Baía (nadando)',
+      [217.9, 81],
+      'Baía ao norte da estrada (centro da zona de natação): Magikarp, Krabby e Horsea nadando, e o Starmie de peso 4.',
+      'route_18_water',
+    ),
+    sublocalPin(
+      origin,
+      'lot',
+      'Lot',
+      'Lote de grama alta',
+      [246.3, 105.5],
+      'Lote de grama alta ao sul do portão (centro da zona de spawn): Doduo em manada, Lickitung e o Fearow agressivo de dia, o Pidgeot de peso 1, e à noite Drowzee, Venomoth e o Noctowl agressivo.',
+      'route_18',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'r18_cycling_gate',
+      'Cycling Road gate',
+      'Portão da Estrada da Bicicleta',
+      'Guarita do portão da Estrada da Bicicleta no trecho leste: “sem pedestres”, avisa a placa ao lado. O interior não entra neste mapa.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r18_boss',
+      'Lickitung (estático)',
+      'Lickitung do Oco Sonolento',
+      'Encontro estático de nv. 34 no Oco Sonolento, atrás das árvores no extremo oeste, com arena marcada nos dados. O Ether escondido está no oco.',
+    ),
+    ...map.npcs.map((npc) => {
+      const info = {
+        Fisherman: [
+          'npc-fisherman-r18',
+          'Fisherman',
+          'Pescador na costa do trecho oeste: um Lickitung enorme dorme no oco atrás das árvores e entra e sai onde a areia passa entre os troncos — não acorde ele.',
+        ],
+      }[npc.name];
+      if (!info) throw new Error(`NPC sem descrição na Rota 18: ${npc.name}`);
+      return npcPin(npc, origin, ...info);
+    }),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          route18_jacob: [
+            'Bird Keeper Jacob',
+            'No lote de grama alta, a leste — dá para passar sem batalhar.',
+          ],
+          route18_wilton: [
+            'Bird Keeper Wilton',
+            'Na entrada oeste do lote — dá para passar sem batalhar.',
+          ],
+          route18_ramiro: [
+            'Bird Keeper Ramiro',
+            'No sul do lote, com um Dodrio só — dá para passar sem batalhar.',
+          ],
+        }[trainer.id],
+      ),
+    ),
+    ...signPins(map, origin),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r18_north',
+      'Entrada norte (Rota 17)',
+      'Chegada nomeada no norte do trecho oeste: a descida da Estrada da Bicicleta vem da Rota 17.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r18_east',
+      'Saída leste (Fuchsia City)',
+      'Chegada nomeada no extremo leste da estrada: Fuchsia City fica a leste, como diz a placa.',
+    ),
+  ],
+  tables: {
+    route_18: table('route_18', 'Rota 18 (lote de grama alta)', 'leste'),
+    route_18_grove: table(
+      'route_18_grove',
+      'Gramados da costa (visíveis)',
+      'oeste',
+      'Encontros visíveis nos gramados, na areia e nas beiras da estrada.',
+    ),
+    route_18_water: table('route_18_water', 'Baía e costa (nadando)', 'oeste'),
+  },
+});
+
+// ---------- Rota 19 ----------
+const route19 = zone('route_19', {
+  id: 'route-19',
+  name: 'Route 19',
+  pt: 'Rota 19',
+  defaultPin: 'beach',
+  defaultFloor: 'norte',
+  floors: [
+    {
+      id: 'norte',
+      label: 'Norte (praia de Fuchsia)',
+      pt: 'Trecho norte da Rota 19',
+      rect: [352, 134, 30, 40],
+    },
+    {
+      id: 'centro',
+      label: 'Centro (canal do mar)',
+      pt: 'Trecho centro da Rota 19',
+      rect: [352, 174, 30, 40],
+    },
+    {
+      id: 'sul',
+      label: 'Sul (Lapras)',
+      pt: 'Trecho sul da Rota 19',
+      rect: [352, 214, 30, 40],
+    },
+  ],
+  intro:
+    'A Rota 19 inteira, desenhada da geometria do jogo: a rota do mar da praia de Fuchsia City, ao norte, rumo às Ilhas Seafoam e à Rota 20, ao sul, recortada no canal entre as pedras — o retângulo da rota nos arquivos é bem mais largo que o canal navegável. Toque num pino para ver o que há ali; o botão de encontro destaca as zonas de spawn da tabela do mar.',
+  note: 'Não há clareira secreta nesta rota nos arquivos do jogo; a única tabela é a do mar, nadando. “Fique entre as pedras: além delas as correntes são fortes demais, até para um Pokémon grande”, avisa o salva-vidas da praia. Ao sul, o canal segue para a Rota 20 sem chegada nomeada nos dados.',
+  pins: (map, origin) => [
+    sublocalPin(
+      origin,
+      'beach',
+      'Fuchsia beach',
+      'Praia de Fuchsia',
+      [366, 155.3],
+      'Faixa de areia ao sul de Fuchsia City (centro da areia nos dados): a banhista, a criança do castelo de areia e o salva-vidas ficam aqui, e o Max Elixir escondido está na areia.',
+    ),
+    sublocalPin(
+      origin,
+      'sea-channel',
+      'Sea channel',
+      'Canal do mar (nadando)',
+      [367, 194],
+      'Canal do mar entre as pedras (centro das zonas de natação): Staryu, Tentacool e Krabby nadando, Kingler, e à noite o Starmie e o Clamperl de peso 4.',
+      'route_19_water',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r19_boss',
+      'Lapras (estático)',
+      'Lapras do sul do canal',
+      'Encontro estático de nv. 36 na água, no sul do canal, com arena marcada nos dados — no caminho da Rota 20.',
+    ),
+    ...map.npcs.map((npc) => {
+      const info = {
+        Beauty: [
+          'npc-beauty-r19',
+          'Beauty',
+          'Banhista na praia de Fuchsia: o sol da praia é o melhor de Kanto, e os nadadores vão até as Ilhas Seafoam — ela, não.',
+        ],
+        Tuber: [
+          'npc-tuber-r19',
+          'Tuber',
+          'Criança na areia da praia: está fazendo um castelo de areia e, quando crescer, vai atravessar o mar num Lapras.',
+        ],
+        Lifeguard: [
+          'npc-lifeguard-r19',
+          'Lifeguard',
+          'Salva-vidas na praia: fique entre as pedras, porque além delas as correntes são fortes demais até para um Pokémon grande; cansado, volte para a areia e descanse.',
+        ],
+      }[npc.name];
+      if (!info) throw new Error(`NPC sem descrição na Rota 19: ${npc.name}`);
+      return npcPin(npc, origin, ...info);
+    }),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          route19_richard: ['Swimmer Richard', 'Na beira da praia, aquecendo antes de nadar.'],
+          route19_reece: ['Swimmer Reece', 'Na beira da praia, a leste do Richard.'],
+          route19_tony: ['Swimmer Tony', 'Nadando no começo do canal.'],
+          route19_david: ['Swimmer David', 'Nadando no leste do canal.'],
+          route19_douglas: ['Swimmer Douglas', 'Nadando no oeste do canal.'],
+          route19_matthew: ['Swimmer Matthew', 'Nadando no leste do centro do canal.'],
+          route19_lia: ['Swimmer Lia', 'Nadando no oeste do sul, cuidando do irmão Luc.'],
+          route19_luc: ['Swimmer Luc', 'Nadando ao lado da irmã Lia.'],
+          route19_axle: ['Swimmer Axle', 'Nadando no sul do canal: “estas águas são traiçoeiras”.'],
+          route19_alice: ['Swimmer Alice', 'Nadando no leste do sul do canal.'],
+          route19_anya: ['Swimmer Anya', 'Nadando no oeste do sul do canal.'],
+          route19_connie: [
+            'Swimmer Connie',
+            'Nadando no sul do canal, cansada de nadar com os amigos.',
+          ],
+        }[trainer.id],
+      ),
+    ),
+    ...signPins(map, origin),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r19_start',
+      'Entrada norte (Fuchsia City)',
+      'Chegada nomeada no caminho ao norte da praia: Fuchsia City fica ao norte, como diz a placa da rota do mar.',
+    ),
+  ],
+  tables: {
+    route_19_water: table('route_19_water', 'Mar da Rota 19 (nadando)', 'centro'),
+  },
+});
+
+// ---------- Rota 20 ----------
+const route20 = zone('route_20', {
+  id: 'route-20',
+  name: 'Route 20',
+  pt: 'Rota 20',
+  defaultPin: 'seafoam_east',
+  defaultFloor: 'centro',
+  floors: [
+    {
+      id: 'oeste',
+      label: 'Oeste (ilhotas)',
+      pt: 'Trecho oeste da Rota 20',
+      rect: [88, 214, 80, 40],
+    },
+    {
+      id: 'centro',
+      label: 'Centro (Ilhas Seafoam)',
+      pt: 'Trecho centro da Rota 20',
+      rect: [168, 214, 80, 40],
+    },
+    {
+      id: 'leste',
+      label: 'Leste (mar aberto)',
+      pt: 'Trecho leste da Rota 20',
+      rect: [248, 214, 80, 40],
+    },
+  ],
+  intro:
+    'A Rota 20 inteira, desenhada da geometria do jogo: a rota do mar em faixa horizontal longa, de Cinnabar Island, a oeste, à Rota 19, a leste — as ilhotas de areia do oeste e do centro e as duas entradas das Ilhas Seafoam no trecho centro. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Não há clareira secreta, estático nem NPC nesta rota nos arquivos do jogo. As entradas das Ilhas Seafoam levam ao mapa interno das ilhas, já na wiki. Nas pontas oeste e leste não há chegada nomeada nos dados: o mar segue para Cinnabar Island e para a Rota 19.',
+  pins: (map, origin) => [
+    sublocalPin(
+      origin,
+      'big-islet',
+      'Big islet',
+      'Ilhota grande',
+      [137, 228.2],
+      'Ilhota de areia do trecho oeste (centro da zona de spawn): Krabby, Seel e Slowpoke em terra, e de dia o Kingler e o Dewgong de peso 10. A Stardust escondida está na ilhota.',
+      'route_20_grove',
+    ),
+    sublocalPin(
+      origin,
+      'roger-islet',
+      'Roger islet',
+      'Ilhota do Roger',
+      [174, 233.2],
+      'Ilhota de areia do trecho centro (centro da zona de spawn), onde o Bird Keeper Roger pousou com o Pokémon pássaro dele: Krabby, Seel e Slowpoke em terra.',
+      'route_20_grove',
+    ),
+    sublocalPin(
+      origin,
+      'east-sea',
+      'East sea',
+      'Mar do leste (nadando)',
+      [285, 236],
+      'Mar aberto do trecho leste (centro das zonas de natação): Seel, Shellder e Tentacool nadando, o Mantine de peso 4, o Lapras de peso 1 e o Wartortle de peso 0,3.',
+      'route_20_water',
+    ),
+    doorPin(
+      map,
+      origin,
+      'seafoam_west',
+      'Seafoam Islands west entrance',
+      'Entrada oeste das Ilhas Seafoam',
+      'Entrada oeste das Ilhas Seafoam, na ilha do trecho centro — o mapa interno das ilhas já está na wiki.',
+    ),
+    doorPin(
+      map,
+      origin,
+      'seafoam_east',
+      'Seafoam Islands east entrance',
+      'Entrada leste das Ilhas Seafoam',
+      'Entrada leste das Ilhas Seafoam, na ilha do trecho centro — o mapa interno das ilhas já está na wiki.',
+    ),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          route20_barry: ['Swimmer Barry', 'Nadando no mar raso do leste.'],
+          route20_darrin: ['Swimmer Darrin', 'Nadando no leste, a oeste do Barry.'],
+          route20_shirley: [
+            'Swimmer Shirley',
+            'Nadando no leste, de férias perto das Ilhas Seafoam.',
+          ],
+          route20_tiffany: ['Swimmer Tiffany', 'Nadando a oeste das Ilhas Seafoam.'],
+          route20_irene: ['Picnicker Irene', 'Na ilha das Ilhas Seafoam, perto da entrada leste.'],
+          route20_roger: ['Bird Keeper Roger', 'Na ilhota do centro, aonde veio no Pokémon pássaro.'],
+          route20_nora: ['Swimmer Nora', 'Nadando no oeste, a leste da ilhota grande.'],
+          route20_dean: ['Swimmer Dean', 'Nadando ao sul da ilhota grande.'],
+          route20_missy: ['Picnicker Missy', 'Na ilhotinha do sudoeste: nadou desde Cinnabar Island.'],
+          route20_melissa: ['Swimmer Melissa', 'Nadando no extremo oeste, vinda de Cinnabar.'],
+        }[trainer.id],
+      ),
+    ),
+    ...signPins(map, origin),
+    ...map.items.map((item) => itemPin(item, origin)),
+  ],
+  tables: {
+    route_20_grove: table(
+      'route_20_grove',
+      'Ilhotas (em terra)',
+      'oeste',
+      'Encontros em terra na ilhota grande e na ilhota do Roger.',
+    ),
+    route_20_water: table('route_20_water', 'Mar da Rota 20 (nadando)', 'leste'),
+  },
+});
+
 const out = {
   version: 'PUE 1.0.11',
   source:
-    'data/maps/route_1.json a route_16.json, data/encounters/route_*.json, pond_swim.json, power_plant_lot.json e data/trainers.json do PUE 1.0.11',
+    'data/maps/route_1.json a route_20.json, data/encounters/route_*.json, pond_swim.json, power_plant_lot.json e data/trainers.json do PUE 1.0.11',
   zones: {
     'route-1': route1,
     'route-2': route2,
@@ -3288,23 +3870,12 @@ const out = {
     'route-14': route14,
     'route-15': route15,
     'route-16': route16,
+    'route-17': route17,
+    'route-18': route18,
+    'route-19': route19,
+    'route-20': route20,
   },
 };
-// Preserva as zonas já publicadas (Rotas 1 a 12): a geometria e os
-// pinos regenerados dos arquivos conferem idênticos, mas as tabelas
-// publicadas são as efetivas curadas dos lotes anteriores.
-try {
-  const published = JSON.parse(
-    readFileSync(new URL('../src/data/route-inner-maps.json', import.meta.url), 'utf8'),
-  );
-  for (const id of Object.keys(out.zones)) {
-    if (published.zones[id] && Number(id.slice(6)) <= 12) {
-      out.zones[id] = published.zones[id];
-    }
-  }
-} catch {
-  // Sem dataset publicado: gera todas as zonas dos arquivos.
-}
 writeFileSync(
   new URL('../src/data/route-inner-maps.json', import.meta.url),
   `${JSON.stringify(out, null, 1)}\n`,
