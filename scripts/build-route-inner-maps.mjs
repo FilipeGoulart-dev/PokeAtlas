@@ -1,12 +1,13 @@
 // Gera src/data/route-inner-maps.json (mapas internos do lote 5: Rotas
-// 1, 2, 3 e 4, um mapa inteiro por rota) a partir dos arquivos do
-// Pokémon Ultimate Evolved 1.0.9, somente leitura.
+// 1, 2, 3 e 4; lote 6: Rotas 5, 6, 7 e 8 — um mapa inteiro por trecho)
+// a partir dos arquivos do Pokémon Ultimate Evolved 1.0.9, somente leitura.
 //
 // Uso: PUE_DATA_DIR=/caminho/para/JogoExtraido/data node scripts/build-route-inner-maps.mjs
 //
 // Fontes (nada de posição inventada):
-// - data/maps/route_1.json … route_4.json  retângulos 128×85,5 (Rota 1),
-//   146×188 (Rota 2), 216×74 (Rota 3) e 168×76 (Rota 4): clareiras
+// - data/maps/route_1.json … route_8.json  retângulos 128×85,5 (Rota 1),
+//   146×188 (Rota 2), 216×74 (Rota 3), 168×76 (Rota 4), 156×80 (Rota 5),
+//   48×80 (Rota 6), 48×40 (Rota 7) e 144×40 (Rota 8): clareiras
 //   secretas nomeadas, construções, portas, placas com o texto real,
 //   itens (incl. escondidos), treinadores, NPCs, chegadas, estáticos,
 //   caminhos, água, grama alta, planaltos, cercas, ponte, árvores e
@@ -174,6 +175,16 @@ const ITEM_NAMES = {
   stardust: 'Stardust',
   revive: 'Revive',
   tm05_roar: 'TM05 Roar',
+  awakening: 'Awakening',
+  burn_heal: 'Burn Heal',
+  elixir: 'Elixir',
+  nugget: 'Nugget',
+  everstone: 'Everstone',
+  honey: 'Honey',
+  sitrus_berry: 'Sitrus Berry',
+  rawst_berry: 'Rawst Berry',
+  lum_berry: 'Lum Berry',
+  leppa_berry: 'Leppa Berry',
 };
 const itemPin = (item, origin) => ({
   id: item.uid,
@@ -392,7 +403,7 @@ const route1 = zone('route_1', {
       origin,
       'r1l_gruta',
       'Clareira Cintilante',
-      'Clareira secreta no extremo sudeste da trilha leste, com tabela própria: Pichu, Abra, Clefairy, Vulpix, Eevee e o Togepi de peso 8.',
+      'Clareira secreta no extremo sudeste da trilha leste, com tabela própria: Pichu, Abra e Vulpix, e os raros Eevee e Togepi de peso 1.',
       'route_1_gruta',
     ),
     sublocalPin(
@@ -552,7 +563,7 @@ const route1 = zone('route_1', {
       'route_1_gruta',
       'Shimmer Glade (clareira secreta)',
       'trilha-leste',
-      'Tabela própria da clareira secreta do sudeste: Eevee, Clefairy e o Togepi de peso 8.',
+      'Tabela própria da clareira secreta do sudeste: Eevee e Togepi têm peso 1.',
     ),
     pond_swim: table('pond_swim', 'Lago da trilha leste (nadando)', 'trilha-leste'),
   },
@@ -586,7 +597,7 @@ const route2 = zone('route_2', {
       origin,
       'r2o_nascente',
       'Nascente Escondida',
-      'Clareira secreta no extremo noroeste do prado, com tabela própria: Marill, Psyduck, Slowpoke e o Dratini de peso 2,48.',
+      'Clareira secreta no extremo noroeste do prado, com tabela própria: Psyduck, Slowpoke e o Marill de peso 10.',
       'route_2_nascente',
     ),
     sublocalPin(
@@ -818,7 +829,7 @@ const route2 = zone('route_2', {
       'route_2_nascente',
       'Nascente Escondida (clareira secreta)',
       'prado',
-      'Tabela própria da nascente do noroeste: o Dratini tem peso 2,48.',
+      'Tabela própria da nascente do noroeste: o Marill tem peso 10.',
     ),
     pond_swim: table('pond_swim', 'Lagoa do prado (nadando)', 'sul'),
   },
@@ -1078,7 +1089,7 @@ const route4 = zone('route_4', {
       origin,
       'r4s_cratera',
       'Cratera Pequena',
-      'Clareira secreta do Vale Baixo, com tabela própria: Geodude de dia, Clefairy à noite, Solrock, Lunatone e Elgyem. A estaca prateada marca o local de pesquisa G-04.',
+      'Clareira secreta do Vale Baixo, com tabela própria: Geodude de dia, Clefairy de dia e à noite, e os raros Solrock, Lunatone, Elgyem e Cleffa. A estaca prateada marca o local de pesquisa G-04.',
       'route_4_cratera',
     ),
     sublocalPin(
@@ -1236,7 +1247,7 @@ const route4 = zone('route_4', {
       'route_4_cratera',
       'Little Crater (clareira secreta)',
       'vale-leste',
-      'Geodude de dia, Clefairy à noite, e os raros Solrock, Lunatone e Elgyem.',
+      'Geodude de dia, Clefairy de dia e à noite, e os raros Solrock, Lunatone, Elgyem e Cleffa.',
     ),
     route_4_lagoa: table('route_4_lagoa', 'Lagoa do Vale (nadando)', 'vale-oeste'),
     route_4_water: table('route_4_water', 'Lago da estrada (nadando)', 'estrada-leste'),
@@ -1250,15 +1261,759 @@ const route4 = zone('route_4', {
   },
 });
 
+// ---------- Rota 5 ----------
+const route5 = zone('route_5', {
+  id: 'route-5',
+  name: 'Route 5',
+  pt: 'Rota 5',
+  defaultPin: 'r5_boss',
+  defaultFloor: 'sul',
+  floors: [
+    {
+      id: 'norte',
+      label: 'Norte (canal)',
+      pt: 'Trecho norte da Rota 5',
+      rect: [432, -386, 96, 41],
+    },
+    {
+      id: 'sul',
+      label: 'Sul (creche e portão)',
+      pt: 'Trecho sul da Rota 5',
+      rect: [432, -345, 96, 39],
+    },
+    {
+      id: 'pastos',
+      label: 'Pastos da Creche',
+      pt: 'Pastos da Creche da Rota 5',
+      rect: [528, -386, 60, 80],
+    },
+  ],
+  intro:
+    'A Rota 5 inteira, desenhada da geometria do jogo: a estrada de Cerulean City ao portão sul de Saffron City, o canal e a lagoa a oeste, a Creche Pokémon com os hóspedes no cercado, o pomar, a casa do Caminho Subterrâneo e a Clareira do Ronrono do Persian — e, a leste, os Pastos da Creche, com a Pista dos Pastos, o Campo das Ovelhas, o Berçário e o Ninhal. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'O portão de Saffron fica fechado enquanto a Equipe Rocket ocupa a cidade (fala do guia nos dados); o Caminho Subterrâneo liga Cerulean City a Vermilion City por baixo de Saffron. Entradas marcadas “nadando” são do canal e da lagoa.',
+  pins: (map, origin) => [
+    clearingPin(
+      map,
+      origin,
+      'r5_boss',
+      'Clareira do Ronrono',
+      'Clareira secreta no bosque atrás da casa do Caminho Subterrâneo: o Persian estático de nv. 25 ronda por aqui — dá para ouvir o ronrono depois dos arbustos, como conta o montanhista da estrada.',
+    ),
+    clearingPin(
+      map,
+      origin,
+      'r5l_ninhal',
+      'O Ninhal',
+      'Clareira secreta no canto sudeste dos Pastos, com tabela própria de bebês: Pichu, Cleffa e Igglybuff, e os raros Happiny e Togepi de peso 1. A placa pintada pede silêncio: alguém pequeno está dormindo.',
+      'route_5_ninhal',
+    ),
+    sublocalPin(
+      origin,
+      'day-care-pastures',
+      'Day Care Pastures',
+      'Pastos da Creche',
+      [554.4, -347.4],
+      'Largo dos Pastos da Creche, a leste da estrada (chegada nomeada): ao norte a Pista dos Pastos, ao sul o Campo das Ovelhas, e o Berçário é a casa de telhado azul, como diz a placa.',
+      'route_5_pasto',
+    ),
+    sublocalPin(
+      origin,
+      'pasture-run',
+      'Pasture Run',
+      'Pista dos Pastos',
+      [545.6, -353.2],
+      'Pista de corrida dos Pastos (posição da placa): seis anéis, uma volta, a pé, de bicicleta ou montado — ouro abaixo de 16 s, prata abaixo de 19 s, bronze abaixo de 26 s. Fale com a Fiscal Rosália.',
+      'route_5_pasto',
+    ),
+    sublocalPin(
+      origin,
+      'sheep-field',
+      'Sheep Field',
+      'Campo das Ovelhas',
+      [556.6, -335],
+      'Campo dos bandos dos Pastos (posição da placa): de dia bandos de Mareep, Doduo e Meowth; à noite Oddish e Houndour. Os rebanhos são amigáveis; os Doduo, não — não confunda, avisa a placa.',
+      'route_5_pasto_horda',
+    ),
+    sublocalPin(
+      origin,
+      'canal-pond',
+      'Canal and pond',
+      'Canal e lagoa',
+      [443, -320.5],
+      'Lagoa no fim do canal que desce de Cerulean (centro da zona de natação): boa pesca nas duas pontas, como conta o pescador do canal.',
+      'route_5_water',
+    ),
+    sublocalPin(
+      origin,
+      'orchard',
+      'Orchard',
+      'Pomar',
+      [506, -336],
+      'Pomar a leste da estrada (posição do zelador): pegue o que cair no chão — os Meowth sempre pegam.',
+      'route_5',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'saffron_gate',
+      'Saffron City south gate',
+      'Portão sul de Saffron City',
+      'Guarita do portão sul de Saffron City, no fim da estrada: fica fechada enquanto a Equipe Rocket ocupa a cidade.',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'day_care',
+      'Pokémon Day Care',
+      'Creche Pokémon',
+      'Creche Pokémon a oeste da estrada: para deixar um Pokémon, fale com a velhinha lá dentro. Os hóspedes ficam no cercado a oeste, junto ao canal e à lagoa.',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'underground_path_entrance',
+      'Underground Path cottage',
+      'Casa do Caminho Subterrâneo',
+      'Casa do Caminho Subterrâneo, no ramal leste da estrada: o túnel passa por baixo de Saffron City até Vermilion City.',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'r5l_bercario',
+      'Nursery',
+      'Berçário',
+      'Berçário dos Pastos da Creche, a casa de telhado azul ao norte do largo.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r5_boss',
+      'Persian (estático)',
+      'Persian da Purring Glade',
+      'Encontro estático de nv. 25 na Clareira do Ronrono, com arena marcada nos dados (natureza Jolly; Fury Swipes, Bite, Pay Day e Screech).',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r5_daycare_yard',
+      'Pikachu (cercado da Creche)',
+      'Pikachu do cercado',
+      'Pikachu de nv. 5 no cercado da Creche (estático sem batalha nos dados).',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r5_boarder_psyduck',
+      'Psyduck (hóspede da Creche)',
+      'Psyduck hóspede',
+      'Psyduck de um treinador, hospedado na Creche, nadando junto à cerca. Parece feliz.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r5_boarder_clefairy',
+      'Clefairy (hóspede da Creche)',
+      'Clefairy hóspede',
+      'Clefairy de um treinador, hospedada na Creche. Parece feliz.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r5_boarder_growlithe',
+      'Growlithe (hóspede da Creche)',
+      'Growlithe hóspede',
+      'Growlithe de um treinador, hospedado na Creche. Parece feliz.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r5_boarder_doduo',
+      'Doduo (hóspede da Creche)',
+      'Doduo hóspede',
+      'Doduo de um treinador, hospedado na Creche. Parece feliz.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r5_boarder_eevee',
+      'Eevee (hóspede da Creche)',
+      'Eevee hóspede',
+      'Eevee de um treinador, hospedado na Creche. Parece feliz.',
+    ),
+    ...map.npcs.map((npc) => {
+      const key = `${npc.name}@${npc.pos[0]},${npc.pos[1]}`;
+      const info = {
+        'Hiker@490.6,-317.4': [
+          'npc-hiker-glade',
+          'Hiker',
+          'Montanhista na estrada, perto do portão: algo grande ronda o bosque atrás da casa do Caminho Subterrâneo — dá para ouvir o ronrono depois dos arbustos (o Persian da Clareira do Ronrono).',
+        ],
+        'Fisher@442.4,-371.6': [
+          'npc-fisher-canal',
+          'Fisher',
+          'Pescador na beira do canal: o canal desce até a lagoa, com boa pesca nas duas pontas.',
+        ],
+        'Orchard Keeper@506,-336': [
+          'npc-orchard-keeper',
+          'Orchard Keeper',
+          'Zelador do pomar: pegue o que cair no chão — os Meowth sempre pegam.',
+        ],
+        'Picnicker@471.6,-353.2': [
+          'npc-picnicker-daycare',
+          'Picnicker',
+          'Piqueniqueira junto à cerca da Creche: os hóspedes assistem a cada mordida do sanduíche.',
+        ],
+        'Caretaker@458,-350': [
+          'npc-caretaker-water',
+          'Caretaker',
+          'Cuidadora da Creche, junto à água da cerca: os hóspedes adoram nadar a tarde toda.',
+        ],
+        'Caretaker@448.6,-338': [
+          'npc-caretaker-walk',
+          'Caretaker',
+          'Cuidador da Creche: eles passeiam com os hóspedes ao longo do canal duas vezes por dia.',
+        ],
+        'Caretaker@463.4,-342.2': [
+          'npc-caretaker-door',
+          'Caretaker',
+          'Cuidadora na porta da Creche: para deixar um Pokémon, fale com a velhinha lá dentro.',
+        ],
+        'Gate Guide@483.4,-315.6': [
+          'npc-gate-guide-r5',
+          'Gate Guide',
+          'Guia do portão: o portão de Saffron está fechado porque a Equipe Rocket tomou a cidade — pegue o Caminho Subterrâneo, na casa a leste da estrada, que vai por baixo de Saffron até Vermilion City.',
+        ],
+        'Dairy Seller Zulmira@551.6,-350.4': [
+          'npc-dairy-seller-zulmira',
+          'Dairy Seller Zulmira',
+          'Vendedora de laticínios Zulmira, no largo dos Pastos da Creche.',
+        ],
+        'Handler Joca@557.6,-348.6': [
+          'npc-handler-joca',
+          'Handler Joca',
+          'Tratador Joca, no largo dos Pastos da Creche. Pedido “A entrega do leite”: leve o leite de hoje ao Entregador Rui, que espera ao lado da placa da Creche — recompensa de Milk ×2, Great Ball ×2 e 500 de dinheiro.',
+        ],
+        'Courier Rui@475.8,-336.2': [
+          'npc-courier-rui',
+          'Courier Rui',
+          'Entregador Rui, ao lado da placa da Creche: é para ele a entrega do leite do pedido do Tratador Joca.',
+        ],
+        'Steward Rosália@543.6,-355.4': [
+          'npc-steward-rosalia',
+          'Steward Rosália',
+          'Fiscal Rosália, junto à Pista dos Pastos: é com ela que se marca o tempo da volta dos seis anéis.',
+        ],
+        'Shepherd Lina@558.6,-338.6': [
+          'npc-shepherd-lina',
+          'Shepherd Lina',
+          'Pastora Lina, no Campo das Ovelhas. Pedido “A décima segunda ovelha”: um Mareep dela sumiu — usa fita vermelha e gosta de pedra; encontre e avise — recompensa de Super Potion ×2, Cheri Berry ×3, Black Augurite e 450 de dinheiro.',
+        ],
+      }[key];
+      if (!info) throw new Error(`NPC sem descrição na Rota 5: ${key}`);
+      return npcPin(npc, origin, ...info);
+    }),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          pue_r5l_tamer_inacio: [
+            'Tamer Inácio',
+            'No extremo leste dos Pastos: amansa os rápidos para a Creche.',
+          ],
+          pue_r5l_lass_olga: [
+            'Lass Olga',
+            'Na beira do Campo das Ovelhas, vendo os bebês brincarem — e vencendo.',
+          ],
+          pue_r5l_jogger_caio: [
+            'Jogger Breno',
+            'Na Pista dos Pastos, na décima nona volta do dia.',
+          ],
+        }[trainer.id],
+      ),
+    ),
+    ...signPins(map, origin),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r5_north',
+      'Saída norte (Cerulean City)',
+      'Chegada nomeada no norte da estrada: sai para Cerulean City.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r5_gate',
+      'Saída sul (portão de Saffron City)',
+      'Chegada nomeada diante do portão sul de Saffron City.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r5_pastures_gate',
+      'Entrada dos Pastos da Creche',
+      'Chegada nomeada no portão dos Pastos da Creche, a leste da estrada.',
+    ),
+  ],
+  tables: {
+    route_5: table('route_5', 'Rota 5 (estrada e prado)', 'norte'),
+    route_5_grove: table('route_5_grove', 'Bosques da estrada', 'norte'),
+    route_5_water: table('route_5_water', 'Canal e lagoa (nadando)', 'sul'),
+    route_5_pasto: table('route_5_pasto', 'Pastos da Creche', 'pastos'),
+    route_5_pasto_horda: table(
+      'route_5_pasto_horda',
+      'Campo das Ovelhas (bandos)',
+      'pastos',
+      'Bandos de 4 a 6 no campo: de dia Mareep, Doduo e Meowth; à noite Oddish e Houndour.',
+    ),
+    route_5_ninhal: table(
+      'route_5_ninhal',
+      'O Ninhal (clareira secreta)',
+      'pastos',
+      'Tabela de bebês da clareira do sudeste: Happiny e Togepi têm peso 1.',
+    ),
+  },
+});
+
+// ---------- Rota 6 ----------
+const route6 = zone('route_6', {
+  id: 'route-6',
+  name: 'Route 6',
+  pt: 'Rota 6',
+  defaultPin: 'r6_boss',
+  defaultFloor: 'sul',
+  floors: [
+    {
+      id: 'norte',
+      label: 'Norte (túnel)',
+      pt: 'Trecho norte da Rota 6',
+      rect: [456, -196, 48, 46],
+    },
+    {
+      id: 'sul',
+      label: 'Sul (lagoa e clareira)',
+      pt: 'Trecho sul da Rota 6',
+      rect: [456, -150, 48, 34],
+    },
+  ],
+  intro:
+    'A Rota 6 inteira, desenhada da geometria do jogo: a estrada do portão sul de Saffron City a Vermilion City, o cruzamento com a casa do Caminho Subterrâneo, o bosque dos insetos, a lagoa, a área de piquenique e a Clareira da Fúria do Primeape, no sudoeste. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'O portão de Saffron fica fechado enquanto a Equipe Rocket ocupa a cidade (fala do guia nos dados); o Caminho Subterrâneo liga Vermilion City a Cerulean City. Entradas marcadas “nadando” são da lagoa. Ricky e Nancy estão numa conversa privada e dá para passar sem batalhar (marcados como evitáveis nos dados).',
+  pins: (map, origin) => [
+    clearingPin(
+      map,
+      origin,
+      'r6_boss',
+      'Clareira da Fúria',
+      'Clareira secreta no sudoeste da rota: o Primeape estático de nv. 25 passou pelo acampamento à noite e foi para as árvores do sudoeste, como conta o campista.',
+    ),
+    sublocalPin(
+      origin,
+      'bug-grove',
+      'Bug grove',
+      'Bosque dos insetos',
+      [466.5, -161],
+      'Bosque a oeste do cruzamento (centro da zona de spawn): Caterpie, Weedle e Venipede de dia; Venonat e Paras à noite.',
+      'route_6_bug',
+    ),
+    sublocalPin(
+      origin,
+      'pond',
+      'Pond',
+      'Lagoa',
+      [466.5, -149],
+      'Lagoa a oeste da estrada (centro da zona de natação): Magikarp, Poliwag, Goldeen e Tympole nadando.',
+      'route_6_water',
+    ),
+    sublocalPin(
+      origin,
+      'picnic-ground',
+      'Picnic Ground',
+      'Área de piquenique',
+      [495, -159],
+      'Área de piquenique a leste da estrada (centro da zona de spawn), ao sul da casa do Caminho Subterrâneo.',
+      'route_6',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'r6_saffron_gate',
+      'Saffron City south gate',
+      'Portão sul de Saffron City',
+      'Guarita do portão sul de Saffron City, no início norte da estrada: fica fechada enquanto a Equipe Rocket ocupa a cidade.',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'underground_path',
+      'Underground Path hut',
+      'Casa do Caminho Subterrâneo',
+      'Casa do Caminho Subterrâneo, a leste do cruzamento: o túnel passa por baixo de Saffron City até Cerulean City.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r6_boss',
+      'Primeape (estático)',
+      'Primeape da Fury Hollow',
+      'Encontro estático de nv. 25 na Clareira da Fúria, com arena marcada nos dados (natureza Adamant): chama um Mankey de nv. 15 para ajudar.',
+    ),
+    ...map.npcs.map((npc) => {
+      const info = {
+        'Gate Guide': [
+          'npc-gate-guide-r6',
+          'Gate Guide',
+          'Guia do portão: o portão de Saffron está fechado porque a Equipe Rocket tomou a cidade — pegue o Caminho Subterrâneo, na casa a leste do cruzamento, que vai por baixo de Saffron até Cerulean City.',
+        ],
+        Camper: [
+          'npc-camper-r6',
+          'Camper',
+          'Campista no sul da estrada: algo grande passou pelo acampamento à noite — um Primeape, talvez — e foi para as árvores do sudoeste (a Clareira da Fúria).',
+        ],
+        Traveller: [
+          'npc-traveller-r6',
+          'Traveller',
+          'Viajante a oeste do cruzamento, esperando a corrente de ar do túnel: o Caminho Subterrâneo é escuro, mas seco.',
+        ],
+      }[npc.name];
+      return npcPin(npc, origin, ...info);
+    }),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          route6_keigo: [
+            'Bug Catcher Keigo',
+            'Na estrada, ao sul do cruzamento: diz que há poucos insetos por aqui.',
+          ],
+          route6_ricky: [
+            'Camper Ricky',
+            'Na estrada, numa conversa privada com a Nancy — dá para passar sem batalhar.',
+          ],
+          route6_nancy: [
+            'Picnicker Nancy',
+            'Na estrada, numa conversa privada com o Ricky — dá para passar sem batalhar.',
+          ],
+          route6_elijah: ['Bug Catcher Elijah', 'No leste da estrada, com a Butterfree dele.'],
+          route6_isabelle: ['Picnicker Isabelle', 'No sul da estrada, com três Pidgey.'],
+          route6_jeff: ['Camper Jeff', 'No sul da estrada, logo depois da Isabelle.'],
+        }[trainer.id],
+      ),
+    ),
+    ...signPins(map, origin),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r6_north',
+      'Saída norte (portão de Saffron City)',
+      'Chegada nomeada no norte da estrada, diante do portão sul de Saffron City.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r6_south',
+      'Saída sul (Vermilion City)',
+      'Chegada nomeada no sul da estrada: sai para Vermilion City.',
+    ),
+  ],
+  tables: {
+    route_6: table('route_6', 'Rota 6 (estrada)', 'norte'),
+    route_6_bug: table('route_6_bug', 'Bosques da estrada', 'norte'),
+    route_6_water: table('route_6_water', 'Lagoa (nadando)', 'sul'),
+  },
+});
+
+// ---------- Rota 7 ----------
+const route7 = zone('route_7', {
+  id: 'route-7',
+  name: 'Route 7',
+  pt: 'Rota 7',
+  defaultPin: 'r7_boss',
+  floors: [
+    { id: 'rota-inteira', label: 'Rota inteira', pt: 'Rota 7 inteira', rect: [384, -286, 48, 40] },
+  ],
+  intro:
+    'A Rota 7 inteira num mapa só, desenhada da geometria do jogo: a estrada curta de Celadon City ao portão oeste de Saffron City, os gramados, a casa do Caminho Subterrâneo para a Rota 8 e Lavender Town, e a Clareira da Brasa do Growlithe, no sudoeste. Toque num pino para ver o que há ali; o botão de encontro destaca as zonas de spawn da tabela.',
+  note: 'O portão oeste de Saffron está fechado (placa nos dados); o Caminho Subterrâneo é o desvio para a Rota 8. Não há treinadores nesta rota nos arquivos do jogo.',
+  pins: (map, origin) => [
+    clearingPin(
+      map,
+      origin,
+      'r7_boss',
+      'Clareira da Brasa',
+      'Clareira secreta no sudoeste da rota: algo quente dorme aqui, e há uma trilha curta de entrada logo a oeste do gramado, como conta o montanhista.',
+    ),
+    sublocalPin(
+      origin,
+      'west-lawn',
+      'West lawn',
+      'Gramado oeste',
+      [405.5, -279],
+      'Gramado a oeste da casa do Caminho Subterrâneo (chegada nomeada do gramado), com zonas de spawn da tabela da rota.',
+      'route_7',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'r7_saffron_gate',
+      'Saffron City west gate',
+      'Portão oeste de Saffron City',
+      'Guarita do portão oeste de Saffron City, no fim leste da estrada: fechada, como diz a placa.',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'r7_ug_hut',
+      'Underground Path hut',
+      'Casa do Caminho Subterrâneo',
+      'Casa do Caminho Subterrâneo: o túnel vai para leste, por baixo das colinas, até a Rota 8 — longo e silencioso, mas poupa passar por Saffron.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r7_boss',
+      'Growlithe (estático)',
+      'Growlithe da Ember Hollow',
+      'Encontro estático de nv. 26 na Clareira da Brasa, com arena marcada nos dados (natureza Naive): chama dois Growlithe, de nv. 22 e 20, para ajudar.',
+    ),
+    ...map.npcs.map((npc) => {
+      const info = {
+        Attendant: [
+          'npc-attendant-r7',
+          'Attendant',
+          'Atendente junto à casa do Caminho Subterrâneo: o túnel vai para leste, por baixo das colinas, até a Rota 8.',
+        ],
+        Hiker: [
+          'npc-hiker-r7',
+          'Hiker',
+          'Montanhista no gramado leste: algo quente dorme numa clareira no sudoeste, com uma trilha curta de entrada logo a oeste do gramado — é o Growlithe da Clareira da Brasa.',
+        ],
+      }[npc.name];
+      return npcPin(npc, origin, ...info);
+    }),
+    ...signPins(map, origin),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r7_west',
+      'Saída oeste (Celadon City)',
+      'Chegada nomeada no oeste da estrada: sai para Celadon City.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r7_east',
+      'Saída leste (portão de Saffron City)',
+      'Chegada nomeada no leste da estrada, diante do portão oeste de Saffron City.',
+    ),
+  ],
+  tables: {
+    route_7: table('route_7', 'Rota 7 (gramados)', 'rota-inteira'),
+  },
+});
+
+// ---------- Rota 8 ----------
+const route8 = zone('route_8', {
+  id: 'route-8',
+  name: 'Route 8',
+  pt: 'Rota 8',
+  defaultPin: 'r8_boss',
+  defaultFloor: 'leste',
+  floors: [
+    {
+      id: 'oeste',
+      label: 'Oeste (acampamento)',
+      pt: 'Trecho oeste da Rota 8',
+      rect: [568, -286, 72, 40],
+    },
+    {
+      id: 'leste',
+      label: 'Leste (lagoa e clareira)',
+      pt: 'Trecho leste da Rota 8',
+      rect: [640, -286, 72, 40],
+    },
+  ],
+  intro:
+    'A Rota 8 inteira, desenhada da geometria do jogo: a estrada do portão leste de Saffron City a Lavender Town, o acampamento dos motoqueiros, a casa do Caminho Subterrâneo para Celadon City, o bosque do piquenique, a lagoa do moinho e a Clareira da Serpente do Arbok, no canto nordeste — com a fileira de treinadores ao longo da estrada. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'O portão de Saffron fica fechado enquanto a Equipe Rocket ocupa a cidade (fala do guia nos dados); o Caminho Subterrâneo liga a Rota 8 a Celadon City. Entradas marcadas “nadando” são da lagoa do moinho. A placa do ramo do túnel diz “East, to CELADON CITY” nos dados do jogo, embora Celadon fique a oeste; o texto da placa foi mantido como está.',
+  pins: (map, origin) => [
+    clearingPin(
+      map,
+      origin,
+      'r8_boss',
+      'Clareira da Serpente',
+      'Clareira secreta no canto nordeste da rota: um Arbok enorme fica por aqui, com uma passagem estreita de entrada ao norte da estrada, como contam os montanhistas.',
+    ),
+    sublocalPin(
+      origin,
+      'camp-ground',
+      'Camp Ground',
+      'Acampamento dos motoqueiros',
+      [575.2, -259.4],
+      'Parada de descanso dos motoqueiros no oeste da rota (posição da placa): mantenha o lugar arrumado.',
+      'route_8',
+    ),
+    sublocalPin(
+      origin,
+      'picnic-grove',
+      'Picnic grove',
+      'Bosque do piquenique',
+      [635, -276.5],
+      'Bosque ao norte da estrada (centro da zona de spawn), com tabela própria: Pikachu e Nincada raros, e Kadabra à noite. Um Pokémon curioso chega perto de quem senta um pouco, conta a piqueniqueira.',
+      'route_8_grove',
+    ),
+    sublocalPin(
+      origin,
+      'mill-pond',
+      'Mill pond',
+      'Lagoa do moinho',
+      [656, -266],
+      'Lagoa comprida que cruza a estrada no trecho leste (centro da faixa de água): Magikarp, Poliwag e Dewpider nadando.',
+      'route_8_water',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'r8_saffron_gate',
+      'Saffron City east gate',
+      'Portão leste de Saffron City',
+      'Guarita do portão leste de Saffron City, no início oeste da estrada: fechada, como diz a placa.',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'r8_ug_hut',
+      'Underground Path hut',
+      'Casa do Caminho Subterrâneo',
+      'Casa do Caminho Subterrâneo, logo a leste do portão: o túnel vai para oeste, por baixo das colinas, até a Rota 7 e Celadon City.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r8_boss',
+      'Arbok (estático)',
+      'Arbok da Serpent Hollow',
+      'Encontro estático de nv. 28 na Clareira da Serpente, com arena marcada nos dados (natureza Careful): chama dois Ekans, de nv. 20 e 18, para ajudar.',
+    ),
+    ...map.npcs.map((npc) => {
+      const key = `${npc.name}@${npc.pos[0]},${npc.pos[1]}`;
+      const info = {
+        'Hiker@708.4,-262': [
+          'npc-hiker-r8-east',
+          'Hiker',
+          'Montanhista no leste da estrada: algo grande fica na clareira do canto nordeste — um Arbok, ele jura — com uma passagem estreita ao norte da estrada.',
+        ],
+        'Picnicker@633,-281.6': [
+          'npc-picnicker-r8',
+          'Picnicker',
+          'Piqueniqueira no gramado norte: um Pokémon curioso chega perto de quem senta um pouco; e algo grande vive na clareira do nordeste, talvez um Arbok.',
+        ],
+        'Camper@633,-253': [
+          'npc-camper-r8',
+          'Camper',
+          'Campista no gramado sul: ontem um choro veio do gramado — um pequeno encurralado. Se ouvir, corra: só acontece uma vez por dia.',
+        ],
+        'Gate Guide@572.8,-267.4': [
+          'npc-gate-guide-r8',
+          'Gate Guide',
+          'Guia do portão: o portão de Saffron está fechado porque a Equipe Rocket tomou a cidade — pegue o Caminho Subterrâneo, na casa logo a leste, que vai por baixo das colinas até Celadon City.',
+        ],
+        'Attendant@583.2,-264.8': [
+          'npc-attendant-r8',
+          'Attendant',
+          'Atendente junto à casa do Caminho Subterrâneo: o túnel vai para oeste, por baixo das colinas, até a Rota 7.',
+        ],
+        'Hiker@576.6,-270.6': [
+          'npc-hiker-r8-west',
+          'Hiker',
+          'Montanhista no oeste da estrada: algo grande vive na clareira do extremo nordeste — um Arbok enorme, ele jura — e a passagem estreita fica ao norte da estrada, depois do primeiro gramado.',
+        ],
+      }[key];
+      if (!info) throw new Error(`NPC sem descrição na Rota 8: ${key}`);
+      return npcPin(npc, origin, ...info);
+    }),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          route8_julia: ['Lass Julia', 'No leste da estrada, com duas Clefairy.'],
+          route8_rich: [
+            'Gamer Rich',
+            'No leste da estrada: jogos e Pokémon são como amendoim, não consegue parar.',
+          ],
+          route8_glenn: [
+            'Super Nerd Glenn',
+            'Na estrada, a oeste da lagoa do moinho, com a estratégia dos Grimer.',
+          ],
+          route8_eli_anne: [
+            'Twins Eli & Anne',
+            'Na estrada, com o poder das gêmeas: Clefairy e Jigglypuff.',
+          ],
+          route8_paige: ['Lass Paige', 'Na fileira de treinadores da estrada: coleciona Nidoran.'],
+          route8_leslie: [
+            'Super Nerd Leslie',
+            'Na fileira de treinadores da estrada, presa aqui pelos portões de Saffron.',
+          ],
+          route8_andrea: ['Lass Andrea', 'Na fileira de treinadores da estrada, com três Meowth.'],
+          route8_megan: ['Lass Megan', 'Na fileira de treinadores da estrada, com cinco Pokémon.'],
+          route8_jaren: [
+            'Biker Jaren',
+            'Na fileira de treinadores da estrada: saia da frente ou ele passa por cima.',
+          ],
+          route8_stan: [
+            'Gamer Stan',
+            'Na estrada, a leste da casa do Caminho Subterrâneo: vamos jogar um jogo.',
+          ],
+          route8_ricardo: ['Biker Ricardo', 'Na estrada, com a bicicleta falhando.'],
+          route8_aidan: [
+            'Super Nerd Aidan',
+            'Na estrada, logo a leste da casa do Caminho Subterrâneo: como vai sua nota de química?',
+          ],
+        }[trainer.id],
+      ),
+    ),
+    ...signPins(map, origin),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r8_gate',
+      'Saída oeste (portão de Saffron City)',
+      'Chegada nomeada no oeste da estrada, diante do portão leste de Saffron City.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r8_lavender',
+      'Saída leste (Lavender Town)',
+      'Chegada nomeada no leste da estrada: sai para Lavender Town.',
+    ),
+  ],
+  tables: {
+    route_8: table('route_8', 'Rota 8 (gramados)', 'oeste'),
+    route_8_grove: table('route_8_grove', 'Bosque do piquenique', 'oeste'),
+    route_8_water: table('route_8_water', 'Lagoa do moinho (nadando)', 'leste'),
+  },
+});
+
 const out = {
   version: 'PUE 1.0.9',
   source:
-    'data/maps/route_1.json, route_2.json, route_3.json e route_4.json, data/encounters/route_*.json, pond_swim.json e data/trainers.json do PUE 1.0.9',
+    'data/maps/route_1.json a route_8.json, data/encounters/route_*.json, pond_swim.json e data/trainers.json do PUE 1.0.9',
   zones: {
     'route-1': route1,
     'route-2': route2,
     'route-3': route3,
     'route-4': route4,
+    'route-5': route5,
+    'route-6': route6,
+    'route-7': route7,
+    'route-8': route8,
   },
 };
 writeFileSync(
