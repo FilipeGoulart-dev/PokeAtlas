@@ -156,6 +156,30 @@ const PATTERNS = [
     (_, floor, x, y) => `${translateText(floor)} · world position X ${x} · Y ${y}`,
   ],
   [/^bando de (\d+)–(\d+)$/, (_, a, b) => `herd of ${a}–${b}`],
+  // Mapas internos das masmorras (lote 3): detalhes-modelo dos pinos.
+  [/^Equipe: (.+)\.$/, (_, party) => `Team: ${party.replace(/ nv\. /g, ' Lv. ')}.`],
+  [
+    /^(.+) Equipe: (.+)\.$/,
+    (_, prefix, party) => `${translateText(prefix)} Team: ${party.replace(/ nv\. /g, ' Lv. ')}.`,
+  ],
+  [/^Passagem para (.+)$/, (_, dest) => `Passage to ${translateText(dest)}`],
+  [
+    /^(Escada\/passagem entre andares|Saída da masmorra) \(tile de warp dos dados do jogo\)\.( Ocupa (\d+) tiles: (.+)\.)?$/,
+    (_, kind, _all, count, tiles) =>
+      `${kind.startsWith('Escada') ? 'Ladder/passage between floors' : 'Dungeon exit'} (warp tile from the game data).${count ? ` It spans ${count} tiles: ${tiles}.` : ''}`,
+  ],
+  [
+    /^Subzona dos dados do jogo \(([^)]+)\)\.(?: Ponto de referência: ([^.]+)\.)?(?: (.+))?$/,
+    (_, id, poi, rest) =>
+      `Sub-area from the game data (${id}).${poi ? ` Landmark: ${translateText(poi)}.` : ''}${rest ? ` ${translateText(rest)}` : ''}`,
+  ],
+  [/^Médium (.+)$/, (_, name) => `Channeler ${name}`],
+  [/^Torre Pokémon (\dF)$/, (_, floor) => `Pokémon Tower ${floor}`],
+  [
+    /^Trecho (norte|sul|leste|oeste)$/,
+    (_, dir) => `${{ norte: 'North', sul: 'South', leste: 'East', oeste: 'West' }[dir]} stretch`,
+  ],
+  [/^Ver o mapa do andar (.+)$/, (_, floor) => `View the floor map ${translateText(floor)}`],
 ];
 
 export function translateText(text, dictionary = EN_DICTIONARY) {

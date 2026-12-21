@@ -534,3 +534,80 @@
   stroke-width: 2;
   stroke-linecap: round;
 }
+
+/* Lote 3 (masmorras): temas Rocket/Torre/Victory/Cerulean/Seafoam e a
+   camada de tiles reais (água, correntes, cachoeiras, lápides, spin
+   tiles e tiles de parada). */
+.im-theme-rocket {
+  border-color: #4a2c2c;
+  background: radial-gradient(120% 90% at 42% 30%, #33363f 0%, #22242b 58%, #121317 100%);
+}
+.im-theme-tower {
+  border-color: #4c4266;
+  background: radial-gradient(120% 90% at 42% 30%, #453b59 0%, #2e2740 58%, #191423 100%);
+}
+.im-theme-victory {
+  border-color: #634c30;
+  background: radial-gradient(120% 90% at 42% 30%, #54402c 0%, #382a1c 58%, #1d140c 100%);
+}
+.im-theme-cerulean {
+  border-color: #37586e;
+  background: radial-gradient(120% 90% at 42% 30%, #33475c 0%, #22303f 58%, #121c26 100%);
+}
+.im-theme-seafoam {
+  border-color: #557d99;
+  background: radial-gradient(120% 90% at 42% 30%, #7fa8c4 0%, #557d99 58%, #37586e 100%);
+}
+.im-tile-water {
+  fill: rgb(64 145 190 / 0.78);
+}
+.im-theme-seafoam .im-tile-water {
+  fill: rgb(46 125 175 / 0.82);
+}
+.im-waterfall {
+  stroke: rgb(240 250 255 / 0.9);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.im-current {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.85);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.im-tomb rect {
+  fill: #b9b0cc;
+  stroke: #5d5478;
+  stroke-width: 0.8;
+  opacity: 0.95;
+}
+.im-tomb path {
+  stroke: #5d5478;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+.im-spin-tile rect {
+  fill: rgb(224 87 74 / 0.32);
+  stroke: rgb(255 179 167 / 0.85);
+  stroke-width: 0.9;
+}
+.im-spin-tile path {
+  fill: #ffd75e;
+  stroke: #8a5a12;
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+.im-stop-tile {
+  fill: rgb(255 215 94 / 0.28);
+  stroke: #ffd75e;
+  stroke-width: 1.1;
+}
+.im-pin-boulder {
+  background: radial-gradient(circle at 35% 30%, #a89a86, #77664e 70%);
+  border-radius: 7px;
+}
+.im-pin-switch {
+  background: radial-gradient(circle at 35% 30%, #f2c96b, #c98f1b 70%);
+  border-radius: 7px;
+}

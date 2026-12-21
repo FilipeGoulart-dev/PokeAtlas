@@ -1,0 +1,2003 @@
+{
+ "version": "PUE 1.0.9",
+ "source": "Arquivos do jogo (somente leitura): data/maps/*_floors.json, *_events.json e *_zones.json, data/encounters/*.json e data/trainers.json. Gerado por scripts/build-dungeon-inner-maps.mjs.",
+ "zones": {
+  "celadon": {
+   "id": "rocket",
+   "name": "Rocket Hideout",
+   "pt": "Esconderijo Rocket",
+   "theme": "rocket",
+   "intro": "O esconderijo da Equipe Rocket sob o Game Corner de Celadon, andar por andar, desenhado da grade de tiles do jogo: os painéis giratórios (spin tiles) do B2F e do B3F com a direção de cada seta, o elevador, a Lift Key e o Giovanni com o Silph Scope no B4F. Toque num pino para ver o que há ali.",
+   "note": "As setas desenhadas no B2F/B3F são os spin tiles dos dados do jogo (a direção é para onde o painel empurra); os círculos são os tiles de parada. A camada “Painéis giratórios” liga e desliga esse desenho. Não há Pokémon selvagens no esconderijo.",
+   "defaultFloor": "b1f",
+   "defaultPin": "rh-b1f-warp-0",
+   "floors": [
+    {
+     "id": "b1f",
+     "label": "B1F",
+     "cols": 28,
+     "rows": [
+      "############################",
+      "############################",
+      "############......##########",
+      "############......##########",
+      "##########..........########",
+      "##########..........########",
+      "##########..........########",
+      "##########..........########",
+      "#..........................#",
+      "#..........................#",
+      "#..........................#",
+      "###..#####.......#####...###",
+      "###..#####.......#####...###",
+      "#......####.....###........#",
+      "#......###.......##.######.#",
+      "#..###..###.....###.######.#",
+      "#..###..##.......##.######.#",
+      "##......###.....###........#",
+      "#.......##.......##........#",
+      "####################..######",
+      "####################..######",
+      "####################..######",
+      "#...............####..######",
+      "#...............####..######",
+      "#...######........##..######",
+      "#...######........##..######",
+      "#.................##.......#",
+      "#.................##.......#",
+      "#............###############",
+      "#...######...###############",
+      "#...######......############",
+      "#...............############",
+      "#.................##########",
+      "#.................##########"
+     ],
+     "pins": [
+      {
+       "id": "rh-b1f-warp-0",
+       "category": "entrance",
+       "name": "Passagem para Game Corner (Celadon)",
+       "pos": [
+        12,
+        2
+       ],
+       "detail": "Saída da masmorra (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "rh-b1f-warp-1",
+       "category": "entrance",
+       "name": "Passagem para Rocket Hideout B2F",
+       "pos": [
+        17,
+        2
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "rh-b1f-warp-2",
+       "category": "entrance",
+       "name": "Passagem para Rocket Hideout B2F",
+       "pos": [
+        15,
+        30
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "rh-b1f-warp-3",
+       "category": "entrance",
+       "name": "Passagem para Elevador",
+       "pos": [
+        23,
+        25
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo). Ocupa 3 tiles: (23, 25), (24, 25), (25, 25)."
+      },
+      {
+       "id": "rh-b1f-grunt2",
+       "category": "trainer",
+       "name": "Equipe Rocket — Grunt",
+       "pos": [
+        4,
+        9
+       ],
+       "detail": "Equipe: Raticate nv. 26, Raticate nv. 26."
+      },
+      {
+       "id": "rh-b1f-grunt1",
+       "category": "trainer",
+       "name": "Equipe Rocket — Grunt",
+       "pos": [
+        24,
+        12
+       ],
+       "detail": "Equipe: Drowzee nv. 26, Machop nv. 26."
+      },
+      {
+       "id": "rh-b1f-grunt4",
+       "category": "trainer",
+       "name": "Equipe Rocket — Grunt",
+       "pos": [
+        6,
+        32
+       ],
+       "detail": "Equipe: Rattata nv. 24, Raticate nv. 24, Raticate nv. 24, Rattata nv. 24."
+      },
+      {
+       "id": "rh-b1f-grunt3",
+       "category": "trainer",
+       "name": "Equipe Rocket — Grunt",
+       "pos": [
+        10,
+        22
+       ],
+       "detail": "Equipe: Grimer nv. 25, Koffing nv. 25, Koffing nv. 25."
+      },
+      {
+       "id": "rh-b1f-grunt5",
+       "category": "trainer",
+       "name": "Equipe Rocket — Grunt",
+       "pos": [
+        21,
+        27
+       ],
+       "detail": "Equipe: Grimer nv. 27, Koffing nv. 27."
+      },
+      {
+       "id": "rh-b1f-item-escaperope-5-16",
+       "category": "item",
+       "name": "Escape Rope",
+       "pos": [
+        5,
+        16
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "rh-b1f-item-hyperpotion-1-22",
+       "category": "item",
+       "name": "Hyper Potion",
+       "pos": [
+        1,
+        22
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "rh-b1f-item-pp_up-16-17",
+       "category": "item",
+       "name": "PP Up",
+       "pos": [
+        16,
+        17
+       ],
+       "detail": "Item escondido."
+      }
+     ]
+    },
+    {
+     "id": "b2f",
+     "label": "B2F",
+     "cols": 32,
+     "rows": [
+      "################################",
+      "################################",
+      ".....#...........##...####...###",
+      ".###.#.#.#.#.#..###...#####..###",
+      ".............######.....##.....#",
+      "##..#####.#...............#....#",
+      ".#........#....................#",
+      ".#.##.#.#.#...###..............#",
+      "....#.#.#.#...#................#",
+      "###........####.#..............#",
+      "...........##...################",
+      ".##.###.........################",
+      "....#####.......###.....########",
+      ".###...#........###.....########",
+      ".............##.###.......######",
+      ".##.#.#.#.....#...........######",
+      ".#....#.#####.#...........######",
+      "..#.#.#.......#................#",
+      "..#.#.#.......#..##............#",
+      "..#.#.#...#####.################",
+      "......###.......################",
+      "...#############################"
+     ],
+     "overlay": [
+      "                                ",
+      "                                ",
+      "                                ",
+      "                                ",
+      " x w   w w w                    ",
+      "         n  s   w               ",
+      "   e   x   n    w               ",
+      "       n    ex                  ",
+      "           n   x                ",
+      "    e   s s    n                ",
+      "   e   n n   x                  ",
+      "   n    x e e sn                ",
+      "         e e n                  ",
+      "          s w xn                ",
+      " x w   w n  w                   ",
+      "     x    x                     ",
+      "                                ",
+      "     n  s   w                   ",
+      "       n    w                   ",
+      "     n  x                       ",
+      "         e   x                  ",
+      "                                "
+     ],
+     "pins": [
+      {
+       "id": "rh-b2f-warp-0",
+       "category": "entrance",
+       "name": "Passagem para Rocket Hideout B3F",
+       "pos": [
+        21,
+        2
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "rh-b2f-warp-1",
+       "category": "entrance",
+       "name": "Passagem para Rocket Hideout B1F",
+       "pos": [
+        28,
+        2
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "rh-b2f-warp-2",
+       "category": "entrance",
+       "name": "Passagem para Rocket Hideout B1F",
+       "pos": [
+        23,
+        12
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "rh-b2f-warp-3",
+       "category": "entrance",
+       "name": "Passagem para Elevador",
+       "pos": [
+        28,
+        16
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo). Ocupa 2 tiles: (28, 16), (29, 16)."
+      },
+      {
+       "id": "rh-b2f-grunt",
+       "category": "trainer",
+       "name": "Equipe Rocket — Grunt",
+       "pos": [
+        20,
+        6
+       ],
+       "detail": "Equipe: Zubat nv. 22, Koffing nv. 22, Grimer nv. 22, Zubat nv. 22, Raticate nv. 22."
+      },
+      {
+       "id": "rh-b2f-item-xspeed-15-3",
+       "category": "item",
+       "name": "X Speed",
+       "pos": [
+        15,
+        3
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "rh-b2f-item-moonstone-2-5",
+       "category": "item",
+       "name": "Moon Stone",
+       "pos": [
+        2,
+        5
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "rh-b2f-item-tm12-5-7",
+       "category": "item",
+       "name": "TM12 Taunt",
+       "pos": [
+        5,
+        7
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "rh-b2f-item-superpotion-0-14",
+       "category": "item",
+       "name": "Super Potion",
+       "pos": [
+        0,
+        14
+       ],
+       "detail": "Item visível no chão."
+      }
+     ]
+    },
+    {
+     "id": "b3f",
+     "label": "B3F",
+     "cols": 22,
+     "rows": [
+      "######################",
+      "######################",
+      "###................###",
+      "#..................###",
+      "#....................#",
+      "###########..######..#",
+      "###########..######..#",
+      "#............##......#",
+      "#####..#####.##......#",
+      "#............##......#",
+      "##.#.###..#####..#####",
+      "#.........#####..#####",
+      "#.##.#.#..##.##...##.#",
+      "#.##.#.......##......#",
+      "#..........####......#",
+      "#.##....##.###########",
+      "#.......##...#########",
+      "#.......##...#########",
+      "####.##.##...##..#####",
+      "#....#..##...##..#####",
+      "#.......##.......#####",
+      "#.....####.......#####",
+      "#.......##.......#####",
+      "####..####.......#####",
+      "####..####.......#####",
+      "#................#####",
+      "#................#####"
+     ],
+     "overlay": [
+      "                      ",
+      "                      ",
+      "                      ",
+      "                      ",
+      "                      ",
+      "                      ",
+      "                      ",
+      "                      ",
+      "                      ",
+      "  x w e x             ",
+      "         s            ",
+      "  e   x n             ",
+      "                      ",
+      "      e   x           ",
+      "     e e xn           ",
+      "    e n               ",
+      "   e   s              ",
+      "  e   n               ",
+      "    n                 ",
+      "                      ",
+      "       x              ",
+      "                      ",
+      "                      ",
+      "                      ",
+      "                      ",
+      "                      ",
+      "                      "
+     ],
+     "pins": [
+      {
+       "id": "rh-b3f-warp-0",
+       "category": "entrance",
+       "name": "Passagem para Rocket Hideout B2F",
+       "pos": [
+        18,
+        2
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "rh-b3f-warp-1",
+       "category": "entrance",
+       "name": "Passagem para Rocket Hideout B4F",
+       "pos": [
+        15,
+        18
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "rh-b3f-grunt2",
+       "category": "trainer",
+       "name": "Equipe Rocket — Grunt",
+       "pos": [
+        19,
+        9
+       ],
+       "detail": "Equipe: Machop nv. 26, Machop nv. 26."
+      },
+      {
+       "id": "rh-b3f-grunt1",
+       "category": "trainer",
+       "name": "Equipe Rocket — Grunt",
+       "pos": [
+        2,
+        20
+       ],
+       "detail": "Equipe: Rattata nv. 25, Raticate nv. 25, Drowzee nv. 25."
+      },
+      {
+       "id": "rh-b3f-item-rarecandy-12-12",
+       "category": "item",
+       "name": "Rare Candy",
+       "pos": [
+        12,
+        12
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "rh-b3f-item-tm21-19-14",
+       "category": "item",
+       "name": "TM21 Body Slam",
+       "pos": [
+        19,
+        14
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "rh-b3f-item-blackglasses-14-24",
+       "category": "item",
+       "name": "BlackGlasses",
+       "pos": [
+        14,
+        24
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "rh-b3f-item-nugget-1-3",
+       "category": "item",
+       "name": "Nugget",
+       "pos": [
+        1,
+        3
+       ],
+       "detail": "Item escondido."
+      }
+     ]
+    },
+    {
+     "id": "b4f",
+     "label": "B4F",
+     "cols": 24,
+     "rows": [
+      "########################",
+      "########################",
+      "#.#....#########.##.##.#",
+      "##.....#########..###..#",
+      "#.###..#########.#...#.#",
+      "#####.........###.....##",
+      "#.............##..###..#",
+      "#.............###.....##",
+      "#......##.....##.......#",
+      "#########.....##.......#",
+      "#########.....##.......#",
+      "###....##.....##.......#",
+      "#......##.....###..#####",
+      "#..###.##.....###..#####",
+      "#..###......####.....###",
+      "#...........####.....###",
+      "#...........####.......#",
+      "#.............##.......#",
+      "################.......#",
+      "################..######",
+      "###...............######",
+      "#.................######",
+      "#....######.......######",
+      "#....######.......######",
+      "#...........##.........#",
+      "#......................#"
+     ],
+     "pins": [
+      {
+       "id": "rh-b4f-warp-0",
+       "category": "entrance",
+       "name": "Passagem para Rocket Hideout B3F",
+       "pos": [
+        11,
+        15
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "rh-b4f-warp-1",
+       "category": "entrance",
+       "name": "Passagem para Elevador",
+       "pos": [
+        20,
+        23
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo). Ocupa 2 tiles: (20, 23), (21, 23)."
+      },
+      {
+       "id": "giovanni",
+       "category": "trainer",
+       "name": "Giovanni",
+       "pos": [
+        19,
+        4
+       ],
+       "label": true,
+       "detail": "O chefe da Equipe Rocket, no escritório do B4F. Vença-o para ele deixar o Silph Scope no chão ao lado. A equipe dele neste encontro não está em trainers.json dos dados — sem inventar."
+      },
+      {
+       "id": "silph-scope",
+       "category": "item",
+       "name": "Silph Scope",
+       "pos": [
+        20,
+        5
+       ],
+       "label": true,
+       "detail": "Item-chave deixado pelo Giovanni após a batalha: revela os fantasmas da Torre Pokémon (o Marowak do 6F)."
+      },
+      {
+       "id": "rh-b4f-grunt1",
+       "category": "trainer",
+       "name": "Equipe Rocket — Grunt",
+       "pos": [
+        4,
+        2
+       ],
+       "detail": "Equipe: Koffing nv. 26, Zubat nv. 26."
+      },
+      {
+       "id": "lift-key",
+       "category": "item",
+       "name": "Lift Key",
+       "pos": [
+        3,
+        2
+       ],
+       "label": true,
+       "detail": "Chave do elevador do esconderijo, guardada pelo Grunt do canto noroeste do B4F."
+      },
+      {
+       "id": "rh-b4f-grunt3",
+       "category": "trainer",
+       "name": "Equipe Rocket — Grunt",
+       "pos": [
+        19,
+        14
+       ],
+       "detail": "Equipe: Ekans nv. 28, Sandshrew nv. 28, Arbok nv. 28."
+      },
+      {
+       "id": "rh-b4f-grunt2",
+       "category": "trainer",
+       "name": "Equipe Rocket — Grunt",
+       "pos": [
+        16,
+        14
+       ],
+       "detail": "Equipe: Sandshrew nv. 28, Ekans nv. 28, Sandslash nv. 28."
+      },
+      {
+       "id": "rh-b4f-item-tm49-1-6",
+       "category": "item",
+       "name": "TM49 Swords Dance",
+       "pos": [
+        1,
+        6
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "rh-b4f-item-maxether-4-14",
+       "category": "item",
+       "name": "Max Ether",
+       "pos": [
+        4,
+        14
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "rh-b4f-item-calcium-6-23",
+       "category": "item",
+       "name": "Calcium",
+       "pos": [
+        6,
+        23
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "rh-b4f-item-nest_ball-22-6",
+       "category": "item",
+       "name": "Nest Ball",
+       "pos": [
+        22,
+        6
+       ],
+       "detail": "Item escondido."
+      },
+      {
+       "id": "rh-b4f-item-net_ball-16-6",
+       "category": "item",
+       "name": "Net Ball",
+       "pos": [
+        16,
+        6
+       ],
+       "detail": "Item escondido."
+      }
+     ]
+    },
+    {
+     "id": "lift",
+     "label": "Elevador",
+     "cols": 5,
+     "rows": [
+      "#####",
+      "#####",
+      "#####",
+      ".....",
+      ".....",
+      ".....",
+      "#####"
+     ],
+     "pins": [
+      {
+       "id": "rh-lift-warp-0",
+       "category": "entrance",
+       "name": "Passagem para Elevador (destino escolhido)",
+       "pos": [
+        1,
+        5
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo). Ocupa 2 tiles: (1, 5), (2, 5)."
+      }
+     ]
+    }
+   ],
+   "tables": {}
+  },
+  "tower": {
+   "id": "tower",
+   "name": "Pokémon Tower",
+   "pt": "Torre Pokémon",
+   "theme": "tower",
+   "intro": "A Torre Pokémon de Lavender, andar por andar, desenhada da grade de tiles do jogo: as lápides, as Médiums, o rival Blue no 2F, a zona purificada que cura o time no 5F, o Marowak fantasma no 6F e o Sr. Fuji no topo. Toque num pino para ver o que há ali.",
+   "note": "No 6F e no 7F o desenho usa a grade final do PUE (arena aberta, sem as lápides removidas). O 1F e o 2F não têm Pokémon selvagens; a tabela do 6F vem vazia nos dados — o encontro do andar é o Marowak fantasma.",
+   "defaultFloor": "1f",
+   "defaultPin": "pt-1f-warp-0",
+   "floors": [
+    {
+     "id": "1f",
+     "label": "1F",
+     "cols": 24,
+     "rows": [
+      "########################",
+      "########################",
+      "#########.....##########",
+      "#######.........########",
+      "#####.............######",
+      "####...............#####",
+      "###.................####",
+      "###.................####",
+      "##.................#####",
+      "##.................#####",
+      "##.................#####",
+      "##...................###",
+      "##.............#########",
+      "###............#....####",
+      "###............#....####",
+      "####...........#...#####",
+      "######.........#.#######",
+      "#########.....##########",
+      "##########...###########",
+      "########################"
+     ],
+     "pins": [
+      {
+       "id": "pt-1f-warp-0",
+       "category": "entrance",
+       "name": "Passagem para Lavender Town",
+       "pos": [
+        10,
+        19
+       ],
+       "detail": "Saída da masmorra (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "pt-1f-warp-1",
+       "category": "entrance",
+       "name": "Passagem para Lavender Town",
+       "pos": [
+        11,
+        18
+       ],
+       "detail": "Saída da masmorra (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "pt-1f-warp-2",
+       "category": "entrance",
+       "name": "Passagem para Lavender Town",
+       "pos": [
+        12,
+        19
+       ],
+       "detail": "Saída da masmorra (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "pt-1f-warp-3",
+       "category": "entrance",
+       "name": "Passagem para Pokémon Tower 2F",
+       "pos": [
+        18,
+        9
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "pt-1f-workerf",
+       "category": "npc",
+       "name": "Funcionária (NPC)",
+       "pos": [
+        18,
+        13
+       ],
+       "detail": "NPC do saguão do 1F, perto do balcão."
+      },
+      {
+       "id": "pt-1f-channeler",
+       "category": "npc",
+       "name": "Médium (NPC)",
+       "pos": [
+        18,
+        7
+       ],
+       "detail": "Médium do saguão, sem batalha neste andar."
+      },
+      {
+       "id": "pt-1f-woman1",
+       "category": "npc",
+       "name": "Visitante (NPC)",
+       "pos": [
+        15,
+        6
+       ],
+       "detail": "Visitante de luto no 1F (sem nome próprio nos dados do jogo)."
+      },
+      {
+       "id": "pt-1f-woman2",
+       "category": "npc",
+       "name": "Visitante (NPC)",
+       "pos": [
+        7,
+        8
+       ],
+       "detail": "Visitante de luto no 1F (sem nome próprio nos dados do jogo)."
+      },
+      {
+       "id": "pt-1f-baldingman",
+       "category": "npc",
+       "name": "Homem careca (NPC)",
+       "pos": [
+        8,
+        12
+       ],
+       "detail": "NPC do 1F (sem nome próprio nos dados do jogo)."
+      }
+     ]
+    },
+    {
+     "id": "2f",
+     "label": "2F",
+     "cols": 24,
+     "rows": [
+      "########################",
+      "########################",
+      "########################",
+      "#########.......########",
+      "#########.........######",
+      "########...........#####",
+      "###.................####",
+      "###....#########....####",
+      "####...###.........#####",
+      "####.#####...#####.#####",
+      "####.#####...#####.#####",
+      "####...###.........#####",
+      "##.....###...........###",
+      "###.#########.......####",
+      "#############..####.####",
+      "####...............#####",
+      "######...........#######",
+      "########################",
+      "########################",
+      "########################"
+     ],
+     "overlay": [
+      "                        ",
+      "                        ",
+      "                        ",
+      "                        ",
+      "        T               ",
+      "      TT                ",
+      "                        ",
+      "       TTTTTTTTT        ",
+      "   T   TTT         T    ",
+      "     TTTTT   TTTTT      ",
+      "     TTTTT   TTTTT      ",
+      "       TTT              ",
+      "       TTT              ",
+      "    TTTTTTTTT           ",
+      "   TTTTTTTTTT  TTTT     ",
+      "                        ",
+      "                        ",
+      "         TTTTT          ",
+      "                        ",
+      "                        "
+     ],
+     "pins": [
+      {
+       "id": "pt-2f-warp-0",
+       "category": "entrance",
+       "name": "Passagem para Pokémon Tower 3F",
+       "pos": [
+        4,
+        10
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "pt-2f-warp-1",
+       "category": "entrance",
+       "name": "Passagem para Pokémon Tower 1F",
+       "pos": [
+        18,
+        10
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "rival-blue",
+       "category": "trainer",
+       "name": "Rival Blue",
+       "pos": [
+        16,
+        5
+       ],
+       "detail": "O rival Blue espera no 2F para batalhar. Equipe: Pidgeotto nv. 25, Growlithe nv. 23, Exeggcute nv. 22, Kadabra nv. 20, Wartortle nv. 25.",
+       "label": true
+      },
+      {
+       "id": "pt-2f-channeler",
+       "category": "npc",
+       "name": "Médium (NPC)",
+       "pos": [
+        3,
+        7
+       ],
+       "detail": "Médium do saguão, sem batalha neste andar."
+      }
+     ]
+    },
+    {
+     "id": "3f",
+     "label": "3F",
+     "cols": 24,
+     "rows": [
+      "########################",
+      "########################",
+      "#########.....##########",
+      "#########.......########",
+      "#########.........######",
+      "####...............#####",
+      "###...#############.####",
+      "###...#.............####",
+      "##....#..........#.#####",
+      "####..#...###...#..#####",
+      "####..#...###...#..#####",
+      "####..#.........#..#####",
+      "##....#.........#..#####",
+      "###...#...#######.######",
+      "###.................####",
+      "#######..........#######",
+      "#######..........#######",
+      "########################",
+      "########################",
+      "########################"
+     ],
+     "overlay": [
+      "                        ",
+      "                        ",
+      "                        ",
+      "                        ",
+      "        T               ",
+      "                        ",
+      "      TTTTTTTTTTTTT     ",
+      "      T                 ",
+      "      T          T T    ",
+      "      T   TTT   T       ",
+      "      T   TTT   T       ",
+      "      T         T       ",
+      "      T         T  TT   ",
+      "      T   TTTTTTT TT    ",
+      "                        ",
+      "    TTT          TT     ",
+      "      T                 ",
+      "         TTTTT          ",
+      "                        ",
+      "                        "
+     ],
+     "pins": [
+      {
+       "id": "pt-3f-warp-0",
+       "category": "entrance",
+       "name": "Passagem para Pokémon Tower 2F",
+       "pos": [
+        4,
+        10
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "pt-3f-warp-1",
+       "category": "entrance",
+       "name": "Passagem para Pokémon Tower 4F",
+       "pos": [
+        18,
+        10
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "pt-3f-patricia",
+       "category": "trainer",
+       "name": "Médium Patricia",
+       "pos": [
+        10,
+        14
+       ],
+       "detail": "Equipe: Gastly nv. 22."
+      },
+      {
+       "id": "pt-3f-carly",
+       "category": "trainer",
+       "name": "Médium Carly",
+       "pos": [
+        9,
+        9
+       ],
+       "detail": "Equipe: Gastly nv. 24."
+      },
+      {
+       "id": "pt-3f-hope",
+       "category": "trainer",
+       "name": "Médium Hope",
+       "pos": [
+        12,
+        4
+       ],
+       "detail": "Equipe: Gastly nv. 23."
+      },
+      {
+       "id": "pt-3f-item-escaperope-13-2",
+       "category": "item",
+       "name": "Escape Rope",
+       "pos": [
+        13,
+        2
+       ],
+       "detail": "Item visível no chão."
+      }
+     ]
+    },
+    {
+     "id": "4f",
+     "label": "4F",
+     "cols": 24,
+     "rows": [
+      "########################",
+      "########################",
+      "#########.....##########",
+      "#######.........########",
+      "#####.....#...##########",
+      "####..###.#.##....######",
+      "###.......#.....##..####",
+      "###...###..####.....####",
+      "####......#........#####",
+      "####......#........#####",
+      "####...###..###....#####",
+      "####...#...#.......#####",
+      "##.....###..###..#######",
+      "###..#..............####",
+      "###...#.##...####...####",
+      "####.......#.......#####",
+      "#########...##...#######",
+      "###########...##########",
+      "########################",
+      "########################"
+     ],
+     "overlay": [
+      "                        ",
+      "                        ",
+      "                        ",
+      "                        ",
+      "          T   TT        ",
+      "      TTT T TT          ",
+      "          T     TT      ",
+      "      TTT  TTTT         ",
+      "          T        T    ",
+      "          T             ",
+      "       TTT  TTT         ",
+      "       T   T            ",
+      "       TTT  TTT  T      ",
+      "     T                  ",
+      "      T TT   TTTT       ",
+      "           T            ",
+      "      TTT   TT          ",
+      "         TT             ",
+      "                        ",
+      "                        "
+     ],
+     "pins": [
+      {
+       "id": "pt-4f-warp-0",
+       "category": "entrance",
+       "name": "Passagem para Pokémon Tower 5F",
+       "pos": [
+        4,
+        10
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "pt-4f-warp-1",
+       "category": "entrance",
+       "name": "Passagem para Pokémon Tower 3F",
+       "pos": [
+        18,
+        10
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "pt-4f-laurel",
+       "category": "trainer",
+       "name": "Médium Laurel",
+       "pos": [
+        17,
+        7
+       ],
+       "detail": "Equipe: Gastly nv. 23, Gastly nv. 23."
+      },
+      {
+       "id": "pt-4f-jody",
+       "category": "trainer",
+       "name": "Médium Jody",
+       "pos": [
+        15,
+        13
+       ],
+       "detail": "Equipe: Gastly nv. 22."
+      },
+      {
+       "id": "pt-4f-paula",
+       "category": "trainer",
+       "name": "Médium Paula",
+       "pos": [
+        4,
+        12
+       ],
+       "detail": "Equipe: Gastly nv. 24."
+      },
+      {
+       "id": "pt-4f-item-elixir-12-11",
+       "category": "item",
+       "name": "Elixir",
+       "pos": [
+        12,
+        11
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "pt-4f-item-awakening-8-11",
+       "category": "item",
+       "name": "Awakening",
+       "pos": [
+        8,
+        11
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "pt-4f-item-greatball-11-16",
+       "category": "item",
+       "name": "Great Ball",
+       "pos": [
+        11,
+        16
+       ],
+       "detail": "Item visível no chão."
+      }
+     ]
+    },
+    {
+     "id": "5f",
+     "label": "5F",
+     "cols": 24,
+     "rows": [
+      "########################",
+      "########################",
+      "#########.....##########",
+      "#######.........########",
+      "#####..####..###..######",
+      "####..##.......###.#####",
+      "###.................####",
+      "###.....#####.......####",
+      "##...###.......###.#####",
+      "####.###.......###.#####",
+      "####.###.......###.#####",
+      "####.#.......##....#####",
+      "##...#....###........###",
+      "###..##..........#######",
+      "###..##.........#...####",
+      "####..####...###...#####",
+      "######...........#######",
+      "#########.....##########",
+      "########################",
+      "########################"
+     ],
+     "overlay": [
+      "                        ",
+      "                        ",
+      "                        ",
+      "                        ",
+      "        TTT  TTT        ",
+      "      TT       TTT      ",
+      "                        ",
+      "        TTTTT           ",
+      "     TTT       TTT T    ",
+      "     TTT       TTT      ",
+      "     TTT       TTT      ",
+      "     T       TT         ",
+      "     T    TTT           ",
+      "     TT          TTT    ",
+      "     TT         T       ",
+      "      TTTT   TTT        ",
+      "                        ",
+      "                        ",
+      "                        ",
+      "                        "
+     ],
+     "pins": [
+      {
+       "id": "pt-5f-warp-0",
+       "category": "entrance",
+       "name": "Passagem para Pokémon Tower 4F",
+       "pos": [
+        4,
+        10
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "pt-5f-warp-1",
+       "category": "entrance",
+       "name": "Passagem para Pokémon Tower 6F",
+       "pos": [
+        18,
+        10
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "pt-5f-ruth",
+       "category": "trainer",
+       "name": "Médium Ruth",
+       "pos": [
+        11,
+        4
+       ],
+       "detail": "Equipe: Gastly nv. 22."
+      },
+      {
+       "id": "pt-5f-tammy",
+       "category": "trainer",
+       "name": "Médium Tammy",
+       "pos": [
+        19,
+        7
+       ],
+       "detail": "Equipe: Haunter nv. 23."
+      },
+      {
+       "id": "pt-5f-karina",
+       "category": "trainer",
+       "name": "Médium Karina",
+       "pos": [
+        7,
+        12
+       ],
+       "detail": "Equipe: Gastly nv. 24."
+      },
+      {
+       "id": "pt-5f-janae",
+       "category": "trainer",
+       "name": "Médium Janae",
+       "pos": [
+        11,
+        16
+       ],
+       "detail": "Equipe: Gastly nv. 22."
+      },
+      {
+       "id": "pt-5f-channeler",
+       "category": "npc",
+       "name": "Médium (NPC)",
+       "pos": [
+        12,
+        8
+       ],
+       "detail": "Médium do saguão, sem batalha neste andar."
+      },
+      {
+       "id": "pt-5f-item-nugget-6-16",
+       "category": "item",
+       "name": "Nugget",
+       "pos": [
+        6,
+        16
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "pt-5f-item-cleansetag-11-9",
+       "category": "item",
+       "name": "Cleanse Tag",
+       "pos": [
+        11,
+        9
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "pt-5f-item-big_mushroom-7-3",
+       "category": "item",
+       "name": "Big Mushroom",
+       "pos": [
+        7,
+        3
+       ],
+       "detail": "Item escondido."
+      },
+      {
+       "id": "purified-zone",
+       "category": "sublocal",
+       "name": "Zona purificada",
+       "pos": [
+        12,
+        9
+       ],
+       "label": true,
+       "detail": "O círculo purificado do 5F (tiles de gatilho nos dados do jogo): entrar cura todo o time. A Médium no meio explica o ritual."
+      }
+     ]
+    },
+    {
+     "id": "6f",
+     "label": "6F",
+     "cols": 24,
+     "rows": [
+      "########################",
+      "########################",
+      "########################",
+      "###................#####",
+      "###................#####",
+      "###................#####",
+      "###................#####",
+      "###................#####",
+      "###................#####",
+      "###................#####",
+      "###................#####",
+      "###................#####",
+      "###................#####",
+      "###................#####",
+      "###................#####",
+      "###................#####",
+      "###########...##########",
+      "###########...##########",
+      "########################",
+      "########################"
+     ],
+     "pins": [
+      {
+       "id": "pt-6f-warp-0",
+       "category": "entrance",
+       "name": "Passagem para Pokémon Tower 7F",
+       "pos": [
+        11,
+        16
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "pt-6f-warp-1",
+       "category": "entrance",
+       "name": "Passagem para Pokémon Tower 5F",
+       "pos": [
+        18,
+        10
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "pt-6f-angelica",
+       "category": "trainer",
+       "name": "Médium Angelica",
+       "pos": [
+        13,
+        10
+       ],
+       "detail": "Equipe: Gastly nv. 22, Gastly nv. 22, Gastly nv. 22."
+      },
+      {
+       "id": "pt-6f-jennifer",
+       "category": "trainer",
+       "name": "Médium Jennifer",
+       "pos": [
+        18,
+        6
+       ],
+       "detail": "Equipe: Gastly nv. 24."
+      },
+      {
+       "id": "pt-6f-emilia",
+       "category": "trainer",
+       "name": "Médium Emilia",
+       "pos": [
+        9,
+        6
+       ],
+       "detail": "Equipe: Gastly nv. 24."
+      },
+      {
+       "id": "pt-6f-item-rarecandy-5-15",
+       "category": "item",
+       "name": "Rare Candy",
+       "pos": [
+        5,
+        15
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "pt-6f-item-xaccuracy-15-15",
+       "category": "item",
+       "name": "X Accuracy",
+       "pos": [
+        15,
+        15
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "marowak-ghost",
+       "category": "npc",
+       "name": "Marowak fantasma",
+       "pos": [
+        11,
+        15
+       ],
+       "label": true,
+       "detail": "O fantasma que bloqueia a escada para o 7F: Marowak de nv. 30. Sem o Silph Scope (Esconderijo Rocket) ele não pode ser identificado nem atingido normalmente."
+      }
+     ]
+    },
+    {
+     "id": "7f",
+     "label": "7F",
+     "cols": 24,
+     "rows": [
+      "########################",
+      "########################",
+      "###..................###",
+      "###..................###",
+      "###..................###",
+      "###..................###",
+      "###..................###",
+      "###..................###",
+      "###..................###",
+      "###..................###",
+      "###..................###",
+      "###..................###",
+      "###..................###",
+      "###..................###",
+      "###..................###",
+      "####.######...####.#####",
+      "###########...##########",
+      "###########...##########",
+      "########################",
+      "########################"
+     ],
+     "pins": [
+      {
+       "id": "pt-7f-warp-0",
+       "category": "entrance",
+       "name": "Passagem para Pokémon Tower 6F",
+       "pos": [
+        11,
+        16
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "mr-fuji",
+       "category": "npc",
+       "name": "Sr. Fuji",
+       "pos": [
+        11,
+        4
+       ],
+       "label": true,
+       "detail": "O Sr. Fuji, no topo da torre (7F), guardado pelos Grunts da Equipe Rocket. Ao falar com ele, vocês voltam para a Casa dos Voluntários de Lavender."
+      },
+      {
+       "id": "pt-7f-grunt1",
+       "category": "trainer",
+       "name": "Equipe Rocket — Grunt",
+       "pos": [
+        9,
+        10
+       ],
+       "detail": "Equipe: Zubat nv. 25, Zubat nv. 25, Golbat nv. 25."
+      },
+      {
+       "id": "pt-7f-grunt2",
+       "category": "trainer",
+       "name": "Equipe Rocket — Grunt",
+       "pos": [
+        13,
+        8
+       ],
+       "detail": "Equipe: Koffing nv. 26, Drowzee nv. 26."
+      },
+      {
+       "id": "pt-7f-grunt3",
+       "category": "trainer",
+       "name": "Equipe Rocket — Grunt",
+       "pos": [
+        9,
+        6
+       ],
+       "detail": "Equipe: Zubat nv. 23, Rattata nv. 23, Raticate nv. 23, Zubat nv. 23."
+      },
+      {
+       "id": "pt-7f-item-soothe_bell-11-4",
+       "category": "item",
+       "name": "Soothe Bell",
+       "pos": [
+        11,
+        4
+       ],
+       "detail": "Item escondido."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "pokemon_tower_1f": {
+     "area": "Pokémon Tower 1F",
+     "areaPt": "Torre Pokémon 1F",
+     "floor": "1f",
+     "note": "Sem Pokémon selvagens neste andar nos dados do jogo.",
+     "entries": []
+    },
+    "pokemon_tower_2f": {
+     "area": "Pokémon Tower 2F",
+     "areaPt": "Torre Pokémon 2F",
+     "floor": "2f",
+     "note": "Sem Pokémon selvagens neste andar nos dados do jogo.",
+     "entries": []
+    },
+    "pokemon_tower_3f": {
+     "area": "Pokémon Tower 3F",
+     "areaPt": "Torre Pokémon 3F",
+     "floor": "3f",
+     "entries": [
+      {
+       "species": "Cubone",
+       "min": 15,
+       "max": 17,
+       "weight": 50,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Gastly",
+       "min": 13,
+       "max": 19,
+       "weight": 50,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "pokemon_tower_4f": {
+     "area": "Pokémon Tower 4F",
+     "areaPt": "Torre Pokémon 4F",
+     "floor": "4f",
+     "entries": [
+      {
+       "species": "Cubone",
+       "min": 15,
+       "max": 17,
+       "weight": 50,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Gastly",
+       "min": 13,
+       "max": 19,
+       "weight": 50,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "pokemon_tower_5f": {
+     "area": "Pokémon Tower 5F",
+     "areaPt": "Torre Pokémon 5F",
+     "floor": "5f",
+     "entries": [
+      {
+       "species": "Cubone",
+       "min": 15,
+       "max": 17,
+       "weight": 48,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Gastly",
+       "min": 13,
+       "max": 19,
+       "weight": 48,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Haunter",
+       "min": 25,
+       "max": 26,
+       "weight": 4,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "pokemon_tower_6f": {
+     "area": "Pokémon Tower 6F",
+     "areaPt": "Torre Pokémon 6F",
+     "floor": "6f",
+     "note": "A tabela de selvagens do 6F vem vazia nos dados do jogo 1.0.9; o encontro marcante do andar é o Marowak fantasma de nv. 30.",
+     "entries": []
+    },
+    "pokemon_tower_7f": {
+     "area": "Pokémon Tower 7F",
+     "areaPt": "Torre Pokémon 7F",
+     "floor": "7f",
+     "entries": [
+      {
+       "species": "Gastly",
+       "min": 15,
+       "max": 19,
+       "weight": 80,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Haunter",
+       "min": 25,
+       "max": 28,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Cubone",
+       "min": 17,
+       "max": 19,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    }
+   }
+  },
+  "diglett": {
+   "id": "diglett",
+   "name": "Diglett's Cave",
+   "pt": "Caverna de Diglett",
+   "theme": "cave",
+   "intro": "A Caverna de Diglett inteira: as entradas da Rota 2 (norte) e da Rota 11 (sul) e o túnel do B1F desenhado da grade de tiles do jogo, já com as salas laterais do PUE — jardim dos Paras, poleiro, toca funda e os bolsões de cogumelos. Toque num pino para ver o que há ali.",
+   "note": "Os sublocais são as subzonas nomeadas nos dados do jogo; o pino fica no tile andável mais próximo do centro de cada subzona. Diglett e Dugtrio dominam os encontros do túnel.",
+   "defaultFloor": "b1f",
+   "defaultPin": "sub-b1f_paras",
+   "floors": [
+    {
+     "id": "north",
+     "label": "Entrada N",
+     "cols": 10,
+     "rows": [
+      "##########",
+      "##########",
+      "##......##",
+      "##......##",
+      "##......##",
+      "##......##",
+      "##......##",
+      "##########"
+     ],
+     "pins": [
+      {
+       "id": "dc-north-warp-0",
+       "category": "entrance",
+       "name": "Passagem para Diglett's Cave B1F",
+       "pos": [
+        6,
+        4
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "dc-north-warp-1",
+       "category": "entrance",
+       "name": "Passagem para Rota 2",
+       "pos": [
+        4,
+        6
+       ],
+       "detail": "Saída da masmorra (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "dc-hiker",
+       "category": "npc",
+       "name": "Montanhista (NPC)",
+       "pos": [
+        4,
+        4
+       ],
+       "detail": "NPC da entrada norte, do lado da Rota 2."
+      }
+     ]
+    },
+    {
+     "id": "b1f",
+     "label": "B1F",
+     "cols": 85,
+     "rows": [
+      "#####################################################################################",
+      "#####################################################################################",
+      "#####################################################################################",
+      "##..#################################################################################",
+      "##..#################################################################################",
+      "##..#################################################################################",
+      "##..#################################################################################",
+      "##.....##############################################################################",
+      "##......#############################################################################",
+      "##.......############################################################################",
+      "##.......####.....###################################################################",
+      "#######.....#.....###################################################################",
+      "#######...........###################################################################",
+      "#######...........###################################################################",
+      "#########....###################################.............########################",
+      "###########..###################################.............########################",
+      "###########..###################################.............########################",
+      "###########..##############################..................########################",
+      "###########..........######################..................########################",
+      "###########............####################..................########################",
+      "###########............####################...##.............########################",
+      "#############..#.#............#############...##.............########################",
+      "####################...........############...##.............########################",
+      "####################...........############...#######################################",
+      "##########################.......##########...#######################################",
+      "#############################........######...#######################################",
+      "#############################.................#######################################",
+      "################################..............#######################################",
+      "#################################.............#######################################",
+      "#################################.......#############################################",
+      "####################################....######.....##################################",
+      "####################################....######.....##################################",
+      "####################################....######.....##################################",
+      "####################################....######.....##################################",
+      "####################################....######.....##################################",
+      "####################################...........######################################",
+      "####################################......###########################################",
+      "#####################################.............###################################",
+      "######################################............###################################",
+      "######################################............###################################",
+      "#######################################..........####################################",
+      "#########################################...........#.###############################",
+      "#########################################...##.........##############################",
+      "#########################################...##..........#############################",
+      "#########################################...###.........#############################",
+      "#########################################...####........#############################",
+      "################...............##########...#######......############################",
+      "################...............##########...#########....############################",
+      "################...............##########...##########......#########################",
+      "################...............##########...##########......#########################",
+      "################...............##########...##########..................#############",
+      "################............................##########..................#############",
+      "################............................###########.#...............#############",
+      "################............................#################...........#############",
+      "################...............###################################.......############",
+      "################...............#####################################.....############",
+      "################...............###################.............###........###########",
+      "################...............###################........................###########",
+      "################...............###################........................###########",
+      "##################################################........................###########",
+      "##################################################.............###........###########",
+      "##################################################.............######.....###########",
+      "##################################################.............#####......###########",
+      "##################################################.............#####......###########",
+      "##################################################.............#####......###########",
+      "####################################################################......###########",
+      "######################################################################......#########",
+      "#######################################################################.......#######",
+      "#######################################################################........######",
+      "#########################################################################.......#####",
+      "##########################################################################......#####",
+      "#############################################################################......##",
+      "##############################################################################.....##",
+      "#####################################################################################",
+      "#####################################################################################",
+      "#####################################################################################",
+      "#####################################################################################",
+      "#####################################################################################",
+      "#####################################################################################",
+      "#####################################################################################"
+     ],
+     "pins": [
+      {
+       "id": "sub-b1f_north",
+       "category": "sublocal",
+       "name": "Trecho norte",
+       "pos": [
+        5,
+        10
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_north). Ponto de referência: estalagmite."
+      },
+      {
+       "id": "sub-b1f_west",
+       "category": "sublocal",
+       "name": "Trecho oeste",
+       "pos": [
+        18,
+        21
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_west). Ponto de referência: cogumelos."
+      },
+      {
+       "id": "sub-b1f_bend",
+       "category": "sublocal",
+       "name": "Curva do túnel",
+       "pos": [
+        31,
+        26
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_bend). Ponto de referência: cristais."
+      },
+      {
+       "id": "sub-b1f_middle",
+       "category": "sublocal",
+       "name": "Meio do túnel",
+       "pos": [
+        50,
+        42
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_middle). Ponto de referência: fósseis."
+      },
+      {
+       "id": "sub-b1f_east",
+       "category": "sublocal",
+       "name": "Trecho leste",
+       "pos": [
+        63,
+        50
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_east). Ponto de referência: poça."
+      },
+      {
+       "id": "sub-b1f_south",
+       "category": "sublocal",
+       "name": "Trecho sul",
+       "pos": [
+        76,
+        67
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_south). Ponto de referência: estalagmite."
+      },
+      {
+       "id": "sub-b1f_paras",
+       "category": "sublocal",
+       "name": "Jardim dos Paras",
+       "pos": [
+        54,
+        18
+       ],
+       "label": true,
+       "detail": "Subzona dos dados do jogo (b1f_paras). Sala lateral de chefe do PUE: o jardim de cogumelos dos Paras."
+      },
+      {
+       "id": "sub-b1f_roost",
+       "category": "sublocal",
+       "name": "Poleiro (Roost)",
+       "pos": [
+        23,
+        52
+       ],
+       "label": true,
+       "detail": "Subzona dos dados do jogo (b1f_roost). Sala lateral de chefe do PUE: poleiro no oeste do túnel."
+      },
+      {
+       "id": "sub-b1f_barrow",
+       "category": "sublocal",
+       "name": "Toca funda (Barrow)",
+       "pos": [
+        56,
+        60
+       ],
+       "label": true,
+       "detail": "Subzona dos dados do jogo (b1f_barrow). Sala lateral de chefe do PUE: toca funda no sudeste do túnel."
+      },
+      {
+       "id": "sub-b1f_spore",
+       "category": "sublocal",
+       "name": "Bolsão de esporos",
+       "pos": [
+        15,
+        12
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_spore). Bolsão lateral de cogumelos do PUE."
+      },
+      {
+       "id": "sub-b1f_blind",
+       "category": "sublocal",
+       "name": "Bolsão cego",
+       "pos": [
+        48,
+        32
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_blind). Bolsão lateral sem saída do PUE."
+      },
+      {
+       "id": "sub-b1f_gallery",
+       "category": "sublocal",
+       "name": "Galeria de cogumelos",
+       "pos": [
+        68,
+        58
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_gallery). Bolsão lateral de cogumelos do PUE."
+      },
+      {
+       "id": "dc-b1f-warp-0",
+       "category": "entrance",
+       "name": "Passagem para Entrada norte (Rota 2)",
+       "pos": [
+        3,
+        3
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "dc-b1f-warp-1",
+       "category": "entrance",
+       "name": "Passagem para Entrada sul (Rota 11)",
+       "pos": [
+        82,
+        71
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      }
+     ]
+    },
+    {
+     "id": "south",
+     "label": "Entrada S",
+     "cols": 10,
+     "rows": [
+      "##########",
+      "##########",
+      "##......##",
+      "##......##",
+      "##......##",
+      "##......##",
+      "##......##",
+      "##########"
+     ],
+     "pins": [
+      {
+       "id": "dc-south-warp-0",
+       "category": "entrance",
+       "name": "Passagem para Rota 11",
+       "pos": [
+        4,
+        6
+       ],
+       "detail": "Saída da masmorra (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "dc-south-warp-1",
+       "category": "entrance",
+       "name": "Passagem para Diglett's Cave B1F",
+       "pos": [
+        6,
+        4
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "dc-old-man",
+       "category": "npc",
+       "name": "Senhor (NPC)",
+       "pos": [
+        4,
+        4
+       ],
+       "detail": "NPC da entrada sul, do lado da Rota 11."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "digletts_cave": {
+     "area": "Diglett's Cave",
+     "areaPt": "Caverna de Diglett (B1F)",
+     "floor": "b1f",
+     "entries": [
+      {
+       "species": "Dugtrio",
+       "min": 26,
+       "max": 28,
+       "weight": 30,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Diglett",
+       "min": 15,
+       "max": 19,
+       "weight": 30,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Zubat",
+       "min": 14,
+       "max": 17,
+       "weight": 30,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Paras",
+       "min": 14,
+       "max": 17,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    }
+   }
+  }
+ }
+}
