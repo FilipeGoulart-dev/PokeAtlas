@@ -1422,6 +1422,15 @@
        "weight": 4,
        "time": "night",
        "behaviour": "passive"
+      },
+      {
+       "species": "Ditto",
+       "min": 6,
+       "max": 10,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -1490,6 +1499,15 @@
         4,
         6
        ]
+      },
+      {
+       "species": "Ditto",
+       "min": 6,
+       "max": 9,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -1530,6 +1548,15 @@
        "weight": 1,
        "time": "any",
        "behaviour": "passive"
+      },
+      {
+       "species": "Ditto",
+       "min": 8,
+       "max": 10,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },

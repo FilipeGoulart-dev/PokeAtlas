@@ -7,8 +7,16 @@ export const encounterCeilingNote = levelCeilings
   ? `Teto do Vale do Oeste e das Profundezas. Até 4 insígnias, Nv. ${levelCeilings.badges[4]}. Com 5, 6, 7 e 8 insígnias, Nv. ${levelCeilings.badges.slice(5).join(', ')}, respectivamente. Após o Hall da Fama, Nv. ${levelCeilings.champion}.`
   : '';
 
-export function encounterLevelLabel({ min, max, scalesWithParty, partyLevelRange, levelText }) {
+export function encounterLevelLabel({
+  min,
+  max,
+  scalesWithParty,
+  partyLevelRange,
+  levelText,
+  disguised,
+}) {
   if (levelText) return levelText;
+  if (disguised) return 'Nível varia com o encontro';
   if (scalesWithParty) {
     const [from, to] = partyLevelRange || [0, 100];
     const cap = levelCeilings?.champion ?? 100;

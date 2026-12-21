@@ -1003,9 +1003,11 @@ export default function WorldMap({
                             <b>
                               {e.note
                                 ? e.method
-                                : Number.isFinite(e.weight)
-                                  ? `Peso ${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(e.weight)}`
-                                  : `${formatChance(e.chance)}${e.estimated ? ' estimada · Coop' : ''}`}
+                                : e.disguised
+                                  ? 'Disfarçado'
+                                  : Number.isFinite(e.weight)
+                                    ? `Peso ${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(e.weight)}`
+                                    : `${formatChance(e.chance)}${e.estimated ? ' estimada · Coop' : ''}`}
                             </b>
                             {!e.note && (
                               <span title={periodLabels[e.period]}>

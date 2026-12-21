@@ -512,7 +512,7 @@ export default function ViridianForestInnerMap({ highlightTable = null }) {
         <h4>
           <MapPin size={15} aria-hidden="true" /> Mapa interno
         </h4>
-        <span>Dados do jogo · {data.version}</span>
+        <span>Mapa · {data.version}</span>
       </div>
       <p className="vf-inner-intro">
         A floresta por dentro, desenhada das coordenadas do jogo, num mapa só com três áreas:

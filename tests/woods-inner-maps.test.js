@@ -76,7 +76,7 @@ test('spawn zones e tabelas de encontro conferem', () => {
   assert.equal(woods.floors[0].habitat.length, 6);
   assert.deepEqual(
     Object.fromEntries(Object.entries(woods.tables).map(([id, t]) => [id, t.entries.length])),
-    { old_woods: 16, old_woods_horda: 5, old_woods_tronco: 4, pond_swim: 6 },
+    { old_woods: 17, old_woods_horda: 6, old_woods_tronco: 5, pond_swim: 6 },
   );
   const herd = Object.fromEntries(woods.tables.old_woods_horda.entries.map((e) => [e.species, e]));
   assert.equal(herd.Oddish.weight, 86);
@@ -86,7 +86,7 @@ test('spawn zones e tabelas de encontro conferem', () => {
   const fallen = Object.fromEntries(
     woods.tables.old_woods_tronco.entries.map((e) => [e.species, e.weight]),
   );
-  assert.deepEqual(fallen, { Phantump: 33, Teddiursa: 33, Heracross: 33, Sudowoodo: 1 });
+  assert.deepEqual(fallen, { Phantump: 33, Teddiursa: 33, Heracross: 33, Sudowoodo: 1, Ditto: 0 });
   assert.ok(woods.tables.pond_swim.entries.every((e) => e.mode === 'swim'));
 });
 

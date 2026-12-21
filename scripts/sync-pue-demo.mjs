@@ -172,18 +172,20 @@ const weatherLabels = { rain: 'chuva' };
 const directory = join(root, 'data', 'encounters');
 const tables = readdirSync(directory).filter((name) => name.endsWith('.json')).sort();
 let encounterRecords = 0;
+const encounterTables = new Map();
 for (const file of tables) {
   const tableId = file.slice(0, -5);
   const table = read(join(directory, file));
+  encounterTables.set(tableId, table);
   const name = encounterPlace(tableId);
   if (!name) throw new Error('Local sem tradução: ' + file);
   for (const entry of table.entries) {
     const id = nationalId.get(normalize(entry.species)) ?? gameSpecies[entry.species]?.dex_no;
     const mode = modeLabels[entry.mode];
     const period = timeLabels[entry.time];
-    const method = entry.method && methods[entry.method];
+    const method = entry.mode !== 'swim' && entry.method && methods[entry.method];
     const weather = entry.weather && weatherLabels[entry.weather];
-    if (!id || !mode || !period || (entry.method && !method) || (entry.weather && !weather)) {
+    if (!id || !mode || !period || (entry.mode !== 'swim' && entry.method && !method) || (entry.weather && !weather)) {
       throw new Error('Encontro sem correspondência: ' + file + ' ' + JSON.stringify(entry));
     }
     const [min, max] = entry.level_range;
@@ -191,6 +193,7 @@ for (const file of tables) {
     species[id].encounters.push({
       location: name + ' (' + conditions.join('; ') + ')',
       min, max, weight: entry.pue_weight ?? entry.weight, period,
+      ...(entry.pue_ditto === 'furtivo' ? { disguised: true } : {}),
       ...(!nationalId.has(normalize(entry.species)) ? { form: entry.species } : {}),
       ...(table.pue_scale ? { scalesWithParty: true, ...(entry.pue_band ? { partyLevelRange: entry.pue_band } : {}) } : {}),
     });
@@ -202,9 +205,52 @@ const locations = {
   coverage: { catalogueSpecies: pokemon.length, speciesWithEncounters: Object.values(species).filter((entry) => entry.encounters.length).length, encounterRecords, encounterTables: tables.length },
   species,
 };
+function syncInnerEncounters() {
+  const files = readdirSync(out).filter((name) =>
+    name.endsWith('-inner-maps.json') || /^dungeon-inner-maps-[ab]\.json$/.test(name) ||
+    name === 'viridian-forest-inner.json',
+  );
+  let updated = 0;
+  for (const name of files) {
+    const url = new URL(name, out);
+    const original = readFileSync(url, 'utf8');
+    const data = JSON.parse(original);
+    const zones = data.zones ? Object.values(data.zones) : [data];
+    let changed = false;
+    for (const zone of zones) {
+      for (const [id, displayed] of Object.entries(zone.tables ?? {})) {
+        const table = encounterTables.get(id);
+        if (!table && !displayed.entries.length) continue;
+        const entries = (table?.entries ?? []).map((entry) => ({
+          species: entry.species,
+          min: entry.level_range[0],
+          max: entry.level_range[1],
+          weight: entry.pue_weight ?? entry.weight,
+          time: entry.time ?? 'any',
+          behaviour: entry.behaviour ?? 'passive',
+          ...(entry.mode === 'swim' ? { mode: 'swim' } : {}),
+          ...(entry.herd ? { herd: entry.herd } : {}),
+          ...(entry.weather ? { weather: entry.weather } : {}),
+          ...(entry.mode !== 'swim' && entry.method ? { method: methods[entry.method] } : {}),
+          ...(entry.pue_ditto === 'furtivo' ? { disguised: true } : {}),
+        }));
+        if (JSON.stringify(displayed.entries) === JSON.stringify(entries)) continue;
+        displayed.entries = entries;
+        changed = true;
+        updated++;
+      }
+    }
+    if (!changed) continue;
+    const indent = original.match(/^\{\r?\n( +)"/)?.[1];
+    const serialized = JSON.stringify(data, null, indent) + '\n';
+    writeFileSync(url, original.includes('\r\n') ? serialized.replaceAll('\n', '\r\n') : serialized);
+  }
+  return updated;
+}
 if (encountersOnly) {
   writeFileSync(new URL('game-locations.json', out), JSON.stringify(locations) + '\n');
   console.log(locations.coverage);
+  console.log('Tabelas dos mapas internos atualizadas:', syncInnerEncounters());
   process.exit(0);
 }
 const catalogue = read(new URL('pba-game-catalogues.json', out));

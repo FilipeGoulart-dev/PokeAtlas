@@ -342,6 +342,6 @@ O contador de caça Shiny sugere nomes da Pokédex, aceita números nacionais e 
 
 Os catálogos de Project Ultimate Evolved 1.0.0 reúnem 228 itens e 607 golpes. O Guia da Jornada tem 19 etapas até os créditos e a página de adversários inclui os 31 inscritos da Liga da História PUE, as quatro provas e Lance. [Cobertura e instruções de importação](docs/integracao-pue-1-0.md)
 
-A Pokédex e o mapa usam os mesmos 1.408 registros de encontro em 189 tabelas, com 267 espécies. As fichas exibem os tipos, atributos, evoluções e golpes cadastrados no PUE para as espécies cobertas.
+A Pokédex e o mapa usam os mesmos 1.440 registros de encontro em 192 tabelas do PUE 1.0.11, com 265 espécies. As fichas exibem os tipos, atributos, evoluções e golpes cadastrados no PUE para as espécies cobertas.
 
 Os retratos e sprites dos adversários vêm dos arquivos do PUE. Os itens usam imagens disponíveis em [PokeAPI/sprites](https://github.com/PokeAPI/sprites) e o catálogo mostra um ícone genérico quando falta arte correspondente.

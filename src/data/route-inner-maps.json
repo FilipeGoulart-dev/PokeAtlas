@@ -13171,7 +13171,8 @@
        "max": 8,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -13257,7 +13258,8 @@
        "max": 15,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -13388,7 +13390,8 @@
        "max": 11,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -13476,7 +13479,8 @@
        "max": 10,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -13532,7 +13536,8 @@
        "max": 11,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -16742,7 +16747,8 @@
        "max": 15,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -16865,7 +16871,8 @@
        "max": 13,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -16953,7 +16960,8 @@
        "max": 12,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -17025,7 +17033,8 @@
        "max": 13,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -20412,7 +20421,8 @@
        "max": 16,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -20483,7 +20493,8 @@
        "max": 13,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -20640,7 +20651,8 @@
        "max": 17,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -20716,7 +20728,8 @@
        "max": 17,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -20788,7 +20801,8 @@
        "max": 14,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     }
@@ -22545,7 +22559,8 @@
        "max": 20,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -22633,7 +22648,8 @@
        "max": 16,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -23575,7 +23591,8 @@
        "max": 22,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     }
@@ -25844,7 +25861,8 @@
        "max": 24,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -25915,7 +25933,8 @@
        "max": 20,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -28112,7 +28131,8 @@
        "max": 17,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -28183,7 +28203,8 @@
        "max": 17,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -28254,7 +28275,8 @@
        "max": 17,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -32963,7 +32985,8 @@
        "max": 17,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -33045,7 +33068,8 @@
        "max": 17,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -36127,7 +36151,8 @@
        "max": 20,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -40601,7 +40626,8 @@
        "max": 28,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -42734,7 +42760,7 @@
        "species": "Pidgey",
        "min": 25,
        "max": 27,
-       "weight": 18,
+       "weight": 16,
        "time": "day",
        "behaviour": "flee",
        "herd": [
@@ -42743,50 +42769,26 @@
        ]
       },
       {
+       "species": "Oddish",
+       "min": 22,
+       "max": 26,
+       "weight": 16,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
        "species": "Spearow",
        "min": 24,
        "max": 27,
-       "weight": 12,
+       "weight": 16,
        "time": "day",
        "behaviour": "passive"
-      },
-      {
-       "species": "Pidgeotto",
-       "min": 28,
-       "max": 30,
-       "weight": 9,
-       "time": "day",
-       "behaviour": "flee"
-      },
-      {
-       "species": "Farfetch'd",
-       "min": 25,
-       "max": 28,
-       "weight": 5,
-       "time": "day",
-       "behaviour": "flee"
-      },
-      {
-       "species": "Hoppip",
-       "min": 22,
-       "max": 25,
-       "weight": 8,
-       "time": "day",
-       "behaviour": "passive"
-      },
-      {
-       "species": "Butterfree",
-       "min": 26,
-       "max": 28,
-       "weight": 7,
-       "time": "day",
-       "behaviour": "flee"
       },
       {
        "species": "Nidoran F",
        "min": 22,
        "max": 26,
-       "weight": 12,
+       "weight": 10,
        "time": "day",
        "behaviour": "passive"
       },
@@ -42794,17 +42796,41 @@
        "species": "Nidoran M",
        "min": 22,
        "max": 26,
-       "weight": 12,
+       "weight": 10,
        "time": "day",
        "behaviour": "passive"
       },
       {
-       "species": "Oddish",
+       "species": "Farfetch'd",
+       "min": 25,
+       "max": 28,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "flee"
+      },
+      {
+       "species": "Pidgeotto",
+       "min": 28,
+       "max": 30,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "flee"
+      },
+      {
+       "species": "Hoppip",
        "min": 22,
-       "max": 26,
-       "weight": 13,
+       "max": 25,
+       "weight": 4,
        "time": "day",
        "behaviour": "passive"
+      },
+      {
+       "species": "Butterfree",
+       "min": 26,
+       "max": 28,
+       "weight": 4,
+       "time": "day",
+       "behaviour": "flee"
       },
       {
        "species": "Ditto",
@@ -42818,7 +42844,7 @@
        "species": "Venonat",
        "min": 24,
        "max": 26,
-       "weight": 26,
+       "weight": 28,
        "time": "night",
        "behaviour": "passive"
       },
@@ -42826,7 +42852,7 @@
        "species": "Oddish",
        "min": 22,
        "max": 26,
-       "weight": 20,
+       "weight": 28,
        "time": "night",
        "behaviour": "passive"
       },
@@ -42834,23 +42860,15 @@
        "species": "Gloom",
        "min": 28,
        "max": 30,
-       "weight": 12,
-       "time": "night",
-       "behaviour": "passive"
-      },
-      {
-       "species": "Noctowl",
-       "min": 26,
-       "max": 29,
        "weight": 10,
        "time": "night",
-       "behaviour": "aggressive"
+       "behaviour": "passive"
       },
       {
        "species": "Nidorina",
        "min": 27,
        "max": 29,
-       "weight": 9,
+       "weight": 10,
        "time": "night",
        "behaviour": "passive"
       },
@@ -42858,12 +42876,12 @@
        "species": "Nidorino",
        "min": 27,
        "max": 29,
-       "weight": 9,
+       "weight": 10,
        "time": "night",
        "behaviour": "passive"
       },
       {
-       "species": "Golbat",
+       "species": "Noctowl",
        "min": 26,
        "max": 29,
        "weight": 10,
@@ -42882,7 +42900,7 @@
        "species": "Pidgey",
        "min": 25,
        "max": 27,
-       "weight": 40,
+       "weight": 32,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -42894,7 +42912,7 @@
        "species": "Oddish",
        "min": 22,
        "max": 26,
-       "weight": 35,
+       "weight": 32,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -42906,7 +42924,7 @@
        "species": "Rattata",
        "min": 22,
        "max": 26,
-       "weight": 30,
+       "weight": 32,
        "time": "day",
        "behaviour": "passive"
       },
@@ -42914,7 +42932,7 @@
        "species": "Butterfree",
        "min": 26,
        "max": 28,
-       "weight": 10,
+       "weight": 4,
        "time": "day",
        "behaviour": "flee"
       },
@@ -42922,7 +42940,7 @@
        "species": "Bellsprout",
        "min": 22,
        "max": 26,
-       "weight": 35,
+       "weight": 50,
        "time": "night",
        "behaviour": "passive"
       },
@@ -42930,7 +42948,7 @@
        "species": "Venonat",
        "min": 24,
        "max": 26,
-       "weight": 25,
+       "weight": 50,
        "time": "night",
        "behaviour": "passive"
       }
@@ -42943,54 +42961,27 @@
      "entries": [
       {
        "species": "Magikarp",
-       "min": 5,
-       "max": 15,
-       "weight": 40,
+       "min": 19,
+       "max": 25,
+       "weight": 18.67,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
       },
       {
        "species": "Krabby",
-       "min": 10,
-       "max": 20,
-       "weight": 25,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Goldeen",
-       "min": 15,
+       "min": 19,
        "max": 25,
-       "weight": 20,
+       "weight": 18.67,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
       },
       {
        "species": "Horsea",
-       "min": 15,
-       "max": 22,
-       "weight": 15,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Poliwag",
-       "min": 15,
-       "max": 22,
-       "weight": 15,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Staryu",
-       "min": 20,
-       "max": 26,
-       "weight": 5,
+       "min": 19,
+       "max": 25,
+       "weight": 18.67,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -42999,25 +42990,7 @@
        "species": "Slowpoke",
        "min": 22,
        "max": 28,
-       "weight": 4.55,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Poliwhirl",
-       "min": 25,
-       "max": 28,
-       "weight": 4.55,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Starmie",
-       "min": 28,
-       "max": 30,
-       "weight": 4.55,
+       "weight": 10,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -43026,16 +42999,16 @@
        "species": "Tentacool",
        "min": 20,
        "max": 28,
-       "weight": 4.55,
+       "weight": 10,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
       },
       {
-       "species": "Seaking",
-       "min": 25,
-       "max": 30,
-       "weight": 4.55,
+       "species": "Staryu",
+       "min": 20,
+       "max": 26,
+       "weight": 10,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -43044,7 +43017,16 @@
        "species": "Qwilfish",
        "min": 24,
        "max": 28,
-       "weight": 7.05,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Starmie",
+       "min": 28,
+       "max": 30,
+       "weight": 4,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -46279,10 +46261,10 @@
      "floor": "norte",
      "entries": [
       {
-       "species": "Oddish",
+       "species": "Bellsprout",
        "min": 23,
        "max": 26,
-       "weight": 14,
+       "weight": 28,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -46291,10 +46273,10 @@
        ]
       },
       {
-       "species": "Bellsprout",
+       "species": "Oddish",
        "min": 23,
        "max": 26,
-       "weight": 18,
+       "weight": 28,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -46306,7 +46288,7 @@
        "species": "Exeggcute",
        "min": 25,
        "max": 27,
-       "weight": 13,
+       "weight": 10,
        "time": "day",
        "behaviour": "passive"
       },
@@ -46314,7 +46296,7 @@
        "species": "Hoppip",
        "min": 23,
        "max": 26,
-       "weight": 12,
+       "weight": 10,
        "time": "day",
        "behaviour": "passive"
       },
@@ -46322,7 +46304,7 @@
        "species": "Skiploom",
        "min": 27,
        "max": 29,
-       "weight": 7,
+       "weight": 10,
        "time": "day",
        "behaviour": "flee"
       },
@@ -46330,7 +46312,7 @@
        "species": "Butterfree",
        "min": 27,
        "max": 29,
-       "weight": 10,
+       "weight": 4,
        "time": "day",
        "behaviour": "flee"
       },
@@ -46338,15 +46320,7 @@
        "species": "Beedrill",
        "min": 27,
        "max": 29,
-       "weight": 9,
-       "time": "day",
-       "behaviour": "aggressive"
-      },
-      {
-       "species": "Pinsir",
-       "min": 27,
-       "max": 30,
-       "weight": 5,
+       "weight": 4,
        "time": "day",
        "behaviour": "aggressive"
       },
@@ -46354,23 +46328,23 @@
        "species": "Vulpix",
        "min": 25,
        "max": 27,
-       "weight": 5,
+       "weight": 4,
        "time": "day",
-       "behaviour": "passive"
-      },
-      {
-       "species": "Chansey",
-       "min": 26,
-       "max": 29,
-       "weight": 3,
-       "time": "any",
        "behaviour": "passive"
       },
       {
        "species": "Ditto",
        "min": 25,
        "max": 28,
-       "weight": 4,
+       "weight": 1,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Chansey",
+       "min": 28,
+       "max": 31,
+       "weight": 1,
        "time": "any",
        "behaviour": "passive"
       },
@@ -46378,15 +46352,7 @@
        "species": "Venonat",
        "min": 25,
        "max": 28,
-       "weight": 26,
-       "time": "night",
-       "behaviour": "passive"
-      },
-      {
-       "species": "Venomoth",
-       "min": 31,
-       "max": 33,
-       "weight": 8,
+       "weight": 27.5,
        "time": "night",
        "behaviour": "passive"
       },
@@ -46394,15 +46360,19 @@
        "species": "Bellsprout",
        "min": 23,
        "max": 26,
-       "weight": 24,
+       "weight": 27.5,
        "time": "night",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
       },
       {
        "species": "Weepinbell",
        "min": 28,
        "max": 30,
-       "weight": 13,
+       "weight": 10,
        "time": "night",
        "behaviour": "passive"
       },
@@ -46410,15 +46380,15 @@
        "species": "Gloom",
        "min": 28,
        "max": 30,
-       "weight": 12,
+       "weight": 10,
        "time": "night",
        "behaviour": "passive"
       },
       {
-       "species": "Clefairy",
-       "min": 24,
-       "max": 27,
-       "weight": 5,
+       "species": "Venomoth",
+       "min": 31,
+       "max": 33,
+       "weight": 10,
        "time": "night",
        "behaviour": "passive"
       },
@@ -46426,7 +46396,15 @@
        "species": "Jigglypuff",
        "min": 24,
        "max": 27,
-       "weight": 5,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Ditto",
+       "min": 25,
+       "max": 28,
+       "weight": 4,
        "time": "night",
        "behaviour": "passive"
       }
@@ -46439,18 +46417,10 @@
      "note": "Encontros visíveis nas faixas, no beco e no gramado leste.",
      "entries": [
       {
-       "species": "Spearow",
-       "min": 25,
-       "max": 29,
-       "weight": 30,
-       "time": "day",
-       "behaviour": "passive"
-      },
-      {
        "species": "Oddish",
        "min": 22,
        "max": 26,
-       "weight": 35,
+       "weight": 28.57,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -46459,10 +46429,18 @@
        ]
       },
       {
+       "species": "Spearow",
+       "min": 25,
+       "max": 29,
+       "weight": 28.57,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
        "species": "Rattata",
        "min": 24,
        "max": 27,
-       "weight": 30,
+       "weight": 28.57,
        "time": "day",
        "behaviour": "passive"
       },
@@ -46470,7 +46448,7 @@
        "species": "Pidgey",
        "min": 27,
        "max": 27,
-       "weight": 30,
+       "weight": 10,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -46479,10 +46457,26 @@
        ]
       },
       {
+       "species": "Yanma",
+       "min": 26,
+       "max": 29,
+       "weight": 4,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Ivysaur",
+       "min": 28,
+       "max": 30,
+       "weight": 0.3,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
        "species": "Bellsprout",
        "min": 22,
        "max": 26,
-       "weight": 35,
+       "weight": 49.35,
        "time": "night",
        "behaviour": "passive"
       },
@@ -46490,33 +46484,17 @@
        "species": "Venonat",
        "min": 24,
        "max": 26,
-       "weight": 25,
+       "weight": 49.35,
        "time": "night",
-       "behaviour": "passive"
-      },
-      {
-       "species": "Ivysaur",
-       "min": 28,
-       "max": 30,
-       "weight": 4.08,
-       "time": "any",
        "behaviour": "passive"
       },
       {
        "species": "Victreebel",
        "min": 30,
        "max": 32,
-       "weight": 2.58,
+       "weight": 1,
        "time": "night",
        "behaviour": "passive"
-      },
-      {
-       "species": "Yanma",
-       "min": 26,
-       "max": 29,
-       "weight": 5.38,
-       "time": "day",
-       "behaviour": "aggressive"
       }
      ]
     },
@@ -46527,9 +46505,9 @@
      "entries": [
       {
        "species": "Magikarp",
-       "min": 5,
-       "max": 15,
-       "weight": 40,
+       "min": 19,
+       "max": 25,
+       "weight": 17.33,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -46538,7 +46516,7 @@
        "species": "Goldeen",
        "min": 18,
        "max": 26,
-       "weight": 25,
+       "weight": 17.33,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -46547,24 +46525,33 @@
        "species": "Poliwag",
        "min": 18,
        "max": 24,
-       "weight": 20,
+       "weight": 17.33,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
       },
       {
        "species": "Krabby",
-       "min": 15,
+       "min": 19,
        "max": 25,
-       "weight": 20,
+       "weight": 10,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
       },
       {
-       "species": "Horsea",
-       "min": 18,
-       "max": 25,
+       "species": "Slowpoke",
+       "min": 24,
+       "max": 28,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Tentacool",
+       "min": 20,
+       "max": 28,
        "weight": 10,
        "time": "any",
        "behaviour": "passive",
@@ -46574,16 +46561,7 @@
        "species": "Staryu",
        "min": 22,
        "max": 26,
-       "weight": 5,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Slowpoke",
-       "min": 24,
-       "max": 28,
-       "weight": 4.61,
+       "weight": 10,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -46592,34 +46570,7 @@
        "species": "Poliwhirl",
        "min": 26,
        "max": 28,
-       "weight": 4.61,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Starmie",
-       "min": 28,
-       "max": 30,
-       "weight": 4.61,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Tentacool",
-       "min": 20,
-       "max": 28,
-       "weight": 4.61,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Seaking",
-       "min": 25,
-       "max": 30,
-       "weight": 4.61,
+       "weight": 4,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -46628,7 +46579,7 @@
        "species": "Quagsire",
        "min": 25,
        "max": 29,
-       "weight": 8.62,
+       "weight": 4,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -48561,38 +48512,10 @@
      "floor": "oeste",
      "entries": [
       {
-       "species": "Rattata",
-       "min": 25,
-       "max": 27,
-       "weight": 14,
-       "time": "day",
-       "behaviour": "passive",
-       "herd": [
-        2,
-        3
-       ]
-      },
-      {
-       "species": "Raticate",
-       "min": 28,
-       "max": 30,
-       "weight": 9,
-       "time": "day",
-       "behaviour": "aggressive"
-      },
-      {
-       "species": "Furret",
-       "min": 26,
-       "max": 29,
-       "weight": 6,
-       "time": "day",
-       "behaviour": "aggressive"
-      },
-      {
        "species": "Mankey",
        "min": 27,
        "max": 30,
-       "weight": 15,
+       "weight": 15.67,
        "time": "day",
        "behaviour": "aggressive",
        "herd": [
@@ -48601,26 +48524,38 @@
        ]
       },
       {
-       "species": "Primeape",
-       "min": 30,
-       "max": 32,
-       "weight": 5,
+       "species": "Rattata",
+       "min": 25,
+       "max": 27,
+       "weight": 15.67,
        "time": "day",
-       "behaviour": "aggressive"
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
       },
       {
        "species": "Doduo",
        "min": 25,
        "max": 28,
-       "weight": 14,
+       "weight": 15.67,
        "time": "day",
        "behaviour": "passive"
+      },
+      {
+       "species": "Raticate",
+       "min": 28,
+       "max": 30,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "aggressive"
       },
       {
        "species": "Nidorina",
        "min": 28,
        "max": 31,
-       "weight": 8,
+       "weight": 10,
        "time": "day",
        "behaviour": "passive"
       },
@@ -48628,15 +48563,31 @@
        "species": "Nidorino",
        "min": 28,
        "max": 31,
-       "weight": 8,
+       "weight": 10,
        "time": "day",
        "behaviour": "passive"
+      },
+      {
+       "species": "Primeape",
+       "min": 30,
+       "max": 32,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Furret",
+       "min": 26,
+       "max": 29,
+       "weight": 1,
+       "time": "day",
+       "behaviour": "aggressive"
       },
       {
        "species": "Beedrill",
        "min": 28,
        "max": 30,
-       "weight": 9,
+       "weight": 4,
        "time": "day",
        "behaviour": "aggressive"
       },
@@ -48644,7 +48595,7 @@
        "species": "Growlithe",
        "min": 26,
        "max": 28,
-       "weight": 7,
+       "weight": 4,
        "time": "day",
        "behaviour": "aggressive"
       },
@@ -48652,7 +48603,7 @@
        "species": "Tauros",
        "min": 27,
        "max": 30,
-       "weight": 5,
+       "weight": 4,
        "time": "day",
        "behaviour": "passive"
       },
@@ -48665,10 +48616,10 @@
        "behaviour": "passive"
       },
       {
-       "species": "Hypno",
-       "min": 28,
-       "max": 31,
-       "weight": 6,
+       "species": "Venonat",
+       "min": 26,
+       "max": 28,
+       "weight": 24,
        "time": "night",
        "behaviour": "passive"
       },
@@ -48676,25 +48627,25 @@
        "species": "Meowth",
        "min": 25,
        "max": 28,
-       "weight": 20,
+       "weight": 24,
        "time": "night",
        "behaviour": "passive"
-      },
-      {
-       "species": "Raticate",
-       "min": 28,
-       "max": 30,
-       "weight": 16,
-       "time": "night",
-       "behaviour": "aggressive"
       },
       {
        "species": "Noctowl",
        "min": 27,
        "max": 30,
-       "weight": 9,
+       "weight": 10,
        "time": "night",
        "behaviour": "aggressive"
+      },
+      {
+       "species": "Hypno",
+       "min": 28,
+       "max": 31,
+       "weight": 4,
+       "time": "night",
+       "behaviour": "passive"
       },
       {
        "species": "Granbull",
@@ -48705,12 +48656,13 @@
        "behaviour": "aggressive"
       },
       {
-       "species": "Venonat",
-       "min": 26,
-       "max": 28,
-       "weight": 21,
-       "time": "night",
-       "behaviour": "passive"
+       "species": "Ditto",
+       "min": 25,
+       "max": 32,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -48724,7 +48676,7 @@
        "species": "Pidgey",
        "min": 25,
        "max": 27,
-       "weight": 40,
+       "weight": 30,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -48736,7 +48688,7 @@
        "species": "Oddish",
        "min": 22,
        "max": 26,
-       "weight": 35,
+       "weight": 30,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -48756,7 +48708,7 @@
        "species": "Mankey",
        "min": 27,
        "max": 30,
-       "weight": 12,
+       "weight": 10,
        "time": "day",
        "behaviour": "passive"
       },
@@ -48764,7 +48716,7 @@
        "species": "Bellsprout",
        "min": 22,
        "max": 26,
-       "weight": 35,
+       "weight": 44,
        "time": "night",
        "behaviour": "passive"
       },
@@ -48772,7 +48724,7 @@
        "species": "Venonat",
        "min": 24,
        "max": 26,
-       "weight": 25,
+       "weight": 44,
        "time": "night",
        "behaviour": "passive"
       },
@@ -48780,7 +48732,7 @@
        "species": "Wigglytuff",
        "min": 29,
        "max": 31,
-       "weight": 2.79,
+       "weight": 4,
        "time": "night",
        "behaviour": "passive"
       },
@@ -48788,7 +48740,7 @@
        "species": "Vileplume",
        "min": 30,
        "max": 32,
-       "weight": 2.79,
+       "weight": 4,
        "time": "night",
        "behaviour": "passive"
       },
@@ -48796,7 +48748,7 @@
        "species": "Ariados",
        "min": 27,
        "max": 30,
-       "weight": 4.19,
+       "weight": 4,
        "time": "night",
        "behaviour": "aggressive"
       }
@@ -50718,26 +50670,10 @@
      "floor": "leste",
      "entries": [
       {
-       "species": "Rattata",
+       "species": "Doduo",
        "min": 18,
        "max": 22,
-       "weight": 18,
-       "time": "day",
-       "behaviour": "passive"
-      },
-      {
-       "species": "Raticate",
-       "min": 23,
-       "max": 25,
-       "weight": 10,
-       "time": "day",
-       "behaviour": "aggressive"
-      },
-      {
-       "species": "Spearow",
-       "min": 18,
-       "max": 22,
-       "weight": 18,
+       "weight": 18.67,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -50746,18 +50682,18 @@
        ]
       },
       {
-       "species": "Fearow",
-       "min": 23,
-       "max": 25,
-       "weight": 7,
-       "time": "day",
-       "behaviour": "aggressive"
-      },
-      {
-       "species": "Doduo",
+       "species": "Rattata",
        "min": 18,
        "max": 22,
-       "weight": 20,
+       "weight": 18.67,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Spearow",
+       "min": 18,
+       "max": 22,
+       "weight": 18.67,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -50769,15 +50705,7 @@
        "species": "Mankey",
        "min": 20,
        "max": 23,
-       "weight": 12,
-       "time": "day",
-       "behaviour": "aggressive"
-      },
-      {
-       "species": "Growlithe",
-       "min": 20,
-       "max": 22,
-       "weight": 9,
+       "weight": 10,
        "time": "day",
        "behaviour": "aggressive"
       },
@@ -50785,8 +50713,40 @@
        "species": "Voltorb",
        "min": 20,
        "max": 22,
-       "weight": 6,
+       "weight": 10,
        "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Raticate",
+       "min": 23,
+       "max": 25,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Fearow",
+       "min": 23,
+       "max": 25,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Growlithe",
+       "min": 20,
+       "max": 22,
+       "weight": 4,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Meowth",
+       "min": 19,
+       "max": 23,
+       "weight": 20,
+       "time": "night",
        "behaviour": "passive"
       },
       {
@@ -50806,26 +50766,18 @@
        "behaviour": "passive"
       },
       {
-       "species": "Meowth",
-       "min": 19,
-       "max": 23,
-       "weight": 22,
+       "species": "Venonat",
+       "min": 20,
+       "max": 22,
+       "weight": 10,
        "time": "night",
        "behaviour": "passive"
-      },
-      {
-       "species": "Raticate",
-       "min": 23,
-       "max": 25,
-       "weight": 14,
-       "time": "night",
-       "behaviour": "aggressive"
       },
       {
        "species": "Murkrow",
        "min": 21,
        "max": 24,
-       "weight": 9,
+       "weight": 10,
        "time": "night",
        "behaviour": "aggressive"
       },
@@ -50833,17 +50785,18 @@
        "species": "Houndour",
        "min": 20,
        "max": 23,
-       "weight": 7,
+       "weight": 10,
        "time": "night",
        "behaviour": "aggressive"
       },
       {
-       "species": "Venonat",
-       "min": 20,
-       "max": 22,
-       "weight": 8,
-       "time": "night",
-       "behaviour": "passive"
+       "species": "Ditto",
+       "min": 18,
+       "max": 25,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -50857,7 +50810,7 @@
        "species": "Rattata",
        "min": 18,
        "max": 22,
-       "weight": 40,
+       "weight": 29.67,
        "time": "day",
        "behaviour": "passive"
       },
@@ -50865,7 +50818,7 @@
        "species": "Doduo",
        "min": 18,
        "max": 22,
-       "weight": 35,
+       "weight": 29.67,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -50877,7 +50830,7 @@
        "species": "Pidgey",
        "min": 18,
        "max": 22,
-       "weight": 30,
+       "weight": 29.67,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -50889,15 +50842,23 @@
        "species": "Oddish",
        "min": 18,
        "max": 22,
-       "weight": 30,
+       "weight": 10,
        "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Munchlax",
+       "min": 18,
+       "max": 22,
+       "weight": 1,
+       "time": "any",
        "behaviour": "passive"
       },
       {
        "species": "Bellsprout",
        "min": 20,
        "max": 24,
-       "weight": 35,
+       "weight": 49.5,
        "time": "night",
        "behaviour": "passive"
       },
@@ -50905,16 +50866,8 @@
        "species": "Venonat",
        "min": 20,
        "max": 24,
-       "weight": 25,
+       "weight": 49.5,
        "time": "night",
-       "behaviour": "passive"
-      },
-      {
-       "species": "Munchlax",
-       "min": 18,
-       "max": 22,
-       "weight": 4.22,
-       "time": "any",
        "behaviour": "passive"
       }
      ]
@@ -50926,36 +50879,18 @@
      "entries": [
       {
        "species": "Magikarp",
-       "min": 5,
-       "max": 15,
-       "weight": 40,
+       "min": 15,
+       "max": 21,
+       "weight": 23.33,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
       },
       {
        "species": "Krabby",
-       "min": 10,
-       "max": 20,
-       "weight": 25,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Goldeen",
        "min": 15,
-       "max": 22,
-       "weight": 20,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Poliwag",
-       "min": 15,
-       "max": 22,
-       "weight": 15,
+       "max": 21,
+       "weight": 23.33,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -50964,6 +50899,24 @@
        "species": "Horsea",
        "min": 15,
        "max": 20,
+       "weight": 23.33,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Slowpoke",
+       "min": 20,
+       "max": 24,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Tentacool",
+       "min": 18,
+       "max": 24,
        "weight": 10,
        "time": "any",
        "behaviour": "passive",
@@ -50973,52 +50926,7 @@
        "species": "Staryu",
        "min": 18,
        "max": 22,
-       "weight": 5,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Slowpoke",
-       "min": 20,
-       "max": 24,
-       "weight": 4.12,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Poliwhirl",
-       "min": 22,
-       "max": 25,
-       "weight": 4.12,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Starmie",
-       "min": 24,
-       "max": 26,
-       "weight": 4.12,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Tentacool",
-       "min": 18,
-       "max": 24,
-       "weight": 4,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Seaking",
-       "min": 22,
-       "max": 26,
-       "weight": 4.12,
+       "weight": 10,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -52946,7 +52854,8 @@
        "max": 38,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -54832,7 +54741,8 @@
        "max": 37,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -65883,7 +65793,8 @@
        "max": 32,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -71225,7 +71136,8 @@
        "max": 44,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -72197,7 +72109,8 @@
        "max": 20,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -74388,7 +74301,8 @@
        "max": 20,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -74690,7 +74604,8 @@
        "max": 19,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
@@ -74765,7 +74680,8 @@
        "max": 15,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     }
@@ -77906,7 +77822,8 @@
        "max": 33,
        "weight": 0,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "disguised": true
       }
      ]
     },
