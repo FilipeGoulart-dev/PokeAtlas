@@ -1,0 +1,2268 @@
+{
+ "version": "PUE 1.0.9",
+ "source": "Arquivos do jogo (somente leitura): data/maps/*_floors.json, *_events.json e *_zones.json, data/encounters/*.json e data/trainers.json. Gerado por scripts/build-cave-inner-maps.mjs.",
+ "zones": {
+  "power": {
+   "id": "power",
+   "name": "Power Plant",
+   "pt": "Usina de Energia",
+   "theme": "plant",
+   "intro": "A usina abandonada por dentro, desenhada da grade de tiles do jogo: o Zapdos na sala oeste, itens, Electrode disfarçados de Pokébola e as saídas para a Rota 10. Toque num pino para ver o que há ali.",
+   "note": "A Power Plant não tem subzonas nomeadas nos dados do jogo, então não há camada de sublocais aqui. A tabela do pátio é da área externa cercada, fora deste desenho.",
+   "defaultFloor": "1f",
+   "defaultPin": "zapdos",
+   "floors": [
+    {
+     "id": "1f",
+     "label": "1F",
+     "cols": 49,
+     "rows": [
+      "#################################################",
+      "#################################################",
+      "#################################################",
+      "#...#####.#...#######............################",
+      "#......##.#......####............############.###",
+      "#.................###............###..#######..##",
+      "#.................#####..######..##...######...##",
+      "#.........####..#######..######..####.####.....##",
+      "####..########..#####......####..####..##......##",
+      "####..#######....####.......###..##....##.###...#",
+      "#......######.....###........##..#.....#..#######",
+      "#......#######......#.........#..#.........######",
+      "#.........####................#..#...........####",
+      "#.........####................#..#...........####",
+      "#######################..######..######..########",
+      "#######################..######..######..########",
+      "#####.....#.....#####.........#.................#",
+      "###...............###.........#.................#",
+      "##.................##.........#.................#",
+      "##.................##########################...#",
+      "#####.....####......#########################...#",
+      "#####.....####......####....................#...#",
+      "#.........##...........###.#############....#...#",
+      "#.........#............###################..#...#",
+      "#...#######...#######.......................#...#",
+      "#...#######...#######....################...#...#",
+      "#......####.........#.......................#...#",
+      "#.......###.........#.......................#...#",
+      "#.......###.........#########################...#",
+      "######..#########...#########################..##",
+      "######..#########...#........####......#.......##",
+      "#.........###...........##....#....##.........###",
+      "#.........#.............##........###..##########",
+      "##......###.............##........####.##########",
+      "###.....######..####################.#.##########",
+      "###.....######..####################...##########",
+      "##.......####......####.....#####...........#####",
+      "#.........##......####......#####.##..###...##..#",
+      "#.........#.....................#...............#",
+      "#################################################"
+     ],
+     "pins": [
+      {
+       "id": "pp-item-maxpotion-7-27",
+       "category": "item",
+       "name": "Max Potion",
+       "pos": [
+        7,
+        27
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "pp-item-tm17-40-22",
+       "category": "item",
+       "name": "TM17 Protect",
+       "pos": [
+        40,
+        22
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "pp-item-tm25-46-37",
+       "category": "item",
+       "name": "TM25 Thunder",
+       "pos": [
+        46,
+        37
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "pp-item-thunderstone-45-4",
+       "category": "item",
+       "name": "Thunder Stone",
+       "pos": [
+        45,
+        4
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "pp-item-elixir-26-22",
+       "category": "item",
+       "name": "Elixir",
+       "pos": [
+        26,
+        22
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "pp-hidden-max_elixir-29-16",
+       "category": "item",
+       "name": "Max Elixir",
+       "pos": [
+        29,
+        16
+       ],
+       "detail": "Item escondido."
+      },
+      {
+       "id": "pp-hidden-thunder_stone-8-12",
+       "category": "item",
+       "name": "Thunder Stone",
+       "pos": [
+        8,
+        12
+       ],
+       "detail": "Item escondido."
+      },
+      {
+       "id": "zapdos",
+       "category": "npc",
+       "name": "Zapdos",
+       "pos": [
+        5,
+        11
+       ],
+       "label": true,
+       "detail": "Encontro estático do lendário Zapdos, na sala oeste da usina (objeto dos dados do jogo)."
+      },
+      {
+       "id": "electrode-1",
+       "category": "npc",
+       "name": "Electrode (disfarçado de item)",
+       "pos": [
+        30,
+        38
+       ],
+       "detail": "Pokébola no chão que é um Electrode: ao interagir, começa a batalha."
+      },
+      {
+       "id": "electrode-2",
+       "category": "npc",
+       "name": "Electrode (disfarçado de item)",
+       "pos": [
+        36,
+        5
+       ],
+       "detail": "Pokébola no chão que é um Electrode: ao interagir, começa a batalha."
+      },
+      {
+       "id": "pp-entrada-sul",
+       "category": "entrance",
+       "name": "Entrada sul (Rota 10)",
+       "pos": [
+        5,
+        38
+       ],
+       "detail": "Porta principal da usina, com acesso pela Rota 10 (tiles de warp 4–6 na fileira sul)."
+      },
+      {
+       "id": "pp-entrada-oeste",
+       "category": "entrance",
+       "name": "Saída oeste (Rota 10)",
+       "pos": [
+        1,
+        11
+       ],
+       "detail": "Saída lateral da sala do Zapdos para a Rota 10 (tile de warp dos dados do jogo)."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "power_plant": {
+     "area": "Power Plant (interior)",
+     "areaPt": "Interior da usina",
+     "entries": [
+      {
+       "species": "Voltorb",
+       "min": 17,
+       "max": 21,
+       "weight": 35,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Magnemite",
+       "min": 17,
+       "max": 21,
+       "weight": 35,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Pikachu",
+       "min": 17,
+       "max": 22,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Magneton",
+       "min": 30,
+       "max": 32,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Electabuzz",
+       "min": 30,
+       "max": 32,
+       "weight": 4,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Electrode",
+       "min": 30,
+       "max": 32,
+       "weight": 4,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Raichu",
+       "min": 28,
+       "max": 31,
+       "weight": 1,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Jolteon",
+       "min": 28,
+       "max": 31,
+       "weight": 1,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Muk",
+       "min": 38,
+       "max": 38,
+       "weight": 1,
+       "time": "night",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "power_plant_lot": {
+     "area": "Power Plant lot",
+     "areaPt": "Pátio da usina (fora)",
+     "note": "Área externa cercada, fora do desenho do interior.",
+     "entries": [
+      {
+       "species": "Magnemite",
+       "min": 14,
+       "max": 18,
+       "weight": 38,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Voltorb",
+       "min": 14,
+       "max": 18,
+       "weight": 38,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Pawmi",
+       "min": 14,
+       "max": 17,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Electrike",
+       "min": 15,
+       "max": 18,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Elekid",
+       "min": 14,
+       "max": 17,
+       "weight": 4,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Magnemite",
+       "min": 14,
+       "max": 18,
+       "weight": 28.67,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Voltorb",
+       "min": 14,
+       "max": 18,
+       "weight": 28.67,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Grimer",
+       "min": 16,
+       "max": 19,
+       "weight": 28.67,
+       "time": "night",
+       "behaviour": "passive"
+      }
+     ]
+    }
+   }
+  },
+  "moon": {
+   "id": "moon",
+   "name": "Mt. Moon",
+   "pt": "Monte Lua",
+   "theme": "cave",
+   "intro": "O Monte Lua por dentro, andar por andar, desenhado da grade de tiles do jogo: escavação dos fósseis, Equipe Rocket, itens (incl. escondidos) e as escadas entre 1F, B1F e B2F. Toque num pino para ver o que há ali.",
+   "note": "As salas laterais do B2F (toca do Onix e clareira das Clefairy) e os poleiros de Zubat têm tabela de encontro, mas não têm posição na grade de andares dos dados — entram só como tabela, sem pino inventado. Na clareira, o encontro marcante é a Clefable Alfa de nv. 20; na toca, o Onix estático de nv. 20 (anotados nos dados da tabela).",
+   "defaultFloor": "1f",
+   "defaultPin": "sub-1f_entry_hall",
+   "floors": [
+    {
+     "id": "1f",
+     "label": "1F",
+     "cols": 48,
+     "rows": [
+      "################################################",
+      "################################################",
+      "##.........#########..........................##",
+      "##..........#######...........................##",
+      "##...........#####............................##",
+      "##...........#####............................##",
+      "##...........####.............................##",
+      "##...........####........................#....##",
+      "##...........###........................####..##",
+      "##...........###.........................##...##",
+      "##...........###....###############...........##",
+      "##...........###....###############...........##",
+      "##...........###....###############...........##",
+      "##...........###....#####.....####............##",
+      "##...........###....####...............###....##",
+      "##...........###....####...............###....##",
+      "##...........###....###................###....##",
+      "##..................###....###.........###....##",
+      "##..................###....###.........###....##",
+      "###########.........###....###.........###....##",
+      "###########.........###....###.........###....##",
+      "###########.........###....###.........###....##",
+      "##....#################....###.........###....##",
+      "##.....################....###.........###....##",
+      "##......###############....###.........###....##",
+      "##......###................###.........###....##",
+      "##......###........#.......###.........###....##",
+      "##......###................###.........###....##",
+      "##.........................###.........###....##",
+      "##..................##########...###...###....##",
+      "##..................##########...###...###....##",
+      "##............##....##########...###...###....##",
+      "##...........####...#####........###..........##",
+      "##...........####...######.......###..........##",
+      "##...........####...######.......###..........##",
+      "##...........####...#####.....................##",
+      "##...........####...####......................##",
+      "##...........####...####......................##",
+      "################################################",
+      "################################################"
+     ],
+     "pins": [
+      {
+       "id": "sub-1f_west_hall",
+       "category": "sublocal",
+       "name": "Salão oeste",
+       "pos": [
+        7,
+        11
+       ],
+       "detail": "Subzona dos dados do jogo (1f_west_hall). Ponto de referência: estalagmite."
+      },
+      {
+       "id": "sub-1f_north_gallery_w",
+       "category": "sublocal",
+       "name": "Galeria norte (oeste)",
+       "pos": [
+        22,
+        7
+       ],
+       "detail": "Subzona dos dados do jogo (1f_north_gallery_w). Ponto de referência: cogumelos."
+      },
+      {
+       "id": "sub-1f_north_gallery_e",
+       "category": "sublocal",
+       "name": "Galeria norte (leste)",
+       "pos": [
+        32,
+        7
+       ],
+       "detail": "Subzona dos dados do jogo (1f_north_gallery_e). Ponto de referência: cristais."
+      },
+      {
+       "id": "sub-1f_centre_east",
+       "category": "sublocal",
+       "name": "Centro-leste",
+       "pos": [
+        34,
+        18
+       ],
+       "detail": "Subzona dos dados do jogo (1f_centre_east). Ponto de referência: poça."
+      },
+      {
+       "id": "sub-1f_south_east",
+       "category": "sublocal",
+       "name": "Sudeste",
+       "pos": [
+        35,
+        33
+       ],
+       "detail": "Subzona dos dados do jogo (1f_south_east). Ponto de referência: estalagmite."
+      },
+      {
+       "id": "sub-1f_entry_hall",
+       "category": "sublocal",
+       "name": "Salão de entrada",
+       "pos": [
+        17,
+        30
+       ],
+       "detail": "Subzona dos dados do jogo (1f_entry_hall). Ponto de referência: poça."
+      },
+      {
+       "id": "sub-1f_south_west",
+       "category": "sublocal",
+       "name": "Sudoeste",
+       "pos": [
+        7,
+        33
+       ],
+       "detail": "Subzona dos dados do jogo (1f_south_west). Ponto de referência: cogumelos."
+      },
+      {
+       "id": "mm-item-paralyzeheal-2-22",
+       "category": "item",
+       "name": "Paralyze Heal",
+       "pos": [
+        2,
+        22
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "mm-item-tm09-11-35",
+       "category": "item",
+       "name": "TM09 Bullet Seed",
+       "pos": [
+        11,
+        35
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "mm-item-potion-26-32",
+       "category": "item",
+       "name": "Potion",
+       "pos": [
+        26,
+        32
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "mm-item-rarecandy-42-35",
+       "category": "item",
+       "name": "Rare Candy",
+       "pos": [
+        42,
+        35
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "mm-item-escaperope-44-21",
+       "category": "item",
+       "name": "Escape Rope",
+       "pos": [
+        44,
+        21
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "mm-item-moonstone-3-2",
+       "category": "item",
+       "name": "Moon Stone",
+       "pos": [
+        3,
+        2
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "warp-1f-0",
+       "category": "entrance",
+       "name": "Passagem para Mt. Moon B1F",
+       "pos": [
+        5,
+        6
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-1f-1",
+       "category": "entrance",
+       "name": "Passagem para Mt. Moon B1F",
+       "pos": [
+        19,
+        14
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-1f-2",
+       "category": "entrance",
+       "name": "Passagem para Mt. Moon B1F",
+       "pos": [
+        31,
+        16
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-1f-3",
+       "category": "entrance",
+       "name": "Passagem para Rota 4",
+       "pos": [
+        18,
+        37
+       ],
+       "detail": "Saída da caverna (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "mm-iris",
+       "category": "trainer",
+       "name": "Garota Iris",
+       "pos": [
+        20,
+        26
+       ],
+       "detail": "Equipe: Clefairy nv. 14."
+      },
+      {
+       "id": "mm-robby",
+       "category": "trainer",
+       "name": "Caçador de Insetos Robby",
+       "pos": [
+        36,
+        30
+       ],
+       "detail": "Equipe: Caterpie nv. 10, Metapod nv. 10, Caterpie nv. 10."
+      },
+      {
+       "id": "mm-jovan",
+       "category": "trainer",
+       "name": "Super Nerd Jovan",
+       "pos": [
+        30,
+        35
+       ],
+       "detail": "Equipe: Magnemite nv. 11, Voltorb nv. 11."
+      },
+      {
+       "id": "mm-miriam",
+       "category": "trainer",
+       "name": "Garota Miriam",
+       "pos": [
+        33,
+        4
+       ],
+       "detail": "Equipe: Oddish nv. 11, Bellsprout nv. 11."
+      },
+      {
+       "id": "mm-kent",
+       "category": "trainer",
+       "name": "Caçador de Insetos Kent",
+       "pos": [
+        7,
+        26
+       ],
+       "detail": "Equipe: Weedle nv. 11, Kakuna nv. 11."
+      },
+      {
+       "id": "mm-josh",
+       "category": "trainer",
+       "name": "Garoto Josh",
+       "pos": [
+        13,
+        17
+       ],
+       "detail": "Equipe: Rattata nv. 10, Rattata nv. 10, Zubat nv. 10."
+      },
+      {
+       "id": "mm-marcos",
+       "category": "trainer",
+       "name": "Montanhista Marcos",
+       "pos": [
+        7,
+        10
+       ],
+       "detail": "Equipe: Geodude nv. 10, Geodude nv. 10, Onix nv. 10."
+      },
+      {
+       "id": "mm-balding-man",
+       "category": "npc",
+       "name": "Homem careca (NPC)",
+       "pos": [
+        42,
+        7
+       ],
+       "detail": "NPC do 1F, no canto nordeste da caverna (sem nome próprio nos dados do jogo)."
+      }
+     ]
+    },
+    {
+     "id": "b1f",
+     "label": "B1F",
+     "cols": 48,
+     "rows": [
+      "################################################",
+      "################################################",
+      "##################........###############.....##",
+      "##.....##########........#############.......###",
+      "##.....#########...........##########..........#",
+      "##.....#########...........#########...........#",
+      "##.....#########################################",
+      "##.....#########################################",
+      "##.....#########################################",
+      "##....##########################################",
+      "##.....#########################################",
+      "##...#.#########################################",
+      "##....##########################################",
+      "##.....#########################################",
+      "##.....#########################################",
+      "##.....#########################################",
+      "##......................########################",
+      "##......................########################",
+      "##......................########################",
+      "################################################",
+      "################################################",
+      "#########################################....###",
+      "#########################################....###",
+      "#########################################....###",
+      "#########################################....###",
+      "#########################################....###",
+      "#########################################....###",
+      "#########################################....###",
+      "#########################################....###",
+      "#########################################....###",
+      "#########################################....###",
+      "##########################################...###",
+      "##########################################...###",
+      "##########################################...###",
+      "##########################...........####....###",
+      "#########################....................###",
+      "########################.....................###",
+      "################################################",
+      "################################################",
+      "################################################"
+     ],
+     "pins": [
+      {
+       "id": "sub-b1f_paras_garden",
+       "category": "sublocal",
+       "name": "Jardim dos Paras",
+       "pos": [
+        7,
+        8
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_paras_garden). Ponto de referência: cogumelos."
+      },
+      {
+       "id": "sub-b1f_garden_south",
+       "category": "sublocal",
+       "name": "Sul do jardim",
+       "pos": [
+        19,
+        16
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_garden_south)."
+      },
+      {
+       "id": "sub-b1f_twin_ladders",
+       "category": "sublocal",
+       "name": "Escadas gêmeas",
+       "pos": [
+        21.5,
+        7
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_twin_ladders)."
+      },
+      {
+       "id": "sub-b1f_east_mouth",
+       "category": "sublocal",
+       "name": "Boca leste",
+       "pos": [
+        41,
+        7
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_east_mouth). Ponto de referência: estalagmite."
+      },
+      {
+       "id": "sub-b1f_east_landing",
+       "category": "sublocal",
+       "name": "Patamar leste",
+       "pos": [
+        40,
+        26
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_east_landing). Ponto de referência: poça."
+      },
+      {
+       "id": "sub-b1f_south_landing",
+       "category": "sublocal",
+       "name": "Patamar sul",
+       "pos": [
+        29,
+        32
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_south_landing). Ponto de referência: cristais."
+      },
+      {
+       "id": "mm-hidden-tiny_mushroom-46-2",
+       "category": "item",
+       "name": "Tiny Mushroom",
+       "pos": [
+        46,
+        2
+       ],
+       "detail": "Item escondido."
+      },
+      {
+       "id": "mm-hidden-tiny_mushroom-26-2",
+       "category": "item",
+       "name": "Tiny Mushroom",
+       "pos": [
+        26,
+        2
+       ],
+       "detail": "Item escondido."
+      },
+      {
+       "id": "mm-hidden-tiny_mushroom-39-34",
+       "category": "item",
+       "name": "Tiny Mushroom",
+       "pos": [
+        39,
+        34
+       ],
+       "detail": "Item escondido."
+      },
+      {
+       "id": "mm-hidden-big_mushroom-24-35",
+       "category": "item",
+       "name": "Big Mushroom",
+       "pos": [
+        24,
+        35
+       ],
+       "detail": "Item escondido."
+      },
+      {
+       "id": "mm-hidden-big_mushroom-6-12",
+       "category": "item",
+       "name": "Big Mushroom",
+       "pos": [
+        6,
+        12
+       ],
+       "detail": "Item escondido."
+      },
+      {
+       "id": "mm-hidden-big_mushroom-25-34",
+       "category": "item",
+       "name": "Big Mushroom",
+       "pos": [
+        25,
+        34
+       ],
+       "detail": "Item escondido."
+      },
+      {
+       "id": "warp-b1f-0",
+       "category": "entrance",
+       "name": "Passagem para Mt. Moon 1F",
+       "pos": [
+        3,
+        3
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-b1f-1",
+       "category": "entrance",
+       "name": "Passagem para Mt. Moon 1F",
+       "pos": [
+        25,
+        4
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-b1f-2",
+       "category": "entrance",
+       "name": "Passagem para Mt. Moon 1F",
+       "pos": [
+        43,
+        21
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-b1f-3",
+       "category": "entrance",
+       "name": "Passagem para Mt. Moon B2F",
+       "pos": [
+        22,
+        18
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-b1f-4",
+       "category": "entrance",
+       "name": "Passagem para Mt. Moon B2F",
+       "pos": [
+        17,
+        5
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-b1f-5",
+       "category": "entrance",
+       "name": "Passagem para Mt. Moon B2F",
+       "pos": [
+        26,
+        36
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-b1f-6",
+       "category": "entrance",
+       "name": "Passagem para Mt. Moon B2F",
+       "pos": [
+        39,
+        4
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-b1f-7",
+       "category": "entrance",
+       "name": "Passagem para Rota 4",
+       "pos": [
+        45,
+        4
+       ],
+       "detail": "Saída da caverna (tile de warp dos dados do jogo)."
+      }
+     ]
+    },
+    {
+     "id": "b2f",
+     "label": "B2F",
+     "cols": 48,
+     "rows": [
+      "################################################",
+      "################################################",
+      "################################################",
+      "###.................############################",
+      "###.................############################",
+      "###.................###....######....###########",
+      "###.................###....#....#....#....######",
+      "###..########..########....#....##..##....######",
+      "##..................###....#..............######",
+      "##...#..............###....#..............######",
+      "##....#.............###....#..##..........######",
+      "##..................###....#..#........#..######",
+      "##.....#............###....#..............######",
+      "########............###....#..............######",
+      "########............###....###############.....#",
+      "########............###............##..........#",
+      "########............###............##..........#",
+      "############...########............##..........#",
+      "############...########......##..#####..##.....#",
+      "############...########......#...........#.....#",
+      "############...########..#...#...........#.....#",
+      "########.............##....#.#...........#.....#",
+      "########.............##...#..#...........#.....#",
+      "########.....##############################....#",
+      "########.....##############################....#",
+      "########.....##############################....#",
+      "########.....###############....###########....#",
+      "########.....##............#....#..##..........#",
+      "########.....###...........##..##..##..........#",
+      "########.....##....................##.....######",
+      "########.....##..#.................##.....######",
+      "########.....##.#..................##.....######",
+      "########.....####..................##.....######",
+      "########.....########################.....######",
+      "########.....########################.....######",
+      "########.....########################.....######",
+      "########.....########################.....######",
+      "########..................................######",
+      "########..................................######",
+      "################################################"
+     ],
+     "pins": [
+      {
+       "id": "sub-b2f_dig",
+       "category": "sublocal",
+       "name": "Escavação dos fósseis",
+       "pos": [
+        14,
+        12.5
+       ],
+       "label": true,
+       "detail": "Subzona dos dados do jogo (b2f_dig). Ponto de referência: fósseis. Onde ficam o Dome Fossil e o Helix Fossil."
+      },
+      {
+       "id": "sub-b2f_grunt_hall",
+       "category": "sublocal",
+       "name": "Salão do Grunt (oeste)",
+       "pos": [
+        16,
+        21
+       ],
+       "detail": "Subzona dos dados do jogo (b2f_grunt_hall). Ponto de referência: estalagmite."
+      },
+      {
+       "id": "sub-b2f_north_east",
+       "category": "sublocal",
+       "name": "Nordeste",
+       "pos": [
+        37,
+        9.5
+       ],
+       "detail": "Subzona dos dados do jogo (b2f_north_east). Ponto de referência: cristais."
+      },
+      {
+       "id": "sub-b2f_east_hall",
+       "category": "sublocal",
+       "name": "Salão leste",
+       "pos": [
+        36,
+        20
+       ],
+       "detail": "Subzona dos dados do jogo (b2f_east_hall). Ponto de referência: poça."
+      },
+      {
+       "id": "sub-b2f_south_hall",
+       "category": "sublocal",
+       "name": "Salão sul",
+       "pos": [
+        30,
+        31
+       ],
+       "detail": "Subzona dos dados do jogo (b2f_south_hall). Ponto de referência: cogumelos."
+      },
+      {
+       "id": "mm-item-starpiece-30-26",
+       "category": "item",
+       "name": "Star Piece",
+       "pos": [
+        30,
+        26
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "mm-item-tm46-35-5",
+       "category": "item",
+       "name": "TM46 Thief",
+       "pos": [
+        35,
+        5
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "mm-item-revive-24-6",
+       "category": "item",
+       "name": "Revive",
+       "pos": [
+        24,
+        6
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "mm-item-antidote-3-11",
+       "category": "item",
+       "name": "Antidote",
+       "pos": [
+        3,
+        11
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "mm-hidden-moon_stone-20-16",
+       "category": "item",
+       "name": "Moon Stone",
+       "pos": [
+        20,
+        16
+       ],
+       "detail": "Item escondido."
+      },
+      {
+       "id": "mm-hidden-ether-39-11",
+       "category": "item",
+       "name": "Ether",
+       "pos": [
+        39,
+        11
+       ],
+       "detail": "Item escondido."
+      },
+      {
+       "id": "warp-b2f-0",
+       "category": "entrance",
+       "name": "Passagem para Mt. Moon B1F",
+       "pos": [
+        25,
+        21
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-b2f-1",
+       "category": "entrance",
+       "name": "Passagem para Mt. Moon B1F",
+       "pos": [
+        31,
+        11
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-b2f-2",
+       "category": "entrance",
+       "name": "Passagem para Mt. Moon B1F",
+       "pos": [
+        17,
+        31
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-b2f-3",
+       "category": "entrance",
+       "name": "Passagem para Mt. Moon B1F",
+       "pos": [
+        5,
+        10
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "mm-domefossil",
+       "category": "npc",
+       "name": "Dome Fossil",
+       "pos": [
+        13,
+        7
+       ],
+       "label": true,
+       "detail": "Um dos dois fósseis da escavação: escolha um, o outro fica para o Miguel. O laboratório de Cinnabar revive o fóssil."
+      },
+      {
+       "id": "mm-helixfossil",
+       "category": "npc",
+       "name": "Helix Fossil",
+       "pos": [
+        14,
+        7
+       ],
+       "label": true,
+       "detail": "Um dos dois fósseis da escavação: escolha um, o outro fica para o Miguel. O laboratório de Cinnabar revive o fóssil."
+      },
+      {
+       "id": "mm-miguel",
+       "category": "trainer",
+       "name": "Super Nerd Miguel",
+       "pos": [
+        13,
+        11
+       ],
+       "detail": "Equipe: Grimer nv. 13, Voltorb nv. 13, Koffing nv. 14."
+      },
+      {
+       "id": "mm-grunt4",
+       "category": "trainer",
+       "name": "Equipe Rocket — Grunt",
+       "pos": [
+        37,
+        21
+       ],
+       "detail": "Equipe: Rattata nv. 18, Sandshrew nv. 18."
+      },
+      {
+       "id": "mm-grunt1",
+       "category": "trainer",
+       "name": "Equipe Rocket — Grunt",
+       "pos": [
+        12,
+        20
+       ],
+       "detail": "Equipe: Rattata nv. 16, Zubat nv. 17."
+      },
+      {
+       "id": "mm-grunt3",
+       "category": "trainer",
+       "name": "Equipe Rocket — Grunt",
+       "pos": [
+        35,
+        12
+       ],
+       "detail": "Equipe: Zubat nv. 16, Ekans nv. 17."
+      },
+      {
+       "id": "mm-grunt2",
+       "category": "trainer",
+       "name": "Equipe Rocket — Grunt",
+       "pos": [
+        18,
+        27
+       ],
+       "detail": "Equipe: Sandshrew nv. 16, Rattata nv. 16, Zubat nv. 16."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "mt_moon_1f": {
+     "area": "Mt. Moon 1F",
+     "areaPt": "Mt. Moon 1F",
+     "entries": [
+      {
+       "species": "Zubat",
+       "min": 7,
+       "max": 10,
+       "weight": 30,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Geodude",
+       "min": 7,
+       "max": 9,
+       "weight": 30,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Paras",
+       "min": 8,
+       "max": 8,
+       "weight": 30,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Clefairy",
+       "min": 8,
+       "max": 8,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "flee"
+      }
+     ]
+    },
+    "mt_moon_b1f": {
+     "area": "Mt. Moon B1F",
+     "areaPt": "Mt. Moon B1F",
+     "entries": [
+      {
+       "species": "Paras",
+       "min": 5,
+       "max": 10,
+       "weight": 100,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "mt_moon_b2f": {
+     "area": "Mt. Moon B2F",
+     "areaPt": "Mt. Moon B2F",
+     "entries": [
+      {
+       "species": "Zubat",
+       "min": 8,
+       "max": 11,
+       "weight": 30,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Geodude",
+       "min": 9,
+       "max": 10,
+       "weight": 30,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Paras",
+       "min": 10,
+       "max": 12,
+       "weight": 30,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Clefairy",
+       "min": 10,
+       "max": 12,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "flee"
+      }
+     ]
+    },
+    "mt_moon_den": {
+     "area": "Onix den",
+     "areaPt": "Toca do Onix (sala lateral do B2F)",
+     "entries": [
+      {
+       "species": "Onix",
+       "min": 10,
+       "max": 12,
+       "weight": 50,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Geodude",
+       "min": 10,
+       "max": 12,
+       "weight": 50,
+       "time": "any",
+       "behaviour": "aggressive"
+      }
+     ]
+    },
+    "mt_moon_grove": {
+     "area": "Clefairy grove",
+     "areaPt": "Clareira das Clefairy (sala lateral do B2F)",
+     "note": "Sem tabela de selvagens: Clefairy reunidas em volta da poça e a Clefable Alfa estática de nv. 20.",
+     "entries": []
+    },
+    "mt_moon_zubat": {
+     "area": "Mt. Moon (Zubat roosts)",
+     "areaPt": "Poleiros de Zubat",
+     "entries": [
+      {
+       "species": "Zubat",
+       "min": 7,
+       "max": 11,
+       "weight": 100,
+       "time": "any",
+       "behaviour": "aggressive"
+      }
+     ]
+    }
+   }
+  },
+  "rock": {
+   "id": "rock",
+   "name": "Rock Tunnel",
+   "pt": "Túnel de Pedra",
+   "theme": "cave",
+   "intro": "O Túnel de Pedra por dentro, andar por andar, desenhado da grade de tiles do jogo — já com as ampliações do PUE no B1F: câmara do Capataz, pedreira do Bruno e The Cutting. Toque num pino para ver o que há ali.",
+   "note": "O lago subterrâneo do 1F tem tabela própria, mas a grade de tiles não separa a água do chão — entra só como tabela, sem pino inventado. Flash ajuda na exploração do túnel escuro.",
+   "defaultFloor": "1f",
+   "defaultPin": "sub-1f_south_hall",
+   "floors": [
+    {
+     "id": "1f",
+     "label": "1F",
+     "cols": 48,
+     "rows": [
+      "################################################",
+      "###...######################################..##",
+      "###....#########.....#####################....##",
+      "###.....########.....#####################....##",
+      "###.....########.......................###....##",
+      "###.....########.......................###....##",
+      "#...........####.......................###....##",
+      "#...........####.......................###....##",
+      "#...........####.......................###....##",
+      "#...........############....##############....##",
+      "#.....###...############....##############....##",
+      "#.....###....###########....##############....##",
+      "#.....###....#####...###......................##",
+      "#.....####...###.....###......................##",
+      "#....####....###.....#####...................###",
+      "#.....####...###.....#####.#..............######",
+      "#....####............###########################",
+      "#.....###............###########################",
+      "#.....###............###########################",
+      "#....####................#####...#..#####...####",
+      "#.....###................####.......####......##",
+      "#........................###........###.......##",
+      "#........................###........###.......##",
+      "#.......................####........###.......##",
+      "#..................#########........###.......##",
+      "############################........###.......##",
+      "############################........###.......##",
+      "############################........###......###",
+      "#...................................###.......##",
+      "#...................................###.......##",
+      "#...................................###.......##",
+      "#...................................###.....#.##",
+      "##.........#...........########............#####",
+      "##.........#..#........########............##.##",
+      "##.........#.......#...##########.............##",
+      "##.........#...........########.###...........##",
+      "############.#......#..#########################",
+      "############...#.....#.#########################",
+      "################################################",
+      "################################################"
+     ],
+     "pins": [
+      {
+       "id": "sub-1f_north_hall",
+       "category": "sublocal",
+       "name": "Salão norte",
+       "pos": [
+        34,
+        11
+       ],
+       "detail": "Subzona dos dados do jogo (1f_north_hall). Ponto de referência: cristais."
+      },
+      {
+       "id": "sub-1f_west_hall",
+       "category": "sublocal",
+       "name": "Salão oeste",
+       "pos": [
+        6,
+        10
+       ],
+       "detail": "Subzona dos dados do jogo (1f_west_hall). Ponto de referência: estalagmite."
+      },
+      {
+       "id": "sub-1f_west_low",
+       "category": "sublocal",
+       "name": "Oeste baixo",
+       "pos": [
+        6,
+        20
+       ],
+       "detail": "Subzona dos dados do jogo (1f_west_low). Ponto de referência: cogumelos."
+      },
+      {
+       "id": "sub-1f_works",
+       "category": "sublocal",
+       "name": "Obras",
+       "pos": [
+        16,
+        20
+       ],
+       "detail": "Subzona dos dados do jogo (1f_works)."
+      },
+      {
+       "id": "sub-1f_exit_yard",
+       "category": "sublocal",
+       "name": "Pátio da saída",
+       "pos": [
+        16,
+        32
+       ],
+       "detail": "Subzona dos dados do jogo (1f_exit_yard). Ponto de referência: estalagmite."
+      },
+      {
+       "id": "sub-1f_south_hall",
+       "category": "sublocal",
+       "name": "Salão sul",
+       "pos": [
+        26,
+        33
+       ],
+       "detail": "Subzona dos dados do jogo (1f_south_hall). Ponto de referência: poça."
+      },
+      {
+       "id": "sub-1f_middle",
+       "category": "sublocal",
+       "name": "Meio do túnel",
+       "pos": [
+        32,
+        23
+       ],
+       "detail": "Subzona dos dados do jogo (1f_middle). Ponto de referência: cristais."
+      },
+      {
+       "id": "sub-1f_east",
+       "category": "sublocal",
+       "name": "Leste",
+       "pos": [
+        43,
+        27
+       ],
+       "detail": "Subzona dos dados do jogo (1f_east). Ponto de referência: cogumelos."
+      },
+      {
+       "id": "sub-1f_adit",
+       "category": "sublocal",
+       "name": "Galeria lateral",
+       "pos": [
+        6.5,
+        34
+       ],
+       "detail": "Subzona dos dados do jogo (1f_adit)."
+      },
+      {
+       "id": "sub-1f_north_mouth",
+       "category": "sublocal",
+       "name": "Boca norte",
+       "pos": [
+        43.5,
+        16
+       ],
+       "detail": "Subzona dos dados do jogo (1f_north_mouth)."
+      },
+      {
+       "id": "sub-1f_south_mouth",
+       "category": "sublocal",
+       "name": "Boca sul",
+       "pos": [
+        18.5,
+        39
+       ],
+       "detail": "Subzona dos dados do jogo (1f_south_mouth)."
+      },
+      {
+       "id": "rt-item-repel-37-5",
+       "category": "item",
+       "name": "Repel",
+       "pos": [
+        37,
+        5
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "rt-item-pearl-33-22",
+       "category": "item",
+       "name": "Pearl",
+       "pos": [
+        33,
+        22
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "rt-item-escaperope-22-22",
+       "category": "item",
+       "name": "Escape Rope",
+       "pos": [
+        22,
+        22
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "warp-1f-0",
+       "category": "entrance",
+       "name": "Passagem para Rota 10",
+       "pos": [
+        17,
+        2
+       ],
+       "detail": "Saída da caverna (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-1f-1",
+       "category": "entrance",
+       "name": "Passagem para Rock Tunnel B1F",
+       "pos": [
+        45,
+        2
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-1f-2",
+       "category": "entrance",
+       "name": "Passagem para Rock Tunnel B1F",
+       "pos": [
+        4,
+        2
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-1f-3",
+       "category": "entrance",
+       "name": "Passagem para Rock Tunnel B1F",
+       "pos": [
+        20,
+        13
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-1f-4",
+       "category": "entrance",
+       "name": "Passagem para Rock Tunnel B1F",
+       "pos": [
+        45,
+        21
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-1f-5",
+       "category": "entrance",
+       "name": "Passagem para Rota 10",
+       "pos": [
+        18,
+        37
+       ],
+       "detail": "Saída da caverna (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "rt-dana",
+       "category": "trainer",
+       "name": "Piqueniqueira Dana",
+       "pos": [
+        26,
+        28
+       ],
+       "detail": "Equipe: Meowth nv. 20, Oddish nv. 20, Pidgey nv. 20."
+      },
+      {
+       "id": "rt-ariana",
+       "category": "trainer",
+       "name": "Piqueniqueira Ariana",
+       "pos": [
+        39,
+        27
+       ],
+       "detail": "Equipe: Pidgey nv. 19, Rattata nv. 19, Rattata nv. 19, Bellsprout nv. 19."
+      },
+      {
+       "id": "rt-leah",
+       "category": "trainer",
+       "name": "Piqueniqueira Leah",
+       "pos": [
+        45,
+        24
+       ],
+       "detail": "Equipe: Bellsprout nv. 22, Clefairy nv. 22."
+      },
+      {
+       "id": "rt-lucas",
+       "category": "trainer",
+       "name": "Montanhista Lucas",
+       "pos": [
+        20,
+        17
+       ],
+       "detail": "Equipe: Geodude nv. 21, Graveler nv. 21."
+      },
+      {
+       "id": "rt-oliver",
+       "category": "trainer",
+       "name": "Montanhista Oliver",
+       "pos": [
+        5,
+        20
+       ],
+       "detail": "Equipe: Onix nv. 20, Onix nv. 20, Geodude nv. 20."
+      },
+      {
+       "id": "rt-lenny",
+       "category": "trainer",
+       "name": "Montanhista Lenny",
+       "pos": [
+        7,
+        5
+       ],
+       "detail": "Equipe: Geodude nv. 19, Machop nv. 19, Geodude nv. 19, Geodude nv. 19."
+      },
+      {
+       "id": "rt-ashton",
+       "category": "trainer",
+       "name": "Pokémaníaco Ashton",
+       "pos": [
+        27,
+        10
+       ],
+       "detail": "Equipe: Cubone nv. 23, Slowpoke nv. 23."
+      }
+     ]
+    },
+    {
+     "id": "b1f",
+     "label": "B1F",
+     "cols": 81,
+     "rows": [
+      "#################################################################################",
+      "###..###....####.....##.#..#######.......#.######################################",
+      "#.#..###....#####.....#....#####.#..........#.###################################",
+      "#....###....####............###..............####################################",
+      "#....###....###.............###..............####################################",
+      "#....###....###.............###........#.....####################################",
+      "#....####...###.....###.....###...............###################################",
+      "#....###...####.....###.....###....#..........###################################",
+      "#....###...####.....###########....#......#...###################################",
+      "#....###....###.....###########....#......#...###################################",
+      "#....###...####.....###########.....#######...###################################",
+      "#...........###............####.......####....###################################",
+      "#...........###.............####..............###################################",
+      "#...........###.............#####.............###################################",
+      "#...........###.............#####.............###################################",
+      "#...........###.............########..........###################################",
+      "#....###............##################........###################################",
+      "#....###............##################........###################################",
+      "#....###............##################.......####################################",
+      "#....###............###.......................###################################",
+      "#....###....###.....###.....................#####################################",
+      "#....###....###.....###...................#.#####################################",
+      "#....####...###.....###.......###################################################",
+      "##...#####..###.....###.......##################################..............###",
+      "########....###.....###.......######################.........###..............###",
+      "########....###########.......#####.....#.##########.........###..............###",
+      "########....###########.......####...#......########.........###..............###",
+      "########....###########.......###.....#.....########.........###..............###",
+      "#...........#####.............###............#######.........###..............###",
+      "#...........#####.............###............#######..........................###",
+      "#...........###...............###.............######..........................###",
+      "#.........#####...............###.............######.........###..............###",
+      "###############....##############............#######.........###..............###",
+      "###############...###############.............######.........###..............###",
+      "###############...###############............................###..............###",
+      "#......##.#.........#....####..##...........#................###..............###",
+      "#.............................................##################..............###",
+      "#.............................................###################################",
+      "#..............................##.............###################################",
+      "#################################################################################"
+     ],
+     "pins": [
+      {
+       "id": "sub-b1f_nw",
+       "category": "sublocal",
+       "name": "Noroeste",
+       "pos": [
+        8,
+        6
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_nw). Ponto de referência: estalagmite."
+      },
+      {
+       "id": "sub-b1f_west",
+       "category": "sublocal",
+       "name": "Oeste",
+       "pos": [
+        6,
+        16
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_west). Ponto de referência: cogumelos."
+      },
+      {
+       "id": "sub-b1f_low_hall",
+       "category": "sublocal",
+       "name": "Salão baixo",
+       "pos": [
+        15,
+        21
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_low_hall). Ponto de referência: poça."
+      },
+      {
+       "id": "sub-b1f_north_hall",
+       "category": "sublocal",
+       "name": "Salão norte",
+       "pos": [
+        20,
+        7
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_north_hall). Ponto de referência: cristais."
+      },
+      {
+       "id": "sub-b1f_ring",
+       "category": "sublocal",
+       "name": "Anel de pedra",
+       "pos": [
+        40,
+        6
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_ring). Ponto de referência: estalagmite."
+      },
+      {
+       "id": "sub-b1f_gallery_e",
+       "category": "sublocal",
+       "name": "Galeria leste",
+       "pos": [
+        43,
+        16
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_gallery_e). Ponto de referência: cristais."
+      },
+      {
+       "id": "sub-b1f_gallery_w",
+       "category": "sublocal",
+       "name": "Galeria oeste",
+       "pos": [
+        27,
+        27
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_gallery_w). Ponto de referência: cogumelos."
+      },
+      {
+       "id": "sub-b1f_south",
+       "category": "sublocal",
+       "name": "Sul",
+       "pos": [
+        16.5,
+        35.5
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_south). Ponto de referência: poça."
+      },
+      {
+       "id": "sub-b1f_cutting",
+       "category": "sublocal",
+       "name": "The Cutting (corte)",
+       "pos": [
+        39,
+        34
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_cutting). Ponto de referência: fósseis. Onde o Onix do túnel se concentra."
+      },
+      {
+       "id": "sub-b1f_foreman",
+       "category": "sublocal",
+       "name": "Câmara do Capataz",
+       "pos": [
+        56.5,
+        30
+       ],
+       "detail": "Subzona dos dados do jogo (b1f_foreman). Câmara do Capataz (Foreman), ampliação do PUE no B1F."
+      },
+      {
+       "id": "sub-b1f_bruno",
+       "category": "sublocal",
+       "name": "Pedreira do Bruno",
+       "pos": [
+        71,
+        30
+       ],
+       "label": true,
+       "detail": "Subzona dos dados do jogo (b1f_bruno). Pedreira que o Bruno (Elite Four) cavou a leste da câmara do Capataz; encontro pós-Liga. Equipe: Onix nv. 66, Hitmonchan nv. 68, Hitmonlee nv. 68, Onix nv. 69, Machamp nv. 71."
+      },
+      {
+       "id": "rt-item-revive-2-37",
+       "category": "item",
+       "name": "Revive",
+       "pos": [
+        2,
+        37
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "rt-item-maxether-9-2",
+       "category": "item",
+       "name": "Max Ether",
+       "pos": [
+        9,
+        2
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "warp-b1f-0",
+       "category": "entrance",
+       "name": "Passagem para Rock Tunnel 1F",
+       "pos": [
+        38,
+        28
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-b1f-1",
+       "category": "entrance",
+       "name": "Passagem para Rock Tunnel 1F",
+       "pos": [
+        33,
+        3
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-b1f-2",
+       "category": "entrance",
+       "name": "Passagem para Rock Tunnel 1F",
+       "pos": [
+        27,
+        12
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "warp-b1f-3",
+       "category": "entrance",
+       "name": "Passagem para Rock Tunnel 1F",
+       "pos": [
+        2,
+        3
+       ],
+       "detail": "Escada/passagem entre andares (tile de warp dos dados do jogo)."
+      },
+      {
+       "id": "rt-cooper",
+       "category": "trainer",
+       "name": "Pokémaníaco Cooper",
+       "pos": [
+        2,
+        6
+       ],
+       "detail": "Equipe: Slowpoke nv. 20, Slowpoke nv. 20, Slowpoke nv. 20."
+      },
+      {
+       "id": "rt-dudley",
+       "category": "trainer",
+       "name": "Montanhista Dudley",
+       "pos": [
+        5,
+        11
+       ],
+       "detail": "Equipe: Geodude nv. 21, Geodude nv. 21, Graveler nv. 21."
+      },
+      {
+       "id": "rt-sofia",
+       "category": "trainer",
+       "name": "Piqueniqueira Sofia",
+       "pos": [
+        11,
+        15
+       ],
+       "detail": "Equipe: Jigglypuff nv. 21, Pidgey nv. 21, Meowth nv. 21."
+      },
+      {
+       "id": "rt-allen",
+       "category": "trainer",
+       "name": "Montanhista Allen",
+       "pos": [
+        36,
+        11
+       ],
+       "detail": "Equipe: Geodude nv. 25."
+      },
+      {
+       "id": "rt-eric",
+       "category": "trainer",
+       "name": "Montanhista Eric",
+       "pos": [
+        41,
+        5
+       ],
+       "detail": "Equipe: Machop nv. 20, Onix nv. 20."
+      },
+      {
+       "id": "rt-steve",
+       "category": "trainer",
+       "name": "Pokémaníaco Steve",
+       "pos": [
+        23,
+        23
+       ],
+       "detail": "Equipe: Charmander nv. 22, Cubone nv. 22."
+      },
+      {
+       "id": "rt-martha",
+       "category": "trainer",
+       "name": "Piqueniqueira Martha",
+       "pos": [
+        15,
+        33
+       ],
+       "detail": "Equipe: Oddish nv. 22, Bulbasaur nv. 22."
+      },
+      {
+       "id": "rt-winston",
+       "category": "trainer",
+       "name": "Pokémaníaco Winston",
+       "pos": [
+        29,
+        35
+       ],
+       "detail": "Equipe: Slowpoke nv. 25."
+      },
+      {
+       "id": "rt-rock-slide-tutor",
+       "category": "npc",
+       "name": "Tutor de Rock Slide",
+       "pos": [
+        2,
+        29
+       ],
+       "detail": "NPC que ensina Rock Slide, no canto sudoeste do B1F."
+      },
+      {
+       "id": "rt-rock-1-20",
+       "category": "rock",
+       "name": "Pedra quebrável (Rock Smash)",
+       "pos": [
+        1,
+        20
+       ],
+       "detail": "Pedra que pode ser quebrada com Rock Smash (objeto dos dados do jogo)."
+      },
+      {
+       "id": "rt-rock-1-22",
+       "category": "rock",
+       "name": "Pedra quebrável (Rock Smash)",
+       "pos": [
+        1,
+        22
+       ],
+       "detail": "Pedra que pode ser quebrada com Rock Smash (objeto dos dados do jogo)."
+      },
+      {
+       "id": "rt-rock-4-23",
+       "category": "rock",
+       "name": "Pedra quebrável (Rock Smash)",
+       "pos": [
+        4,
+        23
+       ],
+       "detail": "Pedra que pode ser quebrada com Rock Smash (objeto dos dados do jogo)."
+      },
+      {
+       "id": "rt-rock-2-23",
+       "category": "rock",
+       "name": "Pedra quebrável (Rock Smash)",
+       "pos": [
+        2,
+        23
+       ],
+       "detail": "Pedra que pode ser quebrada com Rock Smash (objeto dos dados do jogo)."
+      },
+      {
+       "id": "rt-rock-39-26",
+       "category": "rock",
+       "name": "Pedra quebrável (Rock Smash)",
+       "pos": [
+        39,
+        26
+       ],
+       "detail": "Pedra que pode ser quebrada com Rock Smash (objeto dos dados do jogo)."
+      },
+      {
+       "id": "rt-rock-42-26",
+       "category": "rock",
+       "name": "Pedra quebrável (Rock Smash)",
+       "pos": [
+        42,
+        26
+       ],
+       "detail": "Pedra que pode ser quebrada com Rock Smash (objeto dos dados do jogo)."
+      },
+      {
+       "id": "rt-rock-43-28",
+       "category": "rock",
+       "name": "Pedra quebrável (Rock Smash)",
+       "pos": [
+        43,
+        28
+       ],
+       "detail": "Pedra que pode ser quebrada com Rock Smash (objeto dos dados do jogo)."
+      },
+      {
+       "id": "rt-rock-45-30",
+       "category": "rock",
+       "name": "Pedra quebrável (Rock Smash)",
+       "pos": [
+        45,
+        30
+       ],
+       "detail": "Pedra que pode ser quebrada com Rock Smash (objeto dos dados do jogo)."
+      },
+      {
+       "id": "rt-rock-45-33",
+       "category": "rock",
+       "name": "Pedra quebrável (Rock Smash)",
+       "pos": [
+        45,
+        33
+       ],
+       "detail": "Pedra que pode ser quebrada com Rock Smash (objeto dos dados do jogo)."
+      },
+      {
+       "id": "rt-rock-25-1",
+       "category": "rock",
+       "name": "Pedra quebrável (Rock Smash)",
+       "pos": [
+        25,
+        1
+       ],
+       "detail": "Pedra que pode ser quebrada com Rock Smash (objeto dos dados do jogo)."
+      },
+      {
+       "id": "rt-rock-27-4",
+       "category": "rock",
+       "name": "Pedra quebrável (Rock Smash)",
+       "pos": [
+        27,
+        4
+       ],
+       "detail": "Pedra que pode ser quebrada com Rock Smash (objeto dos dados do jogo)."
+      },
+      {
+       "id": "rt-rock-23-2",
+       "category": "rock",
+       "name": "Pedra quebrável (Rock Smash)",
+       "pos": [
+        23,
+        2
+       ],
+       "detail": "Pedra que pode ser quebrada com Rock Smash (objeto dos dados do jogo)."
+      },
+      {
+       "id": "rt-rock-26-2",
+       "category": "rock",
+       "name": "Pedra quebrável (Rock Smash)",
+       "pos": [
+        26,
+        2
+       ],
+       "detail": "Pedra que pode ser quebrada com Rock Smash (objeto dos dados do jogo)."
+      },
+      {
+       "id": "rt-rock-24-7",
+       "category": "rock",
+       "name": "Pedra quebrável (Rock Smash)",
+       "pos": [
+        24,
+        7
+       ],
+       "detail": "Pedra que pode ser quebrada com Rock Smash (objeto dos dados do jogo)."
+      },
+      {
+       "id": "rt-rock-27-6",
+       "category": "rock",
+       "name": "Pedra quebrável (Rock Smash)",
+       "pos": [
+        27,
+        6
+       ],
+       "detail": "Pedra que pode ser quebrada com Rock Smash (objeto dos dados do jogo)."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "rock_tunnel": {
+     "area": "Rock Tunnel 1F",
+     "areaPt": "Rock Tunnel 1F",
+     "entries": [
+      {
+       "species": "Machop",
+       "min": 15,
+       "max": 18,
+       "weight": 20.67,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Zubat",
+       "min": 13,
+       "max": 16,
+       "weight": 20.67,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Geodude",
+       "min": 13,
+       "max": 16,
+       "weight": 20.67,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Mankey",
+       "min": 14,
+       "max": 17,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Onix",
+       "min": 15,
+       "max": 19,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Roggenrola",
+       "min": 14,
+       "max": 17,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Golbat",
+       "min": 22,
+       "max": 24,
+       "weight": 4,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Rhyhorn",
+       "min": 15,
+       "max": 17,
+       "weight": 4,
+       "time": "any",
+       "behaviour": "aggressive"
+      }
+     ]
+    },
+    "rock_tunnel_b1f": {
+     "area": "Rock Tunnel B1F",
+     "areaPt": "Rock Tunnel B1F",
+     "entries": [
+      {
+       "species": "Onix",
+       "min": 16,
+       "max": 20,
+       "weight": 24,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Zubat",
+       "min": 15,
+       "max": 17,
+       "weight": 24,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Geodude",
+       "min": 15,
+       "max": 17,
+       "weight": 24,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Machop",
+       "min": 15,
+       "max": 17,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Mankey",
+       "min": 16,
+       "max": 17,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Golbat",
+       "min": 22,
+       "max": 24,
+       "weight": 4,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Rhyhorn",
+       "min": 16,
+       "max": 18,
+       "weight": 4,
+       "time": "any",
+       "behaviour": "aggressive"
+      }
+     ]
+    },
+    "rock_tunnel_water": {
+     "area": "Rock Tunnel — the underground lake",
+     "areaPt": "Lago subterrâneo (1F)",
+     "entries": [
+      {
+       "species": "Poliwag",
+       "min": 14,
+       "max": 18,
+       "weight": 43,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Goldeen",
+       "min": 17,
+       "max": 21,
+       "weight": 43,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Psyduck",
+       "min": 15,
+       "max": 18,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Slowpoke",
+       "min": 16,
+       "max": 19,
+       "weight": 4,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

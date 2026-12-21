@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { DoorOpen, Leaf, MapPin, Package, Sparkles, Swords, User } from 'lucide-react';
 import data from '../data/viridian-forest-inner.json' with { type: 'json' };
 import './ViridianForestInnerMap.css';
+import { EncounterList } from './InnerMap.jsx';
 
 // Mapa interno da Floresta de Viridian (+ faixa do Bosque Antigo com a
 // Deer Glade), desenhado das coordenadas reais do PUE 1.0.9
@@ -104,7 +105,6 @@ const LAYERS = [
   { id: 'grass', label: 'Grama alta', Icon: Leaf },
 ];
 const pinIcon = Object.fromEntries(LAYERS.map(({ id, Icon }) => [id, Icon]));
-const periodLabel = { day: 'Dia', night: 'Noite', any: 'Dia e noite' };
 
 // Clareiras que ganham luz quente filtrada entre as copas.
 const GLOW_CLEARINGS = new Set([
@@ -620,27 +620,7 @@ export default function ViridianForestInnerMap() {
             <p>{selected.detail}</p>
           </>
         )}
-        {table && (
-          <ul className="vf-encounters">
-            {table.entries.map((entry, i) => (
-              <li key={`${entry.species}-${entry.time}-${i}`}>
-                <strong>{entry.species}</strong>
-                <span>
-                  nv. {entry.min}–{entry.max}
-                </span>
-                <span>{periodLabel[entry.time] ?? entry.time}</span>
-                <span>peso {entry.weight}</span>
-                {entry.behaviour === 'aggressive' && <span>agressivo</span>}
-              </li>
-            ))}
-          </ul>
-        )}
-        {table && (
-          <p className="vf-weight-note">
-            Peso é o valor do slot na tabela do jogo, dentro da faixa do horário — não é porcentagem
-            direta.
-          </p>
-        )}
+        <EncounterList table={table} classPrefix="vf" />
       </article>
       <p className="vf-inner-note">
         A faixa do Bosque Antigo mostra só a parte sul, até a Deer Glade; Shrine of Years e Fallen
