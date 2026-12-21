@@ -175,7 +175,7 @@ function FloorArt({ zone, floor, showHabitat, showSpin }) {
   const overlay = floor.overlay ?? null;
   const waterRuns = useMemo(() => (overlay ? runs(overlay, '~') : []), [overlay]);
   const overlayCells = useMemo(() => {
-    const cells = { tomb: [], spin: [], stop: [], current: [], waterfall: [] };
+    const cells = { tomb: [], spin: [], stop: [], current: [], waterfall: [], platform: [] };
     overlay?.forEach((row, y) => {
       [...row].forEach((char, x) => {
         if (char === 'T') cells.tomb.push([x, y]);
@@ -183,6 +183,7 @@ function FloorArt({ zone, floor, showHabitat, showSpin }) {
         else if (char === 'x') cells.stop.push([x, y]);
         else if ('^v<>'.includes(char)) cells.current.push([x, y, char]);
         else if (char === 'W') cells.waterfall.push([x, y]);
+        else if (char === 'P') cells.platform.push([x, y]);
       });
     });
     return cells;
@@ -353,6 +354,17 @@ function FloorArt({ zone, floor, showHabitat, showSpin }) {
             width={w * 10 + 3}
             height="13"
             rx="5.5"
+          />
+        ))}
+        {overlayCells.platform.map(([x, y], i) => (
+          <rect
+            key={`plat${i}`}
+            className="im-platform"
+            x={x * 10 - 1}
+            y={y * 10 - 1}
+            width="12"
+            height="12"
+            rx="4"
           />
         ))}
         {overlayCells.waterfall.map(([x, y], i) => (
@@ -815,7 +827,7 @@ export default function InnerMap({ zone, version }) {
                 <Icon size={12} aria-hidden="true" />
                 {pin.label && (
                   <span
-                    className={`im-pin-label ${pin.pos[0] > floorWidth * 0.62 ? 'im-pin-label-left' : ''}`}
+                    className={`im-pin-label ${pin.pos[0] > floorWidth * 0.62 ? 'im-pin-label-left' : ''} ${pin.pos[1] < floorHeight * 0.16 ? 'im-pin-label-below' : ''}`}
                   >
                     {pin.pt ?? pin.name}
                   </span>

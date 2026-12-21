@@ -46,6 +46,7 @@ const CLASS_PT = {
   black_belt: 'Faixa Preta',
   tamer: 'Domador',
   poke_maniac: 'Pokémaníaco',
+  pokemaniac: 'Pokémaníaco',
   rival: 'Rival',
   gym_leader: 'Líder de Ginásio',
   hiker: 'Montanhista',
@@ -607,8 +608,367 @@ function diglettsCave() {
   };
 }
 
+// Overlay de água/correntes/cachoeiras/plataformas a partir do behav e
+// dos levels da grade pret (tiles reais, sem inventar).
+function pretOverlay(floorData) {
+  const grid = floorData.rows.map((row) => row.split('').map(() => ' '));
+  let any = false;
+  floorData.behav?.forEach((row, y) => {
+    row.forEach((behav, x) => {
+      const char =
+        behav === 'MB_OCEAN_WATER' || behav === 'MB_SHALLOW_WATER' || behav === 'MB_FAST_WATER'
+          ? '~'
+          : behav === 'MB_NORTHWARD_CURRENT'
+            ? '^'
+            : behav === 'MB_SOUTHWARD_CURRENT'
+              ? 'v'
+              : behav === 'MB_EASTWARD_CURRENT'
+                ? '>'
+                : behav === 'MB_WESTWARD_CURRENT'
+                  ? '<'
+                  : behav === 'MB_WATERFALL'
+                    ? 'W'
+                    : null;
+      if (char) {
+        grid[y][x] = char;
+        any = true;
+      }
+    });
+  });
+  floorData.levels?.forEach((row, y) => {
+    [...row].forEach((level, x) => {
+      if (level === '4' && floorData.rows[y][x] === '.' && grid[y][x] === ' ') {
+        grid[y][x] = 'P';
+        any = true;
+      }
+    });
+  });
+  return any ? { overlay: grid.map((row) => row.join('')) } : {};
+}
+
+// Objetos genéricos dos eventos pret: itens, pedras empurráveis/quebráveis
+// e treinadores mapeados explicitamente por andar.
+function pretObjectPins(events, floorId, prefix, trainerIds, specials = {}) {
+  const pins = [];
+  for (const obj of events[floorId].objects) {
+    const who = obj.script.match(/EventScript_([A-Za-z0-9]+)$/)?.[1];
+    if (specials[who]) {
+      pins.push(specials[who](obj));
+    } else if (obj.graphics_id === 'OBJ_EVENT_GFX_ITEM_BALL' && who?.startsWith('Item')) {
+      pins.push(itemPin(`${prefix}-${floorId}`, who.slice(4), [obj.x, obj.y]));
+    } else if (obj.graphics_id === 'OBJ_EVENT_GFX_PUSHABLE_BOULDER') {
+      pins.push({
+        id: `${prefix}-${floorId}-boulder-${obj.x}-${obj.y}`,
+        category: 'boulder',
+        name: 'Pedra empurrável (Strength)',
+        pos: [obj.x, obj.y],
+        detail: 'Pedra que pode ser empurrada com Strength (objeto dos dados do jogo).',
+      });
+    } else if (obj.graphics_id === 'OBJ_EVENT_GFX_ROCK_SMASH_ROCK') {
+      pins.push({
+        id: `${prefix}-${floorId}-rock-${obj.x}-${obj.y}`,
+        category: 'rock',
+        name: 'Pedra quebrável (Rock Smash)',
+        pos: [obj.x, obj.y],
+        detail: 'Pedra que pode ser quebrada com Rock Smash (objeto dos dados do jogo).',
+      });
+    } else if (who && trainerIds[who]) {
+      pins.push(
+        trainerPin(`${prefix}-${floorId}-${who.toLowerCase()}`, [obj.x, obj.y], trainerIds[who]),
+      );
+    } else {
+      throw new Error(`objeto não mapeado em ${prefix} ${floorId}: ${obj.script}`);
+    }
+  }
+  for (const bg of events[floorId].bg ?? []) {
+    if (bg.type === 'hidden_item') {
+      pins.push(itemPin(`${prefix}-${floorId}`, bg.item.replace(/^ITEM_/, ''), [bg.x, bg.y], true));
+    }
+  }
+  return pins;
+}
+
+// ---------- Victory Road ----------
+function victoryRoad() {
+  const floors = read('maps/victory_road_floors.json');
+  const events = read('maps/victory_road_events.json');
+  const destNames = {
+    MAP_ROUTE23: 'Rota 23',
+    MAP_VICTORY_ROAD_1F: 'Victory Road 1F',
+    MAP_VICTORY_ROAD_2F: 'Victory Road 2F',
+    MAP_VICTORY_ROAD_3F: 'Victory Road 3F',
+  };
+  const trainerIds = {
+    Rolando: 'cooltrainer_rolando',
+    Naomi: 'cooltrainer_naomi',
+    Dawson: 'pokemaniac_dawson',
+    Daisuke: 'black_belt_daisuke',
+    Nelson: 'juggler_nelson',
+    Vincent: 'tamer_vincent',
+    Gregory: 'juggler_gregory',
+    George: 'cooltrainer_george',
+    Alexa: 'cooltrainer_alexa',
+    Colby: 'cooltrainer_colby',
+    Caroline: 'cooltrainer_caroline',
+    Ray: 'cooltrainer_ray_tyra',
+    Tyra: 'cooltrainer_ray_tyra',
+  };
+  const makePins = (floorId) => {
+    const pins = [
+      ...warpPins(events[floorId].warps, destNames, `vr-${floorId}`),
+      ...pretObjectPins(events, floorId, 'vr', trainerIds, {
+        DoubleEdgeTutor: (obj) => ({
+          id: 'vr-double-edge-tutor',
+          category: 'npc',
+          name: 'Tutor de Double-Edge',
+          pos: [obj.x, obj.y],
+          detail: 'NPC que ensina Double-Edge, no leste do 2F.',
+        }),
+      }),
+    ];
+    for (const coord of events[floorId].coord ?? []) {
+      if (!coord.script.includes('FloorSwitch')) continue;
+      pins.push({
+        id: `vr-${floorId}-switch-${coord.x}-${coord.y}`,
+        category: 'switch',
+        name: 'Interruptor de chão',
+        pos: [coord.x, coord.y],
+        detail:
+          'Interruptor que a pedra empurrável precisa pressionar para abrir o caminho (gatilho dos dados do jogo).',
+      });
+    }
+    return pins;
+  };
+  return {
+    id: 'victory',
+    name: 'Victory Road',
+    pt: 'Estrada da Vitória',
+    theme: 'victory',
+    intro:
+      'A Estrada da Vitória, andar por andar, desenhada da grade de tiles do jogo: plataformas elevadas, pedras empurráveis e os interruptores de chão que elas precisam pressionar, treinadores de fim de jornada e a saída para a Rota 23 rumo ao Planalto Índigo. Toque num pino para ver o que há ali.',
+    note: 'As subzonas nomeadas da Victory Road (victory_road_zones.json) não batem com a escala/origem da grade de andares — os centros caem em pedra ou fora do desenho — então não viraram pinos, para não inventar posição. Os pinos aqui são os warps, objetos e gatilhos conferidos tile a tile.',
+    defaultFloor: '1f',
+    defaultPin: 'vr-1f-warp-1',
+    floors: ['1f', '2f', '3f'].map((id) =>
+      floorOf(floors, id, id.toUpperCase(), makePins(id), pretOverlay(floors[id])),
+    ),
+    tables: {
+      victory_road_1f: table('victory_road_1f', 'Estrada da Vitória 1F', '1f'),
+      victory_road_2f: table('victory_road_2f', 'Estrada da Vitória 2F', '2f'),
+      victory_road_3f: table('victory_road_3f', 'Estrada da Vitória 3F', '3f'),
+    },
+  };
+}
+
+// ---------- Cerulean Cave ----------
+function ceruleanCave() {
+  const floors = read('maps/cerulean_cave_pret_floors.json');
+  const events = read('maps/cerulean_cave_pret_events.json');
+  const labels = {
+    '1f_west_hall': 'Salão oeste',
+    '1f_south_hall': 'Salão sul',
+    '1f_centre_plat': 'Plataforma central',
+    '1f_south_plat': 'Plataforma sul',
+    '1f_east_hall': 'Salão leste',
+    '1f_lake_north': 'Lago (margem norte)',
+    '1f_lake_east': 'Lago (margem leste)',
+    b1f_nw_hall: 'Salão noroeste',
+    b1f_ne_hall: 'Salão nordeste',
+    b1f_band: 'Faixa central',
+    b1f_mid_hall: 'Salão do meio',
+    b1f_se_hall: 'Salão sudeste',
+    b1f_east_plat: 'Plataforma leste',
+    b1f_lake: 'Lago do B1F',
+  };
+  const sublocals = sublocalPins('cerulean_cave', floors, labels);
+  const destNames = {
+    MAP_CERULEAN_CITY: 'Cerulean City',
+    MAP_CERULEAN_CAVE_1F: 'Cerulean Cave 1F',
+    MAP_CERULEAN_CAVE_2F: 'Cerulean Cave 2F',
+    MAP_CERULEAN_CAVE_B1F: 'Cerulean Cave B1F',
+  };
+  const makePins = (floorId) => [
+    ...(sublocals[floorId] ?? []),
+    ...warpPins(events[floorId].warps, destNames, `cc-${floorId}`),
+    ...pretObjectPins(
+      events,
+      floorId,
+      'cc',
+      {},
+      {
+        Mewtwo: (obj) => ({
+          id: 'mewtwo-den',
+          category: 'npc',
+          name: 'Covil do Mewtwo (Den)',
+          pos: [obj.x, obj.y],
+          label: true,
+          detail:
+            'O Mewtwo fica no covil (Den), uma sala própria do PUE sem grade nos arquivos de andares. Este pino marca a área oeste do B1F onde ficava o objeto do Mewtwo na base do jogo — referência da região do covil, não a posição exata dentro da sala.',
+        }),
+      },
+    ),
+  ];
+  return {
+    id: 'cerulean-cave',
+    name: 'Cerulean Cave',
+    pt: 'Caverna de Cerulean',
+    theme: 'cerulean',
+    intro:
+      'A Caverna de Cerulean, andar por andar, desenhada da grade de tiles do jogo: o lago subterrâneo desenhado tile a tile, plataformas, pedras quebráveis, itens e o caminho até o covil do Mewtwo no B1F. Toque num pino para ver o que há ali.',
+    note: 'Os dados desta caverna são “raw” (grade/eventos da base FRLG que o PUE usa): cada pino foi conferido contra a grade, e o que não confirmou ficou fora. O covil do Mewtwo (Den) é uma sala própria sem grade nos arquivos — o pino marca a região oeste do B1F, não a posição exata. A tabela de selvagens do 2F vem vazia nos dados 1.0.9.',
+    defaultFloor: '1f',
+    defaultPin: 'sub-1f_west_hall',
+    floors: ['1f', '2f', 'b1f'].map((id) =>
+      floorOf(floors, id, id.toUpperCase(), makePins(id), pretOverlay(floors[id])),
+    ),
+    tables: {
+      cerulean_cave_1f: table('cerulean_cave_1f', 'Caverna de Cerulean 1F', '1f'),
+      cerulean_cave_1f_water: table(
+        'cerulean_cave_1f_water',
+        'Caverna de Cerulean 1F (água)',
+        '1f',
+        'Encontros nadando no lago do 1F.',
+      ),
+      cerulean_cave_2f: emptyTable(
+        'Cerulean Cave 2F',
+        'Caverna de Cerulean 2F',
+        '2f',
+        'A tabela de selvagens do 2F vem vazia nos dados do jogo 1.0.9 — sem inventar entradas.',
+      ),
+      cerulean_cave_b1f: table('cerulean_cave_b1f', 'Caverna de Cerulean B1F', 'b1f'),
+      cerulean_cave_b1f_water: table(
+        'cerulean_cave_b1f_water',
+        'Caverna de Cerulean B1F (água)',
+        'b1f',
+        'Encontros nadando no lago do B1F.',
+      ),
+    },
+  };
+}
+
+// ---------- Seafoam Islands ----------
+function seafoamIslands() {
+  const floors = read('maps/seafoam_pret_floors.json');
+  const events = read('maps/seafoam_pret_events.json');
+  const labels = {
+    '1f_nw_hall': 'Salão noroeste',
+    '1f_south_hall': 'Salão sul',
+    '1f_east_hall': 'Salão leste',
+    b1f_plat_north: 'Plataforma norte',
+    b1f_plat_south: 'Plataforma sul',
+    b1f_west_floor: 'Chão oeste',
+    b1f_east_hall: 'Salão leste',
+    b1f_se_hall: 'Salão sudeste',
+    b2f_nw_hall: 'Salão noroeste',
+    b2f_north_strip: 'Faixa norte',
+    b2f_plat: 'Plataforma',
+    b2f_south_hall: 'Salão sul',
+    b2f_ne_pocket: 'Bolsão nordeste',
+    b2f_east_hall: 'Salão leste',
+    b2f_se_plat: 'Plataforma sudeste',
+    b3f_nw_plat: 'Plataforma noroeste',
+    b3f_ne_hall: 'Salão nordeste',
+    b3f_east_plat: 'Plataforma leste',
+    b3f_river_upper: 'Rio (trecho alto)',
+    b3f_river_mid: 'Rio (trecho do meio)',
+    b4f_ne_hall: 'Salão nordeste',
+    b4f_mid_hall: 'Salão do meio',
+    b4f_south_hall: 'Salão sul',
+    b4f_lake: 'Lago do B4F',
+  };
+  const sublocals = sublocalPins('seafoam', floors, labels);
+  const destNames = {
+    MAP_ROUTE20: 'Rota 20',
+    MAP_SEAFOAM_ISLANDS_1F: 'Seafoam Islands 1F',
+    MAP_SEAFOAM_ISLANDS_B1F: 'Seafoam Islands B1F',
+    MAP_SEAFOAM_ISLANDS_B2F: 'Seafoam Islands B2F',
+    MAP_SEAFOAM_ISLANDS_B3F: 'Seafoam Islands B3F',
+    MAP_SEAFOAM_ISLANDS_B4F: 'Seafoam Islands B4F',
+  };
+  const SIGN_PT = {
+    FastCurrentSign: [
+      'Placa: correnteza forte',
+      'Placa dos dados do jogo no lago do B4F, avisando da correnteza forte.',
+    ],
+    BoulderHintSign: [
+      'Placa: dica das pedras',
+      'Placa dos dados do jogo no B4F, com a dica das pedras empurráveis para parar a correnteza.',
+    ],
+  };
+  const makePins = (floorId) => {
+    const pins = [
+      ...(sublocals[floorId] ?? []).filter((pin) => pin.id !== 'sub-b4f_nest_exit'),
+      ...warpPins(events[floorId].warps, destNames, `sf-${floorId}`),
+      ...pretObjectPins(
+        events,
+        floorId,
+        'sf',
+        {},
+        {
+          Articuno: (obj) => ({
+            id: 'articuno-nest',
+            category: 'npc',
+            name: 'Ninho do Articuno',
+            pos: [obj.x, obj.y],
+            label: true,
+            detail:
+              'O Articuno fica no ninho subterrâneo (Nest), uma sala própria do PUE sem grade nos arquivos de andares, ligada a esta área noroeste do B4F (a subzona b4f_nest_exit dos dados). Este pino marca a região do ninho, não a posição exata dentro da sala.',
+          }),
+        },
+      ),
+    ];
+    for (const bg of events[floorId].bg ?? []) {
+      if (bg.type !== 'sign') continue;
+      const who = bg.script.match(/EventScript_([A-Za-z0-9]+)$/)?.[1];
+      const [name, detail] = SIGN_PT[who] ?? [`Placa (${who})`, 'Placa dos dados do jogo.'];
+      pins.push({
+        id: `sf-${floorId}-sign-${who.toLowerCase()}`,
+        category: 'sign',
+        name,
+        pos: [bg.x, bg.y],
+        detail,
+      });
+    }
+    return pins;
+  };
+  return {
+    id: 'seafoam',
+    name: 'Seafoam Islands',
+    pt: 'Ilhas Seafoam',
+    theme: 'seafoam',
+    intro:
+      'As Ilhas Seafoam, andar por andar, desenhadas da grade de tiles do jogo: gelo e plataformas, o rio e o lago com as correntes desenhadas tile a tile (as setas mostram para onde a água empurra), cachoeiras, pedras empurráveis para parar a correnteza e o ninho do Articuno no B4F. Toque num pino para ver o que há ali.',
+    note: 'O desenho usa os andares com a correnteza ativa; depois de empurrar as pedras, os dados têm grades “paradas” (b3f_stopped/b4f_stopped) que não viraram um segundo desenho. O ninho do Articuno (Nest) é sala própria sem grade — o pino marca a região noroeste do B4F. As entradas leste/oeste e o lago esculpido têm grade própria nos dados (seafoam_floors.json), sem eventos ligados a ela; por isso o mapa segue os 5 andares com warps e itens conferidos.',
+    defaultFloor: '1f',
+    defaultPin: 'sub-1f_nw_hall',
+    floors: ['1f', 'b1f', 'b2f', 'b3f', 'b4f'].map((id) =>
+      floorOf(floors, id, id.toUpperCase(), makePins(id), pretOverlay(floors[id])),
+    ),
+    tables: {
+      seafoam_1f: table('seafoam_1f', 'Ilhas Seafoam 1F', '1f'),
+      seafoam_b1f: table('seafoam_b1f', 'Ilhas Seafoam B1F', 'b1f'),
+      seafoam_b2f: table('seafoam_b2f', 'Ilhas Seafoam B2F', 'b2f'),
+      seafoam_b3f: table('seafoam_b3f', 'Ilhas Seafoam B3F', 'b3f'),
+      seafoam_b3f_water: table(
+        'seafoam_b3f_water',
+        'Ilhas Seafoam B3F (rio)',
+        'b3f',
+        'Encontros nadando no rio do B3F.',
+      ),
+      seafoam_b4f: table('seafoam_b4f', 'Ilhas Seafoam B4F', 'b4f'),
+      seafoam_b4f_water: table(
+        'seafoam_b4f_water',
+        'Ilhas Seafoam B4F (lago)',
+        'b4f',
+        'Encontros nadando no lago do B4F.',
+      ),
+    },
+  };
+}
+
 const GROUPS = {
   a: () => ({ celadon: rocketHideout(), tower: pokemonTower(), diglett: diglettsCave() }),
+  b: () => ({ victory: victoryRoad(), 'cerulean-cave': ceruleanCave(), seafoam: seafoamIslands() }),
 };
 if (!GROUPS[group]) {
   console.error(`grupo desconhecido: ${group} (use a ou b)`);

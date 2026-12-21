@@ -611,3 +611,18 @@
   background: radial-gradient(circle at 35% 30%, #f2c96b, #c98f1b 70%);
   border-radius: 7px;
 }
+.im-platform {
+  fill: rgb(255 255 255 / 0.16);
+  stroke: rgb(0 0 0 / 0.18);
+  stroke-width: 0.7;
+}
+.im-pin-label-below {
+  left: 50%;
+  top: 140%;
+  transform: translateX(-50%);
+}
+.im-pin-label-left.im-pin-label-below {
+  left: auto;
+  right: 50%;
+  transform: translateX(50%);
+}
