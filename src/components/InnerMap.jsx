@@ -488,8 +488,13 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
   const { width, height, art } = floor;
   const uid = `${zone.id}-${floor.id}`;
   const vale = zone.theme === 'vale';
-  const groundStops =
-    zone.theme === 'woods'
+  // Esquema de interior (Silph Co./S.S. Anne, lote 12): chão de
+  // prédio/navio em vez de gramado, salas sem telhado — os retângulos
+  // são os tamanhos reais das salas, a disposição é esquemática.
+  const interior = floor.interior === true;
+  const groundStops = interior
+    ? ['#8d99ae', '#5d6b82', '#39445a']
+    : zone.theme === 'woods'
       ? ['#6a8556', '#425f3a', '#26381f']
       : zone.theme === 'city'
         ? ['#a9c46e', '#7fa653', '#55763a']
@@ -557,18 +562,20 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
         </pattern>
       </defs>
       <rect x="0" y="0" width={width * 10} height={height * 10} fill={`url(#${uid}-ground)`} />
-      <g aria-hidden="true" className="im-meadow">
-        {Array.from({ length: 140 }, (_, i) => {
-          const x = hash(i, width, 13) * width * 10;
-          const y = hash(height, i, 17) * height * 10;
-          return (
-            <path
-              key={`tuft${i}`}
-              d={`M ${x} ${y} q 2 -9 5 -12 M ${x + 4} ${y} q 0 -10 -3 -14 M ${x + 8} ${y} q 3 -8 7 -10`}
-            />
-          );
-        })}
-      </g>
+      {!interior && (
+        <g aria-hidden="true" className="im-meadow">
+          {Array.from({ length: 140 }, (_, i) => {
+            const x = hash(i, width, 13) * width * 10;
+            const y = hash(height, i, 17) * height * 10;
+            return (
+              <path
+                key={`tuft${i}`}
+                d={`M ${x} ${y} q 2 -9 5 -12 M ${x + 4} ${y} q 0 -10 -3 -14 M ${x + 8} ${y} q 3 -8 7 -10`}
+              />
+            );
+          })}
+        </g>
+      )}
       <g aria-hidden="true">
         {rects(art.walls ?? [], 'im-walls', 26)}
         {rects(art.raised, 'im-raised', 60)}
@@ -701,10 +708,12 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
         {art.buildings.map(([x, y, w, h], i) => (
           <g key={`building${i}`} className="im-building">
             <rect x={x * 10 - 3} y={y * 10 - 3} width={w * 10 + 6} height={h * 10 + 6} rx="8" />
-            <polygon
-              points={`${x * 10 - 8},${y * 10 + h * 3.4} ${(x + w / 2) * 10},${y * 10 - 16} ${(x + w) * 10 + 8},${y * 10 + h * 3.4}`}
-              className="im-roof"
-            />
+            {!interior && (
+              <polygon
+                points={`${x * 10 - 8},${y * 10 + h * 3.4} ${(x + w / 2) * 10},${y * 10 - 16} ${(x + w) * 10 + 8},${y * 10 + h * 3.4}`}
+                className="im-roof"
+              />
+            )}
           </g>
         ))}
       </g>
@@ -866,9 +875,11 @@ export default function InnerMap({ zone, version, embedded = false }) {
           </small>
           <strong>{floor.pt ?? floor.label}</strong>
         </span>
-        <span className="im-north" aria-hidden="true">
-          N ↑
-        </span>
+        {!floor.interior && (
+          <span className="im-north" aria-hidden="true">
+            N ↑
+          </span>
+        )}
         {floor.pins
           .filter((pin) => layers.has(pin.category))
           .map((pin, _pinIndex, visiblePins) => {
@@ -947,9 +958,10 @@ export default function InnerMap({ zone, version, embedded = false }) {
           <>
             <span className="im-detail-zone">
               {floor.pt ?? floor.label} ·{' '}
-              {selected.world
-                ? `posição no mundo X ${selected.world[0]} · Y ${selected.world[1]}`
-                : `tile X ${selected.pos[0]} · Y ${selected.pos[1]}`}
+              {selected.coordLabel ??
+                (selected.world
+                  ? `posição no mundo X ${selected.world[0]} · Y ${selected.world[1]}`
+                  : `tile X ${selected.pos[0]} · Y ${selected.pos[1]}`)}
             </span>
             <p>{selected.detail}</p>
           </>
