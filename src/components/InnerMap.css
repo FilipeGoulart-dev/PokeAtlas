@@ -567,6 +567,16 @@
   border-color: #557d99;
   background: radial-gradient(120% 90% at 42% 30%, #7fa8c4 0%, #557d99 58%, #37586e 100%);
 }
+.im-theme-volcano {
+  border-color: #6e3524;
+  background: radial-gradient(120% 90% at 42% 30%, #4a2c22 0%, #2e1a14 58%, #170c09 100%);
+}
+.im-lava rect {
+  fill: rgb(232 92 32 / 0.88);
+}
+.im-lava-core {
+  fill: rgb(255 183 77 / 0.75);
+}
 .im-tile-water {
   fill: rgb(64 145 190 / 0.78);
 }

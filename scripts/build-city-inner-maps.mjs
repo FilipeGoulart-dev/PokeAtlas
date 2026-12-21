@@ -1,8 +1,10 @@
-// Gera src/data/city-inner-maps.json (mapas internos dos lotes 11 e 12:
+// Gera src/data/city-inner-maps.json (mapas internos dos lotes 11, 12 e 13:
 // Pallet Town, Viridian City, Pewter City, Cerulean City, Lavender Town,
-// Celadon City, Saffron City — incl. Silph Co. — e Vermilion City —
-// incl. S.S. Anne — um mapa inteiro por área da cidade) a partir dos
-// arquivos do Pokémon Ultimate Evolved 1.0.11, somente leitura.
+// Celadon City, Saffron City — incl. Silph Co. —, Vermilion City —
+// incl. S.S. Anne —, Fuchsia City, Cinnabar Island, Cinnabar Volcano,
+// Indigo Plateau e New Bark Town/Galeford — um mapa inteiro por
+// área/câmara) a partir dos arquivos do Pokémon Ultimate Evolved 1.0.11,
+// somente leitura.
 //
 // Uso: PUE_DATA_DIR=/caminho/para/JogoExtraido/data node scripts/build-city-inner-maps.mjs
 //
@@ -26,8 +28,20 @@
 //   no id (silph_3f_e1 etc.), então cada andar lista os dele, sem
 //   posição dentro do andar; os do S.S. Anne não têm cabine nos dados,
 //   então ficam só na nota, sem pino inventado;
+// - data/maps/fuchsia_city.json (152×80), cinnabar_island.json (48×40),
+//   indigo_plateau.json (68×76) e galeford_city.json (134×116, New Bark
+//   Town), idem — incluindo os estáticos do zoo de Fuchsia nas posições
+//   reais e as portas nomeadas (vulcão, Liga, Estrada da Vitória);
+// - data/maps/volcano_floors.json: grade de tiles real das cinco
+//   câmaras do Vulcão de Cinnabar (entrada, galeria, toca, câmara de
+//   lava e câmara do Moltres) + retângulos de lava em coordenadas de
+//   tile. O arquivo NÃO traz posição de NPC/item/treinador nem do
+//   Moltres: cada câmara entra com um pino rotulado no centro do
+//   desenho, sem posição inventada de entidade nenhuma;
 // - data/encounters/<tabela>.json por área/horário (gramados, bosques
 //   urbanos, lagoas, lago, canal, juncos, jardim das marés e pedreira);
+//   as tabelas fuchsia_beach/fuchsia_ring vêm vazias nos arquivos e
+//   galeford_reeds não tem zona de spawn neste mapa — rotulado;
 // - data/trainers.json: equipes dos treinadores de cada cidade.
 // Coordenadas de mundo com y para o sul (norte = y menor): conversão
 // direta, só subtrai a origem do recorte da área. Construções sem
@@ -89,11 +103,15 @@ function artOf(map, origin, width, height) {
         ? 'stall'
         : /lamp/.test(model)
           ? 'lamp'
-          : /lighthouse|windmill|monument|pillar/.test(model)
-            ? 'column'
+          : /cave_mouth/.test(model)
+            ? 'cave'
+            : /lighthouse|windmill|monument|pillar|indigo_kit\/(colosseum|arch)|watermill/.test(model)
+              ? 'column'
             : /rock_large|rock_tall|rock-arch|boulder|roccia/.test(model)
               ? 'rock'
-              : /tronco|stump|bench|barricade|crate|barrel|cone|planter|mailbox/.test(model)
+              : /tronco|stump|bench|barricade|crate|barrel|cone|planter|mailbox|locomotive|carriage|canopy|turnstile/.test(
+                    model,
+                  )
                 ? 'log'
                 : null;
   return {
@@ -135,7 +153,12 @@ function artOf(map, origin, width, height) {
       width,
       height,
     ),
-    sand: [],
+    sand: clipAll(
+      (map.floor ?? []).filter((f) => f.tex === 'sand').map((f) => f.rect),
+      origin,
+      width,
+      height,
+    ),
     buildings: map.buildings
       .map((b) =>
         clip(b.footprint ?? [b.pos[0] - 3, b.pos[1] - 2.25, 6, 4.5], origin, width, height),
@@ -206,6 +229,11 @@ const ITEM_NAMES = {
   antidote: 'Antidote',
   tiny_mushroom: 'Tiny Mushroom',
   max_ether: 'Max Ether',
+  max_revive: 'Max Revive',
+  max_repel: 'Max Repel',
+  nugget: 'Nugget',
+  soothe_bell: 'Soothe Bell',
+  ultra_ball: 'Ultra Ball',
 };
 const itemPins = (map, origin) =>
   map.items.map((item) => ({
@@ -307,8 +335,12 @@ const slug = (name) =>
 // acompanhante, condição de história), sem fala inventada.
 const npcPins = (map, origin, details) =>
   map.npcs.map((npc, index) => {
-    const key = `${npc.name}@${npc.pos[0]},${npc.pos[1]}`;
-    let detail = details[key] ?? details[npc.name];
+    // Galeford traz o nome como [EN, PT] nos dados; as outras cidades,
+    // só o nome em inglês.
+    const nameEn = Array.isArray(npc.name) ? npc.name[0] : npc.name;
+    const namePt = Array.isArray(npc.name) ? npc.name[1] : null;
+    const key = `${nameEn}@${npc.pos[0]},${npc.pos[1]}`;
+    let detail = details[key] ?? details[nameEn];
     if (!detail) {
       if (npc.shop?.includes('berries')) detail = 'Banca de berries da cidade, nesta posição.';
       else if (npc.shop?.includes('ingredients'))
@@ -324,9 +356,10 @@ const npcPins = (map, origin, details) =>
       detail += ' Aparece ou some conforme o progresso da história, segundo os dados.';
     }
     return {
-      id: `npc-${slug(npc.name)}-${index}`,
+      id: `npc-${slug(nameEn)}-${index}`,
       category: 'npc',
-      name: npc.name,
+      name: nameEn,
+      ...(namePt && namePt !== nameEn ? { pt: namePt } : {}),
       pos: rel(npc.pos, origin),
       world: npc.pos,
       detail,
@@ -358,6 +391,35 @@ const sublocalPin = (origin, id, name, pt, world, detail, tableId) => ({
   ...(tableId ? { table: tableId } : {}),
   detail,
 });
+
+// Porta nomeada dos dados (map.doors): posição real da porta, interior
+// sem coordenada neste dataset.
+const doorPin = (map, origin, doorId, name, pt, detail) => {
+  const door = map.doors.find((entry) => entry.id === doorId);
+  return {
+    id: `door-${door.id}`,
+    category: 'entrance',
+    name,
+    pt,
+    label: true,
+    pos: rel(door.pos, origin),
+    world: door.pos,
+    detail,
+  };
+};
+
+// Estáticos do zoo de Fuchsia: espécie, nível e posição reais dos
+// dados, com a fala de observação citada em inglês.
+const staticPins = (map, origin) =>
+  (map.statics ?? []).map((entry) => ({
+    id: entry.uid,
+    category: 'npc',
+    name: `${entry.species} (zoo)`,
+    pt: `${entry.species} do zoo`,
+    pos: rel(entry.pos, origin),
+    world: entry.pos,
+    detail: `${entry.species} nv. ${entry.level} no cercado do zoo${entry.zoo ? ` (grupo de ${entry.zoo.count} nos dados)` : ''}. Placa/fala: “${entry.talk_message}”`,
+  }));
 
 function zone(mapFile, config) {
   const map = read(`maps/${mapFile}.json`);
@@ -397,8 +459,8 @@ function zone(mapFile, config) {
     id: config.id,
     name: config.name,
     pt: config.pt,
-    theme: 'city',
-    unit: 'área',
+    theme: config.theme ?? 'city',
+    unit: config.unit ?? 'área',
     intro: config.intro,
     ...(config.note ? { note: config.note } : {}),
     defaultFloor: config.defaultFloor ?? config.floors[0].id,
@@ -2247,10 +2309,815 @@ const vermilion = zone('vermilion_city', {
   },
 });
 
+// ---------- Fuchsia City ----------
+const fuchsia = zone('fuchsia_city', {
+  id: 'fuchsia',
+  name: 'Fuchsia City',
+  pt: 'Fuchsia City',
+  defaultPin: 'fc_safari_gate',
+  floors: [
+    {
+      id: 'zoo-oeste',
+      label: 'Zoo oeste',
+      pt: 'Zoo oeste e entrada da Zona Safari',
+      rect: [288, 54, 74, 48.2],
+    },
+    {
+      id: 'zoo-leste',
+      label: 'Zoo leste',
+      pt: 'Zoo leste e escritório da Zona Safari',
+      rect: [362, 54, 78, 48.2],
+    },
+    {
+      id: 'rua-sul-oeste',
+      label: 'Rua sul oeste',
+      pt: 'Rua sul oeste e ginásio',
+      rect: [288, 102.2, 74, 31.8],
+    },
+    {
+      id: 'rua-sul-leste',
+      label: 'Rua sul leste',
+      pt: 'Rua sul leste, praia e saída para a Rota 15',
+      rect: [362, 102.2, 78, 31.8],
+    },
+  ],
+  intro:
+    'Fuchsia City inteira, desenhada da geometria do jogo: ao norte o zoo com os cercados de Kabuto, Kangaskhan, Lapras, Voltorb, Chansey e Slowpoke e o portão da Zona Safari; ao sul a rua do ginásio do Koga, o Centro Pokémon, a casa do guarda da Zona Safari e a praia da Rota Marítima 19. Toque num pino para ver o que há ali; o botão de encontro destaca as zonas de spawn da tabela.',
+  note: 'Os interiores (ginásio, centro, loja, escritório e casas) não têm coordenada neste mapa: os pinos marcam as construções e as portas delas nas posições reais. O mapa interno da Zona Safari fica no destino dela. As tabelas de encontro da praia e do anel da cidade vêm vazias nos arquivos do jogo, então só a tabela da água entra aqui.',
+  pins: (map, origin) => [
+    sublocalPin(
+      origin,
+      'fuchsia-shore-water',
+      'Fuchsia lake',
+      'Água da praia de Fuchsia',
+      [340, 131.8],
+      'Água da praia ao sul da cidade (centro de uma das zonas de spawn): nadando aparecem Magikarp, Goldeen e Poliwag de nv. 19–25.',
+      'fuchsia_water',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'fc_pens',
+      'Fuchsia Zoo pens',
+      'Cercados do zoo',
+      'Chegada nomeada dos cercados do zoo, em frente à entrada da Zona Safari: “não alimente os Pokémon”, diz a placa do zoo.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'fc_shore',
+      'Fuchsia beach',
+      'Praia de Fuchsia',
+      'Chegada nomeada da praia ao sul: pela Rota Marítima 19, nadando, chega-se às Ilhas Seafoam e à Ilha Cinnabar, segundo a placa.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'fc_west',
+      'Route 18 · Cycling Road',
+      'Rota 18 · Estrada da Bicicleta',
+      'Saída oeste da cidade para a Rota 18, a Estrada da Bicicleta, segundo a placa.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'fc_east',
+      'Route 15',
+      'Rota 15',
+      'Saída leste da cidade para a Rota 15, segundo a placa.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'fc_south',
+      'South street to the beach',
+      'Rua sul para a praia',
+      'Chegada nomeada da rua sul, descendo para a praia e a Rota Marítima 19.',
+    ),
+    ...buildingPins(map, origin, {
+      fc_gym: {
+        name: 'Fuchsia Gym',
+        pt: 'Ginásio de Fuchsia',
+        label: true,
+        detail:
+          'Ginásio de Fuchsia, do líder Koga, o mestre ninja venenoso, segundo a placa. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      fc_center: {
+        name: 'Pokémon Center',
+        pt: 'Centro Pokémon',
+        label: true,
+        detail:
+          'Centro Pokémon da rua sul. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      fc_mart: {
+        name: 'Poké Mart',
+        pt: 'Poké Mart',
+        label: true,
+        detail:
+          'Poké Mart a oeste do zoo. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      fc_safari_gate: {
+        name: 'Safari Zone gate',
+        pt: 'Portão da Zona Safari',
+        label: true,
+        detail:
+          'Portão da Zona Safari, o “paraíso dos Pokémon” da placa: o balcão do Safari Game fica dentro do portão, segundo o atendente. O mapa interno da Zona Safari fica no destino dela — aqui o pino marca a construção e a porta dela.',
+      },
+      fc_office: {
+        name: 'Safari Zone Office',
+        pt: 'Escritório da Zona Safari',
+        label: true,
+        detail:
+          'Escritório da Zona Safari, a leste do zoo. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      fc_warden: {
+        name: "Safari Zone Warden's House",
+        pt: 'Casa do guarda da Zona Safari',
+        label: true,
+        detail:
+          'Casa do guarda da Zona Safari, na rua sul, segundo a placa. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      fc_house1: {
+        name: 'House',
+        pt: 'Casa da rua sul (oeste)',
+        detail:
+          'Casa da rua sul, com a Oficina de Esteiras como sala interna nos dados. O interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      fc_house3: {
+        name: 'House',
+        pt: 'Casa da rua sul (centro)',
+        detail:
+          'Casa da rua sul, com a Estufa de Recuperação como sala interna nos dados. O interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      fc_house2: {
+        name: 'House',
+        pt: 'Casa da rua sul (leste)',
+        detail:
+          'Casa da rua sul, com um restaurante como sala interna nos dados. O interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+    }),
+    ...staticPins(map, origin),
+    ...npcPins(map, origin, {
+      'Ticket Clerk': 'Atendente dos ingressos junto ao portão: o balcão do Safari Game fica dentro do portão.',
+      Sailor:
+        'Marinheiro na praia: para a Ilha Cinnabar, desça a Rota Marítima 19 e depois siga para oeste.',
+      'Gym Guide':
+        'Guia do ginásio no cruzamento: para o ginásio, siga para oeste pela rua principal e desça a passagem oeste até a rua sul.',
+      'Old Man': 'Senhor no cruzamento: a Zona Safari tem um zoo em frente à entrada.',
+      'Bug Catcher':
+        'Caça-insetos junto ao cercado do Kangaskhan, ligado ao evento do tutor de Substitute nos dados.',
+    }),
+    ...signPins(map, origin),
+    ...itemPins(map, origin),
+  ],
+  tables: {
+    fuchsia_water: table('fuchsia_water', 'Água da praia de Fuchsia (nadando)', 'rua-sul-oeste'),
+  },
+});
+
+// ---------- Cinnabar Island ----------
+const cinnabar = zone('cinnabar_island', {
+  id: 'cinnabar',
+  name: 'Cinnabar Island',
+  pt: 'Ilha Cinnabar',
+  defaultPin: 'cn_lab',
+  floors: [
+    {
+      id: 'ilha',
+      label: 'Ilha inteira',
+      pt: 'Ilha de Cinnabar inteira',
+      rect: [40, 214, 48, 40],
+    },
+  ],
+  intro:
+    'A Ilha Cinnabar inteira num mapa só, desenhada da geometria do jogo: a mansão vazia e as casas ao norte, o ginásio do Blaine a nordeste, o Laboratório Pokémon a oeste, o Centro Pokémon e o Poké Mart no meio, a praia ao sul e a boca do vulcão a sudoeste. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Os interiores (ginásio, laboratório, centro, loja e casas) não têm coordenada neste mapa: os pinos marcam as construções e as portas delas nas posições reais. O mapa interno do Vulcão de Cinnabar fica no destino dele.',
+  pins: (map, origin) => [
+    sublocalPin(
+      origin,
+      'cinnabar-beach',
+      'Cinnabar beach',
+      'Praia de Cinnabar',
+      [66, 245.5],
+      'Praia de areia ao sul da ilha (centro da zona de spawn): Krabby, Pidgey, Rattata e Crabrawler de nv. 25–31.',
+      'cinnabar_beach',
+    ),
+    sublocalPin(
+      origin,
+      'cinnabar-ring',
+      'Cinnabar town ring',
+      'Anel da vila de Cinnabar',
+      [66, 228],
+      'Gramados do anel da vila, nas ruas norte e sul (centro de uma das zonas de spawn): Pidgey e Rattata de nv. 25–29.',
+      'cinnabar_ring',
+    ),
+    sublocalPin(
+      origin,
+      'cinnabar-sea',
+      'Cinnabar sea',
+      'Mar de Cinnabar',
+      [86, 232],
+      'Mar a leste da ilha (centro da zona de spawn): nadando aparecem Tentacool, Magikarp, Horsea, Shellder e Slowpoke, entre outros.',
+      'cinnabar_water',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'cn_dock',
+      'Cinnabar dock',
+      'Píer norte de Cinnabar',
+      'Chegada nomeada do píer norte: pela Rota Marítima 21, Pallet Town fica ao norte pelo mar, segundo a placa.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'cn_landing',
+      'East landing',
+      'Desembarque leste',
+      'Chegada nomeada do desembarque na areia a leste da ilha.',
+      'sublocal',
+    ),
+    doorPin(
+      map,
+      origin,
+      'volcano',
+      'Cinnabar Volcano entrance',
+      'Entrada do Vulcão de Cinnabar',
+      'Boca do vulcão a sudoeste da ilha, na posição real da porta nos dados. O mapa interno do vulcão, com a grade e a lava das câmaras, fica no destino dele.',
+    ),
+    ...buildingPins(map, origin, {
+      cn_gym: {
+        name: 'Cinnabar Gym',
+        pt: 'Ginásio de Cinnabar',
+        label: true,
+        detail:
+          'Ginásio de Cinnabar, do líder Blaine, o mestre dos testes de cabeça quente, segundo a placa. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      cn_lab: {
+        name: 'Pokémon Lab',
+        pt: 'Laboratório Pokémon',
+        label: true,
+        detail:
+          'Laboratório Pokémon a oeste da ilha, onde os cientistas fazem experimentos e trazem fósseis de volta à vida, segundo os moradores. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      cn_center: {
+        name: 'Pokémon Center',
+        pt: 'Centro Pokémon',
+        label: true,
+        detail:
+          'Centro Pokémon no meio da ilha. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      cn_mart: {
+        name: 'Poké Mart',
+        pt: 'Poké Mart',
+        label: true,
+        detail:
+          'Poké Mart a leste do centro. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      cn_villa: {
+        name: 'Empty villa',
+        pt: 'Mansão vazia',
+        label: true,
+        detail:
+          'A casa grande ao norte está vazia desde o incêndio e ninguém entra, segundo a placa. Sem porta nos dados — o pino marca a construção na posição real.',
+      },
+      cn_house_a: {
+        name: 'House',
+        pt: 'Casa norte (oeste)',
+        detail:
+          'Casa ao norte da ilha, com uma padaria como sala interna nos dados. O interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      cn_house_b: {
+        name: 'House',
+        pt: 'Casa norte (leste)',
+        detail:
+          'Casa ao norte da ilha, com banhos como sala interna nos dados. O interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+    }),
+    ...npcPins(map, origin, {
+      Woman: 'Moradora na rua norte: o Blaine, do ginásio de Cinnabar, é um sujeito bem peculiar.',
+      'Old Man': 'Senhor na rua sul: os cientistas fazem experimentos no laboratório.',
+    }),
+    ...signPins(map, origin),
+    ...itemPins(map, origin),
+  ],
+  tables: {
+    cinnabar_beach: table('cinnabar_beach', 'Praia de Cinnabar', 'ilha'),
+    cinnabar_ring: table('cinnabar_ring', 'Anel da vila de Cinnabar', 'ilha'),
+    cinnabar_water: table('cinnabar_water', 'Mar de Cinnabar (nadando)', 'ilha'),
+  },
+});
+
+// ---------- Cinnabar Volcano ----------
+// Grade de tiles e lava reais de data/maps/volcano_floors.json. O
+// arquivo não traz posição de NPC/item/treinador nem do Moltres:
+// um pino rotulado por câmara, no centro do desenho, e o limite
+// dito no detalhe e na nota — nenhum pino de entidade inventado.
+function volcanoZone() {
+  const floorsData = read('maps/volcano_floors.json');
+  const chambers = [
+    {
+      key: 'entry',
+      id: 'entrada',
+      label: 'Entrada',
+      pt: 'Câmara de entrada',
+      name: 'Volcano Entry',
+      detail:
+        'Câmara de entrada do vulcão, desenhada da grade real de tiles do arquivo do jogo. O arquivo não traz posição de NPC, item ou treinador nesta câmara — o pino fica no centro do desenho, sem posição inventada.',
+    },
+    {
+      key: 'gallery',
+      id: 'galeria',
+      label: 'Galeria',
+      pt: 'Galeria do vulcão',
+      name: 'Volcano Gallery',
+      detail:
+        'Galeria do vulcão, desenhada da grade real de tiles do arquivo do jogo, ligando a entrada, a toca e a câmara de lava. O arquivo não traz posição de NPC, item ou treinador nesta câmara — o pino fica no centro do desenho, sem posição inventada.',
+    },
+    {
+      key: 'nook',
+      id: 'toca',
+      label: 'Toca',
+      pt: 'Toca do vulcão',
+      name: 'Volcano Nook',
+      detail:
+        'Toca lateral do vulcão, desenhada da grade real de tiles do arquivo do jogo. O arquivo não traz posição de NPC, item ou treinador nesta câmara — o pino fica no centro do desenho, sem posição inventada.',
+    },
+    {
+      key: 'lava',
+      id: 'lava',
+      label: 'Câmara de lava',
+      pt: 'Câmara de lava',
+      name: 'Volcano Lava Chamber',
+      detail:
+        'Câmara de lava do vulcão: a grade de tiles e os dois lagos de lava são os retângulos reais do arquivo do jogo, com a ponte de pedra no meio. O arquivo não traz posição de NPC, item ou treinador nesta câmara — o pino fica no centro do desenho, sem posição inventada.',
+    },
+    {
+      key: 'moltres',
+      id: 'moltres',
+      label: 'Câmara do Moltres',
+      pt: 'Câmara do Moltres',
+      name: 'Moltres Chamber',
+      detail:
+        'Câmara do Moltres, desenhada da grade real de tiles do arquivo do jogo, com os canais de lava dos lados. O arquivo não traz a posição do Moltres nem de NPC, item ou treinador — o pino fica no centro do desenho, sem posição inventada do lendário.',
+    },
+  ];
+  const floors = chambers.map((chamber) => {
+    const data = floorsData[chamber.key];
+    return {
+      id: chamber.id,
+      label: chamber.label,
+      pt: chamber.pt,
+      cols: data.cols,
+      rows: data.rows,
+      ...(data.lava ? { lava: data.lava } : {}),
+      pins: [
+        {
+          id: `volcano-${chamber.id}`,
+          category: 'sublocal',
+          name: chamber.name,
+          pt: chamber.pt,
+          label: true,
+          pos: [Math.floor(data.cols / 2), Math.floor(data.rows.length / 2)],
+          coordLabel:
+            'grade e lava reais do arquivo do jogo; sem posição de NPC/item/treinador nos arquivos',
+          detail: chamber.detail,
+        },
+      ],
+    };
+  });
+  return {
+    id: 'volcano',
+    name: 'Cinnabar Volcano',
+    pt: 'Vulcão de Cinnabar',
+    theme: 'volcano',
+    unit: 'câmara',
+    intro:
+      'O Vulcão de Cinnabar câmara por câmara, desenhado da grade real de tiles do jogo: entrada, galeria, toca lateral, câmara de lava com a ponte de pedra e câmara do Moltres, com os lagos e canais de lava nas posições dos arquivos. Toque num pino para ver o limite dos dados; os botões de encontro trocam a câmara e a tabela juntos.',
+    note: 'Limite honesto: volcano_floors.json traz a grade e a lava reais, mas nenhuma posição de NPC, item, treinador ou do Moltres — por isso cada câmara tem um único pino rotulado no centro do desenho, sem posição inventada. As tabelas volcano_1f/volcano_2f são associadas à entrada e à galeria neste mapa; os arquivos de encontro não amarram a tabela à câmara.',
+    defaultFloor: 'entrada',
+    defaultPin: 'volcano-entrada',
+    floors,
+    tables: {
+      volcano_1f: table(
+        'volcano_1f',
+        'Vulcão de Cinnabar — 1F',
+        'entrada',
+        'Tabela associada à câmara de entrada neste mapa; o arquivo de encontros não amarra a tabela à câmara.',
+      ),
+      volcano_2f: table(
+        'volcano_2f',
+        'Vulcão de Cinnabar — 2F',
+        'galeria',
+        'Tabela associada à galeria neste mapa; o arquivo de encontros não amarra a tabela à câmara.',
+      ),
+      volcano_den: table('volcano_den', 'Vulcão de Cinnabar — as tocas', 'toca'),
+      volcano_lava: table('volcano_lava', 'Vulcão de Cinnabar — câmara de lava', 'lava'),
+    },
+  };
+}
+const volcano = volcanoZone();
+
+// ---------- Indigo Plateau ----------
+const indigo = zone('indigo_plateau', {
+  id: 'indigo',
+  name: 'Indigo Plateau',
+  pt: 'Planalto Índigo',
+  defaultPin: 'door-league_hall',
+  floors: [
+    {
+      id: 'liga-e-lojas',
+      label: 'Liga e lojas',
+      pt: 'Liga Pokémon e lojas do planalto',
+      rect: [-170, -470, 68, 52.5],
+    },
+    {
+      id: 'praca-e-estacao',
+      label: 'Praça e estação',
+      pt: 'Praça, estação do expresso e saída da Estrada da Vitória',
+      rect: [-170, -417.5, 68, 23.5],
+    },
+  ],
+  intro:
+    'O Planalto Índigo inteiro, desenhado da geometria do jogo: ao norte, depois da mata da montanha, o salão da Liga Pokémon e as lojas de preparo — Poké Mart, Centro Pokémon, equipamentos de batalha, TMs, Poké Balls, berries, pedras e ingredientes; ao sul a praça, o arco, a estação do expresso para Viridian City e a saída da Estrada da Vitória. Toque num pino para ver o que há ali.',
+  note: 'Os interiores (salão e arena da Liga, centro e lojas) não têm coordenada neste mapa: os pinos marcam as construções e as portas delas nas posições reais, sem pino inventado para a Elite Four ou o campeão dentro da arena. Não há tabela de encontros selvagens do planalto nos arquivos do jogo.',
+  pins: (map, origin) => [
+    doorPin(
+      map,
+      origin,
+      'league_hall',
+      'Pokémon League hall',
+      'Salão da Liga Pokémon',
+      'Porta do salão da Liga Pokémon, na posição real nos dados, ao norte do planalto. O interior — salão e arena — não tem coordenada neste mapa; nenhum pino de Elite Four ou campeão foi inventado aqui dentro.',
+    ),
+    doorPin(
+      map,
+      origin,
+      'victory_road_2f',
+      'Victory Road exit',
+      'Saída da Estrada da Vitória',
+      'Porta da saída da Estrada da Vitória (2F) ao sul do planalto, na posição real nos dados. O mapa interno da Estrada da Vitória fica no destino dela.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'ip_colosseum',
+      'League colosseum',
+      'Coliseu da Liga',
+      'Chegada nomeada do coliseu da Liga, em frente ao salão.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'ip_plaza',
+      'Indigo plaza',
+      'Praça do Planalto Índigo',
+      'Chegada nomeada da praça no meio do planalto, entre as lojas e a estação.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'ip_arch',
+      'Indigo arch',
+      'Arco do Planalto Índigo',
+      'Chegada nomeada do arco ao sul da praça, a caminho da estação e da saída da Estrada da Vitória.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'ip_platform',
+      'Express platform',
+      'Plataforma do expresso',
+      'Chegada nomeada da plataforma do expresso para Viridian City, a leste da praça: mostre o Indigo Ticket ao guarda, segundo a guia da Liga.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'ip_west',
+      'West lane',
+      'Via oeste',
+      'Chegada nomeada da via oeste do planalto, junto às lojas.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'ip_east',
+      'East lane',
+      'Via leste',
+      'Chegada nomeada da via leste do planalto, junto às lojas e à catraca da estação.',
+    ),
+    ...buildingPins(map, origin, {
+      pokecenter: {
+        name: 'Pokémon Center',
+        pt: 'Centro Pokémon',
+        label: true,
+        detail:
+          'Centro Pokémon do planalto, para curar o time antes da Liga. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      pokemart: {
+        name: 'Poké Mart',
+        pt: 'Poké Mart',
+        label: true,
+        detail:
+          'Poké Mart do planalto. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      battle_gear: {
+        name: 'Battle Gear shop',
+        pt: 'Loja de equipamentos de batalha',
+        label: true,
+        detail:
+          'Loja de equipamentos de batalha do planalto. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      tm_house: {
+        name: 'TM House',
+        pt: 'Casa de TMs',
+        label: true,
+        detail:
+          'Casa de TMs do planalto — “vim até aqui só pela Casa de TMs”, diz o roqueiro na rua. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      balls: {
+        name: 'Ball shop',
+        pt: 'Loja de Poké Balls',
+        label: true,
+        detail:
+          'Loja de Poké Balls do planalto. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      berries: {
+        name: 'Berry shop',
+        pt: 'Loja de berries',
+        label: true,
+        detail:
+          'Loja de berries do planalto. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      stones: {
+        name: 'Stone shop',
+        pt: 'Loja de pedras',
+        label: true,
+        detail:
+          'Loja de pedras de evolução do planalto. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      ingredients: {
+        name: 'Ingredient shop',
+        pt: 'Loja de ingredientes',
+        label: true,
+        detail:
+          'Loja de ingredientes do planalto. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+    }),
+    ...npcPins(map, origin, {
+      'League Guide':
+        'Guia da Liga na chegada ao planalto: entrega o Indigo Ticket e indica o estádio à frente e o expresso para Viridian City na via leste.',
+      'Station Guard':
+        'Guarda da estação junto à catraca: o expresso corre entre o Planalto Índigo e Viridian City.',
+      Conductor:
+        'Condutor na plataforma: todos a bordo para Viridian City — o expresso parte assim que você se sentar.',
+    }),
+    ...signPins(map, origin),
+    ...itemPins(map, origin),
+  ],
+  tables: {},
+});
+
+// ---------- New Bark Town / Galeford ----------
+const galeford = zone('galeford_city', {
+  id: 'galeford',
+  name: 'New Bark Town',
+  pt: 'New Bark Town (Galeford)',
+  defaultFloor: 'nordeste',
+  defaultPin: 'gf_center',
+  floors: [
+    {
+      id: 'noroeste',
+      label: 'Noroeste e morro',
+      pt: 'Noroeste, rio e Morro dos Moinhos',
+      rect: [-490, -172, 70.5, 58.5],
+    },
+    {
+      id: 'nordeste',
+      label: 'Nordeste',
+      pt: 'Nordeste, museu do vento e oficina de pipas',
+      rect: [-419.5, -172, 63.5, 58.5],
+    },
+    {
+      id: 'sudoeste',
+      label: 'Sudoeste e fazenda',
+      pt: 'Sudoeste, Fazenda da Brisa e horta comunitária',
+      rect: [-490, -113.5, 70.5, 57.5],
+    },
+    {
+      id: 'sudeste',
+      label: 'Sudeste e lago',
+      pt: 'Sudeste, praça, quadra de treino e lago',
+      rect: [-419.5, -113.5, 63.5, 57.5],
+    },
+  ],
+  intro:
+    'New Bark Town (Galeford nos arquivos do jogo) inteira, desenhada da geometria do jogo: o Morro dos Moinhos e o rio a oeste, o Museu do Vento e a Oficina de Pipas da Olga ao norte, o ginásio em obras, o Centro Pokémon e o Poké Mart no meio, a Fazenda da Brisa e a horta comunitária ao sul e o lago a sudeste. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Os interiores (centro, loja, oficina e casas com porta nos dados) não têm coordenada neste mapa: os pinos marcam as construções e as portas delas nas posições reais; casas sem porta nos dados entram só como construção. A tabela dos juncos não tem zona de spawn neste arquivo de mapa — o pino dela fica no item dos juncos, rotulado assim. O Morro dos Moinhos também tem destino próprio no mapa.',
+  pins: (map, origin) => [
+    sublocalPin(
+      origin,
+      'galeford-gardens',
+      'Galeford City gardens',
+      'Jardins de New Bark Town',
+      [-420, -138],
+      'Jardins da cidade ao norte do rio (centro da zona de spawn): Hoppip, Skiploom, Jumpluff, Sunkern e Sunflora, entre outros, de nv. 30–33.',
+      'galeford_gardens',
+    ),
+    sublocalPin(
+      origin,
+      'galeford-hill',
+      'Mill Hill',
+      'Morro dos Moinhos',
+      [-475, -162],
+      'Platô do Morro dos Moinhos a noroeste (centro da zona de spawn): Hoppip, Skiploom, Jumpluff, Natu e Xatu, entre outros. “Cuidado com as pás!”, diz a placa; o morro também tem destino próprio no mapa.',
+      'galeford_hill',
+    ),
+    sublocalPin(
+      origin,
+      'galeford-river',
+      'Galeford river',
+      'Rio de New Bark Town',
+      [-458, -136],
+      'Rio que corta a cidade de norte a sul (centro de uma das zonas de spawn): Marill, Azumarill, Wooper, Quagsire e Remoraid, entre outros.',
+      'galeford_river',
+    ),
+    sublocalPin(
+      origin,
+      'galeford-reeds',
+      'Galeford reeds',
+      'Juncos de New Bark Town',
+      [-440, -62],
+      'Juncos ao sul da cidade, no item escondido dos dados: a tabela dos juncos (Wooper, Quagsire, Yanma, Sunkern e Sunflora, entre outros) não tem zona de spawn neste arquivo de mapa, então o pino fica neste ponto real e rotulado.',
+      'galeford_reeds',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'gf_plaza',
+      'New Bark plaza',
+      'Praça de New Bark Town',
+      'Chegada nomeada da praça no meio da cidade, junto à quadra de treino.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'gf_pond',
+      'New Bark pond',
+      'Lago de New Bark Town',
+      'Chegada nomeada do lago a sudeste da cidade.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'gf_farm',
+      'Breeze Farm',
+      'Fazenda da Brisa',
+      'Chegada nomeada da Fazenda da Brisa a sudoeste: leite Moomoo fresco e lã de Mareep, segundo a placa.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'gf_barca',
+      'River boat',
+      'Barca do rio',
+      'Chegada nomeada da barca no rio, a oeste da cidade.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'gf_east',
+      'East exit',
+      'Saída leste',
+      'Saída leste da cidade, na borda do mapa nos dados.',
+    ),
+    ...buildingPins(map, origin, {
+      gf_center: {
+        name: 'Pokémon Center',
+        pt: 'Centro Pokémon',
+        label: true,
+        detail:
+          'Centro Pokémon de New Bark Town. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      gf_mart: {
+        name: 'Poké Mart',
+        pt: 'Poké Mart',
+        label: true,
+        detail:
+          'Poké Mart de New Bark Town. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      gf_gym: {
+        name: 'New Bark Town Gym',
+        pt: 'Ginásio de New Bark Town',
+        label: true,
+        detail:
+          'Ginásio de New Bark Town em obras — “inauguração em breve!”, diz a placa, e o pedreiro trabalha na frente. Sem porta nos dados: o pino marca a construção na posição real.',
+      },
+      gf_museum: {
+        name: 'New Bark Wind Museum',
+        pt: 'Museu do Vento de New Bark',
+        label: true,
+        detail:
+          'Museu do Vento de New Bark, fechado para reforma segundo a placa, com o curador na frente. Sem porta nos dados: o pino marca a construção na posição real.',
+      },
+      gf_kite_workshop: {
+        name: "Olga's Kite Workshop",
+        pt: 'Oficina de Pipas da Olga',
+        label: true,
+        detail:
+          'Oficina de Pipas da Olga: pipas, linha e consertos, segundo a placa. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      gf_keeper_house: {
+        name: 'Windmill Keeper House',
+        pt: 'Casa do guardião do moinho',
+        detail:
+          'Casa do guardião do moinho, junto ao Morro dos Moinhos. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      gf_farm_house: {
+        name: 'Breeze Farm House',
+        pt: 'Casa da Fazenda da Brisa',
+        detail:
+          'Casa da Fazenda da Brisa, a sudoeste. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      gf_family_house: {
+        name: 'Family House',
+        pt: 'Casa da família',
+        detail:
+          'Casa da família ao sul da cidade. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      gf_trainer_house: {
+        name: 'Trainer House',
+        pt: 'Casa do treinador',
+        detail:
+          'Casa do treinador ao sul da cidade. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      gf_elder_house: {
+        name: 'Elder House',
+        pt: 'Casa do ancião',
+        detail:
+          'Casa do ancião ao sul da cidade. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      gf_weather_house: {
+        name: 'Weather House',
+        pt: 'Casa do tempo',
+        detail:
+          'Casa do tempo ao sul da cidade. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      gf_house_n1: { name: 'House', pt: 'Casa norte 1' },
+      gf_house_n2: { name: 'House', pt: 'Casa norte 2' },
+      gf_house_n3: { name: 'House', pt: 'Casa norte 3' },
+      gf_house_n4: { name: 'House', pt: 'Casa norte 4' },
+      gf_house_n5: { name: 'House', pt: 'Casa norte 5' },
+      gf_house_a1: { name: 'House', pt: 'Casa da avenida 1' },
+      gf_house_a2: { name: 'House', pt: 'Casa da avenida 2' },
+      gf_house_a3: { name: 'House', pt: 'Casa da avenida 3' },
+      gf_house_a4: { name: 'House', pt: 'Casa da avenida 4' },
+      gf_house_s1: { name: 'House', pt: 'Casa sul 1' },
+      gf_house_s2: { name: 'House', pt: 'Casa sul 2' },
+    }),
+    ...npcPins(map, origin, {
+      'Berry Seller': 'Vendedora de frutas no mercado da cidade, nesta posição.',
+      Grocer: 'Merceeiro no mercado da cidade, nesta posição.',
+      'Trinket Seller': 'Vendedor de bugigangas no mercado da cidade, nesta posição.',
+      Builder: 'Pedreiro na frente do ginásio em obras.',
+      'Road Guard': 'Guarda da estrada oeste, fechada por deslizamento segundo a placa.',
+      Fisherman: 'Pescador na margem do rio.',
+      Curator: 'Curador na frente do Museu do Vento, fechado para reforma.',
+      'Farmer Ilda': 'Fazendeira Ilda, na Fazenda da Brisa.',
+      Miller: 'Moleiro junto ao morro e à fazenda.',
+      Gardener: 'Jardineiro junto à horta comunitária.',
+    }),
+    ...signPins(map, origin),
+    ...itemPins(map, origin),
+  ],
+  tables: {
+    galeford_gardens: table('galeford_gardens', 'Jardins de New Bark Town', 'noroeste'),
+    galeford_hill: table('galeford_hill', 'Morro dos Moinhos', 'noroeste'),
+    galeford_river: table('galeford_river', 'Rio de New Bark Town', 'noroeste'),
+    galeford_reeds: table(
+      'galeford_reeds',
+      'Juncos de New Bark Town',
+      'sudoeste',
+      'Esta tabela não tem zona de spawn neste arquivo de mapa; o pino dos juncos fica no item dos dados, ao sul da cidade.',
+    ),
+  },
+});
+
 const dataset = {
   version: 'PUE 1.0.11',
   source:
-    'data/maps/pallet_town.json, viridian_city.json, pewter_city.json, cerulean_city.json, lavender_town.json, celadon_city.json, saffron_city.json e vermilion_city.json + data/interiors/silph_co.json e ss_anne.json (esquema de andares/decks) + data/encounters + data/trainers.json do Pokémon Ultimate Evolved 1.0.11 (somente leitura)',
+    'data/maps/pallet_town.json, viridian_city.json, pewter_city.json, cerulean_city.json, lavender_town.json, celadon_city.json, saffron_city.json, vermilion_city.json, fuchsia_city.json, cinnabar_island.json, indigo_plateau.json e galeford_city.json + data/maps/volcano_floors.json (grade e lava das câmaras, sem pinos nos arquivos) + data/interiors/silph_co.json e ss_anne.json (esquema de andares/decks) + data/encounters + data/trainers.json do Pokémon Ultimate Evolved 1.0.11 (somente leitura)',
   zones: {
     pallet,
     viridian,
@@ -2260,6 +3127,11 @@ const dataset = {
     celadon,
     saffron,
     vermilion,
+    fuchsia,
+    cinnabar,
+    volcano,
+    indigo,
+    galeford,
   },
 };
 
