@@ -1,6 +1,6 @@
 {
  "version": "PUE 1.0.11",
- "source": "data/maps/route_1.json a route_12.json, data/encounters/route_*.json, pond_swim.json, power_plant_lot.json e data/trainers.json do PUE 1.0.11",
+ "source": "data/maps/route_1.json a route_16.json, data/encounters/route_*.json, pond_swim.json, power_plant_lot.json e data/trainers.json do PUE 1.0.11",
  "zones": {
   "route-1": {
    "id": "route-1",
@@ -40708,6 +40708,10317 @@
        "min": 24,
        "max": 28,
        "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      }
+     ]
+    }
+   }
+  },
+  "route-13": {
+   "id": "route-13",
+   "name": "Route 13",
+   "pt": "Rota 13",
+   "theme": "route",
+   "unit": "trecho",
+   "intro": "A Rota 13 inteira, desenhada da geometria do jogo: as faixas de grama cercadas entre a Rota 14, a oeste, e a Ponte do Silêncio, ao norte do trecho leste, com o bolsão de grama fechada no extremo leste e a costa ao sul. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.",
+   "note": "Não há clareira secreta nem estático nesta rota nos arquivos do jogo. Entradas marcadas “nadando” são da costa leste e sul. Sheila & Lola batalham em dupla; Sheila, Lola, Gwen, Robert e Perry estão marcados como evitáveis nos dados.",
+   "defaultFloor": "leste",
+   "defaultPin": "grass-pocket",
+   "floors": [
+    {
+     "id": "oeste",
+     "label": "Oeste (cercas e faixas)",
+     "pt": "Trecho oeste da Rota 13",
+     "origin": [
+      616,
+      24
+     ],
+     "width": 72,
+     "height": 48,
+     "art": {
+      "paths": [
+       [
+        68,
+        26.2,
+        4,
+        3
+       ],
+       [
+        66.5,
+        20.8,
+        3,
+        8.4
+       ],
+       [
+        47,
+        20.8,
+        22.5,
+        3
+       ],
+       [
+        45.5,
+        15.4,
+        3,
+        8.4
+       ],
+       [
+        27,
+        15.4,
+        21.5,
+        3
+       ],
+       [
+        26.5,
+        15.4,
+        3,
+        8.4
+       ],
+       [
+        12,
+        20.8,
+        17.5,
+        3
+       ],
+       [
+        11.5,
+        20.8,
+        3,
+        8.4
+       ],
+       [
+        0,
+        26.2,
+        14.5,
+        3
+       ]
+      ],
+      "water": [
+       [
+        0,
+        38,
+        72,
+        10
+       ]
+      ],
+      "grass": [
+       [
+        2,
+        9.5,
+        12,
+        4
+       ],
+       [
+        68,
+        9.5,
+        4,
+        4
+       ],
+       [
+        31,
+        31.1,
+        10,
+        4
+       ],
+       [
+        52,
+        19.7,
+        10,
+        5.2
+       ]
+      ],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "buildings": [],
+      "walls": [
+       [
+        0,
+        0,
+        72,
+        1
+       ],
+       [
+        0,
+        1,
+        72,
+        1
+       ],
+       [
+        0,
+        2,
+        72,
+        1
+       ],
+       [
+        0,
+        3,
+        72,
+        1
+       ],
+       [
+        0,
+        4,
+        72,
+        1
+       ],
+       [
+        0,
+        5,
+        72,
+        1
+       ],
+       [
+        0,
+        6,
+        72,
+        1
+       ],
+       [
+        0,
+        7,
+        72,
+        1
+       ],
+       [
+        0,
+        8,
+        72,
+        1
+       ],
+       [
+        0,
+        30.6,
+        1,
+        17.4
+       ],
+       [
+        0,
+        47,
+        72,
+        1
+       ]
+      ],
+      "trees": [
+       [
+        25.5,
+        4.4
+       ],
+       [
+        5.9,
+        3.5
+       ],
+       [
+        17.8,
+        3.5
+       ],
+       [
+        22.5,
+        4
+       ],
+       [
+        70.3,
+        5.1
+       ],
+       [
+        58.5,
+        4.6
+       ],
+       [
+        46.4,
+        6.1
+       ],
+       [
+        12.6,
+        2.1
+       ],
+       [
+        60.5,
+        6.6
+       ],
+       [
+        48.5,
+        3.7
+       ],
+       [
+        3.6,
+        5.8
+       ],
+       [
+        27.4,
+        2.7
+       ],
+       [
+        55.3,
+        2.9
+       ],
+       [
+        8.8,
+        2.7
+       ],
+       [
+        28,
+        6
+       ],
+       [
+        36.9,
+        3.2
+       ],
+       [
+        15.6,
+        6.5
+       ],
+       [
+        66.8,
+        4.5
+       ],
+       [
+        15.1,
+        3.3
+       ],
+       [
+        32.9,
+        5
+       ],
+       [
+        12.3,
+        5.8
+       ],
+       [
+        64.7,
+        4.9
+       ],
+       [
+        2.6,
+        3.1
+       ],
+       [
+        45.8,
+        3.7
+       ],
+       [
+        60.5,
+        2.6
+       ],
+       [
+        42.2,
+        4.2
+       ],
+       [
+        35.8,
+        5.9
+       ],
+       [
+        43.4,
+        6.7
+       ],
+       [
+        20.3,
+        5.6
+       ],
+       [
+        18.3,
+        5.4
+       ],
+       [
+        20.9,
+        2.4
+       ],
+       [
+        31,
+        2.7
+       ],
+       [
+        29.1,
+        2.5
+       ],
+       [
+        62.8,
+        3.7
+       ],
+       [
+        7,
+        5.6
+       ],
+       [
+        68.8,
+        3.1
+       ],
+       [
+        9.6,
+        5.1
+       ],
+       [
+        11.7,
+        3.8
+       ],
+       [
+        39.6,
+        5.7
+       ],
+       [
+        68.5,
+        5
+       ],
+       [
+        43.9,
+        4.6
+       ],
+       [
+        40.2,
+        3.1
+       ],
+       [
+        56.2,
+        5
+       ],
+       [
+        37.8,
+        5.4
+       ],
+       [
+        23.7,
+        7
+       ],
+       [
+        52.8,
+        3.3
+       ],
+       [
+        65.4,
+        3.1
+       ],
+       [
+        38.5,
+        3.4
+       ],
+       [
+        30.9,
+        6.1
+       ],
+       [
+        24,
+        2.7
+       ],
+       [
+        65.6,
+        6.7
+       ],
+       [
+        63,
+        5.9
+       ],
+       [
+        2.2,
+        4.7
+       ],
+       [
+        10.4,
+        7
+       ],
+       [
+        67.4,
+        6.8
+       ],
+       [
+        33.1,
+        3.1
+       ],
+       [
+        57.7,
+        2.7
+       ],
+       [
+        29.5,
+        4.6
+       ],
+       [
+        34.7,
+        2.3
+       ],
+       [
+        47.4,
+        2.3
+       ],
+       [
+        57.4,
+        6.3
+       ],
+       [
+        69.4,
+        6.6
+       ],
+       [
+        71.7,
+        6.6
+       ]
+      ],
+      "flowers": [],
+      "fences": [
+       [
+        [
+         0.5,
+         14.2
+        ],
+        [
+         31,
+         14.2
+        ]
+       ],
+       [
+        [
+         43,
+         14.2
+        ],
+        [
+         87,
+         14.2
+        ]
+       ],
+       [
+        [
+         0.5,
+         19.6
+        ],
+        [
+         25.5,
+         19.6
+        ]
+       ],
+       [
+        [
+         30.5,
+         19.6
+        ],
+        [
+         45,
+         19.6
+        ]
+       ],
+       [
+        [
+         49,
+         19.6
+        ],
+        [
+         90,
+         19.6
+        ]
+       ],
+       [
+        [
+         0.5,
+         25
+        ],
+        [
+         11,
+         25
+        ]
+       ],
+       [
+        [
+         15,
+         25
+        ],
+        [
+         65.5,
+         25
+        ]
+       ],
+       [
+        [
+         70.5,
+         25
+        ],
+        [
+         90,
+         25
+        ]
+       ],
+       [
+        [
+         0.5,
+         30.4
+        ],
+        [
+         13,
+         30.4
+        ]
+       ],
+       [
+        [
+         23,
+         30.4
+        ],
+        [
+         51,
+         30.4
+        ]
+       ],
+       [
+        [
+         59,
+         30.4
+        ],
+        [
+         90.5,
+         30.4
+        ]
+       ],
+       [
+        [
+         0.5,
+         35.8
+        ],
+        [
+         13,
+         35.8
+        ]
+       ],
+       [
+        [
+         23,
+         35.8
+        ],
+        [
+         45,
+         35.8
+        ]
+       ],
+       [
+        [
+         49,
+         35.8
+        ],
+        [
+         90.5,
+         35.8
+        ]
+       ],
+       [
+        [
+         63,
+         25
+        ],
+        [
+         63,
+         30.4
+        ]
+       ],
+       [
+        [
+         43.5,
+         19.6
+        ],
+        [
+         43.5,
+         25
+        ]
+       ]
+      ],
+      "props": [
+       {
+        "kind": "log",
+        "pos": [
+         24,
+         12.1
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         58,
+         33.5
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         18,
+         10.3
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         72,
+         15.5
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         36,
+         20.7
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         0.6,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         1.8,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         2.8,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         3.9,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         4.9,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         6.1,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         7.2,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         8.2,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         9.3,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         10.4,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         11.5,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         12.7,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         13.7,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         14.9,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         16.1,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         17,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         18.1,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         19.4,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         20.4,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         21.5,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         22.6,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         23.8,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         24.7,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         25.9,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         26.9,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         28.1,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         29.3,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         30.3,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         31.5,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         32.5,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         33.6,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         34.8,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         35.8,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         36.9,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         37.9,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         39.2,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         40.2,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         41.4,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         42.5,
+         37.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         43.5,
+         37.4
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        24,
+        40,
+        48,
+        6
+       ],
+       "table": "route_13_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        1,
+        9.5,
+        28,
+        4
+       ],
+       "table": "route_13_grove"
+      },
+      {
+       "rect": [
+        41,
+        9.5,
+        31,
+        4
+       ],
+       "table": "route_13_grove"
+      },
+      {
+       "rect": [
+        50,
+        15,
+        22,
+        3.8
+       ],
+       "table": "route_13"
+      },
+      {
+       "rect": [
+        30,
+        20.4,
+        15,
+        3.8
+       ],
+       "table": "route_13_grove"
+      },
+      {
+       "rect": [
+        16,
+        25.8,
+        32,
+        3.8
+       ],
+       "table": "route_13"
+      },
+      {
+       "rect": [
+        50,
+        31.2,
+        22,
+        4
+       ],
+       "table": "route_13_grove"
+      }
+     ],
+     "pins": [
+      {
+       "id": "shore-fields",
+       "category": "sublocal",
+       "name": "Shore fields",
+       "pt": "Campos da costa",
+       "pos": [
+        63.5,
+        11.5
+       ],
+       "world": [
+        679.5,
+        35.5
+       ],
+       "label": true,
+       "table": "route_13_grove",
+       "detail": "Faixas de grama ao norte das cercas (centro da zona de spawn): encontros visíveis de Pidgey e Oddish em manada de dia, Bellsprout e Venonat à noite."
+      },
+      {
+       "id": "npc-fence-mender-r13",
+       "category": "npc",
+       "name": "Fence Mender",
+       "pos": [
+        42,
+        23.6
+       ],
+       "world": [
+        658,
+        47.599999999999994
+       ],
+       "detail": "Remendador de cercas no trecho oeste: as cercas apanham do vento que vem do mar, e o bolsão de grama do extremo leste é fechado de Pokémon selvagens."
+      },
+      {
+       "id": "route13_valerie",
+       "category": "trainer",
+       "name": "Picnicker Valerie",
+       "pos": [
+        66,
+        25
+       ],
+       "world": [
+        682,
+        49
+       ],
+       "detail": "Na curva das cercas, no meio da rota. Equipe: Poliwag nv. 30, Poliwag nv. 30."
+      },
+      {
+       "id": "route13_gwen",
+       "category": "trainer",
+       "name": "Picnicker Gwen",
+       "pos": [
+        58,
+        27.7
+       ],
+       "world": [
+        674,
+        51.7
+       ],
+       "detail": "Na faixa sul do meio da rota — dá para passar sem batalhar. Equipe: Pidgey nv. 27, Meowth nv. 27, Pidgey nv. 27, Pidgeotto nv. 27."
+      },
+      {
+       "id": "route13_robert",
+       "category": "trainer",
+       "name": "Bird Keeper Robert",
+       "pos": [
+        18,
+        36.3
+       ],
+       "world": [
+        634,
+        60.3
+       ],
+       "detail": "Na faixa sul do trecho oeste — dá para passar sem batalhar. Equipe: Pidgey nv. 26, Pidgeotto nv. 26, Spearow nv. 26, Fearow nv. 26."
+      },
+      {
+       "id": "route13_perry",
+       "category": "trainer",
+       "name": "Bird Keeper Perry",
+       "pos": [
+        32,
+        11.5
+       ],
+       "world": [
+        648,
+        35.5
+       ],
+       "detail": "Na faixa norte do trecho oeste — dá para passar sem batalhar. Equipe: Spearow nv. 25, Pidgey nv. 25, Pidgey nv. 25, Spearow nv. 25, Spearow nv. 25."
+      },
+      {
+       "id": "route13_jared",
+       "category": "trainer",
+       "name": "Biker Jared",
+       "pos": [
+        26,
+        19.6
+       ],
+       "world": [
+        642,
+        43.6
+       ],
+       "detail": "Na faixa do meio do trecho oeste. Equipe: Koffing nv. 28, Koffing nv. 28, Koffing nv. 28."
+      },
+      {
+       "id": "sign-TrainerTips1",
+       "category": "sign",
+       "name": "Placa: TRAINER TIPS",
+       "pos": [
+        42,
+        35
+       ],
+       "world": [
+        658,
+        59
+       ],
+       "detail": "Texto da placa: “TRAINER TIPS —  — Look, look! — Look to the left of that post!”."
+      },
+      {
+       "id": "r13_pp_up",
+       "category": "item",
+       "name": "PP Up",
+       "pos": [
+        46,
+        36.2
+       ],
+       "world": [
+        662,
+        60.2
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r13_super_potion",
+       "category": "item",
+       "name": "Super Potion",
+       "pos": [
+        6,
+        11.5
+       ],
+       "world": [
+        622,
+        35.5
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r13_great_ball",
+       "category": "item",
+       "name": "Great Ball",
+       "pos": [
+        22.3,
+        36.5
+       ],
+       "world": [
+        638.3,
+        60.5
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r13_west",
+       "category": "entrance",
+       "name": "Saída oeste (Rota 14)",
+       "pos": [
+        12,
+        27.7
+       ],
+       "world": [
+        628,
+        51.7
+       ],
+       "detail": "Chegada nomeada no oeste da rota: segue para a Rota 14."
+      }
+     ]
+    },
+    {
+     "id": "leste",
+     "label": "Leste (bolsão e ponte)",
+     "pt": "Trecho leste da Rota 13",
+     "origin": [
+      688,
+      24
+     ],
+     "width": 72,
+     "height": 48,
+     "art": {
+      "paths": [
+       [
+        51.5,
+        0,
+        3,
+        4
+       ],
+       [
+        0,
+        26.2,
+        19,
+        3
+       ]
+      ],
+      "water": [
+       [
+        51,
+        0,
+        21,
+        29.7
+       ],
+       [
+        19,
+        25.7,
+        32,
+        4
+       ],
+       [
+        19,
+        29.7,
+        53,
+        18.3
+       ],
+       [
+        0,
+        38,
+        19,
+        10
+       ]
+      ],
+      "grass": [
+       [
+        20,
+        11,
+        12,
+        8.5
+       ],
+       [
+        34,
+        11,
+        10,
+        8.5
+       ],
+       [
+        0,
+        9.5,
+        8,
+        4
+       ]
+      ],
+      "rock": [],
+      "raised": [],
+      "bridges": [
+       [
+        51,
+        0,
+        4,
+        29.7
+       ],
+       [
+        19,
+        25.7,
+        32,
+        4
+       ]
+      ],
+      "buildings": [],
+      "walls": [
+       [
+        17.5,
+        30.2,
+        2,
+        0.4
+       ],
+       [
+        17.5,
+        35.6,
+        2,
+        0.4
+       ],
+       [
+        0,
+        0,
+        50.7,
+        1
+       ],
+       [
+        0,
+        1,
+        50.7,
+        1
+       ],
+       [
+        0,
+        2,
+        50.7,
+        1
+       ],
+       [
+        0,
+        3,
+        50.7,
+        1
+       ],
+       [
+        0,
+        4,
+        50.7,
+        1
+       ],
+       [
+        0,
+        5,
+        50.7,
+        1
+       ],
+       [
+        0,
+        6,
+        50.7,
+        1
+       ],
+       [
+        0,
+        7,
+        50.7,
+        1
+       ],
+       [
+        0,
+        8,
+        50.7,
+        1
+       ],
+       [
+        48,
+        9,
+        2.7,
+        1
+       ],
+       [
+        48,
+        10,
+        2.7,
+        1
+       ],
+       [
+        48,
+        11,
+        2.7,
+        1
+       ],
+       [
+        48,
+        12,
+        2.7,
+        1
+       ],
+       [
+        48,
+        13,
+        2.7,
+        1
+       ],
+       [
+        48,
+        14,
+        2.7,
+        1
+       ],
+       [
+        48,
+        15,
+        2.7,
+        1
+       ],
+       [
+        48,
+        16,
+        2.7,
+        1
+       ],
+       [
+        48,
+        17,
+        2.7,
+        1
+       ],
+       [
+        48,
+        18,
+        2.7,
+        1
+       ],
+       [
+        48,
+        19,
+        2.7,
+        1
+       ],
+       [
+        48,
+        20,
+        2.7,
+        1
+       ],
+       [
+        48,
+        21,
+        2.7,
+        1
+       ],
+       [
+        48,
+        22,
+        2.7,
+        1
+       ],
+       [
+        48,
+        23,
+        2.7,
+        1
+       ],
+       [
+        24,
+        24,
+        26.7,
+        1
+       ],
+       [
+        24,
+        25,
+        26.7,
+        0.4
+       ],
+       [
+        71,
+        0,
+        1,
+        48
+       ],
+       [
+        0,
+        47,
+        71,
+        1
+       ]
+      ],
+      "trees": [
+       [
+        1.1,
+        4.6
+       ],
+       [
+        37.7,
+        5.7
+       ],
+       [
+        22,
+        6.6
+       ],
+       [
+        16.8,
+        6.8
+       ],
+       [
+        23.2,
+        3.2
+       ],
+       [
+        32.7,
+        5.1
+       ],
+       [
+        19.6,
+        3.6
+       ],
+       [
+        27.9,
+        3.7
+       ],
+       [
+        42.1,
+        4.6
+       ],
+       [
+        44.8,
+        4.2
+       ],
+       [
+        15.4,
+        2.7
+       ],
+       [
+        2.7,
+        2.7
+       ],
+       [
+        11.5,
+        2.8
+       ],
+       [
+        7.2,
+        5.5
+       ],
+       [
+        32.8,
+        2.4
+       ],
+       [
+        25.9,
+        5.8
+       ],
+       [
+        41.9,
+        2.4
+       ],
+       [
+        0,
+        2.6
+       ],
+       [
+        35.4,
+        4.5
+       ],
+       [
+        15.4,
+        5
+       ],
+       [
+        43.5,
+        6.3
+       ],
+       [
+        38.5,
+        3.4
+       ],
+       [
+        12.4,
+        5.9
+       ],
+       [
+        13.5,
+        2.6
+       ],
+       [
+        29.7,
+        4.8
+       ],
+       [
+        4.1,
+        4.9
+       ],
+       [
+        28.1,
+        6.9
+       ],
+       [
+        40.6,
+        6.3
+       ],
+       [
+        19.5,
+        6.3
+       ],
+       [
+        24.7,
+        4.3
+       ],
+       [
+        11.1,
+        4.4
+       ],
+       [
+        35.5,
+        6.5
+       ],
+       [
+        23.9,
+        6.6
+       ],
+       [
+        18,
+        2.6
+       ],
+       [
+        8.8,
+        2.8
+       ],
+       [
+        29.1,
+        2.7
+       ],
+       [
+        50.3,
+        18.8
+       ],
+       [
+        39.4,
+        4.9
+       ],
+       [
+        46,
+        2.6
+       ],
+       [
+        1.8,
+        6.6
+       ],
+       [
+        5,
+        2.5
+       ],
+       [
+        35.9,
+        2.5
+       ],
+       [
+        9.9,
+        6.1
+       ],
+       [
+        50.1,
+        20.8
+       ],
+       [
+        50.3,
+        16.7
+       ],
+       [
+        26.1,
+        2.6
+       ],
+       [
+        5.5,
+        6.4
+       ],
+       [
+        17.7,
+        4.4
+       ],
+       [
+        21.4,
+        3.6
+       ],
+       [
+        13.5,
+        4.4
+       ],
+       [
+        48.1,
+        2.8
+       ],
+       [
+        30.7,
+        6.7
+       ],
+       [
+        40.3,
+        3.3
+       ],
+       [
+        48.6,
+        4.5
+       ],
+       [
+        50.3,
+        23.2
+       ]
+      ],
+      "flowers": [],
+      "fences": [
+       [
+        [
+         -29,
+         14.2
+        ],
+        [
+         15,
+         14.2
+        ]
+       ],
+       [
+        [
+         -23,
+         19.6
+        ],
+        [
+         18,
+         19.6
+        ]
+       ],
+       [
+        [
+         -1.5,
+         25
+        ],
+        [
+         18,
+         25
+        ]
+       ],
+       [
+        [
+         -13,
+         30.4
+        ],
+        [
+         18.5,
+         30.4
+        ]
+       ],
+       [
+        [
+         -23,
+         35.8
+        ],
+        [
+         18.5,
+         35.8
+        ]
+       ],
+       [
+        [
+         18.1,
+         9
+        ],
+        [
+         18.1,
+         25
+        ]
+       ]
+      ],
+      "props": [
+       {
+        "kind": "log",
+        "pos": [
+         28,
+         22.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         0,
+         15.5
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         2,
+         34.5
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        60,
+        4,
+        10,
+        18
+       ],
+       "table": "route_13_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        57,
+        40,
+        13,
+        6
+       ],
+       "table": "route_13_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        12,
+        40,
+        40,
+        6
+       ],
+       "table": "route_13_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        0,
+        40,
+        2,
+        6
+       ],
+       "table": "route_13_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        0,
+        9.5,
+        14,
+        4
+       ],
+       "table": "route_13_grove"
+      },
+      {
+       "rect": [
+        0,
+        15,
+        6,
+        3.8
+       ],
+       "table": "route_13"
+      },
+      {
+       "rect": [
+        0,
+        31.2,
+        17,
+        4
+       ],
+       "table": "route_13_grove"
+      },
+      {
+       "rect": [
+        20,
+        10,
+        12,
+        13
+       ],
+       "table": "route_13"
+      }
+     ],
+     "pins": [
+      {
+       "id": "grass-pocket",
+       "category": "sublocal",
+       "name": "Grass pocket",
+       "pt": "Bolsão de grama",
+       "pos": [
+        26,
+        16.5
+       ],
+       "world": [
+        714,
+        40.5
+       ],
+       "label": true,
+       "table": "route_13",
+       "detail": "Bolsão de grama fechada no extremo leste (centro da zona de spawn): “cheio de Pokémon selvagens, pise com cuidado”, avisa o remendador de cercas. De dia, Pidgey em manada e o Farfetch’d de peso 5; à noite, Venonat e o Noctowl agressivo."
+      },
+      {
+       "id": "south-shore",
+       "category": "sublocal",
+       "name": "South shore",
+       "pt": "Costa sul (nadando)",
+       "pos": [
+        32,
+        43
+       ],
+       "world": [
+        720,
+        67
+       ],
+       "label": true,
+       "table": "route_13_water",
+       "detail": "Costa ao sul da rota (centro da zona de natação): Magikarp, Krabby e Goldeen, e o Starmie de peso 4,55."
+      },
+      {
+       "id": "route13_alma",
+       "category": "trainer",
+       "name": "Picnicker Alma",
+       "pos": [
+        53.5,
+        12
+       ],
+       "world": [
+        741.5,
+        36
+       ],
+       "detail": "Na tábua da Ponte do Silêncio, no extremo leste. Equipe: Goldeen nv. 28, Poliwag nv. 28, Horsea nv. 28."
+      },
+      {
+       "id": "route13_sebastian",
+       "category": "trainer",
+       "name": "Bird Keeper Sebastian",
+       "pos": [
+        53,
+        24.6
+       ],
+       "world": [
+        741,
+        48.6
+       ],
+       "detail": "Na tábua da ponte, ao sul da Alma. Equipe: Pidgey nv. 29, Pidgeotto nv. 29."
+      },
+      {
+       "id": "route13_susie",
+       "category": "trainer",
+       "name": "Picnicker Susie",
+       "pos": [
+        39.6,
+        27.7
+       ],
+       "world": [
+        727.6,
+        51.7
+       ],
+       "detail": "Na passarela do trecho leste. Equipe: Pidgey nv. 24, Meowth nv. 24, Rattata nv. 24, Pikachu nv. 24, Meowth nv. 24."
+      },
+      {
+       "id": "route13_sheila",
+       "category": "trainer",
+       "name": "Beauty Sheila",
+       "pos": [
+        12,
+        16.9
+       ],
+       "world": [
+        700,
+        40.9
+       ],
+       "detail": "Na faixa do meio do trecho leste, em dupla com a Lola — dá para passar sem batalhar. Equipe: Clefairy nv. 29, Meowth nv. 29."
+      },
+      {
+       "id": "route13_lola",
+       "category": "trainer",
+       "name": "Beauty Lola",
+       "pos": [
+        14,
+        16.9
+       ],
+       "world": [
+        702,
+        40.9
+       ],
+       "detail": "Na faixa do meio do trecho leste, em dupla com a Sheila — dá para passar sem batalhar. Equipe: Rattata nv. 27, Pikachu nv. 27, Rattata nv. 27."
+      },
+      {
+       "id": "sign-Route13Sign",
+       "category": "sign",
+       "name": "Placa: ROUTE 13",
+       "pos": [
+        12.5,
+        25.7
+       ],
+       "world": [
+        700.5,
+        49.7
+       ],
+       "detail": "Texto da placa: “ROUTE 13 — North to SILENCE BRIDGE”."
+      },
+      {
+       "id": "sign-TrainerTips2",
+       "category": "sign",
+       "name": "Placa: TRAINER TIPS",
+       "pos": [
+        1,
+        14.9
+       ],
+       "world": [
+        689,
+        38.9
+       ],
+       "detail": "Texto da placa: “TRAINER TIPS —  — Use SELECT to switch items in the — ITEMS window.”."
+      },
+      {
+       "id": "r13_oran",
+       "category": "item",
+       "name": "Oran Berry",
+       "pos": [
+        46.6,
+        10.4
+       ],
+       "world": [
+        734.6,
+        34.4
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r13_pecha",
+       "category": "item",
+       "name": "Pecha Berry",
+       "pos": [
+        17,
+        9.8
+       ],
+       "world": [
+        705,
+        33.8
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r13_antidote",
+       "category": "item",
+       "name": "Antidote",
+       "pos": [
+        17,
+        20.7
+       ],
+       "world": [
+        705,
+        44.7
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r13_east",
+       "category": "entrance",
+       "name": "Saída norte (Ponte do Silêncio)",
+       "pos": [
+        53,
+        6
+       ],
+       "world": [
+        741,
+        30
+       ],
+       "detail": "Chegada nomeada no norte da tábua: a Ponte do Silêncio segue para a Rota 12, como diz a placa."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "route_13": {
+     "area": "Route 13",
+     "areaPt": "Rota 13 (faixas e bolsão)",
+     "floor": "leste",
+     "entries": [
+      {
+       "species": "Pidgey",
+       "min": 25,
+       "max": 27,
+       "weight": 18,
+       "time": "day",
+       "behaviour": "flee",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Spearow",
+       "min": 24,
+       "max": 27,
+       "weight": 12,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Pidgeotto",
+       "min": 28,
+       "max": 30,
+       "weight": 9,
+       "time": "day",
+       "behaviour": "flee"
+      },
+      {
+       "species": "Farfetch'd",
+       "min": 25,
+       "max": 28,
+       "weight": 5,
+       "time": "day",
+       "behaviour": "flee"
+      },
+      {
+       "species": "Hoppip",
+       "min": 22,
+       "max": 25,
+       "weight": 8,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Butterfree",
+       "min": 26,
+       "max": 28,
+       "weight": 7,
+       "time": "day",
+       "behaviour": "flee"
+      },
+      {
+       "species": "Nidoran F",
+       "min": 22,
+       "max": 26,
+       "weight": 12,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Nidoran M",
+       "min": 22,
+       "max": 26,
+       "weight": 12,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Oddish",
+       "min": 22,
+       "max": 26,
+       "weight": 13,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Ditto",
+       "min": 25,
+       "max": 27,
+       "weight": 4,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Venonat",
+       "min": 24,
+       "max": 26,
+       "weight": 26,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Oddish",
+       "min": 22,
+       "max": 26,
+       "weight": 20,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Gloom",
+       "min": 28,
+       "max": 30,
+       "weight": 12,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Noctowl",
+       "min": 26,
+       "max": 29,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Nidorina",
+       "min": 27,
+       "max": 29,
+       "weight": 9,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Nidorino",
+       "min": 27,
+       "max": 29,
+       "weight": 9,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Golbat",
+       "min": 26,
+       "max": 29,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "aggressive"
+      }
+     ]
+    },
+    "route_13_grove": {
+     "area": "Route 13 shore fields",
+     "areaPt": "Campos da costa (visíveis)",
+     "floor": "oeste",
+     "note": "Encontros visíveis nas faixas de grama cercadas.",
+     "entries": [
+      {
+       "species": "Pidgey",
+       "min": 25,
+       "max": 27,
+       "weight": 40,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Oddish",
+       "min": 22,
+       "max": 26,
+       "weight": 35,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Rattata",
+       "min": 22,
+       "max": 26,
+       "weight": 30,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Butterfree",
+       "min": 26,
+       "max": 28,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "flee"
+      },
+      {
+       "species": "Bellsprout",
+       "min": 22,
+       "max": 26,
+       "weight": 35,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Venonat",
+       "min": 24,
+       "max": 26,
+       "weight": 25,
+       "time": "night",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "route_13_water": {
+     "area": "Route 13 shore",
+     "areaPt": "Costa (nadando)",
+     "floor": "leste",
+     "entries": [
+      {
+       "species": "Magikarp",
+       "min": 5,
+       "max": 15,
+       "weight": 40,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Krabby",
+       "min": 10,
+       "max": 20,
+       "weight": 25,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Goldeen",
+       "min": 15,
+       "max": 25,
+       "weight": 20,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Horsea",
+       "min": 15,
+       "max": 22,
+       "weight": 15,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Poliwag",
+       "min": 15,
+       "max": 22,
+       "weight": 15,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Staryu",
+       "min": 20,
+       "max": 26,
+       "weight": 5,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Slowpoke",
+       "min": 22,
+       "max": 28,
+       "weight": 4.55,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Poliwhirl",
+       "min": 25,
+       "max": 28,
+       "weight": 4.55,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Starmie",
+       "min": 28,
+       "max": 30,
+       "weight": 4.55,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Tentacool",
+       "min": 20,
+       "max": 28,
+       "weight": 4.55,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Seaking",
+       "min": 25,
+       "max": 30,
+       "weight": 4.55,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Qwilfish",
+       "min": 24,
+       "max": 28,
+       "weight": 7.05,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      }
+     ]
+    }
+   }
+  },
+  "route-14": {
+   "id": "route-14",
+   "name": "Route 14",
+   "pt": "Rota 14",
+   "theme": "route",
+   "unit": "trecho",
+   "intro": "A Rota 14 inteira, desenhada da geometria do jogo: as faixas de grama do norte, a curva e a lagoa, o beco dos motoqueiros a oeste e a Clareira da Mariposa do Venomoth, atrás das árvores a oeste do beco, com o gramado e a costa a leste e o prado do sul, na saída para a Rota 15. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.",
+   "note": "Entradas marcadas “nadando” são da lagoa e da costa leste. Kiri & Jan batalham em dupla; quase todos os treinadores estão marcados como evitáveis nos dados (só o Marlon, não).",
+   "defaultFloor": "sul",
+   "defaultPin": "r14_boss",
+   "floors": [
+    {
+     "id": "norte",
+     "label": "Norte (faixas e curva)",
+     "pt": "Trecho norte da Rota 14",
+     "origin": [
+      568,
+      24
+     ],
+     "width": 48,
+     "height": 62,
+     "art": {
+      "paths": [
+       [
+        29,
+        26.2,
+        19,
+        3
+       ],
+       [
+        29,
+        26.2,
+        3,
+        21.8
+       ],
+       [
+        32,
+        45,
+        3,
+        17
+       ],
+       [
+        19.5,
+        53,
+        3,
+        9
+       ]
+      ],
+      "water": [
+       [
+        36,
+        46,
+        10,
+        15.4
+       ],
+       [
+        42.4,
+        61.4,
+        3.6,
+        0.6
+       ]
+      ],
+      "grass": [
+       [
+        14.5,
+        43.6,
+        8.5,
+        8.4
+       ],
+       [
+        27.6,
+        51,
+        7.4,
+        6
+       ],
+       [
+        31,
+        9.5,
+        10,
+        4
+       ],
+       [
+        36,
+        31,
+        8,
+        4.4
+       ]
+      ],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "buildings": [],
+      "walls": [
+       [
+        0,
+        0,
+        48,
+        1
+       ],
+       [
+        0,
+        1,
+        48,
+        1
+       ],
+       [
+        0,
+        2,
+        48,
+        1
+       ],
+       [
+        0,
+        3,
+        48,
+        1
+       ],
+       [
+        0,
+        4,
+        48,
+        1
+       ],
+       [
+        0,
+        5,
+        48,
+        1
+       ],
+       [
+        0,
+        6,
+        48,
+        1
+       ],
+       [
+        0,
+        7,
+        48,
+        1
+       ],
+       [
+        0,
+        8,
+        48,
+        1
+       ],
+       [
+        0,
+        9,
+        13,
+        1
+       ],
+       [
+        0,
+        10,
+        13,
+        1
+       ],
+       [
+        0,
+        11,
+        13,
+        1
+       ],
+       [
+        0,
+        12,
+        13,
+        1
+       ],
+       [
+        0,
+        13,
+        13,
+        1
+       ],
+       [
+        0,
+        14,
+        13,
+        1
+       ],
+       [
+        0,
+        15,
+        13,
+        1
+       ],
+       [
+        0,
+        16,
+        13,
+        1
+       ],
+       [
+        0,
+        17,
+        13,
+        1
+       ],
+       [
+        0,
+        18,
+        13,
+        1
+       ],
+       [
+        0,
+        19,
+        13,
+        1
+       ],
+       [
+        0,
+        20,
+        13,
+        1
+       ],
+       [
+        0,
+        21,
+        13,
+        1
+       ],
+       [
+        0,
+        22,
+        13,
+        1
+       ],
+       [
+        0,
+        23,
+        13,
+        1
+       ],
+       [
+        0,
+        24,
+        13,
+        1
+       ],
+       [
+        0,
+        25,
+        13,
+        1
+       ],
+       [
+        0,
+        26,
+        13,
+        1
+       ],
+       [
+        0,
+        27,
+        13,
+        1
+       ],
+       [
+        0,
+        28,
+        13,
+        1
+       ],
+       [
+        0,
+        29,
+        13,
+        1
+       ],
+       [
+        0,
+        30,
+        13,
+        1
+       ],
+       [
+        47,
+        30,
+        1,
+        1
+       ],
+       [
+        0,
+        31,
+        13,
+        1
+       ],
+       [
+        47,
+        31,
+        1,
+        1
+       ],
+       [
+        0,
+        32,
+        13,
+        1
+       ],
+       [
+        47,
+        32,
+        1,
+        1
+       ],
+       [
+        0,
+        33,
+        13,
+        1
+       ],
+       [
+        47,
+        33,
+        1,
+        1
+       ],
+       [
+        0,
+        34,
+        13,
+        1
+       ],
+       [
+        47,
+        34,
+        1,
+        1
+       ],
+       [
+        0,
+        35,
+        13,
+        1
+       ],
+       [
+        47,
+        35,
+        1,
+        1
+       ],
+       [
+        0,
+        36,
+        13,
+        1
+       ],
+       [
+        35,
+        36,
+        13,
+        1
+       ],
+       [
+        0,
+        37,
+        13,
+        1
+       ],
+       [
+        35,
+        37,
+        13,
+        1
+       ],
+       [
+        0,
+        38,
+        13,
+        1
+       ],
+       [
+        35,
+        38,
+        13,
+        1
+       ],
+       [
+        0,
+        39,
+        13,
+        1
+       ],
+       [
+        35,
+        39,
+        13,
+        1
+       ],
+       [
+        0,
+        40,
+        18,
+        1
+       ],
+       [
+        22,
+        40,
+        5,
+        1
+       ],
+       [
+        35,
+        40,
+        13,
+        1
+       ],
+       [
+        0,
+        41,
+        18,
+        1
+       ],
+       [
+        22,
+        41,
+        5,
+        1
+       ],
+       [
+        35,
+        41,
+        13,
+        1
+       ],
+       [
+        0,
+        42,
+        18,
+        1
+       ],
+       [
+        22,
+        42,
+        5,
+        1
+       ],
+       [
+        35,
+        42,
+        13,
+        1
+       ],
+       [
+        0,
+        43,
+        13,
+        1
+       ],
+       [
+        23,
+        43,
+        4,
+        1
+       ],
+       [
+        35,
+        43,
+        13,
+        1
+       ],
+       [
+        0,
+        44,
+        13,
+        1
+       ],
+       [
+        23,
+        44,
+        4,
+        1
+       ],
+       [
+        35,
+        44,
+        13,
+        1
+       ],
+       [
+        0,
+        45,
+        13,
+        1
+       ],
+       [
+        23,
+        45,
+        4,
+        1
+       ],
+       [
+        35,
+        45,
+        13,
+        1
+       ],
+       [
+        0,
+        46,
+        13,
+        1
+       ],
+       [
+        23,
+        46,
+        4,
+        1
+       ],
+       [
+        35,
+        46,
+        1,
+        1
+       ],
+       [
+        46,
+        46,
+        2,
+        1
+       ],
+       [
+        0,
+        47,
+        13,
+        1
+       ],
+       [
+        23,
+        47,
+        4,
+        1
+       ],
+       [
+        35,
+        47,
+        1,
+        1
+       ],
+       [
+        46,
+        47,
+        2,
+        1
+       ],
+       [
+        0,
+        48,
+        13,
+        1
+       ],
+       [
+        23,
+        48,
+        4,
+        1
+       ],
+       [
+        35,
+        48,
+        1,
+        1
+       ],
+       [
+        46,
+        48,
+        2,
+        1
+       ],
+       [
+        0,
+        49,
+        13,
+        1
+       ],
+       [
+        23,
+        49,
+        4,
+        1
+       ],
+       [
+        35,
+        49,
+        1,
+        1
+       ],
+       [
+        46,
+        49,
+        2,
+        1
+       ],
+       [
+        0,
+        50,
+        13,
+        1
+       ],
+       [
+        23,
+        50,
+        4,
+        1
+       ],
+       [
+        35,
+        50,
+        1,
+        1
+       ],
+       [
+        46,
+        50,
+        2,
+        1
+       ],
+       [
+        0,
+        51,
+        13,
+        1
+       ],
+       [
+        23,
+        51,
+        4,
+        1
+       ],
+       [
+        35,
+        51,
+        1,
+        1
+       ],
+       [
+        46,
+        51,
+        2,
+        1
+       ],
+       [
+        0,
+        52,
+        13,
+        1
+       ],
+       [
+        23,
+        52,
+        4,
+        1
+       ],
+       [
+        35,
+        52,
+        1,
+        1
+       ],
+       [
+        46,
+        52,
+        2,
+        1
+       ],
+       [
+        0,
+        53,
+        13,
+        1
+       ],
+       [
+        23,
+        53,
+        4,
+        1
+       ],
+       [
+        35,
+        53,
+        1,
+        1
+       ],
+       [
+        46,
+        53,
+        2,
+        1
+       ],
+       [
+        0,
+        54,
+        13,
+        1
+       ],
+       [
+        23,
+        54,
+        4,
+        1
+       ],
+       [
+        35,
+        54,
+        1,
+        1
+       ],
+       [
+        46,
+        54,
+        2,
+        1
+       ],
+       [
+        0,
+        55,
+        13,
+        1
+       ],
+       [
+        23,
+        55,
+        4,
+        1
+       ],
+       [
+        35,
+        55,
+        1,
+        1
+       ],
+       [
+        46,
+        55,
+        2,
+        1
+       ],
+       [
+        0,
+        56,
+        13,
+        1
+       ],
+       [
+        23,
+        56,
+        4,
+        1
+       ],
+       [
+        35,
+        56,
+        1,
+        1
+       ],
+       [
+        46,
+        56,
+        2,
+        1
+       ],
+       [
+        0,
+        57,
+        13,
+        1
+       ],
+       [
+        23,
+        57,
+        4,
+        1
+       ],
+       [
+        35,
+        57,
+        1,
+        1
+       ],
+       [
+        46,
+        57,
+        2,
+        1
+       ],
+       [
+        0,
+        58,
+        13,
+        1
+       ],
+       [
+        23,
+        58,
+        4,
+        1
+       ],
+       [
+        35,
+        58,
+        1,
+        1
+       ],
+       [
+        46,
+        58,
+        2,
+        1
+       ],
+       [
+        0,
+        59,
+        13,
+        1
+       ],
+       [
+        23,
+        59,
+        4,
+        1
+       ],
+       [
+        35,
+        59,
+        1,
+        1
+       ],
+       [
+        46,
+        59,
+        2,
+        1
+       ],
+       [
+        0,
+        60,
+        13,
+        1
+       ],
+       [
+        23,
+        60,
+        4,
+        1
+       ],
+       [
+        35,
+        60,
+        1,
+        1
+       ],
+       [
+        46,
+        60,
+        2,
+        1
+       ],
+       [
+        0,
+        61,
+        13,
+        1
+       ],
+       [
+        23,
+        61,
+        4,
+        1
+       ],
+       [
+        35,
+        61,
+        7,
+        1
+       ],
+       [
+        46,
+        61,
+        2,
+        1
+       ]
+      ],
+      "trees": [
+       [
+        6.2,
+        47.8
+       ],
+       [
+        6.6,
+        60.8
+       ],
+       [
+        17.8,
+        3.5
+       ],
+       [
+        2.6,
+        43.4
+       ],
+       [
+        9.2,
+        38.4
+       ],
+       [
+        5,
+        7.5
+       ],
+       [
+        38.1,
+        4.5
+       ],
+       [
+        5.4,
+        24.2
+       ],
+       [
+        29.4,
+        4.3
+       ],
+       [
+        16.9,
+        5.9
+       ],
+       [
+        3.2,
+        26
+       ],
+       [
+        8.7,
+        51.6
+       ],
+       [
+        8.1,
+        15.5
+       ],
+       [
+        10.3,
+        17.4
+       ],
+       [
+        8.2,
+        26.2
+       ],
+       [
+        5.4,
+        59.1
+       ],
+       [
+        10,
+        45.5
+       ],
+       [
+        8.9,
+        22.7
+       ],
+       [
+        10.3,
+        20.6
+       ],
+       [
+        41.9,
+        44.7
+       ],
+       [
+        38.5,
+        41.9
+       ],
+       [
+        3.7,
+        12.3
+       ],
+       [
+        34.3,
+        3.6
+       ],
+       [
+        5.6,
+        34.1
+       ],
+       [
+        10.7,
+        55.8
+       ],
+       [
+        9.3,
+        29.6
+       ],
+       [
+        45.8,
+        41.6
+       ],
+       [
+        39.6,
+        2
+       ],
+       [
+        9.8,
+        59.1
+       ],
+       [
+        21,
+        4.7
+       ],
+       [
+        10.4,
+        43.3
+       ],
+       [
+        6.5,
+        10.1
+       ],
+       [
+        2.5,
+        5.3
+       ],
+       [
+        9.5,
+        53.9
+       ],
+       [
+        45.2,
+        44
+       ],
+       [
+        7.3,
+        55.6
+       ],
+       [
+        10.6,
+        12.2
+       ],
+       [
+        3.1,
+        60.8
+       ],
+       [
+        7.4,
+        43.3
+       ],
+       [
+        5,
+        37.7
+       ],
+       [
+        6.1,
+        16.9
+       ],
+       [
+        8.3,
+        47.9
+       ],
+       [
+        9.3,
+        35.4
+       ],
+       [
+        3,
+        14.9
+       ],
+       [
+        5.2,
+        2.7
+       ],
+       [
+        10,
+        9.3
+       ],
+       [
+        7.4,
+        11.6
+       ],
+       [
+        7.5,
+        31.6
+       ],
+       [
+        13.1,
+        4.4
+       ],
+       [
+        4.4,
+        18.6
+       ],
+       [
+        8,
+        45.3
+       ],
+       [
+        7.6,
+        21.1
+       ],
+       [
+        28.4,
+        6.4
+       ],
+       [
+        4.7,
+        31.6
+       ],
+       [
+        5.8,
+        39.9
+       ],
+       [
+        5.3,
+        5.3
+       ],
+       [
+        6.3,
+        14.6
+       ],
+       [
+        9.2,
+        33.1
+       ],
+       [
+        3.9,
+        35.5
+       ],
+       [
+        25.1,
+        3.3
+       ],
+       [
+        5,
+        54.1
+       ],
+       [
+        10.5,
+        14.2
+       ],
+       [
+        3,
+        46.1
+       ],
+       [
+        5,
+        52.4
+       ],
+       [
+        2.6,
+        7.5
+       ],
+       [
+        26.1,
+        5.4
+       ],
+       [
+        41,
+        41.5
+       ],
+       [
+        22.7,
+        6.4
+       ],
+       [
+        6.9,
+        27.5
+       ],
+       [
+        12.7,
+        6.1
+       ],
+       [
+        8.8,
+        40.7
+       ],
+       [
+        2.4,
+        39.4
+       ],
+       [
+        3.1,
+        21.8
+       ],
+       [
+        15.1,
+        2.8
+       ],
+       [
+        31.1,
+        6.2
+       ],
+       [
+        2.4,
+        55.9
+       ],
+       [
+        3,
+        3.1
+       ],
+       [
+        4.5,
+        10
+       ],
+       [
+        11,
+        50.4
+       ],
+       [
+        2.6,
+        29.2
+       ],
+       [
+        6.5,
+        38.4
+       ],
+       [
+        19.2,
+        5.4
+       ],
+       [
+        38.6,
+        6.3
+       ],
+       [
+        4.9,
+        42
+       ],
+       [
+        43.1,
+        42.5
+       ],
+       [
+        4.7,
+        46.1
+       ],
+       [
+        7.3,
+        6.3
+       ],
+       [
+        45.8,
+        2.7
+       ],
+       [
+        7.7,
+        13.1
+       ],
+       [
+        5.7,
+        57.4
+       ],
+       [
+        33.2,
+        5.6
+       ],
+       [
+        6.1,
+        50.2
+       ],
+       [
+        40.6,
+        39.9
+       ],
+       [
+        8.6,
+        56.8
+       ],
+       [
+        2.7,
+        17.3
+       ],
+       [
+        39.4,
+        44.4
+       ],
+       [
+        8.2,
+        8.2
+       ],
+       [
+        2,
+        35.2
+       ],
+       [
+        21.2,
+        2.2
+       ],
+       [
+        23.1,
+        3.7
+       ],
+       [
+        25,
+        6.8
+       ],
+       [
+        3,
+        23.9
+       ],
+       [
+        10.4,
+        48.5
+       ],
+       [
+        42,
+        6.2
+       ],
+       [
+        4.8,
+        61.9
+       ],
+       [
+        7.2,
+        29.4
+       ],
+       [
+        11,
+        4
+       ],
+       [
+        2.1,
+        50.3
+       ],
+       [
+        10.2,
+        26
+       ],
+       [
+        8.2,
+        2.2
+       ],
+       [
+        4,
+        48.9
+       ],
+       [
+        4.7,
+        14.2
+       ],
+       [
+        5.4,
+        20.9
+       ],
+       [
+        39.8,
+        4.1
+       ],
+       [
+        7.3,
+        57.9
+       ],
+       [
+        27.5,
+        4.2
+       ],
+       [
+        6.5,
+        25.7
+       ],
+       [
+        7.6,
+        53.5
+       ],
+       [
+        15,
+        5.4
+       ],
+       [
+        8.1,
+        18.7
+       ],
+       [
+        37,
+        2.8
+       ],
+       [
+        43.7,
+        2
+       ],
+       [
+        11,
+        22.8
+       ],
+       [
+        4.1,
+        40.2
+       ],
+       [
+        9.4,
+        27.7
+       ],
+       [
+        7.1,
+        23.4
+       ],
+       [
+        4.3,
+        16.2
+       ],
+       [
+        10.4,
+        39.8
+       ],
+       [
+        9.1,
+        5.7
+       ],
+       [
+        10.9,
+        18.9
+       ],
+       [
+        5.5,
+        12.1
+       ],
+       [
+        2.2,
+        10.7
+       ],
+       [
+        2.2,
+        19.7
+       ],
+       [
+        2.5,
+        37.3
+       ],
+       [
+        2.6,
+        41.5
+       ],
+       [
+        4.8,
+        22.5
+       ],
+       [
+        5.7,
+        43.8
+       ],
+       [
+        6.8,
+        4.3
+       ],
+       [
+        6.7,
+        41.5
+       ],
+       [
+        7.4,
+        33.3
+       ],
+       [
+        10.3,
+        2.4
+       ],
+       [
+        10.3,
+        31.7
+       ],
+       [
+        10.3,
+        41.6
+       ],
+       [
+        12.5,
+        2.7
+       ],
+       [
+        19.7,
+        3.3
+       ],
+       [
+        26.6,
+        2.2
+       ],
+       [
+        28.4,
+        2.7
+       ],
+       [
+        43.5,
+        45.2
+       ]
+      ],
+      "flowers": [],
+      "fences": [
+       [
+        [
+         18,
+         14.2
+        ],
+        [
+         48.5,
+         14.2
+        ]
+       ],
+       [
+        [
+         13.3,
+         19.6
+        ],
+        [
+         36,
+         19.6
+        ]
+       ],
+       [
+        [
+         40,
+         19.6
+        ],
+        [
+         48.5,
+         19.6
+        ]
+       ],
+       [
+        [
+         13.3,
+         25
+        ],
+        [
+         18,
+         25
+        ]
+       ],
+       [
+        [
+         22,
+         25
+        ],
+        [
+         48.5,
+         25
+        ]
+       ],
+       [
+        [
+         13.3,
+         30.4
+        ],
+        [
+         28,
+         30.4
+        ]
+       ],
+       [
+        [
+         35.3,
+         30.4
+        ],
+        [
+         48.5,
+         30.4
+        ]
+       ],
+       [
+        [
+         13,
+         9.5
+        ],
+        [
+         13,
+         79.4
+        ]
+       ],
+       [
+        [
+         35.3,
+         35.8
+        ],
+        [
+         35.3,
+         62
+        ]
+       ],
+       [
+        [
+         35.3,
+         35.8
+        ],
+        [
+         48,
+         35.8
+        ]
+       ],
+       [
+        [
+         35.3,
+         62
+        ],
+        [
+         41.8,
+         62
+        ]
+       ],
+       [
+        [
+         41.8,
+         62
+        ],
+        [
+         41.8,
+         107
+        ]
+       ]
+      ],
+      "props": [
+       {
+        "kind": "log",
+        "pos": [
+         26,
+         9.7
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         40,
+         10.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         28,
+         15.5
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         15.4,
+         49.6
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         14.8,
+         36
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        19,
+        9.6,
+        27,
+        3.8
+       ],
+       "table": "route_14_grove"
+      },
+      {
+       "rect": [
+        18,
+        15,
+        17,
+        3.8
+       ],
+       "table": "route_14"
+      },
+      {
+       "rect": [
+        24,
+        20.4,
+        22,
+        3.8
+       ],
+       "table": "route_14_grove"
+      },
+      {
+       "rect": [
+        14,
+        31,
+        8,
+        8.4
+       ],
+       "table": "route_14"
+      },
+      {
+       "rect": [
+        14,
+        43.6,
+        9,
+        8
+       ],
+       "table": "route_14"
+      },
+      {
+       "rect": [
+        14,
+        55,
+        9,
+        7
+       ],
+       "table": "route_14_grove"
+      },
+      {
+       "rect": [
+        36.5,
+        47,
+        9,
+        14
+       ],
+       "table": "route_14_water",
+       "mode": "swim"
+      }
+     ],
+     "pins": [
+      {
+       "id": "hollow",
+       "category": "sublocal",
+       "name": "Hollow",
+       "pt": "Baixada da curva",
+       "pos": [
+        18.5,
+        47.6
+       ],
+       "world": [
+        586.5,
+        71.6
+       ],
+       "label": true,
+       "table": "route_14",
+       "detail": "Baixada de grama depois da curva (centro da zona de spawn): Oddish e Bellsprout em manada de dia, e a Chansey de peso 3 a qualquer hora."
+      },
+      {
+       "id": "pond",
+       "category": "sublocal",
+       "name": "Pond",
+       "pt": "Lagoa (nadando)",
+       "pos": [
+        41,
+        54
+       ],
+       "world": [
+        609,
+        78
+       ],
+       "label": true,
+       "table": "route_14_water",
+       "detail": "Lagoa a leste da estrada (centro da zona de natação): Magikarp, Goldeen e Poliwag, e o Quagsire de peso 8,62."
+      },
+      {
+       "id": "route14_carter",
+       "category": "trainer",
+       "name": "Bird Keeper Carter",
+       "pos": [
+        15.6,
+        14.2
+       ],
+       "world": [
+        583.6,
+        38.2
+       ],
+       "detail": "Na faixa oeste do trecho norte — dá para passar sem batalhar. Equipe: Pidgey nv. 28, Doduo nv. 28, Pidgeotto nv. 28."
+      },
+      {
+       "id": "route14_mitch",
+       "category": "trainer",
+       "name": "Bird Keeper Mitch",
+       "pos": [
+        16.6,
+        22.3
+       ],
+       "world": [
+        584.6,
+        46.3
+       ],
+       "detail": "Na faixa oeste do trecho norte, ao sul do Carter — dá para passar sem batalhar. Equipe: Pidgey nv. 26, Spearow nv. 26, Pidgey nv. 26, Fearow nv. 26."
+      },
+      {
+       "id": "route14_beck",
+       "category": "trainer",
+       "name": "Bird Keeper Beck",
+       "pos": [
+        26.4,
+        36.5
+       ],
+       "world": [
+        594.4,
+        60.5
+       ],
+       "detail": "Na curva da estrada — dá para passar sem batalhar. Equipe: Pidgeotto nv. 29, Fearow nv. 29."
+      },
+      {
+       "id": "route14_marlon",
+       "category": "trainer",
+       "name": "Bird Keeper Marlon",
+       "pos": [
+        31.6,
+        42.4
+       ],
+       "world": [
+        599.6,
+        66.4
+       ],
+       "detail": "Na estrada, ao sul da curva. Equipe: Spearow nv. 28, Doduo nv. 28, Fearow nv. 28."
+      },
+      {
+       "id": "route14_isaac",
+       "category": "trainer",
+       "name": "Biker Isaac",
+       "pos": [
+        15.4,
+        60
+       ],
+       "world": [
+        583.4,
+        84
+       ],
+       "detail": "No beco dos motoqueiros — dá para passar sem batalhar. Equipe: Grimer nv. 28, Grimer nv. 28, Koffing nv. 28."
+      },
+      {
+       "id": "sign-Route14Sign",
+       "category": "sign",
+       "name": "Placa: ROUTE 14",
+       "pos": [
+        26.8,
+        29.6
+       ],
+       "world": [
+        594.8,
+        53.6
+       ],
+       "detail": "Texto da placa: “ROUTE 14 — West to FUCHSIA CITY”."
+      },
+      {
+       "id": "r14_zinc",
+       "category": "item",
+       "name": "Zinc",
+       "pos": [
+        19,
+        46.2
+       ],
+       "world": [
+        587,
+        70.2
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r14_great_ball",
+       "category": "item",
+       "name": "Great Ball",
+       "pos": [
+        14.4,
+        16.9
+       ],
+       "world": [
+        582.4,
+        40.9
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r14_oran",
+       "category": "item",
+       "name": "Oran Berry",
+       "pos": [
+        14.2,
+        9.8
+       ],
+       "world": [
+        582.2,
+        33.8
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r14_pecha",
+       "category": "item",
+       "name": "Pecha Berry",
+       "pos": [
+        46.2,
+        33.1
+       ],
+       "world": [
+        614.2,
+        57.1
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r14_super_potion",
+       "category": "item",
+       "name": "Super Potion",
+       "pos": [
+        14.4,
+        54
+       ],
+       "world": [
+        582.4,
+        78
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r14_antidote",
+       "category": "item",
+       "name": "Antidote",
+       "pos": [
+        14.2,
+        43.9
+       ],
+       "world": [
+        582.2,
+        67.9
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r14_east",
+       "category": "entrance",
+       "name": "Saída leste (Rota 13)",
+       "pos": [
+        45,
+        27.7
+       ],
+       "world": [
+        613,
+        51.7
+       ],
+       "detail": "Chegada nomeada no leste do trecho norte: segue para a Rota 13."
+      }
+     ]
+    },
+    {
+     "id": "sul",
+     "label": "Sul (beco e clareira)",
+     "pt": "Trecho sul da Rota 14",
+     "origin": [
+      568,
+      86
+     ],
+     "width": 48,
+     "height": 58,
+     "art": {
+      "paths": [
+       [
+        32,
+        0,
+        3,
+        11
+       ],
+       [
+        29.5,
+        8,
+        3,
+        18
+       ],
+       [
+        32,
+        23.5,
+        3,
+        18
+       ],
+       [
+        20,
+        37.5,
+        15,
+        4
+       ],
+       [
+        0,
+        40.5,
+        23,
+        4
+       ],
+       [
+        19.5,
+        0,
+        3,
+        11
+       ],
+       [
+        16.5,
+        8,
+        3,
+        24
+       ],
+       [
+        16.5,
+        29,
+        7.5,
+        3
+       ],
+       [
+        21,
+        29,
+        3,
+        9.5
+       ],
+       [
+        0,
+        28.5,
+        3.5,
+        3
+       ],
+       [
+        2.1,
+        29,
+        3,
+        11.5
+       ]
+      ],
+      "water": [
+       [
+        42.4,
+        0,
+        3.6,
+        48
+       ]
+      ],
+      "grass": [
+       [
+        35.6,
+        13,
+        5.8,
+        7
+       ],
+       [
+        16.8,
+        33.2,
+        3.8,
+        6
+       ]
+      ],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "buildings": [],
+      "walls": [
+       [
+        0,
+        26.6,
+        13,
+        0.6
+       ],
+       [
+        0,
+        0,
+        13,
+        1
+       ],
+       [
+        23,
+        0,
+        4,
+        1
+       ],
+       [
+        46,
+        0,
+        2,
+        1
+       ],
+       [
+        0,
+        1,
+        13,
+        1
+       ],
+       [
+        23,
+        1,
+        4,
+        1
+       ],
+       [
+        46,
+        1,
+        2,
+        1
+       ],
+       [
+        0,
+        2,
+        13,
+        1
+       ],
+       [
+        23,
+        2,
+        4,
+        1
+       ],
+       [
+        46,
+        2,
+        2,
+        1
+       ],
+       [
+        0,
+        3,
+        13,
+        1
+       ],
+       [
+        23,
+        3,
+        4,
+        1
+       ],
+       [
+        46,
+        3,
+        2,
+        1
+       ],
+       [
+        0,
+        4,
+        13,
+        1
+       ],
+       [
+        23,
+        4,
+        4,
+        1
+       ],
+       [
+        46,
+        4,
+        2,
+        1
+       ],
+       [
+        0,
+        5,
+        13,
+        1
+       ],
+       [
+        23,
+        5,
+        4,
+        1
+       ],
+       [
+        46,
+        5,
+        2,
+        1
+       ],
+       [
+        0,
+        6,
+        13,
+        1
+       ],
+       [
+        23,
+        6,
+        4,
+        1
+       ],
+       [
+        46,
+        6,
+        2,
+        1
+       ],
+       [
+        0,
+        7,
+        13,
+        1
+       ],
+       [
+        23,
+        7,
+        4,
+        1
+       ],
+       [
+        46,
+        7,
+        2,
+        1
+       ],
+       [
+        0,
+        8,
+        13,
+        1
+       ],
+       [
+        23,
+        8,
+        4,
+        1
+       ],
+       [
+        46,
+        8,
+        2,
+        1
+       ],
+       [
+        0,
+        9,
+        13,
+        1
+       ],
+       [
+        23,
+        9,
+        4,
+        1
+       ],
+       [
+        46,
+        9,
+        2,
+        1
+       ],
+       [
+        0,
+        10,
+        13,
+        1
+       ],
+       [
+        23,
+        10,
+        4,
+        1
+       ],
+       [
+        46,
+        10,
+        2,
+        1
+       ],
+       [
+        0,
+        11,
+        13,
+        1
+       ],
+       [
+        23,
+        11,
+        4,
+        1
+       ],
+       [
+        46,
+        11,
+        2,
+        1
+       ],
+       [
+        23,
+        12,
+        4,
+        1
+       ],
+       [
+        46,
+        12,
+        2,
+        1
+       ],
+       [
+        23,
+        13,
+        4,
+        1
+       ],
+       [
+        46,
+        13,
+        2,
+        1
+       ],
+       [
+        23,
+        14,
+        4,
+        1
+       ],
+       [
+        46,
+        14,
+        2,
+        1
+       ],
+       [
+        23,
+        15,
+        4,
+        1
+       ],
+       [
+        46,
+        15,
+        2,
+        1
+       ],
+       [
+        23,
+        16,
+        4,
+        1
+       ],
+       [
+        46,
+        16,
+        2,
+        1
+       ],
+       [
+        23,
+        17,
+        4,
+        1
+       ],
+       [
+        46,
+        17,
+        2,
+        1
+       ],
+       [
+        23,
+        18,
+        4,
+        1
+       ],
+       [
+        46,
+        18,
+        2,
+        1
+       ],
+       [
+        23,
+        19,
+        4,
+        1
+       ],
+       [
+        46,
+        19,
+        2,
+        1
+       ],
+       [
+        23,
+        20,
+        4,
+        1
+       ],
+       [
+        46,
+        20,
+        2,
+        1
+       ],
+       [
+        23,
+        21,
+        4,
+        1
+       ],
+       [
+        46,
+        21,
+        2,
+        1
+       ],
+       [
+        23,
+        22,
+        4,
+        1
+       ],
+       [
+        46,
+        22,
+        2,
+        1
+       ],
+       [
+        23,
+        23,
+        4,
+        1
+       ],
+       [
+        46,
+        23,
+        2,
+        1
+       ],
+       [
+        23,
+        24,
+        4,
+        1
+       ],
+       [
+        46,
+        24,
+        2,
+        1
+       ],
+       [
+        23,
+        25,
+        4,
+        1
+       ],
+       [
+        46,
+        25,
+        2,
+        1
+       ],
+       [
+        23,
+        26,
+        4,
+        1
+       ],
+       [
+        46,
+        26,
+        2,
+        1
+       ],
+       [
+        23,
+        27,
+        4,
+        1
+       ],
+       [
+        46,
+        27,
+        2,
+        1
+       ],
+       [
+        46,
+        28,
+        2,
+        1
+       ],
+       [
+        46,
+        29,
+        2,
+        1
+       ],
+       [
+        46,
+        30,
+        2,
+        1
+       ],
+       [
+        46,
+        31,
+        2,
+        1
+       ],
+       [
+        46,
+        32,
+        2,
+        1
+       ],
+       [
+        46,
+        33,
+        2,
+        1
+       ],
+       [
+        0,
+        34,
+        2,
+        1
+       ],
+       [
+        46,
+        34,
+        2,
+        1
+       ],
+       [
+        46,
+        35,
+        2,
+        1
+       ],
+       [
+        46,
+        36,
+        2,
+        1
+       ],
+       [
+        46,
+        37,
+        2,
+        1
+       ],
+       [
+        46,
+        38,
+        2,
+        1
+       ],
+       [
+        46,
+        39,
+        2,
+        1
+       ],
+       [
+        46,
+        40,
+        2,
+        1
+       ],
+       [
+        46,
+        41,
+        2,
+        1
+       ],
+       [
+        46,
+        42,
+        2,
+        1
+       ],
+       [
+        46,
+        43,
+        2,
+        1
+       ],
+       [
+        46,
+        44,
+        2,
+        1
+       ],
+       [
+        0,
+        45,
+        42,
+        1
+       ],
+       [
+        46,
+        45,
+        2,
+        1
+       ],
+       [
+        0,
+        46,
+        42,
+        1
+       ],
+       [
+        46,
+        46,
+        2,
+        1
+       ],
+       [
+        0,
+        47,
+        42,
+        1
+       ],
+       [
+        46,
+        47,
+        2,
+        1
+       ],
+       [
+        0,
+        48,
+        48,
+        1
+       ],
+       [
+        0,
+        49,
+        48,
+        1
+       ],
+       [
+        0,
+        50,
+        48,
+        1
+       ],
+       [
+        0,
+        51,
+        48,
+        1
+       ],
+       [
+        0,
+        52,
+        48,
+        1
+       ],
+       [
+        0,
+        53,
+        48,
+        1
+       ],
+       [
+        0,
+        54,
+        48,
+        1
+       ],
+       [
+        0,
+        55,
+        48,
+        1
+       ],
+       [
+        0,
+        56,
+        48,
+        1
+       ],
+       [
+        0,
+        57,
+        48,
+        1
+       ]
+      ],
+      "trees": [
+       [
+        2.4,
+        11.2
+       ],
+       [
+        6.6,
+        11
+       ],
+       [
+        10.8,
+        11.3
+       ],
+       [
+        0.4,
+        15.6
+       ],
+       [
+        0.4,
+        19.4
+       ],
+       [
+        0.4,
+        23.2
+       ],
+       [
+        1.4,
+        26.9
+       ],
+       [
+        4.2,
+        26.9
+       ],
+       [
+        7,
+        27
+       ],
+       [
+        9.8,
+        26.9
+       ],
+       [
+        12.4,
+        26.9
+       ],
+       [
+        27,
+        51.2
+       ],
+       [
+        35.2,
+        54.4
+       ],
+       [
+        6.9,
+        8.8
+       ],
+       [
+        9.8,
+        4
+       ],
+       [
+        11.8,
+        55.6
+       ],
+       [
+        30.9,
+        55.2
+       ],
+       [
+        7.7,
+        2.3
+       ],
+       [
+        4,
+        4.9
+       ],
+       [
+        33.3,
+        53.1
+       ],
+       [
+        40.5,
+        54.9
+       ],
+       [
+        38.9,
+        53.7
+       ],
+       [
+        14.7,
+        55.4
+       ],
+       [
+        30.5,
+        53.2
+       ],
+       [
+        5.6,
+        2
+       ],
+       [
+        44.1,
+        52.4
+       ],
+       [
+        6.5,
+        4.9
+       ],
+       [
+        2.6,
+        9.1
+       ],
+       [
+        10.1,
+        0.7
+       ],
+       [
+        35.6,
+        52.4
+       ],
+       [
+        29.2,
+        51.6
+       ],
+       [
+        4.8,
+        7.6
+       ],
+       [
+        26.3,
+        55
+       ],
+       [
+        4.6,
+        55.3
+       ],
+       [
+        8.8,
+        6
+       ],
+       [
+        43.8,
+        54.4
+       ],
+       [
+        18.1,
+        55.2
+       ],
+       [
+        44,
+        49
+       ],
+       [
+        10.6,
+        5.6
+       ],
+       [
+        32.1,
+        52.1
+       ],
+       [
+        37.2,
+        54.9
+       ],
+       [
+        10.3,
+        8.3
+       ],
+       [
+        8.5,
+        9.5
+       ],
+       [
+        2.6,
+        56
+       ],
+       [
+        3.4,
+        2.4
+       ],
+       [
+        32.5,
+        55.9
+       ],
+       [
+        45.6,
+        55.4
+       ],
+       [
+        42.1,
+        55.7
+       ],
+       [
+        28,
+        53.6
+       ],
+       [
+        7,
+        54.9
+       ],
+       [
+        28.5,
+        55.7
+       ],
+       [
+        25.8,
+        52.6
+       ],
+       [
+        2.2,
+        3.8
+       ],
+       [
+        4.2,
+        9.6
+       ],
+       [
+        2.5,
+        5.7
+       ],
+       [
+        7.2,
+        0.4
+       ],
+       [
+        19.5,
+        54.3
+       ],
+       [
+        23.4,
+        54.5
+       ],
+       [
+        37.8,
+        51.8
+       ],
+       [
+        45.6,
+        49.4
+       ],
+       [
+        45.6,
+        51.3
+       ]
+      ],
+      "flowers": [],
+      "fences": [
+       [
+        [
+         13,
+         -52.5
+        ],
+        [
+         13,
+         17.4
+        ]
+       ],
+       [
+        [
+         13,
+         20.6
+        ],
+        [
+         13,
+         27.6
+        ]
+       ],
+       [
+        [
+         35.3,
+         -26.2
+        ],
+        [
+         35.3,
+         0
+        ]
+       ],
+       [
+        [
+         35.3,
+         0
+        ],
+        [
+         41.8,
+         0
+        ]
+       ],
+       [
+        [
+         41.8,
+         0
+        ],
+        [
+         41.8,
+         45
+        ]
+       ]
+      ],
+      "props": [
+       {
+        "kind": "berry",
+        "pos": [
+         2.4,
+         15
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         11.4,
+         14.8
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         39.4,
+         26.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         15,
+         9.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         40.8,
+         11
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        14,
+        0,
+        9,
+        25
+       ],
+       "table": "route_14_grove"
+      },
+      {
+       "rect": [
+        35.6,
+        1,
+        5.6,
+        38
+       ],
+       "table": "route_14_grove"
+      },
+      {
+       "rect": [
+        16,
+        31,
+        10,
+        8.6
+       ],
+       "table": "route_14"
+      },
+      {
+       "rect": [
+        42.8,
+        1,
+        2.8,
+        46
+       ],
+       "table": "route_14_water",
+       "mode": "swim"
+      }
+     ],
+     "pins": [
+      {
+       "id": "r14_boss",
+       "category": "sublocal",
+       "name": "Mothwing Glade",
+       "pt": "Clareira da Mariposa",
+       "pos": [
+        7,
+        19.5
+       ],
+       "world": [
+        575,
+        105.5
+       ],
+       "label": true,
+       "detail": "Clareira secreta atrás das árvores, a oeste do beco dos motoqueiros: “algo enorme adeja por lá e o pó dele põe você para dormir”, conta o observador de pássaros do gramado."
+      },
+      {
+       "id": "bikers-alley",
+       "category": "sublocal",
+       "name": "Bikers' alley",
+       "pt": "Beco dos motoqueiros",
+       "pos": [
+        18.5,
+        9
+       ],
+       "world": [
+        586.5,
+        95
+       ],
+       "label": true,
+       "table": "route_14_grove",
+       "detail": "Beco a oeste da estrada (centro da zona de spawn): encontros visíveis de Spearow e Pidgey de dia, e o Yanma agressivo de peso 5,38."
+      },
+      {
+       "id": "static-r14_boss",
+       "category": "npc",
+       "name": "Venomoth (estático)",
+       "pt": "Venomoth da Mothwing Glade",
+       "pos": [
+        7,
+        19.5
+       ],
+       "world": [
+        575,
+        105.5
+       ],
+       "detail": "Encontro estático de nv. 33 na Clareira da Mariposa, com arena marcada nos dados."
+      },
+      {
+       "id": "npc-old-birder-r14",
+       "category": "npc",
+       "name": "Old Birder",
+       "pos": [
+        38.6,
+        22
+       ],
+       "world": [
+        606.6,
+        108
+       ],
+       "detail": "Observador de pássaros no gramado leste: os criadores de pássaros treinam ao longo da estrada, e algo enorme adeja atrás das árvores a oeste do beco dos motoqueiros — o pó dele põe você para dormir (o Venomoth da Clareira da Mariposa)."
+      },
+      {
+       "id": "route14_malik",
+       "category": "trainer",
+       "name": "Biker Malik",
+       "pos": [
+        15.4,
+        5.5
+       ],
+       "world": [
+        583.4,
+        91.5
+       ],
+       "detail": "No beco dos motoqueiros, ao sul do Isaac — dá para passar sem batalhar. Equipe: Koffing nv. 29, Grimer nv. 29."
+      },
+      {
+       "id": "route14_gerald",
+       "category": "trainer",
+       "name": "Biker Gerald",
+       "pos": [
+        15.2,
+        13
+       ],
+       "world": [
+        583.2,
+        99
+       ],
+       "detail": "No beco dos motoqueiros, ao sul do Malik — dá para passar sem batalhar. Equipe: Koffing nv. 29, Muk nv. 29."
+      },
+      {
+       "id": "route14_lukas",
+       "category": "trainer",
+       "name": "Biker Lukas",
+       "pos": [
+        21.6,
+        21
+       ],
+       "world": [
+        589.6,
+        107
+       ],
+       "detail": "No fim do beco, perto da entrada da clareira — dá para passar sem batalhar. Equipe: Koffing nv. 26, Koffing nv. 26, Grimer nv. 26, Koffing nv. 26."
+      },
+      {
+       "id": "route14_donald",
+       "category": "trainer",
+       "name": "Bird Keeper Donald",
+       "pos": [
+        38,
+        9
+       ],
+       "world": [
+        606,
+        95
+       ],
+       "detail": "No gramado leste, com um Farfetch’d só — dá para passar sem batalhar. Equipe: Farfetch'd nv. 33."
+      },
+      {
+       "id": "route14_benny",
+       "category": "trainer",
+       "name": "Bird Keeper Benny",
+       "pos": [
+        38,
+        32
+       ],
+       "world": [
+        606,
+        118
+       ],
+       "detail": "No gramado leste, ao sul do Donald — dá para passar sem batalhar. Equipe: Spearow nv. 29, Fearow nv. 29."
+      },
+      {
+       "id": "route14_kiri",
+       "category": "trainer",
+       "name": "Twins Kiri",
+       "pos": [
+        25,
+        36
+       ],
+       "world": [
+        593,
+        122
+       ],
+       "detail": "No prado do sul, em dupla com a Jan — dá para passar sem batalhar. Equipe: Charmander nv. 29."
+      },
+      {
+       "id": "route14_jan",
+       "category": "trainer",
+       "name": "Twins Jan",
+       "pos": [
+        27,
+        36
+       ],
+       "world": [
+        595,
+        122
+       ],
+       "detail": "No prado do sul, em dupla com a Kiri — dá para passar sem batalhar. Equipe: Squirtle nv. 29."
+      },
+      {
+       "id": "r14_pinap",
+       "category": "item",
+       "name": "Pinap Berry",
+       "pos": [
+        39.8,
+        43.6
+       ],
+       "world": [
+        607.8,
+        129.6
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r14_south",
+       "category": "entrance",
+       "name": "Saída sul (Rota 15)",
+       "pos": [
+        12,
+        42.5
+       ],
+       "world": [
+        580,
+        128.5
+       ],
+       "detail": "Chegada nomeada no prado do sul: a brecha nas árvores leva à estrada da Rota 15, acima do barranco."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "route_14": {
+     "area": "Route 14",
+     "areaPt": "Rota 14 (faixas e prado)",
+     "floor": "norte",
+     "entries": [
+      {
+       "species": "Oddish",
+       "min": 23,
+       "max": 26,
+       "weight": 14,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Bellsprout",
+       "min": 23,
+       "max": 26,
+       "weight": 18,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Exeggcute",
+       "min": 25,
+       "max": 27,
+       "weight": 13,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Hoppip",
+       "min": 23,
+       "max": 26,
+       "weight": 12,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Skiploom",
+       "min": 27,
+       "max": 29,
+       "weight": 7,
+       "time": "day",
+       "behaviour": "flee"
+      },
+      {
+       "species": "Butterfree",
+       "min": 27,
+       "max": 29,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "flee"
+      },
+      {
+       "species": "Beedrill",
+       "min": 27,
+       "max": 29,
+       "weight": 9,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Pinsir",
+       "min": 27,
+       "max": 30,
+       "weight": 5,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Vulpix",
+       "min": 25,
+       "max": 27,
+       "weight": 5,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Chansey",
+       "min": 26,
+       "max": 29,
+       "weight": 3,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Ditto",
+       "min": 25,
+       "max": 28,
+       "weight": 4,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Venonat",
+       "min": 25,
+       "max": 28,
+       "weight": 26,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Venomoth",
+       "min": 31,
+       "max": 33,
+       "weight": 8,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Bellsprout",
+       "min": 23,
+       "max": 26,
+       "weight": 24,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Weepinbell",
+       "min": 28,
+       "max": 30,
+       "weight": 13,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Gloom",
+       "min": 28,
+       "max": 30,
+       "weight": 12,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Clefairy",
+       "min": 24,
+       "max": 27,
+       "weight": 5,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Jigglypuff",
+       "min": 24,
+       "max": 27,
+       "weight": 5,
+       "time": "night",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "route_14_grove": {
+     "area": "Route 14 road meadows",
+     "areaPt": "Prados da estrada (visíveis)",
+     "floor": "sul",
+     "note": "Encontros visíveis nas faixas, no beco e no gramado leste.",
+     "entries": [
+      {
+       "species": "Spearow",
+       "min": 25,
+       "max": 29,
+       "weight": 30,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Oddish",
+       "min": 22,
+       "max": 26,
+       "weight": 35,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Rattata",
+       "min": 24,
+       "max": 27,
+       "weight": 30,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Pidgey",
+       "min": 27,
+       "max": 27,
+       "weight": 30,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Bellsprout",
+       "min": 22,
+       "max": 26,
+       "weight": 35,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Venonat",
+       "min": 24,
+       "max": 26,
+       "weight": 25,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Ivysaur",
+       "min": 28,
+       "max": 30,
+       "weight": 4.08,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Victreebel",
+       "min": 30,
+       "max": 32,
+       "weight": 2.58,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Yanma",
+       "min": 26,
+       "max": 29,
+       "weight": 5.38,
+       "time": "day",
+       "behaviour": "aggressive"
+      }
+     ]
+    },
+    "route_14_water": {
+     "area": "Route 14 pond and shore",
+     "areaPt": "Lagoa e costa (nadando)",
+     "floor": "norte",
+     "entries": [
+      {
+       "species": "Magikarp",
+       "min": 5,
+       "max": 15,
+       "weight": 40,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Goldeen",
+       "min": 18,
+       "max": 26,
+       "weight": 25,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Poliwag",
+       "min": 18,
+       "max": 24,
+       "weight": 20,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Krabby",
+       "min": 15,
+       "max": 25,
+       "weight": 20,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Horsea",
+       "min": 18,
+       "max": 25,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Staryu",
+       "min": 22,
+       "max": 26,
+       "weight": 5,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Slowpoke",
+       "min": 24,
+       "max": 28,
+       "weight": 4.61,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Poliwhirl",
+       "min": 26,
+       "max": 28,
+       "weight": 4.61,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Starmie",
+       "min": 28,
+       "max": 30,
+       "weight": 4.61,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Tentacool",
+       "min": 20,
+       "max": 28,
+       "weight": 4.61,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Seaking",
+       "min": 25,
+       "max": 30,
+       "weight": 4.61,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Quagsire",
+       "min": 25,
+       "max": 29,
+       "weight": 8.62,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      }
+     ]
+    }
+   }
+  },
+  "route-15": {
+   "id": "route-15",
+   "name": "Route 15",
+   "pt": "Rota 15",
+   "theme": "route",
+   "unit": "trecho",
+   "intro": "A Rota 15 inteira, desenhada da geometria do jogo: a estrada do portão oeste, na saída de Fuchsia City, à Rota 14, com a faixa de grama ao longo da estrada, o terraço norte dos treinadores e a clareira do extremo oeste, acima do barranco, onde fica o TM18. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.",
+   "note": "Não há clareira secreta, estático nem água nesta rota nos arquivos do jogo. Ron & Mya batalham em dupla; todos os treinadores estão marcados como evitáveis nos dados.",
+   "defaultFloor": "oeste",
+   "defaultPin": "r15_tm18",
+   "floors": [
+    {
+     "id": "oeste",
+     "label": "Oeste (portão e clareira)",
+     "pt": "Trecho oeste da Rota 15",
+     "origin": [
+      440,
+      104
+     ],
+     "width": 64,
+     "height": 40,
+     "art": {
+      "paths": [
+       [
+        52,
+        22.9,
+        12,
+        3
+       ],
+       [
+        32,
+        20.8,
+        23,
+        3
+       ],
+       [
+        13.4,
+        22.9,
+        21.6,
+        3
+       ],
+       [
+        0,
+        22.5,
+        6.6,
+        4
+       ],
+       [
+        58,
+        10.5,
+        6,
+        3
+       ],
+       [
+        35,
+        12.5,
+        26,
+        3
+       ],
+       [
+        18.2,
+        10.5,
+        19.8,
+        3
+       ]
+      ],
+      "water": [],
+      "grass": [
+       [
+        24,
+        16.4,
+        12,
+        3.2
+       ],
+       [
+        48,
+        16.4,
+        12,
+        3.2
+       ],
+       [
+        15,
+        16.4,
+        6,
+        10
+       ]
+      ],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "buildings": [
+       [
+        6,
+        21.5,
+        8,
+        6
+       ]
+      ],
+      "walls": [
+       [
+        0,
+        0,
+        64,
+        1
+       ],
+       [
+        0,
+        1,
+        64,
+        1
+       ],
+       [
+        0,
+        2,
+        64,
+        1
+       ],
+       [
+        0,
+        3,
+        64,
+        1
+       ],
+       [
+        0,
+        4,
+        64,
+        1
+       ],
+       [
+        0,
+        5,
+        64,
+        1
+       ],
+       [
+        0,
+        6,
+        64,
+        1
+       ],
+       [
+        0,
+        7,
+        64,
+        1
+       ],
+       [
+        0,
+        8,
+        64,
+        1
+       ],
+       [
+        0,
+        9,
+        18,
+        1
+       ],
+       [
+        0,
+        10,
+        18,
+        1
+       ],
+       [
+        0,
+        11,
+        18,
+        1
+       ],
+       [
+        0,
+        12,
+        18,
+        1
+       ],
+       [
+        0,
+        13,
+        18,
+        1
+       ],
+       [
+        0,
+        14,
+        18,
+        1
+       ],
+       [
+        0,
+        15,
+        18,
+        1
+       ],
+       [
+        0,
+        16,
+        14,
+        1
+       ],
+       [
+        0,
+        17,
+        14,
+        1
+       ],
+       [
+        0,
+        18,
+        14,
+        1
+       ],
+       [
+        0,
+        19,
+        14,
+        1
+       ],
+       [
+        0,
+        20,
+        14,
+        1
+       ],
+       [
+        0,
+        21,
+        14,
+        1
+       ],
+       [
+        7,
+        26,
+        7,
+        1
+       ],
+       [
+        0,
+        27,
+        64,
+        1
+       ],
+       [
+        0,
+        28,
+        64,
+        1
+       ],
+       [
+        0,
+        29,
+        64,
+        1
+       ],
+       [
+        0,
+        30,
+        64,
+        1
+       ],
+       [
+        0,
+        31,
+        64,
+        1
+       ],
+       [
+        0,
+        32,
+        64,
+        1
+       ],
+       [
+        0,
+        33,
+        64,
+        1
+       ],
+       [
+        0,
+        34,
+        64,
+        1
+       ],
+       [
+        0,
+        35,
+        64,
+        1
+       ],
+       [
+        0,
+        36,
+        64,
+        1
+       ],
+       [
+        0,
+        37,
+        64,
+        1
+       ],
+       [
+        0,
+        38,
+        64,
+        1
+       ],
+       [
+        0,
+        39,
+        64,
+        1
+       ]
+      ],
+      "trees": [
+       [
+        30.6,
+        36.1
+       ],
+       [
+        15.3,
+        5.3
+       ],
+       [
+        22.8,
+        5.9
+       ],
+       [
+        4.9,
+        18
+       ],
+       [
+        6.4,
+        4
+       ],
+       [
+        12,
+        13.7
+       ],
+       [
+        14.6,
+        9.7
+       ],
+       [
+        47.8,
+        3.1
+       ],
+       [
+        12,
+        9
+       ],
+       [
+        44.6,
+        36.7
+       ],
+       [
+        11,
+        4.3
+       ],
+       [
+        28,
+        36.5
+       ],
+       [
+        2.7,
+        13.3
+       ],
+       [
+        53.5,
+        2.7
+       ],
+       [
+        50.9,
+        5.3
+       ],
+       [
+        15.5,
+        36.3
+       ],
+       [
+        63.4,
+        36.9
+       ],
+       [
+        31.4,
+        4
+       ],
+       [
+        8.7,
+        17.6
+       ],
+       [
+        5.1,
+        15.8
+       ],
+       [
+        10.8,
+        37.7
+       ],
+       [
+        14.7,
+        7.5
+       ],
+       [
+        60.8,
+        5.4
+       ],
+       [
+        22.2,
+        3.2
+       ],
+       [
+        42.1,
+        6
+       ],
+       [
+        55.6,
+        37.3
+       ],
+       [
+        7.7,
+        13.1
+       ],
+       [
+        13.1,
+        5.1
+       ],
+       [
+        2.3,
+        8
+       ],
+       [
+        42.9,
+        34.9
+       ],
+       [
+        51.6,
+        35.7
+       ],
+       [
+        9.5,
+        9.1
+       ],
+       [
+        28.3,
+        4
+       ],
+       [
+        39.5,
+        3.2
+       ],
+       [
+        24.6,
+        3.7
+       ],
+       [
+        37.7,
+        36.1
+       ],
+       [
+        58.9,
+        3.7
+       ],
+       [
+        2.2,
+        15.5
+       ],
+       [
+        20,
+        2.5
+       ],
+       [
+        10.4,
+        20.8
+       ],
+       [
+        18.7,
+        36.6
+       ],
+       [
+        48,
+        34
+       ],
+       [
+        7.4,
+        9.7
+       ],
+       [
+        10.1,
+        12.8
+       ],
+       [
+        8.4,
+        5.5
+       ],
+       [
+        48,
+        5.7
+       ],
+       [
+        41.3,
+        4.6
+       ],
+       [
+        41.1,
+        34.4
+       ],
+       [
+        10.8,
+        1.9
+       ],
+       [
+        8.6,
+        7.3
+       ],
+       [
+        44.9,
+        33.8
+       ],
+       [
+        53.4,
+        36.8
+       ],
+       [
+        40.2,
+        37.3
+       ],
+       [
+        31.8,
+        6.1
+       ],
+       [
+        4.5,
+        14
+       ],
+       [
+        42.6,
+        3.4
+       ],
+       [
+        45.6,
+        5
+       ],
+       [
+        20.8,
+        6.3
+       ],
+       [
+        29.7,
+        5.8
+       ],
+       [
+        12.7,
+        2.9
+       ],
+       [
+        5.8,
+        11.1
+       ],
+       [
+        35.4,
+        2.9
+       ],
+       [
+        35.4,
+        37.3
+       ],
+       [
+        13.9,
+        37.4
+       ],
+       [
+        63.4,
+        4.7
+       ],
+       [
+        2.5,
+        5.3
+       ],
+       [
+        17.3,
+        3
+       ],
+       [
+        17.9,
+        6.4
+       ],
+       [
+        63.7,
+        2.9
+       ],
+       [
+        53.1,
+        6.2
+       ],
+       [
+        22.2,
+        36.9
+       ],
+       [
+        48.4,
+        37.5
+       ],
+       [
+        29.8,
+        2.8
+       ],
+       [
+        33.6,
+        5.4
+       ],
+       [
+        33.4,
+        36.5
+       ],
+       [
+        59.2,
+        6.4
+       ],
+       [
+        11.6,
+        6.2
+       ],
+       [
+        35.9,
+        4.8
+       ],
+       [
+        57.5,
+        37.5
+       ],
+       [
+        61.9,
+        2.4
+       ],
+       [
+        9.1,
+        10.8
+       ],
+       [
+        25.6,
+        5.9
+       ],
+       [
+        8.1,
+        19.8
+       ],
+       [
+        8.5,
+        2.9
+       ],
+       [
+        60.8,
+        37.3
+       ],
+       [
+        37.1,
+        2.7
+       ],
+       [
+        50.9,
+        2.4
+       ],
+       [
+        44.2,
+        6.6
+       ],
+       [
+        6.7,
+        17.3
+       ],
+       [
+        4.8,
+        2.8
+       ],
+       [
+        49.6,
+        7.3
+       ],
+       [
+        45.4,
+        2.5
+       ],
+       [
+        36.1,
+        6.9
+       ],
+       [
+        10.3,
+        33.4
+       ],
+       [
+        33.1,
+        2.3
+       ],
+       [
+        40,
+        6.5
+       ],
+       [
+        15,
+        2.7
+       ],
+       [
+        19.3,
+        4.2
+       ],
+       [
+        5.1,
+        8
+       ],
+       [
+        4.8,
+        36.2
+       ],
+       [
+        2.6,
+        19
+       ],
+       [
+        46.3,
+        35.5
+       ],
+       [
+        53.6,
+        4.5
+       ],
+       [
+        46.3,
+        37.9
+       ],
+       [
+        13.8,
+        13.6
+       ],
+       [
+        57.4,
+        5.6
+       ],
+       [
+        26.3,
+        2.8
+       ],
+       [
+        2.9,
+        17.1
+       ],
+       [
+        20.5,
+        36.1
+       ],
+       [
+        6.6,
+        20.7
+       ],
+       [
+        9.4,
+        14.7
+       ],
+       [
+        11.3,
+        11.2
+       ],
+       [
+        13.7,
+        11.5
+       ],
+       [
+        15.5,
+        11.4
+       ],
+       [
+        23.8,
+        37.7
+       ],
+       [
+        39.5,
+        35.7
+       ],
+       [
+        42.4,
+        37.6
+       ],
+       [
+        49.6,
+        3.8
+       ],
+       [
+        50.3,
+        37.8
+       ],
+       [
+        55.4,
+        2.8
+       ],
+       [
+        57.6,
+        35.8
+       ],
+       [
+        61.7,
+        35.8
+       ],
+       [
+        62.2,
+        6.4
+       ]
+      ],
+      "flowers": [],
+      "fences": [
+       [
+        [
+         17.6,
+         9.2
+        ],
+        [
+         17.6,
+         16
+        ]
+       ]
+      ],
+      "props": [
+       {
+        "kind": "berry",
+        "pos": [
+         19,
+         9.7
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         20.6,
+         9.5
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         46.6,
+         17
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        63,
+        16.6,
+        1,
+        5.4
+       ],
+       "table": "route_15"
+      },
+      {
+       "rect": [
+        26,
+        16.6,
+        34,
+        5.4
+       ],
+       "table": "route_15"
+      },
+      {
+       "rect": [
+        40,
+        9.6,
+        24,
+        5.8
+       ],
+       "table": "route_15"
+      }
+     ],
+     "pins": [
+      {
+       "id": "west-clearing",
+       "category": "sublocal",
+       "name": "West clearing",
+       "pt": "Clareira oeste",
+       "pos": [
+        34.5,
+        14.4
+       ],
+       "world": [
+        474.5,
+        118.4
+       ],
+       "label": true,
+       "table": "route_15",
+       "detail": "Clareira do extremo oeste, acima do barranco (chegada nomeada): o TM18 Rain Dance fica aqui, e só se chega pelo prado da Rota 14, pela brecha nas árvores, conta o observador de pássaros."
+      },
+      {
+       "id": "r15_west_gate",
+       "category": "building",
+       "name": "Route 15 west gate",
+       "pt": "Portão oeste da Rota 15",
+       "pos": [
+        10,
+        24.5
+       ],
+       "world": [
+        450,
+        128.5
+       ],
+       "detail": "Guarita do portão oeste, entre Fuchsia City e a estrada da Rota 15."
+      },
+      {
+       "id": "route15_chester",
+       "category": "trainer",
+       "name": "Bird Keeper Chester",
+       "pos": [
+        59,
+        26.5
+       ],
+       "world": [
+        499,
+        130.5
+       ],
+       "detail": "Na estrada do trecho oeste — dá para passar sem batalhar. Equipe: Dodrio nv. 28, Doduo nv. 28, Doduo nv. 28."
+      },
+      {
+       "id": "route15_edwin",
+       "category": "trainer",
+       "name": "Bird Keeper Edwin",
+       "pos": [
+        46,
+        19.9
+       ],
+       "world": [
+        486,
+        123.9
+       ],
+       "detail": "Na beira da faixa de grama do trecho oeste — dá para passar sem batalhar. Equipe: Pidgeotto nv. 26, Farfetch'd nv. 26, Doduo nv. 26, Pidgey nv. 26."
+      },
+      {
+       "id": "route15_yazmin",
+       "category": "trainer",
+       "name": "Picnicker Yazmin",
+       "pos": [
+        29,
+        22
+       ],
+       "world": [
+        469,
+        126
+       ],
+       "detail": "Na estrada, perto do portão oeste — dá para passar sem batalhar. Equipe: Bellsprout nv. 29, Oddish nv. 29, Tangela nv. 29."
+      },
+      {
+       "id": "route15_ron",
+       "category": "trainer",
+       "name": "Black Belt Ron",
+       "pos": [
+        62.4,
+        9.6
+       ],
+       "world": [
+        502.4,
+        113.6
+       ],
+       "detail": "No terraço norte, em dupla com a Mya — dá para passar sem batalhar. Equipe: Hitmonchan nv. 29."
+      },
+      {
+       "id": "route15_celia",
+       "category": "trainer",
+       "name": "Picnicker Celia",
+       "pos": [
+        41,
+        11.6
+       ],
+       "world": [
+        481,
+        115.6
+       ],
+       "detail": "No terraço norte do trecho oeste, com uma Clefairy só — dá para passar sem batalhar. Equipe: Clefairy nv. 33."
+      },
+      {
+       "id": "r15_tm18",
+       "category": "item",
+       "name": "TM18 Rain Dance",
+       "pos": [
+        22,
+        14.8
+       ],
+       "world": [
+        462,
+        118.8
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r15_hyper_potion",
+       "category": "item",
+       "name": "Hyper Potion",
+       "pos": [
+        38.6,
+        16.8
+       ],
+       "world": [
+        478.6,
+        120.8
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r15_gate",
+       "category": "entrance",
+       "name": "Saída oeste (Fuchsia City)",
+       "pos": [
+        16,
+        24.4
+       ],
+       "world": [
+        456,
+        128.4
+       ],
+       "detail": "Chegada nomeada junto ao portão oeste: Fuchsia City fica a oeste, como diz a placa."
+      }
+     ]
+    },
+    {
+     "id": "leste",
+     "label": "Leste (estrada e terraço)",
+     "pt": "Trecho leste da Rota 15",
+     "origin": [
+      504,
+      104
+     ],
+     "width": 64,
+     "height": 40,
+     "art": {
+      "paths": [
+       [
+        36,
+        22.5,
+        28,
+        4
+       ],
+       [
+        13,
+        20.8,
+        26,
+        3
+       ],
+       [
+        0,
+        22.9,
+        16,
+        3
+       ],
+       [
+        40,
+        10.5,
+        24,
+        3
+       ],
+       [
+        17,
+        12.5,
+        26,
+        3
+       ],
+       [
+        0,
+        10.5,
+        20,
+        3
+       ]
+      ],
+      "water": [],
+      "grass": [
+       [
+        22,
+        16.4,
+        8,
+        3.2
+       ],
+       [
+        38,
+        16.4,
+        14,
+        3.2
+       ]
+      ],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "buildings": [],
+      "walls": [
+       [
+        0,
+        0,
+        64,
+        1
+       ],
+       [
+        0,
+        1,
+        64,
+        1
+       ],
+       [
+        0,
+        2,
+        64,
+        1
+       ],
+       [
+        0,
+        3,
+        64,
+        1
+       ],
+       [
+        0,
+        4,
+        64,
+        1
+       ],
+       [
+        0,
+        5,
+        64,
+        1
+       ],
+       [
+        0,
+        6,
+        64,
+        1
+       ],
+       [
+        0,
+        7,
+        64,
+        1
+       ],
+       [
+        0,
+        8,
+        64,
+        1
+       ],
+       [
+        0,
+        27,
+        64,
+        1
+       ],
+       [
+        0,
+        28,
+        64,
+        1
+       ],
+       [
+        0,
+        29,
+        64,
+        1
+       ],
+       [
+        0,
+        30,
+        64,
+        1
+       ],
+       [
+        0,
+        31,
+        64,
+        1
+       ],
+       [
+        0,
+        32,
+        64,
+        1
+       ],
+       [
+        0,
+        33,
+        64,
+        1
+       ],
+       [
+        0,
+        34,
+        64,
+        1
+       ],
+       [
+        0,
+        35,
+        64,
+        1
+       ],
+       [
+        0,
+        36,
+        64,
+        1
+       ],
+       [
+        0,
+        37,
+        64,
+        1
+       ],
+       [
+        0,
+        38,
+        64,
+        1
+       ],
+       [
+        0,
+        39,
+        64,
+        1
+       ]
+      ],
+      "trees": [
+       [
+        18.3,
+        4.1
+       ],
+       [
+        3.6,
+        5.4
+       ],
+       [
+        11,
+        3.3
+       ],
+       [
+        30.5,
+        3.8
+       ],
+       [
+        27.5,
+        3.9
+       ],
+       [
+        54.3,
+        5.9
+       ],
+       [
+        54.5,
+        36.9
+       ],
+       [
+        20.9,
+        4.9
+       ],
+       [
+        33.9,
+        5.4
+       ],
+       [
+        48.5,
+        6.1
+       ],
+       [
+        12.7,
+        37.7
+       ],
+       [
+        3.6,
+        35.9
+       ],
+       [
+        48.6,
+        3.1
+       ],
+       [
+        22.9,
+        34.1
+       ],
+       [
+        38.9,
+        6.9
+       ],
+       [
+        29,
+        37.6
+       ],
+       [
+        16,
+        5.6
+       ],
+       [
+        41,
+        3.5
+       ],
+       [
+        44.1,
+        4.1
+       ],
+       [
+        33.3,
+        37
+       ],
+       [
+        50,
+        36.9
+       ],
+       [
+        4.9,
+        3.3
+       ],
+       [
+        16.3,
+        36.6
+       ],
+       [
+        46.3,
+        3.2
+       ],
+       [
+        57.8,
+        3.9
+       ],
+       [
+        52.5,
+        3.6
+       ],
+       [
+        28.8,
+        6.2
+       ],
+       [
+        43.2,
+        5.9
+       ],
+       [
+        18.6,
+        32.9
+       ],
+       [
+        13.3,
+        5.4
+       ],
+       [
+        25.3,
+        5.5
+       ],
+       [
+        8.6,
+        6
+       ],
+       [
+        27.1,
+        36
+       ],
+       [
+        41.1,
+        6.3
+       ],
+       [
+        37,
+        4.7
+       ],
+       [
+        20.3,
+        36.7
+       ],
+       [
+        23.7,
+        3.3
+       ],
+       [
+        2.8,
+        2.7
+       ],
+       [
+        57.5,
+        37.4
+       ],
+       [
+        46.1,
+        37.4
+       ],
+       [
+        32.1,
+        34.3
+       ],
+       [
+        1.9,
+        4.2
+       ],
+       [
+        50.9,
+        5.5
+       ],
+       [
+        7.4,
+        37.8
+       ],
+       [
+        20.5,
+        2.7
+       ],
+       [
+        1.5,
+        6.7
+       ],
+       [
+        43,
+        37
+       ],
+       [
+        35.8,
+        36.7
+       ],
+       [
+        59.9,
+        38
+       ],
+       [
+        61.5,
+        3.2
+       ],
+       [
+        29.8,
+        34.9
+       ],
+       [
+        34.5,
+        3.6
+       ],
+       [
+        50.7,
+        2.8
+       ],
+       [
+        13.5,
+        2.9
+       ],
+       [
+        23.7,
+        37.6
+       ],
+       [
+        16.1,
+        2.6
+       ],
+       [
+        31.9,
+        2.2
+       ],
+       [
+        38.8,
+        37.3
+       ],
+       [
+        25.8,
+        34
+       ],
+       [
+        61.2,
+        6.6
+       ],
+       [
+        30,
+        2.1
+       ],
+       [
+        50.3,
+        7.1
+       ],
+       [
+        24.6,
+        35.9
+       ],
+       [
+        31.3,
+        37.4
+       ],
+       [
+        22.6,
+        6.4
+       ],
+       [
+        39.1,
+        4.9
+       ],
+       [
+        10.8,
+        6.1
+       ],
+       [
+        45.6,
+        6.7
+       ],
+       [
+        57.2,
+        2.3
+       ],
+       [
+        31,
+        5.9
+       ],
+       [
+        5.6,
+        37.4
+       ],
+       [
+        13.9,
+        36.1
+       ],
+       [
+        6.4,
+        2.3
+       ],
+       [
+        52.3,
+        37.9
+       ],
+       [
+        9.1,
+        36.9
+       ],
+       [
+        54.9,
+        3.6
+       ],
+       [
+        18.6,
+        37.7
+       ],
+       [
+        14.3,
+        6.8
+       ],
+       [
+        35.8,
+        6.1
+       ],
+       [
+        26.3,
+        37.9
+       ],
+       [
+        60.1,
+        36.2
+       ],
+       [
+        38.8,
+        3
+       ],
+       [
+        47.9,
+        37.3
+       ],
+       [
+        39.3,
+        35.6
+       ],
+       [
+        36.3,
+        2.6
+       ],
+       [
+        41,
+        37.9
+       ],
+       [
+        43,
+        2.3
+       ],
+       [
+        21.9,
+        35.5
+       ],
+       [
+        3.5,
+        37.7
+       ],
+       [
+        1.3,
+        36.5
+       ],
+       [
+        10.6,
+        35.5
+       ],
+       [
+        14.5,
+        37.8
+       ],
+       [
+        18.8,
+        2.4
+       ],
+       [
+        18.7,
+        5.8
+       ],
+       [
+        18.6,
+        35.4
+       ],
+       [
+        44.8,
+        2.5
+       ],
+       [
+        46.7,
+        5.2
+       ],
+       [
+        52.4,
+        6.4
+       ]
+      ],
+      "flowers": [],
+      "fences": [],
+      "props": [
+       {
+        "kind": "log",
+        "pos": [
+         34,
+         17.2
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         37.5,
+         9.9
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         53,
+         17
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         52,
+         15.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         7,
+         15
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        37,
+        16.6,
+        25,
+        5.4
+       ],
+       "table": "route_15_grove"
+      },
+      {
+       "rect": [
+        0,
+        16.6,
+        26,
+        5.4
+       ],
+       "table": "route_15"
+      },
+      {
+       "rect": [
+        28,
+        9.6,
+        34,
+        5.8
+       ],
+       "table": "route_15_grove"
+      },
+      {
+       "rect": [
+        0,
+        9.6,
+        16,
+        5.8
+       ],
+       "table": "route_15"
+      }
+     ],
+     "pins": [
+      {
+       "id": "grass-strip",
+       "category": "sublocal",
+       "name": "Grass strip",
+       "pt": "Faixa de grama",
+       "pos": [
+        12.5,
+        19.3
+       ],
+       "world": [
+        516.5,
+        123.3
+       ],
+       "label": true,
+       "table": "route_15",
+       "detail": "Faixa de grama ao longo da estrada (centro da zona de spawn): Mankey em manada e o Tauros de peso 5 de dia, Drowzee e Meowth à noite."
+      },
+      {
+       "id": "north-terrace",
+       "category": "sublocal",
+       "name": "North terrace",
+       "pt": "Terraço norte",
+       "pos": [
+        45,
+        12.5
+       ],
+       "world": [
+        549,
+        116.5
+       ],
+       "label": true,
+       "table": "route_15_grove",
+       "detail": "Terraço norte da estrada (centro da zona de spawn): encontros visíveis de Pidgey e Oddish em manada de dia, e o Ariados agressivo de peso 4,19 à noite."
+      },
+      {
+       "id": "npc-birdwatcher-r15",
+       "category": "npc",
+       "name": "Birdwatcher",
+       "pos": [
+        57,
+        18.4
+       ],
+       "world": [
+        561,
+        122.4
+       ],
+       "detail": "Observador de pássaros no extremo leste da estrada: algo está jogado no extremo oeste, acima do barranco — chega-se lá pelo prado da Rota 14, pela brecha nas árvores (o TM18 da clareira oeste)."
+      },
+      {
+       "id": "route15_ernest",
+       "category": "trainer",
+       "name": "Biker Ernest",
+       "pos": [
+        49.5,
+        21.6
+       ],
+       "world": [
+        553.5,
+        125.6
+       ],
+       "detail": "Na estrada do trecho leste — dá para passar sem batalhar. Equipe: Koffing nv. 25, Koffing nv. 25, Weezing nv. 25, Koffing nv. 25, Grimer nv. 25."
+      },
+      {
+       "id": "route15_alex",
+       "category": "trainer",
+       "name": "Biker Alex",
+       "pos": [
+        41,
+        21.6
+       ],
+       "world": [
+        545,
+        125.6
+       ],
+       "detail": "Na estrada do trecho leste, a oeste do Ernest — dá para passar sem batalhar. Equipe: Koffing nv. 28, Grimer nv. 28, Weezing nv. 28."
+      },
+      {
+       "id": "route15_grace",
+       "category": "trainer",
+       "name": "Beauty Grace",
+       "pos": [
+        30,
+        19.9
+       ],
+       "world": [
+        534,
+        123.9
+       ],
+       "detail": "Na beira da faixa de grama — dá para passar sem batalhar. Equipe: Pidgeotto nv. 29, Wigglytuff nv. 29."
+      },
+      {
+       "id": "route15_olivia",
+       "category": "trainer",
+       "name": "Beauty Olivia",
+       "pos": [
+        21,
+        19.9
+       ],
+       "world": [
+        525,
+        123.9
+       ],
+       "detail": "Na beira da faixa de grama, a oeste da Grace — dá para passar sem batalhar. Equipe: Bulbasaur nv. 29, Ivysaur nv. 29."
+      },
+      {
+       "id": "route15_kindra",
+       "category": "trainer",
+       "name": "Picnicker Kindra",
+       "pos": [
+        9,
+        22
+       ],
+       "world": [
+        513,
+        126
+       ],
+       "detail": "Na estrada, no meio da rota — dá para passar sem batalhar. Equipe: Gloom nv. 28, Oddish nv. 28, Oddish nv. 28."
+      },
+      {
+       "id": "route15_becky",
+       "category": "trainer",
+       "name": "Picnicker Becky",
+       "pos": [
+        25,
+        11.6
+       ],
+       "world": [
+        529,
+        115.6
+       ],
+       "detail": "No terraço norte — dá para passar sem batalhar. Equipe: Pikachu nv. 29, Raichu nv. 29."
+      },
+      {
+       "id": "route15_mya",
+       "category": "trainer",
+       "name": "Crush Girl Mya",
+       "pos": [
+        1.6,
+        9.6
+       ],
+       "world": [
+        505.6,
+        113.6
+       ],
+       "detail": "No terraço norte, em dupla com o Ron — dá para passar sem batalhar. Equipe: Hitmonlee nv. 29."
+      },
+      {
+       "id": "sign-Route15Sign",
+       "category": "sign",
+       "name": "Placa: ROUTE 15",
+       "pos": [
+        3,
+        18.4
+       ],
+       "world": [
+        507,
+        122.4
+       ],
+       "detail": "Texto da placa: “ROUTE 15 — West to FUCHSIA CITY”."
+      },
+      {
+       "id": "r15_great_ball",
+       "category": "item",
+       "name": "Great Ball",
+       "pos": [
+        62.6,
+        16.9
+       ],
+       "world": [
+        566.6,
+        120.9
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r15_pecha",
+       "category": "item",
+       "name": "Pecha Berry",
+       "pos": [
+        5.6,
+        16.8
+       ],
+       "world": [
+        509.6,
+        120.8
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r15_super_potion",
+       "category": "item",
+       "name": "Super Potion",
+       "pos": [
+        62.8,
+        9.8
+       ],
+       "world": [
+        566.8,
+        113.8
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r15_east",
+       "category": "entrance",
+       "name": "Saída leste (Rota 14)",
+       "pos": [
+        61,
+        24.5
+       ],
+       "world": [
+        565,
+        128.5
+       ],
+       "detail": "Chegada nomeada no leste da estrada: segue para o prado da Rota 14."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "route_15": {
+     "area": "Route 15",
+     "areaPt": "Rota 15 (faixa de grama)",
+     "floor": "oeste",
+     "entries": [
+      {
+       "species": "Rattata",
+       "min": 25,
+       "max": 27,
+       "weight": 14,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Raticate",
+       "min": 28,
+       "max": 30,
+       "weight": 9,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Furret",
+       "min": 26,
+       "max": 29,
+       "weight": 6,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Mankey",
+       "min": 27,
+       "max": 30,
+       "weight": 15,
+       "time": "day",
+       "behaviour": "aggressive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Primeape",
+       "min": 30,
+       "max": 32,
+       "weight": 5,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Doduo",
+       "min": 25,
+       "max": 28,
+       "weight": 14,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Nidorina",
+       "min": 28,
+       "max": 31,
+       "weight": 8,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Nidorino",
+       "min": 28,
+       "max": 31,
+       "weight": 8,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Beedrill",
+       "min": 28,
+       "max": 30,
+       "weight": 9,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Growlithe",
+       "min": 26,
+       "max": 28,
+       "weight": 7,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Tauros",
+       "min": 27,
+       "max": 30,
+       "weight": 5,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Drowzee",
+       "min": 26,
+       "max": 30,
+       "weight": 24,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Hypno",
+       "min": 28,
+       "max": 31,
+       "weight": 6,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Meowth",
+       "min": 25,
+       "max": 28,
+       "weight": 20,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Raticate",
+       "min": 28,
+       "max": 30,
+       "weight": 16,
+       "time": "night",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Noctowl",
+       "min": 27,
+       "max": 30,
+       "weight": 9,
+       "time": "night",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Granbull",
+       "min": 28,
+       "max": 30,
+       "weight": 4,
+       "time": "night",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Venonat",
+       "min": 26,
+       "max": 28,
+       "weight": 21,
+       "time": "night",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "route_15_grove": {
+     "area": "Route 15 road meadows",
+     "areaPt": "Prados da estrada (visíveis)",
+     "floor": "leste",
+     "note": "Encontros visíveis na faixa leste e no terraço norte.",
+     "entries": [
+      {
+       "species": "Pidgey",
+       "min": 25,
+       "max": 27,
+       "weight": 40,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Oddish",
+       "min": 22,
+       "max": 26,
+       "weight": 35,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Rattata",
+       "min": 25,
+       "max": 28,
+       "weight": 30,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Mankey",
+       "min": 27,
+       "max": 30,
+       "weight": 12,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Bellsprout",
+       "min": 22,
+       "max": 26,
+       "weight": 35,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Venonat",
+       "min": 24,
+       "max": 26,
+       "weight": 25,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Wigglytuff",
+       "min": 29,
+       "max": 31,
+       "weight": 2.79,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Vileplume",
+       "min": 30,
+       "max": 32,
+       "weight": 2.79,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Ariados",
+       "min": 27,
+       "max": 30,
+       "weight": 4.19,
+       "time": "night",
+       "behaviour": "aggressive"
+      }
+     ]
+    }
+   }
+  },
+  "route-16": {
+   "id": "route-16",
+   "name": "Route 16",
+   "pt": "Rota 16",
+   "theme": "route",
+   "unit": "trecho",
+   "intro": "A Rota 16 inteira, desenhada da geometria do jogo: de Celadon City, a leste, aos portões da Estrada da Bicicleta, com o Snorlax dormindo atravessado na estrada em frente ao portão, a casa do trecho oeste e os gramados e o lote ao sul, no caminho da Rota 17. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.",
+   "note": "O Snorlax bloqueia a estrada do portão da Estrada da Bicicleta (paredes de flag nos dados): só uma Poké Flute acorda ele, e o Leftovers escondido está debaixo dele. Entradas marcadas “nadando” são da costa oeste, sem acesso pela margem, conta o pescador. Lea & Jed batalham em dupla; quase todos os treinadores estão marcados como evitáveis nos dados (só o Camron, não).",
+   "defaultFloor": "leste",
+   "defaultPin": "static-r16_snorlax",
+   "floors": [
+    {
+     "id": "oeste",
+     "label": "Oeste (casa e gramados)",
+     "pt": "Trecho oeste da Rota 16",
+     "origin": [
+      168,
+      -286
+     ],
+     "width": 44,
+     "height": 40,
+     "art": {
+      "paths": [
+       [
+        28,
+        14.5,
+        16,
+        3
+       ],
+       [
+        7.5,
+        12.5,
+        23,
+        3
+       ],
+       [
+        20.5,
+        9.1,
+        3,
+        3.4
+       ],
+       [
+        24,
+        24,
+        20,
+        4
+       ],
+       [
+        6,
+        27,
+        20,
+        4
+       ],
+       [
+        6,
+        31,
+        4,
+        9
+       ]
+      ],
+      "water": [
+       [
+        0,
+        0,
+        4,
+        40
+       ]
+      ],
+      "grass": [
+       [
+        8.5,
+        16.4,
+        6.5,
+        4.2
+       ]
+      ],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "buildings": [
+       [
+        18,
+        4,
+        8,
+        6
+       ]
+      ],
+      "walls": [
+       [
+        4,
+        9.4,
+        0.8,
+        30.6
+       ],
+       [
+        0,
+        0,
+        44,
+        1
+       ],
+       [
+        0,
+        1,
+        44,
+        1
+       ],
+       [
+        0,
+        2,
+        44,
+        1
+       ],
+       [
+        0,
+        3,
+        44,
+        1
+       ],
+       [
+        0,
+        4,
+        44,
+        1
+       ],
+       [
+        0,
+        5,
+        44,
+        1
+       ],
+       [
+        0,
+        6,
+        44,
+        1
+       ],
+       [
+        0,
+        7,
+        44,
+        1
+       ],
+       [
+        0,
+        8,
+        44,
+        1
+       ],
+       [
+        0,
+        9,
+        5,
+        1
+       ],
+       [
+        0,
+        10,
+        5,
+        1
+       ],
+       [
+        0,
+        11,
+        5,
+        1
+       ],
+       [
+        0,
+        12,
+        5,
+        1
+       ],
+       [
+        0,
+        13,
+        5,
+        1
+       ],
+       [
+        0,
+        14,
+        5,
+        1
+       ],
+       [
+        0,
+        15,
+        5,
+        1
+       ],
+       [
+        0,
+        16,
+        5,
+        1
+       ],
+       [
+        0,
+        17,
+        5,
+        1
+       ],
+       [
+        0,
+        18,
+        5,
+        1
+       ],
+       [
+        0,
+        19,
+        5,
+        1
+       ],
+       [
+        0,
+        20,
+        5,
+        1
+       ],
+       [
+        0,
+        21,
+        44,
+        1
+       ],
+       [
+        0,
+        22,
+        5,
+        1
+       ],
+       [
+        0,
+        23,
+        5,
+        1
+       ],
+       [
+        0,
+        24,
+        5,
+        1
+       ],
+       [
+        0,
+        25,
+        5,
+        1
+       ],
+       [
+        0,
+        26,
+        5,
+        1
+       ],
+       [
+        0,
+        27,
+        5,
+        1
+       ],
+       [
+        0,
+        28,
+        5,
+        1
+       ],
+       [
+        0,
+        29,
+        5,
+        1
+       ],
+       [
+        0,
+        30,
+        5,
+        1
+       ],
+       [
+        30,
+        30,
+        14,
+        1
+       ],
+       [
+        0,
+        31,
+        5,
+        1
+       ],
+       [
+        30,
+        31,
+        14,
+        1
+       ],
+       [
+        0,
+        32,
+        5,
+        1
+       ],
+       [
+        30,
+        32,
+        14,
+        1
+       ],
+       [
+        0,
+        33,
+        5,
+        1
+       ],
+       [
+        30,
+        33,
+        14,
+        1
+       ],
+       [
+        0,
+        34,
+        5,
+        1
+       ],
+       [
+        30,
+        34,
+        14,
+        1
+       ],
+       [
+        0,
+        35,
+        5,
+        1
+       ],
+       [
+        30,
+        35,
+        14,
+        1
+       ],
+       [
+        0,
+        36,
+        5,
+        1
+       ],
+       [
+        30,
+        36,
+        14,
+        1
+       ],
+       [
+        0,
+        37,
+        5,
+        1
+       ],
+       [
+        30,
+        37,
+        14,
+        1
+       ],
+       [
+        0,
+        38,
+        5,
+        1
+       ],
+       [
+        30,
+        38,
+        14,
+        1
+       ],
+       [
+        0,
+        39,
+        5,
+        1
+       ],
+       [
+        30,
+        39,
+        14,
+        1
+       ]
+      ],
+      "trees": [
+       [
+        8.2,
+        3.6
+       ],
+       [
+        31.7,
+        2.1
+       ],
+       [
+        33.6,
+        6
+       ],
+       [
+        17.4,
+        5.1
+       ],
+       [
+        26.9,
+        3
+       ],
+       [
+        39.2,
+        3.4
+       ],
+       [
+        37.5,
+        3.2
+       ],
+       [
+        10.7,
+        6.9
+       ],
+       [
+        23.9,
+        3.4
+       ],
+       [
+        13.3,
+        3.4
+       ],
+       [
+        43.2,
+        3.5
+       ],
+       [
+        28.6,
+        4.8
+       ],
+       [
+        34.2,
+        3.1
+       ],
+       [
+        38.6,
+        5.6
+       ],
+       [
+        21.5,
+        3.7
+       ],
+       [
+        30.7,
+        4.6
+       ],
+       [
+        4.8,
+        3.9
+       ],
+       [
+        7.1,
+        5.8
+       ],
+       [
+        36.4,
+        5.8
+       ],
+       [
+        25,
+        5.4
+       ],
+       [
+        17.4,
+        3.1
+       ],
+       [
+        11.1,
+        2.7
+       ],
+       [
+        38.8,
+        37.7
+       ],
+       [
+        17.2,
+        7
+       ],
+       [
+        10.4,
+        4.6
+       ],
+       [
+        31.4,
+        6.4
+       ],
+       [
+        43.2,
+        6.3
+       ],
+       [
+        6.3,
+        2.7
+       ],
+       [
+        15.2,
+        4.2
+       ],
+       [
+        32.3,
+        37.7
+       ],
+       [
+        12.6,
+        6.5
+       ],
+       [
+        19.3,
+        2.6
+       ],
+       [
+        29.7,
+        2.7
+       ],
+       [
+        29.6,
+        6.6
+       ],
+       [
+        32.4,
+        4.6
+       ],
+       [
+        40.8,
+        2.6
+       ],
+       [
+        41.5,
+        4.4
+       ]
+      ],
+      "flowers": [],
+      "fences": [
+       [
+        [
+         4.6,
+         21.5
+        ],
+        [
+         44.4,
+         21.5
+        ]
+       ]
+      ],
+      "props": [
+       {
+        "kind": "log",
+        "pos": [
+         37,
+         10.1
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         15,
+         20
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         32,
+         20.2
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         17.4,
+         17.8
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         29,
+         30.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         8,
+         20.4
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        8,
+        18,
+        35,
+        3
+       ],
+       "table": "route_16_grove"
+      },
+      {
+       "rect": [
+        31.5,
+        9.8,
+        12,
+        4.2
+       ],
+       "table": "route_16_grove"
+      },
+      {
+       "rect": [
+        11.5,
+        31,
+        17.5,
+        8.2
+       ],
+       "table": "route_16_grove"
+      },
+      {
+       "rect": [
+        0.6,
+        1,
+        2.8,
+        37
+       ],
+       "table": "route_16_water",
+       "mode": "swim"
+      }
+     ],
+     "pins": [
+      {
+       "id": "top-lawn",
+       "category": "sublocal",
+       "name": "Top lawn",
+       "pt": "Gramado de cima",
+       "pos": [
+        25.5,
+        19.5
+       ],
+       "world": [
+        193.5,
+        -266.5
+       ],
+       "label": true,
+       "table": "route_16_grove",
+       "detail": "Gramado ao sul da casa (centro da zona de spawn): encontros visíveis de Doduo e Pidgey em manada de dia, e o Munchlax de peso 4,22 a qualquer hora."
+      },
+      {
+       "id": "south-lot",
+       "category": "sublocal",
+       "name": "South lot",
+       "pt": "Lote sul",
+       "pos": [
+        20.3,
+        35.1
+       ],
+       "world": [
+        188.25,
+        -250.9
+       ],
+       "label": true,
+       "table": "route_16_grove",
+       "detail": "Lote ao sul da estrada (centro da zona de spawn), no caminho da Rota 17: encontros visíveis de Rattata e Doduo de dia, Bellsprout e Venonat à noite."
+      },
+      {
+       "id": "west-shore",
+       "category": "sublocal",
+       "name": "West shore",
+       "pt": "Costa oeste (nadando)",
+       "pos": [
+        2,
+        19.5
+       ],
+       "world": [
+        170,
+        -266.5
+       ],
+       "label": true,
+       "table": "route_16_water",
+       "detail": "Costa no extremo oeste (centro da zona de natação): Magikarp, Krabby e Goldeen nadando — sem acesso pela margem, as pedras vão até o fim, conta o pescador."
+      },
+      {
+       "id": "r16_fly_house",
+       "category": "building",
+       "name": "Route 16 house",
+       "pt": "Casa da Rota 16",
+       "pos": [
+        22,
+        7
+       ],
+       "world": [
+        190,
+        -279
+       ],
+       "detail": "Casa no trecho oeste, ao norte do gramado de cima."
+      },
+      {
+       "id": "npc-angler-r16",
+       "category": "npc",
+       "name": "Angler",
+       "pos": [
+        6.6,
+        18.4
+       ],
+       "world": [
+        174.6,
+        -267.6
+       ],
+       "detail": "Pescador na margem oeste: a gangue da Estrada da Bicicleta espanta os peixes, por isso ele fica aqui em cima — e não dá para descer até a água desta margem, as pedras vão até o fim."
+      },
+      {
+       "id": "route16_lao",
+       "category": "trainer",
+       "name": "Biker Lao",
+       "pos": [
+        37,
+        23.1
+       ],
+       "world": [
+        205,
+        -262.9
+       ],
+       "detail": "Na estrada do trecho oeste — dá para passar sem batalhar. Equipe: Grimer nv. 29, Koffing nv. 29."
+      },
+      {
+       "id": "route16_koji",
+       "category": "trainer",
+       "name": "Cue Ball Koji",
+       "pos": [
+        29.5,
+        28.6
+       ],
+       "world": [
+        197.5,
+        -257.4
+       ],
+       "detail": "Na estrada, a oeste do Lao — dá para passar sem batalhar. Equipe: Machop nv. 28, Mankey nv. 28, Machop nv. 28."
+      },
+      {
+       "id": "route16_luke",
+       "category": "trainer",
+       "name": "Cue Ball Luke",
+       "pos": [
+        21,
+        26.1
+       ],
+       "world": [
+        189,
+        -259.9
+       ],
+       "detail": "Na estrada, a oeste do Koji — dá para passar sem batalhar. Equipe: Mankey nv. 29, Machop nv. 29."
+      },
+      {
+       "id": "route16_hideo",
+       "category": "trainer",
+       "name": "Biker Hideo",
+       "pos": [
+        13,
+        31.6
+       ],
+       "world": [
+        181,
+        -254.4
+       ],
+       "detail": "Na descida para o lote sul, com um Weezing só — dá para passar sem batalhar. Equipe: Weezing nv. 33."
+      },
+      {
+       "id": "route16_ruben",
+       "category": "trainer",
+       "name": "Biker Ruben",
+       "pos": [
+        10.6,
+        32.6
+       ],
+       "world": [
+        178.6,
+        -253.4
+       ],
+       "detail": "No lote sul — dá para passar sem batalhar. Equipe: Weezing nv. 28, Koffing nv. 28, Weezing nv. 28."
+      },
+      {
+       "id": "route16_camron",
+       "category": "trainer",
+       "name": "Cue Ball Camron",
+       "pos": [
+        5.4,
+        37
+       ],
+       "world": [
+        173.4,
+        -249
+       ],
+       "detail": "No lote sul, ao sul do Ruben. Equipe: Mankey nv. 29, Machop nv. 29."
+      },
+      {
+       "id": "sign-Route16Sign",
+       "category": "sign",
+       "name": "Placa: ROUTE 16",
+       "pos": [
+        15,
+        36.4
+       ],
+       "world": [
+        183,
+        -249.6
+       ],
+       "detail": "Texto da placa: “ROUTE 16 — CELADON CITY - FUCHSIA CITY”."
+      },
+      {
+       "id": "r16_ether",
+       "category": "item",
+       "name": "Ether",
+       "pos": [
+        7.4,
+        14
+       ],
+       "world": [
+        175.4,
+        -272
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r16_great_ball",
+       "category": "item",
+       "name": "Great Ball",
+       "pos": [
+        28.6,
+        38.8
+       ],
+       "world": [
+        196.6,
+        -247.2
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r16_leg",
+       "category": "entrance",
+       "name": "Saída sul (Rota 17)",
+       "pos": [
+        18,
+        36
+       ],
+       "world": [
+        186,
+        -250
+       ],
+       "detail": "Chegada nomeada na perna sul do lote: segue para a Estrada da Bicicleta e a Rota 17."
+      }
+     ]
+    },
+    {
+     "id": "leste",
+     "label": "Leste (portões e Snorlax)",
+     "pt": "Trecho leste da Rota 16",
+     "origin": [
+      212,
+      -286
+     ],
+     "width": 52,
+     "height": 40,
+     "art": {
+      "paths": [
+       [
+        36,
+        24.5,
+        16,
+        3
+       ],
+       [
+        21.5,
+        22.8,
+        17,
+        3
+       ],
+       [
+        7,
+        24.5,
+        17,
+        3
+       ],
+       [
+        10.5,
+        14.5,
+        3,
+        10
+       ],
+       [
+        7,
+        14.5,
+        15,
+        3
+       ],
+       [
+        19,
+        17.5,
+        20.5,
+        3
+       ],
+       [
+        0,
+        14.5,
+        1,
+        3
+       ],
+       [
+        0,
+        24,
+        1,
+        4
+       ]
+      ],
+      "water": [],
+      "grass": [
+       [
+        27.5,
+        21.9,
+        6.5,
+        7.2
+       ],
+       [
+        22,
+        9.8,
+        7.5,
+        5.2
+       ],
+       [
+        31.5,
+        9.8,
+        8.1,
+        5.2
+       ]
+      ],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "buildings": [
+       [
+        0,
+        13,
+        8,
+        6
+       ],
+       [
+        0,
+        23,
+        8,
+        6
+       ]
+      ],
+      "walls": [
+       [
+        0,
+        0,
+        52,
+        1
+       ],
+       [
+        0,
+        1,
+        52,
+        1
+       ],
+       [
+        0,
+        2,
+        52,
+        1
+       ],
+       [
+        0,
+        3,
+        52,
+        1
+       ],
+       [
+        0,
+        4,
+        52,
+        1
+       ],
+       [
+        0,
+        5,
+        52,
+        1
+       ],
+       [
+        0,
+        6,
+        52,
+        1
+       ],
+       [
+        0,
+        7,
+        52,
+        1
+       ],
+       [
+        0,
+        8,
+        52,
+        1
+       ],
+       [
+        1,
+        9,
+        6,
+        1
+       ],
+       [
+        40,
+        9,
+        12,
+        1
+       ],
+       [
+        1,
+        10,
+        6,
+        1
+       ],
+       [
+        40,
+        10,
+        12,
+        1
+       ],
+       [
+        1,
+        11,
+        6,
+        1
+       ],
+       [
+        40,
+        11,
+        12,
+        1
+       ],
+       [
+        1,
+        12,
+        6,
+        1
+       ],
+       [
+        40,
+        12,
+        12,
+        1
+       ],
+       [
+        1,
+        13,
+        6,
+        1
+       ],
+       [
+        40,
+        13,
+        12,
+        1
+       ],
+       [
+        1,
+        14,
+        6,
+        1
+       ],
+       [
+        40,
+        14,
+        12,
+        1
+       ],
+       [
+        1,
+        15,
+        6,
+        1
+       ],
+       [
+        40,
+        15,
+        12,
+        1
+       ],
+       [
+        1,
+        16,
+        6,
+        1
+       ],
+       [
+        40,
+        16,
+        12,
+        1
+       ],
+       [
+        1,
+        17,
+        6,
+        1
+       ],
+       [
+        40,
+        17,
+        12,
+        1
+       ],
+       [
+        1,
+        18,
+        6,
+        1
+       ],
+       [
+        40,
+        18,
+        12,
+        1
+       ],
+       [
+        1,
+        19,
+        6,
+        1
+       ],
+       [
+        40,
+        19,
+        12,
+        1
+       ],
+       [
+        1,
+        20,
+        6,
+        1
+       ],
+       [
+        40,
+        20,
+        12,
+        1
+       ],
+       [
+        0,
+        21,
+        7,
+        1
+       ],
+       [
+        14,
+        21,
+        38,
+        1
+       ],
+       [
+        1,
+        22,
+        6,
+        1
+       ],
+       [
+        51,
+        22,
+        1,
+        1
+       ],
+       [
+        1,
+        23,
+        6,
+        1
+       ],
+       [
+        51,
+        23,
+        1,
+        1
+       ],
+       [
+        1,
+        24,
+        6,
+        1
+       ],
+       [
+        1,
+        25,
+        6,
+        1
+       ],
+       [
+        1,
+        26,
+        6,
+        1
+       ],
+       [
+        1,
+        27,
+        6,
+        1
+       ],
+       [
+        1,
+        28,
+        6,
+        1
+       ],
+       [
+        51,
+        28,
+        1,
+        1
+       ],
+       [
+        1,
+        29,
+        51,
+        1
+       ],
+       [
+        0,
+        30,
+        52,
+        1
+       ],
+       [
+        0,
+        31,
+        52,
+        1
+       ],
+       [
+        0,
+        32,
+        52,
+        1
+       ],
+       [
+        0,
+        33,
+        52,
+        1
+       ],
+       [
+        0,
+        34,
+        52,
+        1
+       ],
+       [
+        0,
+        35,
+        52,
+        1
+       ],
+       [
+        0,
+        36,
+        52,
+        1
+       ],
+       [
+        0,
+        37,
+        52,
+        1
+       ],
+       [
+        0,
+        38,
+        52,
+        1
+       ],
+       [
+        0,
+        39,
+        52,
+        1
+       ]
+      ],
+      "trees": [
+       [
+        45.9,
+        19
+       ],
+       [
+        44.5,
+        4.6
+       ],
+       [
+        15.5,
+        4.6
+       ],
+       [
+        7.3,
+        6
+       ],
+       [
+        43.6,
+        10.4
+       ],
+       [
+        42.7,
+        16.4
+       ],
+       [
+        17.8,
+        3.9
+       ],
+       [
+        34.1,
+        5
+       ],
+       [
+        48.6,
+        9.4
+       ],
+       [
+        14.9,
+        6.3
+       ],
+       [
+        28.1,
+        2.7
+       ],
+       [
+        25,
+        3.5
+       ],
+       [
+        29,
+        5
+       ],
+       [
+        35.4,
+        37.1
+       ],
+       [
+        3.2,
+        11.3
+       ],
+       [
+        3.3,
+        37.4
+       ],
+       [
+        39.1,
+        4.4
+       ],
+       [
+        48.1,
+        4.6
+       ],
+       [
+        16.9,
+        6.4
+       ],
+       [
+        7.6,
+        2.8
+       ],
+       [
+        12.3,
+        2.8
+       ],
+       [
+        47.5,
+        6.6
+       ],
+       [
+        35.1,
+        6.8
+       ],
+       [
+        29,
+        37.7
+       ],
+       [
+        44,
+        8.1
+       ],
+       [
+        20,
+        5
+       ],
+       [
+        48.6,
+        2.6
+       ],
+       [
+        35.9,
+        4.4
+       ],
+       [
+        41.5,
+        4.2
+       ],
+       [
+        25.8,
+        5.4
+       ],
+       [
+        21.7,
+        6
+       ],
+       [
+        3.3,
+        4.9
+       ],
+       [
+        42.9,
+        13.7
+       ],
+       [
+        3.6,
+        19.9
+       ],
+       [
+        41.5,
+        8.4
+       ],
+       [
+        48,
+        17.2
+       ],
+       [
+        47.6,
+        12
+       ],
+       [
+        42.6,
+        6.1
+       ],
+       [
+        9.6,
+        4.3
+       ],
+       [
+        11.6,
+        5.8
+       ],
+       [
+        47.7,
+        14.8
+       ],
+       [
+        1.1,
+        5.6
+       ],
+       [
+        45.4,
+        12.5
+       ],
+       [
+        14.4,
+        2.2
+       ],
+       [
+        2.6,
+        6.6
+       ],
+       [
+        21.9,
+        2.6
+       ],
+       [
+        32.8,
+        37.3
+       ],
+       [
+        49.4,
+        15.6
+       ],
+       [
+        48.3,
+        19.6
+       ],
+       [
+        30.8,
+        3.5
+       ],
+       [
+        45.9,
+        7.6
+       ],
+       [
+        40.5,
+        38
+       ],
+       [
+        45.9,
+        2.8
+       ],
+       [
+        18.1,
+        36.9
+       ],
+       [
+        39.2,
+        6.6
+       ],
+       [
+        5.6,
+        6.9
+       ],
+       [
+        31.2,
+        6.3
+       ],
+       [
+        3.9,
+        33.4
+       ],
+       [
+        30.4,
+        36.5
+       ],
+       [
+        49.6,
+        13.5
+       ],
+       [
+        6.8,
+        37.9
+       ],
+       [
+        19.3,
+        3.4
+       ],
+       [
+        6.6,
+        12.2
+       ],
+       [
+        45.7,
+        5.8
+       ],
+       [
+        3.4,
+        8.1
+       ],
+       [
+        49.5,
+        7.4
+       ],
+       [
+        11.6,
+        38.1
+       ],
+       [
+        23.5,
+        37
+       ],
+       [
+        29.5,
+        6.7
+       ],
+       [
+        43.5,
+        19.6
+       ],
+       [
+        26.3,
+        37.9
+       ],
+       [
+        1.4,
+        12.4
+       ],
+       [
+        3.5,
+        3.3
+       ],
+       [
+        4.2,
+        9.7
+       ],
+       [
+        4.3,
+        29.8
+       ],
+       [
+        6.4,
+        4.5
+       ],
+       [
+        9.5,
+        2.3
+       ],
+       [
+        9.5,
+        6.7
+       ],
+       [
+        13.6,
+        4.5
+       ],
+       [
+        13.7,
+        37.7
+       ],
+       [
+        16.4,
+        2.8
+       ],
+       [
+        18.6,
+        6.4
+       ],
+       [
+        23.3,
+        3.6
+       ],
+       [
+        23.5,
+        5.3
+       ],
+       [
+        27.5,
+        6.4
+       ],
+       [
+        34.3,
+        2.2
+       ],
+       [
+        37.6,
+        5.3
+       ],
+       [
+        38.3,
+        37.5
+       ],
+       [
+        39.5,
+        2.3
+       ],
+       [
+        41.7,
+        2.4
+       ],
+       [
+        44.4,
+        17.2
+       ],
+       [
+        49.7,
+        5.6
+       ],
+       [
+        49.5,
+        18.4
+       ]
+      ],
+      "flowers": [],
+      "fences": [
+       [
+        [
+         -39.4,
+         21.5
+        ],
+        [
+         0.4,
+         21.5
+        ]
+       ],
+       [
+        [
+         14.6,
+         21.5
+        ],
+        [
+         40,
+         21.5
+        ]
+       ]
+      ],
+      "props": [
+       {
+        "kind": "log",
+        "pos": [
+         9.4,
+         10.1
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         44,
+         28.6
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         39,
+         10.2
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        21,
+        9.8,
+        18,
+        7.2
+       ],
+       "table": "route_16"
+      },
+      {
+       "rect": [
+        35,
+        22,
+        15,
+        7
+       ],
+       "table": "route_16"
+      }
+     ],
+     "pins": [
+      {
+       "id": "spur",
+       "category": "sublocal",
+       "name": "Spur",
+       "pt": "Espora norte",
+       "pos": [
+        30,
+        13.4
+       ],
+       "world": [
+        242,
+        -272.6
+       ],
+       "label": true,
+       "table": "route_16",
+       "detail": "Espora de grama ao norte da estrada (centro da zona de spawn): Doduo e Spearow em manada de dia, Grimer e Koffing à noite."
+      },
+      {
+       "id": "r16_gate_north",
+       "category": "building",
+       "name": "Route 16 north gate",
+       "pt": "Portão norte da Rota 16",
+       "pos": [
+        4,
+        16
+       ],
+       "world": [
+        216,
+        -270
+       ],
+       "detail": "Guarita do portão norte, entre Celadon City e a estrada da Rota 16."
+      },
+      {
+       "id": "r16_gate_south",
+       "category": "building",
+       "name": "Cycling Road gate",
+       "pt": "Portão da Estrada da Bicicleta",
+       "pos": [
+        4,
+        26
+       ],
+       "world": [
+        216,
+        -260
+       ],
+       "detail": "Guarita do portão sul, a entrada da Estrada da Bicicleta — com o Snorlax dormindo atravessado na estrada em frente."
+      },
+      {
+       "id": "static-r16_snorlax",
+       "category": "npc",
+       "name": "Snorlax (estático)",
+       "pt": "Snorlax da estrada",
+       "pos": [
+        18,
+        26
+       ],
+       "world": [
+        230,
+        -260
+       ],
+       "detail": "Encontro estático de nv. 30 dormindo atravessado na estrada, em frente ao portão da Estrada da Bicicleta: ninguém consegue mover ele — talvez uma Poké Flute acorde o Snorlax, conta o garoto de Celadon. O Leftovers escondido está debaixo dele."
+      },
+      {
+       "id": "npc-celadon-kid-r16",
+       "category": "npc",
+       "name": "Celadon Kid",
+       "pos": [
+        42,
+        22.4
+       ],
+       "world": [
+        254,
+        -263.6
+       ],
+       "detail": "Garoto de Celadon na estrada do trecho leste: um Pokémon enorme dorme atravessado na estrada do portão da Estrada da Bicicleta e ninguém consegue mover ele — talvez uma flauta acorde o Snorlax."
+      },
+      {
+       "id": "route16_lea",
+       "category": "trainer",
+       "name": "Young Couple Lea",
+       "pos": [
+        16.6,
+        13.6
+       ],
+       "world": [
+        228.6,
+        -272.4
+       ],
+       "detail": "Na espora norte, em dupla com o Jed — dá para passar sem batalhar. Equipe: Rapidash nv. 29."
+      },
+      {
+       "id": "route16_jed",
+       "category": "trainer",
+       "name": "Young Couple Jed",
+       "pos": [
+        18.4,
+        13.6
+       ],
+       "world": [
+        230.4,
+        -272.4
+       ],
+       "detail": "Na espora norte, em dupla com a Lea — dá para passar sem batalhar. Equipe: Ninetales nv. 29."
+      },
+      {
+       "id": "sign-CyclingRoadSign",
+       "category": "sign",
+       "name": "Placa: Enjoy the slope!",
+       "pos": [
+        24.5,
+        22.1
+       ],
+       "world": [
+        236.5,
+        -263.9
+       ],
+       "detail": "Texto da placa: “Enjoy the slope! — CYCLING ROAD”."
+      },
+      {
+       "id": "r16_leftovers",
+       "category": "item",
+       "name": "Leftovers",
+       "pos": [
+        18,
+        26
+       ],
+       "world": [
+        230,
+        -260
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r16_super_potion",
+       "category": "item",
+       "name": "Super Potion",
+       "pos": [
+        38.6,
+        19.6
+       ],
+       "world": [
+        250.6,
+        -266.4
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r16_east",
+       "category": "entrance",
+       "name": "Saída leste (Celadon City)",
+       "pos": [
+        48,
+        26
+       ],
+       "world": [
+        260,
+        -260
+       ],
+       "detail": "Chegada nomeada no leste da estrada: Celadon City fica a leste, como diz a placa."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "route_16": {
+     "area": "Route 16",
+     "areaPt": "Rota 16 (espora e estrada)",
+     "floor": "leste",
+     "entries": [
+      {
+       "species": "Rattata",
+       "min": 18,
+       "max": 22,
+       "weight": 18,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Raticate",
+       "min": 23,
+       "max": 25,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Spearow",
+       "min": 18,
+       "max": 22,
+       "weight": 18,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Fearow",
+       "min": 23,
+       "max": 25,
+       "weight": 7,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Doduo",
+       "min": 18,
+       "max": 22,
+       "weight": 20,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Mankey",
+       "min": 20,
+       "max": 23,
+       "weight": 12,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Growlithe",
+       "min": 20,
+       "max": 22,
+       "weight": 9,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Voltorb",
+       "min": 20,
+       "max": 22,
+       "weight": 6,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Grimer",
+       "min": 20,
+       "max": 23,
+       "weight": 20,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Koffing",
+       "min": 20,
+       "max": 23,
+       "weight": 20,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Meowth",
+       "min": 19,
+       "max": 23,
+       "weight": 22,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Raticate",
+       "min": 23,
+       "max": 25,
+       "weight": 14,
+       "time": "night",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Murkrow",
+       "min": 21,
+       "max": 24,
+       "weight": 9,
+       "time": "night",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Houndour",
+       "min": 20,
+       "max": 23,
+       "weight": 7,
+       "time": "night",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Venonat",
+       "min": 20,
+       "max": 22,
+       "weight": 8,
+       "time": "night",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "route_16_grove": {
+     "area": "Route 16 lawns",
+     "areaPt": "Gramados (visíveis)",
+     "floor": "oeste",
+     "note": "Encontros visíveis no gramado de cima e no lote sul.",
+     "entries": [
+      {
+       "species": "Rattata",
+       "min": 18,
+       "max": 22,
+       "weight": 40,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Doduo",
+       "min": 18,
+       "max": 22,
+       "weight": 35,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Pidgey",
+       "min": 18,
+       "max": 22,
+       "weight": 30,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Oddish",
+       "min": 18,
+       "max": 22,
+       "weight": 30,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Bellsprout",
+       "min": 20,
+       "max": 24,
+       "weight": 35,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Venonat",
+       "min": 20,
+       "max": 24,
+       "weight": 25,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Munchlax",
+       "min": 18,
+       "max": 22,
+       "weight": 4.22,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "route_16_water": {
+     "area": "Route 16 shore",
+     "areaPt": "Costa oeste (nadando)",
+     "floor": "oeste",
+     "entries": [
+      {
+       "species": "Magikarp",
+       "min": 5,
+       "max": 15,
+       "weight": 40,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Krabby",
+       "min": 10,
+       "max": 20,
+       "weight": 25,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Goldeen",
+       "min": 15,
+       "max": 22,
+       "weight": 20,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Poliwag",
+       "min": 15,
+       "max": 22,
+       "weight": 15,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Horsea",
+       "min": 15,
+       "max": 20,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Staryu",
+       "min": 18,
+       "max": 22,
+       "weight": 5,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Slowpoke",
+       "min": 20,
+       "max": 24,
+       "weight": 4.12,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Poliwhirl",
+       "min": 22,
+       "max": 25,
+       "weight": 4.12,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Starmie",
+       "min": 24,
+       "max": 26,
+       "weight": 4.12,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Tentacool",
+       "min": 18,
+       "max": 24,
+       "weight": 4,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Seaking",
+       "min": 22,
+       "max": 26,
+       "weight": 4.12,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"

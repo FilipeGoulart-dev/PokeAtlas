@@ -1,16 +1,21 @@
 // Gera src/data/route-inner-maps.json (mapas internos do lote 5: Rotas
-// 1, 2, 3 e 4; lote 6: Rotas 5, 6, 7 e 8; lote 7: Rotas 9, 10, 11 e 12
-// — um mapa inteiro por trecho) a partir dos arquivos do Pokémon
-// Ultimate Evolved 1.0.11, somente leitura. As Rotas 1 a 8 regeneradas
-// da 1.0.11 conferem idênticas às da 1.0.9.
+// 1, 2, 3 e 4; lote 6: Rotas 5, 6, 7 e 8; lote 7: Rotas 9, 10, 11 e 12;
+// lote 8: Rotas 13, 14, 15 e 16 — um mapa inteiro por trecho) a partir
+// dos arquivos do Pokémon Ultimate Evolved 1.0.11, somente leitura.
+// As zonas das Rotas 1 a 12 já publicadas são preservadas como estão
+// (geometria e pinos regenerados conferem idênticos; as tabelas
+// publicadas são as efetivas curadas dos lotes anteriores, que os
+// arquivos brutos de data/encounters não reproduzem sozinhos).
 //
 // Uso: PUE_DATA_DIR=/caminho/para/JogoExtraido/data node scripts/build-route-inner-maps.mjs
 //
 // Fontes (nada de posição inventada):
-// - data/maps/route_1.json … route_12.json  retângulos 128×85,5 (Rota 1),
+// - data/maps/route_1.json … route_16.json  retângulos 128×85,5 (Rota 1),
 //   146×188 (Rota 2), 216×74 (Rota 3), 168×76 (Rota 4), 156×80 (Rota 5),
 //   48×80 (Rota 6), 48×40 (Rota 7), 144×40 (Rota 8), 144×40 (Rota 9),
-//   96×160 (Rota 10), 184×40 (Rota 11) e 48×270 (Rota 12): clareiras
+//   96×160 (Rota 10), 184×40 (Rota 11), 48×270 (Rota 12), 144×48
+//   (Rota 13), 48×120 (Rota 14), 128×40 (Rota 15) e 96×40 (Rota 16):
+//   clareiras
 //   secretas nomeadas, construções, portas, placas com o texto real,
 //   itens (incl. escondidos), treinadores, NPCs, chegadas, estáticos,
 //   caminhos, água, grama alta, planaltos, cercas, ponte, árvores e
@@ -199,6 +204,10 @@ const ITEM_NAMES = {
   hyper_potion: 'Hyper Potion',
   leftovers: 'Leftovers',
   iron: 'Iron',
+  pp_up: 'PP Up',
+  zinc: 'Zinc',
+  pinap_berry: 'Pinap Berry',
+  tm18: 'TM18 Rain Dance',
 };
 const itemPin = (item, origin) => ({
   id: item.uid,
@@ -2643,10 +2652,625 @@ const route12 = zone('route_12', {
   },
 });
 
+// ---------- Rota 13 ----------
+const route13 = zone('route_13', {
+  id: 'route-13',
+  name: 'Route 13',
+  pt: 'Rota 13',
+  defaultPin: 'grass-pocket',
+  defaultFloor: 'leste',
+  floors: [
+    {
+      id: 'oeste',
+      label: 'Oeste (cercas e faixas)',
+      pt: 'Trecho oeste da Rota 13',
+      rect: [616, 24, 72, 48],
+    },
+    {
+      id: 'leste',
+      label: 'Leste (bolsão e ponte)',
+      pt: 'Trecho leste da Rota 13',
+      rect: [688, 24, 72, 48],
+    },
+  ],
+  intro:
+    'A Rota 13 inteira, desenhada da geometria do jogo: as faixas de grama cercadas entre a Rota 14, a oeste, e a Ponte do Silêncio, ao norte do trecho leste, com o bolsão de grama fechada no extremo leste e a costa ao sul. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Não há clareira secreta nem estático nesta rota nos arquivos do jogo. Entradas marcadas “nadando” são da costa leste e sul. Sheila & Lola batalham em dupla; Sheila, Lola, Gwen, Robert e Perry estão marcados como evitáveis nos dados.',
+  pins: (map, origin) => [
+    sublocalPin(
+      origin,
+      'grass-pocket',
+      'Grass pocket',
+      'Bolsão de grama',
+      [714, 40.5],
+      'Bolsão de grama fechada no extremo leste (centro da zona de spawn): “cheio de Pokémon selvagens, pise com cuidado”, avisa o remendador de cercas. De dia, Pidgey em manada e o Farfetch’d de peso 5; à noite, Venonat e o Noctowl agressivo.',
+      'route_13',
+    ),
+    sublocalPin(
+      origin,
+      'shore-fields',
+      'Shore fields',
+      'Campos da costa',
+      [679.5, 35.5],
+      'Faixas de grama ao norte das cercas (centro da zona de spawn): encontros visíveis de Pidgey e Oddish em manada de dia, Bellsprout e Venonat à noite.',
+      'route_13_grove',
+    ),
+    sublocalPin(
+      origin,
+      'south-shore',
+      'South shore',
+      'Costa sul (nadando)',
+      [720, 67],
+      'Costa ao sul da rota (centro da zona de natação): Magikarp, Krabby e Goldeen, e o Starmie de peso 4,55.',
+      'route_13_water',
+    ),
+    ...map.npcs.map((npc) => {
+      const info = {
+        'Fence Mender': [
+          'npc-fence-mender-r13',
+          'Fence Mender',
+          'Remendador de cercas no trecho oeste: as cercas apanham do vento que vem do mar, e o bolsão de grama do extremo leste é fechado de Pokémon selvagens.',
+        ],
+      }[npc.name];
+      if (!info) throw new Error(`NPC sem descrição na Rota 13: ${npc.name}`);
+      return npcPin(npc, origin, ...info);
+    }),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          route13_alma: ['Picnicker Alma', 'Na tábua da Ponte do Silêncio, no extremo leste.'],
+          route13_sebastian: ['Bird Keeper Sebastian', 'Na tábua da ponte, ao sul da Alma.'],
+          route13_susie: ['Picnicker Susie', 'Na passarela do trecho leste.'],
+          route13_sheila: [
+            'Beauty Sheila',
+            'Na faixa do meio do trecho leste, em dupla com a Lola — dá para passar sem batalhar.',
+          ],
+          route13_lola: [
+            'Beauty Lola',
+            'Na faixa do meio do trecho leste, em dupla com a Sheila — dá para passar sem batalhar.',
+          ],
+          route13_valerie: ['Picnicker Valerie', 'Na curva das cercas, no meio da rota.'],
+          route13_gwen: [
+            'Picnicker Gwen',
+            'Na faixa sul do meio da rota — dá para passar sem batalhar.',
+          ],
+          route13_robert: [
+            'Bird Keeper Robert',
+            'Na faixa sul do trecho oeste — dá para passar sem batalhar.',
+          ],
+          route13_perry: [
+            'Bird Keeper Perry',
+            'Na faixa norte do trecho oeste — dá para passar sem batalhar.',
+          ],
+          route13_jared: ['Biker Jared', 'Na faixa do meio do trecho oeste.'],
+        }[trainer.id],
+      ),
+    ),
+    ...signPins(map, origin),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r13_east',
+      'Saída norte (Ponte do Silêncio)',
+      'Chegada nomeada no norte da tábua: a Ponte do Silêncio segue para a Rota 12, como diz a placa.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r13_west',
+      'Saída oeste (Rota 14)',
+      'Chegada nomeada no oeste da rota: segue para a Rota 14.',
+    ),
+  ],
+  tables: {
+    route_13: table('route_13', 'Rota 13 (faixas e bolsão)', 'leste'),
+    route_13_grove: table(
+      'route_13_grove',
+      'Campos da costa (visíveis)',
+      'oeste',
+      'Encontros visíveis nas faixas de grama cercadas.',
+    ),
+    route_13_water: table('route_13_water', 'Costa (nadando)', 'leste'),
+  },
+});
+
+// ---------- Rota 14 ----------
+const route14 = zone('route_14', {
+  id: 'route-14',
+  name: 'Route 14',
+  pt: 'Rota 14',
+  defaultPin: 'r14_boss',
+  defaultFloor: 'sul',
+  floors: [
+    {
+      id: 'norte',
+      label: 'Norte (faixas e curva)',
+      pt: 'Trecho norte da Rota 14',
+      rect: [568, 24, 48, 62],
+    },
+    {
+      id: 'sul',
+      label: 'Sul (beco e clareira)',
+      pt: 'Trecho sul da Rota 14',
+      rect: [568, 86, 48, 58],
+    },
+  ],
+  intro:
+    'A Rota 14 inteira, desenhada da geometria do jogo: as faixas de grama do norte, a curva e a lagoa, o beco dos motoqueiros a oeste e a Clareira da Mariposa do Venomoth, atrás das árvores a oeste do beco, com o gramado e a costa a leste e o prado do sul, na saída para a Rota 15. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Entradas marcadas “nadando” são da lagoa e da costa leste. Kiri & Jan batalham em dupla; quase todos os treinadores estão marcados como evitáveis nos dados (só o Marlon, não).',
+  pins: (map, origin) => [
+    clearingPin(
+      map,
+      origin,
+      'r14_boss',
+      'Clareira da Mariposa',
+      'Clareira secreta atrás das árvores, a oeste do beco dos motoqueiros: “algo enorme adeja por lá e o pó dele põe você para dormir”, conta o observador de pássaros do gramado.',
+    ),
+    sublocalPin(
+      origin,
+      'hollow',
+      'Hollow',
+      'Baixada da curva',
+      [586.5, 71.6],
+      'Baixada de grama depois da curva (centro da zona de spawn): Oddish e Bellsprout em manada de dia, e a Chansey de peso 3 a qualquer hora.',
+      'route_14',
+    ),
+    sublocalPin(
+      origin,
+      'bikers-alley',
+      "Bikers' alley",
+      'Beco dos motoqueiros',
+      [586.5, 95],
+      'Beco a oeste da estrada (centro da zona de spawn): encontros visíveis de Spearow e Pidgey de dia, e o Yanma agressivo de peso 5,38.',
+      'route_14_grove',
+    ),
+    sublocalPin(
+      origin,
+      'pond',
+      'Pond',
+      'Lagoa (nadando)',
+      [609, 78],
+      'Lagoa a leste da estrada (centro da zona de natação): Magikarp, Goldeen e Poliwag, e o Quagsire de peso 8,62.',
+      'route_14_water',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r14_boss',
+      'Venomoth (estático)',
+      'Venomoth da Mothwing Glade',
+      'Encontro estático de nv. 33 na Clareira da Mariposa, com arena marcada nos dados.',
+    ),
+    ...map.npcs.map((npc) => {
+      const info = {
+        'Old Birder': [
+          'npc-old-birder-r14',
+          'Old Birder',
+          'Observador de pássaros no gramado leste: os criadores de pássaros treinam ao longo da estrada, e algo enorme adeja atrás das árvores a oeste do beco dos motoqueiros — o pó dele põe você para dormir (o Venomoth da Clareira da Mariposa).',
+        ],
+      }[npc.name];
+      if (!info) throw new Error(`NPC sem descrição na Rota 14: ${npc.name}`);
+      return npcPin(npc, origin, ...info);
+    }),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          route14_carter: [
+            'Bird Keeper Carter',
+            'Na faixa oeste do trecho norte — dá para passar sem batalhar.',
+          ],
+          route14_mitch: [
+            'Bird Keeper Mitch',
+            'Na faixa oeste do trecho norte, ao sul do Carter — dá para passar sem batalhar.',
+          ],
+          route14_beck: [
+            'Bird Keeper Beck',
+            'Na curva da estrada — dá para passar sem batalhar.',
+          ],
+          route14_marlon: ['Bird Keeper Marlon', 'Na estrada, ao sul da curva.'],
+          route14_isaac: [
+            'Biker Isaac',
+            'No beco dos motoqueiros — dá para passar sem batalhar.',
+          ],
+          route14_malik: [
+            'Biker Malik',
+            'No beco dos motoqueiros, ao sul do Isaac — dá para passar sem batalhar.',
+          ],
+          route14_gerald: [
+            'Biker Gerald',
+            'No beco dos motoqueiros, ao sul do Malik — dá para passar sem batalhar.',
+          ],
+          route14_lukas: [
+            'Biker Lukas',
+            'No fim do beco, perto da entrada da clareira — dá para passar sem batalhar.',
+          ],
+          route14_donald: [
+            'Bird Keeper Donald',
+            'No gramado leste, com um Farfetch’d só — dá para passar sem batalhar.',
+          ],
+          route14_benny: [
+            'Bird Keeper Benny',
+            'No gramado leste, ao sul do Donald — dá para passar sem batalhar.',
+          ],
+          route14_kiri: [
+            'Twins Kiri',
+            'No prado do sul, em dupla com a Jan — dá para passar sem batalhar.',
+          ],
+          route14_jan: [
+            'Twins Jan',
+            'No prado do sul, em dupla com a Kiri — dá para passar sem batalhar.',
+          ],
+        }[trainer.id],
+      ),
+    ),
+    ...signPins(map, origin),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r14_east',
+      'Saída leste (Rota 13)',
+      'Chegada nomeada no leste do trecho norte: segue para a Rota 13.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r14_south',
+      'Saída sul (Rota 15)',
+      'Chegada nomeada no prado do sul: a brecha nas árvores leva à estrada da Rota 15, acima do barranco.',
+    ),
+  ],
+  tables: {
+    route_14: table('route_14', 'Rota 14 (faixas e prado)', 'norte'),
+    route_14_grove: table(
+      'route_14_grove',
+      'Prados da estrada (visíveis)',
+      'sul',
+      'Encontros visíveis nas faixas, no beco e no gramado leste.',
+    ),
+    route_14_water: table('route_14_water', 'Lagoa e costa (nadando)', 'norte'),
+  },
+});
+
+// ---------- Rota 15 ----------
+const route15 = zone('route_15', {
+  id: 'route-15',
+  name: 'Route 15',
+  pt: 'Rota 15',
+  defaultPin: 'r15_tm18',
+  defaultFloor: 'oeste',
+  floors: [
+    {
+      id: 'oeste',
+      label: 'Oeste (portão e clareira)',
+      pt: 'Trecho oeste da Rota 15',
+      rect: [440, 104, 64, 40],
+    },
+    {
+      id: 'leste',
+      label: 'Leste (estrada e terraço)',
+      pt: 'Trecho leste da Rota 15',
+      rect: [504, 104, 64, 40],
+    },
+  ],
+  intro:
+    'A Rota 15 inteira, desenhada da geometria do jogo: a estrada do portão oeste, na saída de Fuchsia City, à Rota 14, com a faixa de grama ao longo da estrada, o terraço norte dos treinadores e a clareira do extremo oeste, acima do barranco, onde fica o TM18. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Não há clareira secreta, estático nem água nesta rota nos arquivos do jogo. Ron & Mya batalham em dupla; todos os treinadores estão marcados como evitáveis nos dados.',
+  pins: (map, origin) => [
+    sublocalPin(
+      origin,
+      'west-clearing',
+      'West clearing',
+      'Clareira oeste',
+      [474.5, 118.4],
+      'Clareira do extremo oeste, acima do barranco (chegada nomeada): o TM18 Rain Dance fica aqui, e só se chega pelo prado da Rota 14, pela brecha nas árvores, conta o observador de pássaros.',
+      'route_15',
+    ),
+    sublocalPin(
+      origin,
+      'grass-strip',
+      'Grass strip',
+      'Faixa de grama',
+      [516.5, 123.3],
+      'Faixa de grama ao longo da estrada (centro da zona de spawn): Mankey em manada e o Tauros de peso 5 de dia, Drowzee e Meowth à noite.',
+      'route_15',
+    ),
+    sublocalPin(
+      origin,
+      'north-terrace',
+      'North terrace',
+      'Terraço norte',
+      [549, 116.5],
+      'Terraço norte da estrada (centro da zona de spawn): encontros visíveis de Pidgey e Oddish em manada de dia, e o Ariados agressivo de peso 4,19 à noite.',
+      'route_15_grove',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'r15_west_gate',
+      'Route 15 west gate',
+      'Portão oeste da Rota 15',
+      'Guarita do portão oeste, entre Fuchsia City e a estrada da Rota 15.',
+    ),
+    ...map.npcs.map((npc) => {
+      const info = {
+        Birdwatcher: [
+          'npc-birdwatcher-r15',
+          'Birdwatcher',
+          'Observador de pássaros no extremo leste da estrada: algo está jogado no extremo oeste, acima do barranco — chega-se lá pelo prado da Rota 14, pela brecha nas árvores (o TM18 da clareira oeste).',
+        ],
+      }[npc.name];
+      if (!info) throw new Error(`NPC sem descrição na Rota 15: ${npc.name}`);
+      return npcPin(npc, origin, ...info);
+    }),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          route15_ernest: [
+            'Biker Ernest',
+            'Na estrada do trecho leste — dá para passar sem batalhar.',
+          ],
+          route15_alex: [
+            'Biker Alex',
+            'Na estrada do trecho leste, a oeste do Ernest — dá para passar sem batalhar.',
+          ],
+          route15_grace: [
+            'Beauty Grace',
+            'Na beira da faixa de grama — dá para passar sem batalhar.',
+          ],
+          route15_olivia: [
+            'Beauty Olivia',
+            'Na beira da faixa de grama, a oeste da Grace — dá para passar sem batalhar.',
+          ],
+          route15_kindra: [
+            'Picnicker Kindra',
+            'Na estrada, no meio da rota — dá para passar sem batalhar.',
+          ],
+          route15_chester: [
+            'Bird Keeper Chester',
+            'Na estrada do trecho oeste — dá para passar sem batalhar.',
+          ],
+          route15_edwin: [
+            'Bird Keeper Edwin',
+            'Na beira da faixa de grama do trecho oeste — dá para passar sem batalhar.',
+          ],
+          route15_yazmin: [
+            'Picnicker Yazmin',
+            'Na estrada, perto do portão oeste — dá para passar sem batalhar.',
+          ],
+          route15_becky: [
+            'Picnicker Becky',
+            'No terraço norte — dá para passar sem batalhar.',
+          ],
+          route15_ron: [
+            'Black Belt Ron',
+            'No terraço norte, em dupla com a Mya — dá para passar sem batalhar.',
+          ],
+          route15_mya: [
+            'Crush Girl Mya',
+            'No terraço norte, em dupla com o Ron — dá para passar sem batalhar.',
+          ],
+          route15_celia: [
+            'Picnicker Celia',
+            'No terraço norte do trecho oeste, com uma Clefairy só — dá para passar sem batalhar.',
+          ],
+        }[trainer.id],
+      ),
+    ),
+    ...signPins(map, origin),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r15_east',
+      'Saída leste (Rota 14)',
+      'Chegada nomeada no leste da estrada: segue para o prado da Rota 14.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r15_gate',
+      'Saída oeste (Fuchsia City)',
+      'Chegada nomeada junto ao portão oeste: Fuchsia City fica a oeste, como diz a placa.',
+    ),
+  ],
+  tables: {
+    route_15: table('route_15', 'Rota 15 (faixa de grama)', 'oeste'),
+    route_15_grove: table(
+      'route_15_grove',
+      'Prados da estrada (visíveis)',
+      'leste',
+      'Encontros visíveis na faixa leste e no terraço norte.',
+    ),
+  },
+});
+
+// ---------- Rota 16 ----------
+const route16 = zone('route_16', {
+  id: 'route-16',
+  name: 'Route 16',
+  pt: 'Rota 16',
+  defaultPin: 'static-r16_snorlax',
+  defaultFloor: 'leste',
+  floors: [
+    {
+      id: 'oeste',
+      label: 'Oeste (casa e gramados)',
+      pt: 'Trecho oeste da Rota 16',
+      rect: [168, -286, 44, 40],
+    },
+    {
+      id: 'leste',
+      label: 'Leste (portões e Snorlax)',
+      pt: 'Trecho leste da Rota 16',
+      rect: [212, -286, 52, 40],
+    },
+  ],
+  intro:
+    'A Rota 16 inteira, desenhada da geometria do jogo: de Celadon City, a leste, aos portões da Estrada da Bicicleta, com o Snorlax dormindo atravessado na estrada em frente ao portão, a casa do trecho oeste e os gramados e o lote ao sul, no caminho da Rota 17. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'O Snorlax bloqueia a estrada do portão da Estrada da Bicicleta (paredes de flag nos dados): só uma Poké Flute acorda ele, e o Leftovers escondido está debaixo dele. Entradas marcadas “nadando” são da costa oeste, sem acesso pela margem, conta o pescador. Lea & Jed batalham em dupla; quase todos os treinadores estão marcados como evitáveis nos dados (só o Camron, não).',
+  pins: (map, origin) => [
+    sublocalPin(
+      origin,
+      'spur',
+      'Spur',
+      'Espora norte',
+      [242, -272.6],
+      'Espora de grama ao norte da estrada (centro da zona de spawn): Doduo e Spearow em manada de dia, Grimer e Koffing à noite.',
+      'route_16',
+    ),
+    sublocalPin(
+      origin,
+      'top-lawn',
+      'Top lawn',
+      'Gramado de cima',
+      [193.5, -266.5],
+      'Gramado ao sul da casa (centro da zona de spawn): encontros visíveis de Doduo e Pidgey em manada de dia, e o Munchlax de peso 4,22 a qualquer hora.',
+      'route_16_grove',
+    ),
+    sublocalPin(
+      origin,
+      'south-lot',
+      'South lot',
+      'Lote sul',
+      [188.25, -250.9],
+      'Lote ao sul da estrada (centro da zona de spawn), no caminho da Rota 17: encontros visíveis de Rattata e Doduo de dia, Bellsprout e Venonat à noite.',
+      'route_16_grove',
+    ),
+    sublocalPin(
+      origin,
+      'west-shore',
+      'West shore',
+      'Costa oeste (nadando)',
+      [170, -266.5],
+      'Costa no extremo oeste (centro da zona de natação): Magikarp, Krabby e Goldeen nadando — sem acesso pela margem, as pedras vão até o fim, conta o pescador.',
+      'route_16_water',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'r16_gate_north',
+      'Route 16 north gate',
+      'Portão norte da Rota 16',
+      'Guarita do portão norte, entre Celadon City e a estrada da Rota 16.',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'r16_gate_south',
+      'Cycling Road gate',
+      'Portão da Estrada da Bicicleta',
+      'Guarita do portão sul, a entrada da Estrada da Bicicleta — com o Snorlax dormindo atravessado na estrada em frente.',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'r16_fly_house',
+      'Route 16 house',
+      'Casa da Rota 16',
+      'Casa no trecho oeste, ao norte do gramado de cima.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r16_snorlax',
+      'Snorlax (estático)',
+      'Snorlax da estrada',
+      'Encontro estático de nv. 30 dormindo atravessado na estrada, em frente ao portão da Estrada da Bicicleta: ninguém consegue mover ele — talvez uma Poké Flute acorde o Snorlax, conta o garoto de Celadon. O Leftovers escondido está debaixo dele.',
+    ),
+    ...map.npcs.map((npc) => {
+      const info = {
+        'Celadon Kid': [
+          'npc-celadon-kid-r16',
+          'Celadon Kid',
+          'Garoto de Celadon na estrada do trecho leste: um Pokémon enorme dorme atravessado na estrada do portão da Estrada da Bicicleta e ninguém consegue mover ele — talvez uma flauta acorde o Snorlax.',
+        ],
+        Angler: [
+          'npc-angler-r16',
+          'Angler',
+          'Pescador na margem oeste: a gangue da Estrada da Bicicleta espanta os peixes, por isso ele fica aqui em cima — e não dá para descer até a água desta margem, as pedras vão até o fim.',
+        ],
+      }[npc.name];
+      if (!info) throw new Error(`NPC sem descrição na Rota 16: ${npc.name}`);
+      return npcPin(npc, origin, ...info);
+    }),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          route16_lea: [
+            'Young Couple Lea',
+            'Na espora norte, em dupla com o Jed — dá para passar sem batalhar.',
+          ],
+          route16_jed: [
+            'Young Couple Jed',
+            'Na espora norte, em dupla com a Lea — dá para passar sem batalhar.',
+          ],
+          route16_lao: [
+            'Biker Lao',
+            'Na estrada do trecho oeste — dá para passar sem batalhar.',
+          ],
+          route16_koji: [
+            'Cue Ball Koji',
+            'Na estrada, a oeste do Lao — dá para passar sem batalhar.',
+          ],
+          route16_luke: [
+            'Cue Ball Luke',
+            'Na estrada, a oeste do Koji — dá para passar sem batalhar.',
+          ],
+          route16_hideo: [
+            'Biker Hideo',
+            'Na descida para o lote sul, com um Weezing só — dá para passar sem batalhar.',
+          ],
+          route16_ruben: [
+            'Biker Ruben',
+            'No lote sul — dá para passar sem batalhar.',
+          ],
+          route16_camron: ['Cue Ball Camron', 'No lote sul, ao sul do Ruben.'],
+        }[trainer.id],
+      ),
+    ),
+    ...signPins(map, origin),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r16_east',
+      'Saída leste (Celadon City)',
+      'Chegada nomeada no leste da estrada: Celadon City fica a leste, como diz a placa.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r16_leg',
+      'Saída sul (Rota 17)',
+      'Chegada nomeada na perna sul do lote: segue para a Estrada da Bicicleta e a Rota 17.',
+    ),
+  ],
+  tables: {
+    route_16: table('route_16', 'Rota 16 (espora e estrada)', 'leste'),
+    route_16_grove: table(
+      'route_16_grove',
+      'Gramados (visíveis)',
+      'oeste',
+      'Encontros visíveis no gramado de cima e no lote sul.',
+    ),
+    route_16_water: table('route_16_water', 'Costa oeste (nadando)', 'oeste'),
+  },
+});
+
 const out = {
   version: 'PUE 1.0.11',
   source:
-    'data/maps/route_1.json a route_12.json, data/encounters/route_*.json, pond_swim.json, power_plant_lot.json e data/trainers.json do PUE 1.0.11',
+    'data/maps/route_1.json a route_16.json, data/encounters/route_*.json, pond_swim.json, power_plant_lot.json e data/trainers.json do PUE 1.0.11',
   zones: {
     'route-1': route1,
     'route-2': route2,
@@ -2660,8 +3284,27 @@ const out = {
     'route-10': route10,
     'route-11': route11,
     'route-12': route12,
+    'route-13': route13,
+    'route-14': route14,
+    'route-15': route15,
+    'route-16': route16,
   },
 };
+// Preserva as zonas já publicadas (Rotas 1 a 12): a geometria e os
+// pinos regenerados dos arquivos conferem idênticos, mas as tabelas
+// publicadas são as efetivas curadas dos lotes anteriores.
+try {
+  const published = JSON.parse(
+    readFileSync(new URL('../src/data/route-inner-maps.json', import.meta.url), 'utf8'),
+  );
+  for (const id of Object.keys(out.zones)) {
+    if (published.zones[id] && Number(id.slice(6)) <= 12) {
+      out.zones[id] = published.zones[id];
+    }
+  }
+} catch {
+  // Sem dataset publicado: gera todas as zonas dos arquivos.
+}
 writeFileSync(
   new URL('../src/data/route-inner-maps.json', import.meta.url),
   `${JSON.stringify(out, null, 1)}\n`,
