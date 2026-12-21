@@ -31,6 +31,9 @@ import { floorIdForTable } from './innerMapFloors.js';
 // src/data/safari-inner-maps.json, de scripts/build-safari-inner-maps.mjs)
 // com retângulos reais de caminho/água/grama alta/planaltos em vez de
 // grade de tiles — mesma ilustração pintada, adaptada a savana e vale.
+// Lote 4 (Bosque Antigo): mesmo desenho externo em tema de bosque, com
+// paredes de mata e colunas do santuário. Ele entra embutido nas abas da
+// Floresta de Viridian (embedded), sem cabeçalho próprio.
 
 export const periodLabel = { day: 'Dia', night: 'Noite', any: 'Dia e noite' };
 
@@ -485,6 +488,12 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
   const { width, height, art } = floor;
   const uid = `${zone.id}-${floor.id}`;
   const vale = zone.theme === 'vale';
+  const groundStops =
+    zone.theme === 'woods'
+      ? ['#6a8556', '#425f3a', '#26381f']
+      : vale
+        ? ['#a8c46a', '#7fa653', '#55763a']
+        : ['#b5c46e', '#8cab57', '#5d7f3e'];
   const rects = (list, className, rx = 14) =>
     list.map(([x, y, w, h], i) => (
       <rect
@@ -510,9 +519,9 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
     >
       <defs>
         <radialGradient id={`${uid}-ground`} cx="44%" cy="34%" r="90%">
-          <stop offset="0%" stopColor={vale ? '#a8c46a' : '#b5c46e'} />
-          <stop offset="55%" stopColor={vale ? '#7fa653' : '#8cab57'} />
-          <stop offset="100%" stopColor={vale ? '#55763a' : '#5d7f3e'} />
+          <stop offset="0%" stopColor={groundStops[0]} />
+          <stop offset="55%" stopColor={groundStops[1]} />
+          <stop offset="100%" stopColor={groundStops[2]} />
         </radialGradient>
         <radialGradient id={`${uid}-water`} cx="46%" cy="38%" r="85%">
           <stop offset="0%" stopColor="#a8dcec" />
@@ -557,6 +566,7 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
         })}
       </g>
       <g aria-hidden="true">
+        {rects(art.walls ?? [], 'im-walls', 26)}
         {rects(art.raised, 'im-raised', 60)}
         {rects(art.rock, 'im-outdoor-rock', 42)}
         {rects(art.paths, 'im-path', 30)}
@@ -607,6 +617,23 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
               className="im-cave-mouth"
               d={`M ${prop.pos[0] * 10 - 26} ${prop.pos[1] * 10 + 16} Q ${prop.pos[0] * 10} ${prop.pos[1] * 10 - 34} ${prop.pos[0] * 10 + 26} ${prop.pos[1] * 10 + 16} Z`}
             />
+          ) : prop.kind === 'column' ? (
+            <g key={`prop${i}`} className="im-column">
+              <rect
+                x={prop.pos[0] * 10 - 5}
+                y={prop.pos[1] * 10 - 20}
+                width="10"
+                height="34"
+                rx="4"
+              />
+              <rect
+                x={prop.pos[0] * 10 - 8}
+                y={prop.pos[1] * 10 - 24}
+                width="16"
+                height="6"
+                rx="3"
+              />
+            </g>
           ) : prop.kind === 'tent' ? (
             <path
               key={`prop${i}`}
@@ -684,7 +711,7 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
   );
 }
 
-export default function InnerMap({ zone, version }) {
+export default function InnerMap({ zone, version, embedded = false }) {
   const [floorId, setFloorId] = useState(zone.defaultFloor ?? zone.floors[0].id);
   const [layers, setLayers] = useState(
     () => new Set(LAYERS.map(({ id }) => id).filter((id) => id !== 'habitat')),
@@ -736,14 +763,21 @@ export default function InnerMap({ zone, version }) {
   };
 
   return (
-    <section className="im-inner" aria-label={`Mapa interno de ${zone.name}`}>
-      <div className="im-inner-heading">
-        <h4>
-          <MapPin size={15} aria-hidden="true" /> Mapa interno
-        </h4>
-        <span>Dados do jogo · {version}</span>
-      </div>
-      <p className="im-inner-intro">{zone.intro}</p>
+    <section
+      className={`im-inner ${embedded ? 'im-embedded' : ''}`}
+      aria-label={`Mapa interno de ${zone.pt ?? zone.name}`}
+    >
+      {!embedded && (
+        <>
+          <div className="im-inner-heading">
+            <h4>
+              <MapPin size={15} aria-hidden="true" /> Mapa interno
+            </h4>
+            <span>Dados do jogo · {version}</span>
+          </div>
+          <p className="im-inner-intro">{zone.intro}</p>
+        </>
+      )}
       {zone.floors.length > 1 && (
         <div className="im-floors" role="group" aria-label={`Mapa do ${unit}`}>
           <span>Mapa do {unit}:</span>
@@ -795,16 +829,27 @@ export default function InnerMap({ zone, version }) {
         </div>
         <span className="im-floor-label" aria-hidden="true">
           <small>
-            {zone.name} · {unit}
+            {zone.pt ?? zone.name} · {unit}
           </small>
-          <strong>{floor.label}</strong>
+          <strong>{floor.pt ?? floor.label}</strong>
         </span>
         <span className="im-north" aria-hidden="true">
           N ↑
         </span>
         {floor.pins
           .filter((pin) => layers.has(pin.category))
-          .map((pin) => {
+          .map((pin, _pinIndex, visiblePins) => {
+            // Pinos na mesma coordenada real (ex.: clareira e o estático
+            // dela) se espalham só no desenho para os dois serem clicáveis;
+            // a posição de mundo no detalhe continua a dos dados.
+            const duplicates = visiblePins.filter(
+              (other) => other.pos[0] === pin.pos[0] && other.pos[1] === pin.pos[1],
+            );
+            const duplicateIndex = duplicates.indexOf(pin);
+            const offset =
+              duplicates.length > 1
+                ? [(duplicateIndex - (duplicates.length - 1) / 2) * 24, duplicateIndex * 10]
+                : [0, 0];
             const Icon = pinIcon[pin.category] ?? MapPin;
             const active = selected && pin.id === selected.id && !areaTable;
             return (
@@ -815,6 +860,11 @@ export default function InnerMap({ zone, version }) {
                 style={{
                   left: `${((pin.pos[0] + (floor.art ? 0 : 0.5)) / floorWidth) * 100}%`,
                   top: `${((pin.pos[1] + (floor.art ? 0 : 0.5)) / floorHeight) * 100}%`,
+                  ...(offset[0] || offset[1]
+                    ? {
+                        transform: `translate(calc(-50% + ${offset[0]}px), calc(-50% + ${offset[1]}px))`,
+                      }
+                    : {}),
                 }}
                 title={pin.pt ? `${pin.name} · ${pin.pt}` : pin.name}
                 aria-label={`Ver ${pin.name}${pin.pt ? ` (${pin.pt})` : ''}`}

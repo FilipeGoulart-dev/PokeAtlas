@@ -149,6 +149,8 @@ const PATTERNS = [
   ],
   [/^Rota (\d+)(.*)$/, (_, n, rest) => `Route ${n}${translateText(rest)}`],
   [/^Feito por fãs, para treinadores\.$/, () => 'Made by fans, for trainers.'],
+  [/^Ver o mapa do andar (.+)$/, (_, floor) => `View the floor map ${translateText(floor)}`],
+  [/^Ver o mapa da área (.+)$/, (_, area) => `View the area map ${translateText(area)}`],
   [/^Ver (.+)$/, (_, name) => `View ${translateText(name)}`],
   [/^(\S+) · tile X ([\d.]+) · Y ([\d.]+)$/, (_, floor, x, y) => `${floor} · tile X ${x} · Y ${y}`],
   [
@@ -179,7 +181,6 @@ const PATTERNS = [
     /^Trecho (norte|sul|leste|oeste)$/,
     (_, dir) => `${{ norte: 'North', sul: 'South', leste: 'East', oeste: 'West' }[dir]} stretch`,
   ],
-  [/^Ver o mapa do andar (.+)$/, (_, floor) => `View the floor map ${translateText(floor)}`],
   [
     /^(Salão|Plataforma) (norte|sul|leste|oeste|nordeste|noroeste|sudeste|sudoeste|central|do meio)$/,
     (_, kind, dir) =>
