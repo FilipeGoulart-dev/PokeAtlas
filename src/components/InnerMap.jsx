@@ -3,8 +3,10 @@ import {
   DoorOpen,
   Footprints,
   Hammer,
+  Home,
   MapPin,
   Package,
+  Signpost,
   Sparkles,
   Swords,
   User,
@@ -22,6 +24,10 @@ import { floorIdForTable } from './innerMapFloors.js';
 // tabelas de encontro. É só estilo: cada forma nasce do tile/pino real do
 // jogo. Os próximos lotes (Safári, masmorras, rotas, cidades) reusam este
 // componente com outro dataset/tema, sem tocar no mapa da floresta.
+// Lote 2 (Safári): andares externos por setor (dataset
+// src/data/safari-inner-maps.json, de scripts/build-safari-inner-maps.mjs)
+// com retângulos reais de caminho/água/grama alta/planaltos em vez de
+// grade de tiles — mesma ilustração pintada, adaptada a savana e vale.
 
 export const periodLabel = { day: 'Dia', night: 'Noite', any: 'Dia e noite' };
 
@@ -42,6 +48,12 @@ export function EncounterList({ table, classPrefix = 'im' }) {
               </span>
               <span>{periodLabel[entry.time] ?? entry.time}</span>
               <span>peso {entry.weight}</span>
+              {entry.mode === 'swim' && <span>nadando</span>}
+              {entry.herd && (
+                <span>
+                  bando de {entry.herd[0]}–{entry.herd[1]}
+                </span>
+              )}
               {entry.behaviour === 'aggressive' && <span>agressivo</span>}
               {entry.behaviour === 'flee' && <span>foge</span>}
             </li>
@@ -61,6 +73,8 @@ export function EncounterList({ table, classPrefix = 'im' }) {
 
 const LAYERS = [
   { id: 'sublocal', label: 'Sublocais', Icon: Sparkles },
+  { id: 'building', label: 'Construções', Icon: Home },
+  { id: 'sign', label: 'Placas', Icon: Signpost },
   { id: 'item', label: 'Itens', Icon: Package },
   { id: 'trainer', label: 'Treinadores', Icon: Swords },
   { id: 'npc', label: 'NPCs e estáticos', Icon: User },
@@ -318,12 +332,223 @@ function FloorArt({ zone, floor, showHabitat }) {
   );
 }
 
+// Arte externa (Safári/Vale): aquarela de fantasia sobre os retângulos
+// reais do mapa do jogo — savana pintada, lagoas, grama alta, caminhos de
+// terra, planaltos de pedra, árvores e construções nas posições reais.
+function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
+  const { width, height, art } = floor;
+  const uid = `${zone.id}-${floor.id}`;
+  const vale = zone.theme === 'vale';
+  const rects = (list, className, rx = 14) =>
+    list.map(([x, y, w, h], i) => (
+      <rect
+        key={`${className}${i}`}
+        className={className}
+        x={x * 10 - 2}
+        y={y * 10 - 2}
+        width={w * 10 + 4}
+        height={h * 10 + 4}
+        rx={rx}
+      />
+    ));
+  const habitat = (floor.habitat ?? []).filter(
+    (entry) => showHabitat || (habitatTable && entry.table === habitatTable),
+  );
+  return (
+    <svg
+      className="im-map"
+      viewBox={`0 0 ${width * 10} ${height * 10}`}
+      preserveAspectRatio="none"
+      role="img"
+      aria-label={`Desenho interno de ${zone.name}, ${zone.unit ?? 'andar'} ${floor.label}`}
+    >
+      <defs>
+        <radialGradient id={`${uid}-ground`} cx="44%" cy="34%" r="90%">
+          <stop offset="0%" stopColor={vale ? '#a8c46a' : '#b5c46e'} />
+          <stop offset="55%" stopColor={vale ? '#7fa653' : '#8cab57'} />
+          <stop offset="100%" stopColor={vale ? '#55763a' : '#5d7f3e'} />
+        </radialGradient>
+        <radialGradient id={`${uid}-water`} cx="46%" cy="38%" r="85%">
+          <stop offset="0%" stopColor="#a8dcec" />
+          <stop offset="55%" stopColor="#5ea9c9" />
+          <stop offset="100%" stopColor="#33708f" />
+        </radialGradient>
+        <radialGradient id={`${uid}-rock`} cx="42%" cy="30%" r="90%">
+          <stop offset="0%" stopColor="#b09a7d" />
+          <stop offset="55%" stopColor="#86704f" />
+          <stop offset="100%" stopColor="#5d4a33" />
+        </radialGradient>
+        <filter id={`${uid}-paper`} x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" />
+          <feColorMatrix
+            type="matrix"
+            values="0 0 0 0 0.16  0 0 0 0 0.12  0 0 0 0 0.04  0 0 0 0.5 0"
+          />
+        </filter>
+        <pattern
+          id={`${uid}-brush`}
+          width="90"
+          height="64"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(-14)"
+        >
+          <ellipse cx="18" cy="13" rx="18" ry="4.6" fill="#ffffff" opacity="0.13" />
+          <ellipse cx="58" cy="33" rx="21" ry="5.2" fill="#2e4a1e" opacity="0.15" />
+          <ellipse cx="30" cy="52" rx="15" ry="4" fill="#ffe9b0" opacity="0.12" />
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width={width * 10} height={height * 10} fill={`url(#${uid}-ground)`} />
+      <g aria-hidden="true" className="im-meadow">
+        {Array.from({ length: 140 }, (_, i) => {
+          const x = hash(i, width, 13) * width * 10;
+          const y = hash(height, i, 17) * height * 10;
+          return (
+            <path
+              key={`tuft${i}`}
+              d={`M ${x} ${y} q 2 -9 5 -12 M ${x + 4} ${y} q 0 -10 -3 -14 M ${x + 8} ${y} q 3 -8 7 -10`}
+            />
+          );
+        })}
+      </g>
+      <g aria-hidden="true">
+        {rects(art.raised, 'im-raised', 60)}
+        {rects(art.rock, 'im-outdoor-rock', 42)}
+        {rects(art.paths, 'im-path', 30)}
+        {rects(art.bridges, 'im-bridge', 6)}
+        {art.water.map(([x, y, w, h], i) => (
+          <g key={`water${i}`}>
+            <rect
+              className="im-water"
+              x={x * 10 - 3}
+              y={y * 10 - 3}
+              width={w * 10 + 6}
+              height={h * 10 + 6}
+              rx="70"
+              fill={`url(#${uid}-water)`}
+            />
+            <ellipse
+              className="im-ripple"
+              cx={(x + w * (0.3 + hash(x, y, 3) * 0.4)) * 10}
+              cy={(y + h * (0.3 + hash(y, x, 5) * 0.4)) * 10}
+              rx={Math.min(w * 2.4, 34)}
+              ry="5"
+            />
+          </g>
+        ))}
+        {rects(art.grass, 'im-tall-grass', 44)}
+        {art.flowers.map(([x, y], i) => (
+          <g key={`flower${i}`} className="im-flowers">
+            <circle cx={x * 10} cy={y * 10} r="13" />
+            <circle className="im-flower-dot" cx={x * 10 - 6} cy={y * 10 - 4} r="3" />
+            <circle className="im-flower-dot" cx={x * 10 + 6} cy={y * 10 + 3} r="3" />
+            <circle className="im-flower-dot" cx={x * 10 + 1} cy={y * 10 - 8} r="2.6" />
+          </g>
+        ))}
+        {art.fences.map(([[x1, y1], [x2, y2]], i) => (
+          <line
+            key={`fence${i}`}
+            className="im-fence"
+            x1={x1 * 10}
+            y1={y1 * 10}
+            x2={x2 * 10}
+            y2={y2 * 10}
+          />
+        ))}
+        {art.props.map((prop, i) =>
+          prop.kind === 'cave' ? (
+            <path
+              key={`prop${i}`}
+              className="im-cave-mouth"
+              d={`M ${prop.pos[0] * 10 - 26} ${prop.pos[1] * 10 + 16} Q ${prop.pos[0] * 10} ${prop.pos[1] * 10 - 34} ${prop.pos[0] * 10 + 26} ${prop.pos[1] * 10 + 16} Z`}
+            />
+          ) : prop.kind === 'tent' ? (
+            <path
+              key={`prop${i}`}
+              className="im-tent"
+              d={`M ${prop.pos[0] * 10 - 24} ${prop.pos[1] * 10 + 14} L ${prop.pos[0] * 10} ${prop.pos[1] * 10 - 20} L ${prop.pos[0] * 10 + 24} ${prop.pos[1] * 10 + 14} Z`}
+            />
+          ) : (
+            <ellipse
+              key={`prop${i}`}
+              className={
+                prop.kind === 'berry'
+                  ? 'im-berry'
+                  : prop.kind === 'rock'
+                    ? 'im-prop-rock'
+                    : 'im-prop-log'
+              }
+              cx={prop.pos[0] * 10}
+              cy={prop.pos[1] * 10}
+              rx={prop.kind === 'log' ? 15 : 11}
+              ry={prop.kind === 'log' ? 6 : 9}
+            />
+          ),
+        )}
+        {art.trees.map(([x, y], i) => (
+          <g key={`tree${i}`} className="im-tree">
+            <circle cx={x * 10} cy={y * 10 + 7} r="15" className="im-tree-shadow" />
+            <circle cx={x * 10 - 8} cy={y * 10 + 2} r="13" />
+            <circle cx={x * 10 + 8} cy={y * 10 + 1} r="12" />
+            <circle cx={x * 10} cy={y * 10 - 8} r="14" className="im-tree-top" />
+          </g>
+        ))}
+        {art.buildings.map(([x, y, w, h], i) => (
+          <g key={`building${i}`} className="im-building">
+            <rect x={x * 10 - 3} y={y * 10 - 3} width={w * 10 + 6} height={h * 10 + 6} rx="8" />
+            <polygon
+              points={`${x * 10 - 8},${y * 10 + h * 3.4} ${(x + w / 2) * 10},${y * 10 - 16} ${(x + w) * 10 + 8},${y * 10 + h * 3.4}`}
+              className="im-roof"
+            />
+          </g>
+        ))}
+      </g>
+      {habitat.length > 0 && (
+        <g aria-hidden="true" className="im-habitat im-habitat-outdoor">
+          {habitat.map((entry, i) => (
+            <rect
+              key={`hab${i}`}
+              x={entry.rect[0] * 10}
+              y={entry.rect[1] * 10}
+              width={entry.rect[2] * 10}
+              height={entry.rect[3] * 10}
+              rx="18"
+            />
+          ))}
+        </g>
+      )}
+      <rect
+        className="im-brush-overlay"
+        x="0"
+        y="0"
+        width={width * 10}
+        height={height * 10}
+        fill={`url(#${uid}-brush)`}
+        aria-hidden="true"
+      />
+      <rect
+        className="im-paper-overlay"
+        x="0"
+        y="0"
+        width={width * 10}
+        height={height * 10}
+        filter={`url(#${uid}-paper)`}
+        aria-hidden="true"
+      />
+    </svg>
+  );
+}
+
 export default function InnerMap({ zone, version }) {
   const [floorId, setFloorId] = useState(zone.defaultFloor ?? zone.floors[0].id);
-  const [layers, setLayers] = useState(() => new Set(LAYERS.map(({ id }) => id).filter((id) => id !== 'habitat')));
+  const [layers, setLayers] = useState(
+    () => new Set(LAYERS.map(({ id }) => id).filter((id) => id !== 'habitat')),
+  );
   const [selectedId, setSelectedId] = useState(zone.defaultPin ?? null);
   const [areaTable, setAreaTable] = useState(null);
   const floor = zone.floors.find((entry) => entry.id === floorId) ?? zone.floors[0];
+  const unit = zone.unit ?? 'andar';
+  const floorWidth = floor.width ?? floor.cols;
+  const floorHeight = floor.height ?? floor.rows.length;
   const selected = floor.pins.find((pin) => pin.id === selectedId) ?? floor.pins[0] ?? null;
   const tableId = areaTable ?? selected?.table ?? null;
   const table = tableId ? zone.tables[tableId] : null;
@@ -365,14 +590,14 @@ export default function InnerMap({ zone, version }) {
       </div>
       <p className="im-inner-intro">{zone.intro}</p>
       {zone.floors.length > 1 && (
-        <div className="im-floors" role="group" aria-label="Mapa do andar">
-          <span>Mapa do andar:</span>
+        <div className="im-floors" role="group" aria-label={`Mapa do ${unit}`}>
+          <span>Mapa do {unit}:</span>
           {zone.floors.map((entry) => (
             <button
               key={entry.id}
               type="button"
               aria-pressed={entry.id === floor.id}
-              aria-label={`Ver o mapa do andar ${entry.label}`}
+              aria-label={`Ver o mapa do ${unit} ${entry.pt ?? entry.label}`}
               onClick={() => chooseFloor(entry.id)}
             >
               {entry.label}
@@ -391,17 +616,26 @@ export default function InnerMap({ zone, version }) {
       </div>
       <div
         className={`im-map-wrap im-theme-${zone.theme ?? 'cave'}`}
-        style={{ aspectRatio: `${floor.cols} / ${floor.rows.length}` }}
+        style={{ aspectRatio: `${floorWidth} / ${floorHeight}` }}
       >
         {/* key por andar: cada andar é um mapa inteiro próprio (grade,
             pinos e desenho daquele andar) e a troca anima para ficar
             claro que o desenho mudou. */}
         <div key={floor.id} className="im-floor-stage">
-          <FloorArt zone={zone} floor={floor} showHabitat={layers.has('habitat')} />
+          {floor.art ? (
+            <OutdoorArt
+              zone={zone}
+              floor={floor}
+              showHabitat={layers.has('habitat')}
+              habitatTable={areaTable}
+            />
+          ) : (
+            <FloorArt zone={zone} floor={floor} showHabitat={layers.has('habitat')} />
+          )}
         </div>
         <span className="im-floor-label" aria-hidden="true">
           <small>
-            {zone.name} · Andar
+            {zone.name} · {unit}
           </small>
           <strong>{floor.label}</strong>
         </span>
@@ -419,8 +653,8 @@ export default function InnerMap({ zone, version }) {
                 type="button"
                 className={`im-pin im-pin-${pin.category} ${active ? 'active' : ''}`}
                 style={{
-                  left: `${((pin.pos[0] + 0.5) / floor.cols) * 100}%`,
-                  top: `${((pin.pos[1] + 0.5) / floor.rows.length) * 100}%`,
+                  left: `${((pin.pos[0] + (floor.art ? 0 : 0.5)) / floorWidth) * 100}%`,
+                  top: `${((pin.pos[1] + (floor.art ? 0 : 0.5)) / floorHeight) * 100}%`,
                 }}
                 title={pin.pt ? `${pin.name} · ${pin.pt}` : pin.name}
                 aria-label={`Ver ${pin.name}${pin.pt ? ` (${pin.pt})` : ''}`}
@@ -433,7 +667,7 @@ export default function InnerMap({ zone, version }) {
                 <Icon size={12} aria-hidden="true" />
                 {pin.label && (
                   <span
-                    className={`im-pin-label ${pin.pos[0] > floor.cols * 0.62 ? 'im-pin-label-left' : ''}`}
+                    className={`im-pin-label ${pin.pos[0] > floorWidth * 0.62 ? 'im-pin-label-left' : ''}`}
                   >
                     {pin.pt ?? pin.name}
                   </span>
@@ -442,8 +676,12 @@ export default function InnerMap({ zone, version }) {
             );
           })}
       </div>
-      <div className="im-areas" role="group" aria-label="Encontros por andar e área">
-        <span>Encontros por andar e área:</span>
+      <div
+        className="im-areas"
+        role="group"
+        aria-label={unit === 'andar' ? 'Encontros por andar e área' : `Encontros por ${unit}`}
+      >
+        <span>{unit === 'andar' ? 'Encontros por andar e área:' : `Encontros por ${unit}:`}</span>
         {Object.entries(zone.tables).map(([id, entry]) => (
           <button
             key={id}
@@ -463,7 +701,10 @@ export default function InnerMap({ zone, version }) {
         {!areaTable && selected && (
           <>
             <span className="im-detail-zone">
-              {floor.label} · tile X {selected.pos[0]} · Y {selected.pos[1]}
+              {floor.pt ?? floor.label} ·{' '}
+              {selected.world
+                ? `posição no mundo X ${selected.world[0]} · Y ${selected.world[1]}`
+                : `tile X ${selected.pos[0]} · Y ${selected.pos[1]}`}
             </span>
             <p>{selected.detail}</p>
           </>

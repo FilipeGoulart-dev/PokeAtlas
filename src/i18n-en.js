@@ -6026,6 +6026,141 @@ export const EN_DICTIONARY = {
   'Encontros por andar e área:': 'Encounters by floor and area:',
   'Encontros por andar e área': 'Encounters by floor and area',
   foge: 'flees',
+  'Casa Secreta': 'Secret House',
+  'Ilhas de Lama': 'Mud Islands',
+  'Canais de Pedra': 'Stone Channels',
+  'Placa do túnel': 'Tunnel sign',
+  'Túnel p/ o Vale': 'Tunnel to the Vale',
+  Construções: 'Buildings',
+  Placas: 'Signs',
+  nadando: 'swimming',
+  'Mapa do setor:': 'Sector map:',
+  'Mapa do setor': 'Sector map',
+  'Encontros por setor:': 'Encounters by sector:',
+  'Encontros por setor': 'Encounters by sector',
+  'Encontros por área:': 'Encounters by area:',
+  'Encontros por área': 'Encounters by area',
+  setor: 'sector',
+  área: 'area',
+  'Setor Central': 'Center sector',
+  'Setor Norte': 'North sector',
+  'Setor Leste': 'East sector',
+  'Setor Oeste': 'West sector',
+  'Setor Central (Center)': 'Center sector',
+  'Setor Norte (North)': 'North sector',
+  'Setor Leste (East)': 'East sector',
+  'Setor Oeste (West)': 'West sector',
+  'Faixa de entrada': 'Entrance strip',
+  'Vale inteiro': 'Whole vale',
+  'Planície da Grande Travessia': 'Plain of the Great Crossing',
+  'Brejo baixo (e lagoa)': 'Low marsh (and lagoon)',
+  'Manada do leito seco': 'Dry-bed herd',
+  'Bandos que cruzam o leito seco do norte: o tamanho do bando vem na tabela do jogo.':
+    'Herds crossing the northern dry bed: herd size comes from the game table.',
+  'A Zona Safari setor por setor, desenhada da geometria do jogo: lagoas e grama alta, as 4 Rest Houses e a Casa Secreta, placas com o texto real, itens e o Lance pós-Liga. Toque num pino para ver o que há ali; a camada de área de encontro mostra as zonas de spawn de cada setor.':
+    'The Safari Zone sector by sector, drawn from the game geometry: ponds and tall grass, the 4 Rest Houses and the Secret House, signs with their real text, items and post-League Lance. Tap a pin to see what is there; the encounter-area layer shows each sector’s spawn zones.',
+  'As alavancas/iscas dos Canais de Pedra e os interiores das Rest Houses não têm posição nos dados do mapa — aparecem só no texto das placas, sem pino inventado. Entradas marcadas “nadando” são dos lagos de cada setor.':
+    'The Stone Channels levers/baits and the Rest House interiors have no position in the map data — they appear only in the sign text, with no invented pin. Entries marked “swimming” are from each sector’s ponds.',
+  'O Vale da Grande Travessia inteiro, desenhado da geometria do jogo: Estação de Pesquisa e Pesquisadora Lina ao sul, Mirante Alto a leste, o leito seco da manada ao norte e o brejo a oeste, com a lagoa do Dragonair. Os botões de encontro destacam no desenho as zonas de spawn da planície, do brejo e da manada.':
+    'The whole Great Crossing Valley, drawn from the game geometry: Research Station and Researcher Lina to the south, High Lookout to the east, the herd’s dry bed to the north and the marsh to the west, with the Dragonair lagoon. The encounter buttons highlight the plain, marsh and herd spawn zones on the drawing.',
+  'A manada cruza o leito seco do norte em bandos (Doduo, Tauros e Rhyhorn, com o tamanho do bando na tabela). Entradas marcadas “nadando” são das águas do brejo e da lagoa.':
+    'The herd crosses the northern dry bed in packs (Doduo, Tauros and Rhyhorn, with pack size in the table). Entries marked “swimming” are from the marsh waters and the lagoon.',
+  'Casa de descanso do setor Central. O interior não tem posição detalhada nos dados do mapa — só a construção e a placa ao lado.':
+    'Rest house of the Center sector. The interior has no detailed position in the map data — only the building and the sign beside it.',
+  'Casa de descanso do setor Leste. O interior não tem posição detalhada nos dados do mapa — só a construção e a placa ao lado.':
+    'Rest house of the East sector. The interior has no detailed position in the map data — only the building and the sign beside it.',
+  'Casa de descanso do setor Norte (o Abrigo Norte do túnel para o Vale). O interior não tem posição detalhada nos dados do mapa — só a construção e a placa ao lado.':
+    'Rest house of the North sector (the North Shelter of the tunnel to the Vale). The interior has no detailed position in the map data — only the building and the sign beside it.',
+  'Casa de descanso do setor Oeste. O interior não tem posição detalhada nos dados do mapa — só a construção e a placa ao lado.':
+    'Rest house of the West sector. The interior has no detailed position in the map data — only the building and the sign beside it.',
+  'A Casa Secreta, objetivo da campanha de exploração da Zona Safari: encontrar rende um prêmio. Fica no extremo oeste, além dos Canais de Pedra.':
+    'The Secret House, goal of the Safari Zone exploration campaign: finding it earns a prize. It sits in the far west, beyond the Stone Channels.',
+  'Placa: Rest House': 'Sign: Rest House',
+  'Placa: dica do treinador': 'Sign: Trainer Tips',
+  'Placa: Center Area': 'Sign: Center Area',
+  'Placa: Area 1': 'Sign: Area 1',
+  'Placa: Area 2': 'Sign: Area 2',
+  'Placa: Area 3': 'Sign: Area 3',
+  'Placa: aviso de procura': 'Sign: request notice',
+  'Placa: túnel para o Vale': 'Sign: tunnel to the Vale',
+  'Placa: Ilhas de Lama': 'Sign: Mud Islands',
+  'Placa: Canais de Pedra': 'Sign: Stone Channels',
+  '“REST HOUSE” — casa de descanso.': '“REST HOUSE” — rest house.',
+  '“TRAINER TIPS — Press START to check remaining time.” Dica: aperte START para ver o tempo restante.':
+    '“TRAINER TIPS — Press START to check remaining time.”',
+  '“CENTER AREA” — setor Central.': '“CENTER AREA” — Center sector.',
+  '“AREA 1 — WEST: CENTER AREA”. Área 1 (setor Leste); a oeste fica o setor Central.':
+    '“AREA 1 — WEST: CENTER AREA”. Area 1 (East sector); the Center sector is to the west.',
+  '“TRAINER TIPS — The remaining time declines only while you walk.” Dica: o tempo restante só diminui enquanto você anda.':
+    '“TRAINER TIPS — The remaining time declines only while you walk.”',
+  '“TRAINER TIPS — The SECRET HOUSE is still ahead.” Dica: a Casa Secreta ainda está adiante.':
+    '“TRAINER TIPS — The SECRET HOUSE is still ahead.”',
+  '“AREA 2” — Área 2 (setor Norte).': '“AREA 2” — Area 2 (North sector).',
+  '“TRAINER TIPS — POKéMON hide in tall grass. Zigzag through grassy areas to flush them out.” Dica: Pokémon se escondem na grama alta; ande em zigue-zague para fazê-los sair.':
+    '“TRAINER TIPS — POKéMON hide in tall grass. Zigzag through grassy areas to flush them out.”',
+  '“TRAINER TIPS — Win a free prize for finding the SECRET HOUSE.” Dica: ganhe um prêmio grátis ao encontrar a Casa Secreta.':
+    '“TRAINER TIPS — Win a free prize for finding the SECRET HOUSE.”',
+  '“REQUEST NOTICE — Please find the SAFARI WARDEN’s lost GOLD TEETH. They’re around here somewhere. Reward offered! Contact: WARDEN”. Aviso: encontre os Dentes de Ouro perdidos do guarda do Safári, por aqui por perto; há recompensa.':
+    '“REQUEST NOTICE — Please find the SAFARI WARDEN’s lost GOLD TEETH. They’re around here somewhere. Reward offered! Contact: WARDEN”.',
+  '“TRAINER TIPS — Zone Exploration Campaign! The Search for the SECRET HOUSE!” Dica: campanha de exploração da zona — a busca pela Casa Secreta.':
+    '“TRAINER TIPS — Zone Exploration Campaign! The Search for the SECRET HOUSE!”',
+  '“AREA 3 — EAST: CENTER AREA”. Área 3 (setor Oeste); a leste fica o setor Central.':
+    '“AREA 3 — EAST: CENTER AREA”. Area 3 (West sector); the Center sector is to the east.',
+  '“TUNNEL · GREAT CROSSING VALLEY — The SAFARI GAME goes on in the valley. Same steps, same balls.” O jogo do Safári continua no Vale da Grande Travessia, com os mesmos passos e bolas.':
+    '“TUNNEL · GREAT CROSSING VALLEY — The SAFARI GAME goes on in the valley. Same steps, same balls.”',
+  '“MUD ISLANDS — Tracks cross here every day. The mud keeps them for a while.” Ilhas de Lama: pegadas cruzam aqui todo dia e a lama as guarda por um tempo.':
+    '“MUD ISLANDS — Tracks cross here every day. The mud keeps them for a while.”',
+  '“STONE CHANNELS — Three channels, three gates. Each lever swaps the channels written on it.” Canais de Pedra: três canais, três portões; cada alavanca troca os canais escritos nela. As alavancas e iscas não têm posição nos dados do mapa — só este texto da placa.':
+    '“STONE CHANNELS — Three channels, three gates. Each lever swaps the channels written on it.” The levers and baits have no position in the map data — only this sign text.',
+  'Chegada do setor Oeste': 'West sector arrival',
+  'Chegada do setor Norte': 'North sector arrival',
+  'Chegada do setor Leste': 'East sector arrival',
+  'Ponto de chegada nomeado nos dados do jogo (sz_west).':
+    'Named arrival point in the game data (sz_west).',
+  'Ponto de chegada nomeado nos dados do jogo (sz_north).':
+    'Named arrival point in the game data (sz_north).',
+  'Ponto de chegada nomeado nos dados do jogo (sz_east).':
+    'Named arrival point in the game data (sz_east).',
+  'Encontro pós-Liga (exige ser Campeão) na margem norte do lago do setor Central, com arena marcada nos dados. Equipe: Gyarados nv. 71, Dragonair nv. 69, Dragonair nv. 69, Aerodactyl nv. 73, Dragonite nv. 75.':
+    'Post-League encounter (requires being Champion) on the north shore of the Center sector pond, with a marked arena in the data. Party: Gyarados lv. 71, Dragonair lv. 69, Dragonair lv. 69, Aerodactyl lv. 73, Dragonite lv. 75.',
+  'Corredor de entrada entre os setores Oeste e Central, delimitado como região própria nos dados do jogo. Não tem itens, placas nem tabela própria — os encontros daqui são os do setor Central.':
+    'Entrance corridor between the West and Center sectors, delimited as its own region in the game data. It has no items, signs or table of its own — encounters here are the Center sector’s.',
+  'Túnel para o Vale da Grande Travessia': 'Tunnel to the Great Crossing Valley',
+  'Boca do túnel no extremo norte, ao lado da Rest House: leva ao Vale da Grande Travessia, onde o jogo do Safári continua.':
+    'Tunnel mouth in the far north, beside the Rest House: it leads to the Great Crossing Valley, where the Safari Game continues.',
+  'Item escondido no chão.': 'Hidden item on the ground.',
+  'Túnel (volta ao Abrigo Norte)': 'Tunnel (back to the North Shelter)',
+  'Chegada pelo túnel, no sudeste do Vale: volta para a Rest House do setor Norte da Zona Safari.':
+    'Arrival through the tunnel, in the south-east of the Vale: back to the North sector Rest House of the Safari Zone.',
+  'Lagoa do norte': 'Northern lagoon',
+  'Estação de Pesquisa': 'Research Station',
+  'Mirante Alto': 'High Lookout',
+  Cachoeira: 'Waterfall',
+  'Chegada nomeada na lagoa do norte, onde o Dragonair nada (tabela do brejo).':
+    'Named arrival at the northern lagoon, where Dragonair swims (marsh table).',
+  'Chegada nomeada na Estação de Pesquisa, no sul do Vale, onde fica a Pesquisadora Lina.':
+    'Named arrival at the Research Station, in the south of the Vale, where Researcher Lina is.',
+  'Chegada nomeada no Mirante Alto, o platô elevado do leste do Vale.':
+    'Named arrival at the High Lookout, the raised plateau in the east of the Vale.',
+  'Chegada nomeada no meio da planície, perto da placa da manada.':
+    'Named arrival in the middle of the plain, near the herd sign.',
+  'Chegada nomeada junto ao curso de água do brejo, no oeste do Vale.':
+    'Named arrival by the marsh watercourse, in the west of the Vale.',
+  'Pesquisadora Lina': 'Researcher Lina',
+  'Pesquisadora da Estação de Pesquisa, no sul do Vale (nome bilíngue nos dados: Researcher Lina / Pesquisadora Lina).':
+    'Researcher at the Research Station, in the south of the Vale (bilingual name in the data: Researcher Lina / Pesquisadora Lina).',
+  'Placa: VALE DA GRANDE TRAVESSIA': 'Sign: GREAT CROSSING VALLEY',
+  'Placa: Atalho para a ESTAÇÃO DE PESQUISA.': 'Sign: Shortcut to the RESEARCH STATION.',
+  'Placa: LEITO ANTIGO': 'Sign: OLD RIVERBED',
+  'Placa: PLANÍCIE DA GRANDE TRAVESSIA': 'Sign: PLAIN OF THE GREAT CROSSING',
+  'VALE DA GRANDE TRAVESSIA — Oeste: ESTAÇÃO DE PESQUISA. Nordeste: MIRANTE ALTO. Sul: túnel de volta ao ABRIGO NORTE. (original: “GREAT CROSSING VALLEY — West: RESEARCH STATION. North-east: HIGH LOOKOUT. South: tunnel back to the NORTH SHELTER.”).':
+    'GREAT CROSSING VALLEY — West: RESEARCH STATION. North-east: HIGH LOOKOUT. South: tunnel back to the NORTH SHELTER.',
+  'Atalho para a ESTAÇÃO DE PESQUISA. (original: “Shortcut to the RESEARCH STATION.”).':
+    'Shortcut to the RESEARCH STATION.',
+  'LEITO ANTIGO — Antes do desmoronamento o rio descia por aqui em dois braços. Hoje só o brejo lembra. (original: “OLD RIVERBED — Before the rockfall the river ran down here in two branches. Now only the marsh remembers.”).':
+    'OLD RIVERBED — Before the rockfall the river ran down here in two branches. Now only the marsh remembers.',
+  'PLANÍCIE DA GRANDE TRAVESSIA — Quando o chão vibrar, fique parado. A manada sempre cruza o leito seco. (original: “PLAIN OF THE GREAT CROSSING — When the ground hums, stand still. The herd always crosses the dry bed.”).':
+    'PLAIN OF THE GREAT CROSSING — When the ground hums, stand still. The herd always crosses the dry bed.',
   agressivo: 'aggressive',
   'Interior da usina': 'Plant interior',
   'Pátio da usina (fora)': 'Plant yard (outside)',
