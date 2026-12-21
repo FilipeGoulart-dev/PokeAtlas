@@ -491,11 +491,13 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
   const groundStops =
     zone.theme === 'woods'
       ? ['#6a8556', '#425f3a', '#26381f']
-      : zone.theme === 'route'
-        ? ['#9dbb63', '#71964a', '#49682f']
-        : vale
-          ? ['#a8c46a', '#7fa653', '#55763a']
-          : ['#b5c46e', '#8cab57', '#5d7f3e'];
+      : zone.theme === 'city'
+        ? ['#a9c46e', '#7fa653', '#55763a']
+        : zone.theme === 'route'
+          ? ['#9dbb63', '#71964a', '#49682f']
+          : vale
+            ? ['#a8c46a', '#7fa653', '#55763a']
+            : ['#b5c46e', '#8cab57', '#5d7f3e'];
   const rects = (list, className, rx = 14) =>
     list.map(([x, y, w, h], i) => (
       <rect
@@ -641,6 +643,30 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
                 rx="3"
               />
             </g>
+          ) : prop.kind === 'fountain' ? (
+            <g key={`prop${i}`} className="im-fountain">
+              <circle cx={prop.pos[0] * 10} cy={prop.pos[1] * 10} r="17" />
+              <circle
+                className="im-fountain-core"
+                cx={prop.pos[0] * 10}
+                cy={prop.pos[1] * 10}
+                r="6"
+              />
+            </g>
+          ) : prop.kind === 'stall' ? (
+            <path
+              key={`prop${i}`}
+              className="im-stall"
+              d={`M ${prop.pos[0] * 10 - 20} ${prop.pos[1] * 10 + 12} L ${prop.pos[0] * 10} ${prop.pos[1] * 10 - 16} L ${prop.pos[0] * 10 + 20} ${prop.pos[1] * 10 + 12} Z`}
+            />
+          ) : prop.kind === 'lamp' ? (
+            <circle
+              key={`prop${i}`}
+              className="im-lamp"
+              cx={prop.pos[0] * 10}
+              cy={prop.pos[1] * 10}
+              r="5"
+            />
           ) : prop.kind === 'tent' ? (
             <path
               key={`prop${i}`}
@@ -884,7 +910,7 @@ export default function InnerMap({ zone, version, embedded = false }) {
                 <Icon size={12} aria-hidden="true" />
                 {pin.label && (
                   <span
-                    className={`im-pin-label ${pin.pos[0] > floorWidth * 0.62 ? 'im-pin-label-left' : ''} ${pin.pos[1] < floorHeight * 0.16 ? 'im-pin-label-below' : ''}`}
+                    className={`im-pin-label ${pin.pos[0] > floorWidth * 0.55 ? 'im-pin-label-left' : ''} ${pin.pos[1] < floorHeight * 0.16 ? 'im-pin-label-below' : ''}`}
                   >
                     {pin.pt ?? pin.name}
                   </span>
