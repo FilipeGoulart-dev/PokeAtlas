@@ -37,50 +37,72 @@ test('áreas identificadas dos dados atuais aparecem nos destinos corretos do ma
   }
   assert.ok(group('pallet').records.some((r) => r.pokemonName === 'Pidgey' && r.weight === 20));
   assert.ok(group('forest').records.some((r) => r.pokemonName === 'Bulbasaur'));
-  assert.equal(mapNodeForArea('Pokémon aquáticos dos lagos (nado; Vara Boa)'), 'unmapped');
-  assert.ok(
-    group('unmapped').areas.some((a) => a.name === 'Pokémon aquáticos dos lagos (nado; Vara Boa)'),
-  );
+  assert.equal(mapNodeForArea('Pokémon aquáticos dos lagos (nado)'), 'unmapped');
+  assert.ok(group('unmapped').areas.some((a) => a.name === 'Pokémon aquáticos dos lagos (nado)'));
 });
 
 test('os 46 pontos do PUE têm destinos próprios, incluindo marcos sem encontros', () => {
   assert.equal(places.filter(({ entrance }) => !entrance).length, 46);
   assert.equal(new Set(places.map(({ id }) => id)).size, places.length);
-  assert.equal(new Set(places.filter(({ entrance }) => !entrance).map(({ mapId }) => mapId)).size, 46);
+  assert.equal(
+    new Set(places.filter(({ entrance }) => !entrance).map(({ mapId }) => mapId)).size,
+    46,
+  );
   assert.ok(places.every(({ mapId }) => group(mapId) && mapId !== 'unmapped'));
   assert.equal(places.filter(({ kind }) => kind === 'route').length, 26);
   assert.deepEqual(
     places.filter(({ marker, entrance }) => marker && !entrance).map(({ id, x, y }) => [id, x, y]),
-    [['rt_4', .547, .228], ['rt_7', .547, .385], ['rt_16', .445, .352], ['rt_22', .273, .479]],
+    [
+      ['rt_4', 0.547, 0.228],
+      ['rt_7', 0.547, 0.385],
+      ['rt_16', 0.445, 0.352],
+      ['rt_22', 0.273, 0.479],
+    ],
   );
   const anchors = Object.fromEntries(
     places.filter(({ nearby }) => nearby).map(({ mapId, nearby }) => [mapId, nearby]),
   );
   assert.deepEqual(anchors, {
-    cerulean: ['cerulean-cave'], lavender: ['tower'], cinnabar: ['volcano'],
-    'route-2': ['diglett'], 'route-10': ['power'], 'route-11': ['diglett'],
+    cerulean: ['cerulean-cave'],
+    lavender: ['tower'],
+    cinnabar: ['volcano'],
+    'route-2': ['diglett'],
+    'route-10': ['power'],
+    'route-11': ['diglett'],
   });
   for (const id of Object.values(anchors).flat()) assert.ok(group(id).records.length > 0);
   assert.equal(group('sea-cottage').records.length, 0);
   assert.ok(group('mill-hill').records.length > 0);
-  for (const [query, id] of [['Sea Cottage', 'sea-cottage'], ['Colina dos Moinhos', 'mill-hill'], ['GaleFord', 'galeford']]) {
-    assert.ok(searchMapGroups(region.groups, { query }).some((destination) => destination.id === id));
+  for (const [query, id] of [
+    ['Sea Cottage', 'sea-cottage'],
+    ['Colina dos Moinhos', 'mill-hill'],
+    ['GaleFord', 'galeford'],
+  ]) {
+    assert.ok(
+      searchMapGroups(region.groups, { query }).some((destination) => destination.id === id),
+    );
   }
   assert.ok(searchMapGroups(region.groups, { layer: 'cities' }).some(({ id }) => id === 'indigo'));
 });
 
 test('as plaquinhas adicionais usam as entradas confirmadas nos mapas de zona do PUE', () => {
   const entrances = places.filter(({ entrance }) => entrance);
-  assert.deepEqual(entrances.map(({ mapId, entrance }) => [mapId, entrance.zone, entrance.world]), [
-    ['cerulean-cave', 'cerulean_city', [436, -445.9]],
-    ['power', 'route_10', [785, -403]],
-    ['tower', 'lavender_town', [744.75, -279.9]],
-    ['diglett', 'route_11', [541, -80.2]],
-    ['diglett', 'route_2', [38, -373.7]],
-    ['volcano', 'cinnabar_island', [49.4, 237]],
-  ]);
+  assert.deepEqual(
+    entrances.map(({ mapId, entrance }) => [mapId, entrance.zone, entrance.world]),
+    [
+      ['cerulean-cave', 'cerulean_city', [436, -445.9]],
+      ['power', 'route_10', [785, -403]],
+      ['tower', 'lavender_town', [744.75, -279.9]],
+      ['diglett', 'route_11', [541, -80.2]],
+      ['diglett', 'route_2', [38, -373.7]],
+      ['volcano', 'cinnabar_island', [49.4, 237]],
+    ],
+  );
   for (const { mapId, x, y, marker, plaque } of entrances) {
-    assert.ok([x, y, marker.x, marker.y].every((n) => n > 0 && n < 1), mapId);
+    assert.ok(
+      [x, y, marker.x, marker.y].every((n) => n > 0 && n < 1),
+      mapId,
+    );
     assert.ok(plaque.startsWith(group(mapId).pt), mapId);
   }
 });
@@ -109,27 +131,54 @@ test('PUE 1.0.3 indexa resgates e ovos de chefe pelo destino confirmado', () => 
     ['Zapdos', 'power', 'Ovo de chefe', 55, 55],
     ['Moltres', 'volcano', 'Ovo de chefe', 55, 55],
   ]) {
-    const records = group(destination).records.filter((row) => row.pokemonName === species && row.nodeId);
+    const records = group(destination).records.filter(
+      (row) => row.pokemonName === species && row.nodeId,
+    );
     assert.equal(records.length, 1, species);
     assert.deepEqual([records[0].method, records[0].min, records[0].max], [method, min, max]);
-    assert.ok(searchMapGroups(region.groups, { query: species }).some((row) => row.id === destination));
+    assert.ok(
+      searchMapGroups(region.groups, { query: species }).some((row) => row.id === destination),
+    );
   }
-  assert.equal(group('cerulean-cave').records.some((row) => row.pokemonName === 'Mewtwo'), false);
+  assert.equal(
+    group('cerulean-cave').records.some((row) => row.pokemonName === 'Mewtwo'),
+    false,
+  );
 });
 
-test('PUE 1.0.3 integra os pesos e as coordenadas do Vale da Grande Travessia', () => {
-  assert.equal(locations.source.name, 'Project Ultimate Evolved 1.0.3');
+test('PUE 1.0.11 integra os pesos e as coordenadas do Vale da Grande Travessia', () => {
+  assert.equal(locations.source.name, 'Project Ultimate Evolved 1.0.11');
   assert.equal(locations.coverage.encounterTables, 192);
-  assert.equal(locations.coverage.encounterRecords, 1435);
+  assert.equal(locations.coverage.encounterRecords, 1440);
   const safari = group('safari');
-  const valley = safari.records.filter(({ location }) => location.includes('Vale da Grande Travessia'));
-  assert.equal(valley.length, 27);
-  const tauros = valley.find(({ pokemonName, location }) => pokemonName === 'Tauros' && location.includes('(manada)'));
-  assert.deepEqual([tauros.min, tauros.max, tauros.weight], [26, 30, 60]);
+  const valley = safari.records.filter(({ location }) =>
+    location.includes('Vale da Grande Travessia'),
+  );
+  assert.equal(valley.length, 25);
+  const tauros = valley.find(
+    ({ pokemonName, location }) => pokemonName === 'Tauros' && location.includes('(manada)'),
+  );
+  assert.deepEqual([tauros.min, tauros.max, tauros.weight], [26, 30, 10]);
   const anchor = places.find(({ mapId }) => mapId === 'safari');
   const tunnel = anchor.landmarks.find(({ id }) => id === 'sv_tunel');
   assert.deepEqual(tunnel.world, [390.5, -73.5]);
   const herd = anchor.landmarks.find(({ table }) => table === 'safari_vale_manada');
   assert.deepEqual(herd.world, [350, -152]);
   assert.equal(places.flatMap(({ landmarks }) => landmarks ?? []).length, 16);
+});
+
+test('PUE 1.0.11 desloca os encontros de Scyther e Pinsir para o Safári', () => {
+  for (const id of [123, 127]) {
+    const encounters = locations.species[id].encounters;
+    assert.ok(encounters.length);
+    assert.ok(encounters.every(({ location }) => location.startsWith('Zona Safari')));
+    assert.ok(
+      encounters.some(({ location, period }) => location.includes('(norte)') && period === 'noite'),
+    );
+  }
+  assert.ok(
+    locations.species[132].encounters.some(
+      ({ location, disguised }) => disguised && location.includes('Gigante Caído'),
+    ),
+  );
 });

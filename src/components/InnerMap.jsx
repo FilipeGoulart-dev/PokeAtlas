@@ -15,6 +15,7 @@ import {
   Zap,
 } from 'lucide-react';
 import './InnerMap.css';
+import locations from '../data/pba-locations.js';
 import { TerrainSymbols, terrainPath } from './InnerMapTerrain.jsx';
 import { floorIdForTable } from './innerMapFloors.js';
 
@@ -51,11 +52,15 @@ export function EncounterList({ table, classPrefix = 'im' }) {
             <li key={`${entry.species}-${entry.time}-${i}`}>
               <strong>{entry.species}</strong>
               <span>
-                nv. {entry.min}–{entry.max}
+                {entry.disguised ? 'Nível varia com o encontro' : `nv. ${entry.min}–${entry.max}`}
               </span>
               <span>{periodLabel[entry.time] ?? entry.time}</span>
-              <span>peso {entry.weight}</span>
+              <span>
+                {entry.disguised ? 'Disfarçado · encontro especial' : 'peso ' + entry.weight}
+              </span>
               {entry.mode === 'swim' && <span>nadando</span>}
+              {entry.method && <span>{entry.method}</span>}
+              {entry.weather === 'rain' && <span>chuva</span>}
               {entry.herd && (
                 <span>
                   bando de {entry.herd[0]}–{entry.herd[1]}
@@ -70,8 +75,8 @@ export function EncounterList({ table, classPrefix = 'im' }) {
       {table.note ? <p className={`${classPrefix}-weight-note`}>{table.note}</p> : null}
       {table.entries.length > 0 ? (
         <p className={`${classPrefix}-weight-note`}>
-          Peso é o valor do slot na tabela do jogo, dentro da faixa do horário — não é porcentagem
-          direta.
+          {locations.source.name}. O peso é o valor do slot na tabela do jogo, dentro da faixa do
+          horário, sem equivalência direta a uma porcentagem.
         </p>
       ) : null}
     </>
@@ -858,7 +863,7 @@ export default function InnerMap({ zone, version, embedded = false, highlightTab
             <h4>
               <MapPin size={15} aria-hidden="true" /> Mapa interno
             </h4>
-            <span>Dados do jogo · {version}</span>
+            <span>Mapa · {version}</span>
           </div>
           <p className="im-inner-intro">{zone.intro}</p>
         </>

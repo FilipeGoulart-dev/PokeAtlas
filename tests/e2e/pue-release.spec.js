@@ -263,7 +263,7 @@ test('PUE 1.0.2 links Skill Swap to TM48', async ({ page }) => {
   await expect(page.locator('.item-taught-move strong')).toHaveText('Skill Swap');
 });
 
-test('PUE 1.0.3 mostra os pesos e marcos do Safári e os adversários do ginásio de Blue', async ({
+test('PUE 1.0.11 mostra os pesos e marcos do Safári e os adversários do ginásio de Blue', async ({
   page,
 }) => {
   await page.goto('/#map');
@@ -276,7 +276,7 @@ test('PUE 1.0.3 mostra os pesos e marcos do Safári e os adversários do ginási
   });
   await expect(
     safari.getByRole('button', { name: /Ver captura de Tauros em.*manada/ }),
-  ).toContainText('Peso 60');
+  ).toContainText('Peso 10');
 
   await page.goto('/#leaders');
   await page.getByRole('tab', { name: /^Adversários/ }).click();

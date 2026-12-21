@@ -2234,7 +2234,8 @@
        "max": 18,
        "weight": 43,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "mode": "swim"
       },
       {
        "species": "Goldeen",
@@ -2242,7 +2243,8 @@
        "max": 21,
        "weight": 43,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "mode": "swim"
       },
       {
        "species": "Psyduck",
@@ -2250,7 +2252,8 @@
        "max": 18,
        "weight": 10,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "mode": "swim"
       },
       {
        "species": "Slowpoke",
@@ -2258,7 +2261,8 @@
        "max": 19,
        "weight": 4,
        "time": "any",
-       "behaviour": "passive"
+       "behaviour": "passive",
+       "mode": "swim"
       }
      ]
     }

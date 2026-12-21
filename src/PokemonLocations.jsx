@@ -73,9 +73,13 @@ function EncounterRow({ encounter, pokemonId, onMapLink, onAddCaptureTarget, pla
         </div>
       </div>
       <span className="wiki-level">{encounterLevelLabel(encounter)}</span>
-      <span className="wiki-chance" aria-label={`Peso do slot: ${weight}`}>
-        Peso {formatWeight(weight)}
-      </span>
+      {encounter.disguised ? (
+        <span className="wiki-chance">Disfarçado</span>
+      ) : (
+        <span className="wiki-chance" aria-label={`Peso do slot: ${weight}`}>
+          Peso {formatWeight(weight)}
+        </span>
+      )}
       <span
         className={`wiki-period period-${period}`}
         aria-label={`Horário: ${periodLabels[period] || 'não informado'}`}

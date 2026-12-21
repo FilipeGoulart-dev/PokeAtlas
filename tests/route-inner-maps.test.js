@@ -629,14 +629,14 @@ test('spawn zones e tabelas de encontro conferem', () => {
     route_12_water: 6,
   });
   assert.deepEqual(tableCounts(data.zones['route-13']), {
-    route_13: 17,
+    route_13: 16,
     route_13_grove: 6,
-    route_13_water: 12,
+    route_13_water: 8,
   });
   assert.deepEqual(tableCounts(data.zones['route-14']), {
-    route_14: 18,
+    route_14: 17,
     route_14_grove: 9,
-    route_14_water: 12,
+    route_14_water: 9,
   });
   assert.deepEqual(tableCounts(data.zones['route-15']), {
     route_15: 18,
@@ -645,7 +645,7 @@ test('spawn zones e tabelas de encontro conferem', () => {
   assert.deepEqual(tableCounts(data.zones['route-16']), {
     route_16: 15,
     route_16_grove: 7,
-    route_16_water: 11,
+    route_16_water: 6,
   });
   assert.deepEqual(tableCounts(data.zones['route-17']), {
     route_17: 14,
@@ -745,25 +745,25 @@ test('spawn zones e tabelas de encontro conferem', () => {
   const r13 = Object.fromEntries(
     data.zones['route-13'].tables.route_13.entries.map((e) => [e.species, e.weight]),
   );
-  assert.equal(r13["Farfetch'd"], 5);
+  assert.equal(r13["Farfetch'd"], 10);
   assert.equal(r13.Ditto, 4);
   assert.ok(data.zones['route-13'].tables.route_13_water.entries.every((e) => e.mode === 'swim'));
   const r14 = Object.fromEntries(
     data.zones['route-14'].tables.route_14.entries.map((e) => [e.species, e.weight]),
   );
-  assert.equal(r14.Chansey, 3);
+  assert.equal(r14.Chansey, 1);
   const grove14 = Object.fromEntries(
     data.zones['route-14'].tables.route_14_grove.entries.map((e) => [e.species, e.weight]),
   );
-  assert.equal(grove14.Yanma, 5.38);
+  assert.equal(grove14.Yanma, 4);
   const r15 = Object.fromEntries(
     data.zones['route-15'].tables.route_15.entries.map((e) => [e.species, e.weight]),
   );
-  assert.equal(r15.Tauros, 5);
+  assert.equal(r15.Tauros, 4);
   const grove16 = Object.fromEntries(
     data.zones['route-16'].tables.route_16_grove.entries.map((e) => [e.species, e.weight]),
   );
-  assert.equal(grove16.Munchlax, 4.22);
+  assert.equal(grove16.Munchlax, 1);
   assert.ok(data.zones['route-16'].tables.route_16_water.entries.every((e) => e.mode === 'swim'));
   const r17 = Object.fromEntries(
     data.zones['route-17'].tables.route_17.entries.map((e) => [e.species, e.weight]),
