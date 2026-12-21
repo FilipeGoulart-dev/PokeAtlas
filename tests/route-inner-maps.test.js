@@ -10,8 +10,8 @@ const byCategory = (zone) => {
 };
 const find = (zone, id) => pinsOf(zone).find(({ pin }) => pin.id === id);
 
-test('mapas internos dos lotes 5 e 6 vêm do PUE 1.0.9 com as Rotas 1 a 8', () => {
-  assert.equal(data.version, 'PUE 1.0.9');
+test('mapas internos dos lotes 5, 6 e 7 vêm do PUE 1.0.11 com as Rotas 1 a 12', () => {
+  assert.equal(data.version, 'PUE 1.0.11');
   assert.deepEqual(Object.keys(data.zones), [
     'route-1',
     'route-2',
@@ -21,10 +21,15 @@ test('mapas internos dos lotes 5 e 6 vêm do PUE 1.0.9 com as Rotas 1 a 8', () =
     'route-6',
     'route-7',
     'route-8',
+    'route-9',
+    'route-10',
+    'route-11',
+    'route-12',
   ]);
-  // Trechos recortados dos retângulos de route_1.json … route_8.json
+  // Trechos recortados dos retângulos de route_1.json … route_12.json
   // (128×85,5 / 146×188 / 216×74 / 168×76 / 156×80 / 48×80 / 48×40 /
-  // 144×40): um mapa inteiro por trecho; a Rota 7 cabe num mapa só.
+  // 144×40 / 144×40 / 96×160 / 184×40 / 48×270): um mapa inteiro por
+  // trecho; a Rota 7 cabe num mapa só.
   assert.deepEqual(
     Object.values(data.zones).map((zone) =>
       zone.floors.map((floor) => `${floor.id} ${floor.width}x${floor.height}`).join(' · '),
@@ -38,6 +43,10 @@ test('mapas internos dos lotes 5 e 6 vêm do PUE 1.0.9 com as Rotas 1 a 8', () =
       'norte 48x46 · sul 48x34',
       'rota-inteira 48x40',
       'oeste 72x40 · leste 72x40',
+      'oeste 72x40 · leste 72x40',
+      'norte 96x64 · sul 96x96',
+      'oeste 92x40 · leste 92x40',
+      'norte 48x90 · centro 48x90 · sul 48x90',
     ],
   );
 });
@@ -130,6 +139,50 @@ test('contagens de pinos conferem com os arquivos do jogo', () => {
     item: 9,
     entrance: 2,
   });
+  // Rota 9: 5 sublocais, 5 NPCs/estático, 9 treinadores, 3 placas,
+  // 8 itens e 2 chegadas.
+  assert.deepEqual(byCategory(data.zones['route-9']), {
+    sublocal: 5,
+    npc: 5,
+    trainer: 9,
+    sign: 3,
+    item: 8,
+    entrance: 2,
+  });
+  // Rota 10: 5 sublocais, 1 construção, 4 NPCs/estáticos (Onix e
+  // Zapdos), 6 treinadores, 6 placas, 10 itens e 7 entradas/chegadas.
+  assert.deepEqual(byCategory(data.zones['route-10']), {
+    sublocal: 5,
+    building: 1,
+    entrance: 7,
+    npc: 4,
+    trainer: 6,
+    sign: 6,
+    item: 10,
+  });
+  // Rota 11: 3 sublocais, 1 construção, 3 NPCs/estático, 10
+  // treinadores, 2 placas, 9 itens e 3 entradas/chegadas.
+  assert.deepEqual(byCategory(data.zones['route-11']), {
+    sublocal: 3,
+    entrance: 3,
+    npc: 3,
+    trainer: 10,
+    sign: 2,
+    item: 9,
+    building: 1,
+  });
+  // Rota 12: 4 sublocais, 2 construções, 4 NPCs/estático (Snorlax,
+  // sem clareira secreta), 8 treinadores, 5 placas, 11 itens e
+  // 2 chegadas.
+  assert.deepEqual(byCategory(data.zones['route-12']), {
+    sublocal: 4,
+    building: 2,
+    npc: 4,
+    trainer: 8,
+    sign: 5,
+    item: 11,
+    entrance: 2,
+  });
 });
 
 test('pinos marcantes estão nas coordenadas de mundo dos arquivos', () => {
@@ -162,6 +215,19 @@ test('pinos marcantes estão nas coordenadas de mundo dos arquivos', () => {
   assert.deepEqual(find(data.zones['route-8'], 'r8_boss').pin.world, [703.5, -277.5]);
   assert.deepEqual(find(data.zones['route-8'], 'r8_ug_hut').pin.world, [581, -267.805]);
   assert.match(find(data.zones['route-8'], 'route8_megan').pin.detail, /Pikachu nv\. 19/);
+  assert.deepEqual(find(data.zones['route-9'], 'r9_boss').pin.world, [664.3, -414.5]);
+  assert.deepEqual(find(data.zones['route-9'], 'r9_tm40_aerial_ace').pin.world, [567.6, -441]);
+  assert.match(find(data.zones['route-9'], 'route9_caitlin').pin.detail, /Meowth nv\. 23/);
+  assert.deepEqual(find(data.zones['route-10'], 'r10_onix').pin.world, [711, -439.6]);
+  assert.deepEqual(find(data.zones['route-10'], 'static-r10_zapdos').pin.world, [785, -422.8]);
+  assert.match(find(data.zones['route-10'], 'static-r10_zapdos').pin.detail, /Silph/);
+  assert.deepEqual(find(data.zones['route-10'], 'power_plant').pin.world, [785, -403]);
+  assert.deepEqual(find(data.zones['route-11'], 'r11_boss').pin.world, [662, -88]);
+  assert.deepEqual(find(data.zones['route-11'], 'digletts_cave').pin.world, [541, -80.2]);
+  assert.match(find(data.zones['route-11'], 'route11_bernie').pin.detail, /Magneton nv\. 18/);
+  assert.deepEqual(find(data.zones['route-12'], 'static-r12_snorlax').pin.world, [741, -74]);
+  assert.match(find(data.zones['route-12'], 'static-r12_snorlax').pin.detail, /Poké Flute/);
+  assert.match(find(data.zones['route-12'], 'r12_leftovers').pin.name, /Leftovers/);
 });
 
 test('todos os pinos estão dentro do mapa, com detalhe e id único', () => {
@@ -197,6 +263,10 @@ test('spawn zones e tabelas de encontro conferem', () => {
     'route-6': 14,
     'route-7': 4,
     'route-8': 10,
+    'route-9': 10,
+    'route-10': 15,
+    'route-11': 12,
+    'route-12': 19,
   });
   const tableCounts = (zone) =>
     Object.fromEntries(Object.entries(zone.tables).map(([id, t]) => [id, t.entries.length]));
@@ -255,6 +325,27 @@ test('spawn zones e tabelas de encontro conferem', () => {
     route_8_grove: 8,
     route_8_water: 3,
   });
+  assert.deepEqual(tableCounts(data.zones['route-9']), {
+    route_9: 5,
+    route_9_ridge: 8,
+    route_9_thicket: 8,
+    route_9_water: 2,
+  });
+  assert.deepEqual(tableCounts(data.zones['route-10']), {
+    route_10: 13,
+    route_10_crag: 9,
+    power_plant_lot: 8,
+    route_10_water: 6,
+  });
+  assert.deepEqual(tableCounts(data.zones['route-11']), {
+    route_11: 11,
+    route_11_water: 2,
+  });
+  assert.deepEqual(tableCounts(data.zones['route-12']), {
+    route_12: 10,
+    route_12_grove: 5,
+    route_12_water: 6,
+  });
   // Raros e manadas conferidos nas tabelas.
   const gruta = Object.fromEntries(
     data.zones['route-1'].tables.route_1_gruta.entries.map((e) => [e.species, e.weight]),
@@ -277,6 +368,25 @@ test('spawn zones e tabelas de encontro conferem', () => {
       .every((e) => e.herd[0] >= 4),
   );
   assert.ok(data.zones['route-8'].tables.route_8_water.entries.every((e) => e.mode === 'swim'));
+  const thicket = Object.fromEntries(
+    data.zones['route-9'].tables.route_9_thicket.entries.map((e) => [e.species, e.weight]),
+  );
+  assert.equal(thicket.Pancham, 4);
+  const lot = Object.fromEntries(
+    data.zones['route-10'].tables.power_plant_lot.entries.map((e) => [e.species, e.weight]),
+  );
+  assert.equal(lot.Elekid, 4);
+  assert.ok(data.zones['route-10'].tables.route_10_water.entries.every((e) => e.mode === 'swim'));
+  const r11 = Object.fromEntries(
+    data.zones['route-11'].tables.route_11.entries.map((e) => [e.species, e.weight]),
+  );
+  assert.equal(r11['Mr. Mime'], 1);
+  assert.equal(r11.Ditto, 0);
+  const grove12 = Object.fromEntries(
+    data.zones['route-12'].tables.route_12_grove.entries.map((e) => [e.species, e.weight]),
+  );
+  assert.equal(grove12.Ledian, 4);
+  assert.ok(data.zones['route-12'].tables.route_12_water.entries.every((e) => e.mode === 'swim'));
   const rocks = Object.fromEntries(
     data.zones['route-3'].tables.route_3_rocks.entries.map((e) => [e.species, e.weight]),
   );
@@ -302,4 +412,12 @@ test('desenho usa a geometria real (árvores, grama, água, construções)', () 
   assert.equal(art('route-7', 'rota-inteira').buildings.length, 2);
   assert.equal(art('route-8', 'oeste').buildings.length, 2);
   assert.equal(art('route-8', 'leste').water.length, 1);
+  assert.equal(art('route-9', 'leste').water.length, 1);
+  assert.equal(art('route-10', 'norte').buildings.length, 1);
+  assert.ok(art('route-10', 'norte').bridges.length >= 1);
+  assert.equal(art('route-11', 'leste').buildings.length, 1);
+  assert.equal(art('route-12', 'norte').buildings.length, 1);
+  assert.equal(art('route-12', 'sul').buildings.length, 1);
+  assert.ok(art('route-12', 'centro').bridges.length >= 10);
+  assert.ok(art('route-12', 'centro').water.length >= 5);
 });

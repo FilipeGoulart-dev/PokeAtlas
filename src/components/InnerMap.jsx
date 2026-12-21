@@ -572,7 +572,6 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
         {rects(art.raised, 'im-raised', 60)}
         {rects(art.rock, 'im-outdoor-rock', 42)}
         {rects(art.paths, 'im-path', 30)}
-        {rects(art.bridges, 'im-bridge', 6)}
         {art.water.map(([x, y, w, h], i) => (
           <g key={`water${i}`}>
             <rect
@@ -593,6 +592,9 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
             />
           </g>
         ))}
+        {/* Pontes e passarelas por cima da água (a passarela da Rota 12
+            só aparece assim; nos demais mapas a ponte cruza o rio). */}
+        {rects(art.bridges, 'im-bridge', 6)}
         {rects(art.grass, 'im-tall-grass', 44)}
         {art.flowers.map(([x, y], i) => (
           <g key={`flower${i}`} className="im-flowers">
