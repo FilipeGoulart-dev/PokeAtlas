@@ -10,7 +10,7 @@ const byCategory = (zone) => {
 };
 const find = (zone, id) => pinsOf(zone).find(({ pin }) => pin.id === id);
 
-test('mapas internos dos lotes 5, 6, 7, 8 e 9 vêm do PUE 1.0.11 com as Rotas 1 a 20', () => {
+test('mapas internos dos lotes 5 a 10 vêm do PUE 1.0.11 com as Rotas 1 a 26, Casa do Mar e Morro dos Moinhos', () => {
   assert.equal(data.version, 'PUE 1.0.11');
   assert.deepEqual(Object.keys(data.zones), [
     'route-1',
@@ -33,13 +33,25 @@ test('mapas internos dos lotes 5, 6, 7, 8 e 9 vêm do PUE 1.0.11 com as Rotas 1 
     'route-18',
     'route-19',
     'route-20',
+    'route-21',
+    'route-22',
+    'route-23',
+    'route-24',
+    'route-25',
+    'sea-cottage',
+    'route-26',
+    'mill-hill',
   ]);
-  // Trechos recortados dos retângulos de route_1.json … route_20.json
-  // (128×85,5 / 146×188 / 216×74 / 168×76 / 156×80 / 48×80 / 48×40 /
-  // 144×40 / 144×40 / 96×160 / 184×40 / 48×270 / 144×48 / 48×120 /
-  // 128×40 / 96×40 / 48×320 / 120×40 / 90×120 com o canal recortado
-  // em 30 de largura / 240×40): um mapa inteiro por trecho; a Rota 7
-  // cabe num mapa só.
+  // Trechos recortados dos retângulos de route_1.json … route_26.json
+  // e galeford_city.json (128×85,5 / 146×188 / 216×74 / 168×76 /
+  // 156×80 / 48×80 / 48×40 / 144×40 / 144×40 / 96×160 / 184×40 /
+  // 48×270 / 144×48 / 48×120 / 128×40 / 96×40 / 48×320 / 120×40 /
+  // 90×120 com o canal recortado em 30 de largura / 240×40 /
+  // 130×193,5 com o canal das ilhotas recortado em 96 de largura /
+  // 92×60 / 80×220 recortada em 64 de largura / 48×80 / 144×114 /
+  // 220×70): um mapa inteiro por trecho; a Rota 7 cabe num mapa só.
+  // Casa do Mar e Morro dos Moinhos não têm arquivo próprio: são
+  // recortes da Rota 25 e da faixa oeste de Galeford, rotulados.
   assert.deepEqual(
     Object.values(data.zones).map((zone) =>
       zone.floors.map((floor) => `${floor.id} ${floor.width}x${floor.height}`).join(' · '),
@@ -65,6 +77,14 @@ test('mapas internos dos lotes 5, 6, 7, 8 e 9 vêm do PUE 1.0.11 com as Rotas 1 
       'oeste 60x40 · leste 60x40',
       'norte 30x40 · centro 30x40 · sul 30x40',
       'oeste 80x40 · centro 80x40 · leste 80x40',
+      'norte 96x64 · centro 96x64 · sul 96x65.5',
+      'oeste 46x60 · leste 46x60',
+      'norte 64x40 · centro-norte 64x60 · centro-sul 64x60 · sul 64x60',
+      'norte 48x40 · sul 48x40',
+      'oeste 71x44 · leste 73x44 · promontorio-oeste 72x34 · promontorio-leste 72x34',
+      'casa-e-mirante 56x48',
+      'oeste 72x70 · centro 74x70 · leste 74x70',
+      'norte 40x58 · sul 40x58',
     ],
   );
 });
@@ -287,6 +307,90 @@ test('contagens de pinos conferem com os arquivos do jogo', () => {
     item: 2,
     entrance: 2,
   });
+  // Rota 21: 5 sublocais, 1 estático (Gyarados, sem clareira
+  // secreta), 10 treinadores, 1 item e 1 chegada.
+  assert.deepEqual(byCategory(data.zones['route-21']), {
+    sublocal: 5,
+    trainer: 10,
+    entrance: 1,
+    npc: 1,
+    item: 1,
+  });
+  // Rota 22: 4 sublocais (incl. a Clareira dos Troncos Quebrados),
+  // 1 construção (portão da Liga), 5 NPCs/estático (Primeape),
+  // nenhuma treinadora/treinador, 4 placas, 4 itens e 2 chegadas.
+  assert.deepEqual(byCategory(data.zones['route-22']), {
+    sublocal: 4,
+    building: 1,
+    npc: 5,
+    sign: 4,
+    item: 4,
+    entrance: 2,
+  });
+  // Rota 23: 3 sublocais (incl. o Poleiro do Fearow), 1 construção
+  // (portão), 3 NPCs/estático (Fearow), 5 treinadores, 3 placas,
+  // 8 itens e as 2 portas da Victory Road.
+  assert.deepEqual(byCategory(data.zones['route-23']), {
+    sublocal: 3,
+    entrance: 2,
+    npc: 3,
+    sign: 3,
+    item: 8,
+    trainer: 5,
+    building: 1,
+  });
+  // Rota 24: 3 sublocais (Ponte Nugget, juncos e lago), 3 NPCs,
+  // 7 treinadores, 1 placa, 5 itens e 2 chegadas.
+  assert.deepEqual(byCategory(data.zones['route-24']), {
+    sublocal: 3,
+    npc: 3,
+    trainer: 7,
+    sign: 1,
+    item: 5,
+    entrance: 2,
+  });
+  // Rota 25: 7 sublocais (incl. a Enseada Escondida), 1 construção
+  // (Casa do Mar), 10 NPCs/estáticos (Staryu e Gyarados),
+  // 13 treinadores, 7 placas, 11 itens e 1 chegada.
+  assert.deepEqual(byCategory(data.zones['route-25']), {
+    sublocal: 7,
+    npc: 10,
+    trainer: 13,
+    sign: 7,
+    item: 11,
+    entrance: 1,
+    building: 1,
+  });
+  // Casa do Mar: recorte da Rota 25 — 2 sublocais, a casa,
+  // 6 NPCs/estáticos, 1 placa, 1 item e a porta.
+  assert.deepEqual(byCategory(data.zones['sea-cottage']), {
+    sublocal: 2,
+    building: 1,
+    npc: 6,
+    sign: 1,
+    item: 1,
+    entrance: 1,
+  });
+  // Rota 26: 3 sublocais, 4 NPCs (o guarda do posto entra uma vez
+  // só), 6 treinadores, 4 placas bilíngues, 6 itens e 2 chegadas.
+  assert.deepEqual(byCategory(data.zones['route-26']), {
+    sublocal: 3,
+    npc: 4,
+    trainer: 6,
+    sign: 4,
+    item: 6,
+    entrance: 2,
+  });
+  // Morro dos Moinhos: recorte de Galeford — 2 sublocais,
+  // 2 construções, 4 NPCs, 3 placas bilíngues, 3 itens e 1 chegada.
+  assert.deepEqual(byCategory(data.zones['mill-hill']), {
+    sublocal: 2,
+    building: 2,
+    npc: 4,
+    sign: 3,
+    item: 3,
+    entrance: 1,
+  });
 });
 
 test('pinos marcantes estão nas coordenadas de mundo dos arquivos', () => {
@@ -360,6 +464,35 @@ test('pinos marcantes estão nas coordenadas de mundo dos arquivos', () => {
   assert.deepEqual(find(data.zones['route-20'], 'seafoam_west').pin.world, [207, 232.1]);
   assert.match(find(data.zones['route-20'], 'route20_tiffany').pin.detail, /Seaking nv\. 42/);
   assert.match(find(data.zones['route-20'], 'r20_pearl').pin.name, /Pearl/);
+  assert.deepEqual(find(data.zones['route-21'], 'static-r21_boss').pin.world, [26.09, 118.22]);
+  assert.match(find(data.zones['route-21'], 'static-r21_boss').pin.detail, /nv\. 40/);
+  assert.match(find(data.zones['route-21'], 'route21_wade').pin.detail, /Magikarp nv\. 35/);
+  assert.deepEqual(find(data.zones['route-22'], 'r22_primeape').pin.world, [-98, -104.5]);
+  assert.match(find(data.zones['route-22'], 'static-r22_primeape').pin.detail, /nv\. 15/);
+  assert.deepEqual(find(data.zones['route-22'], 'league_gate').pin.world, [-130, -135.6]);
+  assert.deepEqual(find(data.zones['route-23'], 'r23_fearow').pin.world, [-115.5, -345.5]);
+  assert.match(find(data.zones['route-23'], 'static-r23_fearow').pin.detail, /nv\. 52/);
+  assert.deepEqual(find(data.zones['route-23'], 'victory_road_1f').pin.world, [-140, -359.4]);
+  assert.match(find(data.zones['route-23'], 'cooltrainer_rolando').pin.detail, /Charizard nv\. 55/);
+  assert.deepEqual(find(data.zones['route-24'], 'r24_tm45').pin.world, [462, -538]);
+  assert.match(find(data.zones['route-24'], 'r24_tm45').pin.name, /TM45 Attract/);
+  assert.match(find(data.zones['route-24'], 'route24_rocket').pin.detail, /Equipe Rocket/);
+  assert.deepEqual(find(data.zones['route-25'], 'sea_cottage').pin.world, [606, -541.43]);
+  assert.deepEqual(find(data.zones['route-25'], 'r25n_enseada').pin.world, [513.1, -565.5]);
+  assert.match(find(data.zones['route-25'], 'static-r25_gyarados').pin.detail, /nv\. 27/);
+  assert.match(find(data.zones['route-25'], 'r25_tm43').pin.name, /TM43 X-Scissor/);
+  assert.deepEqual(find(data.zones['sea-cottage'], 'sea_cottage').pin.world, [606, -541.43]);
+  assert.match(find(data.zones['sea-cottage'], 'npc-misty-sea-cottage').pin.detail, /Gyarados/);
+  assert.match(data.zones['sea-cottage'].note, /recorte da Rota 25/);
+  assert.deepEqual(find(data.zones['route-26'], 'pond').pin.world, [-257, -140.5]);
+  assert.match(find(data.zones['route-26'], 'pue_r26_cooltrainer_iris').pin.detail, /Skarmory nv\. 30/);
+  assert.match(
+    find(data.zones['route-26'], 'sign-CheckpointNotice').pin.detail,
+    /quatro INSÍGNIAS/,
+  );
+  assert.deepEqual(find(data.zones['mill-hill'], 'mill-hill-top').pin.world, [-475, -162]);
+  assert.match(find(data.zones['mill-hill'], 'sign-HillSign').pin.detail, /MORRO DOS MOINHOS/);
+  assert.match(data.zones['mill-hill'].note, /recorte da faixa oeste/);
 });
 
 test('todos os pinos estão dentro do mapa, com detalhe e id único', () => {
@@ -385,7 +518,7 @@ test('spawn zones e tabelas de encontro conferem', () => {
     ]),
   );
   // Soma dos trechos: zonas na fronteira entre trechos são recortadas
-  // nos dois mapas (Rotas 3, 4, 17, 18 e 19), por isso passa do total
+  // nos dois mapas (Rotas 3, 4, 17, 18, 19, 21, 22, 23 e 25), por isso passa do total
   // de spawn zones.
   assert.deepEqual(habitatCounts, {
     'route-1': 17,
@@ -408,6 +541,14 @@ test('spawn zones e tabelas de encontro conferem', () => {
     'route-18': 14,
     'route-19': 32,
     'route-20': 37,
+    'route-21': 42,
+    'route-22': 12,
+    'route-23': 13,
+    'route-24': 9,
+    'route-25': 19,
+    'sea-cottage': 4,
+    'route-26': 5,
+    'mill-hill': 3,
   });
   const tableCounts = (zone) =>
     Object.fromEntries(Object.entries(zone.tables).map(([id, t]) => [id, t.entries.length]));
@@ -521,6 +662,45 @@ test('spawn zones e tabelas de encontro conferem', () => {
     route_20_grove: 8,
     route_20_water: 11,
   });
+  assert.deepEqual(tableCounts(data.zones['route-21']), {
+    route_21_grass: 4,
+    route_21_grove: 9,
+    route_21_water: 10,
+  });
+  assert.deepEqual(tableCounts(data.zones['route-22']), {
+    route_22: 14,
+    route_22_grove: 6,
+    route_22_lake: 8,
+  });
+  assert.deepEqual(tableCounts(data.zones['route-23']), {
+    route_23: 15,
+    route_23_river: 4,
+  });
+  assert.deepEqual(tableCounts(data.zones['route-24']), {
+    route_24: 9,
+    route_24_water: 7,
+  });
+  assert.deepEqual(tableCounts(data.zones['route-25']), {
+    route_25: 9,
+    route_25_cove: 1,
+    route_25_water: 8,
+    route_25_enseada: 6,
+    route_25_pocas: 4,
+    route_25_promontorio: 11,
+    route_25_promontorio_horda: 6,
+  });
+  assert.deepEqual(tableCounts(data.zones['sea-cottage']), {
+    route_25_cove: 1,
+    route_25_water: 8,
+  });
+  assert.deepEqual(tableCounts(data.zones['route-26']), {
+    route_26: 23,
+    route_26_lake: 4,
+  });
+  assert.deepEqual(tableCounts(data.zones['mill-hill']), {
+    galeford_hill: 8,
+    galeford_river: 7,
+  });
   // Raros e manadas conferidos nas tabelas.
   const gruta = Object.fromEntries(
     data.zones['route-1'].tables.route_1_gruta.entries.map((e) => [e.species, e.weight]),
@@ -598,6 +778,39 @@ test('spawn zones e tabelas de encontro conferem', () => {
   assert.equal(r18.Pidgeot, 1);
   assert.equal(r18.Lickitung, 10);
   assert.ok(data.zones['route-19'].tables.route_19_water.entries.every((e) => e.mode === 'swim'));
+  const grass21 = Object.fromEntries(
+    data.zones['route-21'].tables.route_21_grass.entries.map((e) => [e.species, e.weight]),
+  );
+  assert.equal(grass21.Tangela, 1);
+  assert.equal(grass21.Ditto, 0);
+  assert.ok(data.zones['route-21'].tables.route_21_water.entries.every((e) => e.mode === 'swim'));
+  const sea21 = Object.fromEntries(
+    data.zones['route-21'].tables.route_21_water.entries.map((e) => [e.species, e.weight]),
+  );
+  assert.equal(sea21.Vaporeon, 1);
+  assert.ok(data.zones['route-22'].tables.route_22_lake.entries.every((e) => e.mode === 'swim'));
+  const r23 = Object.fromEntries(
+    data.zones['route-23'].tables.route_23.entries.map((e) => [e.species, e.weight]),
+  );
+  assert.equal(r23.Ditto, 0);
+  const sea24 = Object.fromEntries(
+    data.zones['route-24'].tables.route_24_water.entries.map((e) => [e.species, e.weight]),
+  );
+  assert.equal(sea24.Squirtle, 0.3);
+  const cove25 = data.zones['route-25'].tables.route_25_cove.entries;
+  assert.deepEqual(
+    cove25.map((e) => [e.species, e.weight]),
+    [['Krabby', 100]],
+  );
+  assert.ok(
+    data.zones['route-25'].tables.route_25_promontorio_horda.entries
+      .filter((e) => e.herd)
+      .every((e) => e.herd[0] >= 4),
+  );
+  const hill = Object.fromEntries(
+    data.zones['mill-hill'].tables.galeford_hill.entries.map((e) => [e.species, e.weight]),
+  );
+  assert.equal(hill.Skarmory, 3);
   const sea20 = Object.fromEntries(
     data.zones['route-20'].tables.route_20_water.entries.map((e) => [e.species, e.weight]),
   );
@@ -651,4 +864,18 @@ test('desenho usa a geometria real (árvores, grama, água, construções)', () 
   assert.ok(art('route-20', 'oeste').sand.length >= 1);
   assert.ok(art('route-20', 'centro').sand.length >= 1);
   assert.ok(art('route-20', 'leste').water.length >= 1);
+  assert.ok(art('route-21', 'centro').sand.length >= 1);
+  assert.ok(art('route-21', 'norte').grass.length >= 1);
+  assert.equal(art('route-22', 'oeste').buildings.length, 1);
+  assert.ok(art('route-22', 'oeste').water.length >= 1);
+  assert.equal(art('route-23', 'sul').buildings.length, 1);
+  assert.ok(art('route-23', 'sul').water.length >= 1);
+  assert.ok(art('route-24', 'sul').bridges.length >= 1);
+  assert.equal(art('route-25', 'leste').buildings.length, 1);
+  assert.ok(art('route-25', 'promontorio-oeste').water.length >= 1);
+  assert.equal(art('sea-cottage', 'casa-e-mirante').buildings.length, 1);
+  assert.ok(art('route-26', 'centro').water.length >= 1);
+  assert.ok(art('route-26', 'leste').trees.length > 100);
+  assert.equal(art('mill-hill', 'norte').buildings.length, 1);
+  assert.equal(art('mill-hill', 'sul').buildings.length, 1);
 });
