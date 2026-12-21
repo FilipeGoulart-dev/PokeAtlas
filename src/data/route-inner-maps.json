@@ -1,6 +1,6 @@
 {
  "version": "PUE 1.0.9",
- "source": "data/maps/route_1.json, route_2.json, route_3.json e route_4.json, data/encounters/route_*.json, pond_swim.json e data/trainers.json do PUE 1.0.9",
+ "source": "data/maps/route_1.json a route_8.json, data/encounters/route_*.json, pond_swim.json e data/trainers.json do PUE 1.0.9",
  "zones": {
   "route-1": {
    "id": "route-1",
@@ -3183,7 +3183,7 @@
        ],
        "label": true,
        "table": "route_1_gruta",
-       "detail": "Clareira secreta no extremo sudeste da trilha leste, com tabela própria: Pichu, Abra, Clefairy, Vulpix, Eevee e o Togepi de peso 8."
+       "detail": "Clareira secreta no extremo sudeste da trilha leste, com tabela própria: Pichu, Abra e Vulpix, e os raros Eevee e Togepi de peso 1."
       },
       {
        "id": "sea-breeze-lookout",
@@ -3910,7 +3910,7 @@
        "species": "Rattata",
        "min": 3,
        "max": 5,
-       "weight": 30,
+       "weight": 40,
        "time": "day",
        "behaviour": "aggressive",
        "herd": [
@@ -3922,7 +3922,7 @@
        "species": "Sentret",
        "min": 3,
        "max": 5,
-       "weight": 30,
+       "weight": 10,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -3934,7 +3934,7 @@
        "species": "Starly",
        "min": 3,
        "max": 5,
-       "weight": 20,
+       "weight": 10,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -3946,7 +3946,7 @@
        "species": "Zubat",
        "min": 3,
        "max": 5,
-       "weight": 40,
+       "weight": 80,
        "time": "night",
        "behaviour": "aggressive",
        "herd": [
@@ -3958,7 +3958,7 @@
        "species": "Hoothoot",
        "min": 3,
        "max": 5,
-       "weight": 25,
+       "weight": 10,
        "time": "night",
        "behaviour": "passive",
        "herd": [
@@ -3970,7 +3970,7 @@
        "species": "Poochyena",
        "min": 3,
        "max": 5,
-       "weight": 25,
+       "weight": 10,
        "time": "night",
        "behaviour": "aggressive",
        "herd": [
@@ -3984,37 +3984,29 @@
      "area": "Hidden Glade",
      "areaPt": "Shimmer Glade (clareira secreta)",
      "floor": "trilha-leste",
-     "note": "Tabela própria da clareira secreta do sudeste: Eevee, Clefairy e o Togepi de peso 8.",
+     "note": "Tabela própria da clareira secreta do sudeste: Eevee e Togepi têm peso 1.",
      "entries": [
-      {
-       "species": "Pichu",
-       "min": 4,
-       "max": 6,
-       "weight": 28,
-       "time": "any",
-       "behaviour": "passive"
-      },
       {
        "species": "Abra",
        "min": 5,
        "max": 6,
-       "weight": 20,
+       "weight": 32.67,
        "time": "any",
        "behaviour": "flee"
-      },
-      {
-       "species": "Clefairy",
-       "min": 5,
-       "max": 6,
-       "weight": 18,
-       "time": "any",
-       "behaviour": "passive"
       },
       {
        "species": "Vulpix",
        "min": 5,
        "max": 6,
-       "weight": 14,
+       "weight": 32.67,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Pichu",
+       "min": 4,
+       "max": 6,
+       "weight": 32.67,
        "time": "any",
        "behaviour": "passive"
       },
@@ -4022,7 +4014,7 @@
        "species": "Eevee",
        "min": 5,
        "max": 6,
-       "weight": 12,
+       "weight": 1,
        "time": "any",
        "behaviour": "passive"
       },
@@ -4030,7 +4022,7 @@
        "species": "Togepi",
        "min": 5,
        "max": 5,
-       "weight": 8,
+       "weight": 1,
        "time": "any",
        "behaviour": "passive"
       }
@@ -4045,7 +4037,7 @@
        "species": "Magikarp",
        "min": 2,
        "max": 4,
-       "weight": 100,
+       "weight": 23.33,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -4054,7 +4046,7 @@
        "species": "Poliwag",
        "min": 2,
        "max": 4,
-       "weight": 60,
+       "weight": 23.33,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -4063,16 +4055,7 @@
        "species": "Goldeen",
        "min": 3,
        "max": 4,
-       "weight": 20,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Magikarp",
-       "min": 2,
-       "max": 4,
-       "weight": 20,
+       "weight": 23.33,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -4081,7 +4064,7 @@
        "species": "Wooper",
        "min": 3,
        "max": 6,
-       "weight": 30,
+       "weight": 10,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -4090,7 +4073,7 @@
        "species": "Tympole",
        "min": 3,
        "max": 6,
-       "weight": 20,
+       "weight": 10,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -4099,7 +4082,7 @@
        "species": "Chewtle",
        "min": 3,
        "max": 6,
-       "weight": 15,
+       "weight": 10,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -6445,7 +6428,7 @@
        ],
        "label": true,
        "table": "route_2_nascente",
-       "detail": "Clareira secreta no extremo noroeste do prado, com tabela própria: Marill, Psyduck, Slowpoke e o Dratini de peso 2,48."
+       "detail": "Clareira secreta no extremo noroeste do prado, com tabela própria: Psyduck, Slowpoke e o Marill de peso 10."
       },
       {
        "id": "creek-meadow",
@@ -8565,7 +8548,7 @@
        "species": "Pidgey",
        "min": 5,
        "max": 7,
-       "weight": 34,
+       "weight": 18.67,
        "time": "day",
        "behaviour": "flee",
        "herd": [
@@ -8577,7 +8560,7 @@
        "species": "Rattata",
        "min": 5,
        "max": 7,
-       "weight": 28,
+       "weight": 18.67,
        "time": "day",
        "behaviour": "aggressive",
        "herd": [
@@ -8589,7 +8572,7 @@
        "species": "Nidoran F",
        "min": 5,
        "max": 8,
-       "weight": 24,
+       "weight": 18.67,
        "time": "day",
        "behaviour": "passive"
       },
@@ -8597,7 +8580,7 @@
        "species": "Nidoran M",
        "min": 5,
        "max": 8,
-       "weight": 24,
+       "weight": 10,
        "time": "day",
        "behaviour": "passive"
       },
@@ -8605,7 +8588,7 @@
        "species": "Spearow",
        "min": 5,
        "max": 7,
-       "weight": 20,
+       "weight": 10,
        "time": "day",
        "behaviour": "aggressive"
       },
@@ -8621,7 +8604,7 @@
        "species": "Hoppip",
        "min": 5,
        "max": 7,
-       "weight": 14,
+       "weight": 10,
        "time": "day",
        "behaviour": "passive"
       },
@@ -8629,15 +8612,7 @@
        "species": "Ledyba",
        "min": 5,
        "max": 7,
-       "weight": 12,
-       "time": "day",
-       "behaviour": "passive"
-      },
-      {
-       "species": "Pikachu",
-       "min": 6,
-       "max": 8,
-       "weight": 5.17,
+       "weight": 4,
        "time": "day",
        "behaviour": "passive"
       },
@@ -8645,23 +8620,7 @@
        "species": "Oddish",
        "min": 5,
        "max": 7,
-       "weight": 30,
-       "time": "night",
-       "behaviour": "passive"
-      },
-      {
-       "species": "Hoothoot",
-       "min": 5,
-       "max": 7,
-       "weight": 30,
-       "time": "night",
-       "behaviour": "passive"
-      },
-      {
-       "species": "Spinarak",
-       "min": 5,
-       "max": 7,
-       "weight": 20,
+       "weight": 45,
        "time": "night",
        "behaviour": "passive"
       },
@@ -8669,13 +8628,21 @@
        "species": "Zubat",
        "min": 5,
        "max": 7,
-       "weight": 20,
+       "weight": 45,
        "time": "night",
        "behaviour": "aggressive",
        "herd": [
         2,
         3
        ]
+      },
+      {
+       "species": "Hoothoot",
+       "min": 5,
+       "max": 7,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "passive"
       }
      ]
     },
@@ -8768,7 +8735,7 @@
        "species": "Poliwag",
        "min": 5,
        "max": 7,
-       "weight": 50,
+       "weight": 26.67,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -8777,7 +8744,7 @@
        "species": "Magikarp",
        "min": 4,
        "max": 6,
-       "weight": 40,
+       "weight": 26.67,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -8786,7 +8753,7 @@
        "species": "Goldeen",
        "min": 5,
        "max": 7,
-       "weight": 22,
+       "weight": 26.67,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -8795,7 +8762,7 @@
        "species": "Psyduck",
        "min": 6,
        "max": 8,
-       "weight": 14,
+       "weight": 10,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -8804,7 +8771,7 @@
        "species": "Wooper",
        "min": 5,
        "max": 7,
-       "weight": 14,
+       "weight": 10,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -8815,21 +8782,13 @@
      "area": "Hidden Spring",
      "areaPt": "Nascente Escondida (clareira secreta)",
      "floor": "prado",
-     "note": "Tabela própria da nascente do noroeste: o Dratini tem peso 2,48.",
+     "note": "Tabela própria da nascente do noroeste: o Marill tem peso 10.",
      "entries": [
-      {
-       "species": "Marill",
-       "min": 6,
-       "max": 8,
-       "weight": 30,
-       "time": "any",
-       "behaviour": "passive"
-      },
       {
        "species": "Psyduck",
        "min": 6,
        "max": 8,
-       "weight": 30,
+       "weight": 45,
        "time": "any",
        "behaviour": "passive"
       },
@@ -8837,15 +8796,15 @@
        "species": "Slowpoke",
        "min": 6,
        "max": 8,
-       "weight": 20,
+       "weight": 45,
        "time": "any",
        "behaviour": "passive"
       },
       {
-       "species": "Dratini",
-       "min": 7,
+       "species": "Marill",
+       "min": 6,
        "max": 8,
-       "weight": 2.48,
+       "weight": 10,
        "time": "any",
        "behaviour": "passive"
       }
@@ -8860,7 +8819,7 @@
        "species": "Magikarp",
        "min": 2,
        "max": 4,
-       "weight": 100,
+       "weight": 23.33,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -8869,7 +8828,7 @@
        "species": "Poliwag",
        "min": 2,
        "max": 4,
-       "weight": 60,
+       "weight": 23.33,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -8878,16 +8837,7 @@
        "species": "Goldeen",
        "min": 3,
        "max": 4,
-       "weight": 20,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Magikarp",
-       "min": 2,
-       "max": 4,
-       "weight": 20,
+       "weight": 23.33,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -8896,7 +8846,7 @@
        "species": "Wooper",
        "min": 3,
        "max": 6,
-       "weight": 30,
+       "weight": 10,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -8905,7 +8855,7 @@
        "species": "Tympole",
        "min": 3,
        "max": 6,
-       "weight": 20,
+       "weight": 10,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -8914,7 +8864,7 @@
        "species": "Chewtle",
        "min": 3,
        "max": 6,
-       "weight": 15,
+       "weight": 10,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -13320,7 +13270,7 @@
        "species": "Spearow",
        "min": 8,
        "max": 10,
-       "weight": 30,
+       "weight": 17.33,
        "time": "day",
        "behaviour": "aggressive",
        "herd": [
@@ -13332,7 +13282,7 @@
        "species": "Sandshrew",
        "min": 8,
        "max": 10,
-       "weight": 26,
+       "weight": 17.33,
        "time": "day",
        "behaviour": "passive"
       },
@@ -13340,31 +13290,15 @@
        "species": "Mankey",
        "min": 8,
        "max": 11,
-       "weight": 22,
+       "weight": 17.33,
        "time": "day",
        "behaviour": "aggressive"
-      },
-      {
-       "species": "Nidoran F",
-       "min": 8,
-       "max": 10,
-       "weight": 16,
-       "time": "day",
-       "behaviour": "passive"
-      },
-      {
-       "species": "Nidoran M",
-       "min": 8,
-       "max": 10,
-       "weight": 16,
-       "time": "day",
-       "behaviour": "passive"
       },
       {
        "species": "Rattata",
        "min": 8,
        "max": 10,
-       "weight": 20,
+       "weight": 10,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -13373,10 +13307,26 @@
        ]
       },
       {
+       "species": "Nidoran F",
+       "min": 8,
+       "max": 10,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Nidoran M",
+       "min": 8,
+       "max": 10,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
        "species": "Phanpy",
        "min": 9,
        "max": 11,
-       "weight": 8,
+       "weight": 10,
        "time": "day",
        "behaviour": "passive"
       },
@@ -13384,7 +13334,15 @@
        "species": "Mareep",
        "min": 8,
        "max": 10,
-       "weight": 8,
+       "weight": 4,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Scatterbug",
+       "min": 7,
+       "max": 9,
+       "weight": 4,
        "time": "day",
        "behaviour": "passive"
       },
@@ -13409,27 +13367,27 @@
        ]
       },
       {
-       "species": "Jigglypuff",
-       "min": 8,
-       "max": 10,
-       "weight": 14,
-       "time": "night",
-       "behaviour": "passive"
-      },
-      {
        "species": "Koffing",
        "min": 8,
        "max": 10,
-       "weight": 14,
+       "weight": 30,
        "time": "night",
        "behaviour": "passive"
       },
       {
-       "species": "Scatterbug",
+       "species": "Jigglypuff",
+       "min": 8,
+       "max": 10,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Ditto",
        "min": 7,
-       "max": 9,
-       "weight": 6.08,
-       "time": "day",
+       "max": 11,
+       "weight": 0,
+       "time": "any",
        "behaviour": "passive"
       }
      ]
@@ -13444,7 +13402,7 @@
        "species": "Spearow",
        "min": 8,
        "max": 10,
-       "weight": 34,
+       "weight": 30,
        "time": "day",
        "behaviour": "aggressive",
        "herd": [
@@ -13456,7 +13414,7 @@
        "species": "Mankey",
        "min": 8,
        "max": 10,
-       "weight": 28,
+       "weight": 30,
        "time": "day",
        "behaviour": "aggressive",
        "herd": [
@@ -13468,7 +13426,7 @@
        "species": "Sandshrew",
        "min": 8,
        "max": 10,
-       "weight": 24,
+       "weight": 30,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -13480,7 +13438,7 @@
        "species": "Rattata",
        "min": 8,
        "max": 10,
-       "weight": 20,
+       "weight": 10,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -13492,7 +13450,7 @@
        "species": "Zubat",
        "min": 8,
        "max": 10,
-       "weight": 40,
+       "weight": 50,
        "time": "night",
        "behaviour": "aggressive",
        "herd": [
@@ -13504,13 +13462,21 @@
        "species": "Ekans",
        "min": 8,
        "max": 10,
-       "weight": 24,
+       "weight": 50,
        "time": "night",
        "behaviour": "passive",
        "herd": [
         4,
         5
        ]
+      },
+      {
+       "species": "Ditto",
+       "min": 8,
+       "max": 10,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive"
       }
      ]
     },
@@ -13559,6 +13525,14 @@
        "weight": 4,
        "time": "night",
        "behaviour": "passive"
+      },
+      {
+       "species": "Ditto",
+       "min": 8,
+       "max": 11,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive"
       }
      ]
     },
@@ -13572,7 +13546,7 @@
        "species": "Geodude",
        "min": 8,
        "max": 10,
-       "weight": 50,
+       "weight": 95.7,
        "time": "any",
        "behaviour": "passive"
       },
@@ -13580,7 +13554,7 @@
        "species": "Rhyhorn",
        "min": 10,
        "max": 12,
-       "weight": 1.59,
+       "weight": 4,
        "time": "any",
        "behaviour": "passive"
       },
@@ -13588,9 +13562,9 @@
        "species": "Charmander",
        "min": 9,
        "max": 12,
-       "weight": 1.63,
+       "weight": 0.3,
        "time": "any",
-       "behaviour": "flee"
+       "behaviour": "passive"
       }
      ]
     },
@@ -13603,7 +13577,7 @@
        "species": "Geodude",
        "min": 7,
        "max": 10,
-       "weight": 50,
+       "weight": 100,
        "time": "any",
        "behaviour": "passive"
       }
@@ -16583,7 +16557,7 @@
        ],
        "label": true,
        "table": "route_4_cratera",
-       "detail": "Clareira secreta do Vale Baixo, com tabela própria: Geodude de dia, Clefairy à noite, Solrock, Lunatone e Elgyem. A estaca prateada marca o local de pesquisa G-04."
+       "detail": "Clareira secreta do Vale Baixo, com tabela própria: Geodude de dia, Clefairy de dia e à noite, e os raros Solrock, Lunatone, Elgyem e Cleffa. A estaca prateada marca o local de pesquisa G-04."
       },
       {
        "id": "npc-dona-iris",
@@ -16987,7 +16961,7 @@
      "area": "Little Crater",
      "areaPt": "Little Crater (clareira secreta)",
      "floor": "vale-leste",
-     "note": "Geodude de dia, Clefairy à noite, e os raros Solrock, Lunatone e Elgyem.",
+     "note": "Geodude de dia, Clefairy de dia e à noite, e os raros Solrock, Lunatone, Elgyem e Cleffa.",
      "entries": [
       {
        "species": "Geodude",
@@ -17044,6 +17018,14 @@
        "weight": 4,
        "time": "night",
        "behaviour": "passive"
+      },
+      {
+       "species": "Ditto",
+       "min": 10,
+       "max": 13,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive"
       }
      ]
     },
@@ -17056,25 +17038,7 @@
        "species": "Poliwag",
        "min": 10,
        "max": 12,
-       "weight": 40,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Wooper",
-       "min": 10,
-       "max": 12,
-       "weight": 30,
-       "time": "any",
-       "behaviour": "passive",
-       "mode": "swim"
-      },
-      {
-       "species": "Marill",
-       "min": 10,
-       "max": 12,
-       "weight": 20,
+       "weight": 26.67,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -17083,7 +17047,7 @@
        "species": "Magikarp",
        "min": 8,
        "max": 12,
-       "weight": 30,
+       "weight": 26.67,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -17092,7 +17056,7 @@
        "species": "Psyduck",
        "min": 11,
        "max": 13,
-       "weight": 10,
+       "weight": 26.67,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -17101,17 +17065,17 @@
        "species": "Wooper",
        "min": 10,
        "max": 12,
-       "weight": 40,
-       "time": "night",
+       "weight": 10,
+       "time": "any",
        "behaviour": "passive",
        "mode": "swim"
       },
       {
-       "species": "Poliwag",
+       "species": "Marill",
        "min": 10,
        "max": 12,
-       "weight": 30,
-       "time": "night",
+       "weight": 10,
+       "time": "any",
        "behaviour": "passive",
        "mode": "swim"
       }
@@ -17170,7 +17134,7 @@
        "species": "Geodude",
        "min": 8,
        "max": 12,
-       "weight": 50,
+       "weight": 96,
        "time": "any",
        "behaviour": "passive"
       },
@@ -17178,7 +17142,7 @@
        "species": "Rhyhorn",
        "min": 10,
        "max": 14,
-       "weight": 1.55,
+       "weight": 4,
        "time": "any",
        "behaviour": "passive"
       }
@@ -17196,6 +17160,8796 @@
        "weight": 100,
        "time": "any",
        "behaviour": "passive"
+      }
+     ]
+    }
+   }
+  },
+  "route-5": {
+   "id": "route-5",
+   "name": "Route 5",
+   "pt": "Rota 5",
+   "theme": "route",
+   "unit": "trecho",
+   "intro": "A Rota 5 inteira, desenhada da geometria do jogo: a estrada de Cerulean City ao portão sul de Saffron City, o canal e a lagoa a oeste, a Creche Pokémon com os hóspedes no cercado, o pomar, a casa do Caminho Subterrâneo e a Clareira do Ronrono do Persian — e, a leste, os Pastos da Creche, com a Pista dos Pastos, o Campo das Ovelhas, o Berçário e o Ninhal. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.",
+   "note": "O portão de Saffron fica fechado enquanto a Equipe Rocket ocupa a cidade (fala do guia nos dados); o Caminho Subterrâneo liga Cerulean City a Vermilion City por baixo de Saffron. Entradas marcadas “nadando” são do canal e da lagoa.",
+   "defaultFloor": "sul",
+   "defaultPin": "r5_boss",
+   "floors": [
+    {
+     "id": "norte",
+     "label": "Norte (canal)",
+     "pt": "Trecho norte da Rota 5",
+     "origin": [
+      432,
+      -386
+     ],
+     "width": 96,
+     "height": 41,
+     "art": {
+      "paths": [
+       [
+        51,
+        0,
+        3,
+        5
+       ],
+       [
+        47,
+        5,
+        7,
+        3
+       ],
+       [
+        47,
+        5,
+        3,
+        15
+       ],
+       [
+        44,
+        17,
+        6,
+        3
+       ],
+       [
+        44,
+        17,
+        3,
+        20
+       ],
+       [
+        44,
+        37,
+        5,
+        3
+       ],
+       [
+        46,
+        40,
+        3,
+        1
+       ],
+       [
+        49,
+        35.6,
+        47,
+        2.6
+       ]
+      ],
+      "water": [
+       [
+        2.5,
+        0,
+        11.5,
+        3
+       ],
+       [
+        2.5,
+        3,
+        10.2,
+        3
+       ],
+       [
+        2.5,
+        6,
+        10.7,
+        3
+       ],
+       [
+        2.5,
+        9,
+        11.1,
+        3
+       ],
+       [
+        2.5,
+        12,
+        11.3,
+        3
+       ],
+       [
+        2.5,
+        15,
+        11.2,
+        3
+       ],
+       [
+        2.5,
+        18,
+        10.9,
+        3
+       ],
+       [
+        2.5,
+        21,
+        10.4,
+        3
+       ],
+       [
+        2.5,
+        24,
+        9.9,
+        3
+       ],
+       [
+        2.5,
+        27,
+        9.4,
+        3
+       ],
+       [
+        2.5,
+        30,
+        9,
+        3
+       ],
+       [
+        2.5,
+        33,
+        8.9,
+        3
+       ],
+       [
+        2.5,
+        36,
+        9,
+        3
+       ],
+       [
+        2.5,
+        39,
+        9.4,
+        2
+       ]
+      ],
+      "grass": [
+       [
+        40,
+        20,
+        14,
+        5
+       ],
+       [
+        21.5,
+        8.5,
+        9,
+        5
+       ],
+       [
+        40,
+        10.5,
+        5,
+        4
+       ],
+       [
+        49,
+        30.5,
+        6,
+        4
+       ],
+       [
+        67,
+        8,
+        10,
+        6
+       ],
+       [
+        88.1,
+        31.6,
+        5,
+        4
+       ],
+       [
+        34.6,
+        36.9,
+        6,
+        3.5
+       ]
+      ],
+      "rock": [
+       [
+        74,
+        26,
+        12,
+        7
+       ]
+      ],
+      "raised": [],
+      "bridges": [
+       [
+        8,
+        13.4,
+        8.6,
+        2
+       ]
+      ],
+      "buildings": [],
+      "walls": [
+       [
+        0,
+        0,
+        2.4,
+        41
+       ],
+       [
+        11,
+        22.4,
+        29,
+        1.2
+       ],
+       [
+        54,
+        22.4,
+        42,
+        1.2
+       ],
+       [
+        94.5,
+        0,
+        1.5,
+        35.3
+       ],
+       [
+        94.5,
+        38.5,
+        1.5,
+        2.5
+       ]
+      ],
+      "trees": [
+       [
+        24.2,
+        20.3
+       ],
+       [
+        21.7,
+        20.8
+       ],
+       [
+        73.8,
+        19.9
+       ],
+       [
+        75.9,
+        22.3
+       ],
+       [
+        77.7,
+        18.9
+       ],
+       [
+        75.2,
+        17.8
+       ],
+       [
+        39.3,
+        4.1
+       ],
+       [
+        36.9,
+        2.8
+       ],
+       [
+        39.5,
+        1.6
+       ],
+       [
+        65,
+        2.8
+       ],
+       [
+        67.7,
+        2.6
+       ],
+       [
+        66.1,
+        0.7
+       ],
+       [
+        66.1,
+        4.9
+       ],
+       [
+        68.2,
+        8.4
+       ],
+       [
+        66.8,
+        11.1
+       ],
+       [
+        69.4,
+        11.3
+       ],
+       [
+        86.1,
+        13.9
+       ],
+       [
+        85.7,
+        11.4
+       ],
+       [
+        88.6,
+        12.4
+       ],
+       [
+        84.8,
+        16.1
+       ],
+       [
+        87.6,
+        16
+       ],
+       [
+        83.6,
+        13.5
+       ],
+       [
+        19.6,
+        4
+       ],
+       [
+        20.7,
+        8.3
+       ],
+       [
+        22.1,
+        3.8
+       ],
+       [
+        18.5,
+        6.5
+       ],
+       [
+        29.4,
+        13.4
+       ],
+       [
+        32.4,
+        13.2
+       ],
+       [
+        31.1,
+        16
+       ],
+       [
+        66,
+        7.4
+       ],
+       [
+        68.6,
+        5.3
+       ],
+       [
+        64,
+        6
+       ],
+       [
+        79.5,
+        12.3
+       ],
+       [
+        77.1,
+        10.4
+       ],
+       [
+        79.8,
+        9.6
+       ],
+       [
+        82.1,
+        10.5
+       ],
+       [
+        77.3,
+        13.1
+       ],
+       [
+        81.1,
+        14.6
+       ],
+       [
+        89.5,
+        7
+       ],
+       [
+        89.5,
+        4.3
+       ],
+       [
+        91.9,
+        5.5
+       ],
+       [
+        87.7,
+        40.9
+       ],
+       [
+        93.5,
+        3.6
+       ],
+       [
+        93.9,
+        8.7
+       ],
+       [
+        94.7,
+        13
+       ],
+       [
+        93,
+        14.9
+       ],
+       [
+        92.7,
+        25.9
+       ],
+       [
+        92.9,
+        22.1
+       ],
+       [
+        94.2,
+        29.7
+       ],
+       [
+        94.6,
+        33.9
+       ],
+       [
+        93.2,
+        39.1
+       ],
+       [
+        95.1,
+        1.9
+       ],
+       [
+        95.5,
+        5.5
+       ],
+       [
+        95.6,
+        15.5
+       ],
+       [
+        95.2,
+        18.2
+       ],
+       [
+        95.5,
+        20.9
+       ],
+       [
+        95.4,
+        24.6
+       ],
+       [
+        95.6,
+        27.6
+       ],
+       [
+        95.6,
+        31.2
+       ],
+       [
+        95.4,
+        40.3
+       ]
+      ],
+      "flowers": [],
+      "fences": [
+       [
+        [
+         2.6,
+         28.5
+        ],
+        [
+         34,
+         28.5
+        ]
+       ],
+       [
+        [
+         34,
+         28.5
+        ],
+        [
+         34,
+         46.4
+        ]
+       ]
+      ],
+      "props": [
+       {
+        "kind": "log",
+        "pos": [
+         27,
+         30.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         23,
+         39
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         15.6,
+         29.8
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         34,
+         7.6
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         64,
+         35
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         76,
+         40.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         16.6,
+         16.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         80,
+         34.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         38,
+         34
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        34,
+        1,
+        38,
+        6
+       ],
+       "table": "route_5"
+      },
+      {
+       "rect": [
+        15,
+        8,
+        23,
+        12
+       ],
+       "table": "route_5_grove"
+      },
+      {
+       "rect": [
+        34,
+        9,
+        26,
+        10
+       ],
+       "table": "route_5"
+      },
+      {
+       "rect": [
+        36,
+        26,
+        24,
+        12
+       ],
+       "table": "route_5"
+      },
+      {
+       "rect": [
+        58,
+        2,
+        36,
+        17
+       ],
+       "table": "route_5_grove"
+      },
+      {
+       "rect": [
+        58,
+        26,
+        36,
+        15
+       ],
+       "table": "route_5"
+      },
+      {
+       "rect": [
+        34,
+        28,
+        10,
+        9
+       ],
+       "table": "route_5"
+      },
+      {
+       "rect": [
+        71,
+        36,
+        17,
+        4
+       ],
+       "table": "route_5"
+      },
+      {
+       "rect": [
+        4,
+        2,
+        7,
+        39
+       ],
+       "table": "route_5_water",
+       "mode": "swim"
+      }
+     ],
+     "pins": [
+      {
+       "id": "static-r5_boarder_psyduck",
+       "category": "npc",
+       "name": "Psyduck (hóspede da Creche)",
+       "pt": "Psyduck hóspede",
+       "pos": [
+        8,
+        40
+       ],
+       "world": [
+        440,
+        -346
+       ],
+       "detail": "Psyduck de um treinador, hospedado na Creche, nadando junto à cerca. Parece feliz."
+      },
+      {
+       "id": "static-r5_boarder_clefairy",
+       "category": "npc",
+       "name": "Clefairy (hóspede da Creche)",
+       "pt": "Clefairy hóspede",
+       "pos": [
+        17,
+        36
+       ],
+       "world": [
+        449,
+        -350
+       ],
+       "detail": "Clefairy de um treinador, hospedada na Creche. Parece feliz."
+      },
+      {
+       "id": "static-r5_boarder_doduo",
+       "category": "npc",
+       "name": "Doduo (hóspede da Creche)",
+       "pt": "Doduo hóspede",
+       "pos": [
+        29,
+        34.6
+       ],
+       "world": [
+        461,
+        -351.4
+       ],
+       "detail": "Doduo de um treinador, hospedado na Creche. Parece feliz."
+      },
+      {
+       "id": "npc-fisher-canal",
+       "category": "npc",
+       "name": "Fisher",
+       "pos": [
+        10.4,
+        14.4
+       ],
+       "world": [
+        442.4,
+        -371.6
+       ],
+       "detail": "Pescador na beira do canal: o canal desce até a lagoa, com boa pesca nas duas pontas."
+      },
+      {
+       "id": "npc-picnicker-daycare",
+       "category": "npc",
+       "name": "Picnicker",
+       "pos": [
+        39.6,
+        32.8
+       ],
+       "world": [
+        471.6,
+        -353.2
+       ],
+       "detail": "Piqueniqueira junto à cerca da Creche: os hóspedes assistem a cada mordida do sanduíche."
+      },
+      {
+       "id": "npc-caretaker-water",
+       "category": "npc",
+       "name": "Caretaker",
+       "pos": [
+        26,
+        36
+       ],
+       "world": [
+        458,
+        -350
+       ],
+       "detail": "Cuidadora da Creche, junto à água da cerca: os hóspedes adoram nadar a tarde toda."
+      },
+      {
+       "id": "sign-Route5Board",
+       "category": "sign",
+       "name": "Placa: ROUTE 5",
+       "pos": [
+        56.2,
+        5.6
+       ],
+       "world": [
+        488.2,
+        -380.4
+       ],
+       "detail": "Texto da placa: “ROUTE 5 — CERULEAN CITY - SAFFRON CITY”."
+      },
+      {
+       "id": "r5_potion",
+       "category": "item",
+       "name": "Potion",
+       "pos": [
+        38.8,
+        4.4
+       ],
+       "world": [
+        470.8,
+        -381.6
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r5_awakening",
+       "category": "item",
+       "name": "Awakening",
+       "pos": [
+        16.6,
+        8
+       ],
+       "world": [
+        448.6,
+        -378
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r5_oran_berry",
+       "category": "item",
+       "name": "Oran Berry",
+       "pos": [
+        30,
+        16.4
+       ],
+       "world": [
+        462,
+        -369.6
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r5_antidote",
+       "category": "item",
+       "name": "Antidote",
+       "pos": [
+        79,
+        7.4
+       ],
+       "world": [
+        511,
+        -378.6
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r5_paralyze_heal",
+       "category": "item",
+       "name": "Paralyze Heal",
+       "pos": [
+        92.4,
+        3
+       ],
+       "world": [
+        524.4,
+        -383
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r5_super_potion",
+       "category": "item",
+       "name": "Super Potion",
+       "pos": [
+        89.6,
+        39
+       ],
+       "world": [
+        521.6,
+        -347
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r5_burn_heal",
+       "category": "item",
+       "name": "Burn Heal",
+       "pos": [
+        56.6,
+        25.6
+       ],
+       "world": [
+        488.6,
+        -360.4
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r5_repel",
+       "category": "item",
+       "name": "Repel",
+       "pos": [
+        14.4,
+        31
+       ],
+       "world": [
+        446.4,
+        -355
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r5_hidden_nugget",
+       "category": "item",
+       "name": "Nugget",
+       "pos": [
+        87.8,
+        28.6
+       ],
+       "world": [
+        519.8,
+        -357.4
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r5_great_ball",
+       "category": "item",
+       "name": "Great Ball",
+       "pos": [
+        93,
+        10
+       ],
+       "world": [
+        525,
+        -376
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r5_north",
+       "category": "entrance",
+       "name": "Saída norte (Cerulean City)",
+       "pos": [
+        52.5,
+        3
+       ],
+       "world": [
+        484.5,
+        -383
+       ],
+       "detail": "Chegada nomeada no norte da estrada: sai para Cerulean City."
+      }
+     ]
+    },
+    {
+     "id": "sul",
+     "label": "Sul (creche e portão)",
+     "pt": "Trecho sul da Rota 5",
+     "origin": [
+      432,
+      -345
+     ],
+     "width": 96,
+     "height": 39,
+     "art": {
+      "paths": [
+       [
+        46,
+        0,
+        3,
+        14
+       ],
+       [
+        46,
+        11,
+        7,
+        3
+       ],
+       [
+        50,
+        11,
+        3,
+        15
+       ],
+       [
+        46,
+        23,
+        7,
+        3
+       ],
+       [
+        46,
+        23,
+        3,
+        11
+       ],
+       [
+        34,
+        5.1,
+        12,
+        2.9
+       ],
+       [
+        53,
+        23,
+        12,
+        3
+       ],
+       [
+        65,
+        24.5,
+        3.5,
+        1.5
+       ],
+       [
+        67,
+        24.5,
+        1.5,
+        9
+       ],
+       [
+        67,
+        32,
+        8,
+        1.5
+       ]
+      ],
+      "water": [
+       [
+        2.5,
+        0,
+        9.4,
+        1
+       ],
+       [
+        2.5,
+        1,
+        9.9,
+        3
+       ],
+       [
+        2.5,
+        4,
+        10.4,
+        3
+       ],
+       [
+        2.5,
+        7,
+        10.9,
+        3
+       ],
+       [
+        2.5,
+        10,
+        11.2,
+        3
+       ],
+       [
+        2.5,
+        13,
+        11.3,
+        1.8
+       ],
+       [
+        6.2,
+        14.8,
+        9.6,
+        1.8
+       ],
+       [
+        4.4,
+        16.5,
+        13.2,
+        1.8
+       ],
+       [
+        3.3,
+        18.3,
+        15.5,
+        1.8
+       ],
+       [
+        2.6,
+        20,
+        16.9,
+        1.8
+       ],
+       [
+        2.5,
+        21.8,
+        17.4,
+        1.8
+       ],
+       [
+        2.5,
+        23.5,
+        17.5,
+        1.8
+       ],
+       [
+        2.5,
+        25.3,
+        17.4,
+        1.8
+       ],
+       [
+        2.5,
+        27,
+        17,
+        1.8
+       ],
+       [
+        3.1,
+        28.8,
+        15.7,
+        1.8
+       ],
+       [
+        4.2,
+        30.5,
+        13.6,
+        1.8
+       ],
+       [
+        5.9,
+        32.3,
+        10.3,
+        1.8
+       ]
+      ],
+      "grass": [
+       [
+        77,
+        2,
+        10,
+        6
+       ],
+       [
+        77,
+        6.3,
+        8,
+        3.5
+       ],
+       [
+        37,
+        28,
+        6,
+        4
+       ],
+       [
+        24.5,
+        22.5,
+        6,
+        4
+       ]
+      ],
+      "rock": [
+       [
+        21,
+        14.6,
+        7,
+        4.6
+       ]
+      ],
+      "raised": [],
+      "bridges": [],
+      "buildings": [
+       [
+        43.5,
+        34,
+        8,
+        5
+       ],
+       [
+        34.5,
+        0.7,
+        7,
+        4.3
+       ],
+       [
+        61,
+        19.4,
+        4,
+        3.6
+       ]
+      ],
+      "walls": [
+       [
+        0,
+        0,
+        2.4,
+        39
+       ],
+       [
+        17,
+        32.8,
+        27.6,
+        1
+       ],
+       [
+        0,
+        37.8,
+        44.6,
+        1.2
+       ],
+       [
+        50.4,
+        34.6,
+        45.6,
+        0.8
+       ],
+       [
+        50.4,
+        37.8,
+        45.6,
+        1.2
+       ],
+       [
+        71.6,
+        14.6,
+        24,
+        3.6
+       ],
+       [
+        71.6,
+        14.6,
+        3.4,
+        17.2
+       ],
+       [
+        94.5,
+        0,
+        1.5,
+        39
+       ]
+      ],
+      "trees": [
+       [
+        19.5,
+        5.5
+       ],
+       [
+        74.9,
+        17.3
+       ],
+       [
+        75.6,
+        15.4
+       ],
+       [
+        77.5,
+        18
+       ],
+       [
+        78.4,
+        15.4
+       ],
+       [
+        80.3,
+        17.3
+       ],
+       [
+        81.2,
+        15.2
+       ],
+       [
+        83.3,
+        17.3
+       ],
+       [
+        84.4,
+        15.1
+       ],
+       [
+        85.3,
+        17.3
+       ],
+       [
+        87.1,
+        15.8
+       ],
+       [
+        88.3,
+        17.7
+       ],
+       [
+        89.2,
+        15.4
+       ],
+       [
+        90.8,
+        17.8
+       ],
+       [
+        92.6,
+        15.2
+       ],
+       [
+        93.7,
+        17.6
+       ],
+       [
+        95.2,
+        15
+       ],
+       [
+        73.8,
+        20.3
+       ],
+       [
+        71.9,
+        21.6
+       ],
+       [
+        74.3,
+        22.6
+       ],
+       [
+        72.5,
+        23.9
+       ],
+       [
+        73.9,
+        25.2
+       ],
+       [
+        72.5,
+        26.5
+       ],
+       [
+        74.4,
+        28.5
+       ],
+       [
+        72.4,
+        29.8
+       ],
+       [
+        79.1,
+        12.3
+       ],
+       [
+        82.1,
+        11.9
+       ],
+       [
+        80.2,
+        10
+       ],
+       [
+        89.1,
+        10.8
+       ],
+       [
+        91.2,
+        12
+       ],
+       [
+        90.7,
+        2.6
+       ],
+       [
+        88,
+        3.2
+       ],
+       [
+        90.3,
+        0.1
+       ],
+       [
+        25.6,
+        37.1
+       ],
+       [
+        28,
+        34.9
+       ],
+       [
+        28.3,
+        37.3
+       ],
+       [
+        93.9,
+        8.4
+       ],
+       [
+        92.8,
+        10.2
+       ],
+       [
+        94.6,
+        12.8
+       ],
+       [
+        94.5,
+        20.3
+       ],
+       [
+        92.3,
+        20
+       ],
+       [
+        92.2,
+        28.2
+       ],
+       [
+        92.8,
+        31.1
+       ],
+       [
+        95.5,
+        2.8
+       ],
+       [
+        95.4,
+        6.3
+       ],
+       [
+        95.5,
+        10.1
+       ],
+       [
+        95.4,
+        23.6
+       ],
+       [
+        95.3,
+        26.7
+       ],
+       [
+        95.7,
+        29.9
+       ],
+       [
+        95.6,
+        33.5
+       ],
+       [
+        4.7,
+        34.1
+       ],
+       [
+        4.7,
+        37.9
+       ],
+       [
+        7.4,
+        38
+       ],
+       [
+        10.2,
+        37.9
+       ],
+       [
+        13.1,
+        37.2
+       ],
+       [
+        16.3,
+        37.2
+       ],
+       [
+        19.3,
+        33.9
+       ],
+       [
+        19.3,
+        37.3
+       ],
+       [
+        21.7,
+        33.9
+       ],
+       [
+        21.7,
+        37.4
+       ],
+       [
+        25.1,
+        34.1
+       ],
+       [
+        30.9,
+        33.8
+       ],
+       [
+        30.9,
+        37.3
+       ],
+       [
+        33.6,
+        33.8
+       ],
+       [
+        33.6,
+        37.7
+       ],
+       [
+        36.3,
+        34.3
+       ],
+       [
+        36.3,
+        37.3
+       ],
+       [
+        39.4,
+        33.9
+       ],
+       [
+        39.4,
+        37.8
+       ],
+       [
+        42.3,
+        34.1
+       ],
+       [
+        42.3,
+        37.3
+       ],
+       [
+        51.5,
+        35.4
+       ],
+       [
+        51.5,
+        37.9
+       ],
+       [
+        54.4,
+        35.6
+       ],
+       [
+        54.4,
+        37.4
+       ],
+       [
+        57.4,
+        35.9
+       ],
+       [
+        57.4,
+        37.7
+       ],
+       [
+        60.1,
+        35.3
+       ],
+       [
+        60.1,
+        37.7
+       ],
+       [
+        62.9,
+        35.9
+       ],
+       [
+        65.4,
+        35.5
+       ],
+       [
+        65.4,
+        37.2
+       ],
+       [
+        68.1,
+        35.9
+       ],
+       [
+        70.8,
+        35.7
+       ],
+       [
+        73.3,
+        35.5
+       ],
+       [
+        73.3,
+        37.6
+       ],
+       [
+        76.6,
+        35.6
+       ],
+       [
+        76.6,
+        37.9
+       ],
+       [
+        79.7,
+        35.4
+       ],
+       [
+        79.7,
+        37.8
+       ],
+       [
+        82.8,
+        35.7
+       ],
+       [
+        85.5,
+        35.6
+       ],
+       [
+        85.5,
+        37.8
+       ],
+       [
+        88.9,
+        35.7
+       ],
+       [
+        88.9,
+        37.4
+       ],
+       [
+        91.6,
+        35.9
+       ],
+       [
+        94.1,
+        35.8
+       ],
+       [
+        94.1,
+        37.9
+       ],
+       [
+        57,
+        7.4
+       ],
+       [
+        58.7,
+        10.4
+       ],
+       [
+        60.4,
+        7.4
+       ],
+       [
+        62.1,
+        10.4
+       ],
+       [
+        63.8,
+        7.4
+       ],
+       [
+        65.5,
+        10.4
+       ],
+       [
+        67.2,
+        7.4
+       ],
+       [
+        68.9,
+        10.4
+       ],
+       [
+        70.6,
+        7.4
+       ],
+       [
+        72.3,
+        10.4
+       ]
+      ],
+      "flowers": [],
+      "fences": [
+       [
+        [
+         34,
+         -12.5
+        ],
+        [
+         34,
+         5.4
+        ]
+       ],
+       [
+        [
+         34,
+         9
+        ],
+        [
+         34,
+         14
+        ]
+       ],
+       [
+        [
+         2.6,
+         14
+        ],
+        [
+         34,
+         14
+        ]
+       ],
+       [
+        [
+         55,
+         12.6
+        ],
+        [
+         72.6,
+         12.6
+        ]
+       ]
+      ],
+      "props": [
+       {
+        "kind": "berry",
+        "pos": [
+         42.8,
+         9
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         33,
+         12.8
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         20.4,
+         13
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         55.6,
+         28.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         31.2,
+         23
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         31.6,
+         28
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         26,
+         32
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         69.6,
+         31.2
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         70.8,
+         31
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         66.2,
+         28
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         66,
+         30.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         88.6,
+         20.6
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         71,
+         12
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         41,
+         24
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         73.8,
+         5.8
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        58,
+        0,
+        36,
+        11
+       ],
+       "table": "route_5"
+      },
+      {
+       "rect": [
+        54,
+        14,
+        14,
+        6
+       ],
+       "table": "route_5"
+      },
+      {
+       "rect": [
+        56,
+        4,
+        16,
+        1.5
+       ],
+       "table": "route_5"
+      },
+      {
+       "rect": [
+        70,
+        5,
+        24,
+        8
+       ],
+       "table": "route_5_grove"
+      },
+      {
+       "rect": [
+        20,
+        16,
+        14,
+        19
+       ],
+       "table": "route_5"
+      },
+      {
+       "rect": [
+        4,
+        0,
+        7,
+        5
+       ],
+       "table": "route_5_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        6,
+        18,
+        10,
+        13
+       ],
+       "table": "route_5_water",
+       "mode": "swim"
+      }
+     ],
+     "pins": [
+      {
+       "id": "r5_boss",
+       "category": "sublocal",
+       "name": "Purring Glade",
+       "pt": "Clareira do Ronrono",
+       "pos": [
+        84,
+        27.5
+       ],
+       "world": [
+        516,
+        -317.5
+       ],
+       "label": true,
+       "detail": "Clareira secreta no bosque atrás da casa do Caminho Subterrâneo: o Persian estático de nv. 25 ronda por aqui — dá para ouvir o ronrono depois dos arbustos, como conta o montanhista da estrada."
+      },
+      {
+       "id": "canal-pond",
+       "category": "sublocal",
+       "name": "Canal and pond",
+       "pt": "Canal e lagoa",
+       "pos": [
+        11,
+        24.5
+       ],
+       "world": [
+        443,
+        -320.5
+       ],
+       "label": true,
+       "table": "route_5_water",
+       "detail": "Lagoa no fim do canal que desce de Cerulean (centro da zona de natação): boa pesca nas duas pontas, como conta o pescador do canal."
+      },
+      {
+       "id": "orchard",
+       "category": "sublocal",
+       "name": "Orchard",
+       "pt": "Pomar",
+       "pos": [
+        74,
+        9
+       ],
+       "world": [
+        506,
+        -336
+       ],
+       "label": true,
+       "table": "route_5",
+       "detail": "Pomar a leste da estrada (posição do zelador): pegue o que cair no chão — os Meowth sempre pegam."
+      },
+      {
+       "id": "saffron_gate",
+       "category": "building",
+       "name": "Saffron City south gate",
+       "pt": "Portão sul de Saffron City",
+       "pos": [
+        47.5,
+        37
+       ],
+       "world": [
+        479.5,
+        -308
+       ],
+       "detail": "Guarita do portão sul de Saffron City, no fim da estrada: fica fechada enquanto a Equipe Rocket ocupa a cidade."
+      },
+      {
+       "id": "day_care",
+       "category": "building",
+       "name": "Pokémon Day Care",
+       "pt": "Creche Pokémon",
+       "pos": [
+        38,
+        2.9
+       ],
+       "world": [
+        470,
+        -342.144
+       ],
+       "detail": "Creche Pokémon a oeste da estrada: para deixar um Pokémon, fale com a velhinha lá dentro. Os hóspedes ficam no cercado a oeste, junto ao canal e à lagoa."
+      },
+      {
+       "id": "underground_path_entrance",
+       "category": "building",
+       "name": "Underground Path cottage",
+       "pt": "Casa do Caminho Subterrâneo",
+       "pos": [
+        63,
+        21.2
+       ],
+       "world": [
+        495,
+        -323.804
+       ],
+       "detail": "Casa do Caminho Subterrâneo, no ramal leste da estrada: o túnel passa por baixo de Saffron City até Vermilion City."
+      },
+      {
+       "id": "static-r5_boss",
+       "category": "npc",
+       "name": "Persian (estático)",
+       "pt": "Persian da Purring Glade",
+       "pos": [
+        84,
+        27.5
+       ],
+       "world": [
+        516,
+        -317.5
+       ],
+       "detail": "Encontro estático de nv. 25 na Clareira do Ronrono, com arena marcada nos dados (natureza Jolly; Fury Swipes, Bite, Pay Day e Screech)."
+      },
+      {
+       "id": "static-r5_daycare_yard",
+       "category": "npc",
+       "name": "Pikachu (cercado da Creche)",
+       "pt": "Pikachu do cercado",
+       "pos": [
+        22,
+        2
+       ],
+       "world": [
+        454,
+        -343
+       ],
+       "detail": "Pikachu de nv. 5 no cercado da Creche (estático sem batalha nos dados)."
+      },
+      {
+       "id": "static-r5_boarder_growlithe",
+       "category": "npc",
+       "name": "Growlithe (hóspede da Creche)",
+       "pt": "Growlithe hóspede",
+       "pos": [
+        26,
+        7
+       ],
+       "world": [
+        458,
+        -338
+       ],
+       "detail": "Growlithe de um treinador, hospedado na Creche. Parece feliz."
+      },
+      {
+       "id": "static-r5_boarder_eevee",
+       "category": "npc",
+       "name": "Eevee (hóspede da Creche)",
+       "pt": "Eevee hóspede",
+       "pos": [
+        15,
+        3
+       ],
+       "world": [
+        447,
+        -342
+       ],
+       "detail": "Eevee de um treinador, hospedado na Creche. Parece feliz."
+      },
+      {
+       "id": "npc-hiker-glade",
+       "category": "npc",
+       "name": "Hiker",
+       "pos": [
+        58.6,
+        27.6
+       ],
+       "world": [
+        490.6,
+        -317.4
+       ],
+       "detail": "Montanhista na estrada, perto do portão: algo grande ronda o bosque atrás da casa do Caminho Subterrâneo — dá para ouvir o ronrono depois dos arbustos (o Persian da Clareira do Ronrono)."
+      },
+      {
+       "id": "npc-orchard-keeper",
+       "category": "npc",
+       "name": "Orchard Keeper",
+       "pos": [
+        74,
+        9
+       ],
+       "world": [
+        506,
+        -336
+       ],
+       "detail": "Zelador do pomar: pegue o que cair no chão — os Meowth sempre pegam."
+      },
+      {
+       "id": "npc-caretaker-walk",
+       "category": "npc",
+       "name": "Caretaker",
+       "pos": [
+        16.6,
+        7
+       ],
+       "world": [
+        448.6,
+        -338
+       ],
+       "detail": "Cuidador da Creche: eles passeiam com os hóspedes ao longo do canal duas vezes por dia."
+      },
+      {
+       "id": "npc-caretaker-door",
+       "category": "npc",
+       "name": "Caretaker",
+       "pos": [
+        31.4,
+        2.8
+       ],
+       "world": [
+        463.4,
+        -342.2
+       ],
+       "detail": "Cuidadora na porta da Creche: para deixar um Pokémon, fale com a velhinha lá dentro."
+      },
+      {
+       "id": "npc-gate-guide-r5",
+       "category": "npc",
+       "name": "Gate Guide",
+       "pos": [
+        51.4,
+        29.4
+       ],
+       "world": [
+        483.4,
+        -315.6
+       ],
+       "detail": "Guia do portão: o portão de Saffron está fechado porque a Equipe Rocket tomou a cidade — pegue o Caminho Subterrâneo, na casa a leste da estrada, que vai por baixo de Saffron até Vermilion City."
+      },
+      {
+       "id": "npc-courier-rui",
+       "category": "npc",
+       "name": "Courier Rui",
+       "pos": [
+        43.8,
+        8.8
+       ],
+       "world": [
+        475.8,
+        -336.2
+       ],
+       "detail": "Entregador Rui, ao lado da placa da Creche: é para ele a entrega do leite do pedido do Tratador Joca."
+      },
+      {
+       "id": "sign-DayCareSign",
+       "category": "sign",
+       "name": "Placa: POKéMON DAY CARE",
+       "pos": [
+        42.4,
+        6.4
+       ],
+       "world": [
+        474.4,
+        -338.6
+       ],
+       "detail": "Texto da placa: “POKéMON DAY CARE — Where every day is a good day!”."
+      },
+      {
+       "id": "sign-UndergroundPathSign",
+       "category": "sign",
+       "name": "Placa: UNDERGROUND PATH",
+       "pos": [
+        67.2,
+        24.6
+       ],
+       "world": [
+        499.2,
+        -320.4
+       ],
+       "detail": "Texto da placa: “UNDERGROUND PATH — CERULEAN CITY - VERMILION CITY”."
+      },
+      {
+       "id": "sign-GateSign",
+       "category": "sign",
+       "name": "Placa: SAFFRON CITY",
+       "pos": [
+        41.4,
+        30.6
+       ],
+       "world": [
+        473.4,
+        -314.4
+       ],
+       "detail": "Texto da placa: “SAFFRON CITY — Ahead: the south gate.”."
+      },
+      {
+       "id": "sign-UndergroundBranchSign",
+       "category": "sign",
+       "name": "Placa: UNDERGROUND PATH ->",
+       "pos": [
+        55.2,
+        21.4
+       ],
+       "world": [
+        487.2,
+        -323.6
+       ],
+       "detail": "Texto da placa: “UNDERGROUND PATH -> — East, to VERMILION CITY. — SAFFRON CITY: straight on, south.”."
+      },
+      {
+       "id": "r5_escape_rope",
+       "category": "item",
+       "name": "Escape Rope",
+       "pos": [
+        76.2,
+        19.8
+       ],
+       "world": [
+        508.2,
+        -325.2
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r5_elixir",
+       "category": "item",
+       "name": "Elixir",
+       "pos": [
+        92.6,
+        25
+       ],
+       "world": [
+        524.6,
+        -320
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r5_ether",
+       "category": "item",
+       "name": "Ether",
+       "pos": [
+        32,
+        31.4
+       ],
+       "world": [
+        464,
+        -313.6
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r5_pecha_berry",
+       "category": "item",
+       "name": "Pecha Berry",
+       "pos": [
+        19,
+        15
+       ],
+       "world": [
+        451,
+        -330
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r5_gate",
+       "category": "entrance",
+       "name": "Saída sul (portão de Saffron City)",
+       "pos": [
+        47.5,
+        32
+       ],
+       "world": [
+        479.5,
+        -313
+       ],
+       "detail": "Chegada nomeada diante do portão sul de Saffron City."
+      }
+     ]
+    },
+    {
+     "id": "pastos",
+     "label": "Pastos da Creche",
+     "pt": "Pastos da Creche da Rota 5",
+     "origin": [
+      528,
+      -386
+     ],
+     "width": 60,
+     "height": 80,
+     "art": {
+      "paths": [
+       [
+        0,
+        35.6,
+        20,
+        2.6
+       ],
+       [
+        33,
+        35.6,
+        8.4,
+        2.6
+       ],
+       [
+        6.7,
+        4.7,
+        46.6,
+        2.6
+       ],
+       [
+        6.7,
+        26.7,
+        46.6,
+        2.6
+       ],
+       [
+        6.7,
+        4.7,
+        2.6,
+        24.6
+       ],
+       [
+        50.7,
+        4.7,
+        2.6,
+        24.6
+       ],
+       [
+        12,
+        29.3,
+        2.6,
+        6.3
+       ],
+       [
+        25.2,
+        42,
+        2.6,
+        10.6
+       ],
+       [
+        20,
+        32,
+        13,
+        10
+       ]
+      ],
+      "water": [],
+      "grass": [
+       [
+        11,
+        53,
+        26,
+        10
+       ],
+       [
+        4,
+        44,
+        10,
+        8
+       ],
+       [
+        7,
+        68.4,
+        16,
+        6
+       ],
+       [
+        40,
+        66,
+        14,
+        8
+       ]
+      ],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "buildings": [
+       [
+        37.5,
+        31.9,
+        5,
+        3.1
+       ]
+      ],
+      "walls": [
+       [
+        0,
+        0,
+        60,
+        1
+       ],
+       [
+        59,
+        0,
+        1,
+        80
+       ],
+       [
+        0,
+        79,
+        60,
+        1
+       ]
+      ],
+      "trees": [
+       [
+        1.9,
+        2.3
+       ],
+       [
+        5.5,
+        2.2
+       ],
+       [
+        8.3,
+        2
+       ],
+       [
+        11.6,
+        1.7
+       ],
+       [
+        14.3,
+        2.2
+       ],
+       [
+        17.7,
+        1.9
+       ],
+       [
+        20.3,
+        2.3
+       ],
+       [
+        24.2,
+        2.2
+       ],
+       [
+        26.5,
+        2
+       ],
+       [
+        30.1,
+        1.6
+       ],
+       [
+        33.3,
+        2.2
+       ],
+       [
+        36.3,
+        1.9
+       ],
+       [
+        39,
+        1.9
+       ],
+       [
+        42.6,
+        2.2
+       ],
+       [
+        45.2,
+        2.3
+       ],
+       [
+        48.5,
+        2.1
+       ],
+       [
+        51.6,
+        2.2
+       ],
+       [
+        54.9,
+        2.2
+       ],
+       [
+        58.2,
+        2.3
+       ],
+       [
+        57.6,
+        4.8
+       ],
+       [
+        57.6,
+        8.2
+       ],
+       [
+        57.4,
+        11.7
+       ],
+       [
+        57.2,
+        14.6
+       ],
+       [
+        57.9,
+        18.1
+       ],
+       [
+        57.8,
+        21
+       ],
+       [
+        57.3,
+        24
+       ],
+       [
+        57.5,
+        27.4
+       ],
+       [
+        57.2,
+        30.8
+       ],
+       [
+        57.5,
+        34.1
+       ],
+       [
+        57.6,
+        37.1
+       ],
+       [
+        57.3,
+        40.2
+       ],
+       [
+        57.9,
+        43.8
+       ],
+       [
+        57.2,
+        46.7
+       ],
+       [
+        57.7,
+        50.1
+       ],
+       [
+        57.3,
+        53.3
+       ],
+       [
+        57.3,
+        56.7
+       ],
+       [
+        57.3,
+        60.2
+       ],
+       [
+        57.8,
+        63.1
+       ],
+       [
+        57.4,
+        66.3
+       ],
+       [
+        57.3,
+        69.7
+       ],
+       [
+        57.4,
+        72.9
+       ],
+       [
+        57.8,
+        76
+       ],
+       [
+        2.4,
+        77.5
+       ],
+       [
+        4.8,
+        77.4
+       ],
+       [
+        8,
+        77.8
+       ],
+       [
+        11.5,
+        77.5
+       ],
+       [
+        14.6,
+        77.7
+       ],
+       [
+        17.9,
+        77.4
+       ],
+       [
+        21.2,
+        77.7
+       ],
+       [
+        24.1,
+        77.6
+       ],
+       [
+        27.7,
+        77.3
+       ],
+       [
+        30.5,
+        77.1
+       ],
+       [
+        33.4,
+        77.8
+       ],
+       [
+        37,
+        77.6
+       ],
+       [
+        39.8,
+        77.8
+       ],
+       [
+        43.3,
+        77.7
+       ],
+       [
+        46.4,
+        77.8
+       ],
+       [
+        49.4,
+        77.7
+       ],
+       [
+        53.1,
+        77
+       ],
+       [
+        56.1,
+        77.1
+       ],
+       [
+        1.6,
+        5.3
+       ],
+       [
+        1.8,
+        8.2
+       ],
+       [
+        1.7,
+        11.4
+       ],
+       [
+        1.6,
+        14.6
+       ],
+       [
+        1.4,
+        17.4
+       ],
+       [
+        1.8,
+        20.7
+       ],
+       [
+        1.6,
+        23.5
+       ],
+       [
+        1.9,
+        26.8
+       ],
+       [
+        1.8,
+        29.8
+       ],
+       [
+        1.9,
+        33
+       ],
+       [
+        1.4,
+        40.9
+       ],
+       [
+        1.4,
+        43.9
+       ],
+       [
+        1.5,
+        47.4
+       ],
+       [
+        1.8,
+        50.2
+       ],
+       [
+        1.8,
+        53.1
+       ],
+       [
+        1.4,
+        56.6
+       ],
+       [
+        1.4,
+        59.5
+       ],
+       [
+        1.5,
+        62.7
+       ],
+       [
+        1.8,
+        65.6
+       ],
+       [
+        1.7,
+        69
+       ],
+       [
+        1.8,
+        71.9
+       ],
+       [
+        1.4,
+        74.8
+       ],
+       [
+        38.4,
+        61.4
+       ],
+       [
+        41,
+        61.4
+       ],
+       [
+        43.6,
+        61.4
+       ],
+       [
+        48.8,
+        61.4
+       ],
+       [
+        51.4,
+        61.4
+       ],
+       [
+        54,
+        61.4
+       ],
+       [
+        37.2,
+        64
+       ],
+       [
+        37.2,
+        66.6
+       ],
+       [
+        37.2,
+        69.2
+       ],
+       [
+        37.2,
+        71.8
+       ],
+       [
+        37.2,
+        74.4
+       ]
+      ],
+      "flowers": [
+       [
+        41,
+        65.4
+       ],
+       [
+        53.4,
+        66
+       ],
+       [
+        47,
+        74.6
+       ]
+      ],
+      "fences": [
+       [
+        [
+         11.4,
+         9.4
+        ],
+        [
+         48.6,
+         9.4
+        ]
+       ],
+       [
+        [
+         11.4,
+         24.6
+        ],
+        [
+         48.6,
+         24.6
+        ]
+       ],
+       [
+        [
+         11.4,
+         9.4
+        ],
+        [
+         11.4,
+         24.6
+        ]
+       ],
+       [
+        [
+         48.6,
+         9.4
+        ],
+        [
+         48.6,
+         24.6
+        ]
+       ]
+      ],
+      "props": [
+       {
+        "kind": "log",
+        "pos": [
+         28.6,
+         41
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         24,
+         41
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        12,
+        53.5,
+        24,
+        9
+       ],
+       "table": "route_5_pasto_horda"
+      },
+      {
+       "rect": [
+        4.5,
+        44.5,
+        9,
+        7
+       ],
+       "table": "route_5_pasto"
+      },
+      {
+       "rect": [
+        7.5,
+        68.9,
+        15,
+        5
+       ],
+       "table": "route_5_pasto"
+      },
+      {
+       "rect": [
+        40.5,
+        66.5,
+        13,
+        7
+       ],
+       "table": "route_5_ninhal"
+      }
+     ],
+     "pins": [
+      {
+       "id": "r5l_ninhal",
+       "category": "sublocal",
+       "name": "The Nest",
+       "pt": "O Ninhal",
+       "pos": [
+        47.2,
+        69.2
+       ],
+       "world": [
+        575.2,
+        -316.8
+       ],
+       "label": true,
+       "table": "route_5_ninhal",
+       "detail": "Clareira secreta no canto sudeste dos Pastos, com tabela própria de bebês: Pichu, Cleffa e Igglybuff, e os raros Happiny e Togepi de peso 1. A placa pintada pede silêncio: alguém pequeno está dormindo."
+      },
+      {
+       "id": "day-care-pastures",
+       "category": "sublocal",
+       "name": "Day Care Pastures",
+       "pt": "Pastos da Creche",
+       "pos": [
+        26.4,
+        38.6
+       ],
+       "world": [
+        554.4,
+        -347.4
+       ],
+       "label": true,
+       "table": "route_5_pasto",
+       "detail": "Largo dos Pastos da Creche, a leste da estrada (chegada nomeada): ao norte a Pista dos Pastos, ao sul o Campo das Ovelhas, e o Berçário é a casa de telhado azul, como diz a placa."
+      },
+      {
+       "id": "pasture-run",
+       "category": "sublocal",
+       "name": "Pasture Run",
+       "pt": "Pista dos Pastos",
+       "pos": [
+        17.6,
+        32.8
+       ],
+       "world": [
+        545.6,
+        -353.2
+       ],
+       "label": true,
+       "table": "route_5_pasto",
+       "detail": "Pista de corrida dos Pastos (posição da placa): seis anéis, uma volta, a pé, de bicicleta ou montado — ouro abaixo de 16 s, prata abaixo de 19 s, bronze abaixo de 26 s. Fale com a Fiscal Rosália."
+      },
+      {
+       "id": "sheep-field",
+       "category": "sublocal",
+       "name": "Sheep Field",
+       "pt": "Campo das Ovelhas",
+       "pos": [
+        28.6,
+        51
+       ],
+       "world": [
+        556.6,
+        -335
+       ],
+       "label": true,
+       "table": "route_5_pasto_horda",
+       "detail": "Campo dos bandos dos Pastos (posição da placa): de dia bandos de Mareep, Doduo e Meowth; à noite Oddish e Houndour. Os rebanhos são amigáveis; os Doduo, não — não confunda, avisa a placa."
+      },
+      {
+       "id": "r5l_bercario",
+       "category": "building",
+       "name": "Nursery",
+       "pt": "Berçário",
+       "pos": [
+        40,
+        33.4
+       ],
+       "world": [
+        568,
+        -352.6
+       ],
+       "detail": "Berçário dos Pastos da Creche, a casa de telhado azul ao norte do largo."
+      },
+      {
+       "id": "npc-dairy-seller-zulmira",
+       "category": "npc",
+       "name": "Dairy Seller Zulmira",
+       "pos": [
+        23.6,
+        35.6
+       ],
+       "world": [
+        551.6,
+        -350.4
+       ],
+       "detail": "Vendedora de laticínios Zulmira, no largo dos Pastos da Creche."
+      },
+      {
+       "id": "npc-handler-joca",
+       "category": "npc",
+       "name": "Handler Joca",
+       "pos": [
+        29.6,
+        37.4
+       ],
+       "world": [
+        557.6,
+        -348.6
+       ],
+       "detail": "Tratador Joca, no largo dos Pastos da Creche. Pedido “A entrega do leite”: leve o leite de hoje ao Entregador Rui, que espera ao lado da placa da Creche — recompensa de Milk ×2, Great Ball ×2 e 500 de dinheiro."
+      },
+      {
+       "id": "npc-steward-rosalia",
+       "category": "npc",
+       "name": "Steward Rosália",
+       "pos": [
+        15.6,
+        30.6
+       ],
+       "world": [
+        543.6,
+        -355.4
+       ],
+       "detail": "Fiscal Rosália, junto à Pista dos Pastos: é com ela que se marca o tempo da volta dos seis anéis."
+      },
+      {
+       "id": "npc-shepherd-lina",
+       "category": "npc",
+       "name": "Shepherd Lina",
+       "pos": [
+        30.6,
+        47.4
+       ],
+       "world": [
+        558.6,
+        -338.6
+       ],
+       "detail": "Pastora Lina, no Campo das Ovelhas. Pedido “A décima segunda ovelha”: um Mareep dela sumiu — usa fita vermelha e gosta de pedra; encontre e avise — recompensa de Super Potion ×2, Cheri Berry ×3, Black Augurite e 450 de dinheiro."
+      },
+      {
+       "id": "pue_r5l_tamer_inacio",
+       "category": "trainer",
+       "name": "Tamer Inácio",
+       "pos": [
+        55,
+        20
+       ],
+       "world": [
+        583,
+        -366
+       ],
+       "detail": "No extremo leste dos Pastos: amansa os rápidos para a Creche. Equipe: Ponyta nv. 16, Growlithe nv. 16."
+      },
+      {
+       "id": "pue_r5l_lass_olga",
+       "category": "trainer",
+       "name": "Lass Olga",
+       "pos": [
+        33.4,
+        55.4
+       ],
+       "world": [
+        561.4,
+        -330.6
+       ],
+       "detail": "Na beira do Campo das Ovelhas, vendo os bebês brincarem — e vencendo. Equipe: Skitty nv. 15, Meowth nv. 16."
+      },
+      {
+       "id": "pue_r5l_jogger_caio",
+       "category": "trainer",
+       "name": "Jogger Breno",
+       "pos": [
+        16,
+        2.6
+       ],
+       "world": [
+        544,
+        -383.4
+       ],
+       "detail": "Na Pista dos Pastos, na décima nona volta do dia. Equipe: Doduo nv. 16, Mankey nv. 15."
+      },
+      {
+       "id": "sign-R5L_LargoSign",
+       "category": "sign",
+       "name": "Placa: ROUTE 5 · DAY CARE PASTURES",
+       "pos": [
+        18.6,
+        39.6
+       ],
+       "world": [
+        546.6,
+        -346.4
+       ],
+       "detail": "Texto da placa: “ROUTE 5 · DAY CARE PASTURES — North: PASTURE TRACK. South: SHEEP FIELD. The NURSERY is the house with the blue roof.”."
+      },
+      {
+       "id": "sign-R5L_PistaSign",
+       "category": "sign",
+       "name": "Placa: PASTURE RUN",
+       "pos": [
+        17.6,
+        32.8
+       ],
+       "world": [
+        545.6,
+        -353.2
+       ],
+       "detail": "Texto da placa: “PASTURE RUN — Six rings, one lap, on foot, bike or mount. Gold under 16 s, silver under 19 s, bronze under 26 s. Ask STEWARD ROSÁLIA.”."
+      },
+      {
+       "id": "sign-R5L_CampoSign",
+       "category": "sign",
+       "name": "Placa: SHEEP FIELD",
+       "pos": [
+        28.6,
+        51
+       ],
+       "world": [
+        556.6,
+        -335
+       ],
+       "detail": "Texto da placa: “SHEEP FIELD — The flocks are friendly. The DODUO are not. Mind the difference.”."
+      },
+      {
+       "id": "sign-R5L_NinhalSign",
+       "category": "sign",
+       "name": "Placa: \"Quiet, please. Somebody small is asleep.\"",
+       "pos": [
+        49.4,
+        63.6
+       ],
+       "world": [
+        577.4,
+        -322.4
+       ],
+       "detail": "Texto da placa: “\"Quiet, please. Somebody small is asleep.\"”."
+      },
+      {
+       "id": "r5l_soothe",
+       "category": "item",
+       "name": "Everstone",
+       "pos": [
+        54.6,
+        73.6
+       ],
+       "world": [
+        582.6,
+        -312.4
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r5l_super_potion",
+       "category": "item",
+       "name": "Super Potion",
+       "pos": [
+        55.6,
+        6.4
+       ],
+       "world": [
+        583.6,
+        -379.6
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r5l_great_ball",
+       "category": "item",
+       "name": "Great Ball",
+       "pos": [
+        4.4,
+        68
+       ],
+       "world": [
+        532.4,
+        -318
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r5l_ether",
+       "category": "item",
+       "name": "Ether",
+       "pos": [
+        30,
+        16.4
+       ],
+       "world": [
+        558,
+        -369.6
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r5l_honey",
+       "category": "item",
+       "name": "Honey",
+       "pos": [
+        52.6,
+        50
+       ],
+       "world": [
+        580.6,
+        -336
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r5_pastures_gate",
+       "category": "entrance",
+       "name": "Entrada dos Pastos da Creche",
+       "pos": [
+        3,
+        36.9
+       ],
+       "world": [
+        531,
+        -349.1
+       ],
+       "detail": "Chegada nomeada no portão dos Pastos da Creche, a leste da estrada."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "route_5": {
+     "area": "Route 5",
+     "areaPt": "Rota 5 (estrada e prado)",
+     "floor": "norte",
+     "entries": [
+      {
+       "species": "Pidgey",
+       "min": 13,
+       "max": 16,
+       "weight": 30,
+       "time": "day",
+       "behaviour": "flee",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Meowth",
+       "min": 10,
+       "max": 16,
+       "weight": 30,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Bellsprout",
+       "min": 13,
+       "max": 16,
+       "weight": 30,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Snubbull",
+       "min": 13,
+       "max": 15,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Pidgey",
+       "min": 13,
+       "max": 16,
+       "weight": 33.33,
+       "time": "night",
+       "behaviour": "flee",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Meowth",
+       "min": 10,
+       "max": 16,
+       "weight": 33.33,
+       "time": "night",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Oddish",
+       "min": 13,
+       "max": 16,
+       "weight": 33.33,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Ditto",
+       "min": 10,
+       "max": 16,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "route_5_grove": {
+     "area": "Route 5 groves",
+     "areaPt": "Bosques da estrada",
+     "floor": "norte",
+     "entries": [
+      {
+       "species": "Caterpie",
+       "min": 10,
+       "max": 12,
+       "weight": 40,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Weedle",
+       "min": 10,
+       "max": 12,
+       "weight": 40,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Metapod",
+       "min": 10,
+       "max": 11,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Kakuna",
+       "min": 10,
+       "max": 11,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Venonat",
+       "min": 11,
+       "max": 13,
+       "weight": 33.33,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Paras",
+       "min": 10,
+       "max": 12,
+       "weight": 33.33,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Weedle",
+       "min": 10,
+       "max": 12,
+       "weight": 33.33,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Ditto",
+       "min": 10,
+       "max": 13,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "route_5_water": {
+     "area": "Route 5 canal and pond",
+     "areaPt": "Canal e lagoa (nadando)",
+     "floor": "sul",
+     "entries": [
+      {
+       "species": "Magikarp",
+       "min": 11,
+       "max": 14,
+       "weight": 33.33,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Poliwag",
+       "min": 11,
+       "max": 16,
+       "weight": 33.33,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Goldeen",
+       "min": 11,
+       "max": 16,
+       "weight": 33.33,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      }
+     ]
+    },
+    "route_5_pasto": {
+     "area": "Route 5 (Day Care Pastures)",
+     "areaPt": "Pastos da Creche",
+     "floor": "pastos",
+     "entries": [
+      {
+       "species": "Mareep",
+       "min": 14,
+       "max": 16,
+       "weight": 20.67,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Meowth",
+       "min": 14,
+       "max": 16,
+       "weight": 20.67,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Doduo",
+       "min": 14,
+       "max": 16,
+       "weight": 20.67,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Pidgey",
+       "min": 14,
+       "max": 16,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Ponyta",
+       "min": 15,
+       "max": 17,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Skiddo",
+       "min": 14,
+       "max": 17,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Growlithe",
+       "min": 15,
+       "max": 17,
+       "weight": 4,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Skitty",
+       "min": 14,
+       "max": 16,
+       "weight": 4,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Oddish",
+       "min": 14,
+       "max": 16,
+       "weight": 40,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Meowth",
+       "min": 14,
+       "max": 16,
+       "weight": 40,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Hoothoot",
+       "min": 14,
+       "max": 16,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Houndour",
+       "min": 15,
+       "max": 17,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Ditto",
+       "min": 14,
+       "max": 17,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "route_5_pasto_horda": {
+     "area": "Sheep Field",
+     "areaPt": "Campo das Ovelhas (bandos)",
+     "floor": "pastos",
+     "note": "Bandos de 4 a 6 no campo: de dia Mareep, Doduo e Meowth; à noite Oddish e Houndour.",
+     "entries": [
+      {
+       "species": "Mareep",
+       "min": 14,
+       "max": 16,
+       "weight": 33.33,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        4,
+        6
+       ]
+      },
+      {
+       "species": "Doduo",
+       "min": 14,
+       "max": 16,
+       "weight": 33.33,
+       "time": "day",
+       "behaviour": "aggressive",
+       "herd": [
+        4,
+        5
+       ]
+      },
+      {
+       "species": "Meowth",
+       "min": 14,
+       "max": 16,
+       "weight": 33.33,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        4,
+        6
+       ]
+      },
+      {
+       "species": "Oddish",
+       "min": 14,
+       "max": 16,
+       "weight": 90,
+       "time": "night",
+       "behaviour": "passive",
+       "herd": [
+        4,
+        6
+       ]
+      },
+      {
+       "species": "Houndour",
+       "min": 15,
+       "max": 17,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "aggressive",
+       "herd": [
+        4,
+        5
+       ]
+      },
+      {
+       "species": "Ditto",
+       "min": 14,
+       "max": 17,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "route_5_ninhal": {
+     "area": "The Nest",
+     "areaPt": "O Ninhal (clareira secreta)",
+     "floor": "pastos",
+     "note": "Tabela de bebês da clareira do sudeste: Happiny e Togepi têm peso 1.",
+     "entries": [
+      {
+       "species": "Pichu",
+       "min": 12,
+       "max": 14,
+       "weight": 32.67,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Cleffa",
+       "min": 12,
+       "max": 14,
+       "weight": 32.67,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Igglybuff",
+       "min": 12,
+       "max": 14,
+       "weight": 32.67,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Happiny",
+       "min": 12,
+       "max": 14,
+       "weight": 1,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Togepi",
+       "min": 12,
+       "max": 14,
+       "weight": 1,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Cleffa",
+       "min": 12,
+       "max": 14,
+       "weight": 49.5,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Igglybuff",
+       "min": 12,
+       "max": 14,
+       "weight": 49.5,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Ditto",
+       "min": 12,
+       "max": 14,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    }
+   }
+  },
+  "route-6": {
+   "id": "route-6",
+   "name": "Route 6",
+   "pt": "Rota 6",
+   "theme": "route",
+   "unit": "trecho",
+   "intro": "A Rota 6 inteira, desenhada da geometria do jogo: a estrada do portão sul de Saffron City a Vermilion City, o cruzamento com a casa do Caminho Subterrâneo, o bosque dos insetos, a lagoa, a área de piquenique e a Clareira da Fúria do Primeape, no sudoeste. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.",
+   "note": "O portão de Saffron fica fechado enquanto a Equipe Rocket ocupa a cidade (fala do guia nos dados); o Caminho Subterrâneo liga Vermilion City a Cerulean City. Entradas marcadas “nadando” são da lagoa. Ricky e Nancy estão numa conversa privada e dá para passar sem batalhar (marcados como evitáveis nos dados).",
+   "defaultFloor": "sul",
+   "defaultPin": "r6_boss",
+   "floors": [
+    {
+     "id": "norte",
+     "label": "Norte (túnel)",
+     "pt": "Trecho norte da Rota 6",
+     "origin": [
+      456,
+      -196
+     ],
+     "width": 48,
+     "height": 46,
+     "art": {
+      "paths": [
+       [
+        22.5,
+        4.9,
+        3,
+        19.1
+       ],
+       [
+        10,
+        24,
+        26,
+        3
+       ],
+       [
+        22.5,
+        27,
+        3,
+        19
+       ],
+       [
+        36,
+        24,
+        6,
+        3
+       ]
+      ],
+      "water": [
+       [
+        7.4,
+        42.8,
+        6.3,
+        1
+       ],
+       [
+        5.4,
+        43.8,
+        10.1,
+        1
+       ],
+       [
+        4.5,
+        44.8,
+        12.1,
+        1
+       ],
+       [
+        4,
+        45.8,
+        13,
+        0.2
+       ]
+      ],
+      "grass": [
+       [
+        6,
+        33,
+        8,
+        4
+       ],
+       [
+        36,
+        36.5,
+        8,
+        5
+       ]
+      ],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "buildings": [
+       [
+        20,
+        0,
+        8,
+        4.9
+       ],
+       [
+        38,
+        20.4,
+        4,
+        3.6
+       ]
+      ],
+      "walls": [
+       [
+        0,
+        0,
+        21.8,
+        3.4
+       ],
+       [
+        26.2,
+        0,
+        21.8,
+        3.4
+       ],
+       [
+        0,
+        0,
+        1,
+        46
+       ],
+       [
+        47,
+        0,
+        1,
+        46
+       ],
+       [
+        19.6,
+        26.6,
+        1.6,
+        19.4
+       ],
+       [
+        34,
+        45.4,
+        3.8,
+        0.6
+       ]
+      ],
+      "trees": [
+       [
+        7.7,
+        34.5
+       ],
+       [
+        4.6,
+        30.9
+       ],
+       [
+        7.3,
+        31.8
+       ],
+       [
+        4.9,
+        33.8
+       ],
+       [
+        2.3,
+        33.5
+       ],
+       [
+        3.6,
+        36
+       ],
+       [
+        2.7,
+        40.2
+       ],
+       [
+        5.2,
+        39.8
+       ],
+       [
+        18.1,
+        41.8
+       ],
+       [
+        43.7,
+        45.7
+       ],
+       [
+        9.3,
+        7.4
+       ],
+       [
+        7,
+        6.3
+       ],
+       [
+        6.1,
+        8.9
+       ],
+       [
+        4.6,
+        6.8
+       ],
+       [
+        7.5,
+        3.9
+       ],
+       [
+        12.6,
+        6.1
+       ],
+       [
+        46.1,
+        7.3
+       ],
+       [
+        42.5,
+        5.4
+       ],
+       [
+        43.3,
+        9
+       ],
+       [
+        41.1,
+        7.8
+       ],
+       [
+        44.7,
+        4.3
+       ],
+       [
+        39.3,
+        5.7
+       ],
+       [
+        36.9,
+        6.2
+       ],
+       [
+        9.1,
+        16.2
+       ],
+       [
+        10.7,
+        18.4
+       ],
+       [
+        11.8,
+        16.3
+       ],
+       [
+        40.7,
+        15
+       ],
+       [
+        39.2,
+        17.3
+       ],
+       [
+        41.9,
+        17.5
+       ],
+       [
+        4.7,
+        15.4
+       ],
+       [
+        44.7,
+        16.1
+       ],
+       [
+        44.6,
+        40.2
+       ],
+       [
+        42.8,
+        43
+       ],
+       [
+        45.4,
+        43
+       ],
+       [
+        4.1,
+        25.7
+       ],
+       [
+        1.3,
+        3.4
+       ],
+       [
+        3.2,
+        4.7
+       ],
+       [
+        2.4,
+        7.4
+       ],
+       [
+        1.9,
+        15.8
+       ],
+       [
+        2.7,
+        13.7
+       ],
+       [
+        2.6,
+        23.1
+       ],
+       [
+        3.1,
+        28.1
+       ],
+       [
+        0.3,
+        6.2
+       ],
+       [
+        0.9,
+        9
+       ],
+       [
+        0.8,
+        11.6
+       ],
+       [
+        0.3,
+        18.9
+       ],
+       [
+        0.8,
+        22.3
+       ],
+       [
+        0.3,
+        25
+       ],
+       [
+        0.7,
+        28.1
+       ],
+       [
+        0.5,
+        31.1
+       ],
+       [
+        0.4,
+        34.8
+       ],
+       [
+        0.9,
+        38
+       ],
+       [
+        0.9,
+        40.9
+       ],
+       [
+        0.3,
+        44
+       ],
+       [
+        46.8,
+        2.8
+       ],
+       [
+        45.6,
+        1.1
+       ],
+       [
+        45.3,
+        9.3
+       ],
+       [
+        46.6,
+        15.2
+       ],
+       [
+        44.6,
+        11.8
+       ],
+       [
+        44.8,
+        24.7
+       ],
+       [
+        45,
+        32.2
+       ],
+       [
+        46.8,
+        34.2
+       ],
+       [
+        46.7,
+        29.4
+       ],
+       [
+        45.8,
+        37.3
+       ],
+       [
+        47.6,
+        10
+       ],
+       [
+        47.3,
+        17.4
+       ],
+       [
+        47.5,
+        20.4
+       ],
+       [
+        47.3,
+        24.2
+       ],
+       [
+        47.3,
+        27.6
+       ],
+       [
+        47.5,
+        36.5
+       ],
+       [
+        47.2,
+        39.7
+       ],
+       [
+        47.2,
+        42.5
+       ],
+       [
+        47.3,
+        45.9
+       ],
+       [
+        1,
+        0.8
+       ],
+       [
+        3.1,
+        1.2
+       ],
+       [
+        5.2,
+        0.6
+       ],
+       [
+        5.2,
+        2.7
+       ],
+       [
+        7.6,
+        0.7
+       ],
+       [
+        9.6,
+        0.9
+       ],
+       [
+        12.2,
+        1.2
+       ],
+       [
+        14.8,
+        1.3
+       ],
+       [
+        17.3,
+        0.7
+       ],
+       [
+        17.3,
+        2.7
+       ],
+       [
+        28.7,
+        0.8
+       ],
+       [
+        30.9,
+        0.7
+       ],
+       [
+        33.3,
+        1.3
+       ],
+       [
+        35.8,
+        0.8
+       ],
+       [
+        35.8,
+        2.6
+       ],
+       [
+        38,
+        1.3
+       ],
+       [
+        40.2,
+        0.8
+       ],
+       [
+        42.4,
+        0.9
+       ],
+       [
+        42.4,
+        2.6
+       ],
+       [
+        16,
+        4.6
+       ],
+       [
+        17.4,
+        6.6
+       ],
+       [
+        15.1,
+        6.8
+       ],
+       [
+        30.9,
+        3.8
+       ],
+       [
+        31.3,
+        6.4
+       ],
+       [
+        33.5,
+        5.3
+       ]
+      ],
+      "flowers": [],
+      "fences": [
+       [
+        [
+         30.8,
+         27.6
+        ],
+        [
+         30.8,
+         45.8
+        ]
+       ],
+       [
+        [
+         38,
+         27.6
+        ],
+        [
+         47,
+         27.6
+        ]
+       ],
+       [
+        [
+         47,
+         27.6
+        ],
+        [
+         47,
+         45
+        ]
+       ],
+       [
+        [
+         30.8,
+         45.8
+        ],
+        [
+         47,
+         45.8
+        ]
+       ]
+      ],
+      "props": [
+       {
+        "kind": "log",
+        "pos": [
+         15,
+         7.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         35,
+         7.6
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         28,
+         5.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         10.5,
+         10.6
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         11,
+         37.8
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         8.5,
+         28.6
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         41.5,
+         32.5
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         33,
+         34
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         44.5,
+         38
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         35,
+         43
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         33.5,
+         7.6
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        6,
+        4,
+        38,
+        5
+       ],
+       "table": "route_6"
+      },
+      {
+       "rect": [
+        4,
+        10,
+        40,
+        9
+       ],
+       "table": "route_6"
+      },
+      {
+       "rect": [
+        4,
+        28,
+        16,
+        5
+       ],
+       "table": "route_6"
+      },
+      {
+       "rect": [
+        2,
+        29,
+        17,
+        12
+       ],
+       "table": "route_6_bug"
+      },
+      {
+       "rect": [
+        32,
+        30,
+        14,
+        14
+       ],
+       "table": "route_6"
+      },
+      {
+       "rect": [
+        4,
+        43,
+        13,
+        3
+       ],
+       "table": "route_6_water",
+       "mode": "swim"
+      }
+     ],
+     "pins": [
+      {
+       "id": "bug-grove",
+       "category": "sublocal",
+       "name": "Bug grove",
+       "pt": "Bosque dos insetos",
+       "pos": [
+        10.5,
+        35
+       ],
+       "world": [
+        466.5,
+        -161
+       ],
+       "label": true,
+       "table": "route_6_bug",
+       "detail": "Bosque a oeste do cruzamento (centro da zona de spawn): Caterpie, Weedle e Venipede de dia; Venonat e Paras à noite."
+      },
+      {
+       "id": "picnic-ground",
+       "category": "sublocal",
+       "name": "Picnic Ground",
+       "pt": "Área de piquenique",
+       "pos": [
+        39,
+        37
+       ],
+       "world": [
+        495,
+        -159
+       ],
+       "label": true,
+       "table": "route_6",
+       "detail": "Área de piquenique a leste da estrada (centro da zona de spawn), ao sul da casa do Caminho Subterrâneo."
+      },
+      {
+       "id": "r6_saffron_gate",
+       "category": "building",
+       "name": "Saffron City south gate",
+       "pt": "Portão sul de Saffron City",
+       "pos": [
+        24,
+        1.9
+       ],
+       "world": [
+        480,
+        -194.1
+       ],
+       "detail": "Guarita do portão sul de Saffron City, no início norte da estrada: fica fechada enquanto a Equipe Rocket ocupa a cidade."
+      },
+      {
+       "id": "underground_path",
+       "category": "building",
+       "name": "Underground Path hut",
+       "pt": "Casa do Caminho Subterrâneo",
+       "pos": [
+        40,
+        22.2
+       ],
+       "world": [
+        496,
+        -173.804
+       ],
+       "detail": "Casa do Caminho Subterrâneo, a leste do cruzamento: o túnel passa por baixo de Saffron City até Cerulean City."
+      },
+      {
+       "id": "npc-gate-guide-r6",
+       "category": "npc",
+       "name": "Gate Guide",
+       "pos": [
+        28.2,
+        8.8
+       ],
+       "world": [
+        484.2,
+        -187.2
+       ],
+       "detail": "Guia do portão: o portão de Saffron está fechado porque a Equipe Rocket tomou a cidade — pegue o Caminho Subterrâneo, na casa a leste do cruzamento, que vai por baixo de Saffron até Cerulean City."
+      },
+      {
+       "id": "npc-traveller-r6",
+       "category": "npc",
+       "name": "Traveller",
+       "pos": [
+        6.5,
+        25.2
+       ],
+       "world": [
+        462.5,
+        -170.8
+       ],
+       "detail": "Viajante a oeste do cruzamento, esperando a corrente de ar do túnel: o Caminho Subterrâneo é escuro, mas seco."
+      },
+      {
+       "id": "route6_keigo",
+       "category": "trainer",
+       "name": "Bug Catcher Keigo",
+       "pos": [
+        26.2,
+        33
+       ],
+       "world": [
+        482.2,
+        -163
+       ],
+       "detail": "Na estrada, ao sul do cruzamento: diz que há poucos insetos por aqui. Equipe: Weedle nv. 16, Caterpie nv. 16, Weedle nv. 16."
+      },
+      {
+       "id": "route6_ricky",
+       "category": "trainer",
+       "name": "Camper Ricky",
+       "pos": [
+        26.2,
+        40
+       ],
+       "world": [
+        482.2,
+        -156
+       ],
+       "detail": "Na estrada, numa conversa privada com a Nancy — dá para passar sem batalhar. Equipe: Squirtle nv. 20."
+      },
+      {
+       "id": "route6_nancy",
+       "category": "trainer",
+       "name": "Picnicker Nancy",
+       "pos": [
+        26.2,
+        42
+       ],
+       "world": [
+        482.2,
+        -154
+       ],
+       "detail": "Na estrada, numa conversa privada com o Ricky — dá para passar sem batalhar. Equipe: Rattata nv. 16, Pikachu nv. 16."
+      },
+      {
+       "id": "sign-Route6Board",
+       "category": "sign",
+       "name": "Placa: ROUTE 6",
+       "pos": [
+        18.4,
+        6.6
+       ],
+       "world": [
+        474.4,
+        -189.4
+       ],
+       "detail": "Texto da placa: “ROUTE 6 — SAFFRON CITY - VERMILION CITY”."
+      },
+      {
+       "id": "sign-UndergroundPathSign",
+       "category": "sign",
+       "name": "Placa: UNDERGROUND PATH",
+       "pos": [
+        39,
+        28.6
+       ],
+       "world": [
+        495,
+        -167.4
+       ],
+       "detail": "Texto da placa: “UNDERGROUND PATH — CERULEAN CITY - VERMILION CITY”."
+      },
+      {
+       "id": "sign-UndergroundCrossSign",
+       "category": "sign",
+       "name": "Placa: UNDERGROUND PATH ->",
+       "pos": [
+        28.4,
+        22
+       ],
+       "world": [
+        484.4,
+        -174
+       ],
+       "detail": "Texto da placa: “UNDERGROUND PATH -> — East, to CERULEAN CITY. — SAFFRON CITY: back north.”."
+      },
+      {
+       "id": "r6_sitrus_berry",
+       "category": "item",
+       "name": "Sitrus Berry",
+       "pos": [
+        10,
+        11.2
+       ],
+       "world": [
+        466,
+        -184.8
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r6_rare_candy",
+       "category": "item",
+       "name": "Rare Candy",
+       "pos": [
+        38,
+        11.2
+       ],
+       "world": [
+        494,
+        -184.8
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r6_potion",
+       "category": "item",
+       "name": "Potion",
+       "pos": [
+        43.8,
+        20.8
+       ],
+       "world": [
+        499.8,
+        -175.2
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r6_north",
+       "category": "entrance",
+       "name": "Saída norte (portão de Saffron City)",
+       "pos": [
+        24,
+        7
+       ],
+       "world": [
+        480,
+        -189
+       ],
+       "detail": "Chegada nomeada no norte da estrada, diante do portão sul de Saffron City."
+      }
+     ]
+    },
+    {
+     "id": "sul",
+     "label": "Sul (lagoa e clareira)",
+     "pt": "Trecho sul da Rota 6",
+     "origin": [
+      456,
+      -150
+     ],
+     "width": 48,
+     "height": 34,
+     "art": {
+      "paths": [
+       [
+        22.5,
+        0,
+        3,
+        1
+       ],
+       [
+        22.5,
+        1,
+        10.5,
+        3
+       ],
+       [
+        30,
+        4,
+        3,
+        9
+       ],
+       [
+        20.5,
+        13,
+        12.5,
+        3
+       ],
+       [
+        22,
+        16,
+        3,
+        18
+       ],
+       [
+        18,
+        19.5,
+        4,
+        3
+       ]
+      ],
+      "water": [
+       [
+        4,
+        0,
+        13,
+        0.8
+       ],
+       [
+        3.9,
+        0.8,
+        13.2,
+        1
+       ],
+       [
+        4.2,
+        1.8,
+        12.6,
+        1
+       ],
+       [
+        5,
+        2.8,
+        11,
+        1
+       ],
+       [
+        6.4,
+        3.8,
+        8.2,
+        1
+       ]
+      ],
+      "grass": [
+       [
+        40.5,
+        14,
+        6,
+        4
+       ],
+       [
+        21.3,
+        16.5,
+        9.4,
+        6.4
+       ],
+       [
+        38,
+        21,
+        6,
+        4
+       ]
+      ],
+      "rock": [
+       [
+        2,
+        17,
+        14,
+        14
+       ]
+      ],
+      "raised": [],
+      "bridges": [],
+      "buildings": [],
+      "walls": [
+       [
+        0,
+        0,
+        1,
+        34
+       ],
+       [
+        47,
+        0,
+        1,
+        34
+       ],
+       [
+        0,
+        33,
+        20.5,
+        1
+       ],
+       [
+        27.5,
+        33,
+        20.5,
+        1
+       ],
+       [
+        19.6,
+        0,
+        1.6,
+        11
+       ],
+       [
+        1.2,
+        9.4,
+        20,
+        1.8
+       ],
+       [
+        19.6,
+        9.4,
+        9.4,
+        1.6
+       ],
+       [
+        27.4,
+        3.8,
+        1.6,
+        10
+       ],
+       [
+        18.6,
+        9.6,
+        1.6,
+        7.6
+       ],
+       [
+        34,
+        0,
+        3.8,
+        11.8
+       ],
+       [
+        36.8,
+        10.2,
+        1.6,
+        6.8
+       ],
+       [
+        19.4,
+        15.6,
+        1.6,
+        4.2
+       ],
+       [
+        19.4,
+        22.2,
+        1.6,
+        11.8
+       ],
+       [
+        30.6,
+        15.6,
+        1.6,
+        18.4
+       ],
+       [
+        0.7,
+        15,
+        19.5,
+        1.6
+       ],
+       [
+        0.2,
+        15.2,
+        1.6,
+        18.8
+       ],
+       [
+        0.7,
+        32.6,
+        19.5,
+        1.4
+       ]
+      ],
+      "trees": [
+       [
+        2.1,
+        1.6
+       ],
+       [
+        45.3,
+        2.3
+       ],
+       [
+        40.3,
+        17.3
+       ],
+       [
+        39.4,
+        20.1
+       ],
+       [
+        42.3,
+        19.5
+       ],
+       [
+        45.6,
+        17.4
+       ],
+       [
+        39.1,
+        27.5
+       ],
+       [
+        36.6,
+        30.1
+       ],
+       [
+        37,
+        26.2
+       ],
+       [
+        34.9,
+        28.3
+       ],
+       [
+        46.2,
+        26.8
+       ],
+       [
+        46.1,
+        24.4
+       ],
+       [
+        43.8,
+        27.6
+       ],
+       [
+        43.6,
+        24.2
+       ],
+       [
+        43.1,
+        32.8
+       ],
+       [
+        41.9,
+        30.7
+       ],
+       [
+        3.6,
+        5.9
+       ],
+       [
+        3.1,
+        12.1
+       ],
+       [
+        1.6,
+        10.5
+       ],
+       [
+        1.3,
+        14.3
+       ],
+       [
+        1.6,
+        25.8
+       ],
+       [
+        0.6,
+        4.6
+       ],
+       [
+        0.9,
+        8.3
+       ],
+       [
+        0.4,
+        17.8
+       ],
+       [
+        0.7,
+        20.8
+       ],
+       [
+        0.5,
+        24.3
+       ],
+       [
+        0.3,
+        27.8
+       ],
+       [
+        0.8,
+        31.1
+       ],
+       [
+        44.4,
+        6.7
+       ],
+       [
+        46.6,
+        5.8
+       ],
+       [
+        45.6,
+        11.8
+       ],
+       [
+        46.6,
+        9.5
+       ],
+       [
+        44.3,
+        13.3
+       ],
+       [
+        45.3,
+        21.8
+       ],
+       [
+        46.8,
+        31.1
+       ],
+       [
+        47.2,
+        3.3
+       ],
+       [
+        47.5,
+        12.6
+       ],
+       [
+        47.6,
+        15.2
+       ],
+       [
+        47.6,
+        18.7
+       ],
+       [
+        47.2,
+        21.4
+       ],
+       [
+        8.8,
+        31.9
+       ],
+       [
+        5.5,
+        32.3
+       ],
+       [
+        11.2,
+        32.7
+       ],
+       [
+        1.9,
+        33.2
+       ],
+       [
+        15.9,
+        33.4
+       ],
+       [
+        31.6,
+        31.8
+       ],
+       [
+        28.9,
+        30.8
+       ],
+       [
+        34.3,
+        32
+       ],
+       [
+        37.2,
+        32.2
+       ],
+       [
+        39.4,
+        32.6
+       ],
+       [
+        44.9,
+        33.6
+       ]
+      ],
+      "flowers": [],
+      "fences": [],
+      "props": [
+       {
+        "kind": "log",
+        "pos": [
+         30,
+         30
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         18.2,
+         2
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         5,
+         8
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         23.5,
+         6.5
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         26,
+         8
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         46,
+         11
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         39.4,
+         20.6
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         9,
+         24
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        3,
+        5.5,
+        16,
+        4
+       ],
+       "table": "route_6"
+      },
+      {
+       "rect": [
+        21,
+        4,
+        6,
+        5
+       ],
+       "table": "route_6"
+      },
+      {
+       "rect": [
+        38,
+        2,
+        9,
+        8
+       ],
+       "table": "route_6"
+      },
+      {
+       "rect": [
+        38,
+        11,
+        9,
+        10
+       ],
+       "table": "route_6_bug"
+      },
+      {
+       "rect": [
+        21,
+        17,
+        9,
+        15
+       ],
+       "table": "route_6"
+      },
+      {
+       "rect": [
+        32,
+        24,
+        15,
+        8
+       ],
+       "table": "route_6_bug"
+      },
+      {
+       "rect": [
+        3,
+        18,
+        12,
+        12
+       ],
+       "table": "route_6_bug"
+      },
+      {
+       "rect": [
+        4,
+        0,
+        13,
+        5
+       ],
+       "table": "route_6_water",
+       "mode": "swim"
+      }
+     ],
+     "pins": [
+      {
+       "id": "r6_boss",
+       "category": "sublocal",
+       "name": "Fury Hollow",
+       "pt": "Clareira da Fúria",
+       "pos": [
+        9,
+        24
+       ],
+       "world": [
+        465,
+        -126
+       ],
+       "label": true,
+       "detail": "Clareira secreta no sudoeste da rota: o Primeape estático de nv. 25 passou pelo acampamento à noite e foi para as árvores do sudoeste, como conta o campista."
+      },
+      {
+       "id": "pond",
+       "category": "sublocal",
+       "name": "Pond",
+       "pt": "Lagoa",
+       "pos": [
+        10.5,
+        1
+       ],
+       "world": [
+        466.5,
+        -149
+       ],
+       "label": true,
+       "table": "route_6_water",
+       "detail": "Lagoa a oeste da estrada (centro da zona de natação): Magikarp, Poliwag, Goldeen e Tympole nadando."
+      },
+      {
+       "id": "static-r6_boss",
+       "category": "npc",
+       "name": "Primeape (estático)",
+       "pt": "Primeape da Fury Hollow",
+       "pos": [
+        9,
+        24
+       ],
+       "world": [
+        465,
+        -126
+       ],
+       "detail": "Encontro estático de nv. 25 na Clareira da Fúria, com arena marcada nos dados (natureza Adamant): chama um Mankey de nv. 15 para ajudar."
+      },
+      {
+       "id": "npc-camper-r6",
+       "category": "npc",
+       "name": "Camper",
+       "pos": [
+        29,
+        15.4
+       ],
+       "world": [
+        485,
+        -134.6
+       ],
+       "detail": "Campista no sul da estrada: algo grande passou pelo acampamento à noite — um Primeape, talvez — e foi para as árvores do sudoeste (a Clareira da Fúria)."
+      },
+      {
+       "id": "route6_elijah",
+       "category": "trainer",
+       "name": "Bug Catcher Elijah",
+       "pos": [
+        33.8,
+        8
+       ],
+       "world": [
+        489.8,
+        -142
+       ],
+       "detail": "No leste da estrada, com a Butterfree dele. Equipe: Butterfree nv. 20."
+      },
+      {
+       "id": "route6_isabelle",
+       "category": "trainer",
+       "name": "Picnicker Isabelle",
+       "pos": [
+        26.4,
+        26
+       ],
+       "world": [
+        482.4,
+        -124
+       ],
+       "detail": "No sul da estrada, com três Pidgey. Equipe: Pidgey nv. 16, Pidgey nv. 16, Pidgey nv. 16."
+      },
+      {
+       "id": "route6_jeff",
+       "category": "trainer",
+       "name": "Camper Jeff",
+       "pos": [
+        26.4,
+        28.6
+       ],
+       "world": [
+        482.4,
+        -121.4
+       ],
+       "detail": "No sul da estrada, logo depois da Isabelle. Equipe: Spearow nv. 16, Raticate nv. 16."
+      },
+      {
+       "id": "r6_oran_berry",
+       "category": "item",
+       "name": "Oran Berry",
+       "pos": [
+        5.4,
+        8.6
+       ],
+       "world": [
+        461.4,
+        -141.4
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r6_paralyze_heal",
+       "category": "item",
+       "name": "Paralyze Heal",
+       "pos": [
+        45.4,
+        29
+       ],
+       "world": [
+        501.4,
+        -121
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r6_great_ball",
+       "category": "item",
+       "name": "Great Ball",
+       "pos": [
+        2.4,
+        18
+       ],
+       "world": [
+        458.4,
+        -132
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r6_south",
+       "category": "entrance",
+       "name": "Saída sul (Vermilion City)",
+       "pos": [
+        23.5,
+        33
+       ],
+       "world": [
+        479.5,
+        -117
+       ],
+       "detail": "Chegada nomeada no sul da estrada: sai para Vermilion City."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "route_6": {
+     "area": "Route 6",
+     "areaPt": "Rota 6 (estrada)",
+     "floor": "norte",
+     "entries": [
+      {
+       "species": "Pidgey",
+       "min": 13,
+       "max": 16,
+       "weight": 48,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Bellsprout",
+       "min": 13,
+       "max": 16,
+       "weight": 48,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Pidgeotto",
+       "min": 18,
+       "max": 20,
+       "weight": 4,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Meowth",
+       "min": 10,
+       "max": 16,
+       "weight": 30,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Bellsprout",
+       "min": 13,
+       "max": 16,
+       "weight": 30,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Oddish",
+       "min": 13,
+       "max": 16,
+       "weight": 30,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Nickit",
+       "min": 13,
+       "max": 16,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Poliwag",
+       "min": 10,
+       "max": 14,
+       "weight": 37.31,
+       "time": "day",
+       "behaviour": "passive",
+       "weather": "rain"
+      },
+      {
+       "species": "Ditto",
+       "min": 10,
+       "max": 20,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "route_6_bug": {
+     "area": "Route 6 groves",
+     "areaPt": "Bosques da estrada",
+     "floor": "norte",
+     "entries": [
+      {
+       "species": "Caterpie",
+       "min": 12,
+       "max": 15,
+       "weight": 35,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Weedle",
+       "min": 12,
+       "max": 15,
+       "weight": 35,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Metapod",
+       "min": 12,
+       "max": 14,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Kakuna",
+       "min": 12,
+       "max": 14,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Venipede",
+       "min": 13,
+       "max": 16,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Venonat",
+       "min": 12,
+       "max": 15,
+       "weight": 26.67,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Paras",
+       "min": 12,
+       "max": 14,
+       "weight": 26.67,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Weedle",
+       "min": 12,
+       "max": 15,
+       "weight": 26.67,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Paras",
+       "min": 12,
+       "max": 14,
+       "weight": 26.74,
+       "time": "day",
+       "behaviour": "passive",
+       "weather": "rain"
+      },
+      {
+       "species": "Ditto",
+       "min": 12,
+       "max": 16,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "route_6_water": {
+     "area": "route_6_water",
+     "areaPt": "Lagoa (nadando)",
+     "floor": "sul",
+     "entries": [
+      {
+       "species": "Magikarp",
+       "min": 11,
+       "max": 14,
+       "weight": 30,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Poliwag",
+       "min": 11,
+       "max": 16,
+       "weight": 30,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Goldeen",
+       "min": 11,
+       "max": 16,
+       "weight": 30,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Tympole",
+       "min": 12,
+       "max": 16,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      }
+     ]
+    }
+   }
+  },
+  "route-7": {
+   "id": "route-7",
+   "name": "Route 7",
+   "pt": "Rota 7",
+   "theme": "route",
+   "unit": "trecho",
+   "intro": "A Rota 7 inteira num mapa só, desenhada da geometria do jogo: a estrada curta de Celadon City ao portão oeste de Saffron City, os gramados, a casa do Caminho Subterrâneo para a Rota 8 e Lavender Town, e a Clareira da Brasa do Growlithe, no sudoeste. Toque num pino para ver o que há ali; o botão de encontro destaca as zonas de spawn da tabela.",
+   "note": "O portão oeste de Saffron está fechado (placa nos dados); o Caminho Subterrâneo é o desvio para a Rota 8. Não há treinadores nesta rota nos arquivos do jogo.",
+   "defaultFloor": "rota-inteira",
+   "defaultPin": "r7_boss",
+   "floors": [
+    {
+     "id": "rota-inteira",
+     "label": "Rota inteira",
+     "pt": "Rota 7 inteira",
+     "origin": [
+      384,
+      -286
+     ],
+     "width": 48,
+     "height": 40,
+     "art": {
+      "paths": [
+       [
+        0,
+        5,
+        6,
+        4
+       ],
+       [
+        6,
+        5,
+        13,
+        4
+       ],
+       [
+        19,
+        5,
+        4,
+        15
+       ],
+       [
+        20,
+        17,
+        18,
+        3
+       ],
+       [
+        35,
+        20,
+        8,
+        3
+       ],
+       [
+        38,
+        23,
+        3,
+        8.5
+       ],
+       [
+        34.4,
+        28.5,
+        5.6,
+        3
+       ],
+       [
+        0,
+        5,
+        6,
+        4
+       ]
+      ],
+      "water": [],
+      "grass": [
+       [
+        9,
+        21.5,
+        5,
+        4
+       ],
+       [
+        17.2,
+        10,
+        8.4,
+        7
+       ],
+       [
+        36,
+        7,
+        6,
+        4
+       ],
+       [
+        39,
+        29.8,
+        6,
+        3.2
+       ]
+      ],
+      "rock": [
+       [
+        19,
+        24,
+        14,
+        14
+       ]
+      ],
+      "raised": [],
+      "bridges": [],
+      "buildings": [
+       [
+        42,
+        18.5,
+        6,
+        6
+       ],
+       [
+        28,
+        13.4,
+        4,
+        3.6
+       ]
+      ],
+      "walls": [
+       [
+        47,
+        0,
+        1,
+        40
+       ],
+       [
+        16.2,
+        8.6,
+        1.6,
+        27.8
+       ],
+       [
+        0,
+        34.4,
+        17.4,
+        1.6
+       ],
+       [
+        25,
+        0.6,
+        1.6,
+        15.6
+       ],
+       [
+        34.8,
+        34.6,
+        13,
+        1.6
+       ],
+       [
+        18.2,
+        20.4,
+        16.6,
+        1.6
+       ],
+       [
+        34,
+        22.6,
+        1.6,
+        5
+       ],
+       [
+        34,
+        32.4,
+        1.6,
+        7.4
+       ],
+       [
+        18.2,
+        37.8,
+        17.4,
+        1.6
+       ]
+      ],
+      "trees": [
+       [
+        10.1,
+        0.1
+       ],
+       [
+        8.4,
+        1.9
+       ],
+       [
+        4.9,
+        23.2
+       ],
+       [
+        2.9,
+        24.9
+       ],
+       [
+        12.1,
+        28.4
+       ],
+       [
+        6.8,
+        30.8
+       ],
+       [
+        4.4,
+        30.8
+       ],
+       [
+        27.1,
+        5.4
+       ],
+       [
+        29.8,
+        5.5
+       ],
+       [
+        28.4,
+        3.4
+       ],
+       [
+        33.3,
+        7.9
+       ],
+       [
+        32.8,
+        4.9
+       ],
+       [
+        30.2,
+        8.4
+       ],
+       [
+        37.2,
+        4.4
+       ],
+       [
+        39.4,
+        3.2
+       ],
+       [
+        39.6,
+        5.7
+       ],
+       [
+        44.1,
+        8.7
+       ],
+       [
+        46.7,
+        9.1
+       ],
+       [
+        46.1,
+        27.7
+       ],
+       [
+        45.3,
+        25.1
+       ],
+       [
+        3.8,
+        38.5
+       ],
+       [
+        5.8,
+        36.8
+       ],
+       [
+        10.5,
+        36.8
+       ],
+       [
+        9.4,
+        39.4
+       ],
+       [
+        12.7,
+        38.4
+       ],
+       [
+        19.3,
+        38.3
+       ],
+       [
+        16.9,
+        37
+       ],
+       [
+        17.4,
+        39.8
+       ],
+       [
+        24,
+        39.7
+       ],
+       [
+        31.5,
+        38
+       ],
+       [
+        45.2,
+        39.1
+       ],
+       [
+        45.7,
+        36.1
+       ],
+       [
+        43.3,
+        37.3
+       ],
+       [
+        3.2,
+        2.1
+       ],
+       [
+        15.6,
+        1.3
+       ],
+       [
+        12.1,
+        2
+       ],
+       [
+        21.7,
+        3.4
+       ],
+       [
+        26.4,
+        2.7
+       ],
+       [
+        24.9,
+        1.3
+       ],
+       [
+        29.7,
+        1.3
+       ],
+       [
+        37.7,
+        2.1
+       ],
+       [
+        1.6,
+        0.5
+       ],
+       [
+        4.5,
+        0.4
+       ],
+       [
+        13.8,
+        0.4
+       ],
+       [
+        19.7,
+        0.5
+       ],
+       [
+        23.2,
+        0.5
+       ],
+       [
+        32.1,
+        0.6
+       ],
+       [
+        34.9,
+        0.6
+       ],
+       [
+        40.6,
+        0.6
+       ],
+       [
+        44,
+        0.5
+       ],
+       [
+        46.8,
+        0.8
+       ],
+       [
+        15.2,
+        38.6
+       ],
+       [
+        22.1,
+        38.6
+       ],
+       [
+        6,
+        39.5
+       ],
+       [
+        1.2,
+        18.6
+       ],
+       [
+        3.6,
+        33
+       ],
+       [
+        0.4,
+        23.3
+       ],
+       [
+        0.8,
+        25.9
+       ],
+       [
+        0.6,
+        28.9
+       ],
+       [
+        0.8,
+        32.5
+       ],
+       [
+        45.6,
+        7.2
+       ],
+       [
+        44.9,
+        4.7
+       ],
+       [
+        44.4,
+        14.7
+       ],
+       [
+        45.1,
+        10.5
+       ],
+       [
+        46.2,
+        13.6
+       ],
+       [
+        47.6,
+        4.3
+       ],
+       [
+        47.4,
+        11.3
+       ],
+       [
+        47.3,
+        31.4
+       ],
+       [
+        47.5,
+        34.7
+       ],
+       [
+        47.2,
+        38.3
+       ],
+       [
+        46.8,
+        15.5
+       ],
+       [
+        46.7,
+        17.7
+       ],
+       [
+        44.7,
+        17.8
+       ]
+      ],
+      "flowers": [],
+      "fences": [],
+      "props": [
+       {
+        "kind": "log",
+        "pos": [
+         14.2,
+         2.6
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         9.4,
+         15.6
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         2.6,
+         32
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         10,
+         27.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         45.4,
+         4.8
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         34.6,
+         8.6
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         42.2,
+         28
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         44.2,
+         25.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         26,
+         30.5
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        2,
+        1,
+        16,
+        7
+       ],
+       "table": "route_7"
+      },
+      {
+       "rect": [
+        2,
+        12,
+        14,
+        22
+       ],
+       "table": "route_7"
+      },
+      {
+       "rect": [
+        28,
+        1,
+        19,
+        15
+       ],
+       "table": "route_7"
+      },
+      {
+       "rect": [
+        35,
+        24,
+        12,
+        10
+       ],
+       "table": "route_7"
+      }
+     ],
+     "pins": [
+      {
+       "id": "r7_boss",
+       "category": "sublocal",
+       "name": "Ember Hollow",
+       "pt": "Clareira da Brasa",
+       "pos": [
+        26,
+        30.5
+       ],
+       "world": [
+        410,
+        -255.5
+       ],
+       "label": true,
+       "detail": "Clareira secreta no sudoeste da rota: algo quente dorme aqui, e há uma trilha curta de entrada logo a oeste do gramado, como conta o montanhista."
+      },
+      {
+       "id": "west-lawn",
+       "category": "sublocal",
+       "name": "West lawn",
+       "pt": "Gramado oeste",
+       "pos": [
+        21.5,
+        7
+       ],
+       "world": [
+        405.5,
+        -279
+       ],
+       "label": true,
+       "table": "route_7",
+       "detail": "Gramado a oeste da casa do Caminho Subterrâneo (chegada nomeada do gramado), com zonas de spawn da tabela da rota."
+      },
+      {
+       "id": "r7_saffron_gate",
+       "category": "building",
+       "name": "Saffron City west gate",
+       "pt": "Portão oeste de Saffron City",
+       "pos": [
+        46,
+        21.5
+       ],
+       "world": [
+        430,
+        -264.5
+       ],
+       "detail": "Guarita do portão oeste de Saffron City, no fim leste da estrada: fechada, como diz a placa."
+      },
+      {
+       "id": "r7_ug_hut",
+       "category": "building",
+       "name": "Underground Path hut",
+       "pt": "Casa do Caminho Subterrâneo",
+       "pos": [
+        30,
+        15.2
+       ],
+       "world": [
+        414,
+        -270.805
+       ],
+       "detail": "Casa do Caminho Subterrâneo: o túnel vai para leste, por baixo das colinas, até a Rota 8 — longo e silencioso, mas poupa passar por Saffron."
+      },
+      {
+       "id": "static-r7_boss",
+       "category": "npc",
+       "name": "Growlithe (estático)",
+       "pt": "Growlithe da Ember Hollow",
+       "pos": [
+        26,
+        30.5
+       ],
+       "world": [
+        410,
+        -255.5
+       ],
+       "detail": "Encontro estático de nv. 26 na Clareira da Brasa, com arena marcada nos dados (natureza Naive): chama dois Growlithe, de nv. 22 e 20, para ajudar."
+      },
+      {
+       "id": "npc-attendant-r7",
+       "category": "npc",
+       "name": "Attendant",
+       "pos": [
+        33.6,
+        18.4
+       ],
+       "world": [
+        417.6,
+        -267.6
+       ],
+       "detail": "Atendente junto à casa do Caminho Subterrâneo: o túnel vai para leste, por baixo das colinas, até a Rota 8."
+      },
+      {
+       "id": "npc-hiker-r7",
+       "category": "npc",
+       "name": "Hiker",
+       "pos": [
+        36.4,
+        25.4
+       ],
+       "world": [
+        420.4,
+        -260.6
+       ],
+       "detail": "Montanhista no gramado leste: algo quente dorme numa clareira no sudoeste, com uma trilha curta de entrada logo a oeste do gramado — é o Growlithe da Clareira da Brasa."
+      },
+      {
+       "id": "sign-Route7GateSign",
+       "category": "sign",
+       "name": "Placa: SAFFRON CITY",
+       "pos": [
+        41.4,
+        24.4
+       ],
+       "world": [
+        425.4,
+        -261.6
+       ],
+       "detail": "Texto da placa: “SAFFRON CITY — WEST GATE - CLOSED”."
+      },
+      {
+       "id": "sign-Route7Board",
+       "category": "sign",
+       "name": "Placa: ROUTE 7",
+       "pos": [
+        5,
+        2.6
+       ],
+       "world": [
+        389,
+        -283.4
+       ],
+       "detail": "Texto da placa: “ROUTE 7 — CELADON CITY - SAFFRON CITY”."
+      },
+      {
+       "id": "sign-UndergroundPathSign",
+       "category": "sign",
+       "name": "Placa: UNDERGROUND PATH",
+       "pos": [
+        33.4,
+        21.6
+       ],
+       "world": [
+        417.4,
+        -264.4
+       ],
+       "detail": "Texto da placa: “UNDERGROUND PATH — CELADON CITY - LAVENDER TOWN”."
+      },
+      {
+       "id": "r7_super_potion",
+       "category": "item",
+       "name": "Super Potion",
+       "pos": [
+        4,
+        32.8
+       ],
+       "world": [
+        388,
+        -253.2
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r7_oran_berry",
+       "category": "item",
+       "name": "Oran Berry",
+       "pos": [
+        44.6,
+        2.4
+       ],
+       "world": [
+        428.6,
+        -283.6
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r7_antidote",
+       "category": "item",
+       "name": "Antidote",
+       "pos": [
+        20.6,
+        37
+       ],
+       "world": [
+        404.6,
+        -249
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r7_west",
+       "category": "entrance",
+       "name": "Saída oeste (Celadon City)",
+       "pos": [
+        4,
+        7
+       ],
+       "world": [
+        388,
+        -279
+       ],
+       "detail": "Chegada nomeada no oeste da estrada: sai para Celadon City."
+      },
+      {
+       "id": "r7_east",
+       "category": "entrance",
+       "name": "Saída leste (portão de Saffron City)",
+       "pos": [
+        39.5,
+        21.5
+       ],
+       "world": [
+        423.5,
+        -264.5
+       ],
+       "detail": "Chegada nomeada no leste da estrada, diante do portão oeste de Saffron City."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "route_7": {
+     "area": "Route 7",
+     "areaPt": "Rota 7 (gramados)",
+     "floor": "rota-inteira",
+     "entries": [
+      {
+       "species": "Meowth",
+       "min": 17,
+       "max": 20,
+       "weight": 32,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Pidgey",
+       "min": 19,
+       "max": 22,
+       "weight": 32,
+       "time": "day",
+       "behaviour": "flee"
+      },
+      {
+       "species": "Oddish",
+       "min": 19,
+       "max": 22,
+       "weight": 32,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Growlithe",
+       "min": 18,
+       "max": 20,
+       "weight": 4,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Houndour",
+       "min": 18,
+       "max": 21,
+       "weight": 23.33,
+       "time": "night",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Meowth",
+       "min": 17,
+       "max": 20,
+       "weight": 23.33,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Pidgey",
+       "min": 19,
+       "max": 22,
+       "weight": 23.33,
+       "time": "night",
+       "behaviour": "flee"
+      },
+      {
+       "species": "Bellsprout",
+       "min": 19,
+       "max": 22,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Vulpix",
+       "min": 18,
+       "max": 20,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Murkrow",
+       "min": 18,
+       "max": 21,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Ditto",
+       "min": 17,
+       "max": 22,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    }
+   }
+  },
+  "route-8": {
+   "id": "route-8",
+   "name": "Route 8",
+   "pt": "Rota 8",
+   "theme": "route",
+   "unit": "trecho",
+   "intro": "A Rota 8 inteira, desenhada da geometria do jogo: a estrada do portão leste de Saffron City a Lavender Town, o acampamento dos motoqueiros, a casa do Caminho Subterrâneo para Celadon City, o bosque do piquenique, a lagoa do moinho e a Clareira da Serpente do Arbok, no canto nordeste — com a fileira de treinadores ao longo da estrada. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.",
+   "note": "O portão de Saffron fica fechado enquanto a Equipe Rocket ocupa a cidade (fala do guia nos dados); o Caminho Subterrâneo liga a Rota 8 a Celadon City. Entradas marcadas “nadando” são da lagoa do moinho. A placa do ramo do túnel diz “East, to CELADON CITY” nos dados do jogo, embora Celadon fique a oeste; o texto da placa foi mantido como está.",
+   "defaultFloor": "leste",
+   "defaultPin": "r8_boss",
+   "floors": [
+    {
+     "id": "oeste",
+     "label": "Oeste (acampamento)",
+     "pt": "Trecho oeste da Rota 8",
+     "origin": [
+      568,
+      -286
+     ],
+     "width": 72,
+     "height": 40,
+     "art": {
+      "paths": [
+       [
+        67,
+        22,
+        5,
+        3
+       ],
+       [
+        64,
+        16.5,
+        3,
+        8.5
+       ],
+       [
+        38,
+        16.5,
+        26,
+        3
+       ],
+       [
+        35,
+        16.5,
+        3,
+        8.5
+       ],
+       [
+        18,
+        22,
+        20,
+        3
+       ],
+       [
+        15.5,
+        20,
+        3,
+        5
+       ],
+       [
+        5,
+        20,
+        13,
+        3
+       ]
+      ],
+      "water": [],
+      "grass": [
+       [
+        67,
+        18.8,
+        5,
+        9.4
+       ],
+       [
+        64.5,
+        6,
+        6,
+        4
+       ],
+       [
+        62.5,
+        22.5,
+        3,
+        3
+       ],
+       [
+        4.5,
+        7,
+        6,
+        4
+       ]
+      ],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "buildings": [
+       [
+        0,
+        18.5,
+        5.9,
+        6
+       ],
+       [
+        11,
+        16.4,
+        4,
+        3.6
+       ]
+      ],
+      "walls": [
+       [
+        0,
+        0,
+        72,
+        1
+       ],
+       [
+        0,
+        39,
+        72,
+        1
+       ],
+       [
+        0,
+        1,
+        72,
+        1
+       ],
+       [
+        0,
+        2,
+        2,
+        16
+       ],
+       [
+        17,
+        2,
+        44,
+        13
+       ],
+       [
+        17,
+        15,
+        20,
+        1
+       ],
+       [
+        17,
+        16,
+        18,
+        2
+       ],
+       [
+        18,
+        18,
+        17,
+        2
+       ],
+       [
+        67,
+        18,
+        5,
+        1
+       ],
+       [
+        38,
+        24,
+        23,
+        6
+       ],
+       [
+        0,
+        25,
+        4,
+        13
+       ],
+       [
+        14,
+        25,
+        3,
+        5
+       ],
+       [
+        67,
+        28,
+        5,
+        1
+       ],
+       [
+        14,
+        30,
+        47,
+        8
+       ],
+       [
+        0,
+        38,
+        61,
+        1
+       ],
+       [
+        67,
+        38,
+        5,
+        1
+       ]
+      ],
+      "trees": [
+       [
+        17.6,
+        12.5
+       ],
+       [
+        60.2,
+        14.4
+       ],
+       [
+        1.7,
+        11.3
+       ],
+       [
+        0.8,
+        17.4
+       ],
+       [
+        60.6,
+        3.5
+       ],
+       [
+        6.6,
+        38.7
+       ],
+       [
+        14.3,
+        35.4
+       ],
+       [
+        9.3,
+        1.4
+       ],
+       [
+        60.2,
+        8.3
+       ],
+       [
+        71.4,
+        18.2
+       ],
+       [
+        54.8,
+        14.3
+       ],
+       [
+        64.4,
+        1.5
+       ],
+       [
+        3.2,
+        37.3
+       ],
+       [
+        1.3,
+        25.7
+       ],
+       [
+        64.3,
+        39.4
+       ],
+       [
+        10.5,
+        38.4
+       ],
+       [
+        13.6,
+        1.6
+       ],
+       [
+        17.3,
+        15.3
+       ],
+       [
+        17.4,
+        4.2
+       ],
+       [
+        60.6,
+        34.4
+       ],
+       [
+        25.3,
+        19.4
+       ],
+       [
+        13.2,
+        38.8
+       ],
+       [
+        51.6,
+        14.4
+       ],
+       [
+        22.3,
+        19.4
+       ],
+       [
+        3.6,
+        1.4
+       ],
+       [
+        70.3,
+        38.8
+       ],
+       [
+        37.5,
+        14.2
+       ],
+       [
+        60.3,
+        5.8
+       ],
+       [
+        16.3,
+        1.5
+       ],
+       [
+        60.6,
+        31.7
+       ],
+       [
+        60.4,
+        11.6
+       ],
+       [
+        67.5,
+        38.4
+       ],
+       [
+        17.6,
+        6.6
+       ],
+       [
+        3.7,
+        34.2
+       ],
+       [
+        57.2,
+        14.3
+       ],
+       [
+        0.4,
+        30.1
+       ],
+       [
+        0.8,
+        33.1
+       ],
+       [
+        1.1,
+        5.8
+       ],
+       [
+        16.5,
+        38.3
+       ],
+       [
+        19.3,
+        37.8
+       ],
+       [
+        20.9,
+        2.6
+       ],
+       [
+        20.6,
+        7.1
+       ],
+       [
+        20.6,
+        17.4
+       ],
+       [
+        21.4,
+        13.9
+       ],
+       [
+        22.8,
+        10.4
+       ],
+       [
+        22.2,
+        37.3
+       ],
+       [
+        24.1,
+        2.3
+       ],
+       [
+        24.8,
+        5.8
+       ],
+       [
+        24.6,
+        38.4
+       ],
+       [
+        25,
+        11.9
+       ],
+       [
+        25.7,
+        16.4
+       ],
+       [
+        26.7,
+        34.4
+       ],
+       [
+        27.6,
+        10.7
+       ],
+       [
+        27.8,
+        14.9
+       ],
+       [
+        27.5,
+        39.1
+       ],
+       [
+        29.8,
+        35.8
+       ],
+       [
+        30.8,
+        10.6
+       ],
+       [
+        31.9,
+        13.9
+       ],
+       [
+        33.9,
+        8.9
+       ],
+       [
+        33.2,
+        34.8
+       ],
+       [
+        34.9,
+        37.3
+       ],
+       [
+        35.5,
+        6.4
+       ],
+       [
+        36.4,
+        34.4
+       ],
+       [
+        37.7,
+        36.9
+       ],
+       [
+        39.5,
+        7.8
+       ],
+       [
+        41.8,
+        8.7
+       ],
+       [
+        42.3,
+        30.9
+       ],
+       [
+        42.1,
+        37.3
+       ],
+       [
+        44.8,
+        9.9
+       ],
+       [
+        44.4,
+        33.3
+       ],
+       [
+        45.9,
+        12.5
+       ],
+       [
+        45.1,
+        29.3
+       ],
+       [
+        46.4,
+        7.9
+       ],
+       [
+        48.8,
+        8.9
+       ],
+       [
+        49,
+        29.5
+       ],
+       [
+        49.6,
+        32.8
+       ],
+       [
+        50.1,
+        5.8
+       ],
+       [
+        50.5,
+        11.1
+       ],
+       [
+        51.6,
+        8.2
+       ],
+       [
+        51.6,
+        37.5
+       ],
+       [
+        52.7,
+        3.6
+       ],
+       [
+        52.5,
+        32.7
+       ],
+       [
+        53.7,
+        10.2
+       ],
+       [
+        54.5,
+        7.4
+       ],
+       [
+        55.4,
+        0.5
+       ],
+       [
+        55.4,
+        4.4
+       ],
+       [
+        55.7,
+        28.6
+       ],
+       [
+        55.2,
+        32.2
+       ],
+       [
+        55.7,
+        39.8
+       ],
+       [
+        56.4,
+        10.4
+       ],
+       [
+        56.5,
+        34.4
+       ],
+       [
+        56.5,
+        37.2
+       ],
+       [
+        58.7,
+        1.1
+       ],
+       [
+        58.1,
+        30.4
+       ]
+      ],
+      "flowers": [],
+      "fences": [
+       [
+        [
+         4,
+         24.5
+        ],
+        [
+         9.4,
+         24.5
+        ]
+       ],
+       [
+        [
+         12.6,
+         24.5
+        ],
+        [
+         13.5,
+         24.5
+        ]
+       ],
+       [
+        [
+         13.5,
+         24.5
+        ],
+        [
+         13.5,
+         37.5
+        ]
+       ],
+       [
+        [
+         13.5,
+         37.5
+        ],
+        [
+         4,
+         37.5
+        ]
+       ],
+       [
+        [
+         4,
+         37.5
+        ],
+        [
+         4,
+         24.5
+        ]
+       ]
+      ],
+      "props": [
+       {
+        "kind": "berry",
+        "pos": [
+         16.6,
+         33.8
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         19.1,
+         32.8
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         23.7,
+         33.7
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         32.2,
+         32.6
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         41.8,
+         27.7
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         48.6,
+         26.7
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         71,
+         4.6
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         63.2,
+         35.8
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         64,
+         6.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         66.4,
+         6.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         70.4,
+         12
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         63.6,
+         13.6
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         4.6,
+         4.8
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         15.4,
+         6.6
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         12.6,
+         4.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         6,
+         12.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         6.2,
+         31.8
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         10.6,
+         31.8
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         5.4,
+         36
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         12.2,
+         36
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         10.4,
+         35.8
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        62,
+        3,
+        10,
+        13
+       ],
+       "table": "route_8_grove"
+      },
+      {
+       "rect": [
+        62,
+        30,
+        10,
+        7
+       ],
+       "table": "route_8"
+      },
+      {
+       "rect": [
+        3,
+        3,
+        13,
+        15
+       ],
+       "table": "route_8"
+      },
+      {
+       "rect": [
+        5,
+        26,
+        7,
+        10
+       ],
+       "table": "route_8"
+      }
+     ],
+     "pins": [
+      {
+       "id": "camp-ground",
+       "category": "sublocal",
+       "name": "Camp Ground",
+       "pt": "Acampamento dos motoqueiros",
+       "pos": [
+        7.2,
+        26.6
+       ],
+       "world": [
+        575.2,
+        -259.4
+       ],
+       "label": true,
+       "table": "route_8",
+       "detail": "Parada de descanso dos motoqueiros no oeste da rota (posição da placa): mantenha o lugar arrumado."
+      },
+      {
+       "id": "picnic-grove",
+       "category": "sublocal",
+       "name": "Picnic grove",
+       "pt": "Bosque do piquenique",
+       "pos": [
+        67,
+        9.5
+       ],
+       "world": [
+        635,
+        -276.5
+       ],
+       "label": true,
+       "table": "route_8_grove",
+       "detail": "Bosque ao norte da estrada (centro da zona de spawn), com tabela própria: Pikachu e Nincada raros, e Kadabra à noite. Um Pokémon curioso chega perto de quem senta um pouco, conta a piqueniqueira."
+      },
+      {
+       "id": "r8_saffron_gate",
+       "category": "building",
+       "name": "Saffron City east gate",
+       "pt": "Portão leste de Saffron City",
+       "pos": [
+        1.9,
+        21.5
+       ],
+       "world": [
+        569.9,
+        -264.5
+       ],
+       "detail": "Guarita do portão leste de Saffron City, no início oeste da estrada: fechada, como diz a placa."
+      },
+      {
+       "id": "r8_ug_hut",
+       "category": "building",
+       "name": "Underground Path hut",
+       "pt": "Casa do Caminho Subterrâneo",
+       "pos": [
+        13,
+        18.2
+       ],
+       "world": [
+        581,
+        -267.805
+       ],
+       "detail": "Casa do Caminho Subterrâneo, logo a leste do portão: o túnel vai para oeste, por baixo das colinas, até a Rota 7 e Celadon City."
+      },
+      {
+       "id": "npc-picnicker-r8",
+       "category": "npc",
+       "name": "Picnicker",
+       "pos": [
+        65,
+        4.4
+       ],
+       "world": [
+        633,
+        -281.6
+       ],
+       "detail": "Piqueniqueira no gramado norte: um Pokémon curioso chega perto de quem senta um pouco; e algo grande vive na clareira do nordeste, talvez um Arbok."
+      },
+      {
+       "id": "npc-camper-r8",
+       "category": "npc",
+       "name": "Camper",
+       "pos": [
+        65,
+        33
+       ],
+       "world": [
+        633,
+        -253
+       ],
+       "detail": "Campista no gramado sul: ontem um choro veio do gramado — um pequeno encurralado. Se ouvir, corra: só acontece uma vez por dia."
+      },
+      {
+       "id": "npc-gate-guide-r8",
+       "category": "npc",
+       "name": "Gate Guide",
+       "pos": [
+        4.8,
+        18.6
+       ],
+       "world": [
+        572.8,
+        -267.4
+       ],
+       "detail": "Guia do portão: o portão de Saffron está fechado porque a Equipe Rocket tomou a cidade — pegue o Caminho Subterrâneo, na casa logo a leste, que vai por baixo das colinas até Celadon City."
+      },
+      {
+       "id": "npc-attendant-r8",
+       "category": "npc",
+       "name": "Attendant",
+       "pos": [
+        15.2,
+        21.2
+       ],
+       "world": [
+        583.2,
+        -264.8
+       ],
+       "detail": "Atendente junto à casa do Caminho Subterrâneo: o túnel vai para oeste, por baixo das colinas, até a Rota 7."
+      },
+      {
+       "id": "npc-hiker-r8-west",
+       "category": "npc",
+       "name": "Hiker",
+       "pos": [
+        8.6,
+        15.4
+       ],
+       "world": [
+        576.6,
+        -270.6
+       ],
+       "detail": "Montanhista no oeste da estrada: algo grande vive na clareira do extremo nordeste — um Arbok enorme, ele jura — e a passagem estreita fica ao norte da estrada, depois do primeiro gramado."
+      },
+      {
+       "id": "route8_paige",
+       "category": "trainer",
+       "name": "Lass Paige",
+       "pos": [
+        57,
+        19.7
+       ],
+       "world": [
+        625,
+        -266.3
+       ],
+       "detail": "Na fileira de treinadores da estrada: coleciona Nidoran. Equipe: Nidoran F nv. 23, Nidorina nv. 23."
+      },
+      {
+       "id": "route8_leslie",
+       "category": "trainer",
+       "name": "Super Nerd Leslie",
+       "pos": [
+        53,
+        19.7
+       ],
+       "world": [
+        621,
+        -266.3
+       ],
+       "detail": "Na fileira de treinadores da estrada, presa aqui pelos portões de Saffron. Equipe: Koffing nv. 26."
+      },
+      {
+       "id": "route8_andrea",
+       "category": "trainer",
+       "name": "Lass Andrea",
+       "pos": [
+        49,
+        19.7
+       ],
+       "world": [
+        617,
+        -266.3
+       ],
+       "detail": "Na fileira de treinadores da estrada, com três Meowth. Equipe: Meowth nv. 24, Meowth nv. 24, Meowth nv. 24."
+      },
+      {
+       "id": "route8_megan",
+       "category": "trainer",
+       "name": "Lass Megan",
+       "pos": [
+        45,
+        19.7
+       ],
+       "world": [
+        613,
+        -266.3
+       ],
+       "detail": "Na fileira de treinadores da estrada, com cinco Pokémon. Equipe: Pidgey nv. 19, Rattata nv. 19, Nidoran M nv. 19, Meowth nv. 19, Pikachu nv. 19."
+      },
+      {
+       "id": "route8_jaren",
+       "category": "trainer",
+       "name": "Biker Jaren",
+       "pos": [
+        41,
+        19.7
+       ],
+       "world": [
+        609,
+        -266.3
+       ],
+       "detail": "Na fileira de treinadores da estrada: saia da frente ou ele passa por cima. Equipe: Grimer nv. 24, Grimer nv. 24."
+      },
+      {
+       "id": "route8_stan",
+       "category": "trainer",
+       "name": "Gamer Stan",
+       "pos": [
+        33,
+        25.2
+       ],
+       "world": [
+        601,
+        -260.8
+       ],
+       "detail": "Na estrada, a leste da casa do Caminho Subterrâneo: vamos jogar um jogo. Equipe: Poliwag nv. 22, Poliwag nv. 22, Poliwhirl nv. 22."
+      },
+      {
+       "id": "route8_ricardo",
+       "category": "trainer",
+       "name": "Biker Ricardo",
+       "pos": [
+        26,
+        25.2
+       ],
+       "world": [
+        594,
+        -260.8
+       ],
+       "detail": "Na estrada, com a bicicleta falhando. Equipe: Koffing nv. 22, Koffing nv. 22, Grimer nv. 23."
+      },
+      {
+       "id": "route8_aidan",
+       "category": "trainer",
+       "name": "Super Nerd Aidan",
+       "pos": [
+        22,
+        25.2
+       ],
+       "world": [
+        590,
+        -260.8
+       ],
+       "detail": "Na estrada, logo a leste da casa do Caminho Subterrâneo: como vai sua nota de química? Equipe: Voltorb nv. 20, Koffing nv. 20, Voltorb nv. 20, Magnemite nv. 20."
+      },
+      {
+       "id": "sign-UndergroundPathSign",
+       "category": "sign",
+       "name": "Placa: UNDERGROUND PATH",
+       "pos": [
+        9.6,
+        22.8
+       ],
+       "world": [
+        577.6,
+        -263.2
+       ],
+       "detail": "Texto da placa: “UNDERGROUND PATH — CELADON CITY - LAVENDER TOWN”."
+      },
+      {
+       "id": "sign-Route8GateSign",
+       "category": "sign",
+       "name": "Placa: SAFFRON CITY",
+       "pos": [
+        6.6,
+        24.2
+       ],
+       "world": [
+        574.6,
+        -261.8
+       ],
+       "detail": "Texto da placa: “SAFFRON CITY — EAST GATE - CLOSED”."
+      },
+      {
+       "id": "sign-UndergroundBranchSign",
+       "category": "sign",
+       "name": "Placa: UNDERGROUND PATH ->",
+       "pos": [
+        8,
+        18.8
+       ],
+       "world": [
+        576,
+        -267.2
+       ],
+       "detail": "Texto da placa: “UNDERGROUND PATH -> — East, to CELADON CITY. — SAFFRON CITY: the gate, west.”."
+      },
+      {
+       "id": "sign-CampBoard",
+       "category": "sign",
+       "name": "Placa: CAMP GROUND",
+       "pos": [
+        7.2,
+        26.6
+       ],
+       "world": [
+        575.2,
+        -259.4
+       ],
+       "detail": "Texto da placa: “CAMP GROUND — Bikers' rest stop. Keep it tidy.”."
+      },
+      {
+       "id": "r8_lum_berry",
+       "category": "item",
+       "name": "Lum Berry",
+       "pos": [
+        71.8,
+        3.8
+       ],
+       "world": [
+        639.8,
+        -282.2
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r8_leppa_berry",
+       "category": "item",
+       "name": "Leppa Berry",
+       "pos": [
+        62.4,
+        36.8
+       ],
+       "world": [
+        630.4,
+        -249.2
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r8_escape_rope",
+       "category": "item",
+       "name": "Escape Rope",
+       "pos": [
+        3.8,
+        4
+       ],
+       "world": [
+        571.8,
+        -282
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r8_antidote",
+       "category": "item",
+       "name": "Antidote",
+       "pos": [
+        10.6,
+        8.4
+       ],
+       "world": [
+        578.6,
+        -277.6
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r8_repel",
+       "category": "item",
+       "name": "Repel",
+       "pos": [
+        6,
+        36.4
+       ],
+       "world": [
+        574,
+        -249.6
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r8_gate",
+       "category": "entrance",
+       "name": "Saída oeste (portão de Saffron City)",
+       "pos": [
+        7,
+        21.5
+       ],
+       "world": [
+        575,
+        -264.5
+       ],
+       "detail": "Chegada nomeada no oeste da estrada, diante do portão leste de Saffron City."
+      }
+     ]
+    },
+    {
+     "id": "leste",
+     "label": "Leste (lagoa e clareira)",
+     "pt": "Trecho leste da Rota 8",
+     "origin": [
+      640,
+      -286
+     ],
+     "width": 72,
+     "height": 40,
+     "art": {
+      "paths": [
+       [
+        46,
+        22,
+        26,
+        3
+       ],
+       [
+        44,
+        12.5,
+        3,
+        12.5
+       ],
+       [
+        29,
+        12.5,
+        18,
+        3
+       ],
+       [
+        29,
+        12.5,
+        3,
+        9
+       ],
+       [
+        22,
+        18.5,
+        10,
+        3
+       ],
+       [
+        10,
+        18.5,
+        12,
+        3
+       ],
+       [
+        4,
+        18.5,
+        6,
+        3
+       ],
+       [
+        1,
+        18.5,
+        3,
+        6.5
+       ],
+       [
+        0,
+        22,
+        4,
+        3
+       ],
+       [
+        62.5,
+        17.1,
+        3,
+        4.9
+       ]
+      ],
+      "water": [
+       [
+        10,
+        0,
+        12,
+        40
+       ]
+      ],
+      "grass": [
+       [
+        61,
+        32.8,
+        6,
+        3.5
+       ],
+       [
+        34,
+        27,
+        6,
+        4
+       ],
+       [
+        0,
+        18.8,
+        1,
+        9.4
+       ]
+      ],
+      "rock": [
+       [
+        56.2,
+        1.4,
+        14.5,
+        14.5
+       ]
+      ],
+      "raised": [],
+      "bridges": [
+       [
+        10,
+        18.5,
+        12,
+        3
+       ]
+      ],
+      "buildings": [],
+      "walls": [
+       [
+        0,
+        0,
+        72,
+        1
+       ],
+       [
+        0,
+        39,
+        72,
+        1
+       ],
+       [
+        0,
+        1,
+        56,
+        1
+       ],
+       [
+        0,
+        2,
+        32,
+        9
+       ],
+       [
+        46,
+        2,
+        10,
+        9
+       ],
+       [
+        0,
+        11,
+        29,
+        6
+       ],
+       [
+        48,
+        11,
+        8,
+        6
+       ],
+       [
+        0,
+        17,
+        1,
+        1
+       ],
+       [
+        10,
+        17,
+        11,
+        1
+       ],
+       [
+        10,
+        22,
+        11,
+        4
+       ],
+       [
+        42,
+        17,
+        1,
+        2
+       ],
+       [
+        48,
+        17,
+        14,
+        1
+       ],
+       [
+        66,
+        17,
+        6,
+        1
+       ],
+       [
+        0,
+        18,
+        1,
+        1
+       ],
+       [
+        48,
+        18,
+        10,
+        1
+       ],
+       [
+        70,
+        18,
+        2,
+        2
+       ],
+       [
+        70,
+        27,
+        2,
+        10
+       ],
+       [
+        42,
+        19,
+        2,
+        11
+       ],
+       [
+        47,
+        19,
+        11,
+        1
+       ],
+       [
+        1,
+        26,
+        31,
+        2
+       ],
+       [
+        0,
+        28,
+        32,
+        1
+       ],
+       [
+        6,
+        29,
+        26,
+        7
+       ],
+       [
+        42,
+        30,
+        16,
+        6
+       ],
+       [
+        6,
+        36,
+        52,
+        1
+       ],
+       [
+        6,
+        37,
+        66,
+        1
+       ],
+       [
+        0,
+        38,
+        72,
+        1
+       ],
+       [
+        9.5,
+        11.4,
+        13.5,
+        2
+       ],
+       [
+        9.5,
+        26.6,
+        13.5,
+        2
+       ]
+      ],
+      "trees": [
+       [
+        34.2,
+        1.4
+       ],
+       [
+        46.4,
+        2.5
+       ],
+       [
+        39.2,
+        36.3
+       ],
+       [
+        67.8,
+        37.7
+       ],
+       [
+        60.4,
+        0.7
+       ],
+       [
+        34.2,
+        36.5
+       ],
+       [
+        1.3,
+        38.3
+       ],
+       [
+        48.7,
+        12.6
+       ],
+       [
+        46.3,
+        7.6
+       ],
+       [
+        0.5,
+        9.6
+       ],
+       [
+        55.7,
+        11.6
+       ],
+       [
+        0.4,
+        4.8
+       ],
+       [
+        70.4,
+        34.2
+       ],
+       [
+        70.5,
+        0.3
+       ],
+       [
+        57.4,
+        0.3
+       ],
+       [
+        55.3,
+        6.5
+       ],
+       [
+        64.2,
+        37.4
+       ],
+       [
+        31.7,
+        10.2
+       ],
+       [
+        3.8,
+        38.6
+       ],
+       [
+        31.8,
+        2.4
+       ],
+       [
+        37.4,
+        1.7
+       ],
+       [
+        55.6,
+        2.2
+       ],
+       [
+        24.7,
+        16.5
+       ],
+       [
+        67.6,
+        0.3
+       ],
+       [
+        55.4,
+        15.4
+       ],
+       [
+        71.5,
+        17.5
+       ],
+       [
+        0.7,
+        2.2
+       ],
+       [
+        69.3,
+        17.7
+       ],
+       [
+        54.6,
+        19.6
+       ],
+       [
+        44.3,
+        1.3
+       ],
+       [
+        70.2,
+        36.8
+       ],
+       [
+        36.5,
+        36.7
+       ],
+       [
+        0.5,
+        15.8
+       ],
+       [
+        2.2,
+        0.2
+       ],
+       [
+        2.2,
+        11.3
+       ],
+       [
+        3.8,
+        5.4
+       ],
+       [
+        3.7,
+        8.3
+       ],
+       [
+        6.2,
+        0.9
+       ],
+       [
+        6.1,
+        12.3
+       ],
+       [
+        7.7,
+        14.2
+       ],
+       [
+        24.7,
+        2.6
+       ],
+       [
+        24.4,
+        6.9
+       ],
+       [
+        24.2,
+        33.8
+       ],
+       [
+        24.8,
+        36.3
+       ],
+       [
+        25.1,
+        13.2
+       ],
+       [
+        26.8,
+        0.5
+       ],
+       [
+        26.2,
+        38.4
+       ],
+       [
+        27.9,
+        2.8
+       ],
+       [
+        27.8,
+        32.4
+       ],
+       [
+        28.3,
+        35.3
+       ],
+       [
+        29.6,
+        39.7
+       ],
+       [
+        32.5,
+        38.5
+       ],
+       [
+        34.9,
+        39.8
+       ],
+       [
+        37.8,
+        38.8
+       ],
+       [
+        40.6,
+        38.9
+       ],
+       [
+        43.7,
+        37.2
+       ],
+       [
+        46.3,
+        4.9
+       ],
+       [
+        46.8,
+        36.5
+       ],
+       [
+        47.1,
+        0.2
+       ],
+       [
+        47.4,
+        39.3
+       ],
+       [
+        49.2,
+        7.2
+       ],
+       [
+        50.9,
+        2.1
+       ],
+       [
+        51.8,
+        4.4
+       ],
+       [
+        51.3,
+        9.3
+       ],
+       [
+        51.1,
+        15.4
+       ],
+       [
+        52.5,
+        12.3
+       ],
+       [
+        52.1,
+        35.8
+       ],
+       [
+        52.5,
+        39.7
+       ],
+       [
+        56.8,
+        38.2
+       ]
+      ],
+      "flowers": [],
+      "fences": [],
+      "props": [
+       {
+        "kind": "log",
+        "pos": [
+         22.8,
+         11
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         22.8,
+         29
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         26.6,
+         28.2
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         48.3,
+         33.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         54.5,
+         33.5
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         63,
+         31
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         68.6,
+         35.8
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         60.8,
+         35.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         66.4,
+         32.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         63.5,
+         8.5
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         35.6,
+         20.6
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         38,
+         6.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         41.6,
+         5
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         34.4,
+         4.4
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         34.6,
+         23.6
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         39,
+         27.4
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         5,
+         36.8
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        59,
+        19,
+        10,
+        17
+       ],
+       "table": "route_8"
+      },
+      {
+       "rect": [
+        33,
+        18,
+        8,
+        17
+       ],
+       "table": "route_8"
+      },
+      {
+       "rect": [
+        33,
+        3,
+        12,
+        7
+       ],
+       "table": "route_8"
+      },
+      {
+       "rect": [
+        0,
+        30,
+        5,
+        7
+       ],
+       "table": "route_8"
+      },
+      {
+       "rect": [
+        12,
+        2,
+        8,
+        14
+       ],
+       "table": "route_8_water",
+       "mode": "swim"
+      },
+      {
+       "rect": [
+        12,
+        24,
+        8,
+        14
+       ],
+       "table": "route_8_water",
+       "mode": "swim"
+      }
+     ],
+     "pins": [
+      {
+       "id": "r8_boss",
+       "category": "sublocal",
+       "name": "Serpent Hollow",
+       "pt": "Clareira da Serpente",
+       "pos": [
+        63.5,
+        8.5
+       ],
+       "world": [
+        703.5,
+        -277.5
+       ],
+       "label": true,
+       "detail": "Clareira secreta no canto nordeste da rota: um Arbok enorme fica por aqui, com uma passagem estreita de entrada ao norte da estrada, como contam os montanhistas."
+      },
+      {
+       "id": "mill-pond",
+       "category": "sublocal",
+       "name": "Mill pond",
+       "pt": "Lagoa do moinho",
+       "pos": [
+        16,
+        20
+       ],
+       "world": [
+        656,
+        -266
+       ],
+       "label": true,
+       "table": "route_8_water",
+       "detail": "Lagoa comprida que cruza a estrada no trecho leste (centro da faixa de água): Magikarp, Poliwag e Dewpider nadando."
+      },
+      {
+       "id": "static-r8_boss",
+       "category": "npc",
+       "name": "Arbok (estático)",
+       "pt": "Arbok da Serpent Hollow",
+       "pos": [
+        63.5,
+        8.5
+       ],
+       "world": [
+        703.5,
+        -277.5
+       ],
+       "detail": "Encontro estático de nv. 28 na Clareira da Serpente, com arena marcada nos dados (natureza Careful): chama dois Ekans, de nv. 20 e 18, para ajudar."
+      },
+      {
+       "id": "npc-hiker-r8-east",
+       "category": "npc",
+       "name": "Hiker",
+       "pos": [
+        68.4,
+        24
+       ],
+       "world": [
+        708.4,
+        -262
+       ],
+       "detail": "Montanhista no leste da estrada: algo grande fica na clareira do canto nordeste — um Arbok, ele jura — com uma passagem estreita ao norte da estrada."
+      },
+      {
+       "id": "route8_julia",
+       "category": "trainer",
+       "name": "Lass Julia",
+       "pos": [
+        55,
+        25.2
+       ],
+       "world": [
+        695,
+        -260.8
+       ],
+       "detail": "No leste da estrada, com duas Clefairy. Equipe: Clefairy nv. 22, Clefairy nv. 22."
+      },
+      {
+       "id": "route8_rich",
+       "category": "trainer",
+       "name": "Gamer Rich",
+       "pos": [
+        49,
+        25.2
+       ],
+       "world": [
+        689,
+        -260.8
+       ],
+       "detail": "No leste da estrada: jogos e Pokémon são como amendoim, não consegue parar. Equipe: Growlithe nv. 24, Vulpix nv. 24."
+      },
+      {
+       "id": "route8_glenn",
+       "category": "trainer",
+       "name": "Super Nerd Glenn",
+       "pos": [
+        27,
+        21.7
+       ],
+       "world": [
+        667,
+        -264.3
+       ],
+       "detail": "Na estrada, a oeste da lagoa do moinho, com a estratégia dos Grimer. Equipe: Grimer nv. 22, Muk nv. 22, Grimer nv. 22."
+      },
+      {
+       "id": "route8_eli_anne",
+       "category": "trainer",
+       "name": "Twins Eli & Anne",
+       "pos": [
+        4.5,
+        21.7
+       ],
+       "world": [
+        644.5,
+        -264.3
+       ],
+       "detail": "Na estrada, com o poder das gêmeas: Clefairy e Jigglypuff. Equipe: Clefairy nv. 22, Jigglypuff nv. 22."
+      },
+      {
+       "id": "sign-Route8Board",
+       "category": "sign",
+       "name": "Placa: ROUTE 8",
+       "pos": [
+        67.4,
+        19.4
+       ],
+       "world": [
+        707.4,
+        -266.6
+       ],
+       "detail": "Texto da placa: “ROUTE 8 — LAVENDER TOWN - SAFFRON CITY”."
+      },
+      {
+       "id": "r8_great_ball",
+       "category": "item",
+       "name": "Great Ball",
+       "pos": [
+        66.8,
+        27.2
+       ],
+       "world": [
+        706.8,
+        -258.8
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r8_ether",
+       "category": "item",
+       "name": "Ether",
+       "pos": [
+        69,
+        36.4
+       ],
+       "world": [
+        709,
+        -249.6
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r8_super_potion",
+       "category": "item",
+       "name": "Super Potion",
+       "pos": [
+        38.6,
+        33.6
+       ],
+       "world": [
+        678.6,
+        -252.4
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "r8_rawst_berry",
+       "category": "item",
+       "name": "Rawst Berry",
+       "pos": [
+        33.6,
+        24.4
+       ],
+       "world": [
+        673.6,
+        -261.6
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "r8_lavender",
+       "category": "entrance",
+       "name": "Saída leste (Lavender Town)",
+       "pos": [
+        70,
+        23.5
+       ],
+       "world": [
+        710,
+        -262.5
+       ],
+       "detail": "Chegada nomeada no leste da estrada: sai para Lavender Town."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "route_8": {
+     "area": "Route 8",
+     "areaPt": "Rota 8 (gramados)",
+     "floor": "oeste",
+     "entries": [
+      {
+       "species": "Pidgey",
+       "min": 18,
+       "max": 20,
+       "weight": 26.67,
+       "time": "day",
+       "behaviour": "flee"
+      },
+      {
+       "species": "Meowth",
+       "min": 18,
+       "max": 20,
+       "weight": 26.67,
+       "time": "day",
+       "behaviour": "flee"
+      },
+      {
+       "species": "Ekans",
+       "min": 17,
+       "max": 19,
+       "weight": 26.67,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Growlithe",
+       "min": 15,
+       "max": 18,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Snubbull",
+       "min": 16,
+       "max": 19,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Pidgey",
+       "min": 18,
+       "max": 20,
+       "weight": 28.67,
+       "time": "night",
+       "behaviour": "flee"
+      },
+      {
+       "species": "Meowth",
+       "min": 18,
+       "max": 20,
+       "weight": 28.67,
+       "time": "night",
+       "behaviour": "flee"
+      },
+      {
+       "species": "Sandshrew",
+       "min": 17,
+       "max": 19,
+       "weight": 28.67,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Noctowl",
+       "min": 22,
+       "max": 24,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Vulpix",
+       "min": 15,
+       "max": 18,
+       "weight": 4,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Ditto",
+       "min": 15,
+       "max": 24,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "route_8_grove": {
+     "area": "Route 8 picnic grove",
+     "areaPt": "Bosque do piquenique",
+     "floor": "oeste",
+     "entries": [
+      {
+       "species": "Pidgey",
+       "min": 17,
+       "max": 19,
+       "weight": 43,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Meowth",
+       "min": 17,
+       "max": 19,
+       "weight": 43,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Nincada",
+       "min": 16,
+       "max": 19,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Pikachu",
+       "min": 16,
+       "max": 18,
+       "weight": 4,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Pidgey",
+       "min": 17,
+       "max": 19,
+       "weight": 41,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Meowth",
+       "min": 17,
+       "max": 19,
+       "weight": 41,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Kadabra",
+       "min": 18,
+       "max": 20,
+       "weight": 4,
+       "time": "night",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Ditto",
+       "min": 16,
+       "max": 20,
+       "weight": 0,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "route_8_water": {
+     "area": "Route 8 mill pond",
+     "areaPt": "Lagoa do moinho (nadando)",
+     "floor": "leste",
+     "entries": [
+      {
+       "species": "Magikarp",
+       "min": 16,
+       "max": 18,
+       "weight": 45,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Poliwag",
+       "min": 16,
+       "max": 20,
+       "weight": 45,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Dewpider",
+       "min": 16,
+       "max": 20,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
       }
      ]
     }
