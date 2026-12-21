@@ -491,9 +491,11 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
   const groundStops =
     zone.theme === 'woods'
       ? ['#6a8556', '#425f3a', '#26381f']
-      : vale
-        ? ['#a8c46a', '#7fa653', '#55763a']
-        : ['#b5c46e', '#8cab57', '#5d7f3e'];
+      : zone.theme === 'route'
+        ? ['#9dbb63', '#71964a', '#49682f']
+        : vale
+          ? ['#a8c46a', '#7fa653', '#55763a']
+          : ['#b5c46e', '#8cab57', '#5d7f3e'];
   const rects = (list, className, rx = 14) =>
     list.map(([x, y, w, h], i) => (
       <rect

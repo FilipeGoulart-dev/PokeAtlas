@@ -165,6 +165,11 @@ const PATTERNS = [
     (_, prefix, party) => `${translateText(prefix)} Team: ${party.replace(/ nv\. /g, ' Lv. ')}.`,
   ],
   [/^Passagem para (.+)$/, (_, dest) => `Passage to ${translateText(dest)}`],
+  // Mapas internos das rotas (lote 5): placas citam o texto real em
+  // inglês dos dados do jogo; só o rótulo traduz.
+  [/^Placa: (.+)$/, (_, text) => `Sign: ${text}`],
+  [/^Texto da placa: (.+)$/, (_, text) => `Sign text: ${text}`],
+  [/^(.+) \(estático\)$/, (_, species) => `${species} (static)`],
   [
     /^(Escada\/passagem entre andares|Saída da masmorra) \(tile de warp dos dados do jogo\)\.( Ocupa (\d+) tiles: (.+)\.)?$/,
     (_, kind, _all, count, tiles) =>

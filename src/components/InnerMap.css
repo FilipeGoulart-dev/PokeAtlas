@@ -415,6 +415,11 @@
   border-color: #6d5a33;
   background: radial-gradient(120% 90% at 44% 30%, #b5c46e 0%, #8cab57 55%, #5d7f3e 100%);
 }
+/* Lote 5 (Rotas 1–4): estrada de campo pintada sobre a geometria real. */
+.im-theme-route {
+  border-color: #5d6b33;
+  background: radial-gradient(120% 90% at 44% 30%, #9dbb63 0%, #71964a 55%, #49682f 100%);
+}
 .im-outdoor-rock {
   fill: #86704f;
   opacity: 0.92;

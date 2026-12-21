@@ -35,6 +35,7 @@ import caveInnerMaps from './data/cave-inner-maps.json' with { type: 'json' };
 import safariInnerMaps from './data/safari-inner-maps.json' with { type: 'json' };
 import dungeonInnerMapsA from './data/dungeon-inner-maps-a.json' with { type: 'json' };
 import dungeonInnerMapsB from './data/dungeon-inner-maps-b.json' with { type: 'json' };
+import routeInnerMaps from './data/route-inner-maps.json' with { type: 'json' };
 import exploration from './data/pue-exploration.json' with { type: 'json' };
 import { BASE } from './assetPath.js';
 import PokemonSprite from './components/PokemonSprite.jsx';
@@ -1029,6 +1030,9 @@ export default function WorldMap({
                 zone={dungeonInnerMapsB.zones[town.id]}
                 version={dungeonInnerMapsB.version}
               />
+            )}
+            {routeInnerMaps.zones[town.id] && (
+              <InnerMap zone={routeInnerMaps.zones[town.id]} version={routeInnerMaps.version} />
             )}
             {town.id === 'safari' && (
               <>
