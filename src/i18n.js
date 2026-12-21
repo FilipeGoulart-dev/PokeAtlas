@@ -306,6 +306,10 @@ const PATTERNS = [
   ],
   [/^Checklist de captura: (.+) Alfa$/, (_, species) => `Capture checklist: Alpha ${species}`],
   [
+    /^Único local onde (.+) pode aparecer Alfa\.$/,
+    (_, species) => `The only place where ${species} can appear as an Alpha.`,
+  ],
+  [
     /^Chance real de cada bola no Alfa do melhor ponto \((.+) · (Dia|Noite|Qualquer horário)\), no nível ~(\d+) \(meio da faixa (\d+)–(\d+) desse ponto\), com a taxa de captura pela metade \(piso 3\)\. A Nest Ball rende mais quanto menor o nível: em Alfa de nível baixo ela pode passar da Ultra Ball\.$/,
     (_, place, period, level, min, max, dictionary) =>
       `Real chance of each ball on the Alpha at the best spot (${translateText(place, dictionary)} · ${{ Dia: 'Day', Noite: 'Night', 'Qualquer horário': 'Any time' }[period]}), at level ~${level} (middle of that spot's ${min}–${max} range), with the capture rate halved (floor 3). The Nest Ball yields more the lower the level: on a low-level Alpha it can beat the Ultra Ball.`,

@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ChevronDown,
   Crown,
   Fish,
   Info,
@@ -17,7 +18,7 @@ import { useSaved } from '../hooks/useSaved.js';
 import SectionTabs from '../components/SectionTabs.jsx';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import { pokemon, pokemonById } from '../pokedex.js';
-import { normalizeSearch } from '../lib.js';
+import { matchesPokemon, normalizeSearch } from '../lib.js';
 import { FISHING, FAIXA_LABELS, RARITY_LABELS } from '../pueProgress.js';
 import catchRates from '../data/pue-catch-rates.json' with { type: 'json' };
 import {
@@ -1161,6 +1162,191 @@ function AlphaCaptureChecklist({ species, best, saveResumo }) {
   );
 }
 
+/**
+ * Seleção da espécie alvo Alfa: botão recolhido (sprite + nome) que expande
+ * no fluxo da página um combobox com pesquisa por nome ou número da Dex,
+ * no padrão de acessibilidade da busca global. A lista é só as 41 espécies
+ * que podem liderar manada; escolher devolve o foco ao botão.
+ */
+function AlphaSpeciesPicker({ speciesIds, speciesId, onSelect }) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [active, setActive] = useState(0);
+  const containerRef = useRef(null);
+  const buttonRef = useRef(null);
+  const inputRef = useRef(null);
+  const listRef = useRef(null);
+  const target = pokemonById[speciesId];
+
+  const filtered = useMemo(() => {
+    const q = normalizeSearch(query);
+    if (!q) return speciesIds;
+    return speciesIds.filter((id) => {
+      const entry = pokemonById[id];
+      return entry ? matchesPokemon(entry, q) : String(id).includes(q.replace('#', ''));
+    });
+  }, [query, speciesIds]);
+
+  const close = ({ focusButton = false } = {}) => {
+    setOpen(false);
+    setQuery('');
+    if (focusButton) buttonRef.current?.focus();
+  };
+
+  const choose = (id) => {
+    if (id == null) return;
+    onSelect(id);
+    close({ focusButton: true });
+  };
+
+  const openPicker = () => {
+    setQuery('');
+    setActive(Math.max(0, speciesIds.indexOf(speciesId)));
+    setOpen(true);
+  };
+
+  // Ao abrir, o foco vai para a pesquisa e a espécie atual fica visível
+  // dentro da lista (rolagem interna, sem mexer na página).
+  useEffect(() => {
+    if (!open) return;
+    inputRef.current?.focus();
+    const list = listRef.current;
+    const selected = list?.querySelector('[aria-selected="true"]');
+    if (list && selected) {
+      list.scrollTop = Math.max(
+        0,
+        selected.offsetTop - list.clientHeight / 2 + selected.offsetHeight / 2,
+      );
+    }
+  }, [open]);
+
+  // Clique fora fecha sem trocar a espécie (e sem roubar o foco do clique).
+  useEffect(() => {
+    if (!open) return undefined;
+    const onPointerDown = (event) => {
+      if (!containerRef.current?.contains(event.target)) close();
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [open]);
+
+  // Mantém a linha ativa visível na rolagem interna da lista.
+  useEffect(() => {
+    if (!open) return;
+    const list = listRef.current;
+    const option = list?.querySelector('[data-active="true"]');
+    if (!list || !option) return;
+    if (option.offsetTop < list.scrollTop) list.scrollTop = option.offsetTop;
+    else if (option.offsetTop + option.offsetHeight > list.scrollTop + list.clientHeight) {
+      list.scrollTop = option.offsetTop + option.offsetHeight - list.clientHeight;
+    }
+  }, [active, filtered, open]);
+
+  const onInputKeyDown = (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close({ focusButton: true });
+    } else if (event.key === 'ArrowDown' && filtered.length) {
+      event.preventDefault();
+      setActive((value) => (value + 1) % filtered.length);
+    } else if (event.key === 'ArrowUp' && filtered.length) {
+      event.preventDefault();
+      setActive((value) => (value - 1 + filtered.length) % filtered.length);
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      choose(filtered[active]);
+    }
+  };
+
+  return (
+    <div className="odds-field alpha-species-picker" ref={containerRef}>
+      <span id="odds-alpha-species-label">Espécie alvo</span>
+      <button
+        ref={buttonRef}
+        type="button"
+        id="odds-alpha-species"
+        className="alpha-species-button"
+        aria-labelledby="odds-alpha-species-label odds-alpha-species-name"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls="odds-alpha-species-listbox"
+        onClick={() => (open ? close() : openPicker())}
+      >
+        <PokemonSprite id={speciesId} alt="" width="36" height="36" />
+        <span className="alpha-species-button-name" id="odds-alpha-species-name">
+          {target?.name ?? `#${speciesId}`}
+        </span>
+        <ChevronDown
+          size={18}
+          aria-hidden="true"
+          className={open ? 'alpha-species-chevron is-open' : 'alpha-species-chevron'}
+        />
+      </button>
+      {open && (
+        <div className="alpha-species-panel">
+          <input
+            ref={inputRef}
+            type="search"
+            className="alpha-species-search"
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setActive(0);
+            }}
+            onKeyDown={onInputKeyDown}
+            placeholder="Nome ou número"
+            aria-label="Buscar espécie alvo"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="odds-alpha-species-listbox"
+            aria-autocomplete="list"
+            aria-activedescendant={
+              filtered[active] != null ? `odds-alpha-species-option-${filtered[active]}` : undefined
+            }
+            autoComplete="off"
+          />
+          <div
+            id="odds-alpha-species-listbox"
+            ref={listRef}
+            className="alpha-species-list"
+            role="listbox"
+            aria-label="Espécie alvo"
+          >
+            {filtered.length === 0 ? (
+              <p className="alpha-species-empty" role="status">
+                Nenhuma espécie Alfa encontrada.
+              </p>
+            ) : (
+              filtered.map((id, index) => (
+                <button
+                  key={id}
+                  type="button"
+                  id={`odds-alpha-species-option-${id}`}
+                  role="option"
+                  tabIndex={-1}
+                  aria-selected={id === speciesId}
+                  data-active={index === active}
+                  className={`alpha-species-option${index === active ? ' is-active' : ''}${
+                    id === speciesId ? ' is-selected' : ''
+                  }`}
+                  onMouseEnter={() => setActive(index)}
+                  onClick={() => choose(id)}
+                >
+                  <PokemonSprite id={id} alt="" width="36" height="36" loading="lazy" />
+                  <span className="alpha-species-option-number">#{id}</span>
+                  <span className="alpha-species-option-name">
+                    {pokemonById[id]?.name ?? `#${id}`}
+                  </span>
+                </button>
+              ))
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function AlphaTab({ saveResumo = null, navigate } = {}) {
   const speciesIds = useMemo(() => alphaSpeciesIds(), []);
   const [speciesId, setSpeciesId] = useState(194); // Wooper: liderança total à noite em Cerulean.
@@ -1168,6 +1354,10 @@ function AlphaTab({ saveResumo = null, navigate } = {}) {
   const [groups, setGroups] = useState(25);
   const target = pokemonById[speciesId];
   const routes = useMemo(() => alphaRoutesForSpecies(speciesId, period), [speciesId, period]);
+  // Local único vale para a espécie inteira (todos os horários), não para o
+  // recorte do filtro de horário: a nota nunca afirma menos locais do que há.
+  const allRoutes = useMemo(() => alphaRoutesForSpecies(speciesId, 'all'), [speciesId]);
+  const controlsRef = useRef(null);
   const best = routes[0];
   const visitedKeys = useMemo(() => alphaVisitedKeys(saveResumo), [saveResumo]);
   const totalGroups = Math.max(0, Math.min(100000, Math.floor(Number(groups)) || 0));
@@ -1193,6 +1383,11 @@ function AlphaTab({ saveResumo = null, navigate } = {}) {
         onHunt={(id) => {
           setSpeciesId(id);
           setPeriod('all');
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          controlsRef.current?.scrollIntoView({
+            behavior: reduced ? 'auto' : 'smooth',
+            block: 'start',
+          });
         }}
       />
       <p className="odds-explain">
@@ -1213,21 +1408,8 @@ function AlphaTab({ saveResumo = null, navigate } = {}) {
 
       <AlphaClockWindow saveResumo={saveResumo} />
 
-      <div className="odds-controls odds-controls-grid">
-        <label className="odds-field" htmlFor="odds-alpha-species">
-          <span>Espécie alvo</span>
-          <select
-            id="odds-alpha-species"
-            value={speciesId}
-            onChange={(event) => setSpeciesId(Number(event.target.value))}
-          >
-            {speciesIds.map((id) => (
-              <option key={id} value={id}>
-                {pokemonById[id]?.name ?? `#${id}`}
-              </option>
-            ))}
-          </select>
-        </label>
+      <div className="odds-controls odds-controls-grid alpha-controls" ref={controlsRef}>
+        <AlphaSpeciesPicker speciesIds={speciesIds} speciesId={speciesId} onSelect={setSpeciesId} />
         <label className="odds-field" htmlFor="odds-alpha-period">
           <span>Horário da caça</span>
           <select
@@ -1254,6 +1436,13 @@ function AlphaTab({ saveResumo = null, navigate } = {}) {
           />
         </label>
       </div>
+
+      {allRoutes.length === 1 && (
+        <p className="odds-note alpha-unique-note">
+          <Info size={15} aria-hidden="true" />
+          {`Único local onde ${target?.name ?? 'essa espécie'} pode aparecer Alfa.`}
+        </p>
+      )}
 
       {best ? (
         <>

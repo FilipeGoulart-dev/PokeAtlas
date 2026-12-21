@@ -403,3 +403,119 @@
     align-items: flex-start;
   }
 }
+
+/* Seleção da espécie alvo Alfa: menu recolhido com pesquisa, no fluxo. */
+.alpha-controls {
+  scroll-margin-top: 20px;
+}
+.alpha-species-picker {
+  min-width: 0;
+}
+.alpha-species-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.alpha-species-button:hover {
+  border-color: var(--orange);
+}
+.alpha-species-button img {
+  flex: none;
+}
+.alpha-species-button-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.alpha-species-chevron {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+.alpha-species-chevron.is-open {
+  transform: rotate(180deg);
+}
+.alpha-species-panel {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.alpha-species-panel .alpha-species-search {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  /* 16px evita o zoom automático do iOS ao focar. */
+  font-size: 16px;
+}
+.alpha-species-list {
+  position: relative;
+  display: grid;
+  align-content: start;
+  max-height: 50vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.alpha-species-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 15.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.alpha-species-option img {
+  flex: none;
+}
+.alpha-species-option.is-active {
+  background: var(--soft-orange);
+}
+.alpha-species-option.is-selected {
+  box-shadow: inset 3px 0 0 var(--orange);
+}
+.alpha-species-option.is-selected .alpha-species-option-name {
+  font-weight: 800;
+}
+.alpha-species-option-number {
+  flex: none;
+  min-width: 44px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.alpha-species-option-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.alpha-species-empty {
+  margin: 0;
+  padding: 14px 10px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
