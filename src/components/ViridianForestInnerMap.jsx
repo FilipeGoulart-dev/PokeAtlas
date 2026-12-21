@@ -1,11 +1,14 @@
 import { useMemo, useState } from 'react';
 import { DoorOpen, Leaf, MapPin, Package, Sparkles, Swords, User } from 'lucide-react';
 import data from '../data/viridian-forest-inner.json' with { type: 'json' };
+import woodsData from '../data/woods-inner-maps.json' with { type: 'json' };
 import './ViridianForestInnerMap.css';
-import { EncounterList } from './InnerMap.jsx';
+import InnerMap, { EncounterList } from './InnerMap.jsx';
 
-// Mapa interno da Floresta de Viridian (+ faixa do Bosque Antigo com a
-// Deer Glade), desenhado das coordenadas reais do PUE 1.0.9
+// Mapa interno unificado da Floresta de Viridian: Floresta, Bosque Oeste
+// e Bosque Antigo completo são áreas do mesmo lugar principal, trocadas
+// por abas (um mapa inteiro por área), desenhado das coordenadas reais
+// do PUE 1.0.9
 // (data/minimap.json e data/maps/*.json do jogo). Nada aqui é posição
 // inventada: caminhos, grama alta, árvores, paredes e pinos vêm dos arquivos.
 // O visual é ilustração pintada de fantasia (aquarela/gouache, mapa de
@@ -114,8 +117,50 @@ const GLOW_CLEARINGS = new Set([
   'vfo_carvalho',
   'vfo_clareira_ralts',
   'swarm-glade',
-  'deer-glade',
 ]);
+
+// Áreas do mesmo lugar principal, uma aba/mapa inteiro para cada uma.
+// A fronteira Floresta × Bosque Oeste é a parede real em X -60 dos dados;
+// o Bosque Antigo usa o dataset completo dele (woods-inner-maps.json),
+// então a Deer Glade aparece uma vez só, na aba do Bosque Antigo.
+const AREAS = [
+  {
+    id: 'floresta',
+    label: 'Floresta de Viridian',
+    bounds: { minX: -62, maxX: 31, minZ: -355, maxZ: -252 },
+    defaultPin: 'main-forest',
+    tables: ['viridian_forest'],
+  },
+  {
+    id: 'bosque-oeste',
+    label: 'Bosque Oeste',
+    bounds: { minX: -97, maxX: -58, minZ: -355, maxZ: -252 },
+    defaultPin: 'west-woods',
+    tables: [
+      'viridian_forest_west',
+      'viridian_forest_enxame',
+      'viridian_forest_cogumelos',
+      'viridian_forest_carvalho',
+    ],
+  },
+  { id: 'bosque-antigo', label: 'Bosque Antigo' },
+];
+const areaOfPin = (pin) => (pin.pos[0] < -60 ? 'bosque-oeste' : 'floresta');
+const forestPins = data.pins.filter((pin) => pin.zone === 'Floresta de Viridian');
+const oldWoodsZone = woodsData.zones['old-woods'];
+const areaPinCount = (areaId) =>
+  areaId === 'bosque-antigo'
+    ? oldWoodsZone.floors.reduce((sum, floor) => sum + floor.pins.length, 0)
+    : forestPins.filter((pin) => areaOfPin(pin) === areaId).length;
+// Rótulos em português dos botões de encontro (o nome do jogo fica no
+// detalhe do pino/tabela quando é nome próprio).
+const TABLE_LABELS = {
+  viridian_forest: 'Floresta de Viridian',
+  viridian_forest_west: 'Bosque Oeste',
+  viridian_forest_enxame: 'Clareira do Enxame',
+  viridian_forest_cogumelos: 'Roda dos Cogumelos',
+  viridian_forest_carvalho: 'Old Oak Den',
+};
 
 function MapDefs() {
   return (
@@ -155,11 +200,6 @@ function MapDefs() {
         <stop offset="45%" stopColor="#f7cf72" stopOpacity="0.5" />
         <stop offset="100%" stopColor="#f7cf72" stopOpacity="0" />
       </radialGradient>
-      <radialGradient id="vf-mist" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stopColor="#eef4ee" stopOpacity="0.5" />
-        <stop offset="70%" stopColor="#eef4ee" stopOpacity="0.18" />
-        <stop offset="100%" stopColor="#eef4ee" stopOpacity="0" />
-      </radialGradient>
       <linearGradient id="vf-beam" x1="0" y1="0" x2="0.35" y2="1">
         <stop offset="0%" stopColor="#fff3c4" stopOpacity="0.55" />
         <stop offset="100%" stopColor="#fff3c4" stopOpacity="0" />
@@ -172,16 +212,25 @@ function MapDefs() {
           desenho, sem mover nenhuma forma real. */}
       <filter id="vf-paper" x="0" y="0" width="100%" height="100%">
         <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" />
-        <feColorMatrix type="matrix" values="0 0 0 0 0.23  0 0 0 0 0.18  0 0 0 0 0.08  0 0 0 0.55 0" />
+        <feColorMatrix
+          type="matrix"
+          values="0 0 0 0 0.23  0 0 0 0 0.18  0 0 0 0 0.08  0 0 0 0.55 0"
+        />
       </filter>
-      <pattern id="vf-brush" width="90" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <pattern
+        id="vf-brush"
+        width="90"
+        height="70"
+        patternUnits="userSpaceOnUse"
+        patternTransform="rotate(-18)"
+      >
         <ellipse cx="18" cy="14" rx="17" ry="4.6" fill="#ffffff" opacity="0.16" />
         <ellipse cx="58" cy="34" rx="21" ry="5.2" fill="#1d4230" opacity="0.14" />
         <ellipse cx="30" cy="56" rx="15" ry="4" fill="#ffeeb2" opacity="0.15" />
         <ellipse cx="76" cy="62" rx="13" ry="3.6" fill="#ffffff" opacity="0.12" />
       </pattern>
       <clipPath id="vf-ground-clip">
-        {[...data.forest.ground, ...data.oldWoods.ground].map(([x, z, w, h], i) => (
+        {data.forest.ground.map(([x, z, w, h], i) => (
           <rect
             key={i}
             x={sx(x)}
@@ -215,10 +264,42 @@ function MapDefs() {
           <circle cx={cx - 3} cy={cy - 3.4} r="3.1" fill="#eaf3b2" opacity="0.65" />
           <circle cx={ax + 2.4} cy={ay - 3} r="2.2" fill="#f4f6c4" opacity="0.55" />
           {/* Pinceladas visíveis: dabs claros e escuros sobre a copa */}
-          <ellipse cx={ax - 2} cy={ay + 2.6} rx="4.6" ry="1.7" fill="#173322" opacity="0.35" transform={`rotate(-24 ${ax - 2} ${ay + 2.6})`} />
-          <ellipse cx={bx + 1.6} cy={by - 2.8} rx="4.2" ry="1.6" fill="#cfe89a" opacity="0.5" transform={`rotate(-18 ${bx + 1.6} ${by - 2.8})`} />
-          <ellipse cx={cx + 2.8} cy={cy + 2.2} rx="3.8" ry="1.5" fill="#2b5436" opacity="0.4" transform={`rotate(14 ${cx + 2.8} ${cy + 2.2})`} />
-          <ellipse cx={bx - 3} cy={by + 3.4} rx="3.4" ry="1.4" fill="#9cc96e" opacity="0.45" transform={`rotate(-30 ${bx - 3} ${by + 3.4})`} />
+          <ellipse
+            cx={ax - 2}
+            cy={ay + 2.6}
+            rx="4.6"
+            ry="1.7"
+            fill="#173322"
+            opacity="0.35"
+            transform={`rotate(-24 ${ax - 2} ${ay + 2.6})`}
+          />
+          <ellipse
+            cx={bx + 1.6}
+            cy={by - 2.8}
+            rx="4.2"
+            ry="1.6"
+            fill="#cfe89a"
+            opacity="0.5"
+            transform={`rotate(-18 ${bx + 1.6} ${by - 2.8})`}
+          />
+          <ellipse
+            cx={cx + 2.8}
+            cy={cy + 2.2}
+            rx="3.8"
+            ry="1.5"
+            fill="#2b5436"
+            opacity="0.4"
+            transform={`rotate(14 ${cx + 2.8} ${cy + 2.2})`}
+          />
+          <ellipse
+            cx={bx - 3}
+            cy={by + 3.4}
+            rx="3.4"
+            ry="1.4"
+            fill="#9cc96e"
+            opacity="0.45"
+            transform={`rotate(-30 ${bx - 3} ${by + 3.4})`}
+          />
         </g>
       ))}
       {[
@@ -321,9 +402,9 @@ function Lodge({ building }) {
   );
 }
 
-function Geometry({ zone, showGrass, oldWoods = false }) {
+function Geometry({ zone, showGrass }) {
   return (
-    <g className={oldWoods ? 'vf-zone-old-woods' : undefined}>
+    <g>
       {zone.ground.map((r, i) => rect(r, `g${i}`, 'vf-ground'))}
       {zone.water.map((r, i) => (
         <path key={`w${i}`} className="vf-water" d={blobPath(r, 7)} />
@@ -377,17 +458,20 @@ function Geometry({ zone, showGrass, oldWoods = false }) {
 }
 
 export default function ViridianForestInnerMap() {
+  const [areaId, setAreaId] = useState('floresta');
   const [layers, setLayers] = useState(() => new Set(LAYERS.map(({ id }) => id)));
-  const [selectedId, setSelectedId] = useState('deer-glade');
+  const [selectedId, setSelectedId] = useState('main-forest');
   const [areaTable, setAreaTable] = useState(null);
-  const selected = data.pins.find((pin) => pin.id === selectedId) ?? data.pins[0];
-  const tableId = areaTable ?? selected.table;
+  const area = AREAS.find((entry) => entry.id === areaId) ?? AREAS[0];
+  const areaPins = useMemo(() => forestPins.filter((pin) => areaOfPin(pin) === area.id), [area.id]);
+  const selected = areaPins.find((pin) => pin.id === selectedId) ?? areaPins[0];
+  const tableId = areaTable ?? selected?.table ?? null;
   const table = tableId ? data.tables[tableId] : null;
   const counts = useMemo(() => {
     const map = {};
-    for (const pin of data.pins) map[pin.category] = (map[pin.category] ?? 0) + 1;
+    for (const pin of areaPins) map[pin.category] = (map[pin.category] ?? 0) + 1;
     return map;
-  }, []);
+  }, [areaPins]);
   const toggle = (id) =>
     setLayers((prev) => {
       const next = new Set(prev);
@@ -395,8 +479,16 @@ export default function ViridianForestInnerMap() {
       else next.add(id);
       return next;
     });
-  const strip = data.oldWoodsStrip;
-  const glows = data.pins.filter((pin) => GLOW_CLEARINGS.has(pin.id));
+  const chooseArea = (next) => {
+    setAreaId(next.id);
+    setAreaTable(null);
+    if (next.defaultPin) setSelectedId(next.defaultPin);
+  };
+  const glows = areaPins.filter((pin) => GLOW_CLEARINGS.has(pin.id));
+  const ab = area.bounds;
+  const viewBox = ab
+    ? `${sx(ab.minX)} ${sy(ab.minZ)} ${((ab.maxX - ab.minX) / W) * 1000} ${((ab.maxZ - ab.minZ) / H) * 1000}`
+    : '0 0 1000 1000';
 
   return (
     <section className="vf-inner" aria-label="Mapa interno da Floresta de Viridian">
@@ -407,225 +499,251 @@ export default function ViridianForestInnerMap() {
         <span>Dados do jogo · {data.version}</span>
       </div>
       <p className="vf-inner-intro">
-        A floresta por dentro, desenhada das coordenadas do jogo: clareiras secretas, itens,
-        treinadores e a faixa do Bosque Antigo ao norte, com a Deer Glade (Clareira dos Cervos).
-        Toque num pino para ver o que há ali.
+        A floresta por dentro, desenhada das coordenadas do jogo, num mapa só com três áreas:
+        Floresta de Viridian, Bosque Oeste e Bosque Antigo completo, com a Deer Glade (Clareira dos
+        Cervos), o Shrine of Years e o Fallen Giant. Troque de área nas abas e toque num pino para
+        ver o que há ali.
       </p>
-      <div className="vf-layers" role="group" aria-label="Camadas do mapa interno">
-        {LAYERS.map(({ id, label, Icon }) => (
-          <button key={id} type="button" aria-pressed={layers.has(id)} onClick={() => toggle(id)}>
-            <Icon size={13} aria-hidden="true" /> {label}
-            {counts[id] ? <small>{counts[id]}</small> : null}
-          </button>
-        ))}
-      </div>
-      <div className="vf-map-wrap">
-        <svg
-          className="vf-map"
-          viewBox="0 0 1000 1000"
-          preserveAspectRatio="none"
-          role="img"
-          aria-label="Desenho interno da Floresta de Viridian e da faixa do Bosque Antigo"
-        >
-          <MapDefs />
-          <rect className="vf-backdrop" x="0" y="0" width="1000" height="1000" />
-          <Geometry zone={data.forest} showGrass={layers.has('grass')} />
-          <Geometry zone={data.oldWoods} showGrass={layers.has('grass')} oldWoods />
-          <g aria-hidden="true" clipPath="url(#vf-ground-clip)">
-            {groundMottle.map((m, i) => (
-              <ellipse
-                key={`m${i}`}
-                className={`vf-mottle vf-mottle-${m.tone}`}
-                cx={m.cx}
-                cy={m.cy}
-                rx={m.rx}
-                ry={m.ry}
-                opacity={m.opacity}
-              />
-            ))}
-            {groundSpeckles.map((s, i) => (
-              <circle
-                key={`s${i}`}
-                className={s.light ? 'vf-speckle-light' : 'vf-speckle-dark'}
-                cx={s.cx}
-                cy={s.cy}
-                r={s.r}
-              />
-            ))}
-          </g>
-          {/* Luz quente filtrada nas clareiras + vaga-lumes discretos */}
-          <g aria-hidden="true">
-            {glows.map((pin, gi) => (
-              <g key={pin.id}>
-                <ellipse
-                  className="vf-clearing-pool"
-                  cx={sx(pin.pos[0])}
-                  cy={sy(pin.pos[1])}
-                  rx="46"
-                  ry="36"
-                />
-                <ellipse
-                  className="vf-clearing-glow"
-                  cx={sx(pin.pos[0])}
-                  cy={sy(pin.pos[1])}
-                  rx="60"
-                  ry="48"
-                  style={{ animationDelay: `${gi * 0.9}s` }}
-                />
-                {Array.from({ length: 4 }, (_, fi) => (
-                  <circle
-                    key={fi}
-                    className="vf-firefly"
-                    cx={sx(pin.pos[0]) + (hash(gi, fi, 31) - 0.5) * 74}
-                    cy={sy(pin.pos[1]) + (hash(fi, gi, 37) - 0.5) * 58}
-                    r="2.1"
-                    style={{
-                      animationDelay: `${hash(gi, fi, 41) * 6}s`,
-                      '--vf-dx': `${(hash(gi, fi, 43) - 0.5) * 26}px`,
-                      '--vf-dy': `${-6 - hash(fi, gi, 47) * 14}px`,
-                    }}
-                  />
-                ))}
-              </g>
-            ))}
-          </g>
-          {/* Feixes de luz atravessando as copas */}
-          <g className="vf-beams" aria-hidden="true">
-            <polygon points="120,0 300,0 520,1000 300,1000" />
-            <polygon points="520,0 640,0 860,1000 720,1000" />
-            <polygon points="820,0 920,0 1000,620 1000,1000 940,1000" />
-          </g>
-          {/* Névoa leve sobre a faixa do Bosque Antigo */}
-          <g aria-hidden="true">
-            {[
-              [0.22, 0.3, 190, 42, 0],
-              [0.58, 0.55, 230, 50, 6],
-              [0.34, 0.82, 200, 44, 12],
-            ].map(([fx, fz, rx, ry, delay], i) => (
-              <ellipse
-                key={i}
-                className="vf-mist"
-                cx={sx(strip.minX + (strip.maxX - strip.minX) * fx)}
-                cy={sy(strip.minZ + (strip.maxZ - strip.minZ) * fz)}
-                rx={rx}
-                ry={ry}
-                style={{ animationDelay: `${delay}s` }}
-              />
-            ))}
-          </g>
-          <rect
-            className="vf-strip"
-            x={sx(strip.minX)}
-            y={sy(strip.minZ)}
-            width={((strip.maxX - strip.minX) / W) * 1000}
-            height={((strip.maxZ - strip.minZ) / H) * 1000}
-            rx="14"
-          />
-          <line
-            className="vf-boundary"
-            x1={sx(strip.minX)}
-            x2={sx(strip.maxX)}
-            y1={sy(strip.maxZ)}
-            y2={sy(strip.maxZ)}
-          />
-          {/* Cogumelos pintados na Roda dos Cogumelos (sublocal real) */}
-          <g aria-hidden="true">
-            {data.pins
-              .filter((pin) => pin.id === 'vfo_cogumelos')
-              .flatMap((pin) =>
-                Array.from({ length: 7 }, (_, mi) => {
-                  const mx = sx(pin.pos[0]) + (hash(mi, 3, 61) - 0.5) * 64;
-                  const my = sy(pin.pos[1]) + (hash(3, mi, 67) - 0.5) * 48;
-                  const ms = 0.7 + hash(mi, 9, 71) * 0.7;
-                  return (
-                    <g key={mi} transform={`translate(${mx.toFixed(1)} ${my.toFixed(1)}) scale(${ms.toFixed(2)})`}>
-                      <rect x="-1.6" y="0" width="3.2" height="6" rx="1.4" fill="#f2e4c4" />
-                      <path d="M -6 1 Q 0 -8 6 1 Z" fill="#c94f38" />
-                      <circle cx="-2.2" cy="-2.6" r="1.1" fill="#f7ead0" />
-                      <circle cx="2" cy="-3.4" r="0.9" fill="#f7ead0" />
-                    </g>
-                  );
-                }),
-              )}
-          </g>
-          {/* Pincelada e grão de papel sobre a pintura inteira */}
-          <rect className="vf-brush-overlay" x="0" y="0" width="1000" height="1000" aria-hidden="true" />
-          <rect className="vf-paper-overlay" x="0" y="0" width="1000" height="1000" filter="url(#vf-paper)" aria-hidden="true" />
-          <rect className="vf-vignette" x="0" y="0" width="1000" height="1000" aria-hidden="true" />
-        </svg>
-        <span className="vf-zone-label vf-zone-old" aria-hidden="true">
-          Bosque Antigo
-        </span>
-        <span className="vf-zone-label vf-zone-west" aria-hidden="true">
-          West Woods
-        </span>
-        <span className="vf-north" aria-hidden="true">
-          N ↑
-        </span>
-        {data.pins
-          .filter((pin) => layers.has(pin.category))
-          .map((pin) => {
-            const Icon = pinIcon[pin.category];
-            const active = pin.id === selected.id && !areaTable;
-            return (
-              <button
-                key={pin.id}
-                type="button"
-                className={`vf-pin vf-pin-${pin.category} ${active ? 'active' : ''}`}
-                style={{
-                  left: `${((pin.pos[0] - bounds.minX) / W) * 100}%`,
-                  top: `${((pin.pos[1] - bounds.minZ) / H) * 100}%`,
-                }}
-                title={pin.pt ? `${pin.name} · ${pin.pt}` : pin.name}
-                aria-label={`Ver ${pin.name}${pin.pt ? ` (${pin.pt})` : ''}`}
-                aria-pressed={active}
-                onClick={() => {
-                  setSelectedId(pin.id);
-                  setAreaTable(null);
-                }}
-              >
-                <Icon size={12} aria-hidden="true" />
-                {pin.category === 'sublocal' && (
-                  <span className={`vf-pin-label ${pin.pos[0] > -30 ? 'vf-pin-label-left' : ''}`}>
-                    {pin.pt ?? pin.name}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-      </div>
-      <div className="vf-areas" role="group" aria-label="Encontros por subárea">
-        <span>Encontros por subárea:</span>
-        {Object.entries(data.tables).map(([id, entry]) => (
+      <div className="vf-areas vf-area-tabs" role="group" aria-label="Mapa da área">
+        <span>Mapa da área:</span>
+        {AREAS.map((entry) => (
           <button
-            key={id}
+            key={entry.id}
             type="button"
-            aria-pressed={tableId === id}
-            onClick={() => setAreaTable(id)}
+            aria-pressed={entry.id === area.id}
+            aria-label={`Ver o mapa da área ${entry.label}`}
+            onClick={() => chooseArea(entry)}
           >
-            {entry.area}
+            {entry.label}
+            <small>{areaPinCount(entry.id)} pinos</small>
           </button>
         ))}
       </div>
-      <article className="vf-detail" aria-live="polite">
-        <strong>
-          {areaTable && table ? table.area : selected.name}
-          {!areaTable && selected.pt ? <small> · {selected.pt}</small> : null}
-        </strong>
-        {!areaTable && (
-          <>
-            <span className="vf-detail-zone">
-              {selected.zone} · X {selected.pos[0]} · Z {selected.pos[1]}
+      {area.id === 'bosque-antigo' ? (
+        <InnerMap zone={oldWoodsZone} version={woodsData.version} embedded />
+      ) : (
+        <>
+          <div className="vf-layers" role="group" aria-label="Camadas do mapa interno">
+            {LAYERS.map(({ id, label, Icon }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={layers.has(id)}
+                onClick={() => toggle(id)}
+              >
+                <Icon size={13} aria-hidden="true" /> {label}
+                {counts[id] ? <small>{counts[id]}</small> : null}
+              </button>
+            ))}
+          </div>
+          <div
+            className="vf-map-wrap"
+            style={{ aspectRatio: `${ab.maxX - ab.minX} / ${ab.maxZ - ab.minZ}` }}
+          >
+            {/* key por área: cada área é um mapa inteiro próprio e a troca
+                anima para ficar claro que o desenho mudou. */}
+            <div key={area.id} className="vf-area-stage">
+              <svg
+                className="vf-map"
+                viewBox={viewBox}
+                preserveAspectRatio="none"
+                role="img"
+                aria-label={`Desenho interno da área ${area.label}`}
+              >
+                <MapDefs />
+                <rect
+                  className="vf-backdrop"
+                  x={sx(ab.minX)}
+                  y={sy(ab.minZ)}
+                  width={((ab.maxX - ab.minX) / W) * 1000}
+                  height={((ab.maxZ - ab.minZ) / H) * 1000}
+                />
+                <Geometry zone={data.forest} showGrass={layers.has('grass')} />
+                <g aria-hidden="true" clipPath="url(#vf-ground-clip)">
+                  {groundMottle.map((m, i) => (
+                    <ellipse
+                      key={`m${i}`}
+                      className={`vf-mottle vf-mottle-${m.tone}`}
+                      cx={m.cx}
+                      cy={m.cy}
+                      rx={m.rx}
+                      ry={m.ry}
+                      opacity={m.opacity}
+                    />
+                  ))}
+                  {groundSpeckles.map((s, i) => (
+                    <circle
+                      key={`s${i}`}
+                      className={s.light ? 'vf-speckle-light' : 'vf-speckle-dark'}
+                      cx={s.cx}
+                      cy={s.cy}
+                      r={s.r}
+                    />
+                  ))}
+                </g>
+                {/* Luz quente filtrada nas clareiras + vaga-lumes discretos */}
+                <g aria-hidden="true">
+                  {glows.map((pin, gi) => (
+                    <g key={pin.id}>
+                      <ellipse
+                        className="vf-clearing-pool"
+                        cx={sx(pin.pos[0])}
+                        cy={sy(pin.pos[1])}
+                        rx="46"
+                        ry="36"
+                      />
+                      <ellipse
+                        className="vf-clearing-glow"
+                        cx={sx(pin.pos[0])}
+                        cy={sy(pin.pos[1])}
+                        rx="60"
+                        ry="48"
+                        style={{ animationDelay: `${gi * 0.9}s` }}
+                      />
+                      {Array.from({ length: 4 }, (_, fi) => (
+                        <circle
+                          key={fi}
+                          className="vf-firefly"
+                          cx={sx(pin.pos[0]) + (hash(gi, fi, 31) - 0.5) * 74}
+                          cy={sy(pin.pos[1]) + (hash(fi, gi, 37) - 0.5) * 58}
+                          r="2.1"
+                          style={{
+                            animationDelay: `${hash(gi, fi, 41) * 6}s`,
+                            '--vf-dx': `${(hash(gi, fi, 43) - 0.5) * 26}px`,
+                            '--vf-dy': `${-6 - hash(fi, gi, 47) * 14}px`,
+                          }}
+                        />
+                      ))}
+                    </g>
+                  ))}
+                </g>
+                {/* Feixes de luz atravessando as copas */}
+                <g className="vf-beams" aria-hidden="true">
+                  <polygon points="120,0 300,0 520,1000 300,1000" />
+                  <polygon points="520,0 640,0 860,1000 720,1000" />
+                  <polygon points="820,0 920,0 1000,620 1000,1000 940,1000" />
+                </g>
+                {/* Cogumelos pintados na Roda dos Cogumelos (sublocal real) */}
+                <g aria-hidden="true">
+                  {areaPins
+                    .filter((pin) => pin.id === 'vfo_cogumelos')
+                    .flatMap((pin) =>
+                      Array.from({ length: 7 }, (_, mi) => {
+                        const mx = sx(pin.pos[0]) + (hash(mi, 3, 61) - 0.5) * 64;
+                        const my = sy(pin.pos[1]) + (hash(3, mi, 67) - 0.5) * 48;
+                        const ms = 0.7 + hash(mi, 9, 71) * 0.7;
+                        return (
+                          <g
+                            key={mi}
+                            transform={`translate(${mx.toFixed(1)} ${my.toFixed(1)}) scale(${ms.toFixed(2)})`}
+                          >
+                            <rect x="-1.6" y="0" width="3.2" height="6" rx="1.4" fill="#f2e4c4" />
+                            <path d="M -6 1 Q 0 -8 6 1 Z" fill="#c94f38" />
+                            <circle cx="-2.2" cy="-2.6" r="1.1" fill="#f7ead0" />
+                            <circle cx="2" cy="-3.4" r="0.9" fill="#f7ead0" />
+                          </g>
+                        );
+                      }),
+                    )}
+                </g>
+                {/* Pincelada e grão de papel sobre a pintura inteira */}
+                <rect
+                  className="vf-brush-overlay"
+                  x={sx(ab.minX)}
+                  y={sy(ab.minZ)}
+                  width={((ab.maxX - ab.minX) / W) * 1000}
+                  height={((ab.maxZ - ab.minZ) / H) * 1000}
+                  aria-hidden="true"
+                />
+                <rect
+                  className="vf-paper-overlay"
+                  x={sx(ab.minX)}
+                  y={sy(ab.minZ)}
+                  width={((ab.maxX - ab.minX) / W) * 1000}
+                  height={((ab.maxZ - ab.minZ) / H) * 1000}
+                  filter="url(#vf-paper)"
+                  aria-hidden="true"
+                />
+                <rect
+                  className="vf-vignette"
+                  x={sx(ab.minX)}
+                  y={sy(ab.minZ)}
+                  width={((ab.maxX - ab.minX) / W) * 1000}
+                  height={((ab.maxZ - ab.minZ) / H) * 1000}
+                  aria-hidden="true"
+                />
+              </svg>
+            </div>
+            <span className="vf-area-label" aria-hidden="true">
+              <small>Floresta de Viridian · área</small>
+              <strong>{area.label}</strong>
             </span>
-            <p>{selected.detail}</p>
-          </>
-        )}
-        <EncounterList table={table} classPrefix="vf" />
-      </article>
-      <p className="vf-inner-note">
-        A faixa do Bosque Antigo mostra só a parte sul, até a Deer Glade; o mapa interno completo
-        do Bosque Antigo, com Shrine of Years e Fallen Giant, está logo abaixo.
-      </p>
+            <span className="vf-north" aria-hidden="true">
+              N ↑
+            </span>
+            {areaPins
+              .filter((pin) => layers.has(pin.category))
+              .map((pin) => {
+                const Icon = pinIcon[pin.category];
+                const active = pin.id === selected.id && !areaTable;
+                const left = ((pin.pos[0] - ab.minX) / (ab.maxX - ab.minX)) * 100;
+                return (
+                  <button
+                    key={pin.id}
+                    type="button"
+                    className={`vf-pin vf-pin-${pin.category} ${active ? 'active' : ''}`}
+                    style={{
+                      left: `${left}%`,
+                      top: `${((pin.pos[1] - ab.minZ) / (ab.maxZ - ab.minZ)) * 100}%`,
+                    }}
+                    title={pin.pt ? `${pin.name} · ${pin.pt}` : pin.name}
+                    aria-label={`Ver ${pin.name}${pin.pt ? ` (${pin.pt})` : ''}`}
+                    aria-pressed={active}
+                    onClick={() => {
+                      setSelectedId(pin.id);
+                      setAreaTable(null);
+                    }}
+                  >
+                    <Icon size={12} aria-hidden="true" />
+                    {pin.category === 'sublocal' && (
+                      <span className={`vf-pin-label ${left > 62 ? 'vf-pin-label-left' : ''}`}>
+                        {pin.pt ?? pin.name}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+          </div>
+          <div className="vf-areas" role="group" aria-label="Encontros por subárea">
+            <span>Encontros por subárea:</span>
+            {area.tables.map((id) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={tableId === id}
+                onClick={() => setAreaTable(id)}
+              >
+                {TABLE_LABELS[id] ?? data.tables[id].area}
+              </button>
+            ))}
+          </div>
+          <article className="vf-detail" aria-live="polite">
+            <strong>
+              {areaTable && table ? (TABLE_LABELS[tableId] ?? table.area) : selected.name}
+              {!areaTable && selected.pt ? <small> · {selected.pt}</small> : null}
+            </strong>
+            {!areaTable && (
+              <>
+                <span className="vf-detail-zone">
+                  {area.label} · X {selected.pos[0]} · Z {selected.pos[1]}
+                </span>
+                <p>{selected.detail}</p>
+              </>
+            )}
+            <EncounterList table={table} classPrefix="vf" />
+          </article>
+        </>
+      )}
     </section>
   );
 }

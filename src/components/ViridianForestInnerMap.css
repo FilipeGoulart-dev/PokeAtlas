@@ -51,8 +51,19 @@
   font-size: 0.8rem;
   cursor: pointer;
 }
-.vf-layers button small {
+.vf-layers button small,
+.vf-area-tabs button small {
   opacity: 0.75;
+}
+/* Abas de área: seletor maior, como o de andar das cavernas. */
+.vf-area-tabs button {
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.vf-area-tabs button small {
+  font-size: 0.72rem;
+  font-weight: 500;
 }
 .vf-layers button[aria-pressed='true'],
 .vf-areas button[aria-pressed='true'] {
@@ -170,10 +181,6 @@
   stroke: #6e452a;
   stroke-width: 1.4;
 }
-/* Bosque Antigo um tom mais frio e escuro que a floresta principal. */
-.vf-zone-old-woods {
-  filter: saturate(0.72) brightness(0.82) hue-rotate(-14deg);
-}
 .vf-clearing-glow {
   fill: url(#vf-glow);
   mix-blend-mode: screen;
@@ -262,40 +269,11 @@
     opacity: 0.2;
   }
 }
-.vf-mist {
-  fill: url(#vf-mist);
-  animation: vf-mist-drift 19s ease-in-out infinite alternate;
-}
-@keyframes vf-mist-drift {
-  from {
-    transform: translateX(-16px);
-    opacity: 0.75;
-  }
-  to {
-    transform: translateX(18px);
-    opacity: 1;
-  }
-}
-.vf-strip {
-  fill: none;
-  stroke: #e8d27a;
-  stroke-width: 2;
-  stroke-dasharray: 2 9;
-  stroke-linecap: round;
-  opacity: 0.75;
-}
-.vf-boundary {
-  stroke: #e8d27a;
-  stroke-width: 2;
-  stroke-dasharray: 2 9;
-  stroke-linecap: round;
-  opacity: 0.5;
-}
 .vf-vignette {
   fill: url(#vf-vignette);
   pointer-events: none;
 }
-.vf-zone-label,
+.vf-area-label,
 .vf-north {
   position: absolute;
   padding: 2px 9px;
@@ -312,13 +290,42 @@
   box-shadow: 0 2px 7px rgb(43 32 14 / 0.35);
   pointer-events: none;
 }
-.vf-zone-old {
-  left: 4%;
-  top: 2%;
+.vf-area-label {
+  left: 3%;
+  top: 3%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  line-height: 1.15;
+  text-transform: none;
+  letter-spacing: 0.02em;
 }
-.vf-zone-west {
-  left: 6%;
-  top: 56%;
+.vf-area-label small {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.vf-area-label strong {
+  font-size: 1.05rem;
+}
+/* Cada área entra como um mapa inteiro novo, com transição curta. */
+.vf-area-stage {
+  position: absolute;
+  inset: 0;
+  animation: vf-area-in 0.45s ease both;
+}
+@keyframes vf-area-in {
+  from {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 .vf-north {
   right: 3%;
@@ -432,6 +439,13 @@
   font-size: 0.78rem;
 }
 @media (max-width: 560px) {
+  .vf-area-tabs button {
+    padding: 7px 12px;
+    font-size: 0.88rem;
+  }
+  .vf-area-label strong {
+    font-size: 0.92rem;
+  }
   .vf-pin {
     width: 20px;
     height: 20px;
@@ -454,8 +468,8 @@
   .vf-clearing-glow,
   .vf-firefly,
   .vf-beams polygon,
-  .vf-mist,
-  .vf-smoke {
+  .vf-smoke,
+  .vf-area-stage {
     animation: none;
   }
 }

@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   CircleDot,
   DoorOpen,
-  EyeOff,
   Footprints,
   Hammer,
   Home,
@@ -32,9 +31,9 @@ import { floorIdForTable } from './innerMapFloors.js';
 // src/data/safari-inner-maps.json, de scripts/build-safari-inner-maps.mjs)
 // com retângulos reais de caminho/água/grama alta/planaltos em vez de
 // grade de tiles — mesma ilustração pintada, adaptada a savana e vale.
-// Lote 4 (Bosque Antigo + Pallet Woods): mesmo desenho externo em tema
-// de bosque, com paredes de mata, colunas do santuário, lampiões e a
-// camada de segredos (gatilhos do Mew, spoiler).
+// Lote 4 (Bosque Antigo): mesmo desenho externo em tema de bosque, com
+// paredes de mata e colunas do santuário. Ele entra embutido nas abas da
+// Floresta de Viridian (embedded), sem cabeçalho próprio.
 
 export const periodLabel = { day: 'Dia', night: 'Noite', any: 'Dia e noite' };
 
@@ -61,7 +60,6 @@ export function EncounterList({ table, classPrefix = 'im' }) {
                   bando de {entry.herd[0]}–{entry.herd[1]}
                 </span>
               )}
-              {entry.weather === 'rain' && <span>chuva</span>}
               {entry.behaviour === 'aggressive' && <span>agressivo</span>}
               {entry.behaviour === 'flee' && <span>foge</span>}
             </li>
@@ -86,7 +84,6 @@ const LAYERS = [
   { id: 'item', label: 'Itens', Icon: Package },
   { id: 'trainer', label: 'Treinadores', Icon: Swords },
   { id: 'npc', label: 'NPCs e estáticos', Icon: User },
-  { id: 'secret', label: 'Segredos (spoiler)', Icon: EyeOff },
   { id: 'entrance', label: 'Entradas e escadas', Icon: DoorOpen },
   { id: 'rock', label: 'Pedras quebráveis', Icon: Hammer },
   { id: 'boulder', label: 'Pedras empurráveis', Icon: CircleDot },
@@ -494,11 +491,9 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
   const groundStops =
     zone.theme === 'woods'
       ? ['#6a8556', '#425f3a', '#26381f']
-      : zone.theme === 'pallet-woods'
-        ? ['#9dbb72', '#6f9a52', '#476b34']
-        : vale
-          ? ['#a8c46a', '#7fa653', '#55763a']
-          : ['#b5c46e', '#8cab57', '#5d7f3e'];
+      : vale
+        ? ['#a8c46a', '#7fa653', '#55763a']
+        : ['#b5c46e', '#8cab57', '#5d7f3e'];
   const rects = (list, className, rx = 14) =>
     list.map(([x, y, w, h], i) => (
       <rect
@@ -639,11 +634,6 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
                 rx="3"
               />
             </g>
-          ) : prop.kind === 'lamp' ? (
-            <g key={`prop${i}`} className="im-lamp">
-              <circle cx={prop.pos[0] * 10} cy={prop.pos[1] * 10} r="17" className="im-lamp-glow" />
-              <circle cx={prop.pos[0] * 10} cy={prop.pos[1] * 10} r="4.5" />
-            </g>
           ) : prop.kind === 'tent' ? (
             <path
               key={`prop${i}`}
@@ -721,7 +711,7 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
   );
 }
 
-export default function InnerMap({ zone, version }) {
+export default function InnerMap({ zone, version, embedded = false }) {
   const [floorId, setFloorId] = useState(zone.defaultFloor ?? zone.floors[0].id);
   const [layers, setLayers] = useState(
     () => new Set(LAYERS.map(({ id }) => id).filter((id) => id !== 'habitat')),
@@ -773,14 +763,21 @@ export default function InnerMap({ zone, version }) {
   };
 
   return (
-    <section className="im-inner" aria-label={`Mapa interno de ${zone.name}`}>
-      <div className="im-inner-heading">
-        <h4>
-          <MapPin size={15} aria-hidden="true" /> Mapa interno
-        </h4>
-        <span>Dados do jogo · {version}</span>
-      </div>
-      <p className="im-inner-intro">{zone.intro}</p>
+    <section
+      className={`im-inner ${embedded ? 'im-embedded' : ''}`}
+      aria-label={`Mapa interno de ${zone.pt ?? zone.name}`}
+    >
+      {!embedded && (
+        <>
+          <div className="im-inner-heading">
+            <h4>
+              <MapPin size={15} aria-hidden="true" /> Mapa interno
+            </h4>
+            <span>Dados do jogo · {version}</span>
+          </div>
+          <p className="im-inner-intro">{zone.intro}</p>
+        </>
+      )}
       {zone.floors.length > 1 && (
         <div className="im-floors" role="group" aria-label={`Mapa do ${unit}`}>
           <span>Mapa do {unit}:</span>
@@ -832,9 +829,9 @@ export default function InnerMap({ zone, version }) {
         </div>
         <span className="im-floor-label" aria-hidden="true">
           <small>
-            {zone.name} · {unit}
+            {zone.pt ?? zone.name} · {unit}
           </small>
-          <strong>{floor.label}</strong>
+          <strong>{floor.pt ?? floor.label}</strong>
         </span>
         <span className="im-north" aria-hidden="true">
           N ↑

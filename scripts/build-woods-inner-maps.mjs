@@ -1,6 +1,6 @@
-// Gera src/data/woods-inner-maps.json (mapas internos do lote 4: Bosque
-// Antigo completo + Pallet Woods) a partir dos arquivos do Pokémon
-// Ultimate Evolved 1.0.9, somente leitura.
+// Gera src/data/woods-inner-maps.json (mapa interno do lote 4: Bosque
+// Antigo completo, aba do mapa unificado da Floresta de Viridian) a
+// partir dos arquivos do Pokémon Ultimate Evolved 1.0.9, somente leitura.
 //
 // Uso: PUE_DATA_DIR=/caminho/para/JogoExtraido/data node scripts/build-woods-inner-maps.mjs
 //
@@ -10,11 +10,7 @@
 //   Fallen Giant, placa da Deer Glade, 4 placas bilíngues, 5 itens,
 //   treinadores Tobias/Lis/Ivo, 5 chegadas, lago, grama alta, caminhos,
 //   colunas do santuário, árvores e 6 spawn zones;
-// - data/maps/pallet_woods.json  retângulo 60×40 (vizinho: pallet_town),
-//   Veiled Glade com o Nidorino estático nv. 15, os 2 gatilhos do Mew
-//   (segredo/spoiler, com a coordenada real dos triggers), 3 chegadas,
-//   grama alta, caminhos, lampiões e 3 spawn zones;
-// - data/encounters/old_woods*.json, pond_swim.json, pallet_woods.json;
+// - data/encounters/old_woods*.json e pond_swim.json;
 // - data/trainers.json  equipes de Tobias, Lis e Ivo.
 // Coordenadas de mundo com y para o sul (norte = y menor): conversão
 // direta, só subtrai a origem do retângulo do mapa. A Soothe Bell/pedra
@@ -46,15 +42,13 @@ function artOf(map, origin) {
   const propKind = (model) =>
     /statue_column/.test(model)
       ? 'column'
-      : /lamp/.test(model)
-        ? 'lamp'
-        : /berry/.test(model)
-          ? 'berry'
-          : /roccia|rock|boulder/.test(model)
-            ? 'rock'
-            : /log|stump|bench|tronco/.test(model)
-              ? 'log'
-              : null;
+      : /berry/.test(model)
+        ? 'berry'
+        : /roccia|rock|boulder/.test(model)
+          ? 'rock'
+          : /log|stump|bench|tronco/.test(model)
+            ? 'log'
+            : null;
   const gardenCenters = (map.garden_beds ?? []).map((bed) => {
     const pts = bed.polygon;
     return [
@@ -79,7 +73,7 @@ function artOf(map, origin) {
     ),
     fences: [],
     // Props marcantes posicionados — o resto é vegetação decorativa gerada
-    // (grama baixa/flores em lote do Pallet Woods ficam fora).
+    // (grama baixa/flores em lote ficam fora).
     props: map.props
       .map((p) => ({ kind: propKind(p.model), pos: rel(p.pos, origin) }))
       .filter((p) => p.kind),
@@ -251,7 +245,7 @@ const oldWoods = {
   unit: 'área',
   intro:
     'O Bosque Antigo inteiro, desenhado da geometria do jogo: a entrada sul vindo da Floresta de Viridian, a Clareira das Corças com a manada, o cruzamento para o portão oeste de Pewter e, no norte, o Fallen Giant e o Shrine of Years. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
-  note: 'A faixa do Bosque no mapa da Floresta de Viridian (acima) mostra só a parte sul; este é o mapa completo 48×92. Entradas marcadas “nadando” são do lago junto ao santuário.',
+  note: 'Entradas marcadas “nadando” são do lago junto ao santuário.',
   defaultFloor: 'bosque',
   defaultPin: 'shrine-of-years',
   floors: [
@@ -285,116 +279,11 @@ const oldWoods = {
   },
 };
 
-// ---------- Pallet Woods ----------
-const palletMap = read('maps/pallet_woods.json');
-const palletOrigin = palletMap.rect.slice(0, 2);
-const [palletWidth, palletHeight] = palletMap.rect.slice(2);
-const veiled = palletMap.secret_clearings.find((entry) => entry.id === 'pw_nidorino');
-const nidorino = palletMap.statics.find((entry) => entry.uid === 'pw_nidorino');
-const PALLET_ARRIVALS = {
-  woods_east: [
-    'Entrada leste (Pallet Town)',
-    'Chegada nomeada no leste do bosque, vindo de Pallet Town.',
-  ],
-  woods_clearing: [
-    'Clareira central',
-    'Chegada nomeada na clareira central, junto aos canteiros e ao banco.',
-  ],
-  woods_secret_entry: [
-    'Entrada secreta (Veiled Glade)',
-    'Chegada nomeada da passagem secreta que leva à Veiled Glade, no oeste.',
-  ],
-};
-const TRIGGER_PT = {
-  MewMusicTrigger: [
-    'Segredo: gatilho da música do Mew (spoiler)',
-    'Spoiler: gatilho nomeado nos dados do jogo (MewMusicTrigger, evento mew_music) na trilha leste–oeste. Só dispara antes do prólogo noturno ser concluído (blocks: night_prologue_done).',
-  ],
-  MewNightTrigger: [
-    'Segredo: gatilho noturno do Mew (spoiler)',
-    'Spoiler: gatilho nomeado nos dados do jogo (MewNightTrigger, evento mew_night) na trilha, a oeste do gatilho da música. Só dispara antes do prólogo noturno ser concluído (blocks: night_prologue_done).',
-  ],
-};
-const palletPins = [
-  {
-    id: 'veiled-glade',
-    category: 'sublocal',
-    name: 'Veiled Glade',
-    pt: 'Clareira Velada',
-    pos: rel([veiled.center[0], veiled.center[2]], palletOrigin),
-    world: [veiled.center[0], veiled.center[2]],
-    label: true,
-    detail:
-      'Clareira secreta no extremo oeste do Pallet Woods, alcançada pela passagem secreta. É a arena do Nidorino estático.',
-  },
-  {
-    id: 'pw-nidorino',
-    category: 'npc',
-    name: `Nidorino nv. ${nidorino.level}`,
-    pos: rel(nidorino.pos, palletOrigin),
-    world: nidorino.pos,
-    detail: `Encontro estático na Veiled Glade: Nidorino nível ${nidorino.level}, natureza ${nidorino.specimen.nature}, com Leer, Peck, Double Kick e Poison Jab.`,
-  },
-  ...palletMap.triggers.map((trigger) => {
-    const [name, detail] = TRIGGER_PT[trigger.node];
-    return {
-      id: `trigger-${trigger.node}`,
-      category: 'secret',
-      name,
-      pos: rel(trigger.pos, palletOrigin),
-      world: trigger.pos,
-      // Um rótulo curto só, para não cobrir a trilha no celular.
-      ...(trigger.node === 'MewNightTrigger' ? { label: true, pt: 'Mew (spoiler)' } : {}),
-      detail,
-    };
-  }),
-  ...palletMap.arrivals.map((arrival) => {
-    const [name, detail] = PALLET_ARRIVALS[arrival.name];
-    return {
-      id: arrival.name,
-      category: 'entrance',
-      name,
-      pos: rel(arrival.pos, palletOrigin),
-      world: arrival.pos,
-      detail,
-    };
-  }),
-];
-
-const palletWoods = {
-  id: 'pallet-woods',
-  name: 'Pallet Woods',
-  pt: 'Bosque de Pallet',
-  theme: 'pallet-woods',
-  unit: 'área',
-  intro:
-    'O Pallet Woods inteiro, desenhado da geometria do jogo: a entrada leste vindo de Pallet Town, a clareira central com canteiros e lampiões, as três clareiras de grama alta e, no oeste, a Veiled Glade com o Nidorino nv. 15. Os pinos de segredo marcam os gatilhos do Mew — spoiler, com a coordenada real dos triggers.',
-  note: 'Os gatilhos do Mew só disparam antes do prólogo noturno ser concluído. O Poliwag da tabela só aparece com chuva.',
-  defaultFloor: 'bosque',
-  defaultPin: 'veiled-glade',
-  floors: [
-    {
-      id: 'bosque',
-      label: 'Bosque inteiro',
-      pt: 'Pallet Woods inteiro',
-      origin: palletOrigin,
-      width: palletWidth,
-      height: palletHeight,
-      art: artOf(palletMap, palletOrigin),
-      habitat: habitatOf(palletMap, palletOrigin),
-      pins: palletPins,
-    },
-  ],
-  tables: {
-    pallet_woods: table('pallet_woods', 'Pallet Woods (clareiras)', 'bosque'),
-  },
-};
-
 const out = {
   version: 'PUE 1.0.9',
   source:
-    'data/maps/viridian_old_woods.json, data/maps/pallet_woods.json, data/encounters/old_woods*.json, pond_swim.json, pallet_woods.json e data/trainers.json do PUE 1.0.9',
-  zones: { 'old-woods': oldWoods, 'pallet-woods': palletWoods },
+    'data/maps/viridian_old_woods.json, data/encounters/old_woods*.json, pond_swim.json e data/trainers.json do PUE 1.0.9',
+  zones: { 'old-woods': oldWoods },
 };
 writeFileSync(
   new URL('../src/data/woods-inner-maps.json', import.meta.url),

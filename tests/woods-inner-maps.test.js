@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import data from '../src/data/woods-inner-maps.json' with { type: 'json' };
+import forest from '../src/data/viridian-forest-inner.json' with { type: 'json' };
 
 const pinsOf = (zone) => zone.floors.flatMap((floor) => floor.pins.map((pin) => ({ floor, pin })));
 const byCategory = (zone) => {
@@ -10,17 +11,26 @@ const byCategory = (zone) => {
 };
 const find = (zone, id) => pinsOf(zone).find(({ pin }) => pin.id === id);
 
-test('mapas internos do lote 4 vêm do PUE 1.0.9 com Bosque Antigo e Pallet Woods', () => {
+test('mapa interno do lote 4 vem do PUE 1.0.9 só com o Bosque Antigo', () => {
   assert.equal(data.version, 'PUE 1.0.9');
-  assert.deepEqual(Object.keys(data.zones), ['old-woods', 'pallet-woods']);
-  // Retângulos de viridian_old_woods.json (48×92) e pallet_woods.json (60×40).
+  // Sem Pallet Woods: o Filipe pediu para tirar esse mapa.
+  assert.deepEqual(Object.keys(data.zones), ['old-woods']);
+  // Retângulo de viridian_old_woods.json (48×92).
   assert.deepEqual(
     data.zones['old-woods'].floors.map((floor) => `${floor.id} ${floor.width}x${floor.height}`),
     ['bosque 48x92'],
   );
-  assert.deepEqual(
-    data.zones['pallet-woods'].floors.map((floor) => `${floor.id} ${floor.width}x${floor.height}`),
-    ['bosque 60x40'],
+});
+
+test('abas da floresta dividem os pinos sem duplicar a Deer Glade', () => {
+  // Mesmo recorte do componente: Floresta (X >= -60), Bosque Oeste
+  // (X < -60) e Bosque Antigo no dataset próprio, uma Deer Glade só.
+  const forestPins = forest.pins.filter((pin) => pin.zone === 'Floresta de Viridian');
+  assert.equal(forestPins.filter((pin) => pin.pos[0] >= -60).length, 21);
+  assert.equal(forestPins.filter((pin) => pin.pos[0] < -60).length, 24);
+  assert.equal(
+    data.zones['old-woods'].floors[0].pins.filter((pin) => pin.id === 'deer-glade').length,
+    1,
   );
 });
 
@@ -33,13 +43,6 @@ test('contagens de pinos conferem com os arquivos do jogo', () => {
     trainer: 3,
     entrance: 5,
   });
-  // Veiled Glade, Nidorino estático, 2 gatilhos do Mew e 3 chegadas.
-  assert.deepEqual(byCategory(data.zones['pallet-woods']), {
-    sublocal: 1,
-    npc: 1,
-    secret: 2,
-    entrance: 3,
-  });
 });
 
 test('pinos marcantes estão nas coordenadas de mundo dos arquivos', () => {
@@ -51,12 +54,6 @@ test('pinos marcantes estão nas coordenadas de mundo dos arquivos', () => {
   assert.match(find(woods, 'pue_ba_hiker_tobias').pin.detail, /Geodude nv\. 9, Roggenrola nv\. 9/);
   assert.match(find(woods, 'pue_ba_picnicker_lis').pin.detail, /Deerling nv\. 9, Skiddo nv\. 9/);
   assert.match(find(woods, 'pue_ba_ruin_ivo').pin.detail, /Baltoy nv\. 10, Natu nv\. 10/);
-  const pallet = data.zones['pallet-woods'];
-  assert.deepEqual(find(pallet, 'veiled-glade').pin.world, [-73, 0]);
-  assert.match(find(pallet, 'pw-nidorino').pin.name, /nv\. 15/);
-  assert.deepEqual(find(pallet, 'trigger-MewMusicTrigger').pin.world, [-40, -2]);
-  assert.deepEqual(find(pallet, 'trigger-MewNightTrigger').pin.world, [-52, -2]);
-  assert.match(find(pallet, 'trigger-MewNightTrigger').pin.detail, /[Ss]poiler/);
 });
 
 test('todos os pinos estão dentro do mapa, com detalhe e id único', () => {
@@ -91,23 +88,12 @@ test('spawn zones e tabelas de encontro conferem', () => {
   );
   assert.deepEqual(fallen, { Phantump: 33, Teddiursa: 33, Heracross: 33, Sudowoodo: 1 });
   assert.ok(woods.tables.pond_swim.entries.every((e) => e.mode === 'swim'));
-  const pallet = data.zones['pallet-woods'];
-  assert.equal(pallet.floors[0].habitat.length, 3);
-  assert.equal(pallet.tables.pallet_woods.entries.length, 12);
-  assert.equal(
-    pallet.tables.pallet_woods.entries.find((e) => e.species === 'Poliwag').weather,
-    'rain',
-  );
 });
 
-test('desenho usa a geometria real (árvores, grama, lago, colunas, lampiões)', () => {
+test('desenho usa a geometria real (árvores, grama, lago, colunas)', () => {
   const woodsArt = data.zones['old-woods'].floors[0].art;
   assert.equal(woodsArt.trees.length, 170);
   assert.equal(woodsArt.grass.length, 6);
   assert.equal(woodsArt.water.length, 1);
   assert.equal(woodsArt.props.filter((p) => p.kind === 'column').length, 6);
-  const palletArt = data.zones['pallet-woods'].floors[0].art;
-  assert.equal(palletArt.trees.length, 244);
-  assert.equal(palletArt.grass.length, 3);
-  assert.equal(palletArt.props.filter((p) => p.kind === 'lamp').length, 6);
 });
