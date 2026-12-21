@@ -131,6 +131,9 @@ const PATTERNS = [
   [/^Avatar: (.+)$/, (_, name) => `Avatar: ${name}`],
   [/^Olá, (.+)!$/, (_, name) => `Hi, ${name}!`],
   [/^Nv\.?\s*(\d+)$/, (_, level) => `Lv. ${level}`],
+  [/^Nv\. (\d+)–(\d+)$/, (_, min, max) => `Lv. ${min}–${max}`],
+  [/^\(1 em ([\d.]+)\)$/, (_, n) => `(1 in ${n})`],
+  [/^1 em ([\d.]+)$/, (_, n) => `1 in ${n}`],
   [/^Nível (\d+)$/, (_, level) => `Level ${level}`],
   [/^(\d+) de (\d+)$/, (_, a, b) => `${a} of ${b}`],
   [/^(\d+) Pokémon$/, (_, n) => `${n} Pokémon`],
@@ -202,6 +205,63 @@ const PATTERNS = [
     (_, cls, name) =>
       `${{ Malabarista: 'Juggler', 'Faixa Preta': 'Black Belt', Domador: 'Tamer', Pokémaníaco: 'Poké Maniac' }[cls]} ${name}`,
   ],
+  // Localizador Alfa (PUE 1.0.11): cartões, tabelas e captura do Alfa.
+  [/^Melhor ponto para (.+) Alfa$/, (_, species) => `Best spot for Alpha ${species}`],
+  [
+    /^(.+) · (Dia|Noite|Qualquer horário)$/,
+    (_, place, period, dictionary) =>
+      `${translateText(place, dictionary)} · ${{ Dia: 'Day', Noite: 'Night', 'Qualquer horário': 'Any time' }[period]}`,
+  ],
+  [
+    /^(.+) \((\d+) zonas? de manada\)\. (.+) lidera ([\d.,]+%) das manadas desse horário; com o sorteio Alfa, são ([\d.,]+%) por manada \(1 em ([\d.]+)\)\.$/,
+    (_, area, zones, species, share, chance, oneIn, dictionary) =>
+      `${translateText(area, dictionary)} (${zones} herd ${zones === '1' ? 'zone' : 'zones'}). ${species} leads ${share} of the herds at that time; with the Alpha roll, that is ${chance} per herd (1 in ${oneIn}).`,
+  ],
+  [
+    /^Pelo menos 1 (.+) Alfa em ([\d.]+) manadas$/,
+    (_, species, groups) => `At least 1 Alpha ${species} in ${groups} herds`,
+  ],
+  [
+    /^Pelo menos 1 Alfa qualquer em ([\d.]+) manadas$/,
+    (_, groups) => `At least 1 Alpha of any species in ${groups} herds`,
+  ],
+  [
+    /^Conta só manadas geradas nesse ponto e horário\. Média esperada: ([\d.]+) manadas\.$/,
+    (_, groups) =>
+      `Counts only herds spawned at this spot and time. Expected average: ${groups} herds.`,
+  ],
+  [
+    /^A tabela sorteia Nv\. (\d+)–(\d+); o Alfa soma \+5 a \+8 níveis \(teto 100\)\. Bando de (\d+)–(\d+)\.$/,
+    (_, min, max, herdMin, herdMax) =>
+      `The table rolls Lv. ${min}–${max}; the Alpha adds +5 to +8 levels (cap 100). Herd of ${herdMin}–${herdMax}.`,
+  ],
+  [
+    /^Média numa zona, pela estimativa do ciclo do código \(~([\d.]+) manadas\/hora\)\. Para 90% de chance: (.+); para 99%: (.+)\.$/,
+    (_, perHour, ninety, ninetyNine) =>
+      `Average in one zone, by the code-cycle estimate (~${perHour} herds/hour). For a 90% chance: ${ninety}; for 99%: ${ninetyNine}.`,
+  ],
+  [
+    /^Onde caçar (.+) Alfa — ranking por manada gerada$/,
+    (_, species) => `Where to hunt Alpha ${species} — ranked per spawned herd`,
+  ],
+  [
+    /^Quantas manadas para chegar a cada chance acumulada$/,
+    () => 'How many herds to reach each cumulative chance',
+  ],
+  [
+    /^Campos de manada efetivos do PUE ([\d.]+)$/,
+    (_, version) => `Effective herd fields in PUE ${version}`,
+  ],
+  [
+    /^Alfa entra com a taxa pela metade \(piso 3\): ([\d.]+) vira ([\d.,]+), reverificado no PUE ([\d.]+)\.$/,
+    (_, base, effective, version) =>
+      `An Alpha uses half the rate (floor 3): ${base} becomes ${effective}, re-verified in PUE ${version}.`,
+  ],
+  [
+    /^(.+) não lidera nenhuma tabela de manada nesse horário\. Troque o horário ou escolha outra espécie\.$/,
+    (_, species) =>
+      `${species} does not lead any herd table at that time. Change the time or pick another species.`,
+  ],
 ];
 
 export function translateText(text, dictionary = EN_DICTIONARY) {
@@ -213,7 +273,7 @@ export function translateText(text, dictionary = EN_DICTIONARY) {
   if (exact) return `${leading}${exact}${trailing}`;
   for (const [pattern, replace] of PATTERNS) {
     const match = core.match(pattern);
-    if (match) return `${leading}${convertPtNumbers(replace(...match))}${trailing}`;
+    if (match) return `${leading}${convertPtNumbers(replace(...match, dictionary))}${trailing}`;
   }
   return convertPtNumbers(text);
 }

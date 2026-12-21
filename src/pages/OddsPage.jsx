@@ -24,11 +24,15 @@ import {
   shinyChancePerEncounter,
 } from '../odds.js';
 import {
+  ALPHA_BEST_SPOTS,
   ALPHA_CHANCE,
+  ALPHA_GROUPS_PER_HOUR,
   ALPHA_HORDE_TABLES,
+  ALPHA_PATROLS,
   ALPHA_TABLE_SOURCE,
   alphaCumulative,
   alphaGroupsFor,
+  alphaHuntMinutes,
   alphaRoutesForSpecies,
   alphaSpeciesIds,
   alphaTableEntries,
@@ -421,6 +425,7 @@ function CaptureTab() {
   const [status, setStatus] = useState('nenhum');
   const [ballId, setBallId] = useState('poke_ball');
   const [level, setLevel] = useState(20);
+  const [alpha, setAlpha] = useState(false);
 
   const target = useMemo(() => {
     const input = String(name || '').trim();
@@ -441,6 +446,7 @@ function CaptureTab() {
           status,
           level: lv,
           types: target.types,
+          alpha,
         })
       : null;
 
@@ -519,6 +525,15 @@ function CaptureTab() {
             ))}
           </select>
         </label>
+        <label className="odds-field odds-field-check" htmlFor="odds-capture-alpha">
+          <span>Pokémon Alfa (taxa de captura pela metade)</span>
+          <input
+            id="odds-capture-alpha"
+            type="checkbox"
+            checked={alpha}
+            onChange={(event) => setAlpha(event.target.checked)}
+          />
+        </label>
         <label className="odds-field" htmlFor="odds-capture-level">
           <span>Nível do selvagem</span>
           <input
@@ -559,9 +574,13 @@ function CaptureTab() {
               }
             />
             <ResultCard
-              label="Taxa base da espécie"
-              value={int(catchRate)}
-              detail="Catch rate do PUE: quanto maior, mais fácil (255 é o teto; lendários ficam em 3)."
+              label={alpha ? 'Taxa efetiva do Alfa' : 'Taxa base da espécie'}
+              value={int(result.effectiveCatchRate)}
+              detail={
+                alpha
+                  ? `Alfa entra com a taxa pela metade (piso 3): ${int(catchRate)} vira ${int(result.effectiveCatchRate)}, reverificado no PUE 1.0.11.`
+                  : 'Catch rate do PUE: quanto maior, mais fácil (255 é o teto; lendários ficam em 3).'
+              }
             />
             <ResultCard
               label="Multiplicadores aplicados"
@@ -588,7 +607,10 @@ function CaptureTab() {
         <Info size={15} aria-hidden="true" /> O HP entra em % porque a fórmula do jogo só usa a
         razão entre HP atual e HP máximo — o resultado é exato, não uma estimativa. Dormir e
         congelar são os status mais fortes (×2,5). A Net Ball vale ×3 contra Água/Inseto e a Nest
-        Ball rende mais quanto menor o nível. Taxas base de{' '}
+        Ball rende mais quanto menor o nível. Para um Alfa, marque a opção acima: a taxa entra pela
+        metade (piso 3) — por exemplo, um Wooper Alfa de HP cheio e nível 20+ fica em cerca de 26%
+        com Poké Ball, 44% com Ultra Ball e 59% com Net Ball; um Tauros Alfa de HP cheio fica em
+        cerca de 12% com Ultra Ball, subindo para cerca de 51% com HP em 10% e sono. Taxas base de{' '}
         {catchRates._meta.contagens.dex_com_taxa} espécies sincronizadas dos arquivos do PUE{' '}
         {PUE_VERSION}; espécies fora dos dados do jogo ficam sem número, de propósito.
       </p>
@@ -598,9 +620,17 @@ function CaptureTab() {
 
 const ALPHA_PERIOD_LABELS = { dia: 'Dia', noite: 'Noite', sempre: 'Qualquer horário' };
 
+/** Minutos estimados em texto curto (estimativa do ciclo do código). */
+function huntTime(minutes) {
+  if (minutes == null || !Number.isFinite(minutes)) return '—';
+  if (minutes < 20) return `~${minutes.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} min`;
+  if (minutes < 90) return `~${int(minutes)} min`;
+  return `~${(minutes / 60).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} h`;
+}
+
 function AlphaTab() {
   const speciesIds = useMemo(() => alphaSpeciesIds(), []);
-  const [speciesId, setSpeciesId] = useState(43); // Oddish: melhor rota conhecida à noite.
+  const [speciesId, setSpeciesId] = useState(194); // Wooper: liderança total à noite em Cerulean.
   const [period, setPeriod] = useState('all');
   const [groups, setGroups] = useState(25);
   const target = pokemonById[speciesId];
@@ -609,6 +639,16 @@ function AlphaTab() {
   const totalGroups = Math.max(0, Math.min(100000, Math.floor(Number(groups)) || 0));
   const anyAlpha = alphaCumulative(totalGroups);
   const targetAlpha = best ? alphaCumulative(totalGroups, best.alphaChance) : 0;
+  const bestSpots = useMemo(
+    () =>
+      ALPHA_BEST_SPOTS.map((spot) => ({
+        ...spot,
+        route: alphaRoutesForSpecies(spot.pokemonId, spot.period).find(
+          (route) => route.tableId === spot.tableId,
+        ),
+      })).filter((spot) => spot.route),
+    [],
+  );
 
   return (
     <div className="odds-panel">
@@ -618,10 +658,14 @@ function AlphaTab() {
         <strong>1 em 25 manadas ({pct(ALPHA_CHANCE)} por manada)</strong>. Ele é{' '}
         <strong>1,4× maior</strong>, tem <strong>aura vermelha pulsante</strong>, etiqueta{' '}
         <strong>ALFA</strong>, <strong>3 IVs perfeitos</strong> e nasce{' '}
-        <strong>5 a 8 níveis acima</strong> do nível sorteado pela zona. Surto, treinador, presente,
-        inicial, ovo, encontro fixo e lendário nunca geram Alfa. Não há amuleto, isca, corrente,
-        talento ou clima no sorteio: o que muda é o <strong>campo de horda</strong> e o{' '}
-        <strong>horário</strong>, porque eles mudam a espécie que lidera a manada.
+        <strong>5 a 8 níveis acima</strong> do nível sorteado pela zona (teto 100). Surto,
+        treinador, presente, inicial, ovo, encontro fixo e lendário nunca geram Alfa, e o ovo não
+        herda a marca. Não há amuleto, isca, corrente, talento, som ou ícone que mude o sorteio, e
+        Repel não afeta a manada visível. Shiny e Alfa podem vir juntos, e um Ditto disfarçado nunca
+        é o líder. A varredura completa do PUE {ALPHA_TABLE_SOURCE.encounterVersion} encontrou{' '}
+        <strong>41 espécies</strong> que podem liderar manadas em <strong>70 zonas</strong> de 45
+        tabelas efetivas — o que muda a caça é o <strong>campo</strong> e o <strong>horário</strong>
+        , porque eles mudam a espécie que lidera.
       </p>
 
       <div className="odds-controls odds-controls-grid">
@@ -673,7 +717,7 @@ function AlphaTab() {
               highlight
               label={`Melhor ponto para ${target?.name ?? 'a espécie'} Alfa`}
               value={`${best.place} · ${ALPHA_PERIOD_LABELS[best.huntPeriod]}`}
-              detail={`${best.area}. ${target?.name} lidera ${pct(best.tableShare)} das manadas desse horário; com o sorteio Alfa, são ${pct(best.alphaChance)} por manada (${oneIn(best.alphaChance)}).`}
+              detail={`${best.area} (${best.zones} ${best.zones === 1 ? 'zona' : 'zonas'} de manada). ${target?.name} lidera ${pct(best.tableShare)} das manadas desse horário; com o sorteio Alfa, são ${pct(best.alphaChance)} por manada (${oneIn(best.alphaChance)}).`}
             />
             <ResultCard
               label={`Pelo menos 1 ${target?.name} Alfa em ${int(totalGroups)} manadas`}
@@ -683,12 +727,17 @@ function AlphaTab() {
             <ResultCard
               label={`Pelo menos 1 Alfa qualquer em ${int(totalGroups)} manadas`}
               value={pct(anyAlpha)}
-              detail="Vale em qualquer campo de horda: 17 manadas passam de 50%, 25 chegam a 64% e 57 passam de 90%."
+              detail="Vale em qualquer campo de manada: 17 manadas passam de 50%, 25 chegam a 64% e 57 passam de 90%."
             />
             <ResultCard
               label="Nível do Alfa nesse ponto"
               value={`Nv. ${best.alphaLevelMin}–${best.alphaLevelMax}`}
-              detail={`A tabela sorteia Nv. ${best.min}–${best.max}; o Alfa soma +5 a +8 níveis (teto 100).`}
+              detail={`A tabela sorteia Nv. ${best.min}–${best.max}; o Alfa soma +5 a +8 níveis (teto 100). Bando de ${best.herd[0]}–${best.herd[1]}.`}
+            />
+            <ResultCard
+              label="Tempo estimado nesse ponto"
+              value={huntTime(alphaHuntMinutes(best.alphaChance))}
+              detail={`Média numa zona, pela estimativa do ciclo do código (~${int(ALPHA_GROUPS_PER_HOUR)} manadas/hora). Para 90% de chance: ${huntTime(alphaHuntMinutes(best.alphaChance, { target: 0.9 }))}; para 99%: ${huntTime(alphaHuntMinutes(best.alphaChance, { target: 0.99 }))}.`}
             />
           </div>
 
@@ -699,11 +748,20 @@ function AlphaTab() {
 
           <table className="odds-table">
             <caption>Onde caçar {target?.name} Alfa — ranking por manada gerada</caption>
+            <colgroup>
+              <col style={{ width: '30%' }} />
+              <col style={{ width: '13%' }} />
+              <col style={{ width: '10%' }} />
+              <col style={{ width: '15%' }} />
+              <col style={{ width: '17%' }} />
+              <col style={{ width: '15%' }} />
+            </colgroup>
             <thead>
               <tr>
-                <th scope="col">Campo de horda</th>
+                <th scope="col">Campo de manada</th>
                 <th scope="col">Horário</th>
-                <th scope="col">Na tabela</th>
+                <th scope="col">Zonas</th>
+                <th scope="col">Liderança</th>
                 <th scope="col">Alfa por manada</th>
                 <th scope="col">Nível Alfa</th>
               </tr>
@@ -719,6 +777,7 @@ function AlphaTab() {
                     {route.safari ? <small> · sessão do Safári</small> : null}
                   </th>
                   <td>{ALPHA_PERIOD_LABELS[route.huntPeriod]}</td>
+                  <td>{int(route.zones)}</td>
                   <td>{pct(route.tableShare)}</td>
                   <td>
                     {pct(route.alphaChance)} <small>({oneIn(route.alphaChance)})</small>
@@ -733,48 +792,170 @@ function AlphaTab() {
         </>
       ) : (
         <p className="odds-note" role="status">
-          {target?.name ?? 'Essa espécie'} não lidera nenhuma das tabelas de horda conhecidas nesse
-          horário. Troque o horário ou escolha outra espécie.
+          {target?.name ?? 'Essa espécie'} não lidera nenhuma tabela de manada nesse horário. Troque
+          o horário ou escolha outra espécie.
         </p>
       )}
 
       <table className="odds-table">
-        <caption>Campos de horda conhecidos e espécies que podem liderar</caption>
+        <caption>Melhores pontos: liderança total ou quase total da manada</caption>
+        <colgroup>
+          <col style={{ width: '24%' }} />
+          <col style={{ width: '34%' }} />
+          <col style={{ width: '13%' }} />
+          <col style={{ width: '14%' }} />
+          <col style={{ width: '15%' }} />
+        </colgroup>
         <thead>
           <tr>
-            <th scope="col">Campo</th>
-            <th scope="col">De dia</th>
-            <th scope="col">À noite</th>
+            <th scope="col">Espécie</th>
+            <th scope="col">Ponto</th>
+            <th scope="col">Horário</th>
+            <th scope="col">Liderança</th>
+            <th scope="col">Alfa por manada</th>
           </tr>
         </thead>
         <tbody>
-          {ALPHA_HORDE_TABLES.map((table) => {
-            const names = (huntPeriod) =>
-              alphaTableEntries(table, huntPeriod)
-                .map((entry) => pokemonById[entry.pokemonId]?.name ?? `#${entry.pokemonId}`)
-                .join(', ');
-            return (
-              <tr key={table.id}>
-                <th scope="row">
-                  {table.place} <small>· {table.area}</small>
-                </th>
-                <td>{names('dia')}</td>
-                <td>{names('noite')}</td>
-              </tr>
-            );
-          })}
+          {bestSpots.map((spot) => (
+            <tr key={`${spot.tableId}-${spot.pokemonId}-${spot.period}`}>
+              <th scope="row">
+                <PokemonSprite id={spot.pokemonId} alt="" width="28" height="28" />{' '}
+                {pokemonById[spot.pokemonId]?.name ?? `#${spot.pokemonId}`}
+              </th>
+              <td>
+                {spot.route.place} <small>· {spot.route.area}</small>
+              </td>
+              <td>{ALPHA_PERIOD_LABELS[spot.period]}</td>
+              <td>{pct(spot.route.tableShare)}</td>
+              <td>
+                {pct(spot.route.alphaChance)} <small>({oneIn(spot.route.alphaChance)})</small>
+              </td>
+            </tr>
+          ))}
         </tbody>
       </table>
 
+      <p className="odds-explain">
+        <strong>Patrulha e ritmo da caça.</strong> Cada zona mantém uma manada por vez: ela fica
+        20–30 segundos no campo e, abaixo do teto, uma nova nasce após 8–12 segundos — ciclo médio
+        de ~35 segundos, ou ~{int(ALPHA_GROUPS_PER_HOUR)} manadas por hora numa zona. Nesse ritmo,
+        um Alfa qualquer sai em média a cada {huntTime(alphaHuntMinutes())} numa zona boa (90% em{' '}
+        {huntTime(alphaHuntMinutes(ALPHA_CHANCE, { target: 0.9 }))}, 99% em{' '}
+        {huntTime(alphaHuntMinutes(ALPHA_CHANCE, { target: 0.99 }))}). Circular por{' '}
+        <strong>4 zonas próximas</strong> multiplica o ritmo para ~{int(ALPHA_GROUPS_PER_HOUR * 4)}{' '}
+        manadas por hora: média de {huntTime(alphaHuntMinutes(ALPHA_CHANCE, { zones: 4 }))}, 90% em{' '}
+        {huntTime(alphaHuntMinutes(ALPHA_CHANCE, { zones: 4, target: 0.9 }))} e 99% em{' '}
+        {huntTime(alphaHuntMinutes(ALPHA_CHANCE, { zones: 4, target: 0.99 }))}. São estimativas do
+        ciclo do código: deslocamento e batalhas atrasam a caça real — e lutar com manada comum
+        pausa o ciclo, então não lute com quem não é Alfa. O relógio do jogo anda 20×: o dia dos
+        encontros vai das 06:00 às 17:30 e a noite das 17:30 às 06:00 (janela da noite de cerca de
+        37 minutos reais).
+      </p>
+
+      <table className="odds-table">
+        <caption>Patrulhas de 4 zonas próximas (estimativa do ciclo do código)</caption>
+        <colgroup>
+          <col style={{ width: '34%' }} />
+          <col style={{ width: '13%' }} />
+          <col style={{ width: '16%' }} />
+          <col style={{ width: '12%' }} />
+          <col style={{ width: '12%' }} />
+          <col style={{ width: '13%' }} />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Patrulha</th>
+            <th scope="col">Horário</th>
+            <th scope="col">Manadas/hora</th>
+            <th scope="col">Média</th>
+            <th scope="col">90%</th>
+            <th scope="col">99%</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ALPHA_PATROLS.map((patrol) => (
+            <tr key={patrol.id}>
+              <th scope="row">{patrol.label}</th>
+              <td>{ALPHA_PERIOD_LABELS[patrol.period]}</td>
+              <td>~{int(ALPHA_GROUPS_PER_HOUR * patrol.zones)}</td>
+              <td>{huntTime(alphaHuntMinutes(ALPHA_CHANCE, { zones: patrol.zones }))}</td>
+              <td>
+                {huntTime(alphaHuntMinutes(ALPHA_CHANCE, { zones: patrol.zones, target: 0.9 }))}
+              </td>
+              <td>
+                {huntTime(alphaHuntMinutes(ALPHA_CHANCE, { zones: patrol.zones, target: 0.99 }))}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <p className="odds-explain">
+        <strong>Como reconhecer e capturar.</strong> O Alfa selvagem é sempre agressivo: a menos de
+        6 metros ele encara você e grita, a etiqueta ALFA aparece até cerca de 22 metros e ele não
+        foge — procure o corpo maior com aura vermelha antes de entrar na luta. Na captura, a taxa
+        base dele entra <strong>pela metade</strong> (piso 3): use a opção Pokémon Alfa na aba
+        Captura. Exemplos de HP cheio: Wooper Alfa fica em cerca de 26% com Poké Ball, 44% com Ultra
+        Ball e 59% com Net Ball; Tauros Alfa fica em cerca de 12% com Ultra Ball, subindo para cerca
+        de 51% com HP em 10% e sono.
+      </p>
+
+      <details className="odds-details">
+        <summary>Todos os campos de manada e espécies que podem liderar (45 tabelas)</summary>
+        <table className="odds-table">
+          <caption>Campos de manada efetivos do PUE {ALPHA_TABLE_SOURCE.encounterVersion}</caption>
+          <colgroup>
+            <col style={{ width: '34%' }} />
+            <col style={{ width: '10%' }} />
+            <col style={{ width: '28%' }} />
+            <col style={{ width: '28%' }} />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Campo</th>
+              <th scope="col">Zonas</th>
+              <th scope="col">De dia</th>
+              <th scope="col">À noite</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ALPHA_HORDE_TABLES.map((table) => {
+              const names = (huntPeriod) =>
+                alphaTableEntries(table, huntPeriod)
+                  .map((entry) => pokemonById[entry.pokemonId]?.name ?? `#${entry.pokemonId}`)
+                  .join(', ');
+              return (
+                <tr key={table.id}>
+                  <th scope="row">
+                    {table.place} <small>· {table.area}</small>
+                  </th>
+                  <td>{int(table.zones)}</td>
+                  <td>{names('dia') || '—'}</td>
+                  <td>{names('noite') || '—'}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </details>
+
+      <p className="odds-note">
+        <Info size={15} aria-hidden="true" /> Curiosidade rotulada: o Santuário Lunar, dungeon sob o
+        Mt. Moon liberada com a Insígnia da Rocha e os Rockets do Mt. Moon resolvidos, tem um{' '}
+        <strong>Geodude Alfa fixo de nível 28</strong> na última onda do Ninho — é encenação, com a
+        captura desligada lá dentro, e não entra no ranking capturável acima.
+      </p>
+
       <p className="odds-note">
         <Info size={15} aria-hidden="true" /> Como caçar: fique nos campos acima e conte{' '}
-        <strong>manadas</strong>, não Pokémon individuais — só o líder rola o 1/25. Ao ver uma
-        manada, procure o corpo maior com aura vermelha e etiqueta ALFA antes de entrar na luta. O
-        mecanismo e as tabelas de horda foram reverificados ao vivo nos arquivos do PUE{' '}
-        {ALPHA_TABLE_SOURCE.encounterVersion} em 20/12/2026. Abaixo do teto de manadas do campo, uma
-        manada nova nasce após 8 a 12 segundos; como o teto varia por campo, o ranking é{' '}
-        <strong>por manada gerada</strong>, não por minuto. No Safári, a sessão e a captura seguem
-        as regras próprias do Safári.
+        <strong>manadas</strong>, não Pokémon individuais — só o líder rola o 1/25. O mecanismo, as
+        tabelas e as zonas foram reverificados nos arquivos do PUE{' '}
+        {ALPHA_TABLE_SOURCE.encounterVersion} em 20/12/2026: são {ALPHA_TABLE_SOURCE.herdZones}{' '}
+        zonas com teto de manada em {ALPHA_TABLE_SOURCE.herdTables} tabelas, mas só{' '}
+        {ALPHA_TABLE_SOURCE.effectiveTables} tabelas ({ALPHA_TABLE_SOURCE.effectiveZones} zonas) têm
+        espécies de bando — nas demais nenhuma manada nasce. A liderança é o peso da espécie entre
+        as entradas de manada do horário. No Safári, a sessão e a captura seguem as regras próprias
+        do Safári.
       </p>
     </div>
   );

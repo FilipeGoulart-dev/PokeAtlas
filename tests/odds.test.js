@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   BALLS,
+  alphaCatchRate,
   SHINY_BASE,
   attemptsFor,
   ballMultiplier,
@@ -157,6 +158,35 @@ test('bônus de nível baixo, Net/Nest Ball e Master Ball', () => {
     level: 20,
   });
   assert.equal(certain.chance, 1);
+});
+
+test('captura do Alfa entra com a taxa pela metade (piso 3)', () => {
+  assert.equal(alphaCatchRate(255), 127.5);
+  assert.equal(alphaCatchRate(45), 22.5);
+  assert.equal(alphaCatchRate(3), 3);
+  // Wooper Alfa (taxa 255), HP cheio, nível 20+: Poké ~26%, Ultra ~44%,
+  // Net (Água) ~59% — exemplos da varredura do PUE 1.0.11.
+  const wooper = { catchRate: 255, hpPercent: 100, level: 20, types: ['Water'], alpha: true };
+  close(captureChance({ ...wooper, ballId: 'poke_ball' }).chance, 0.2608329034731454);
+  close(captureChance({ ...wooper, ballId: 'ultra_ball' }).chance, 0.4386614554107983);
+  close(captureChance({ ...wooper, ballId: 'net_ball' }).chance, 0.5945675697410968);
+  // Tauros Alfa (taxa 45): HP cheio com Ultra ~12%; HP 10% + sono ~51%.
+  close(
+    captureChance({ catchRate: 45, hpPercent: 100, ballId: 'ultra_ball', level: 35, alpha: true })
+      .chance,
+    0.11943759481833335,
+  );
+  close(
+    captureChance({
+      catchRate: 45,
+      hpPercent: 10,
+      ballId: 'ultra_ball',
+      status: 'sleep',
+      level: 35,
+      alpha: true,
+    }).chance,
+    0.514008715139773,
+  );
 });
 
 test('dados sincronizados sustentam a calculadora', () => {
