@@ -1,7 +1,8 @@
-// Gera src/data/city-inner-maps.json (mapas internos do lote 11:
-// Pallet Town, Viridian City, Pewter City e Cerulean City — um mapa
-// inteiro por área da cidade) a partir dos arquivos do Pokémon
-// Ultimate Evolved 1.0.11, somente leitura.
+// Gera src/data/city-inner-maps.json (mapas internos dos lotes 11 e 12:
+// Pallet Town, Viridian City, Pewter City, Cerulean City, Lavender Town,
+// Celadon City, Saffron City — incl. Silph Co. — e Vermilion City —
+// incl. S.S. Anne — um mapa inteiro por área da cidade) a partir dos
+// arquivos do Pokémon Ultimate Evolved 1.0.11, somente leitura.
 //
 // Uso: PUE_DATA_DIR=/caminho/para/JogoExtraido/data node scripts/build-city-inner-maps.mjs
 //
@@ -14,6 +15,17 @@
 //   cercas, pontes, árvores, props marcantes e spawn zones de cada
 //   tabela. Pallet Woods fica fora, por decisão do Filipe: a cidade de
 //   Pallet entra, o bosque não.
+// - data/maps/lavender_town.json (128×40), celadon_city.json (120×160),
+//   saffron_city.json (136×110) e vermilion_city.json (96×80), idem;
+// - data/interiors/silph_co.json e ss_anne.json: só retângulos de sala,
+//   spawns nomeados e ligações entre salas — sem grade de tiles e sem
+//   posição de NPC/item/treinador dentro da sala. Silph Co. e S.S. Anne
+//   entram como esquema de andares/decks: tamanhos de sala e ligações
+//   dos dados, disposição do desenho esquemática e rotulada assim, pino
+//   no centro da sala do esquema. Os treinadores da Silph têm o andar
+//   no id (silph_3f_e1 etc.), então cada andar lista os dele, sem
+//   posição dentro do andar; os do S.S. Anne não têm cabine nos dados,
+//   então ficam só na nota, sem pino inventado;
 // - data/encounters/<tabela>.json por área/horário (gramados, bosques
 //   urbanos, lagoas, lago, canal, juncos, jardim das marés e pedreira);
 // - data/trainers.json: equipes dos treinadores de cada cidade.
@@ -125,7 +137,9 @@ function artOf(map, origin, width, height) {
     ),
     sand: [],
     buildings: map.buildings
-      .map((b) => clip(b.footprint ?? [b.pos[0] - 3, b.pos[1] - 2.25, 6, 4.5], origin, width, height))
+      .map((b) =>
+        clip(b.footprint ?? [b.pos[0] - 3, b.pos[1] - 2.25, 6, 4.5], origin, width, height),
+      )
       .filter(Boolean),
     walls: clipAll(
       (map.walls ?? []).map((rect) => rect.slice(0, 4)),
@@ -189,6 +203,9 @@ const ITEM_NAMES = {
   pearl: 'Pearl',
   net_ball: 'Net Ball',
   fresh_water: 'Fresh Water',
+  antidote: 'Antidote',
+  tiny_mushroom: 'Tiny Mushroom',
+  max_ether: 'Max Ether',
 };
 const itemPins = (map, origin) =>
   map.items.map((item) => ({
@@ -258,9 +275,10 @@ const trainerPins = (map, origin, labels) =>
 const buildingPins = (map, origin, labels) =>
   map.buildings.map((building) => {
     const label = labels[building.id] ?? {};
-    const locked = building.door?.locked_lines?.length
-      ? ` Porta trancada em parte da história: “${building.door.locked_lines[0]}”`
-      : '';
+    const locked =
+      building.door?.locked_lines?.length && label.locked !== false
+        ? ` Porta trancada em parte da história: “${building.door.locked_lines[0]}”`
+        : '';
     return {
       id: building.id,
       category: 'building',
@@ -365,6 +383,7 @@ function zone(mapFile, config) {
         .map((pin) => ({ ...pin, pos: rel(pin.world, floorOrigin) })),
     };
   });
+  floors.push(...(config.extraFloors ?? []));
   const assigned = floors.flatMap((floor) => floor.pins.map((pin) => pin.id));
   const missing = allPins.filter((pin) => !assigned.includes(pin.id));
   if (missing.length) {
@@ -1224,15 +1243,1023 @@ const cerulean = zone('cerulean_city', {
   },
 });
 
+// ---------- Esquema de interior (Silph Co. e S.S. Anne) ----------
+// data/interiors/silph_co.json e ss_anne.json só trazem retângulos de
+// sala, spawns nomeados e ligações (next) — sem grade de tiles e sem
+// posição de NPC/item dentro da sala. O esquema usa os tamanhos reais
+// das salas e as ligações dos dados, com disposição esquemática
+// rotulada: o pino fica no centro da sala do esquema, nunca como se
+// fosse coordenada de mundo.
+function interiorFloor({ id, label, pt, rows }) {
+  const gap = 3;
+  const pad = 2;
+  const rowWidths = rows.map(
+    (row) => row.reduce((sum, room) => sum + room.rect[2], 0) + gap * (row.length - 1),
+  );
+  const width = Math.max(...rowWidths) + pad * 2;
+  const height =
+    rows.reduce((sum, row) => sum + Math.max(...row.map((room) => room.rect[3])), 0) +
+    gap * (rows.length - 1) +
+    pad * 2;
+  const buildings = [];
+  const pins = [];
+  let y = pad;
+  rows.forEach((row, rowIndex) => {
+    const rowHeight = Math.max(...row.map((room) => room.rect[3]));
+    let x = pad + (width - pad * 2 - rowWidths[rowIndex]) / 2;
+    for (const room of row) {
+      const [, , w, h] = room.rect;
+      const top = y + (rowHeight - h) / 2;
+      buildings.push([r1(x), r1(top), w, h]);
+      pins.push({
+        id: room.id,
+        category: room.category ?? 'building',
+        name: room.name,
+        pt: room.pt,
+        ...(room.label ? { label: true } : {}),
+        pos: [r1(x + w / 2), r1(top + h / 2)],
+        coordLabel: `esquema do interior · sala de ${w}×${h} nos dados`,
+        detail: room.detail,
+      });
+      x += w + gap;
+    }
+    y += rowHeight + gap;
+  });
+  return {
+    id,
+    label,
+    pt,
+    origin: [0, 0],
+    width: r1(width),
+    height: r1(height),
+    interior: true,
+    art: {
+      paths: [],
+      water: [],
+      grass: [],
+      rock: [],
+      raised: [],
+      bridges: [],
+      sand: [],
+      buildings,
+      walls: [],
+      trees: [],
+      flowers: [],
+      fences: [],
+      props: [],
+    },
+    habitat: [],
+    pins,
+  };
+}
+
+const partyOf = (trainer) =>
+  trainer.party.map(([species, level]) => `${species} nv. ${level}`).join(', ');
+
+// Treinadores da Silph por andar: o id codifica o andar
+// (silph_3f_r1, silph_3f_e1) — lista honesta, sem posição no andar.
+function silphTrainerText(floorNumber) {
+  const ids = Object.keys(trainers).filter((id) => id.startsWith(`silph_${floorNumber}f_`));
+  if (!ids.length) return 'Sem treinadores registrados para este andar nos dados.';
+  const executives = ids.filter((id) => trainers[id].class === 'rocket_executive');
+  const grunts = ids.filter((id) => trainers[id].class !== 'rocket_executive');
+  const parts = [];
+  if (grunts.length) {
+    const teams = [...new Set(grunts.map((id) => partyOf(trainers[id])))];
+    parts.push(
+      `${grunts.length} recruta${grunts.length > 1 ? 's' : ''} Rocket (${teams.join('; ')})`,
+    );
+  }
+  for (const id of executives) {
+    parts.push(`executivo ${trainers[id].name} (${partyOf(trainers[id])})`);
+  }
+  return `Treinadores registrados para este andar, sem posição dentro dele: ${parts.join('; ')}.`;
+}
+
+function silphFloors() {
+  const data = read('interiors/silph_co.json');
+  const roomOf = (node) => {
+    const room = data.rooms.find((entry) => entry.node === node);
+    const number = node.match(/Silph(\d+)F/)?.[1];
+    const isTerrace = node === 'SilphTerraco';
+    const name = isTerrace ? 'Silph Co. rooftop' : `Silph Co. ${number}F`;
+    const pt = isTerrace ? 'Terraço da Silph Co.' : `Silph Co. · ${number}F`;
+    const links = room.next
+      .map((next) => (next === 'SilphTerraco' ? 'terraço' : `${next.replace('Silph', '')}`))
+      .join(' e ');
+    const spawns = room.spawns
+      .map((spawn) =>
+        spawn.includes('lift')
+          ? 'elevador'
+          : spawn.includes('stairs')
+            ? 'escadas'
+            : spawn.includes('exec')
+              ? 'sala do executivo'
+              : spawn.includes('norte')
+                ? 'saída norte'
+                : spawn.includes('sul')
+                  ? 'entrada sul'
+                  : 'entrada do andar',
+      )
+      .join(', ');
+    return {
+      id: `silph-${node.toLowerCase()}`,
+      name,
+      pt,
+      label: true,
+      rect: room.rect,
+      detail:
+        `${pt} no esquema do interior: sala de ${room.rect[2]}×${room.rect[3]} nos dados, ` +
+        `com ${spawns} nos spawns registrados${links ? ` e ligação com ${links}` : ''}. ` +
+        (isTerrace
+          ? 'Sem treinadores registrados para o terraço nos dados. '
+          : `${silphTrainerText(number)} `) +
+        'O arquivo do interior não traz grade nem posição de NPC/item dentro do andar — o pino marca a sala no esquema, não um ponto do mundo.',
+    };
+  };
+  // Grade 2×2: no celular, 4 salas em fila viram uma faixa baixa demais
+  // e o selo da área cobre o desenho.
+  const group = (id, label, pt, nodes) =>
+    interiorFloor({
+      id,
+      label,
+      pt,
+      rows: [nodes.slice(0, 2).map(roomOf), nodes.slice(2).map(roomOf)],
+    });
+  return [
+    group('silph-1f-4f', 'Silph 1F–4F', 'Silph Co. · andares 1F a 4F (esquema)', [
+      'Silph1F',
+      'Silph2F',
+      'Silph3F',
+      'Silph4F',
+    ]),
+    group('silph-5f-8f', 'Silph 5F–8F', 'Silph Co. · andares 5F a 8F (esquema)', [
+      'Silph5F',
+      'Silph6F',
+      'Silph7F',
+      'Silph8F',
+    ]),
+    group('silph-9f-terraco', 'Silph 9F–terraço', 'Silph Co. · 9F ao terraço (esquema)', [
+      'Silph9F',
+      'Silph10F',
+      'Silph11F',
+      'SilphTerraco',
+    ]),
+  ];
+}
+
+function ssAnneFloors() {
+  const data = read('interiors/ss_anne.json');
+  const labels = {
+    SSAnne1F: ['S.S. Anne 1F', 'Convés do 1F'],
+    SSAnne2F: ['S.S. Anne 2F', 'Convés do 2F'],
+    SSAnne3F: ['S.S. Anne 3F deck', 'Convés do 3F'],
+    SSAnneB1F: ['S.S. Anne B1F', 'Corredor do B1F'],
+    SSAnneKitchen: ['S.S. Anne kitchen', 'Cozinha do S.S. Anne'],
+    SSAnneCaptain: ["Captain's cabin", 'Cabine do capitão'],
+    SSAnneCargoHold: ['Cargo hold', 'Porão de carga'],
+  };
+  const roomOf = (node) => {
+    const room = data.rooms.find((entry) => entry.node === node);
+    const cabin = node.match(/SSAnne(1F|2F|B1F)Cabin(\d)/);
+    const [name, pt] = cabin
+      ? [`S.S. Anne ${cabin[1]} cabin ${cabin[2]}`, `Cabine ${cabin[2]} do ${cabin[1]}`]
+      : labels[node];
+    const links = room.next
+      .map((next) => {
+        const nextCabin = next.match(/SSAnne(1F|2F|B1F)Cabin(\d)/);
+        return nextCabin
+          ? `cabine ${nextCabin[2]} do ${nextCabin[1]}`
+          : (labels[next]?.[1] ?? next);
+      })
+      .join(', ');
+    return {
+      id: `ss-anne-${node.toLowerCase()}`,
+      name,
+      pt,
+      label: !cabin,
+      rect: room.rect,
+      detail:
+        `${pt} no esquema do navio: sala de ${room.rect[2]}×${room.rect[3]} nos dados, ` +
+        `ligada a ${links}. ` +
+        'O arquivo do interior não traz grade nem posição de NPC/item dentro da sala — o pino marca a sala no esquema, não um ponto do mundo.',
+    };
+  };
+  return [
+    interiorFloor({
+      id: 'ss-anne-1f',
+      label: 'S.S. Anne 1F',
+      pt: 'S.S. Anne · 1F e cabines (esquema)',
+      rows: [
+        [roomOf('SSAnne1F'), roomOf('SSAnneKitchen')],
+        [1, 2, 3, 4].map((n) => roomOf(`SSAnne1FCabin${n}`)),
+        [5, 6, 7].map((n) => roomOf(`SSAnne1FCabin${n}`)),
+      ],
+    }),
+    interiorFloor({
+      id: 'ss-anne-2f',
+      label: 'S.S. Anne 2F',
+      pt: 'S.S. Anne · 2F, cabines e capitão (esquema)',
+      rows: [
+        [roomOf('SSAnne2F')],
+        [roomOf('SSAnne3F'), roomOf('SSAnneCaptain'), roomOf('SSAnne2FCabin1')],
+        [2, 3, 4, 5].map((n) => roomOf(`SSAnne2FCabin${n}`)),
+        [roomOf('SSAnne2FCabin6')],
+      ],
+    }),
+    interiorFloor({
+      id: 'ss-anne-b1f',
+      label: 'S.S. Anne B1F',
+      pt: 'S.S. Anne · B1F e porão (esquema)',
+      rows: [
+        [roomOf('SSAnneB1F'), roomOf('SSAnneCargoHold')],
+        [1, 2, 3, 4].map((n) => roomOf(`SSAnneB1FCabin${n}`)),
+        [roomOf('SSAnneB1FCabin5')],
+      ],
+    }),
+  ];
+}
+
+// ---------- Lavender Town ----------
+const lavender = zone('lavender_town', {
+  id: 'lavender',
+  name: 'Lavender Town',
+  pt: 'Lavender Town',
+  defaultPin: 'poke_tower',
+  floors: [
+    { id: 'vila', label: 'Vila', pt: 'Vila de Lavender Town', rect: [712, -286, 60, 40] },
+    {
+      id: 'leste-e-morro',
+      label: 'Leste e morro',
+      pt: 'Leste e Morro de Lavender',
+      rect: [772, -286, 68, 40],
+    },
+  ],
+  intro:
+    'Lavender Town inteira, desenhada da geometria do jogo: a vila com a Torre Pokémon, o Centro Pokémon, a Casa dos Voluntários, o Poké Mart e o jardim memorial; a leste, cruzando o rio, a Oficina dos Sinos, a vila leste com o abrigo de voluntários e o Morro de Lavender. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Os interiores (torre, centro, loja e casas) não têm coordenada neste mapa: os pinos marcam as construções e as portas delas nas posições reais. O mapa interno da Torre Pokémon fica no destino dela.',
+  pins: (map, origin) => [
+    sublocalPin(
+      origin,
+      'lavender-grove',
+      'Lavender old grove',
+      'Bosque velho de Lavender',
+      [717.4, -281],
+      'Bosque velho e campo de lavanda nas bordas da vila (centro de uma das zonas de spawn): de dia Pidgey e Caterpie; à noite Zubat.',
+      'lavender_grove',
+    ),
+    sublocalPin(
+      origin,
+      'lavender-memorial-garden',
+      'Memorial garden',
+      'Jardim memorial',
+      [749, -268],
+      'Jardim memorial e pátio da torre, a leste da vila (centro das zonas de spawn): de dia Pidgey e Spearow; à noite Cubone, Zubat e Misdreavus.',
+      'lavender_tower_yard',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'lv_east_bridge',
+      'East bridge',
+      'Ponte leste',
+      'Ponte sobre o rio, ligando a vila à vila leste e ao Morro de Lavender.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'lv_morro',
+      'Lavender Hill',
+      'Morro de Lavender',
+      'Chegada nomeada do morro, no platô gramado a leste: olhando para oeste, a torre, os telhados velhos e a ponte, segundo a placa.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'lv_north',
+      'Route 10',
+      'Rota 10',
+      'Saída norte da cidade para a Rota 10 e o Túnel de Pedra, segundo a placa do cruzamento.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'lv_west',
+      'Route 8',
+      'Rota 8',
+      'Saída oeste da cidade para a Rota 8, rumo a Saffron City e ao caminho subterrâneo para Celadon, segundo a placa do cruzamento.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'lv_south',
+      'Route 12',
+      'Rota 12',
+      'Saída sul da cidade para a Rota 12, segundo a placa do cruzamento.',
+    ),
+    ...buildingPins(map, origin, {
+      pokecenter: {
+        name: 'Pokémon Center',
+        pt: 'Centro Pokémon',
+        label: true,
+        detail:
+          'Centro Pokémon a noroeste da vila. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      poke_tower: {
+        name: 'Pokémon Tower',
+        pt: 'Torre Pokémon',
+        label: true,
+        detail:
+          'Torre Pokémon, o cemitério da cidade: “acalme os espíritos dos Pokémon”, diz a placa. Interior próprio no jogo, com mapa interno no destino da torre — aqui o pino marca a construção e a porta dela.',
+      },
+      volunteer_house: {
+        name: 'Lavender Volunteer Pokémon House',
+        pt: 'Casa dos Voluntários',
+        label: true,
+        detail:
+          'Casa dos Voluntários de Lavender, ao sul da torre. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      pokemart: {
+        name: 'Poké Mart',
+        pt: 'Poké Mart',
+        label: true,
+        detail:
+          'Poké Mart ao sul da vila — a placa anuncia o novo Silph Scope da Silph Co. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      house1: { name: 'House', pt: 'Casa a sudoeste' },
+      house2: { name: 'House', pt: 'Casa ao sul' },
+      lv_oficina: {
+        name: 'Bell Workshop',
+        pt: 'Oficina dos Sinos',
+        label: true,
+        detail:
+          'Oficina dos Sinos da vila leste: sinos afinados, sinos rachados consertados e coleiras costuradas, segundo a placa. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      lv_casa_lima: {
+        name: 'Lima family house',
+        pt: 'Casa da família Lima',
+        detail:
+          'Casa da família Lima, na vila leste: “limpe os pés. O gato vai julgar você”, diz a placa. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      lv_cen_1: { name: 'East village house', pt: 'Casa 1 da vila leste' },
+      lv_cen_2: { name: 'East village house', pt: 'Casa 2 da vila leste' },
+      lv_cen_3: { name: 'East village house', pt: 'Casa 3 da vila leste' },
+      lv_cen_4: { name: 'East village house', pt: 'Casa 4 da vila leste' },
+      lv_cen_5: { name: 'East village house', pt: 'Casa 5 da vila leste' },
+    }),
+    ...npcPins(map, origin, {
+      Medium:
+        'Médium na frente da torre: ninguém sobe além do quinto andar da Torre Pokémon; só um Silph Scope mostra o invisível, e dizem que a Equipe Rocket tem um em Celadon City.',
+      'Little Girl': 'Menina na vila: pergunta se você acredita em fantasmas.',
+      Worker: 'Trabalhador a oeste: a cidade é conhecida como o cemitério dos Pokémon.',
+      Camper:
+        'Acampante na saída oeste: os portões de Saffron estão fechados — para Celadon City, pegue o caminho subterrâneo da Rota 8, que sai na Rota 7.',
+      'Caretaker Helena': 'Cuidadora Helena, junto à Casa dos Voluntários.',
+      'Volunteer Teresa': 'Voluntária Teresa, junto ao abrigo da vila leste.',
+      'Postman Davi': 'Carteiro Davi, na ponte leste.',
+      'Grandpa Ciro': 'Vovô Ciro, na vila leste.',
+    }),
+    ...signPins(map, origin),
+    ...itemPins(map, origin),
+  ],
+  tables: {
+    lavender_grove: table('lavender_grove', 'Lavender Town (bosque e campo)', 'vila'),
+    lavender_tower_yard: table('lavender_tower_yard', 'Pátio da Torre Pokémon', 'vila'),
+  },
+});
+
+// ---------- Celadon City ----------
+const celadonShopLabels = {
+  shop_1_toys: ['Toy shop', 'Loja de brinquedos'],
+  shop_2_café: ['Café', 'Café'],
+  shop_3_flowers: ['Flower shop', 'Floricultura'],
+  shop_4_boutique: ['Boutique', 'Boutique'],
+  shop_5_coffee: ['Coffee shop', 'Cafeteria'],
+  shop_6_games: ['Game shop', 'Loja de jogos'],
+  shop_7_bakery: ['Bakery', 'Padaria'],
+  shop_8_books: ['Bookshop', 'Livraria'],
+  shop_9_sports: ['Sports shop', 'Loja de esportes'],
+  shop_10_teas: ['Tea shop', 'Casa de chás'],
+  shop_11_photo: ['Photo shop', 'Loja de fotografia'],
+  shop_12_music: ['Music shop', 'Loja de música'],
+  shop_13_sweets: ['Sweet shop', 'Doceria'],
+  shop_14_gifts: ['Gift shop', 'Loja de presentes'],
+  shop_15_candy: ['Candy shop', 'Loja de doces'],
+  shop_16_crafts: ['Craft shop', 'Loja de artesanato'],
+  shop_17_pizza: ['Pizzeria', 'Pizzaria'],
+  shop_18_linen: ['Linen shop', 'Loja de enxoval'],
+};
+const celadon = zone('celadon_city', {
+  id: 'celadon',
+  name: 'Celadon City',
+  pt: 'Celadon City',
+  defaultFloor: 'centro-oeste-norte',
+  defaultPin: 'dept_store',
+  floors: [
+    { id: 'norte', label: 'Norte', pt: 'Bairro norte de Celadon City', rect: [264, -338, 120, 46] },
+    {
+      id: 'centro-oeste-norte',
+      label: 'Centro oeste norte',
+      pt: 'Centro oeste norte de Celadon City',
+      rect: [264, -292, 64, 23.5],
+    },
+    {
+      id: 'centro-leste-norte',
+      label: 'Centro leste norte',
+      pt: 'Centro leste norte de Celadon City',
+      rect: [328, -292, 56, 23.5],
+    },
+    {
+      id: 'centro-oeste-sul',
+      label: 'Centro oeste sul',
+      pt: 'Centro oeste sul e jardim de Celadon City',
+      rect: [264, -268.5, 64, 30.5],
+    },
+    {
+      id: 'centro-leste-sul',
+      label: 'Centro leste sul',
+      pt: 'Centro leste sul de Celadon City',
+      rect: [328, -268.5, 56, 30.5],
+    },
+    {
+      id: 'sul',
+      label: 'Sul',
+      pt: 'Parque sul, lago novo e estufas de Celadon City',
+      rect: [264, -238, 120, 60],
+    },
+  ],
+  intro:
+    'Celadon City inteira, desenhada da geometria do jogo: o bairro norte com mercado e casas; o centro com a Loja de Departamentos, a Mansão Celadon, o Centro Pokémon, as lojas da avenida, o ginásio da Erika no jardim, o Game Corner Rocket, a troca de prêmios e o hotel; e ao sul o parque, o lago novo, o anfiteatro e as estufas do ginásio. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Os interiores (loja de departamentos, mansão, ginásio, Game Corner e lojas) não têm coordenada neste mapa: os pinos marcam as construções e as portas delas nas posições reais. A casa ao sul do Game Corner e o prédio Rocket a leste ficam trancados em parte da história, segundo os dados.',
+  pins: (map, origin) => [
+    sublocalPin(
+      origin,
+      'celadon-garden',
+      "Erika's Garden",
+      'Jardim da Erika',
+      [293, -250.5],
+      'Jardim do ginásio, a oeste do centro (centro de uma das zonas de spawn): de dia Oddish, Bellsprout, Exeggcute, Budew e Flabébé; à noite Paras e Gloom — e um Ditto raro a qualquer hora.',
+      'celadon_garden',
+    ),
+    sublocalPin(
+      origin,
+      'celadon-city-lawns',
+      'Celadon City lawns',
+      'Gramados de Celadon City',
+      [333, -273.6],
+      'Gramados do parque e das avenidas do centro (centro de uma das zonas de spawn): de dia Pidgey, Rattata, Meowth e Skitty; à noite Grimer, Purrloin e, bem raro, Muk.',
+      'celadon_city',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'cc_norte',
+      'North side',
+      'Bairro norte',
+      'Chegada nomeada do bairro norte: mercado, quintais e casas, pela passagem coberta — cuidado com os carrinhos de entrega, segundo a placa.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'cc_garden',
+      'Garden gate',
+      'Portão do jardim',
+      'Chegada nomeada do portão do jardim: a oeste o ginásio da Erika, a leste o Game Corner e o hotel, segundo a placa.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'cc_east_park',
+      'East park',
+      'Parque do leste',
+      'Chegada nomeada do parque do leste, com gramados e a fonte.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'cc_park',
+      'South park',
+      'Parque sul do centro',
+      'Chegada nomeada do parque ao sul do centro, com gramados largos.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'cc_parque_sul',
+      'South park and new pond',
+      'Parque sul e lago novo',
+      'Chegada nomeada do parque sul: o lago novo pede para não alimentar os Magikarp — “eles têm opiniões”, diz a placa.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'cc_estufa_door',
+      'Greenhouses',
+      'Estufas do ginásio',
+      'Chegada nomeada das estufas: mudas para o jardim da Erika e para a floricultura da avenida, segundo a placa.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'cc_west',
+      'Route 16',
+      'Rota 16',
+      'Saída oeste da cidade para a Rota 16, rumo a Fuchsia City, segundo a placa.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'cc_east',
+      'Route 7',
+      'Rota 7',
+      'Saída leste da cidade para a Rota 7, rumo a Saffron City, segundo a placa.',
+    ),
+    ...buildingPins(map, origin, {
+      dept_store: {
+        name: 'Celadon Department Store',
+        pt: 'Loja de Departamentos de Celadon',
+        label: true,
+        detail:
+          'Loja de Departamentos de Celadon, com cinco andares de lojas — uma compradora na frente diz que sempre se perde no quarto. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      mansion: {
+        name: 'Celadon Mansion',
+        pt: 'Mansão Celadon',
+        label: true,
+        detail:
+          'Mansão Celadon, no centro da avenida. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      pokecenter: {
+        name: 'Pokémon Center',
+        pt: 'Centro Pokémon',
+        label: true,
+        detail:
+          'Centro Pokémon a leste da avenida. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      game_corner: {
+        name: 'Rocket Game Corner',
+        pt: 'Game Corner Rocket',
+        label: true,
+        detail:
+          'Game Corner Rocket: “o parque de diversões dos adultos”, diz a placa. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      prize_room: {
+        name: 'Prize Exchange',
+        pt: 'Troca de prêmios',
+        label: true,
+        detail:
+          'Troca de prêmios do Game Corner: moedas viram prêmios, segundo a placa. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      restaurant: {
+        name: 'Restaurant',
+        pt: 'Restaurante',
+        detail:
+          'Restaurante ao sul do centro. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      house: {
+        name: 'House (Rocket boss)',
+        pt: 'Casa do chefe Rocket',
+        detail:
+          'Casa ao sul do Game Corner, guardada por recrutas Rocket na porta. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      hotel: {
+        name: 'Celadon Hotel',
+        pt: 'Hotel de Celadon',
+        label: true,
+        detail:
+          'Hotel de Celadon, cheio de treinadores na cidade para o ginásio, segundo um turista. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      gym: {
+        name: 'Celadon Gym',
+        pt: 'Ginásio de Celadon',
+        label: true,
+        detail:
+          'Ginásio de Celadon, da líder Erika, a princesa que ama a natureza, no meio do jardim. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      trainers_club: {
+        name: "Trainers' Club",
+        pt: 'Clube de Treinadores',
+        label: true,
+        detail:
+          'Clube de Treinadores, na avenida do centro. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      rocket_block: {
+        name: 'Rocket block',
+        pt: 'Prédio Rocket',
+        label: true,
+        detail:
+          'Prédio a leste, guardado por dois recrutas Rocket na porta. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      cc_res_1: { name: 'North side house', pt: 'Casa 1 do bairro norte' },
+      cc_res_2: { name: 'North side house', pt: 'Casa 2 do bairro norte' },
+      ...Object.fromEntries(
+        Object.entries(celadonShopLabels).map(([id, [name, pt]]) => [
+          id,
+          {
+            name,
+            pt,
+            detail:
+              'Loja da avenida de Celadon nesta posição, com interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+          },
+        ]),
+      ),
+    }),
+    ...trainerPins(map, origin, {
+      rb_guard_m: {
+        name: 'Team Rocket Grunt',
+        pt: 'Recruta da Equipe Rocket',
+        where: 'Recruta Rocket guardando a porta do prédio a leste, em dupla com a parceira.',
+      },
+      rb_guard_f: {
+        name: 'Team Rocket Grunt',
+        pt: 'Recruta da Equipe Rocket',
+        where: 'Recruta Rocket guardando a porta do prédio a leste, em dupla com o parceiro.',
+      },
+    }),
+    ...npcPins(map, origin, {
+      'Old Man@316,-276':
+        'Velho a oeste do parque: tutor de Soft-Boiled nos dados — ele se oferece para ensinar o golpe.',
+      'Bookseller Sônia': 'Livreiro Sônia, na frente da livraria da avenida.',
+      'Florist Clara': 'Florista Clara, na frente da floricultura da avenida.',
+      'Photographer Nico': 'Fotógrafo Nico, na frente da loja de fotografia.',
+      'Pizza maker Beto': 'Pizzaiolo Beto, na frente da pizzaria.',
+      'Market porter Juca': 'Carregador Juca, no mercado do bairro norte.',
+      'Musician Lu': 'Musicista Lu, junto ao anfiteatro do parque sul.',
+    }),
+    ...signPins(map, origin),
+    ...itemPins(map, origin),
+  ],
+  tables: {
+    celadon_city: table('celadon_city', 'Celadon City (gramados e parques)', 'centro-leste-norte'),
+    celadon_garden: table('celadon_garden', 'Jardim da Erika', 'centro-oeste-sul'),
+    celadon_pond: table('celadon_pond', 'Lagoas de Celadon (nadando)', 'sul'),
+  },
+});
+
+// ---------- Saffron City (incl. Silph Co.) ----------
+const saffronShopDetail =
+  'Prédio comercial de Saffron nesta posição, com interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela. Em parte da história as portas ficam acorrentadas, com um recruta Rocket de guarda, segundo os dados.';
+const saffron = zone('saffron_city', {
+  id: 'saffron',
+  name: 'Saffron City',
+  pt: 'Saffron City',
+  defaultFloor: 'sudoeste',
+  defaultPin: 'silph_co',
+  floors: [
+    {
+      id: 'noroeste',
+      label: 'Noroeste',
+      pt: 'Noroeste de Saffron City',
+      rect: [432, -306, 68, 55],
+    },
+    {
+      id: 'nordeste',
+      label: 'Nordeste',
+      pt: 'Nordeste de Saffron City',
+      rect: [500, -306, 68, 55],
+    },
+    {
+      id: 'sudoeste',
+      label: 'Sudoeste',
+      pt: 'Sudoeste e Silph Co. de Saffron City',
+      rect: [432, -251, 68, 55],
+    },
+    { id: 'sudeste', label: 'Sudeste', pt: 'Sudeste de Saffron City', rect: [500, -251, 68, 55] },
+  ],
+  extraFloors: silphFloors(),
+  intro:
+    'Saffron City inteira, desenhada da geometria do jogo: ao norte a casa da Copycat, o Dojo de Luta e o ginásio da Sabrina; no centro a Silph Co., a praça e as bancas; as lojas e prédios comerciais das avenidas; e os quatro portões para as Rotas 5, 6, 7 e 8. As abas Silph mostram o esquema dos andares 1F ao terraço. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn da tabela da cidade.',
+  note: 'Os interiores das lojas e prédios não têm coordenada neste mapa: os pinos marcam as construções e as portas delas nas posições reais. A Silph Co. entra como esquema de andares (tamanhos de sala e ligações de data/interiors/silph_co.json, disposição esquemática): o arquivo não traz grade nem posição de NPC/item dentro dos andares, então cada andar lista os treinadores registrados para ele, sem pino dentro do andar. As portas da Silph ficam seladas por uma trava psíquica em parte da história, segundo os dados.',
+  pins: (map, origin) => [
+    sublocalPin(
+      origin,
+      'saffron-lawns',
+      'Saffron City lawns',
+      'Gramados de Saffron City',
+      [498, -256],
+      'Gramados das avenidas e da praça (centro de uma das zonas de spawn): de dia Pidgey, Rattata, Meowth e Mr. Mime; à noite Drowzee, Abra, Kadabra e Hypno.',
+      'saffron_city',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'sf_plaza',
+      'Saffron plaza',
+      'Praça de Saffron',
+      'Chegada nomeada da praça em frente à Silph Co., com as bancas de berries e ingredientes.',
+      'sublocal',
+    ),
+    ...buildingPins(map, origin, {
+      copycat_house: {
+        name: 'Copycat house',
+        pt: 'Casa da Copycat',
+        label: true,
+        detail:
+          'Casa da Copycat, a noroeste da cidade. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      fighting_dojo: {
+        name: 'Fighting Dojo',
+        pt: 'Dojo de Luta',
+        label: true,
+        detail:
+          'Dojo de Luta, ao lado do ginásio. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      saffron_gym: {
+        name: 'Saffron Gym',
+        pt: 'Ginásio de Saffron',
+        label: true,
+        detail:
+          'Ginásio de Saffron, da líder Sabrina, a mestra dos Pokémon Psíquicos, segundo a placa. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      house: { name: 'House', pt: 'Casa ao norte do centro' },
+      pokemart: {
+        name: 'Poké Mart',
+        pt: 'Poké Mart',
+        label: true,
+        detail:
+          'Poké Mart a leste do centro. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      fan_club: {
+        name: 'Pokémon Trainer Fan Club',
+        pt: 'Fã-clube de Treinadores',
+        label: true,
+        detail:
+          'Fã-clube de Treinadores Pokémon — muitos treinadores rabiscaram o nome na placa. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      silph_co: {
+        name: 'Silph Co.',
+        pt: 'Silph Co.',
+        label: true,
+        locked: false,
+        detail:
+          'Prédio de escritórios da Silph Co., no centro da cidade. O esquema dos andares 1F ao terraço está nas abas Silph deste mapa; aqui o pino marca a construção e a porta dela na posição real. Em parte da história as portas ficam seladas por uma trava psíquica ligada ao ginásio, segundo os dados.',
+      },
+      pokecenter: {
+        name: 'Pokémon Center',
+        pt: 'Centro Pokémon',
+        label: true,
+        detail:
+          'Centro Pokémon ao sul da cidade. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      mr_psychic_house: {
+        name: "Mr. Psychic's house",
+        pt: 'Casa do Sr. Psíquico',
+        label: true,
+        detail:
+          'Casa do Sr. Psíquico, a sudeste da cidade, segundo a placa. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      sf_north_gate: {
+        name: 'North gate',
+        pt: 'Portão norte · Rota 5',
+        detail:
+          'Portão norte da cidade, para a Rota 5 e Cerulean City, segundo a placa. O pino marca a construção do portão nesta posição.',
+      },
+      sf_south_gate: {
+        name: 'South gate',
+        pt: 'Portão sul · Rota 6',
+        detail:
+          'Portão sul da cidade, para a Rota 6 e Vermilion City, segundo a placa. O pino marca a construção do portão nesta posição.',
+      },
+      sf_west_gate: {
+        name: 'West gate',
+        pt: 'Portão oeste · Rota 7',
+        detail:
+          'Portão oeste da cidade, para a Rota 7 e Celadon City, segundo a placa. O pino marca a construção do portão nesta posição.',
+      },
+      sf_east_gate: {
+        name: 'East gate',
+        pt: 'Portão leste · Rota 8',
+        detail:
+          'Portão leste da cidade, para a Rota 8 e Lavender Town, segundo a placa. O pino marca a construção do portão nesta posição.',
+      },
+      ...Object.fromEntries(
+        map.buildings
+          .filter((building) => building.id.startsWith('shop_'))
+          .map((building) => {
+            const rawName = building.door?.locked_lines?.[0] ?? building.id;
+            const name = rawName
+              .toLowerCase()
+              .replace(/\b\w/g, (letter) => letter.toUpperCase())
+              .replace('Apts', 'Apartments');
+            return [building.id, { name, pt: name, locked: false, detail: saffronShopDetail }];
+          }),
+      ),
+    }),
+    ...npcPins(map, origin, {
+      'Rocket Guard': 'Guarda Rocket na frente da Silph Co.: diz que é só um guarda de segurança.',
+      'Scientist@468,-241.5':
+        'Cientista da Silph a oeste do prédio: o crachá dele não funciona mais e a trava estaria ligada à líder do ginásio.',
+      'Woman@530,-279':
+        'Mulher a leste do centro: o marido está preso no prédio da Silph e ela não tem notícias dele.',
+    }),
+    ...signPins(map, origin),
+    ...itemPins(map, origin),
+  ],
+  tables: {
+    saffron_city: table('saffron_city', 'Saffron City (gramados das avenidas)', 'sudoeste'),
+  },
+});
+
+// ---------- Vermilion City (incl. S.S. Anne) ----------
+const vermilion = zone('vermilion_city', {
+  id: 'vermilion',
+  name: 'Vermilion City',
+  pt: 'Vermilion City',
+  defaultFloor: 'sul-e-porto',
+  defaultPin: 'gym',
+  floors: [
+    { id: 'norte', label: 'Norte', pt: 'Norte de Vermilion City', rect: [432, -116, 96, 40.5] },
+    {
+      id: 'sul-e-porto',
+      label: 'Sul e porto',
+      pt: 'Sul e porto de Vermilion City',
+      rect: [432, -75.5, 96, 39.5],
+    },
+  ],
+  extraFloors: ssAnneFloors(),
+  intro:
+    'Vermilion City inteira, desenhada da geometria do jogo: ao norte as casas, o Centro Pokémon, o campo de treino e o bosque do leste; ao sul o ginásio do Lt. Surge, o mercado, o passeio com a âncora, o farol e o porto com o S.S. Anne atracado. As abas S.S. Anne mostram o esquema dos decks e cabines. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Os interiores das casas e prédios não têm coordenada neste mapa: os pinos marcam as construções e as portas delas nas posições reais. O S.S. Anne entra como esquema de decks (tamanhos de sala e ligações de data/interiors/ss_anne.json, disposição esquemática): o arquivo não traz grade nem posição de NPC/item dentro das cabines, e os 17 treinadores do navio em trainers.json (incl. o rival Blue) não têm cabine registrada — por isso não viraram pinos. Embarcar pede o S.S. Ticket, segundo os dados.',
+  pins: (map, origin) => [
+    sublocalPin(
+      origin,
+      'vermilion-shore',
+      'Vermilion shore',
+      'Praia de Vermilion',
+      [455, -104.6],
+      'Praia ao norte da cidade (centro da zona de spawn): de dia Krabby, Wingull, Slowpoke e Crabrawler; à noite Wimpod — e um Ditto raro a qualquer hora.',
+      'vermilion_shore',
+    ),
+    sublocalPin(
+      origin,
+      'vermilion-east-wood',
+      'East wood',
+      'Bosque do leste',
+      [492, -105.5],
+      'Bosque a nordeste, junto ao campo de treino (centro da zona de spawn): de dia Bellsprout, Pidgey, Caterpie, Metapod e Slakoth; à noite Oddish e Zubat — e um Ditto raro a qualquer hora.',
+      'vermilion_wood',
+    ),
+    sublocalPin(
+      origin,
+      'vermilion-bay',
+      'West bay',
+      'Baía oeste',
+      [435, -86],
+      'Baía a oeste da cidade (centro de uma das zonas de spawn): nadando aparecem Magikarp e Carvanha, e à noite Chinchou.',
+      'vermilion_bay_water',
+    ),
+    sublocalPin(
+      origin,
+      'vermilion-harbor-water',
+      'Harbour water',
+      'Águas do porto',
+      [445, -47],
+      'Águas do porto ao sul (centro da zona de spawn): nadando aparecem Magikarp, Wingull e Clauncher.',
+      'vermilion_harbor_water',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'vm_harbor',
+      'Vermilion Harbor',
+      'Porto de Vermilion',
+      'Chegada nomeada do porto, com o S.S. Anne atracado e os turistas na passarela.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'vm_ss_anne',
+      'S.S. Anne gangway',
+      'Passarela do S.S. Anne',
+      'Passarela do S.S. Anne: ninguém embarca sem o S.S. Ticket — o Bill, em Cerulean, distribui os ingressos, segundo o marinheiro nos dados. O esquema dos decks e cabines está nas abas S.S. Anne deste mapa.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'vm_promenade',
+      'Promenade',
+      'Passeio do porto',
+      'Chegada nomeada do passeio ao sul do centro, com o monumento da âncora de um velho cargueiro.',
+      'sublocal',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'vm_north',
+      'Route 6',
+      'Rota 6',
+      'Saída norte da cidade para a Rota 6, rumo a Saffron City.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'vm_east',
+      'Route 11',
+      'Rota 11',
+      'Saída leste da cidade para a Rota 11 e a Caverna de Diglett, segundo a placa — a Rota 12 pode estar bloqueada por um Pokémon dormindo, avisa a polícia.',
+    ),
+    ...buildingPins(map, origin, {
+      pokecenter: {
+        name: 'Pokémon Center',
+        pt: 'Centro Pokémon',
+        label: true,
+        detail:
+          'Centro Pokémon ao norte da cidade. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      fan_club: {
+        name: 'Pokémon Fan Club',
+        pt: 'Fã-clube Pokémon',
+        label: true,
+        detail:
+          'Fã-clube Pokémon: todos os fãs são bem-vindos, diz a placa. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      pokemart: {
+        name: 'Poké Mart',
+        pt: 'Poké Mart',
+        label: true,
+        detail:
+          'Poké Mart no centro da cidade, cheio de turistas comprando lembranças, segundo uma compradora. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      battle_tower: {
+        name: 'Battle Tower',
+        pt: 'Torre de Batalha',
+        label: true,
+        detail:
+          'Torre de Batalha a leste do centro. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      gym: {
+        name: 'Vermilion Gym',
+        pt: 'Ginásio de Vermilion',
+        label: true,
+        detail:
+          'Ginásio de Vermilion, do líder Lt. Surge, o americano do raio, segundo a placa. Interior próprio no jogo — o interior não tem coordenada neste mapa; o pino marca a construção e a porta dela.',
+      },
+      lighthouse: {
+        name: 'Lighthouse',
+        pt: 'Farol de Vermilion',
+        label: true,
+        detail:
+          'Farol ao sul da cidade, junto ao porto — fechado hoje, segundo uma menina com o Psyduck dela. O pino marca a construção nesta posição.',
+      },
+      house1: { name: 'House', pt: 'Casa 1 ao norte' },
+      house2: { name: 'House', pt: 'Casa 2 ao norte' },
+      house3: { name: 'House', pt: 'Casa 3 ao norte' },
+      house4: { name: 'House', pt: 'Casa 4 do centro' },
+      house5: { name: 'House', pt: 'Casa 5 ao sul' },
+      east_row_1: { name: 'East row house', pt: 'Casa 1 da fileira leste' },
+      east_row_2: { name: 'East row house', pt: 'Casa 2 da fileira leste' },
+      east_row_3: { name: 'East row house', pt: 'Casa 3 da fileira leste' },
+      east_row_4: { name: 'East row house', pt: 'Casa 4 da fileira leste' },
+      east_row_5: { name: 'East row house', pt: 'Casa 5 da fileira leste' },
+      quay_row_1: { name: 'Quay row house', pt: 'Casa 1 da fileira do cais' },
+      quay_row_2: { name: 'Quay row house', pt: 'Casa 2 da fileira do cais' },
+      quay_row_3: { name: 'Quay row house', pt: 'Casa 3 da fileira do cais' },
+      square_east: { name: 'Square east house', pt: 'Casa leste da praça' },
+    }),
+    ...npcPins(map, origin, {
+      'Ferry Sailor': 'Marinheiro da passarela do S.S. Anne, dando as boas-vindas a bordo.',
+      'Oaks Aide': 'Assistente do Professor Oak, ao norte da cidade.',
+      'Harbor Guard': 'Guarda do porto na saída leste: a estrada a leste é a Rota 11.',
+      'Field Coordinator':
+        'Coordenador do campo de treino de Vermilion: um boneco para cada atributo — Slowpoke treina HP, Krabby Ataque, Sandshrew Defesa, Oddish Ataque Especial, Drowzee Defesa Especial e Diglett Velocidade.',
+      Sailor: 'Marinheiro no porto: o S.S. Anne é um famoso navio de cruzeiro de luxo.',
+    }),
+    ...signPins(map, origin),
+    ...itemPins(map, origin),
+  ],
+  tables: {
+    vermilion_shore: table('vermilion_shore', 'Praia de Vermilion', 'norte'),
+    vermilion_wood: table('vermilion_wood', 'Bosque do leste de Vermilion', 'norte'),
+    vermilion_bay_water: table('vermilion_bay_water', 'Baía oeste (nadando)', 'norte'),
+    vermilion_harbor_water: table(
+      'vermilion_harbor_water',
+      'Porto de Vermilion (nadando)',
+      'sul-e-porto',
+    ),
+  },
+});
+
 const dataset = {
   version: 'PUE 1.0.11',
   source:
-    'data/maps/pallet_town.json, viridian_city.json, pewter_city.json e cerulean_city.json + data/encounters + data/trainers.json do Pokémon Ultimate Evolved 1.0.11 (somente leitura)',
+    'data/maps/pallet_town.json, viridian_city.json, pewter_city.json, cerulean_city.json, lavender_town.json, celadon_city.json, saffron_city.json e vermilion_city.json + data/interiors/silph_co.json e ss_anne.json (esquema de andares/decks) + data/encounters + data/trainers.json do Pokémon Ultimate Evolved 1.0.11 (somente leitura)',
   zones: {
     pallet,
     viridian,
     pewter,
     cerulean,
+    lavender,
+    celadon,
+    saffron,
+    vermilion,
   },
 };
 
