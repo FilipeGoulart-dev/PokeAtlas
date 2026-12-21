@@ -1,18 +1,21 @@
 // Gera src/data/route-inner-maps.json (mapas internos do lote 5: Rotas
-// 1, 2, 3 e 4; lote 6: Rotas 5, 6, 7 e 8 — um mapa inteiro por trecho)
-// a partir dos arquivos do Pokémon Ultimate Evolved 1.0.9, somente leitura.
+// 1, 2, 3 e 4; lote 6: Rotas 5, 6, 7 e 8; lote 7: Rotas 9, 10, 11 e 12
+// — um mapa inteiro por trecho) a partir dos arquivos do Pokémon
+// Ultimate Evolved 1.0.11, somente leitura. As Rotas 1 a 8 regeneradas
+// da 1.0.11 conferem idênticas às da 1.0.9.
 //
 // Uso: PUE_DATA_DIR=/caminho/para/JogoExtraido/data node scripts/build-route-inner-maps.mjs
 //
 // Fontes (nada de posição inventada):
-// - data/maps/route_1.json … route_8.json  retângulos 128×85,5 (Rota 1),
+// - data/maps/route_1.json … route_12.json  retângulos 128×85,5 (Rota 1),
 //   146×188 (Rota 2), 216×74 (Rota 3), 168×76 (Rota 4), 156×80 (Rota 5),
-//   48×80 (Rota 6), 48×40 (Rota 7) e 144×40 (Rota 8): clareiras
+//   48×80 (Rota 6), 48×40 (Rota 7), 144×40 (Rota 8), 144×40 (Rota 9),
+//   96×160 (Rota 10), 184×40 (Rota 11) e 48×270 (Rota 12): clareiras
 //   secretas nomeadas, construções, portas, placas com o texto real,
 //   itens (incl. escondidos), treinadores, NPCs, chegadas, estáticos,
 //   caminhos, água, grama alta, planaltos, cercas, ponte, árvores e
 //   spawn zones de cada tabela;
-// - data/encounters/route_*.json e pond_swim.json  tabelas de encontro
+// - data/encounters/route_*.json, pond_swim.json e power_plant_lot.json
 //   por área/horário (incl. manadas e natação);
 // - data/trainers.json  equipes dos treinadores de cada rota.
 // Os pedidos (requests) citados nos pinos de NPC vêm dos dados de pedidos
@@ -185,6 +188,17 @@ const ITEM_NAMES = {
   rawst_berry: 'Rawst Berry',
   lum_berry: 'Lum Berry',
   leppa_berry: 'Leppa Berry',
+  tm40: 'TM40 Aerial Ace',
+  chesto_berry: 'Chesto Berry',
+  cheri_berry: 'Cheri Berry',
+  max_ether: 'Max Ether',
+  nanab_berry: 'Nanab Berry',
+  x_defense: 'X Defense',
+  super_repel: 'Super Repel',
+  tm48: 'TM48 Skill Swap',
+  hyper_potion: 'Hyper Potion',
+  leftovers: 'Leftovers',
+  iron: 'Iron',
 };
 const itemPin = (item, origin) => ({
   id: item.uid,
@@ -2001,10 +2015,638 @@ const route8 = zone('route_8', {
   },
 });
 
+// ---------- Rota 9 ----------
+const route9 = zone('route_9', {
+  id: 'route-9',
+  name: 'Route 9',
+  pt: 'Rota 9',
+  defaultPin: 'r9_boss',
+  defaultFloor: 'leste',
+  floors: [
+    {
+      id: 'oeste',
+      label: 'Oeste (prado)',
+      pt: 'Trecho oeste da Rota 9',
+      rect: [558, -446, 72, 40],
+    },
+    {
+      id: 'leste',
+      label: 'Leste (lagoa e clareira)',
+      pt: 'Trecho leste da Rota 9',
+      rect: [630, -446, 72, 40],
+    },
+  ],
+  intro:
+    'A Rota 9 inteira, desenhada da geometria do jogo: a estrada de Cerulean City ao Túnel de Pedra, o prado oeste, a crista de pedra, a moita fechada e a lagoa do pomar, e a Clareira da Poeira do Sandslash, ao sul da estrada no trecho leste. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Entradas marcadas “nadando” são da lagoa do pomar. O Ditto aparece nas tabelas com peso 0 nos dados do jogo.',
+  pins: (map, origin) => [
+    clearingPin(
+      map,
+      origin,
+      'r9_boss',
+      'Clareira da Poeira',
+      'Clareira secreta ao sul da estrada, no trecho leste: um Sandslash grande cava aqui com uma ninhada de Sandshrew, e a entrada é o caminho estreito em frente ao montanhista da estrada.',
+    ),
+    sublocalPin(
+      origin,
+      'west-meadow',
+      'Meadow',
+      'Prado oeste',
+      [572, -428],
+      'Prado do início da rota (chegada nomeada): os treinadores só começam onde a estrada curva, conta a piqueniqueira.',
+      'route_9',
+    ),
+    sublocalPin(
+      origin,
+      'ridge',
+      'Ridge',
+      'Crista de pedra',
+      [665.5, -437.75],
+      'Crista de pedra ao norte da estrada (centro da zona de spawn): Geodude, Sandshrew e Spearow, e o Rookidee de peso 10 de dia.',
+      'route_9_ridge',
+    ),
+    sublocalPin(
+      origin,
+      'thicket',
+      'Thicket',
+      'Moita fechada',
+      [636, -414.4],
+      'Moita fechada ao sul da estrada (centro da zona de spawn): Caterpie e Weedle, Metapod e Kakuna, e o Pancham de peso 4 de dia.',
+      'route_9_thicket',
+    ),
+    sublocalPin(
+      origin,
+      'orchard-pond',
+      'Orchard pond',
+      'Lagoa do pomar',
+      [644.5, -414.5],
+      'Lagoa ao lado da moita (centro da zona de natação): Magikarp e Poliwag nadando. O campista da beira diz que os arbustos de fruta são livres.',
+      'route_9_water',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r9_boss',
+      'Sandslash (estático)',
+      'Sandslash da Dust Hollow',
+      'Encontro estático de nv. 27 na Clareira da Poeira, com arena marcada nos dados (natureza Adamant): chama dois Sandshrew, de nv. 21 e 19, para ajudar.',
+    ),
+    ...map.npcs.map((npc) => {
+      const key = `${npc.name}@${npc.pos[0]},${npc.pos[1]}`;
+      const info = {
+        'Picnicker@568.4,-421.6': [
+          'npc-picnicker-r9',
+          'Picnicker',
+          'Piqueniqueira no prado oeste: um Pokémon chega perto de quem senta um pouco.',
+        ],
+        'Hiker@624.6,-417': [
+          'npc-hiker-r9-ridge',
+          'Hiker',
+          'Montanhista na grama fechada do meio da rota: não há como contornar, pise com cuidado. Pedras como estas abrigam coisas maiores mais a leste.',
+        ],
+        'Camper@634.2,-414.4': [
+          'npc-camper-r9',
+          'Camper',
+          'Campista na beira da lagoa do pomar: os arbustos de fruta são livres, pegue alguns para a caminhada longa.',
+        ],
+        'Hiker@668,-434.6': [
+          'npc-hiker-r9-boss',
+          'Hiker',
+          'Montanhista na estrada, em frente à entrada da Clareira da Poeira: algo grande cava na clareira ao sul — um Sandslash com uma ninhada de Sandshrew. Ele bate forte e se enterra.',
+        ],
+      }[key];
+      if (!info) throw new Error(`NPC sem descrição na Rota 9: ${key}`);
+      return npcPin(npc, origin, ...info);
+    }),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          route9_alicia: ['Picnicker Alicia', 'Na estrada, onde ela curva depois do prado.'],
+          route9_jeremy: ['Hiker Jeremy', 'Na estrada, ao lado da Alicia.'],
+          route9_brent: ['Bug Catcher Brent', 'Na grama ao sul da estrada, no meio da rota.'],
+          route9_chris: ['Camper Chris', 'Na grama ao sul da estrada, ao lado do Brent.'],
+          route9_drew: ['Camper Drew', 'Na estrada leste, depois da lagoa.'],
+          route9_conner: ['Bug Catcher Conner', 'Na estrada leste, ao lado do Drew.'],
+          route9_brice: ['Hiker Brice', 'Na fileira de treinadores do fim da estrada.'],
+          route9_caitlin: ['Picnicker Caitlin', 'Na fileira de treinadores do fim da estrada.'],
+          route9_alan: ['Hiker Alan', 'Na fileira de treinadores do fim da estrada, já perto da Rota 10.'],
+        }[trainer.id],
+      ),
+    ),
+    ...signPins(map, origin),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r9_west',
+      'Saída oeste (Cerulean City)',
+      'Chegada nomeada no oeste da estrada: sai para Cerulean City.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r9_east',
+      'Saída leste (Rota 10)',
+      'Chegada nomeada no leste da estrada: segue para a Rota 10 e o Túnel de Pedra.',
+    ),
+  ],
+  tables: {
+    route_9: table('route_9', 'Rota 9 (prado e estrada)', 'oeste'),
+    route_9_ridge: table('route_9_ridge', 'Crista de pedra', 'oeste'),
+    route_9_thicket: table('route_9_thicket', 'Moita fechada', 'leste'),
+    route_9_water: table('route_9_water', 'Lagoa do pomar (nadando)', 'leste'),
+  },
+});
+
+// ---------- Rota 10 ----------
+const route10 = zone('route_10', {
+  id: 'route-10',
+  name: 'Route 10',
+  pt: 'Rota 10',
+  defaultPin: 'r10_onix',
+  floors: [
+    {
+      id: 'norte',
+      label: 'Norte (túnel e Usina)',
+      pt: 'Trecho norte da Rota 10',
+      rect: [702, -446, 96, 64],
+    },
+    {
+      id: 'sul',
+      label: 'Sul (Lavender)',
+      pt: 'Trecho sul da Rota 10',
+      rect: [702, -382, 96, 96],
+    },
+  ],
+  intro:
+    'A Rota 10 inteira, desenhada da geometria do jogo: do fim da Rota 9 ao Túnel de Pedra, com o Centro Pokémon, a Clareira do Cascalho do Onix no canto noroeste, o rio e a Usina do outro lado — onde o Zapdos espera no pátio norte — e o trecho sul, da saída do túnel até Lavender Town. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'A ponte para a Usina está fechada (placa nos dados: o vão caiu no rio); o Zapdos do pátio norte só aparece depois do desfecho da Silph (flag nos dados). Entradas marcadas “nadando” são do rio, que corre ao longo dos dois trechos. O Ditto aparece nas tabelas com peso 0 nos dados do jogo.',
+  pins: (map, origin) => [
+    clearingPin(
+      map,
+      origin,
+      'r10_onix',
+      'Clareira do Cascalho',
+      'Clareira secreta no canto noroeste da rota, atrás da placa: algo enorme anda cavando por aqui, contam a piqueniqueira do prado e o ajudante do Centro Pokémon.',
+    ),
+    sublocalPin(
+      origin,
+      'north-meadow',
+      'Meadow',
+      'Prado norte',
+      [716.5, -423.5],
+      'Prado do trecho norte (centro da zona de spawn), antes do Túnel de Pedra.',
+      'route_10',
+    ),
+    sublocalPin(
+      origin,
+      'power-plant-lot',
+      'Power Plant lot',
+      'Pátio da Usina',
+      [785, -395],
+      'Pátio da Usina, do outro lado do rio (centro da zona de spawn): Magnemite e Voltorb, Pawmi e Electrike de dia, Grimer à noite, e o Elekid de peso 4.',
+      'power_plant_lot',
+    ),
+    sublocalPin(
+      origin,
+      'river',
+      'River',
+      'Rio da Rota 10',
+      [766, -365.5],
+      'Rio que corre ao longo da rota (centro da zona de natação): Magikarp, Goldeen e Poliwag, e Psyduck, Slowpoke e Tadbulb de peso 10.',
+      'route_10_water',
+    ),
+    sublocalPin(
+      origin,
+      'south-crags',
+      'Crags',
+      'Penhascos do sul',
+      [728, -307.25],
+      'Penhascos do trecho sul (centro da zona de spawn): Geodude e Sandshrew, e o Onix de peso 30.',
+      'route_10_crag',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'route10_center',
+      'Route 10 Pokémon Center',
+      'Centro Pokémon da Rota 10',
+      'Centro Pokémon junto à boca norte do Túnel de Pedra. O ajudante lá dentro guarda uma Everstone para quem capturou 20 espécies, conta o ajudante da praça.',
+    ),
+    doorPin(
+      map,
+      origin,
+      'rock_tunnel_north',
+      'Rock Tunnel north entrance',
+      'Entrada norte do Túnel de Pedra',
+      'Boca norte do Túnel de Pedra: o desvio para Lavender Town, como diz a placa.',
+    ),
+    doorPin(
+      map,
+      origin,
+      'rock_tunnel_south',
+      'Rock Tunnel south entrance',
+      'Entrada sul do Túnel de Pedra',
+      'Boca sul do Túnel de Pedra, no trecho sul da rota, a caminho de Lavender Town.',
+    ),
+    doorPin(
+      map,
+      origin,
+      'power_plant',
+      'Power Plant entrance',
+      'Entrada da Usina',
+      'Porta sul da Usina, do outro lado do rio.',
+    ),
+    doorPin(
+      map,
+      origin,
+      'power_plant_north',
+      'Power Plant north entrance',
+      'Entrada norte da Usina',
+      'Porta norte da Usina, junto ao pátio onde o Zapdos espera.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r10_onix',
+      'Onix (estático)',
+      'Onix da Gravel Hollow',
+      'Encontro estático de nv. 26 na Clareira do Cascalho, com arena marcada nos dados (natureza Adamant): chama dois Geodude, de nv. 22 e 20, para ajudar.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r10_zapdos',
+      'Zapdos (estático)',
+      'Zapdos da Usina',
+      'Encontro estático de nv. 65 no pátio norte da Usina, com arena marcada nos dados: só aparece depois do desfecho da Silph e chama dois Magneton, de nv. 58 e 56, quando a vida cai pela metade.',
+    ),
+    ...map.npcs.map((npc) => {
+      const key = `${npc.name}@${npc.pos[0]},${npc.pos[1]}`;
+      const info = {
+        'Picnicker@723,-421.6': [
+          'npc-picnicker-r10',
+          'Picnicker',
+          'Piqueniqueira no prado norte: algo grande dorme na clareira do canto noroeste.',
+        ],
+        'Hiker Aide@721.4,-392.6': [
+          'npc-hiker-aide-r10',
+          'Hiker Aide',
+          'Ajudante na praça do Centro Pokémon: algo enorme anda cavando na clareira do canto noroeste, atrás da placa da rota — ele não chega perto. O ajudante dentro do Centro Pokémon guarda uma Everstone para quem capturou 20 espécies.',
+        ],
+      }[key];
+      if (!info) throw new Error(`NPC sem descrição na Rota 10: ${key}`);
+      return npcPin(npc, origin, ...info);
+    }),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          route10_heidi: ['Picnicker Heidi', 'Na praça ao sul do Centro Pokémon.'],
+          route10_mark: ['Poké Maniac Mark', 'Na praça ao sul do Centro Pokémon, ao lado da Heidi.'],
+          route10_clark: ['Hiker Clark', 'No trecho sul, logo depois da saída do túnel.'],
+          route10_carol: ['Picnicker Carol', 'No trecho sul, ao lado do Clark.'],
+          route10_trent: ['Hiker Trent', 'No trecho sul, na descida para Lavender Town.'],
+          route10_herman: ['Poké Maniac Herman', 'No trecho sul, ao lado do Trent.'],
+        }[trainer.id],
+      ),
+    ),
+    ...signPins(map, origin),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r10_west',
+      'Entrada oeste (Rota 9)',
+      'Chegada nomeada no oeste do prado norte: vem da Rota 9.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r10_landing',
+      'Margem do rio (ponte fechada)',
+      'Chegada nomeada na margem oeste do rio, junto à ponte fechada para a Usina.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r10_south',
+      'Saída sul (Lavender Town)',
+      'Chegada nomeada no sul da rota: Lavender Town e a Torre Pokémon ficam logo adiante, como diz a placa.',
+    ),
+  ],
+  tables: {
+    route_10: table('route_10', 'Rota 10 (prado e estrada)', 'norte'),
+    route_10_crag: table('route_10_crag', 'Penhascos', 'norte'),
+    power_plant_lot: table('power_plant_lot', 'Pátio da Usina', 'norte'),
+    route_10_water: table(
+      'route_10_water',
+      'Rio (nadando)',
+      'norte',
+      'O rio corre ao longo dos dois trechos; a zona de natação é recortada em cada mapa.',
+    ),
+  },
+});
+
+// ---------- Rota 11 ----------
+const route11 = zone('route_11', {
+  id: 'route-11',
+  name: 'Route 11',
+  pt: 'Rota 11',
+  defaultPin: 'r11_boss',
+  defaultFloor: 'leste',
+  floors: [
+    {
+      id: 'oeste',
+      label: 'Oeste (Caverna de Diglett)',
+      pt: 'Trecho oeste da Rota 11',
+      rect: [528, -96, 92, 40],
+    },
+    {
+      id: 'leste',
+      label: 'Leste (portão e clareira)',
+      pt: 'Trecho leste da Rota 11',
+      rect: [620, -96, 92, 40],
+    },
+  ],
+  intro:
+    'A Rota 11 inteira, desenhada da geometria do jogo: a estrada de Vermilion City à Rota 12, a boca sul da Caverna de Diglett e a lagoa no oeste, o portão da rota e a Clareira das Tocas do Dugtrio, ao norte do portão, depois da pedra solitária. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Entradas marcadas “nadando” são da lagoa do oeste, onde só Magikarp e Poliwag aparecem. O Ditto aparece na tabela com peso 0 nos dados do jogo.',
+  pins: (map, origin) => [
+    clearingPin(
+      map,
+      origin,
+      'r11_boss',
+      'Clareira das Tocas',
+      'Clareira secreta ao norte do portão, depois da pedra solitária: uma clareira cheia de tocas frescas, e algo grande mora lá, conta o montanhista da Caverna de Diglett.',
+    ),
+    sublocalPin(
+      origin,
+      'pond',
+      'Pond',
+      'Lagoa',
+      [541.5, -70.5],
+      'Lagoa do trecho oeste (centro da zona de natação): só Magikarp e Poliwag nadando — os pescadores de verdade foram para os píeres da Rota 12, conta o pescador da beira.',
+      'route_11_water',
+    ),
+    sublocalPin(
+      origin,
+      'east-field',
+      'East field',
+      'Campo leste',
+      [691, -82.5],
+      'Campo depois do portão (centro da zona de spawn), no caminho da Rota 12.',
+      'route_11',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'r11_gate',
+      'Route 11 gatehouse',
+      'Portão da Rota 11',
+      'Guarita do portão da Rota 11, entre o campo dos treinadores e o campo leste.',
+    ),
+    doorPin(
+      map,
+      origin,
+      'digletts_cave',
+      "Diglett's Cave south entrance",
+      'Entrada sul da Caverna de Diglett',
+      'Boca sul da Caverna de Diglett: os Diglett cavaram a caverna inteira e os túneis sobem por todo o campo, conta o montanhista.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r11_boss',
+      'Dugtrio (estático)',
+      'Dugtrio da Burrow Hollow',
+      'Encontro estático de nv. 24 na Clareira das Tocas, com arena marcada nos dados.',
+    ),
+    ...map.npcs.map((npc) => {
+      const info = {
+        Hiker: [
+          'npc-hiker-r11',
+          'Hiker',
+          'Montanhista junto à boca sul da Caverna de Diglett: ao norte do portão, depois da pedra solitária, há uma clareira cheia de tocas frescas — algo grande mora lá (o Dugtrio da Clareira das Tocas).',
+        ],
+        Fisherman: [
+          'npc-fisherman-r11',
+          'Fisherman',
+          'Pescador na beira da lagoa: só Magikarp morde aqui; os pescadores de verdade foram para os píeres da Rota 12.',
+        ],
+      }[npc.name];
+      return npcPin(npc, origin, ...info);
+    }),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          route11_eddie: ['Youngster Eddie', 'Na estrada, a leste da Caverna de Diglett.'],
+          route11_hugo: ['Gamer Hugo', 'No campo ao sul da estrada, no trecho oeste.'],
+          route11_dave: ['Youngster Dave', 'Na estrada, no meio do trecho oeste.'],
+          route11_dillon: ['Youngster Dillon', 'Na estrada, ao lado do Dave.'],
+          route11_bernie: ['Engineer Bernie', 'No campo ao sul da estrada, com dois Magnemite e um Magneton.'],
+          route11_jasper: ['Gamer Jasper', 'No campo ao sul da estrada, no meio da rota.'],
+          route11_braxton: ['Engineer Braxton', 'No norte do campo, com um Magnemite só.'],
+          route11_yasu: ['Youngster Yasu', 'No campo ao sul da estrada, já no trecho leste.'],
+          route11_darian: ['Gamer Darian', 'No norte do campo leste, perto das tocas.'],
+          route11_dirk: ['Gamer Dirk', 'No campo ao sul da estrada, antes do portão.'],
+        }[trainer.id],
+      ),
+    ),
+    ...signPins(map, origin),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r11_west',
+      'Saída oeste (Vermilion City)',
+      'Chegada nomeada no oeste da estrada: sai para Vermilion City.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r11_east',
+      'Saída leste (Rota 12)',
+      'Chegada nomeada no leste da estrada: segue para a Rota 12, entre Lavender Town e Fuchsia City, como diz a placa.',
+    ),
+  ],
+  tables: {
+    route_11: table('route_11', 'Rota 11 (campo e estrada)', 'oeste'),
+    route_11_water: table('route_11_water', 'Lagoa (nadando)', 'oeste'),
+  },
+});
+
+// ---------- Rota 12 ----------
+const route12 = zone('route_12', {
+  id: 'route-12',
+  name: 'Route 12',
+  pt: 'Rota 12',
+  defaultPin: 'static-r12_snorlax',
+  defaultFloor: 'centro',
+  floors: [
+    {
+      id: 'norte',
+      label: 'Norte (portão)',
+      pt: 'Trecho norte da Rota 12',
+      rect: [712, -246, 48, 90],
+    },
+    {
+      id: 'centro',
+      label: 'Centro (píeres e Snorlax)',
+      pt: 'Trecho central da Rota 12',
+      rect: [712, -156, 48, 90],
+    },
+    {
+      id: 'sul',
+      label: 'Sul (casa de pesca)',
+      pt: 'Trecho sul da Rota 12',
+      rect: [712, -66, 48, 90],
+    },
+  ],
+  intro:
+    'A Rota 12 inteira, desenhada da geometria do jogo: a passarela de madeira de Lavender Town à Rota 13, o portão norte e a área de pesca esportiva, os píeres cheios de pescadores, o Snorlax dormindo atravessado nas tábuas no trecho central e a casa de pesca no sul. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Não há clareira secreta nesta rota nos arquivos do jogo. Fique nas tábuas: a água funda não é lugar de nadar, avisa o montanhista — as entradas marcadas “nadando” são dos píeres. O Ditto aparece na tabela com peso 0 nos dados do jogo. Gia & Jes e Justin estão marcados como evitáveis nos dados.',
+  pins: (map, origin) => [
+    sublocalPin(
+      origin,
+      'woodcutters-hollow',
+      "A Woodcutter's Hollow",
+      'Clareira do Lenhador',
+      [730, -231.4],
+      'Clareira do trecho norte (posição da placa): “deixe as frutas nas árvores”, pede a placa.',
+      'route_12_grove',
+    ),
+    sublocalPin(
+      origin,
+      'sportfishing-area',
+      'Sportfishing Area',
+      'Área de pesca esportiva',
+      [742.4, -81],
+      'Área de pesca esportiva dos píeres (posição da placa): sem rede, sem dinamite.',
+      'route_12_water',
+    ),
+    sublocalPin(
+      origin,
+      'piers',
+      'Piers',
+      'Píeres',
+      [751, -146],
+      'Píeres do trecho central (centro da zona de natação): Tentacool, Krabby e Magikarp, e Horsea, Shellder e Qwilfish de peso 10.',
+      'route_12_water',
+    ),
+    sublocalPin(
+      origin,
+      'woods-and-shingle',
+      'Woods and shingle',
+      'Bosque e margem de pedras',
+      [719.5, -117],
+      'Bosque e margem de pedras a oeste da passarela (centro da zona de spawn): encontros visíveis de Pidgey e Oddish de dia, Bellsprout e Venonat à noite, e o Ledian agressivo de peso 4.',
+      'route_12_grove',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'r12_north_gate',
+      'Route 12 north gate',
+      'Portão norte da Rota 12',
+      'Guarita do portão norte, entre Lavender Town e a área de pesca esportiva, como diz a placa.',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'r12_fishing_house',
+      'Fishing house',
+      'Casa de pesca',
+      'Casa de pesca no trecho sul da passarela.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r12_snorlax',
+      'Snorlax (estático)',
+      'Snorlax da passarela',
+      'Encontro estático de nv. 31 dormindo atravessado nas tábuas: ninguém passa por ele. Só uma Poké Flute acorda o Snorlax — a do velho voluntário de Lavender Town, o Sr. Fuji, da casa junto à Torre Pokémon, conta o remendador de redes.',
+    ),
+    ...map.npcs.map((npc) => {
+      const info = {
+        Hiker: [
+          'npc-hiker-r12',
+          'Hiker',
+          'Montanhista no início norte da rota: a estrada velha para Lavender é um tédio, mas a passarela depois dela é uma maravilha. Fique nas tábuas — a água funda não é lugar de nadar.',
+        ],
+        Gatekeeper: [
+          'npc-gatekeeper-r12',
+          'Gatekeeper',
+          'Porteiro do portão norte: bem-vindo à Rota 12, cuidado com os pescadores. Algo grande dorme estrada abaixo, e dorme lá há muito tempo.',
+        ],
+        'Net Mender': [
+          'npc-net-mender-r12',
+          'Net Mender',
+          'Remendador de redes junto ao Snorlax: ele dorme atravessado nas tábuas há dias e ninguém passa. Só uma Poké Flute acorda o Snorlax — a do Sr. Fuji, em Lavender Town.',
+        ],
+      }[npc.name];
+      return npcPin(npc, origin, ...info);
+    }),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          route12_ned: ['Fisherman Ned', 'Nos píeres do trecho central.'],
+          route12_chip: ['Fisherman Chip', 'Na passarela do trecho central.'],
+          route12_hank: ['Fisherman Hank', 'Nos píeres, com um Goldeen só.'],
+          route12_elliot: ['Fisherman Elliot', 'Na passarela, ao norte do Snorlax.'],
+          route12_gia_jes: [
+            'Young Couple Gia & Jes',
+            'Nos píeres, ao sul do Snorlax — dá para passar sem batalhar.',
+          ],
+          route12_luca: ['Rocker Luca', 'Na passarela do trecho sul, com Voltorb e Electrode.'],
+          route12_justin: [
+            'Camper Justin',
+            'Na passarela do trecho sul — dá para passar sem batalhar.',
+          ],
+          route12_andrew: ['Fisherman Andrew', 'Nos píeres do extremo sul, com dois Magikarp.'],
+        }[trainer.id],
+      ),
+    ),
+    ...signPins(map, origin),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r12_north',
+      'Saída norte (Lavender Town)',
+      'Chegada nomeada no norte da rota: Lavender Town fica ao norte, como diz a placa.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r12_south',
+      'Saída sul (Rota 13)',
+      'Chegada nomeada no sul da passarela: segue para a Rota 13.',
+    ),
+  ],
+  tables: {
+    route_12: table('route_12', 'Rota 12 (grama da passarela)', 'centro'),
+    route_12_grove: table(
+      'route_12_grove',
+      'Bosque e margem de pedras (visíveis)',
+      'norte',
+      'Encontros visíveis no bosque e na margem: o Ledian agressivo tem peso 4.',
+    ),
+    route_12_water: table('route_12_water', 'Píeres (nadando)', 'centro'),
+  },
+});
+
 const out = {
-  version: 'PUE 1.0.9',
+  version: 'PUE 1.0.11',
   source:
-    'data/maps/route_1.json a route_8.json, data/encounters/route_*.json, pond_swim.json e data/trainers.json do PUE 1.0.9',
+    'data/maps/route_1.json a route_12.json, data/encounters/route_*.json, pond_swim.json, power_plant_lot.json e data/trainers.json do PUE 1.0.11',
   zones: {
     'route-1': route1,
     'route-2': route2,
@@ -2014,6 +2656,10 @@ const out = {
     'route-6': route6,
     'route-7': route7,
     'route-8': route8,
+    'route-9': route9,
+    'route-10': route10,
+    'route-11': route11,
+    'route-12': route12,
   },
 };
 writeFileSync(
