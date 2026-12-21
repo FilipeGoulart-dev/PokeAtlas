@@ -189,7 +189,15 @@ export function ballMultiplier(ball, { level = 100, types = [] } = {}) {
  *   não uma aproximação (o jogo limita o HP a pelo menos 1).
  *   shake = floor(65536 / (255/a) ^ 0.1875) / 65536 (shake_prob; a >= 255
  *   é captura certa) e a chance final é shake ^ 4 (catch_chance, CHECKS=4).
+ *   Pokémon Alfa (reverificado no PUE 1.0.11): a taxa base entra pela
+ *   metade, com piso 3 — catch_rate efetivo = max(3, taxa / 2).
  */
+export function alphaCatchRate(catchRate) {
+  const rate = Number(catchRate);
+  if (!Number.isFinite(rate) || rate <= 0) return null;
+  return Math.max(3, rate / 2);
+}
+
 export function captureChance({
   catchRate,
   hpPercent = 100,
@@ -197,10 +205,12 @@ export function captureChance({
   status = 'nenhum',
   level = 100,
   types = [],
+  alpha = false,
 } = {}) {
   const ball = BALLS.find((entry) => entry.id === ballId) ?? BALLS[0];
-  const rate = Number(catchRate);
-  if (!Number.isFinite(rate) || rate <= 0) return null;
+  const baseRate = Number(catchRate);
+  if (!Number.isFinite(baseRate) || baseRate <= 0) return null;
+  const rate = alpha ? alphaCatchRate(baseRate) : baseRate;
   const hpFraction = Math.min(1, Math.max(0.001, Number(hpPercent) / 100 || 1));
   const mult = ballMultiplier(ball, { level, types });
   const levelMult = captureLevelMultiplier(level);
@@ -214,6 +224,9 @@ export function captureChance({
       ballMult: mult,
       levelMult,
       statusMult,
+      alpha: alpha === true,
+      catchRate: baseRate,
+      effectiveCatchRate: rate,
       guaranteed: true,
     };
   }
@@ -227,6 +240,9 @@ export function captureChance({
     ballMult: mult,
     levelMult,
     statusMult,
+    alpha: alpha === true,
+    catchRate: baseRate,
+    effectiveCatchRate: rate,
     guaranteed: a >= 255,
   };
 }
