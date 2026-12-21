@@ -1,9 +1,11 @@
 // Gera src/data/route-inner-maps.json (mapas internos do lote 5: Rotas
 // 1, 2, 3 e 4; lote 6: Rotas 5, 6, 7 e 8; lote 7: Rotas 9, 10, 11 e 12;
-// lote 8: Rotas 13, 14, 15 e 16; lote 9: Rotas 17, 18, 19 e 20 — um
-// mapa inteiro por trecho) a partir dos arquivos do Pokémon Ultimate
-// Evolved 1.0.11, somente leitura.
-// As zonas já publicadas (Rotas 1 a 16) são preservadas como estão, sem
+// lote 8: Rotas 13, 14, 15 e 16; lote 9: Rotas 17, 18, 19 e 20;
+// lote 10: Rotas 21, 22, 23, 24, 25 e 26 + Casa do Mar (Sea Cottage)
+// + Morro dos Moinhos (Mill Hill) — um mapa inteiro por trecho) a
+// partir dos arquivos do Pokémon Ultimate Evolved 1.0.11, somente
+// leitura.
+// As zonas já publicadas (Rotas 1 a 20) são preservadas como estão, sem
 // reler os arquivos delas: as tabelas publicadas são as efetivas curadas
 // dos lotes anteriores, que os arquivos brutos de data/encounters não
 // reproduzem sozinhos. Para regenerar tudo dos arquivos (ex.: versão
@@ -13,14 +15,22 @@
 // Uso: PUE_DATA_DIR=/caminho/para/JogoExtraido/data node scripts/build-route-inner-maps.mjs
 //
 // Fontes (nada de posição inventada):
-// - data/maps/route_1.json … route_20.json  retângulos 128×85,5 (Rota 1),
+// - data/maps/route_1.json … route_26.json e galeford_city.json
+//   retângulos 128×85,5 (Rota 1),
 //   146×188 (Rota 2), 216×74 (Rota 3), 168×76 (Rota 4), 156×80 (Rota 5),
 //   48×80 (Rota 6), 48×40 (Rota 7), 144×40 (Rota 8), 144×40 (Rota 9),
 //   96×160 (Rota 10), 184×40 (Rota 11), 48×270 (Rota 12), 144×48
 //   (Rota 13), 48×120 (Rota 14), 128×40 (Rota 15), 96×40 (Rota 16),
 //   48×320 (Rota 17, Estrada da Bicicleta em faixa vertical longa),
 //   120×40 (Rota 18), 90×120 (Rota 19, canal do mar recortado entre as
-//   pedras nos trechos) e 240×40 (Rota 20, mar com ilhotas de areia):
+//   pedras nos trechos), 240×40 (Rota 20, mar com ilhotas de areia),
+//   130×193,5 (Rota 21, canal das ilhotas recortado em 96 de largura),
+//   92×60 (Rota 22), 80×220 (Rota 23, subida recortada em 64 de
+//   largura), 48×80 (Rota 24, Ponte Nugget), 144×114 (Rota 25, cabo
+//   de Cerulean com promontório ao norte) e 220×70 (Rota 26, vale
+//   ventoso). Casa do Mar e Morro dos Moinhos não têm arquivo próprio:
+//   são recortes honestos da Rota 25 e da faixa oeste de
+//   galeford_city.json (New Bark Town), rotulados nas notas das zonas:
 //   clareiras
 //   secretas nomeadas, construções, portas, placas com o texto real,
 //   itens (incl. escondidos), treinadores, NPCs, chegadas, estáticos,
@@ -225,6 +235,16 @@ const ITEM_NAMES = {
   full_restore: 'Full Restore',
   max_revive: 'Max Revive',
   max_elixir: 'Max Elixir',
+  ultra_ball: 'Ultra Ball',
+  aspear_berry: 'Aspear Berry',
+  big_pearl: 'Big Pearl',
+  bluk_berry: 'Bluk Berry',
+  net_ball: 'Net Ball',
+  tm43: 'TM43 X-Scissor',
+  tm45: 'TM45 Attract',
+  sharp_beak: 'Sharp Beak',
+  soothe_bell: 'Soothe Bell',
+  max_repel: 'Max Repel',
 };
 const itemPin = (item, origin) => ({
   id: item.uid,
@@ -257,10 +277,14 @@ const table = (file, areaPt, floor, note) => {
 };
 
 // Placas das rotas trazem o texto em inglês nos dados: o pino cita o
-// texto real da placa, sem tradução inventada.
-const signPins = (map, origin) =>
+// texto real da placa, sem tradução inventada. Placas bilíngues
+// (Rota 26 e Morro dos Moinhos, linhas [EN, PT]) citam o texto real
+// em português com langIndex 1.
+const signPins = (map, origin, langIndex = 0) =>
   map.signs.map((sign) => {
-    const lines = sign.lines.map((line) => (Array.isArray(line) ? line[0] : line));
+    const lines = sign.lines.map((line) =>
+      Array.isArray(line) ? (line[langIndex] ?? line[0]) : line,
+    );
     return {
       id: `sign-${sign.name}`,
       category: 'sign',
@@ -3297,7 +3321,7 @@ const route16 = preservedZone('route-16') ?? zone('route_16', {
 });
 
 // ---------- Rota 17 ----------
-const route17 = zone('route_17', {
+const route17 = preservedZone('route-17') ?? zone('route_17', {
   id: 'route-17',
   name: 'Route 17',
   pt: 'Rota 17',
@@ -3491,7 +3515,7 @@ const route17 = zone('route_17', {
 });
 
 // ---------- Rota 18 ----------
-const route18 = zone('route_18', {
+const route18 = preservedZone('route-18') ?? zone('route_18', {
   id: 'route-18',
   name: 'Route 18',
   pt: 'Rota 18',
@@ -3626,7 +3650,7 @@ const route18 = zone('route_18', {
 });
 
 // ---------- Rota 19 ----------
-const route19 = zone('route_19', {
+const route19 = preservedZone('route-19') ?? zone('route_19', {
   id: 'route-19',
   name: 'Route 19',
   pt: 'Rota 19',
@@ -3741,7 +3765,7 @@ const route19 = zone('route_19', {
 });
 
 // ---------- Rota 20 ----------
-const route20 = zone('route_20', {
+const route20 = preservedZone('route-20') ?? zone('route_20', {
   id: 'route-20',
   name: 'Route 20',
   pt: 'Rota 20',
@@ -3849,10 +3873,1108 @@ const route20 = zone('route_20', {
   },
 });
 
+// ---------- Rota 21 ----------
+const route21 = zone('route_21', {
+  id: 'route-21',
+  name: 'Route 21',
+  pt: 'Rota 21',
+  defaultPin: 'static-r21_boss',
+  defaultFloor: 'centro',
+  floors: [
+    {
+      id: 'norte',
+      label: 'Norte (costa e ilhotas)',
+      pt: 'Trecho norte da Rota 21',
+      rect: [-16, 20.5, 96, 64],
+    },
+    {
+      id: 'centro',
+      label: 'Centro (ilhota e Gyarados)',
+      pt: 'Trecho centro da Rota 21',
+      rect: [-16, 84.5, 96, 64],
+    },
+    {
+      id: 'sul',
+      label: 'Sul (mar e ilhotas)',
+      pt: 'Trecho sul da Rota 21',
+      rect: [-16, 148.5, 96, 65.5],
+    },
+  ],
+  intro:
+    'A Rota 21 inteira, desenhada da geometria do jogo: a rota do mar de Pallet Town, ao norte, rumo a Cinnabar Island, ao sul, recortada no canal das ilhotas de areia — o retângulo da rota nos arquivos é bem mais largo que o canal navegável. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Não há clareira secreta, construção, placa nem NPC nesta rota nos arquivos do jogo; os pescadores e nadadores ficam nas ilhotas e na água. Ao sul, o mar segue para Cinnabar Island sem chegada nomeada nos dados.',
+  pins: (map, origin) => [
+    sublocalPin(
+      origin,
+      'shore-lawn',
+      'Shore lawn',
+      'Gramado da costa',
+      [8, 24.5],
+      'Gramado na costa norte (centro da zona de spawn): Pidgey e Rattata, o Tangela de peso 1 e o Ditto furtivo de peso 0.',
+      'route_21_grass',
+    ),
+    sublocalPin(
+      origin,
+      'north-islets',
+      'North islets',
+      'Ilhotas do norte',
+      [14, 68.5],
+      'Ilhota de areia do trecho norte (centro da zona de spawn): Krabby, Spearow e Seel em terra de dia, Slowpoke, e o Kingler e o Dewgong de peso 10.',
+      'route_21_grove',
+    ),
+    sublocalPin(
+      origin,
+      'central-islet',
+      'Central islet',
+      'Ilhota central',
+      [29.5, 102.5],
+      'Ilhota de areia do trecho centro (centro da zona de spawn), com a Pearl escondida: Krabby, Spearow e Seel em terra de dia e Slowpoke.',
+      'route_21_grove',
+    ),
+    sublocalPin(
+      origin,
+      'south-islets',
+      'South islets',
+      'Ilhotas do sul',
+      [51, 191],
+      'Ilhota de areia do trecho sul (centro da zona de spawn): Krabby, Spearow e Seel em terra de dia, Slowpoke, e o Kingler e o Dewgong de peso 10.',
+      'route_21_grove',
+    ),
+    sublocalPin(
+      origin,
+      'sea',
+      'Sea',
+      'Mar (nadando)',
+      [17.2, 96],
+      'Mar do canal entre as ilhotas (centro das zonas de natação): Magikarp, Tentacool e Slowpoke nadando, Golduck e Slowbro de peso 10, o Vaporeon de peso 1 de dia e, à noite, Chinchou e o Lanturn de peso 4.',
+      'route_21_water',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r21_boss',
+      'Gyarados (estático)',
+      'Gyarados do canal',
+      'Encontro estático de nv. 40 na água, ao sul da ilhota central, com arena marcada nos dados.',
+    ),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          route21_wade: ['Fisherman Wade', 'Na ilhota do norte, com seis Magikarp.'],
+          route21_ronald: ['Fisherman Ronald', 'Na ilhota do oeste do trecho norte.'],
+          route21_lil: ['Swimmer Lil', 'Nadando em dupla com o Ian, no começo do trecho centro.'],
+          route21_ian: ['Swimmer Ian', 'Nadando em dupla com a Lil, no começo do trecho centro.'],
+          route21_spencer: ['Swimmer Spencer', 'Nadando ao sul da ilhota central.'],
+          route21_claude: ['Fisherman Claude', 'Na ilhota do sul do trecho centro.'],
+          route21_nolan: ['Fisherman Nolan', 'Na ilhota do começo do trecho sul.'],
+          route21_jack: ['Swimmer Jack', 'Nadando no leste do trecho sul.'],
+          route21_roland: ['Swimmer Roland', 'Nadando ao sul do Jack.'],
+          route21_jerome: ['Swimmer Jerome', 'Nadando no extremo sul do canal.'],
+        }[trainer.id],
+      ),
+    ),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r21_shore',
+      'Entrada norte (Pallet Town)',
+      'Chegada nomeada na costa norte: Pallet Town fica ao norte.',
+    ),
+  ],
+  tables: {
+    route_21_grass: table('route_21_grass', 'Gramado da costa', 'norte'),
+    route_21_grove: table(
+      'route_21_grove',
+      'Ilhotas (em terra)',
+      'centro',
+      'Encontros visíveis nas ilhotas de areia dos três trechos.',
+    ),
+    route_21_water: table('route_21_water', 'Mar da Rota 21 (nadando)', 'centro'),
+  },
+});
+
+// ---------- Rota 22 ----------
+const route22 = zone('route_22', {
+  id: 'route-22',
+  name: 'Route 22',
+  pt: 'Rota 22',
+  defaultPin: 'static-r22_primeape',
+  defaultFloor: 'oeste',
+  floors: [
+    {
+      id: 'oeste',
+      label: 'Oeste (portão e lago)',
+      pt: 'Trecho oeste da Rota 22',
+      rect: [-136, -152, 46, 60],
+    },
+    {
+      id: 'leste',
+      label: 'Leste (estrada e trilha)',
+      pt: 'Trecho leste da Rota 22',
+      rect: [-90, -152, 46, 60],
+    },
+  ],
+  intro:
+    'A Rota 22 inteira, desenhada da geometria do jogo: de Viridian City, a leste, ao portão da Pokémon League, a oeste — o lago do noroeste, a parada à beira do lago, a trilha do bosque ao sul da estrada e a Clareira dos Troncos Quebrados do Primeape. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Não há treinador de batalha nesta rota nos arquivos do jogo, só NPCs de conversa. O interior do portão da Liga não entra neste mapa; a placa do portão avisa que só passam treinadores com as oito insígnias.',
+  pins: (map, origin) => [
+    clearingPin(
+      map,
+      origin,
+      'r22_primeape',
+      'Clareira dos Troncos Quebrados',
+      'Clareira secreta ao sul da estrada: “algo grande e bravo está escondido nas árvores ao sul da estrada; ouvi ele partir um tronco em dois com um soco”, conta o montanhista preocupado junto ao portão.',
+    ),
+    sublocalPin(
+      origin,
+      'lake',
+      'Lake',
+      'Lago (nadando)',
+      [-111, -145],
+      'Lago do noroeste (centro da zona de natação): Magikarp, Poliwag e Goldeen nadando, Psyduck, Slowpoke e Corphish de peso 10, e à noite o Wooper de peso 10.',
+      'route_22_lake',
+    ),
+    sublocalPin(
+      origin,
+      'grove-trail',
+      'Grove trail',
+      'Trilha do bosque',
+      [-89, -122.6],
+      'Trilha estreita ao sul da estrada (centro da zona de spawn): Caterpie e Weedle de dia, Venonat e Oddish à noite, e Seedot e Hoothoot de peso 10.',
+      'route_22_grove',
+    ),
+    sublocalPin(
+      origin,
+      'road-grass',
+      'Road grass',
+      'Gramados da estrada',
+      [-75, -119],
+      'Gramado ao sul da estrada (centro da zona de spawn): Rattata e Mankey em manada, Spearow, Nidoran, Sentret e Zigzagoon de dia, e à noite Zubat em manada, Oddish, Meowth, Hoothoot e Nickit.',
+      'route_22',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'league_gate',
+      'Pokémon League gate',
+      'Portão da Pokémon League',
+      'Guarita do portão da Pokémon League no extremo oeste: só passam treinadores com as oito insígnias, avisa a placa ao lado. O interior não entra neste mapa.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r22_primeape',
+      'Primeape (estático)',
+      'Primeape da Clareira dos Troncos Quebrados',
+      'Encontro estático de nv. 15 na Clareira dos Troncos Quebrados, ao sul da estrada, com arena marcada nos dados.',
+    ),
+    ...map.npcs.map((npc) => {
+      const info = {
+        'Camper (east)': [
+          'npc-camper-r22',
+          'Camper',
+          'Acampante no leste da estrada: a Rota 22 sobe para a Pokémon League e o portão fica fechado até você ter as oito insígnias.',
+        ],
+        'Ranger (loop)': [
+          'npc-ranger-r22',
+          'Ranger',
+          'Guarda-parque junto à trilha: uma trilha estreita sai para o sul um pouco a oeste daqui e atravessa as árvores — cuidado com os troncos quebrados.',
+        ],
+        'Hiker (hill)': [
+          'npc-hiker-r22',
+          'Hiker',
+          'Montanhista na colina ao sul do lago: algo grande mexeu nas árvores ao sul da estrada e deixou pegadas maiores que as dele.',
+        ],
+        'Worried Hiker': [
+          'npc-worried-hiker-r22',
+          'Worried Hiker',
+          'Montanhista preocupado junto ao portão: algo grande e bravo está escondido nas árvores ao sul da estrada e partiu um tronco em dois com um soco — ele não vai lá hoje.',
+        ],
+      }[npc.name];
+      if (!info) throw new Error(`NPC sem descrição na Rota 22: ${npc.name}`);
+      return npcPin(npc, origin, ...info);
+    }),
+    ...map.signs.map((sign) => signPins({ ...map, signs: [sign] }, origin)[0]),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r22_east',
+      'Saída leste (Viridian City)',
+      'Chegada nomeada no extremo leste da estrada: Viridian City fica a leste, como diz a placa.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r22_clearing',
+      'Saída oeste (Rota 26)',
+      'Chegada nomeada no oeste, junto ao portão da Liga: a Rota 26 segue para oeste, rumo a New Bark Town.',
+    ),
+  ],
+  tables: {
+    route_22: table('route_22', 'Rota 22 (gramados da estrada)', 'leste'),
+    route_22_grove: table('route_22_grove', 'Trilha do bosque', 'leste'),
+    route_22_lake: table('route_22_lake', 'Lago (nadando)', 'oeste'),
+  },
+});
+
+// ---------- Rota 23 ----------
+const route23 = zone('route_23', {
+  id: 'route-23',
+  name: 'Route 23',
+  pt: 'Rota 23',
+  defaultPin: 'static-r23_fearow',
+  defaultFloor: 'norte',
+  floors: [
+    {
+      id: 'norte',
+      label: 'Norte (Victory Road e Fearow)',
+      pt: 'Trecho norte da Rota 23',
+      rect: [-168, -372, 64, 40],
+    },
+    {
+      id: 'centro-norte',
+      label: 'Centro-norte (terraços)',
+      pt: 'Trecho centro-norte da Rota 23',
+      rect: [-168, -332, 64, 60],
+    },
+    {
+      id: 'centro-sul',
+      label: 'Centro-sul (subida)',
+      pt: 'Trecho centro-sul da Rota 23',
+      rect: [-168, -272, 64, 60],
+    },
+    {
+      id: 'sul',
+      label: 'Sul (portão e rio)',
+      pt: 'Trecho sul da Rota 23',
+      rect: [-168, -212, 64, 60],
+    },
+  ],
+  intro:
+    'A Rota 23 inteira, desenhada da geometria do jogo: do portão da Pokémon League, ao sul, à boca da Victory Road, ao norte — o rio que corta a subida, os terraços de grama alta e o Poleiro do Fearow nas pedras do leste. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Todos os treinadores estão marcados como evitáveis nos dados. A placa da saída da Victory Road avisa que o Indigo Plateau ainda não está aberto. O interior do portão não entra neste mapa.',
+  pins: (map, origin) => [
+    clearingPin(
+      map,
+      origin,
+      'r23_fearow',
+      'Poleiro do Fearow',
+      'Clareira secreta nas pedras do leste, junto à boca da Victory Road: “um Fearow enorme faz ninho nas pedras a leste daqui; cuidado com a cabeça”, avisa o montanhista.',
+    ),
+    sublocalPin(
+      origin,
+      'river',
+      'River',
+      'Rio (nadando)',
+      [-136, -193],
+      'Rio que corta a subida no trecho sul (centro da zona de natação): Magikarp, Poliwag e Goldeen nadando, e o Poliwrath de peso 4.',
+      'route_23_river',
+    ),
+    sublocalPin(
+      origin,
+      'terraces',
+      'Terraces',
+      'Terraços de grama alta',
+      [-114, -222],
+      'Terraço de grama alta do leste (centro da zona de spawn): Primeape, Mankey em manada, Ekans, Spearow em manada e Fearow de dia, Arbok e Natu, o Pidgeot, o Skarmory e o Tyrogue de peso 4, e à noite Sandshrew em manada e Sandslash.',
+      'route_23',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'r23_league_gate',
+      'Pokémon League gate',
+      'Portão da Pokémon League',
+      'Guarita do portão da Pokémon League no extremo sul, vindo da Rota 22. O interior não entra neste mapa.',
+    ),
+    doorPin(
+      map,
+      origin,
+      'victory_road_1f',
+      'Victory Road entrance',
+      'Entrada da Victory Road',
+      'Boca da Victory Road no trecho norte — o mapa interno da Victory Road já está na wiki.',
+    ),
+    doorPin(
+      map,
+      origin,
+      'victory_road_2f',
+      'Victory Road exit',
+      'Saída da Victory Road',
+      'Saída da Victory Road no trecho norte: a placa avisa que o Indigo Plateau ainda não está aberto.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r23_fearow',
+      'Fearow (estático)',
+      'Fearow do Poleiro',
+      'Encontro estático de nv. 52 no Poleiro do Fearow, nas pedras do leste, com arena marcada nos dados. O Max Elixir escondido está junto ao poleiro.',
+    ),
+    ...map.npcs.map((npc) => {
+      const info = {
+        'Hiker (mouth)': [
+          'npc-hiker-r23',
+          'Hiker',
+          'Montanhista junto à boca da Victory Road: a caverna está cheia de pedras que só um Pokémon forte o bastante para aprender Strength consegue empurrar, e um Fearow enorme faz ninho nas pedras a leste.',
+        ],
+        'Cooltrainer (bank)': [
+          'npc-cooltrainer-r23',
+          'Cooltrainer',
+          'Treinador na margem do rio: todo mundo aqui em cima tem as oito insígnias e os treinadores desta estrada não pegam leve.',
+        ],
+      }[npc.name];
+      if (!info) throw new Error(`NPC sem descrição na Rota 23: ${npc.name}`);
+      return npcPin(npc, origin, ...info);
+    }),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          cooltrainer_naomi: [
+            'Cooltrainer Naomi',
+            'Na subida do trecho centro-sul — dá para passar sem batalhar.',
+          ],
+          black_belt_daisuke: [
+            'Black Belt Daisuke',
+            'Na subida do trecho centro-sul — dá para passar sem batalhar.',
+          ],
+          tamer_vincent: [
+            'Tamer Vincent',
+            'No fim do trecho centro-sul — dá para passar sem batalhar.',
+          ],
+          cooltrainer_caroline: [
+            'Cooltrainer Caroline',
+            'Nos terraços do trecho centro-norte — dá para passar sem batalhar.',
+          ],
+          cooltrainer_rolando: [
+            'Cooltrainer Rolando',
+            'Perto do topo da subida — dá para passar sem batalhar.',
+          ],
+        }[trainer.id],
+      ),
+    ),
+    ...map.signs.map((sign) => signPins({ ...map, signs: [sign] }, origin)[0]),
+    ...map.items.map((item) => itemPin(item, origin)),
+  ],
+  tables: {
+    route_23: table('route_23', 'Rota 23 (terraços)', 'centro-sul'),
+    route_23_river: table('route_23_river', 'Rio (nadando)', 'sul'),
+  },
+});
+
+// ---------- Rota 24 ----------
+const route24 = zone('route_24', {
+  id: 'route-24',
+  name: 'Route 24',
+  pt: 'Rota 24',
+  defaultPin: 'route24_cale',
+  defaultFloor: 'sul',
+  floors: [
+    {
+      id: 'norte',
+      label: 'Norte (fim da ponte)',
+      pt: 'Trecho norte da Rota 24',
+      rect: [456, -546, 48, 40],
+    },
+    {
+      id: 'sul',
+      label: 'Sul (Ponte Nugget)',
+      pt: 'Trecho sul da Rota 24',
+      rect: [456, -506, 48, 40],
+    },
+  ],
+  intro:
+    'A Rota 24 inteira, desenhada da geometria do jogo: a Ponte Nugget ao norte de Cerulean City, com os cinco treinadores do desafio em fila, o lago a leste e os juncos a oeste, até a saída para a Rota 25 e a Casa do Mar. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Não há clareira secreta nem estático nesta rota nos arquivos do jogo. O fiscal da ponte avisa: vença os cinco da ponte antes do grande desafio.',
+  pins: (map, origin) => [
+    sublocalPin(
+      origin,
+      'nugget-bridge',
+      'Nugget Bridge',
+      'Ponte Nugget',
+      [478, -492],
+      'Ponte sobre o lago (centro da ponte nos dados): os cinco treinadores do desafio ficam em fila nela, do Cale, ao sul, ao Ethan, ao norte.',
+    ),
+    sublocalPin(
+      origin,
+      'reeds',
+      'Reeds',
+      'Juncos do oeste',
+      [466.5, -521.5],
+      'Juncos e grama alta a oeste da ponte (centro da zona de spawn): Rattata e Bellsprout em manada e Pidgey de dia, o Abra que foge, Sunkern e o Pidgeotto de peso 4, e à noite Bellsprout e Oddish em manada.',
+      'route_24',
+    ),
+    sublocalPin(
+      origin,
+      'lake',
+      'Lake',
+      'Lago (nadando)',
+      [493, -480.5],
+      'Lago a leste da ponte (centro da zona de natação): Magikarp, Poliwag e Goldeen nadando, e o Squirtle de peso 0,3 de dia.',
+      'route_24_water',
+    ),
+    ...map.npcs.map((npc) => {
+      const info = {
+        'Nugget steward': [
+          'npc-steward-r24',
+          'Nugget steward',
+          'Fiscal da Ponte Nugget, no fim da ponte: vença os cinco da ponte antes do grande desafio.',
+        ],
+        Fisher: [
+          'npc-fisher-r24',
+          'Fisher',
+          'Pescador na margem oeste do lago: os juncos estão cheios de Pokémon inseto e o lago vai até o mar.',
+        ],
+        Lass: [
+          'npc-lass-r24',
+          'Lass',
+          'Garota na margem leste: vem ver o lago, e os Pokémon inseto adoram os juncos do outro lado.',
+        ],
+      }[npc.name];
+      if (!info) throw new Error(`NPC sem descrição na Rota 24: ${npc.name}`);
+      return npcPin(npc, origin, ...info);
+    }),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          route24_cale: ['Bug Catcher Cale', 'Primeiro dos cinco da Ponte Nugget, no sul da ponte.'],
+          route24_ali: ['Lass Ali', 'Segunda dos cinco da Ponte Nugget.'],
+          route24_timmy: ['Youngster Timmy', 'Terceiro dos cinco da Ponte Nugget.'],
+          route24_reli: ['Lass Reli', 'Quarta dos cinco da Ponte Nugget.'],
+          route24_ethan: ['Camper Ethan', 'Quinto dos cinco da Ponte Nugget, no norte da ponte.'],
+          route24_rocket: [
+            'Team Rocket Grunt',
+            'No fim da ponte, depois dos cinco do desafio: oferece entrar para a Equipe Rocket.',
+          ],
+          route24_shane: [
+            'Camper Shane',
+            'Nos juncos a oeste da ponte — dá para passar sem batalhar.',
+          ],
+        }[trainer.id],
+      ),
+    ),
+    ...map.signs.map((sign) => signPins({ ...map, signs: [sign] }, origin)[0]),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r24_south',
+      'Entrada sul (Cerulean City)',
+      'Chegada nomeada no extremo sul da ponte: Cerulean City fica ao sul.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r24_east',
+      'Saída leste (Rota 25)',
+      'Chegada nomeada no leste do trecho norte: a Rota 25 segue para a Casa do Mar, como diz a placa.',
+    ),
+  ],
+  tables: {
+    route_24: table('route_24', 'Rota 24 (juncos e gramados)', 'norte'),
+    route_24_water: table('route_24_water', 'Lago (nadando)', 'sul'),
+  },
+});
+
+// ---------- Rota 25 ----------
+const route25 = zone('route_25', {
+  id: 'route-25',
+  name: 'Route 25',
+  pt: 'Rota 25',
+  defaultPin: 'sea_cottage',
+  defaultFloor: 'leste',
+  floors: [
+    {
+      id: 'oeste',
+      label: 'Oeste (estrada do cabo)',
+      pt: 'Trecho oeste da Rota 25',
+      rect: [504, -546, 71, 44],
+    },
+    {
+      id: 'leste',
+      label: 'Leste (Casa do Mar e mirante)',
+      pt: 'Trecho leste da Rota 25',
+      rect: [575, -546, 73, 44],
+    },
+    {
+      id: 'promontorio-oeste',
+      label: 'Promontório oeste (enseada e acampamento)',
+      pt: 'Promontório oeste da Rota 25',
+      rect: [504, -580, 72, 34],
+    },
+    {
+      id: 'promontorio-leste',
+      label: 'Promontório leste (poças e farol)',
+      pt: 'Promontório leste da Rota 25',
+      rect: [576, -580, 72, 34],
+    },
+  ],
+  intro:
+    'A Rota 25 inteira, desenhada da geometria do jogo: a estrada do cabo de Cerulean, da Ponte Nugget, a oeste, à Casa do Mar e ao mirante do Gyarados, a leste, e o promontório ao norte — a Enseada Escondida, o Acampamento dos Observadores de Estrelas, as Poças da Maré e o Farol do Cabo. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Entradas marcadas “nadando” são da enseada sob a Casa do Mar, do mar a leste e das poças do promontório. Misty e Bill só aparecem no mirante durante o evento do Gyarados, segundo os dados.',
+  pins: (map, origin) => [
+    clearingPin(
+      map,
+      origin,
+      'r25n_enseada',
+      'Enseada Escondida',
+      'Clareira secreta no extremo oeste do promontório: “ela vem nas marés calmas; não chame, espere”, diz a placa da enseada.',
+      'route_25_enseada',
+    ),
+    sublocalPin(
+      origin,
+      'cape-grass',
+      'Cape grass',
+      'Gramados da estrada do cabo',
+      [545.5, -521],
+      'Gramado ao sul da estrada (centro da zona de spawn): Rattata e Bellsprout em manada e Pidgey de dia, o Abra que foge, o Pidgeotto e o Buneary de peso 4, e à noite Bellsprout e Oddish em manada.',
+      'route_25',
+    ),
+    sublocalPin(
+      origin,
+      'cottage-cove',
+      'Cottage cove',
+      'Enseada da Casa do Mar (nadando)',
+      [606, -509],
+      'Enseada sob a Casa do Mar (centro da zona de natação): só Krabby nadando, e o Staryu estático escondido na água.',
+      'route_25_cove',
+    ),
+    sublocalPin(
+      origin,
+      'east-sea',
+      'East sea',
+      'Mar do leste (nadando)',
+      [634, -521],
+      'Mar a leste do cabo (centro da zona de natação): Magikarp, Poliwag e Goldeen nadando, o Clauncher de peso 10 e o Squirtle de peso 0,3 de dia.',
+      'route_25_water',
+    ),
+    sublocalPin(
+      origin,
+      'tide-pools',
+      'Tide Pools',
+      'Poças da Maré',
+      [572, -566.3],
+      'Poças da maré do promontório (centro da zona de spawn): Krabby e Shellder, e o Staryu e o Corphish de peso 10. “O que o mar esquece na maré baixa; olhe, não cutuque — parte disso cutuca de volta”, avisa a placa.',
+      'route_25_pocas',
+    ),
+    sublocalPin(
+      origin,
+      'wind-field',
+      'Wind Field',
+      'Campo do Vento (manada)',
+      [546.4, -562.4],
+      'Campo aberto do promontório (centro da zona de manada): Pidgey em manada de 4 a 6 de dia, Wingull e Mareep em manada, e à noite Oddish em manada e Hoothoot em manada.',
+      'route_25_promontorio_horda',
+    ),
+    sublocalPin(
+      origin,
+      'headland',
+      'Cape Headland',
+      'Promontório do Cabo',
+      [608, -563],
+      'Gramado do promontório junto ao farol (centro da zona de spawn): Mareep, Pidgey e Bellsprout em manada, Wingull em manada e Electrike de dia, o Abra e o Pidgeotto de peso 4, e à noite Oddish, Hoothoot e Murkrow.',
+      'route_25_promontorio',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'sea_cottage',
+      'Sea Cottage',
+      'Casa do Mar',
+      'Casa de Bill no cabo de Cerulean: “Bill mora aqui!”, diz a placa. O interior não entra neste mapa; a Casa do Mar também tem mapa próprio na wiki.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r25_staryu',
+      'Staryu (estático)',
+      'Staryu da enseada',
+      'Encontro estático escondido de nv. 16 na água da enseada sob a Casa do Mar, com arena marcada nos dados.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r25_gyarados',
+      'Gyarados (estático)',
+      'Gyarados do mirante',
+      'Encontro estático de nv. 27 na água junto ao mirante, no evento com Misty e Bill, com arena marcada nos dados.',
+    ),
+    ...map.npcs.map((npc) => {
+      const info = {
+        Fisherman: [
+          'npc-fisherman-r25',
+          'Fisherman',
+          'Pescador na costa sul do cabo: o mar é calmo ao longo do cabo, mas depois da casa a água se agita.',
+        ],
+        Hiker: [
+          'npc-hiker-r25',
+          'Hiker',
+          'Montanhista no oco da estrada: antes o pessoal se espremia junto à árvore velha; agora a passagem está aberta.',
+        ],
+        Misty: [
+          'npc-misty-r25',
+          'Misty',
+          'Misty no mirante, durante o evento do Gyarados: “fique para trás, este Gyarados está fora de controle!”',
+        ],
+        Bill: [
+          'npc-bill-r25',
+          'Bill',
+          'Bill no mirante, durante o evento do Gyarados: “aquele Gyarados está enlouquecendo!”',
+        ],
+        Beauty: [
+          'npc-beauty-r25',
+          'Beauty',
+          'Moça no jardim da Casa do Mar: quem vem ao cabo de Cerulean deveria vir acompanhado, diz ela.',
+        ],
+        Man: [
+          'npc-man-r25',
+          'Man',
+          'Homem no jardim da Casa do Mar: a casa de Bill fica logo ali no cabo, algo grande se mexeu junto ao penhasco e há uma brecha na cerca do jardim que desce para a enseada.',
+        ],
+        'Marine Biologist Coral': [
+          'npc-coral-r25',
+          'Marine Biologist Coral',
+          'Bióloga marinha Coral junto às Poças da Maré do promontório.',
+        ],
+        'Astronomer Vega': [
+          'npc-vega-r25',
+          'Astronomer Vega',
+          'Astrônoma Vega no Acampamento dos Observadores de Estrelas: “silêncio depois do anoitecer; as estrelas são tímidas, e a Vega também”, pede a placa.',
+        ],
+      }[npc.name];
+      if (!info) throw new Error(`NPC sem descrição na Rota 25: ${npc.name}`);
+      return npcPin(npc, origin, ...info);
+    }),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          route25_franklin: ['Hiker Franklin', 'Na estrada do cabo, no começo do trecho oeste.'],
+          route25_joey: ['Youngster Joey', 'Na estrada do cabo, a leste do Franklin.'],
+          route25_dan: ['Youngster Dan', 'Na estrada do cabo, com um Slowpoke só.'],
+          route25_flint: ['Camper Flint', 'Na estrada do cabo, a leste do Dan.'],
+          route25_chad: ['Youngster Chad', 'Na estrada do cabo, perto do fim do trecho oeste.'],
+          route25_haley: ['Lass Haley', 'Na estrada do cabo, já no trecho leste.'],
+          route25_wayne: [
+            'Hiker Wayne',
+            'Nos gramados ao sul da estrada — dá para passar sem batalhar.',
+          ],
+          route25_kelsey: [
+            'Picnicker Kelsey',
+            'Nos gramados ao sul da estrada — dá para passar sem batalhar.',
+          ],
+          route25_nob: [
+            'Hiker Nob',
+            'Nos gramados ao sul da estrada — dá para passar sem batalhar.',
+          ],
+          pue_r25n_bird_alceu: [
+            'Bird Keeper Alceu',
+            'No promontório, perto do farol: o vento do cabo levanta qualquer coisa com penas.',
+          ],
+          pue_r25n_fisher_noronha: [
+            'Fisherman Noronha',
+            'Junto às Poças da Maré do promontório.',
+          ],
+          pue_r25n_ace_lumen: [
+            'Cooltrainer Lúmen',
+            'Na passagem do promontório, entre o acampamento e o farol.',
+          ],
+          pue_r25n_camper_tobias: [
+            'Camper Tobias',
+            'No Acampamento dos Observadores de Estrelas do promontório.',
+          ],
+        }[trainer.id],
+      ),
+    ),
+    ...map.signs.map((sign) => signPins({ ...map, signs: [sign] }, origin)[0]),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r25_west',
+      'Entrada oeste (Rota 24)',
+      'Chegada nomeada no extremo oeste da estrada: a Rota 24 e a Ponte Nugget ficam a oeste.',
+    ),
+  ],
+  tables: {
+    route_25: table('route_25', 'Rota 25 (gramados da estrada)', 'oeste'),
+    route_25_cove: table('route_25_cove', 'Enseada da Casa do Mar (nadando)', 'leste'),
+    route_25_water: table('route_25_water', 'Mar da Rota 25 (nadando)', 'leste'),
+    route_25_enseada: table('route_25_enseada', 'Enseada Escondida (nadando)', 'promontorio-oeste'),
+    route_25_pocas: table('route_25_pocas', 'Poças da Maré', 'promontorio-oeste'),
+    route_25_promontorio: table(
+      'route_25_promontorio',
+      'Promontório do Cabo',
+      'promontorio-leste',
+    ),
+    route_25_promontorio_horda: table(
+      'route_25_promontorio_horda',
+      'Campo do Vento (manada)',
+      'promontorio-oeste',
+    ),
+  },
+});
+
+// ---------- Casa do Mar (Sea Cottage) ----------
+// Sem arquivo próprio nos dados: recorte da Rota 25 ao redor da casa,
+// com as posições reais dela (ver nota da zona).
+const seaCottage = zone('route_25', {
+  id: 'sea-cottage',
+  name: 'Sea Cottage',
+  pt: 'Casa do Mar',
+  defaultPin: 'sea_cottage',
+  defaultFloor: 'casa-e-mirante',
+  floors: [
+    {
+      id: 'casa-e-mirante',
+      label: 'Casa, jardim e mirante',
+      pt: 'Casa do Mar, jardim e mirante',
+      rect: [592, -552, 56, 48],
+    },
+  ],
+  intro:
+    'A Casa do Mar desenhada da geometria da Rota 25: a casa de Bill no cabo de Cerulean, o jardim com a brecha na cerca que desce para a enseada e o mirante onde Misty e Bill enfrentam o Gyarados. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'A Casa do Mar não tem arquivo de mapa próprio nos dados do jogo: este é um recorte da Rota 25 ao redor da casa, só com posições reais dela — nenhum pino inventado. O interior da casa não entra neste mapa. Misty e Bill só aparecem no mirante durante o evento do Gyarados, segundo os dados.',
+  pins: (map, origin) => [
+    sublocalPin(
+      origin,
+      'cottage-cove',
+      'Cottage cove',
+      'Enseada da Casa do Mar (nadando)',
+      [606, -509],
+      'Enseada sob a Casa do Mar (centro da zona de natação): só Krabby nadando, e o Staryu estático escondido na água.',
+      'route_25_cove',
+    ),
+    sublocalPin(
+      origin,
+      'lookout',
+      'Lookout',
+      'Mirante do cabo',
+      [625, -532],
+      'Mirante no extremo leste do cabo (chegada nomeada nos dados): é daqui que Misty e Bill veem o Gyarados na água.',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'sea_cottage',
+      'Sea Cottage',
+      'Casa do Mar',
+      'Casa de Bill no cabo de Cerulean: “Bill mora aqui!”, diz a placa. O interior não entra neste mapa.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r25_staryu',
+      'Staryu (estático)',
+      'Staryu da enseada',
+      'Encontro estático escondido de nv. 16 na água da enseada sob a Casa do Mar, com arena marcada nos dados.',
+    ),
+    staticPin(
+      map,
+      origin,
+      'r25_gyarados',
+      'Gyarados (estático)',
+      'Gyarados do mirante',
+      'Encontro estático de nv. 27 na água junto ao mirante, no evento com Misty e Bill, com arena marcada nos dados.',
+    ),
+    ...map.npcs
+      .filter((npc) => ['Misty', 'Bill', 'Beauty', 'Man'].includes(npc.name))
+      .map((npc) => {
+        const info = {
+          Misty: [
+            'npc-misty-sea-cottage',
+            'Misty',
+            'Misty no mirante, durante o evento do Gyarados: “fique para trás, este Gyarados está fora de controle!”',
+          ],
+          Bill: [
+            'npc-bill-sea-cottage',
+            'Bill',
+            'Bill no mirante, durante o evento do Gyarados: “aquele Gyarados está enlouquecendo!”',
+          ],
+          Beauty: [
+            'npc-beauty-sea-cottage',
+            'Beauty',
+            'Moça no jardim da Casa do Mar: quem vem ao cabo de Cerulean deveria vir acompanhado, diz ela.',
+          ],
+          Man: [
+            'npc-man-sea-cottage',
+            'Man',
+            'Homem no jardim da Casa do Mar: a casa de Bill fica logo ali no cabo, algo grande se mexeu junto ao penhasco e há uma brecha na cerca do jardim que desce para a enseada.',
+          ],
+        }[npc.name];
+        return npcPin(npc, origin, ...info);
+      }),
+    ...signPins(
+      { ...map, signs: map.signs.filter((sign) => sign.name === 'SeaCottageSign') },
+      origin,
+    ),
+    ...map.items
+      .filter((item) => item.uid === 'r25_hidden_ether')
+      .map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r25_cottage',
+      'Porta da Casa do Mar',
+      'Chegada nomeada em frente à casa, no jardim do cabo.',
+    ),
+  ],
+  tables: {
+    route_25_cove: table('route_25_cove', 'Enseada da Casa do Mar (nadando)', 'casa-e-mirante'),
+    route_25_water: table('route_25_water', 'Mar da Rota 25 (nadando)', 'casa-e-mirante'),
+  },
+});
+
+// ---------- Rota 26 ----------
+const route26 = zone('route_26', {
+  id: 'route-26',
+  name: 'Route 26',
+  pt: 'Rota 26',
+  defaultPin: 'pond',
+  defaultFloor: 'centro',
+  floors: [
+    {
+      id: 'oeste',
+      label: 'Oeste (chegada a New Bark)',
+      pt: 'Trecho oeste da Rota 26',
+      rect: [-356, -150, 72, 70],
+    },
+    {
+      id: 'centro',
+      label: 'Centro (lagoa e parada)',
+      pt: 'Trecho centro da Rota 26',
+      rect: [-284, -150, 74, 70],
+    },
+    {
+      id: 'leste',
+      label: 'Leste (posto do vale)',
+      pt: 'Trecho leste da Rota 26',
+      rect: [-210, -150, 74, 70],
+    },
+  ],
+  intro:
+    'A Rota 26 inteira, desenhada da geometria do jogo: do posto do Vale do Oeste, a leste, a New Bark Town, a oeste — a lagoa do centro, a Parada do Quebra-Vento e os gramados ventosos do vale. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'Não há clareira secreta nem estático nesta rota nos arquivos do jogo. A placa do posto avisa, em inglês e português: só passam treinadores com quatro insígnias de ginásio.',
+  pins: (map, origin) => [
+    sublocalPin(
+      origin,
+      'pond',
+      'Pond',
+      'Lagoa (nadando)',
+      [-257, -140.5],
+      'Lagoa do trecho centro (centro da zona de natação): Wooper, Quagsire, Marill e Azumarill nadando.',
+      'route_26_lake',
+    ),
+    sublocalPin(
+      origin,
+      'valley-grass',
+      'Valley grass',
+      'Gramados do vale',
+      [-228, -138],
+      'Gramado do vale (centro da zona de spawn): Sentret e Hoothoot em manada, Furret, Hoppip, Skiploom, Jumpluff, Mareep, Flaaffy e Ampharos de dia, e à noite Noctowl, Spinarak, Ariados, Murkrow, Natu, Xatu e o Misdreavus de peso 3.',
+      'route_26',
+    ),
+    sublocalPin(
+      origin,
+      'windbreak-rest',
+      'Windbreak Rest Stop',
+      'Parada do Quebra-Vento',
+      [-250, -106],
+      'Parada ao norte da estrada (chegada nomeada nos dados): “recupere o fôlego antes da subida para New Bark”, diz a placa bilíngue.',
+    ),
+    ...map.npcs
+      .filter((npc) => npc.node !== 'NPC_GateGuardOpen')
+      .map((npc) => {
+        const info = {
+          NPC_GateGuardClosed: [
+            'npc-valley-guard-r26',
+            'Valley Guard',
+            'Guarda do Vale no posto do trecho leste: só passam treinadores com quatro insígnias de ginásio, avisa a placa do posto.',
+          ],
+          NPC_PondHiker: [
+            'npc-pond-hiker-r26',
+            'Hiker',
+            'Montanhista junto à lagoa do trecho centro.',
+          ],
+          NPC_RestRanger: [
+            'npc-rest-ranger-r26',
+            'Ranger',
+            'Guarda-parque na Parada do Quebra-Vento.',
+          ],
+          NPC_KiteKid: [
+            'npc-kite-kid-r26',
+            'Kite Kid',
+            'Menino da pipa na chegada a New Bark Town, no trecho oeste.',
+          ],
+        }[npc.node];
+        if (!info) throw new Error(`NPC sem descrição na Rota 26: ${npc.node}`);
+        return npcPin(npc, origin, ...info);
+      }),
+    ...map.trainers.map((trainer) =>
+      trainerPin(
+        trainer,
+        origin,
+        ...{
+          pue_r26_camper_davi: [
+            'Camper Davi',
+            'Na estrada do trecho leste: o vento daqui faz os Pokémon dele correrem mais rápido.',
+          ],
+          pue_r26_lass_lia: ['Lass Lia', 'Nos gramados do norte do trecho leste.'],
+          pue_r26_hiker_bento: ['Hiker Bento', 'Na estrada do trecho centro, a oeste da lagoa.'],
+          pue_r26_bird_keeper_rafa: [
+            'Bird Keeper Rafa',
+            'Nos gramados do norte do trecho centro.',
+          ],
+          pue_r26_picnicker_mel: ['Picnicker Mel', 'Na estrada do trecho oeste.'],
+          pue_r26_cooltrainer_iris: [
+            'Cooltrainer Iris',
+            'Nos gramados do norte do trecho oeste, perto de New Bark Town.',
+          ],
+        }[trainer.id],
+      ),
+    ),
+    ...map.signs.map((sign) => signPins({ ...map, signs: [sign] }, origin, 1)[0]),
+    ...map.items.map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'r26_east',
+      'Entrada leste (Rota 22)',
+      'Chegada nomeada no extremo leste da estrada: a Rota 22 segue para Viridian City, como diz a placa.',
+    ),
+    arrivalPin(
+      map,
+      origin,
+      'r26_west',
+      'Saída oeste (New Bark Town)',
+      'Chegada nomeada no extremo oeste da estrada: New Bark Town, “onde o vento faz os moinhos girarem”, diz a placa.',
+    ),
+  ],
+  tables: {
+    route_26: table('route_26', 'Rota 26 (gramados do vale)', 'centro'),
+    route_26_lake: table('route_26_lake', 'Lagoa (nadando)', 'centro'),
+  },
+});
+
+// ---------- Mill Hill (Morro dos Moinhos) ----------
+// Sem arquivo próprio nos dados: faixa oeste do mapa de Galeford
+// (New Bark Town), com as posições reais dela (ver nota da zona).
+const millHill = zone('galeford_city', {
+  id: 'mill-hill',
+  name: 'Mill Hill',
+  pt: 'Morro dos Moinhos',
+  defaultPin: 'mill-hill-top',
+  defaultFloor: 'norte',
+  floors: [
+    {
+      id: 'norte',
+      label: 'Norte (topo e moinhos)',
+      pt: 'Topo do Morro dos Moinhos',
+      rect: [-490, -172, 40, 58],
+    },
+    {
+      id: 'sul',
+      label: 'Sul (fazenda e estrada oeste)',
+      pt: 'Sul do Morro dos Moinhos',
+      rect: [-490, -114, 40, 58],
+    },
+  ],
+  intro:
+    'O Morro dos Moinhos desenhado da geometria de New Bark Town: o topo ventoso a noroeste da cidade, a casa do zelador, a estrada oeste fechada por deslizamento e a Fazenda da Brisa ao sul. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.',
+  note: 'O Morro dos Moinhos não tem arquivo de mapa próprio nos dados do jogo: este é um recorte da faixa oeste do mapa de Galeford (New Bark Town), só com posições reais dele — nenhum pino inventado. A cidade em si entra no lote das cidades. O rio da borda leste do recorte é o rio de New Bark Town.',
+  pins: (map, origin) => [
+    sublocalPin(
+      origin,
+      'mill-hill-top',
+      'Mill Hill',
+      'Topo do Morro dos Moinhos',
+      [-475, -162],
+      'Topo do morro (centro da zona de spawn): Hoppip, Skiploom e Jumpluff que fogem de dia, Natu, Xatu e Yanma, o Skarmory de peso 3 e, à noite, Murkrow. “Cuidado com as pás!”, avisa a placa do morro.',
+      'galeford_hill',
+    ),
+    sublocalPin(
+      origin,
+      'river-edge',
+      'River edge',
+      'Rio de New Bark (nadando)',
+      [-458, -136],
+      'Rio na borda leste do recorte (centro da zona de natação): Marill, Azumarill, Wooper e Quagsire nadando, Remoraid, Octillery e o Qwilfish de peso 6.',
+      'galeford_river',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'gf_keeper_house',
+      "Keeper's house",
+      'Casa do zelador',
+      'Casa do zelador no topo do morro, junto à chegada nomeada do Morro dos Moinhos. O interior não entra neste mapa.',
+    ),
+    buildingPin(
+      map,
+      origin,
+      'gf_farm_house',
+      'Breeze Farm house',
+      'Casa da Fazenda da Brisa',
+      'Casa da Fazenda da Brisa, ao sul do morro: “leite Moomoo fresco e lã de Mareep”, diz a placa da fazenda. O interior não entra neste mapa.',
+    ),
+    ...map.npcs
+      .filter((npc) =>
+        ['NPC_HillKid', 'NPC_WestGuard', 'NPC_MillWorker', 'NPC_Farmer'].includes(npc.node),
+      )
+      .map((npc) => {
+        const info = {
+          NPC_HillKid: ['npc-hill-kid', 'Kid', 'Menino no topo do Morro dos Moinhos.'],
+          NPC_WestGuard: [
+            'npc-west-guard',
+            'Road Guard',
+            'Guarda da estrada oeste: a placa avisa que a estrada está fechada por deslizamento, com obras em andamento.',
+          ],
+          NPC_MillWorker: ['npc-miller', 'Miller', 'Moleiro ao sul do morro, junto aos moinhos.'],
+          NPC_Farmer: [
+            'npc-farmer-ilda',
+            'Farmer Ilda',
+            'Fazendeira Ilda na Fazenda da Brisa, ao sul do morro.',
+          ],
+        }[npc.node];
+        return npcPin(npc, origin, ...info);
+      }),
+    ...map.signs
+      .filter((sign) => ['HillSign', 'WestRoadSign', 'FarmSign'].includes(sign.name))
+      .map((sign) => signPins({ ...map, signs: [sign] }, origin, 1)[0]),
+    ...map.items
+      .filter((item) =>
+        ['pue_gf_hidden_nugget', 'pue_gf_hill_soothe_bell', 'pue_gf_hidden_max_repel'].includes(
+          item.uid,
+        ),
+      )
+      .map((item) => itemPin(item, origin)),
+    arrivalPin(
+      map,
+      origin,
+      'gf_mill_hill',
+      'Chegada ao Morro dos Moinhos',
+      'Chegada nomeada no topo do morro, junto à casa do zelador.',
+    ),
+  ],
+  tables: {
+    galeford_hill: table('galeford_hill', 'Morro dos Moinhos', 'norte'),
+    galeford_river: table('galeford_river', 'Rio de New Bark (nadando)', 'norte'),
+  },
+});
+
 const out = {
   version: 'PUE 1.0.11',
   source:
-    'data/maps/route_1.json a route_20.json, data/encounters/route_*.json, pond_swim.json, power_plant_lot.json e data/trainers.json do PUE 1.0.11',
+    'data/maps/route_1.json a route_26.json e galeford_city.json, data/encounters/route_*.json, pond_swim.json, power_plant_lot.json, galeford_hill.json, galeford_river.json e data/trainers.json do PUE 1.0.11',
   zones: {
     'route-1': route1,
     'route-2': route2,
@@ -3874,6 +4996,14 @@ const out = {
     'route-18': route18,
     'route-19': route19,
     'route-20': route20,
+    'route-21': route21,
+    'route-22': route22,
+    'route-23': route23,
+    'route-24': route24,
+    'route-25': route25,
+    'sea-cottage': seaCottage,
+    'route-26': route26,
+    'mill-hill': millHill,
   },
 };
 writeFileSync(
