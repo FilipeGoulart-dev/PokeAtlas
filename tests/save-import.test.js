@@ -234,3 +234,35 @@ test('resumo de outro save menor também valida e descreve sem inventar dados', 
   assert.equal(view.insignias.length, 0);
   assert.equal(summarySpeciesIds(summary).length, 0);
 });
+
+test('resumo guarda relógio do jogo e zonas visitadas para a Caça Alfa, com ida-e-volta', () => {
+  const summary = resumo();
+  assert.equal(summary.relogio_jogo_minutos, 4059.51);
+  assert.deepEqual(summary.zonas_visitadas, [
+    'pallet_town',
+    'pallet_woods',
+    'pewter_city',
+    'route_1',
+    'route_2',
+    'route_22',
+    'route_26',
+    'route_3',
+    'viridian_city',
+    'viridian_forest',
+    'viridian_old_woods',
+  ]);
+  // Ida-e-volta pelo localStorage/exportação preserva os campos novos.
+  const restored = sanitizeSaveSummary(JSON.parse(JSON.stringify(summary)));
+  assert.equal(restored.relogio_jogo_minutos, 4059.51);
+  assert.deepEqual(restored.zonas_visitadas, summary.zonas_visitadas);
+  const exported = parseResumoExport(JSON.stringify(summary));
+  assert.equal(exported.relogio_jogo_minutos, 4059.51);
+  assert.deepEqual(exported.zonas_visitadas, summary.zonas_visitadas);
+  // Resumo antigo, sem os campos: relógio fica a informar (null), nunca 0.
+  const legacy = JSON.parse(JSON.stringify(summary));
+  delete legacy.relogio_jogo_minutos;
+  delete legacy.zonas_visitadas;
+  const restoredLegacy = sanitizeSaveSummary(legacy);
+  assert.equal(restoredLegacy.relogio_jogo_minutos, null);
+  assert.deepEqual(restoredLegacy.zonas_visitadas, []);
+});

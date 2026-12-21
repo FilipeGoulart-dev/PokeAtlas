@@ -103,10 +103,18 @@ test('ciclo e patrulha são estimativas das constantes do código', () => {
   assert.ok(Math.abs(alphaHuntMinutes() - 15) < 1);
   assert.ok(Math.abs(alphaHuntMinutes(ALPHA_CHANCE, { target: 0.9 }) - 33) < 1);
   assert.ok(Math.abs(alphaHuntMinutes(ALPHA_CHANCE, { target: 0.99 }) - 66) < 1);
-  // Patrulha de 4 zonas: ~411 manadas/hora, média ~3,6 min.
-  assert.equal(ALPHA_PATROLS.length, 4);
-  for (const patrol of ALPHA_PATROLS) assert.equal(patrol.zones, 4);
-  assert.ok(Math.abs(alphaHuntMinutes(ALPHA_CHANCE, { zones: 4 }) - 3.6) < 0.2);
-  assert.ok(Math.abs(alphaHuntMinutes(ALPHA_CHANCE, { zones: 4, target: 0.9 }) - 8.3) < 0.3);
-  assert.ok(Math.abs(alphaHuntMinutes(ALPHA_CHANCE, { zones: 4, target: 0.99 }) - 16.5) < 0.6);
+  // Patrulha realista de 3 zonas (21/12/2026): ~309 manadas/hora,
+  // ~12,4 Alfas esperados/hora, média ~5 min, 90% ~11 min.
+  assert.equal(ALPHA_PATROLS.length, 5);
+  for (const patrol of ALPHA_PATROLS) assert.equal(patrol.zones, 3);
+  assert.deepEqual(
+    ALPHA_PATROLS.map((patrol) => patrol.id),
+    ['rota-13-dia', 'rota-14-dia', 'rotas-16-17-dia', 'rotas-24-25-dia', 'rotas-24-25-noite'],
+  );
+  const patrolPerHour = ALPHA_GROUPS_PER_HOUR * 3;
+  assert.ok(Math.abs(patrolPerHour - 309) < 1);
+  assert.ok(Math.abs(patrolPerHour / 25 - 12.4) < 0.1);
+  assert.ok(Math.abs(alphaHuntMinutes(ALPHA_CHANCE, { zones: 3 }) - 5) < 0.5);
+  assert.ok(Math.abs(alphaHuntMinutes(ALPHA_CHANCE, { zones: 3, target: 0.9 }) - 11) < 0.5);
+  assert.ok(Math.abs(alphaHuntMinutes(ALPHA_CHANCE, { zones: 3, target: 0.99 }) - 22) < 0.5);
 });

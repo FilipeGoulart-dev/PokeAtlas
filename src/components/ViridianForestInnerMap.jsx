@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { DoorOpen, Leaf, MapPin, Package, Sparkles, Swords, User } from 'lucide-react';
 import data from '../data/viridian-forest-inner.json' with { type: 'json' };
 import woodsData from '../data/woods-inner-maps.json' with { type: 'json' };
@@ -457,11 +457,30 @@ function Geometry({ zone, showGrass }) {
   );
 }
 
-export default function ViridianForestInnerMap() {
-  const [areaId, setAreaId] = useState('floresta');
+export default function ViridianForestInnerMap({ highlightTable = null }) {
+  // Destaque vindo da Caça Alfa: Clareira do Enxame abre no Bosque Oeste
+  // com a área selecionada; tabelas do Bosque Antigo abrem na aba dele.
+  const highlightArea =
+    highlightTable && oldWoodsZone.tables[highlightTable]
+      ? 'bosque-antigo'
+      : AREAS.find((entry) => entry.tables?.includes(highlightTable))?.id;
+  const [areaId, setAreaId] = useState(highlightArea ?? 'floresta');
   const [layers, setLayers] = useState(() => new Set(LAYERS.map(({ id }) => id)));
   const [selectedId, setSelectedId] = useState('main-forest');
-  const [areaTable, setAreaTable] = useState(null);
+  const [areaTable, setAreaTable] = useState(
+    highlightArea && highlightArea !== 'bosque-antigo' ? highlightTable : null,
+  );
+  const sectionRef = useRef(null);
+  useEffect(() => {
+    if (!highlightArea) return;
+    setAreaId(highlightArea);
+    setAreaTable(highlightArea !== 'bosque-antigo' ? highlightTable : null);
+    const timer = setTimeout(
+      () => sectionRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }),
+      500,
+    );
+    return () => clearTimeout(timer);
+  }, [highlightArea, highlightTable]);
   const area = AREAS.find((entry) => entry.id === areaId) ?? AREAS[0];
   const areaPins = useMemo(() => forestPins.filter((pin) => areaOfPin(pin) === area.id), [area.id]);
   const selected = areaPins.find((pin) => pin.id === selectedId) ?? areaPins[0];
@@ -491,7 +510,11 @@ export default function ViridianForestInnerMap() {
     : '0 0 1000 1000';
 
   return (
-    <section className="vf-inner" aria-label="Mapa interno da Floresta de Viridian">
+    <section
+      ref={sectionRef}
+      className="vf-inner"
+      aria-label="Mapa interno da Floresta de Viridian"
+    >
       <div className="vf-inner-heading">
         <h4>
           <MapPin size={15} aria-hidden="true" /> Mapa interno
@@ -519,8 +542,18 @@ export default function ViridianForestInnerMap() {
           </button>
         ))}
       </div>
+      {highlightTable && areaTable === highlightTable && (
+        <p className="vf-inner-intro" role="status">
+          Área destacada da Caça Alfa: {TABLE_LABELS[highlightTable] ?? highlightTable}
+        </p>
+      )}
       {area.id === 'bosque-antigo' ? (
-        <InnerMap zone={oldWoodsZone} version={woodsData.version} embedded />
+        <InnerMap
+          zone={oldWoodsZone}
+          version={woodsData.version}
+          embedded
+          highlightTable={highlightTable}
+        />
       ) : (
         <>
           <div className="vf-layers" role="group" aria-label="Camadas do mapa interno">

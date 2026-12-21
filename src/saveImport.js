@@ -266,6 +266,21 @@ export function extractSaveSummary(save, now = new Date()) {
     talentos: cleanTalentos(flags.pue_talentos),
     mochila: cleanBag(state.bag),
     creche: cleanCreche(state.daycare),
+    // Caça Alfa personalizada: relógio do jogo na gravação (clock_minutes
+    // acumulado; a hora do dia é o resto por 1440) e zonas visitadas
+    // (flags visited_<zona>). Resumos antigos não têm os campos e a tela
+    // trata como "a informar" até reimportar.
+    relogio_jogo_minutos:
+      state.clock_minutes != null &&
+      Number.isFinite(Number(state.clock_minutes)) &&
+      Number(state.clock_minutes) >= 0
+        ? Math.round(Number(state.clock_minutes) * 100) / 100
+        : null,
+    zonas_visitadas: Object.keys(flags)
+      .filter((key) => key.startsWith('visited_'))
+      .map((key) => key.slice('visited_'.length))
+      .sort()
+      .slice(0, 200),
   };
 }
 
@@ -305,9 +320,11 @@ function rebuildStoredResumo(value, importedAt) {
     box: value.caixa,
     bag: value.mochila,
     daycare: value.creche,
+    clock_minutes: value.relogio_jogo_minutos,
     flags: {
       pue_inicial: value.treinador?.inicial,
       pue_talentos: value.talentos,
+      ...Object.fromEntries((value.zonas_visitadas ?? []).map((id) => ['visited_' + id, true])),
       ...Object.fromEntries(
         (value.lugares_descobertos ?? []).map((id) => ['place_discovered_' + id, true]),
       ),

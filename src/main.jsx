@@ -849,6 +849,8 @@ function App() {
                   <OddsPage
                     key={route}
                     embedded
+                    saveResumo={saveResumo}
+                    navigate={navigate}
                     initialTab={
                       route.endsWith('/pesca')
                         ? 'pesca'
