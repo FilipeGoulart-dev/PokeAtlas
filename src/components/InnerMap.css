@@ -705,3 +705,73 @@
   stroke: #b98a2e;
   stroke-width: 2;
 }
+
+/* Estilo dos mapas internos, com cores e elementos do terreno de cada área. */
+.im-inner .im-map-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: min(660px, 70vh);
+  margin-inline: auto;
+  border-width: 1px;
+  border-radius: 17px;
+  box-shadow: 0 8px 22px rgb(37 34 22 / 0.2);
+}
+
+.im-inner .im-path {
+  fill: #ead5a7;
+  stroke: none;
+  opacity: 1;
+}
+
+.im-inner .im-theme-city .im-path {
+  fill: #d8c2a0;
+}
+
+.im-inner .im-theme-woods .im-map > rect:first-of-type {
+  fill: #a9be8e;
+}
+
+.im-inner .im-theme-woods .im-walls {
+  fill: #6d8966;
+  stroke: none;
+}
+
+.im-inner .im-tall-grass {
+  stroke: none;
+  opacity: 1;
+}
+
+.im-inner :is(.im-meadow, .im-speckle-light, .im-speckle-dark, .im-rivet,
+  .im-glow, .im-spark, .im-brush-overlay, .im-paper-overlay) {
+  display: none;
+}
+
+.im-inner :is(.im-crystal, .im-lava-core) {
+  animation: none;
+}
+
+.im-inner .im-water {
+  stroke-width: 1.4;
+}
+
+.im-inner .im-ripple {
+  stroke-width: 1.2;
+  opacity: 0.55;
+}
+
+.im-inner .im-pin-item {
+  background: #9a462d;
+  color: #fff8e8;
+  border-color: #fff4d7;
+}
+
+.im-inner :is(.im-floor-label, .im-north) {
+  box-shadow: none;
+}
+
+@media (max-width: 560px) {
+  .im-inner .im-map-wrap {
+    max-width: 100%;
+    border-radius: 14px;
+  }
+}

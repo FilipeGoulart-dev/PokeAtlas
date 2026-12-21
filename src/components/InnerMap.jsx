@@ -15,6 +15,7 @@ import {
   Zap,
 } from 'lucide-react';
 import './InnerMap.css';
+import { TerrainSymbols, terrainPath } from './InnerMapTerrain.jsx';
 import { floorIdForTable } from './innerMapFloors.js';
 
 // Mapa interno genérico por zona (lote 1: cavernas clássicas), no espírito
@@ -288,18 +289,11 @@ function FloorArt({ zone, floor, showHabitat, showSpin }) {
       <rect x="0" y="0" width={cols * 10} height={height * 10} fill={`url(#${uid}-rock)`} />
       {/* Chão andável pintado sobre os tiles reais */}
       <g aria-hidden="true">
-        {floorRuns.map(([x, y, w], i) => (
-          <rect
-            key={`f${i}`}
-            className="im-floor-cell"
-            x={x * 10 - 1.5}
-            y={y * 10 - 1.5}
-            width={w * 10 + 3}
-            height="13"
-            rx="5.5"
-            fill={`url(#${uid}-floor)`}
-          />
-        ))}
+        <path
+          className="im-floor-cell"
+          d={terrainPath(floorRuns.map(([x, y, w]) => [x * 10, y * 10, w * 10, 10]))}
+          fill={`url(#${uid}-floor)`}
+        />
         {art.plates &&
           floorRuns.map(([x, y, w], i) => (
             <rect
@@ -312,17 +306,10 @@ function FloorArt({ zone, floor, showHabitat, showSpin }) {
             />
           ))}
         {/* Sombra da pedra sobre a borda do chão */}
-        {wallRuns.map(([x, y, w], i) => (
-          <rect
-            key={`w${i}`}
-            className="im-wall-cell"
-            x={x * 10 - 1}
-            y={y * 10 - 1}
-            width={w * 10 + 2}
-            height="12"
-            rx="5"
-          />
-        ))}
+        <path
+          className="im-wall-cell"
+          d={terrainPath(wallRuns.map(([x, y, w]) => [x * 10, y * 10, w * 10, 10]))}
+        />
         {decor.speckles.map(([x, y, r], i) => (
           <circle
             key={`s${i}`}
@@ -556,6 +543,7 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
       aria-label={`Desenho interno de ${zone.name}, ${zone.unit ?? 'andar'} ${floor.label}`}
     >
       <defs>
+        <TerrainSymbols id={uid} />
         <radialGradient id={`${uid}-ground`} cx="44%" cy="34%" r="90%">
           <stop offset="0%" stopColor={groundStops[0]} />
           <stop offset="55%" stopColor={groundStops[1]} />
@@ -609,7 +597,7 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
         {rects(art.walls ?? [], 'im-walls', 26)}
         {rects(art.raised, 'im-raised', 60)}
         {rects(art.rock, 'im-outdoor-rock', 42)}
-        {rects(art.paths, 'im-path', 30)}
+        <path className="im-path" d={terrainPath(art.paths.map((r) => r.map((n) => n * 10)))} />
         {art.water.map(([x, y, w, h], i) => (
           <g key={`water${i}`}>
             <rect
@@ -636,7 +624,11 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
         {/* Pontes e passarelas por cima da água (a passarela da Rota 12
             só aparece assim; nos demais mapas a ponte cruza o rio). */}
         {rects(art.bridges, 'im-bridge', 6)}
-        {rects(art.grass, 'im-tall-grass', 44)}
+        <path
+          className="im-tall-grass"
+          d={terrainPath(art.grass.map((r) => r.map((n) => n * 10)))}
+          style={{ fill: `url(#${uid}-grass)` }}
+        />
         {art.flowers.map(([x, y], i) => (
           <g key={`flower${i}`} className="im-flowers">
             <circle cx={x * 10} cy={y * 10} r="13" />
@@ -727,12 +719,11 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
           ),
         )}
         {art.trees.map(([x, y], i) => (
-          <g key={`tree${i}`} className="im-tree">
-            <circle cx={x * 10} cy={y * 10 + 7} r="15" className="im-tree-shadow" />
-            <circle cx={x * 10 - 8} cy={y * 10 + 2} r="13" />
-            <circle cx={x * 10 + 8} cy={y * 10 + 1} r="12" />
-            <circle cx={x * 10} cy={y * 10 - 8} r="14" className="im-tree-top" />
-          </g>
+          <use
+            key={i}
+            href={`#${uid}-tree`}
+            transform={`translate(${x * 10} ${y * 10}) scale(1.5)`}
+          />
         ))}
         {art.buildings.map(([x, y, w, h], i) => (
           <g key={`building${i}`} className="im-building">
