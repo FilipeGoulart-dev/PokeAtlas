@@ -661,3 +661,37 @@
   stroke: #8a7a58;
   stroke-width: 2;
 }
+
+/* Lote 11 (cidades): gramado urbano pintado, ruas e calçadas de pedra
+   sobre a geometria real, telhados, fontes, bancas e postes. */
+.im-theme-city {
+  border-color: #5d6b33;
+  background: radial-gradient(120% 90% at 44% 30%, #a9c46e 0%, #7fa653 55%, #55763a 100%);
+}
+.im-theme-city .im-path {
+  fill: #d9c9a3;
+  opacity: 0.95;
+}
+.im-theme-city .im-building rect {
+  fill: #f6ead0;
+}
+.im-fountain circle {
+  fill: #7fc4de;
+  stroke: #4a7d94;
+  stroke-width: 3;
+}
+.im-fountain .im-fountain-core {
+  fill: #eaf7fc;
+  stroke: none;
+}
+.im-stall {
+  fill: #c96f4a;
+  stroke: #8a4526;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.im-lamp {
+  fill: #ffe9b0;
+  stroke: #b98a2e;
+  stroke-width: 2;
+}
