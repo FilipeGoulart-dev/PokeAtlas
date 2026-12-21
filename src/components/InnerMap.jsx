@@ -1,15 +1,18 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
+  CircleDot,
   DoorOpen,
   Footprints,
   Hammer,
   Home,
   MapPin,
   Package,
+  RotateCw,
   Signpost,
   Sparkles,
   Swords,
   User,
+  Zap,
 } from 'lucide-react';
 import './InnerMap.css';
 import { floorIdForTable } from './innerMapFloors.js';
@@ -80,6 +83,9 @@ const LAYERS = [
   { id: 'npc', label: 'NPCs e estáticos', Icon: User },
   { id: 'entrance', label: 'Entradas e escadas', Icon: DoorOpen },
   { id: 'rock', label: 'Pedras quebráveis', Icon: Hammer },
+  { id: 'boulder', label: 'Pedras empurráveis', Icon: CircleDot },
+  { id: 'switch', label: 'Interruptores', Icon: Zap },
+  { id: 'spin', label: 'Painéis giratórios', Icon: RotateCw },
   { id: 'habitat', label: 'Área de encontro', Icon: Footprints },
 ];
 const pinIcon = Object.fromEntries(LAYERS.map(({ id, Icon }) => [id, Icon]));
@@ -107,10 +113,80 @@ function runs(rows, char) {
   return out;
 }
 
-function FloorArt({ zone, floor, showHabitat }) {
+// Paleta pintada por tema: mesma ilustração de fantasia, adaptada a cada
+// masmorra (usina, caverna, esconderijo Rocket, torre, gelo, covil).
+const THEME_ART = {
+  cave: {
+    rock: ['#4a3b31', '#2e231c', '#17100c'],
+    floor: ['#a98a63', '#7d6244', '#54402c'],
+    glow: ['#ffe9b0', '#f2c96b'],
+    plates: false,
+    crystals: true,
+  },
+  plant: {
+    rock: ['#3d4a52', '#27333b', '#141d23'],
+    floor: ['#8fa3a8', '#5f747c', '#3c4e57'],
+    glow: ['#cfe8ff', '#7fb6d9'],
+    plates: true,
+    crystals: false,
+  },
+  rocket: {
+    rock: ['#33363f', '#22242b', '#121317'],
+    floor: ['#7d838f', '#565b66', '#3a3e47'],
+    glow: ['#ffb3a7', '#e0574a'],
+    plates: true,
+    crystals: false,
+  },
+  tower: {
+    rock: ['#453b59', '#2e2740', '#191423'],
+    floor: ['#9a8fb3', '#6f6390', '#4c4266'],
+    glow: ['#e6d5ff', '#b18fe0'],
+    plates: true,
+    crystals: false,
+  },
+  victory: {
+    rock: ['#54402c', '#382a1c', '#1d140c'],
+    floor: ['#bfa071', '#93754e', '#634c30'],
+    glow: ['#ffe9b0', '#f2c96b'],
+    plates: false,
+    crystals: true,
+  },
+  cerulean: {
+    rock: ['#33475c', '#22303f', '#121c26'],
+    floor: ['#93a9ba', '#68808f', '#46596a'],
+    glow: ['#c9f2ff', '#6fc3e8'],
+    plates: false,
+    crystals: true,
+  },
+  seafoam: {
+    rock: ['#7fa8c4', '#557d99', '#37586e'],
+    floor: ['#eef8fc', '#c4e2f0', '#93bcd2'],
+    glow: ['#ffffff', '#a8dcf2'],
+    plates: false,
+    crystals: true,
+  },
+};
+
+function FloorArt({ zone, floor, showHabitat, showSpin }) {
   const { cols, rows } = floor;
   const height = rows.length;
   const plant = zone.theme === 'plant';
+  const art = THEME_ART[zone.theme] ?? THEME_ART.cave;
+  const overlay = floor.overlay ?? null;
+  const waterRuns = useMemo(() => (overlay ? runs(overlay, '~') : []), [overlay]);
+  const overlayCells = useMemo(() => {
+    const cells = { tomb: [], spin: [], stop: [], current: [], waterfall: [] };
+    overlay?.forEach((row, y) => {
+      [...row].forEach((char, x) => {
+        if (char === 'T') cells.tomb.push([x, y]);
+        else if ('nsew'.includes(char)) cells.spin.push([x, y, char]);
+        else if (char === 'x') cells.stop.push([x, y]);
+        else if ('^v<>'.includes(char)) cells.current.push([x, y, char]);
+        else if (char === 'W') cells.waterfall.push([x, y]);
+      });
+    });
+    return cells;
+  }, [overlay]);
   const uid = `${zone.id}-${floor.id}`;
   const floorRuns = useMemo(() => runs(rows, '.'), [rows]);
   const wallRuns = useMemo(() => runs(rows, '#'), [rows]);
@@ -132,15 +208,15 @@ function FloorArt({ zone, floor, showHabitat }) {
           rows[y][x + 1] === '.';
         if (cell === '#' && nearFloor) {
           const roll = hash(x, y, zone.id.length);
-          if (!plant && roll > 0.93) crystals.push([x, y, roll]);
-          else if (!plant && roll > 0.86) stalagmites.push([x, y, roll]);
-          else if (plant && roll > 0.9) rivets.push([x, y]);
+          if (art.crystals && roll > 0.93) crystals.push([x, y, roll]);
+          else if (art.crystals && roll > 0.86) stalagmites.push([x, y, roll]);
+          else if (!art.crystals && roll > 0.9) rivets.push([x, y]);
         }
         if (cell === '.' && hash(x, y, 31) > 0.82) speckles.push([x, y, hash(y, x, 37)]);
       }
     }
     return { crystals, stalagmites, speckles, rivets };
-  }, [rows, cols, height, plant, zone.id]);
+  }, [rows, cols, height, art, zone.id]);
   const glows = floor.pins.filter((pin) => pin.category === 'sublocal' || pin.label);
   const sparks = plant ? floor.pins.filter((pin) => pin.category === 'npc') : [];
 
@@ -154,19 +230,19 @@ function FloorArt({ zone, floor, showHabitat }) {
     >
       <defs>
         <radialGradient id={`${uid}-rock`} cx="42%" cy="36%" r="88%">
-          <stop offset="0%" stopColor={plant ? '#3d4a52' : '#4a3b31'} />
-          <stop offset="58%" stopColor={plant ? '#27333b' : '#2e231c'} />
-          <stop offset="100%" stopColor={plant ? '#141d23' : '#17100c'} />
+          <stop offset="0%" stopColor={art.rock[0]} />
+          <stop offset="58%" stopColor={art.rock[1]} />
+          <stop offset="100%" stopColor={art.rock[2]} />
         </radialGradient>
         <radialGradient id={`${uid}-floor`} cx="46%" cy="40%" r="85%">
-          <stop offset="0%" stopColor={plant ? '#8fa3a8' : '#a98a63'} />
-          <stop offset="58%" stopColor={plant ? '#5f747c' : '#7d6244'} />
-          <stop offset="100%" stopColor={plant ? '#3c4e57' : '#54402c'} />
+          <stop offset="0%" stopColor={art.floor[0]} />
+          <stop offset="58%" stopColor={art.floor[1]} />
+          <stop offset="100%" stopColor={art.floor[2]} />
         </radialGradient>
         <radialGradient id={`${uid}-glow`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor={plant ? '#cfe8ff' : '#ffe9b0'} stopOpacity="0.85" />
-          <stop offset="48%" stopColor={plant ? '#7fb6d9' : '#f2c96b'} stopOpacity="0.34" />
-          <stop offset="100%" stopColor={plant ? '#7fb6d9' : '#f2c96b'} stopOpacity="0" />
+          <stop offset="0%" stopColor={art.glow[0]} stopOpacity="0.85" />
+          <stop offset="48%" stopColor={art.glow[1]} stopOpacity="0.34" />
+          <stop offset="100%" stopColor={art.glow[1]} stopOpacity="0" />
         </radialGradient>
         <radialGradient id={`${uid}-vignette`} cx="50%" cy="46%" r="80%">
           <stop offset="60%" stopColor="#000000" stopOpacity="0" />
@@ -190,7 +266,7 @@ function FloorArt({ zone, floor, showHabitat }) {
           <ellipse cx="46" cy="27" rx="17" ry="4.4" fill="#000000" opacity="0.16" />
           <ellipse cx="24" cy="44" rx="12" ry="3.4" fill="#ffe9b0" opacity="0.13" />
         </pattern>
-        {plant && (
+        {art.plates && (
           <pattern id={`${uid}-plates`} width="20" height="20" patternUnits="userSpaceOnUse">
             <path d="M 0 0 H 20 M 0 0 V 20" stroke="#1d2a31" strokeWidth="1.1" opacity="0.55" />
           </pattern>
@@ -211,7 +287,7 @@ function FloorArt({ zone, floor, showHabitat }) {
             fill={`url(#${uid}-floor)`}
           />
         ))}
-        {plant &&
+        {art.plates &&
           floorRuns.map(([x, y, w], i) => (
             <rect
               key={`p${i}`}
@@ -264,6 +340,64 @@ function FloorArt({ zone, floor, showHabitat }) {
         {decor.rivets.map(([x, y], i) => (
           <circle key={`rv${i}`} className="im-rivet" cx={x * 10 + 5} cy={y * 10 + 5} r="1.5" />
         ))}
+      </g>
+      {/* Camada de tiles reais do andar: água, correntes/cachoeiras,
+          lápides, spin tiles com direção e tiles de parada. */}
+      <g aria-hidden="true">
+        {waterRuns.map(([x, y, w], i) => (
+          <rect
+            key={`water${i}`}
+            className="im-tile-water"
+            x={x * 10 - 1.5}
+            y={y * 10 - 1.5}
+            width={w * 10 + 3}
+            height="13"
+            rx="5.5"
+          />
+        ))}
+        {overlayCells.waterfall.map(([x, y], i) => (
+          <path
+            key={`fall${i}`}
+            className="im-waterfall"
+            d={`M ${x * 10 + 2} ${y * 10} v 10 M ${x * 10 + 5} ${y * 10} v 10 M ${x * 10 + 8} ${y * 10} v 10`}
+          />
+        ))}
+        {overlayCells.current.map(([x, y, dir], i) => (
+          <path
+            key={`cur${i}`}
+            className="im-current"
+            transform={`rotate(${{ '^': 0, '>': 90, v: 180, '<': 270 }[dir]} ${x * 10 + 5} ${y * 10 + 5})`}
+            d={`M ${x * 10 + 2} ${y * 10 + 7} L ${x * 10 + 5} ${y * 10 + 3} L ${x * 10 + 8} ${y * 10 + 7}`}
+          />
+        ))}
+        {overlayCells.tomb.map(([x, y], i) => (
+          <g key={`tomb${i}`} className="im-tomb">
+            <rect x={x * 10 + 2} y={y * 10 + 1.5} width="6" height="7.5" rx="3" />
+            <path
+              d={`M ${x * 10 + 5} ${y * 10 + 3.4} v 3 M ${x * 10 + 3.8} ${y * 10 + 4.6} h 2.4`}
+            />
+          </g>
+        ))}
+        {showSpin &&
+          overlayCells.spin.map(([x, y, dir], i) => (
+            <g key={`spin${i}`} className="im-spin-tile">
+              <rect x={x * 10 + 0.8} y={y * 10 + 0.8} width="8.4" height="8.4" rx="2" />
+              <path
+                transform={`rotate(${{ n: 0, e: 90, s: 180, w: 270 }[dir]} ${x * 10 + 5} ${y * 10 + 5})`}
+                d={`M ${x * 10 + 5} ${y * 10 + 2.2} L ${x * 10 + 7.6} ${y * 10 + 6.4} L ${x * 10 + 5} ${y * 10 + 5.2} L ${x * 10 + 2.4} ${y * 10 + 6.4} Z`}
+              />
+            </g>
+          ))}
+        {showSpin &&
+          overlayCells.stop.map(([x, y], i) => (
+            <circle
+              key={`stop${i}`}
+              className="im-stop-tile"
+              cx={x * 10 + 5}
+              cy={y * 10 + 5}
+              r="3.2"
+            />
+          ))}
       </g>
       {/* Luz de lanterna/cristal nos sublocais e pontos marcantes */}
       <g aria-hidden="true">
@@ -545,6 +679,13 @@ export default function InnerMap({ zone, version }) {
   );
   const [selectedId, setSelectedId] = useState(zone.defaultPin ?? null);
   const [areaTable, setAreaTable] = useState(null);
+  // Trocar de destino reusa o componente: volta ao andar/pino padrão da
+  // nova zona em vez de manter o andar da zona anterior.
+  useEffect(() => {
+    setFloorId(zone.defaultFloor ?? zone.floors[0].id);
+    setSelectedId(zone.defaultPin ?? null);
+    setAreaTable(null);
+  }, [zone.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const floor = zone.floors.find((entry) => entry.id === floorId) ?? zone.floors[0];
   const unit = zone.unit ?? 'andar';
   const floorWidth = floor.width ?? floor.cols;
@@ -555,6 +696,8 @@ export default function InnerMap({ zone, version }) {
   const counts = useMemo(() => {
     const map = {};
     for (const pin of floor.pins) map[pin.category] = (map[pin.category] ?? 0) + 1;
+    const spin = (floor.overlay ?? []).join('').match(/[nsew]/g)?.length ?? 0;
+    if (spin) map.spin = spin;
     return map;
   }, [floor]);
   const toggle = (id) =>
@@ -630,7 +773,12 @@ export default function InnerMap({ zone, version }) {
               habitatTable={areaTable}
             />
           ) : (
-            <FloorArt zone={zone} floor={floor} showHabitat={layers.has('habitat')} />
+            <FloorArt
+              zone={zone}
+              floor={floor}
+              showHabitat={layers.has('habitat')}
+              showSpin={layers.has('spin')}
+            />
           )}
         </div>
         <span className="im-floor-label" aria-hidden="true">
@@ -676,23 +824,25 @@ export default function InnerMap({ zone, version }) {
             );
           })}
       </div>
-      <div
-        className="im-areas"
-        role="group"
-        aria-label={unit === 'andar' ? 'Encontros por andar e área' : `Encontros por ${unit}`}
-      >
-        <span>{unit === 'andar' ? 'Encontros por andar e área:' : `Encontros por ${unit}:`}</span>
-        {Object.entries(zone.tables).map(([id, entry]) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={tableId === id}
-            onClick={() => chooseArea(id)}
-          >
-            {entry.areaPt ?? entry.area}
-          </button>
-        ))}
-      </div>
+      {Object.keys(zone.tables).length > 0 && (
+        <div
+          className="im-areas"
+          role="group"
+          aria-label={unit === 'andar' ? 'Encontros por andar e área' : `Encontros por ${unit}`}
+        >
+          <span>{unit === 'andar' ? 'Encontros por andar e área:' : `Encontros por ${unit}:`}</span>
+          {Object.entries(zone.tables).map(([id, entry]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={tableId === id}
+              onClick={() => chooseArea(id)}
+            >
+              {entry.areaPt ?? entry.area}
+            </button>
+          ))}
+        </div>
+      )}
       <article className="im-detail" aria-live="polite">
         <strong>
           {areaTable && table ? (table.areaPt ?? table.area) : selected?.name}
