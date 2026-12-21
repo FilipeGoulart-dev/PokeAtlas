@@ -180,6 +180,22 @@ const PATTERNS = [
     (_, dir) => `${{ norte: 'North', sul: 'South', leste: 'East', oeste: 'West' }[dir]} stretch`,
   ],
   [/^Ver o mapa do andar (.+)$/, (_, floor) => `View the floor map ${translateText(floor)}`],
+  [
+    /^(Salão|Plataforma) (norte|sul|leste|oeste|nordeste|noroeste|sudeste|sudoeste|central|do meio)$/,
+    (_, kind, dir) =>
+      `${{ norte: 'North', sul: 'South', leste: 'East', oeste: 'West', nordeste: 'North-east', noroeste: 'North-west', sudeste: 'South-east', sudoeste: 'South-west', central: 'Central', 'do meio': 'Middle' }[dir]} ${kind === 'Salão' ? 'hall' : 'platform'}`,
+  ],
+  [/^Ilhas Seafoam (.+)$/, (_, rest) => `Seafoam Islands ${translateText(rest)}`],
+  [/^Estrada da Vitória (.+)$/, (_, rest) => `Victory Road ${rest}`],
+  [/^Caverna de Cerulean (.+)$/, (_, rest) => `Cerulean Cave ${translateText(rest)}`],
+  [/^\(água\)$/, () => '(water)'],
+  [/^\(rio\)$/, () => '(river)'],
+  [/^\(lago\)$/, () => '(lake)'],
+  [
+    /^(Malabarista|Faixa Preta|Domador|Pokémaníaco) (.+)$/,
+    (_, cls, name) =>
+      `${{ Malabarista: 'Juggler', 'Faixa Preta': 'Black Belt', Domador: 'Tamer', Pokémaníaco: 'Poké Maniac' }[cls]} ${name}`,
+  ],
 ];
 
 export function translateText(text, dictionary = EN_DICTIONARY) {
