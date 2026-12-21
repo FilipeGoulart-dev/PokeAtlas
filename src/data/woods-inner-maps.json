@@ -1,0 +1,3124 @@
+{
+ "version": "PUE 1.0.9",
+ "source": "data/maps/viridian_old_woods.json, data/maps/pallet_woods.json, data/encounters/old_woods*.json, pond_swim.json, pallet_woods.json e data/trainers.json do PUE 1.0.9",
+ "zones": {
+  "old-woods": {
+   "id": "old-woods",
+   "name": "Old Woods",
+   "pt": "Bosque Antigo",
+   "theme": "woods",
+   "unit": "área",
+   "intro": "O Bosque Antigo inteiro, desenhado da geometria do jogo: a entrada sul vindo da Floresta de Viridian, a Clareira das Corças com a manada, o cruzamento para o portão oeste de Pewter e, no norte, o Fallen Giant e o Shrine of Years. Toque num pino para ver o que há ali; os botões de encontro destacam as zonas de spawn de cada tabela.",
+   "note": "A faixa do Bosque no mapa da Floresta de Viridian (acima) mostra só a parte sul; este é o mapa completo 48×92. Entradas marcadas “nadando” são do lago junto ao santuário.",
+   "defaultFloor": "bosque",
+   "defaultPin": "shrine-of-years",
+   "floors": [
+    {
+     "id": "bosque",
+     "label": "Bosque inteiro",
+     "pt": "Bosque Antigo inteiro",
+     "origin": [
+      -96,
+      -445
+     ],
+     "width": 48,
+     "height": 92,
+     "art": {
+      "paths": [
+       [
+        16,
+        42.7,
+        2.6,
+        49.3
+       ],
+       [
+        16,
+        42.7,
+        32,
+        2.6
+       ],
+       [
+        16,
+        15,
+        2.6,
+        30.3
+       ],
+       [
+        4,
+        60,
+        12,
+        2.6
+       ],
+       [
+        4,
+        25,
+        2.6,
+        37.6
+       ],
+       [
+        4,
+        25,
+        12,
+        2.6
+       ],
+       [
+        13.4,
+        5,
+        8,
+        8
+       ]
+      ],
+      "water": [
+       [
+        32.5,
+        12.5,
+        9,
+        7
+       ]
+      ],
+      "grass": [
+       [
+        25.5,
+        60.5,
+        13,
+        13
+       ],
+       [
+        3.3,
+        73.7,
+        9,
+        7
+       ],
+       [
+        22.8,
+        79.8,
+        10.5,
+        6.5
+       ],
+       [
+        3.3,
+        35.7,
+        7.5,
+        7
+       ],
+       [
+        34.8,
+        47.3,
+        9.5,
+        5.5
+       ],
+       [
+        3.7,
+        9.8,
+        4.6,
+        7.5
+       ]
+      ],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "buildings": [],
+      "walls": [
+       [
+        0,
+        0,
+        1,
+        92
+       ],
+       [
+        0,
+        0,
+        48,
+        1
+       ],
+       [
+        0,
+        91,
+        16,
+        1
+       ],
+       [
+        18.6,
+        91,
+        29.4,
+        1
+       ],
+       [
+        47,
+        0,
+        1,
+        41.3
+       ],
+       [
+        47,
+        45.9,
+        1,
+        46.1
+       ],
+       [
+        32.5,
+        12.5,
+        9,
+        7
+       ]
+      ],
+      "trees": [
+       [
+        3.1,
+        2.8
+       ],
+       [
+        5.9,
+        2.2
+       ],
+       [
+        27.5,
+        2.6
+       ],
+       [
+        30.8,
+        2.4
+       ],
+       [
+        34.7,
+        3.3
+       ],
+       [
+        37.1,
+        3.1
+       ],
+       [
+        40.9,
+        2.5
+       ],
+       [
+        44.8,
+        2.9
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        29.6,
+        5.8
+       ],
+       [
+        32.2,
+        6.2
+       ],
+       [
+        36.4,
+        5.4
+       ],
+       [
+        39.2,
+        6.4
+       ],
+       [
+        43.7,
+        5.9
+       ],
+       [
+        46.4,
+        6.3
+       ],
+       [
+        27.9,
+        8.5
+       ],
+       [
+        30.4,
+        9.4
+       ],
+       [
+        34.2,
+        9
+       ],
+       [
+        37.8,
+        9.3
+       ],
+       [
+        40.7,
+        8.6
+       ],
+       [
+        44.9,
+        8.8
+       ],
+       [
+        47,
+        11.6
+       ],
+       [
+        45.4,
+        14.9
+       ],
+       [
+        11.6,
+        17.7
+       ],
+       [
+        14.8,
+        17.6
+       ],
+       [
+        25.7,
+        17.4
+       ],
+       [
+        47,
+        17.5
+       ],
+       [
+        3.4,
+        20.9
+       ],
+       [
+        6.6,
+        20.6
+       ],
+       [
+        10.1,
+        20.5
+       ],
+       [
+        13.1,
+        20.1
+       ],
+       [
+        20.3,
+        20.9
+       ],
+       [
+        23.8,
+        21.5
+       ],
+       [
+        26.6,
+        20.1
+       ],
+       [
+        44.6,
+        20.7
+       ],
+       [
+        7.5,
+        23.3
+       ],
+       [
+        11.2,
+        23.2
+       ],
+       [
+        22.6,
+        24.5
+       ],
+       [
+        42.8,
+        23.6
+       ],
+       [
+        46.6,
+        24.5
+       ],
+       [
+        2.7,
+        27.4
+       ],
+       [
+        20.6,
+        26.4
+       ],
+       [
+        24,
+        26.5
+       ],
+       [
+        38.3,
+        26.2
+       ],
+       [
+        41.3,
+        26.8
+       ],
+       [
+        45.2,
+        26.2
+       ],
+       [
+        8,
+        30.3
+       ],
+       [
+        11.9,
+        30.5
+       ],
+       [
+        22.2,
+        29.7
+       ],
+       [
+        40.1,
+        30.4
+       ],
+       [
+        43.3,
+        29.7
+       ],
+       [
+        47.1,
+        29.7
+       ],
+       [
+        2.3,
+        33
+       ],
+       [
+        9.6,
+        32.4
+       ],
+       [
+        13.1,
+        32.6
+       ],
+       [
+        24,
+        32.6
+       ],
+       [
+        27.4,
+        33.4
+       ],
+       [
+        30.1,
+        33.3
+       ],
+       [
+        38,
+        32.5
+       ],
+       [
+        40.9,
+        32.6
+       ],
+       [
+        44.5,
+        32.7
+       ],
+       [
+        14.6,
+        35.4
+       ],
+       [
+        22.6,
+        35.6
+       ],
+       [
+        25.6,
+        35.4
+       ],
+       [
+        28.5,
+        35.3
+       ],
+       [
+        31.8,
+        36.2
+       ],
+       [
+        36.1,
+        35.7
+       ],
+       [
+        39,
+        36.5
+       ],
+       [
+        43.3,
+        35.5
+       ],
+       [
+        47.2,
+        36.1
+       ],
+       [
+        13.5,
+        38.7
+       ],
+       [
+        24,
+        39.1
+       ],
+       [
+        26.8,
+        38.8
+       ],
+       [
+        31,
+        38.2
+       ],
+       [
+        34.2,
+        38.7
+       ],
+       [
+        37.8,
+        38.9
+       ],
+       [
+        41.5,
+        38.4
+       ],
+       [
+        45.2,
+        38.2
+       ],
+       [
+        14.3,
+        42.4
+       ],
+       [
+        47.1,
+        41.4
+       ],
+       [
+        13,
+        44.4
+       ],
+       [
+        8,
+        47.8
+       ],
+       [
+        11,
+        48.1
+       ],
+       [
+        21.9,
+        48.2
+       ],
+       [
+        25.3,
+        48
+       ],
+       [
+        28.3,
+        48
+       ],
+       [
+        10.2,
+        50.5
+       ],
+       [
+        13.3,
+        50.5
+       ],
+       [
+        20,
+        50.7
+       ],
+       [
+        23.6,
+        51
+       ],
+       [
+        27.4,
+        51.4
+       ],
+       [
+        30.2,
+        51.2
+       ],
+       [
+        8.4,
+        53.7
+       ],
+       [
+        11,
+        53.8
+       ],
+       [
+        14.6,
+        53.8
+       ],
+       [
+        22.1,
+        53.3
+       ],
+       [
+        25.9,
+        54.5
+       ],
+       [
+        29.3,
+        54.5
+       ],
+       [
+        32.6,
+        53.9
+       ],
+       [
+        46.2,
+        54
+       ],
+       [
+        2.6,
+        56.8
+       ],
+       [
+        10,
+        57.2
+       ],
+       [
+        12.8,
+        57.1
+       ],
+       [
+        20.7,
+        56.5
+       ],
+       [
+        23.8,
+        56.6
+       ],
+       [
+        27.5,
+        56.8
+       ],
+       [
+        30.2,
+        56.8
+       ],
+       [
+        33.9,
+        56.9
+       ],
+       [
+        37.8,
+        56.8
+       ],
+       [
+        41.6,
+        56.8
+       ],
+       [
+        44.6,
+        57.4
+       ],
+       [
+        22.2,
+        59.8
+       ],
+       [
+        42.7,
+        59.4
+       ],
+       [
+        46,
+        59.7
+       ],
+       [
+        20.8,
+        63.6
+       ],
+       [
+        41.9,
+        63.4
+       ],
+       [
+        44.4,
+        62.6
+       ],
+       [
+        4.4,
+        65.6
+       ],
+       [
+        7.5,
+        65.6
+       ],
+       [
+        12,
+        66
+       ],
+       [
+        21.9,
+        65.9
+       ],
+       [
+        43.2,
+        65.6
+       ],
+       [
+        47,
+        66.3
+       ],
+       [
+        3.1,
+        69.2
+       ],
+       [
+        6.9,
+        68.8
+       ],
+       [
+        10,
+        69.5
+       ],
+       [
+        12.7,
+        69.1
+       ],
+       [
+        20.4,
+        69.5
+       ],
+       [
+        44.8,
+        68.9
+       ],
+       [
+        22,
+        71.5
+       ],
+       [
+        42.6,
+        71.9
+       ],
+       [
+        47.2,
+        71.8
+       ],
+       [
+        20.4,
+        74.9
+       ],
+       [
+        41.3,
+        75.6
+       ],
+       [
+        44.8,
+        75.1
+       ],
+       [
+        21.9,
+        77.8
+       ],
+       [
+        29.1,
+        77.3
+       ],
+       [
+        36.2,
+        78.5
+       ],
+       [
+        39.1,
+        77.6
+       ],
+       [
+        43.4,
+        78.4
+       ],
+       [
+        46.1,
+        77.7
+       ],
+       [
+        19.8,
+        81.4
+       ],
+       [
+        38,
+        81.3
+       ],
+       [
+        41.5,
+        80.7
+       ],
+       [
+        44.8,
+        81.6
+       ],
+       [
+        4.1,
+        84.6
+       ],
+       [
+        7.9,
+        83.8
+       ],
+       [
+        11.4,
+        84.4
+       ],
+       [
+        35.5,
+        83.5
+       ],
+       [
+        40,
+        83.5
+       ],
+       [
+        42.9,
+        83.7
+       ],
+       [
+        47,
+        84.2
+       ],
+       [
+        2.8,
+        87.3
+       ],
+       [
+        5.6,
+        87.6
+       ],
+       [
+        9.7,
+        87.1
+       ],
+       [
+        13.4,
+        86.8
+       ],
+       [
+        38.1,
+        86.8
+       ],
+       [
+        41.5,
+        86.6
+       ],
+       [
+        44.6,
+        87.6
+       ],
+       [
+        4.1,
+        90.6
+       ],
+       [
+        7.6,
+        89.4
+       ],
+       [
+        11.2,
+        90.4
+       ],
+       [
+        22.7,
+        89.8
+       ],
+       [
+        26.1,
+        89.7
+       ],
+       [
+        28.5,
+        90.3
+       ],
+       [
+        32.2,
+        90
+       ],
+       [
+        35.5,
+        90.4
+       ],
+       [
+        39.5,
+        90.2
+       ],
+       [
+        43.5,
+        90.5
+       ],
+       [
+        47,
+        89.3
+       ]
+      ],
+      "flowers": [
+       [
+        13.5,
+        13.5
+       ],
+       [
+        21.4,
+        13.2
+       ],
+       [
+        22.4,
+        5.4
+       ],
+       [
+        12,
+        5
+       ]
+      ],
+      "fences": [],
+      "props": [
+       {
+        "kind": "column",
+        "pos": [
+         22.4,
+         10.5
+        ]
+       },
+       {
+        "kind": "column",
+        "pos": [
+         18.6,
+         14.1
+        ]
+       },
+       {
+        "kind": "column",
+        "pos": [
+         13.6,
+         12.5
+        ]
+       },
+       {
+        "kind": "column",
+        "pos": [
+         12.4,
+         7.5
+        ]
+       },
+       {
+        "kind": "column",
+        "pos": [
+         16.2,
+         3.9
+        ]
+       },
+       {
+        "kind": "column",
+        "pos": [
+         21.2,
+         5.5
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         36,
+         20.8
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         30.6,
+         26.6
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         27.6,
+         29.8
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        26,
+        61,
+        12,
+        12
+       ],
+       "table": "old_woods_horda"
+      },
+      {
+       "rect": [
+        33.5,
+        13.5,
+        7,
+        5
+       ],
+       "table": "pond_swim"
+      },
+      {
+       "rect": [
+        27.5,
+        25.1,
+        6,
+        5
+       ],
+       "table": "old_woods_tronco"
+      },
+      {
+       "rect": [
+        3.5,
+        73.9,
+        8.5,
+        6.5
+       ],
+       "table": "old_woods"
+      },
+      {
+       "rect": [
+        23,
+        80,
+        10,
+        6
+       ],
+       "table": "old_woods"
+      },
+      {
+       "rect": [
+        3.5,
+        35.9,
+        7,
+        6.5
+       ],
+       "table": "old_woods"
+      }
+     ],
+     "pins": [
+      {
+       "id": "shrine-of-years",
+       "category": "sublocal",
+       "name": "Shrine of Years",
+       "pt": "Santuário dos Anos",
+       "pos": [
+        17.5,
+        9.5
+       ],
+       "world": [
+        -78.5,
+        -435.5
+       ],
+       "label": true,
+       "detail": "Clareira secreta no extremo norte do Bosque: círculo de colunas antigas (algumas quebradas) ao redor da pedra antiga, com a laje coberta de musgo — “O que a floresta guarda, ela guarda para alguém”. Centro e tamanho vêm da clareira secreta dos dados do jogo."
+      },
+      {
+       "id": "fallen-giant",
+       "category": "sublocal",
+       "name": "Fallen Giant",
+       "pt": "Gigante Caído",
+       "pos": [
+        30.8,
+        27.5
+       ],
+       "world": [
+        -65.25,
+        -417.5
+       ],
+       "label": true,
+       "table": "old_woods_tronco",
+       "detail": "Clareira secreta do tronco gigante caído, a sudeste do santuário. Um visitante raro por vez: Phantump, Teddiursa ou Heracross — e o Sudowoodo de peso 1, o ultra-raro da tabela."
+      },
+      {
+       "id": "deer-glade",
+       "category": "sublocal",
+       "name": "Deer Glade",
+       "pt": "Clareira das Corças",
+       "pos": [
+        32,
+        67
+       ],
+       "world": [
+        -64,
+        -378
+       ],
+       "label": true,
+       "table": "old_woods_horda",
+       "detail": "A clareira da manada: de dia o Oddish lidera o bando (peso 86) e o Stantler é agressivo; à noite a manada vira Gastly e Zubat. Bandos de 4 a 6 — mexa com um e a manada inteira se vira, como diz a placa."
+      },
+      {
+       "id": "sign-BA_SantuarioSign",
+       "category": "sign",
+       "name": "Placa: Laje coberta de musgo",
+       "pos": [
+        18.8,
+        15.8
+       ],
+       "world": [
+        -77.2,
+        -429.2
+       ],
+       "detail": "\"O que a floresta guarda, ela guarda para alguém.\" (original: “\"What the forest keeps, it keeps for someone.\"”)."
+      },
+      {
+       "id": "sign-BA_CorcasSign",
+       "category": "sign",
+       "name": "Placa: CLAREIRA DAS CORÇAS",
+       "pos": [
+        22.6,
+        61.6
+       ],
+       "world": [
+        -73.4,
+        -383.4
+       ],
+       "detail": "CLAREIRA DAS CORÇAS — Uma manada pasta aqui. Mexa com um e a manada inteira se vira. (original: “DEER GLADE — A herd grazes here. Touch one and the whole herd turns.”)."
+      },
+      {
+       "id": "sign-BA_EntradaSign",
+       "category": "sign",
+       "name": "Placa: BOSQUE ANTIGO",
+       "pos": [
+        19.8,
+        87.4
+       ],
+       "world": [
+        -76.2,
+        -357.6
+       ],
+       "detail": "BOSQUE ANTIGO — Norte: a pedra antiga. Leste: PEWTER, portão oeste. (original: “OLD WOODS — North: the old stone. East: PEWTER CITY, west gate.”)."
+      },
+      {
+       "id": "sign-BA_CruzSign",
+       "category": "sign",
+       "name": "Placa: Leste: PEWTER. Sul: FLORESTA DE VIRIDIAN.",
+       "pos": [
+        19.6,
+        46.4
+       ],
+       "world": [
+        -76.4,
+        -398.6
+       ],
+       "detail": "Leste: PEWTER. Sul: FLORESTA DE VIRIDIAN. (original: “East: PEWTER CITY. South: VIRIDIAN FOREST.”)."
+      },
+      {
+       "id": "ba_spell_tag",
+       "category": "item",
+       "name": "Spell Tag",
+       "pos": [
+        32.6,
+        28.8
+       ],
+       "world": [
+        -63.4,
+        -416.2
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "ba_super_potion",
+       "category": "item",
+       "name": "Super Potion",
+       "pos": [
+        3.4,
+        4.2
+       ],
+       "world": [
+        -92.6,
+        -440.8
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "ba_antidote",
+       "category": "item",
+       "name": "Antidote",
+       "pos": [
+        5.6,
+        72.6
+       ],
+       "world": [
+        -90.4,
+        -372.4
+       ],
+       "detail": "Item visível no chão."
+      },
+      {
+       "id": "ba_great_ball",
+       "category": "item",
+       "name": "Great Ball",
+       "pos": [
+        23.4,
+        76.4
+       ],
+       "world": [
+        -72.6,
+        -368.6
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "ba_ether",
+       "category": "item",
+       "name": "Ether",
+       "pos": [
+        41,
+        5
+       ],
+       "world": [
+        -55,
+        -440
+       ],
+       "detail": "Item escondido no chão."
+      },
+      {
+       "id": "pue_ba_hiker_tobias",
+       "category": "trainer",
+       "name": "Hiker Tobias",
+       "pos": [
+        19.8,
+        71
+       ],
+       "world": [
+        -76.2,
+        -374
+       ],
+       "detail": "Na trilha sul do Bosque. Equipe: Geodude nv. 9, Roggenrola nv. 9."
+      },
+      {
+       "id": "pue_ba_picnicker_lis",
+       "category": "trainer",
+       "name": "Picnicker Lis",
+       "pos": [
+        30,
+        40.4
+       ],
+       "world": [
+        -66,
+        -404.6
+       ],
+       "detail": "No caminho leste, perto da manada da Deer Glade. Equipe: Deerling nv. 9, Skiddo nv. 9."
+      },
+      {
+       "id": "pue_ba_ruin_ivo",
+       "category": "trainer",
+       "name": "Ruin Maniac Ivo",
+       "pos": [
+        19.8,
+        21
+       ],
+       "world": [
+        -76.2,
+        -424
+       ],
+       "detail": "Na trilha norte, a caminho do santuário: ele mede a pedra antiga todo dia. Equipe: Baltoy nv. 10, Natu nv. 10."
+      },
+      {
+       "id": "ba_south",
+       "category": "entrance",
+       "name": "Entrada sul (Floresta de Viridian)",
+       "pos": [
+        17.3,
+        88
+       ],
+       "world": [
+        -78.7,
+        -357
+       ],
+       "detail": "Chegada nomeada no sul do Bosque, vindo da Floresta de Viridian."
+      },
+      {
+       "id": "ba_cross",
+       "category": "entrance",
+       "name": "Cruzamento leste–sul",
+       "pos": [
+        17.3,
+        44.2
+       ],
+       "world": [
+        -78.7,
+        -400.8
+       ],
+       "detail": "Chegada nomeada no cruzamento: leste para Pewter, sul para a Floresta de Viridian."
+      },
+      {
+       "id": "ba_east",
+       "category": "entrance",
+       "name": "Saída leste (Pewter, portão oeste)",
+       "pos": [
+        44,
+        44
+       ],
+       "world": [
+        -52,
+        -401
+       ],
+       "detail": "Chegada nomeada no extremo leste: sai no portão oeste de Pewter City."
+      },
+      {
+       "id": "ba_shrine",
+       "category": "entrance",
+       "name": "Chegada do santuário",
+       "pos": [
+        17.3,
+        16.4
+       ],
+       "world": [
+        -78.7,
+        -428.6
+       ],
+       "detail": "Chegada nomeada junto ao Shrine of Years, no norte."
+      },
+      {
+       "id": "ba_glade",
+       "category": "entrance",
+       "name": "Chegada da Deer Glade",
+       "pos": [
+        24,
+        57
+       ],
+       "world": [
+        -72,
+        -388
+       ],
+       "detail": "Chegada nomeada junto à Clareira das Corças."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "old_woods": {
+     "area": "Old Woods",
+     "areaPt": "Bosque Antigo (grama alta)",
+     "floor": "bosque",
+     "entries": [
+      {
+       "species": "Paras",
+       "min": 6,
+       "max": 9,
+       "weight": 15.9,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Oddish",
+       "min": 6,
+       "max": 9,
+       "weight": 15.9,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Bellsprout",
+       "min": 6,
+       "max": 9,
+       "weight": 15.9,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Seedot",
+       "min": 6,
+       "max": 8,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Shroomish",
+       "min": 6,
+       "max": 9,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Pineco",
+       "min": 7,
+       "max": 9,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Stantler",
+       "min": 9,
+       "max": 10,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Aipom",
+       "min": 7,
+       "max": 9,
+       "weight": 4,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Teddiursa",
+       "min": 8,
+       "max": 10,
+       "weight": 4,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Heracross",
+       "min": 9,
+       "max": 10,
+       "weight": 4,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Bulbasaur",
+       "min": 7,
+       "max": 9,
+       "weight": 0.3,
+       "time": "day",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Venonat",
+       "min": 6,
+       "max": 9,
+       "weight": 28.67,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Gastly",
+       "min": 7,
+       "max": 9,
+       "weight": 28.67,
+       "time": "night",
+       "behaviour": "aggressive"
+      },
+      {
+       "species": "Zubat",
+       "min": 6,
+       "max": 9,
+       "weight": 28.67,
+       "time": "night",
+       "behaviour": "aggressive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Hoothoot",
+       "min": 6,
+       "max": 9,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Misdreavus",
+       "min": 9,
+       "max": 10,
+       "weight": 4,
+       "time": "night",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "old_woods_horda": {
+     "area": "Deer Glade",
+     "areaPt": "Deer Glade (manada)",
+     "floor": "bosque",
+     "note": "Bandos de 4 a 6 na clareira: de dia o Oddish lidera e o Stantler é agressivo; à noite, Gastly e Zubat.",
+     "entries": [
+      {
+       "species": "Oddish",
+       "min": 6,
+       "max": 8,
+       "weight": 86,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        4,
+        6
+       ]
+      },
+      {
+       "species": "Stantler",
+       "min": 7,
+       "max": 9,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "aggressive",
+       "herd": [
+        4,
+        6
+       ]
+      },
+      {
+       "species": "Aipom",
+       "min": 6,
+       "max": 9,
+       "weight": 4,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        4,
+        6
+       ]
+      },
+      {
+       "species": "Gastly",
+       "min": 7,
+       "max": 9,
+       "weight": 50,
+       "time": "night",
+       "behaviour": "aggressive",
+       "herd": [
+        4,
+        5
+       ]
+      },
+      {
+       "species": "Zubat",
+       "min": 6,
+       "max": 8,
+       "weight": 50,
+       "time": "night",
+       "behaviour": "aggressive",
+       "herd": [
+        4,
+        6
+       ]
+      }
+     ]
+    },
+    "old_woods_tronco": {
+     "area": "Fallen Giant",
+     "areaPt": "Fallen Giant (tronco)",
+     "floor": "bosque",
+     "note": "Um visitante raro por vez no tronco gigante; o Sudowoodo tem peso 1.",
+     "entries": [
+      {
+       "species": "Phantump",
+       "min": 8,
+       "max": 10,
+       "weight": 33,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Teddiursa",
+       "min": 8,
+       "max": 10,
+       "weight": 33,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Heracross",
+       "min": 9,
+       "max": 10,
+       "weight": 33,
+       "time": "any",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Sudowoodo",
+       "min": 10,
+       "max": 10,
+       "weight": 1,
+       "time": "any",
+       "behaviour": "passive"
+      }
+     ]
+    },
+    "pond_swim": {
+     "area": "Pond swimmers",
+     "areaPt": "Lago do santuário (nadando)",
+     "floor": "bosque",
+     "entries": [
+      {
+       "species": "Magikarp",
+       "min": 2,
+       "max": 4,
+       "weight": 23.33,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Poliwag",
+       "min": 2,
+       "max": 4,
+       "weight": 23.33,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Goldeen",
+       "min": 3,
+       "max": 4,
+       "weight": 23.33,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Wooper",
+       "min": 3,
+       "max": 6,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Tympole",
+       "min": 3,
+       "max": 6,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      },
+      {
+       "species": "Chewtle",
+       "min": 3,
+       "max": 6,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "passive",
+       "mode": "swim"
+      }
+     ]
+    }
+   }
+  },
+  "pallet-woods": {
+   "id": "pallet-woods",
+   "name": "Pallet Woods",
+   "pt": "Bosque de Pallet",
+   "theme": "pallet-woods",
+   "unit": "área",
+   "intro": "O Pallet Woods inteiro, desenhado da geometria do jogo: a entrada leste vindo de Pallet Town, a clareira central com canteiros e lampiões, as três clareiras de grama alta e, no oeste, a Veiled Glade com o Nidorino nv. 15. Os pinos de segredo marcam os gatilhos do Mew — spoiler, com a coordenada real dos triggers.",
+   "note": "Os gatilhos do Mew só disparam antes do prólogo noturno ser concluído. O Poliwag da tabela só aparece com chuva.",
+   "defaultFloor": "bosque",
+   "defaultPin": "veiled-glade",
+   "floors": [
+    {
+     "id": "bosque",
+     "label": "Bosque inteiro",
+     "pt": "Pallet Woods inteiro",
+     "origin": [
+      -82,
+      -19.5
+     ],
+     "width": 60,
+     "height": 40,
+     "art": {
+      "paths": [
+       [
+        36,
+        16,
+        24,
+        3
+       ],
+       [
+        24,
+        16,
+        12,
+        3
+       ],
+       [
+        27.4,
+        11.2,
+        5.2,
+        3
+       ],
+       [
+        29.2,
+        13.6,
+        1.6,
+        2.8
+       ],
+       [
+        28.4,
+        18.6,
+        1.6,
+        8.6
+       ],
+       [
+        27.4,
+        11.2,
+        5.2,
+        3
+       ]
+      ],
+      "water": [],
+      "grass": [
+       [
+        40,
+        28.5,
+        9,
+        4.5
+       ],
+       [
+        14,
+        6,
+        9,
+        4.5
+       ],
+       [
+        16,
+        29.5,
+        9,
+        4.5
+       ]
+      ],
+      "rock": [],
+      "raised": [],
+      "bridges": [],
+      "buildings": [],
+      "walls": [
+       [
+        0,
+        0,
+        1,
+        40
+       ],
+       [
+        0,
+        -0.5,
+        60,
+        1
+       ],
+       [
+        0,
+        39.5,
+        60,
+        1
+       ],
+       [
+        59,
+        0,
+        1,
+        15.5
+       ],
+       [
+        59,
+        19.5,
+        1,
+        20.5
+       ]
+      ],
+      "trees": [
+       [
+        23.7,
+        3.2
+       ],
+       [
+        18.8,
+        17.3
+       ],
+       [
+        42,
+        23.2
+       ],
+       [
+        34.5,
+        2.8
+       ],
+       [
+        23.6,
+        28.6
+       ],
+       [
+        27.9,
+        5.3
+       ],
+       [
+        50.5,
+        3.6
+       ],
+       [
+        38.7,
+        26.1
+       ],
+       [
+        12,
+        36.7
+       ],
+       [
+        13.9,
+        33
+       ],
+       [
+        41.1,
+        9.6
+       ],
+       [
+        52.3,
+        5.7
+       ],
+       [
+        22.1,
+        12.3
+       ],
+       [
+        39.2,
+        11.6
+       ],
+       [
+        13.9,
+        28.5
+       ],
+       [
+        16.7,
+        35.8
+       ],
+       [
+        30.7,
+        32.6
+       ],
+       [
+        37.3,
+        28.7
+       ],
+       [
+        46,
+        7.5
+       ],
+       [
+        48.1,
+        12.4
+       ],
+       [
+        2.5,
+        7.4
+       ],
+       [
+        55.6,
+        25.7
+       ],
+       [
+        37.3,
+        36.7
+       ],
+       [
+        52.1,
+        9.2
+       ],
+       [
+        43.2,
+        26.8
+       ],
+       [
+        56.1,
+        29.3
+       ],
+       [
+        40.3,
+        36.5
+       ],
+       [
+        29.9,
+        3.6
+       ],
+       [
+        29.8,
+        7.5
+       ],
+       [
+        54.6,
+        21.6
+       ],
+       [
+        34.1,
+        36.3
+       ],
+       [
+        44.6,
+        2.2
+       ],
+       [
+        53.4,
+        33.9
+       ],
+       [
+        45,
+        12.4
+       ],
+       [
+        16.5,
+        2.4
+       ],
+       [
+        34.8,
+        32.2
+       ],
+       [
+        55.7,
+        32.7
+       ],
+       [
+        39.5,
+        21.6
+       ],
+       [
+        21.7,
+        16.9
+       ],
+       [
+        54.1,
+        12.9
+       ],
+       [
+        12.5,
+        2.2
+       ],
+       [
+        32.3,
+        6.5
+       ],
+       [
+        27.4,
+        32.6
+       ],
+       [
+        20.3,
+        4.6
+       ],
+       [
+        16.3,
+        23.2
+       ],
+       [
+        15.9,
+        14.3
+       ],
+       [
+        45.3,
+        24.5
+       ],
+       [
+        34.7,
+        9.2
+       ],
+       [
+        24.3,
+        8
+       ],
+       [
+        57.7,
+        10.2
+       ],
+       [
+        3.6,
+        27.8
+       ],
+       [
+        51,
+        26
+       ],
+       [
+        4.9,
+        12
+       ],
+       [
+        6.2,
+        2.6
+       ],
+       [
+        5.2,
+        7
+       ],
+       [
+        7.4,
+        32.9
+       ],
+       [
+        50.8,
+        30.5
+       ],
+       [
+        56.7,
+        13.1
+       ],
+       [
+        48.3,
+        24.3
+       ],
+       [
+        47.8,
+        4.9
+       ],
+       [
+        5.8,
+        36.1
+       ],
+       [
+        53,
+        28.7
+       ],
+       [
+        8.7,
+        36.4
+       ],
+       [
+        9,
+        12.2
+       ],
+       [
+        22.3,
+        36.7
+       ],
+       [
+        10.8,
+        29.4
+       ],
+       [
+        26.2,
+        36.2
+       ],
+       [
+        55,
+        3.4
+       ],
+       [
+        10.6,
+        9.7
+       ],
+       [
+        50.1,
+        37.2
+       ],
+       [
+        7.3,
+        27.2
+       ],
+       [
+        37.8,
+        6.5
+       ],
+       [
+        22.1,
+        24.7
+       ],
+       [
+        57.3,
+        7
+       ],
+       [
+        40.4,
+        5.6
+       ],
+       [
+        37.4,
+        3.5
+       ],
+       [
+        7.4,
+        5
+       ],
+       [
+        46.6,
+        35.5
+       ],
+       [
+        49.9,
+        21
+       ],
+       [
+        40.1,
+        33.8
+       ],
+       [
+        2.5,
+        31.3
+       ],
+       [
+        2.2,
+        24
+       ],
+       [
+        45.9,
+        27.5
+       ],
+       [
+        8.1,
+        8.9
+       ],
+       [
+        19.2,
+        24.8
+       ],
+       [
+        37.6,
+        33.3
+       ],
+       [
+        9.2,
+        2.5
+       ],
+       [
+        29.5,
+        37.1
+       ],
+       [
+        2.1,
+        18.6
+       ],
+       [
+        12.5,
+        6.2
+       ],
+       [
+        58,
+        27.1
+       ],
+       [
+        6.7,
+        30.1
+       ],
+       [
+        37.3,
+        9.6
+       ],
+       [
+        57.6,
+        4.1
+       ],
+       [
+        19.8,
+        14.1
+       ],
+       [
+        31.7,
+        9.9
+       ],
+       [
+        54.6,
+        8.2
+       ],
+       [
+        50.2,
+        34.2
+       ],
+       [
+        26.3,
+        2
+       ],
+       [
+        54.8,
+        36.2
+       ],
+       [
+        18.7,
+        28.5
+       ],
+       [
+        27.8,
+        10.3
+       ],
+       [
+        45.6,
+        21.6
+       ],
+       [
+        43.6,
+        36.1
+       ],
+       [
+        10.8,
+        34.3
+       ],
+       [
+        49.4,
+        8.5
+       ],
+       [
+        52.6,
+        23.8
+       ],
+       [
+        15.9,
+        26.2
+       ],
+       [
+        2.9,
+        3.8
+       ],
+       [
+        51.8,
+        14.3
+       ],
+       [
+        3.3,
+        34.4
+       ],
+       [
+        46.5,
+        10.3
+       ],
+       [
+        43.7,
+        5.2
+       ],
+       [
+        41.2,
+        1.7
+       ],
+       [
+        42.2,
+        14.1
+       ],
+       [
+        11.7,
+        12.2
+       ],
+       [
+        2.1,
+        10.3
+       ],
+       [
+        34.8,
+        5.7
+       ],
+       [
+        41.2,
+        27.9
+       ],
+       [
+        44.1,
+        27.9
+       ],
+       [
+        47,
+        27.9
+       ],
+       [
+        15.2,
+        5.4
+       ],
+       [
+        18.1,
+        5.4
+       ],
+       [
+        21,
+        5.4
+       ],
+       [
+        17.2,
+        28.9
+       ],
+       [
+        20.1,
+        28.9
+       ],
+       [
+        23,
+        28.9
+       ],
+       [
+        17,
+        24
+       ],
+       [
+        20.5,
+        24.3
+       ],
+       [
+        0.7,
+        1.1
+       ],
+       [
+        0.7,
+        2.8
+       ],
+       [
+        0.7,
+        4.6
+       ],
+       [
+        0.7,
+        6.3
+       ],
+       [
+        0.7,
+        8
+       ],
+       [
+        0.7,
+        9.7
+       ],
+       [
+        0.7,
+        11.5
+       ],
+       [
+        0.7,
+        13.2
+       ],
+       [
+        0.7,
+        14.9
+       ],
+       [
+        0.7,
+        16.6
+       ],
+       [
+        0.7,
+        18.4
+       ],
+       [
+        0.7,
+        20.1
+       ],
+       [
+        0.7,
+        21.8
+       ],
+       [
+        0.7,
+        23.6
+       ],
+       [
+        0.7,
+        25.3
+       ],
+       [
+        0.7,
+        27
+       ],
+       [
+        0.7,
+        28.7
+       ],
+       [
+        0.7,
+        30.5
+       ],
+       [
+        0.7,
+        32.2
+       ],
+       [
+        0.7,
+        33.9
+       ],
+       [
+        0.7,
+        35.6
+       ],
+       [
+        0.7,
+        37.4
+       ],
+       [
+        0.7,
+        39.1
+       ],
+       [
+        1.5,
+        1.1
+       ],
+       [
+        3.2,
+        1.1
+       ],
+       [
+        5,
+        1.1
+       ],
+       [
+        6.7,
+        1.1
+       ],
+       [
+        8.4,
+        1.1
+       ],
+       [
+        10.2,
+        1.1
+       ],
+       [
+        11.9,
+        1.1
+       ],
+       [
+        13.7,
+        1.1
+       ],
+       [
+        15.4,
+        1.1
+       ],
+       [
+        17.1,
+        1.1
+       ],
+       [
+        18.9,
+        1.1
+       ],
+       [
+        20.6,
+        1.1
+       ],
+       [
+        22.3,
+        1.1
+       ],
+       [
+        24.1,
+        1.1
+       ],
+       [
+        25.8,
+        1.1
+       ],
+       [
+        27.5,
+        1.1
+       ],
+       [
+        29.3,
+        1.1
+       ],
+       [
+        31,
+        1.1
+       ],
+       [
+        32.8,
+        1.1
+       ],
+       [
+        34.5,
+        1.1
+       ],
+       [
+        36.2,
+        1.1
+       ],
+       [
+        38,
+        1.1
+       ],
+       [
+        39.7,
+        1.1
+       ],
+       [
+        41.4,
+        1.1
+       ],
+       [
+        43.2,
+        1.1
+       ],
+       [
+        44.9,
+        1.1
+       ],
+       [
+        46.6,
+        1.1
+       ],
+       [
+        48.4,
+        1.1
+       ],
+       [
+        50.1,
+        1.1
+       ],
+       [
+        51.9,
+        1.1
+       ],
+       [
+        53.6,
+        1.1
+       ],
+       [
+        55.3,
+        1.1
+       ],
+       [
+        57.1,
+        1.1
+       ],
+       [
+        58.8,
+        1.1
+       ],
+       [
+        1.5,
+        39.1
+       ],
+       [
+        3.2,
+        39.1
+       ],
+       [
+        5,
+        39.1
+       ],
+       [
+        6.7,
+        39.1
+       ],
+       [
+        8.4,
+        39.1
+       ],
+       [
+        10.2,
+        39.1
+       ],
+       [
+        11.9,
+        39.1
+       ],
+       [
+        13.7,
+        39.1
+       ],
+       [
+        15.4,
+        39.1
+       ],
+       [
+        17.1,
+        39.1
+       ],
+       [
+        18.9,
+        39.1
+       ],
+       [
+        20.6,
+        39.1
+       ],
+       [
+        22.3,
+        39.1
+       ],
+       [
+        24.1,
+        39.1
+       ],
+       [
+        25.8,
+        39.1
+       ],
+       [
+        27.5,
+        39.1
+       ],
+       [
+        29.3,
+        39.1
+       ],
+       [
+        31,
+        39.1
+       ],
+       [
+        32.8,
+        39.1
+       ],
+       [
+        34.5,
+        39.1
+       ],
+       [
+        36.2,
+        39.1
+       ],
+       [
+        38,
+        39.1
+       ],
+       [
+        39.7,
+        39.1
+       ],
+       [
+        41.4,
+        39.1
+       ],
+       [
+        43.2,
+        39.1
+       ],
+       [
+        44.9,
+        39.1
+       ],
+       [
+        46.6,
+        39.1
+       ],
+       [
+        48.4,
+        39.1
+       ],
+       [
+        50.1,
+        39.1
+       ],
+       [
+        51.9,
+        39.1
+       ],
+       [
+        53.6,
+        39.1
+       ],
+       [
+        55.3,
+        39.1
+       ],
+       [
+        57.1,
+        39.1
+       ],
+       [
+        58.8,
+        39.1
+       ],
+       [
+        58.8,
+        1.1
+       ],
+       [
+        58.8,
+        2.7
+       ],
+       [
+        58.8,
+        4.3
+       ],
+       [
+        58.8,
+        5.9
+       ],
+       [
+        58.8,
+        7.6
+       ],
+       [
+        58.8,
+        9.2
+       ],
+       [
+        58.8,
+        10.8
+       ],
+       [
+        58.8,
+        12.4
+       ],
+       [
+        58.8,
+        14
+       ],
+       [
+        58.8,
+        21
+       ],
+       [
+        58.8,
+        22.6
+       ],
+       [
+        58.8,
+        24.3
+       ],
+       [
+        58.8,
+        25.9
+       ],
+       [
+        58.8,
+        27.6
+       ],
+       [
+        58.8,
+        29.2
+       ],
+       [
+        58.8,
+        30.9
+       ],
+       [
+        58.8,
+        32.5
+       ],
+       [
+        58.8,
+        34.2
+       ],
+       [
+        58.8,
+        35.8
+       ],
+       [
+        58.8,
+        37.5
+       ],
+       [
+        58.8,
+        39.2
+       ],
+       [
+        4.5,
+        26.6
+       ],
+       [
+        8.5,
+        26.6
+       ],
+       [
+        12.5,
+        26.6
+       ]
+      ],
+      "flowers": [
+       [
+        26.8,
+        12.8
+       ],
+       [
+        33.2,
+        13.2
+       ],
+       [
+        27.2,
+        25.4
+       ],
+       [
+        31.3,
+        25.4
+       ]
+      ],
+      "fences": [],
+      "props": [
+       {
+        "kind": "lamp",
+        "pos": [
+         55,
+         15
+        ]
+       },
+       {
+        "kind": "lamp",
+        "pos": [
+         47,
+         20
+        ]
+       },
+       {
+        "kind": "lamp",
+        "pos": [
+         39,
+         15
+        ]
+       },
+       {
+        "kind": "lamp",
+        "pos": [
+         33.1,
+         11.7
+        ]
+       },
+       {
+        "kind": "lamp",
+        "pos": [
+         25.2,
+         27
+        ]
+       },
+       {
+        "kind": "lamp",
+        "pos": [
+         33.2,
+         27
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         30,
+         12.1
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         26.8,
+         12
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         26.8,
+         12.8
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         26.8,
+         13.6
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         33.2,
+         12.7
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         33.2,
+         13.6
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         23.5,
+         11
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         36.5,
+         11
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         23.5,
+         24
+        ]
+       },
+       {
+        "kind": "berry",
+        "pos": [
+         36.5,
+         24
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         44,
+         34.1
+        ]
+       },
+       {
+        "kind": "log",
+        "pos": [
+         16,
+         11.4
+        ]
+       },
+       {
+        "kind": "rock",
+        "pos": [
+         18.6,
+         35.1
+        ]
+       }
+      ]
+     },
+     "habitat": [
+      {
+       "rect": [
+        40.5,
+        28.8,
+        8,
+        4
+       ],
+       "table": "pallet_woods"
+      },
+      {
+       "rect": [
+        14.5,
+        6.3,
+        8,
+        4
+       ],
+       "table": "pallet_woods"
+      },
+      {
+       "rect": [
+        16.5,
+        29.8,
+        8,
+        4
+       ],
+       "table": "pallet_woods"
+      }
+     ],
+     "pins": [
+      {
+       "id": "veiled-glade",
+       "category": "sublocal",
+       "name": "Veiled Glade",
+       "pt": "Clareira Velada",
+       "pos": [
+        9,
+        19.5
+       ],
+       "world": [
+        -73,
+        0
+       ],
+       "label": true,
+       "detail": "Clareira secreta no extremo oeste do Pallet Woods, alcançada pela passagem secreta. É a arena do Nidorino estático."
+      },
+      {
+       "id": "pw-nidorino",
+       "category": "npc",
+       "name": "Nidorino nv. 15",
+       "pos": [
+        9,
+        19.5
+       ],
+       "world": [
+        -73,
+        0
+       ],
+       "detail": "Encontro estático na Veiled Glade: Nidorino nível 15, natureza adamant, com Leer, Peck, Double Kick e Poison Jab."
+      },
+      {
+       "id": "trigger-MewMusicTrigger",
+       "category": "secret",
+       "name": "Segredo: gatilho da música do Mew (spoiler)",
+       "pos": [
+        42,
+        17.5
+       ],
+       "world": [
+        -40,
+        -2
+       ],
+       "detail": "Spoiler: gatilho nomeado nos dados do jogo (MewMusicTrigger, evento mew_music) na trilha leste–oeste. Só dispara antes do prólogo noturno ser concluído (blocks: night_prologue_done)."
+      },
+      {
+       "id": "trigger-MewNightTrigger",
+       "category": "secret",
+       "name": "Segredo: gatilho noturno do Mew (spoiler)",
+       "pos": [
+        30,
+        17.5
+       ],
+       "world": [
+        -52,
+        -2
+       ],
+       "label": true,
+       "pt": "Mew (spoiler)",
+       "detail": "Spoiler: gatilho nomeado nos dados do jogo (MewNightTrigger, evento mew_night) na trilha, a oeste do gatilho da música. Só dispara antes do prólogo noturno ser concluído (blocks: night_prologue_done)."
+      },
+      {
+       "id": "woods_east",
+       "category": "entrance",
+       "name": "Entrada leste (Pallet Town)",
+       "pos": [
+        58,
+        17.5
+       ],
+       "world": [
+        -24,
+        -2
+       ],
+       "detail": "Chegada nomeada no leste do bosque, vindo de Pallet Town."
+      },
+      {
+       "id": "woods_clearing",
+       "category": "entrance",
+       "name": "Clareira central",
+       "pos": [
+        27,
+        17.5
+       ],
+       "world": [
+        -55,
+        -2
+       ],
+       "detail": "Chegada nomeada na clareira central, junto aos canteiros e ao banco."
+      },
+      {
+       "id": "woods_secret_entry",
+       "category": "entrance",
+       "name": "Entrada secreta (Veiled Glade)",
+       "pos": [
+        18.5,
+        21
+       ],
+       "world": [
+        -63.5,
+        1.5
+       ],
+       "detail": "Chegada nomeada da passagem secreta que leva à Veiled Glade, no oeste."
+      }
+     ]
+    }
+   ],
+   "tables": {
+    "pallet_woods": {
+     "area": "Pallet Woods",
+     "areaPt": "Pallet Woods (clareiras)",
+     "floor": "bosque",
+     "entries": [
+      {
+       "species": "Pidgey",
+       "min": 2,
+       "max": 4,
+       "weight": 20,
+       "time": "day",
+       "behaviour": "flee",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Rattata",
+       "min": 2,
+       "max": 4,
+       "weight": 20,
+       "time": "day",
+       "behaviour": "aggressive",
+       "herd": [
+        2,
+        2
+       ]
+      },
+      {
+       "species": "Spearow",
+       "min": 2,
+       "max": 4,
+       "weight": 20,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        2
+       ]
+      },
+      {
+       "species": "Nidoran F",
+       "min": 2,
+       "max": 4,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        2
+       ]
+      },
+      {
+       "species": "Nidoran M",
+       "min": 2,
+       "max": 4,
+       "weight": 10,
+       "time": "any",
+       "behaviour": "aggressive",
+       "herd": [
+        2,
+        2
+       ]
+      },
+      {
+       "species": "Starly",
+       "min": 2,
+       "max": 5,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "flee",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Fletchling",
+       "min": 2,
+       "max": 5,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "flee"
+      },
+      {
+       "species": "Zubat",
+       "min": 2,
+       "max": 4,
+       "weight": 26.67,
+       "time": "night",
+       "behaviour": "aggressive",
+       "herd": [
+        2,
+        3
+       ]
+      },
+      {
+       "species": "Oddish",
+       "min": 2,
+       "max": 4,
+       "weight": 26.67,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Nidoran F",
+       "min": 2,
+       "max": 4,
+       "weight": 26.67,
+       "time": "night",
+       "behaviour": "passive",
+       "herd": [
+        2,
+        2
+       ]
+      },
+      {
+       "species": "Meowth",
+       "min": 2,
+       "max": 4,
+       "weight": 10,
+       "time": "night",
+       "behaviour": "passive"
+      },
+      {
+       "species": "Poliwag",
+       "min": 2,
+       "max": 4,
+       "weight": 10,
+       "time": "day",
+       "behaviour": "passive",
+       "weather": "rain"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

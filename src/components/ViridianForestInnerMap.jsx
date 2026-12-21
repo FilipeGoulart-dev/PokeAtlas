@@ -623,8 +623,8 @@ export default function ViridianForestInnerMap() {
         <EncounterList table={table} classPrefix="vf" />
       </article>
       <p className="vf-inner-note">
-        A faixa do Bosque Antigo mostra só a parte sul, até a Deer Glade; Shrine of Years e Fallen
-        Giant ficam mais ao norte e entram quando o Bosque Antigo ganhar o mapa interno dele.
+        A faixa do Bosque Antigo mostra só a parte sul, até a Deer Glade; o mapa interno completo
+        do Bosque Antigo, com Shrine of Years e Fallen Giant, está logo abaixo.
       </p>
     </section>
   );

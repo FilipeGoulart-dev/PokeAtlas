@@ -35,6 +35,7 @@ import caveInnerMaps from './data/cave-inner-maps.json' with { type: 'json' };
 import safariInnerMaps from './data/safari-inner-maps.json' with { type: 'json' };
 import dungeonInnerMapsA from './data/dungeon-inner-maps-a.json' with { type: 'json' };
 import dungeonInnerMapsB from './data/dungeon-inner-maps-b.json' with { type: 'json' };
+import woodsInnerMaps from './data/woods-inner-maps.json' with { type: 'json' };
 import exploration from './data/pue-exploration.json' with { type: 'json' };
 import { BASE } from './assetPath.js';
 import PokemonSprite from './components/PokemonSprite.jsx';
@@ -1015,6 +1016,15 @@ export default function WorldMap({
             )}
             <MapPinLayers entry={townPins} onPokemon={onPokemon} />
             {town.id === 'forest' && <ViridianForestInnerMap />}
+            {town.id === 'forest' && (
+              <InnerMap zone={woodsInnerMaps.zones['old-woods']} version={woodsInnerMaps.version} />
+            )}
+            {town.id === 'pallet' && (
+              <InnerMap
+                zone={woodsInnerMaps.zones['pallet-woods']}
+                version={woodsInnerMaps.version}
+              />
+            )}
             {caveInnerMaps.zones[town.id] && (
               <InnerMap zone={caveInnerMaps.zones[town.id]} version={caveInnerMaps.version} />
             )}

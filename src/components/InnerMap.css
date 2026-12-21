@@ -626,3 +626,41 @@
   right: 50%;
   transform: translateX(50%);
 }
+
+/* Lote 4 (Bosque Antigo + Pallet Woods): bosque antigo escuro e bosque
+   de Pallet suave, paredes de mata, colunas, lampiões e segredos. */
+.im-theme-woods {
+  border-color: #33482a;
+  background: radial-gradient(120% 90% at 44% 30%, #6a8556 0%, #425f3a 55%, #26381f 100%);
+}
+.im-theme-pallet-woods {
+  border-color: #476b34;
+  background: radial-gradient(120% 90% at 44% 30%, #9dbb72 0%, #6f9a52 55%, #476b34 100%);
+}
+.im-walls {
+  fill: rgb(24 42 18 / 0.55);
+}
+.im-theme-woods .im-tree circle {
+  fill: #2f5527;
+}
+.im-theme-woods .im-tree .im-tree-top {
+  fill: #47763a;
+}
+.im-column rect {
+  fill: #cfc4a8;
+  stroke: #8a7a58;
+  stroke-width: 2;
+}
+.im-lamp circle {
+  fill: #ffe9a8;
+  stroke: #8a6a3e;
+  stroke-width: 1.6;
+}
+.im-lamp .im-lamp-glow {
+  fill: rgb(255 233 168 / 0.28);
+  stroke: none;
+}
+.im-pin-secret {
+  background: radial-gradient(circle at 35% 30%, #5b4a8a, #35245e 70%);
+  border-radius: 7px;
+}
