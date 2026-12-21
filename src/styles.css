@@ -6146,6 +6146,7 @@ input[type='checkbox'] {
 }
 .destination-summary, .destination-results { min-width: 0; }
 .destination-summary .destination-description { color: var(--muted); font-size: 11px; line-height: 1.7; margin-top: 14px; }
+.destination-summary .destination-coverage { align-items: center; color: var(--muted); display: flex; flex-wrap: wrap; font-size: 11px; gap: 6px; line-height: 1.6; margin-top: 10px; }
 .destination-summary .map-source-link { justify-content: flex-start; }
 .destination-results .destination-encounter-heading h4 { margin-top: 0; }
 .map-page .destination-encounters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }

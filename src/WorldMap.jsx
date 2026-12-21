@@ -37,6 +37,7 @@ import dungeonInnerMapsA from './data/dungeon-inner-maps-a.json' with { type: 'j
 import dungeonInnerMapsB from './data/dungeon-inner-maps-b.json' with { type: 'json' };
 import routeInnerMaps from './data/route-inner-maps.json' with { type: 'json' };
 import cityInnerMaps from './data/city-inner-maps.json' with { type: 'json' };
+import closingInnerMaps from './data/closing-inner-maps.json' with { type: 'json' };
 import exploration from './data/pue-exploration.json' with { type: 'json' };
 import { BASE } from './assetPath.js';
 import PokemonSprite from './components/PokemonSprite.jsx';
@@ -132,6 +133,30 @@ const pinTypesByDestination = new Map(
     pinTypesFor(mapPins.destinations[id], groupsById.get(id)?.records.length ?? 0),
   ]),
 );
+
+// Cobertura do mapeamento interno (lote 14, fechamento): todo destino
+// do mapa interativo tem mapa interno, esquema rotulado de interiores
+// ou registro rotulado sem posição — nenhum fica silenciosamente sem
+// mapa. Pallet Woods segue fora do escopo, por decisão do Filipe.
+const innerMapDatasets = [
+  caveInnerMaps,
+  safariInnerMaps,
+  dungeonInnerMapsA,
+  dungeonInnerMapsB,
+  routeInnerMaps,
+  cityInnerMaps,
+];
+export function innerMapCoverage(id) {
+  if (id === 'unmapped') return 'sem posição definida nos dados, rotulado na lista';
+  const hasInner =
+    id === 'forest' || innerMapDatasets.some((dataset) => dataset.zones[id]);
+  const hasClosing = Boolean(closingInnerMaps.zones[id]);
+  if (hasInner && hasClosing) return 'mapa interno + esquema de interiores';
+  if (hasInner) return 'mapa interno';
+  if (hasClosing) return 'esquema de interiores rotulado';
+  return 'sem mapa interno nos dados, rotulado aqui';
+}
+
 const pinTypeCounts = Object.fromEntries(
   PIN_TYPES.map(({ id }) => [
     id,
@@ -804,6 +829,11 @@ export default function WorldMap({
                 ? town.desc
                 : `${town.areas.length} ${town.areas.length === 1 ? 'área de encontro' : 'áreas de encontro'} neste destino.`}
             </p>
+            <p className="destination-coverage">
+              <Layers size={14} aria-hidden="true" /> Cobertura do mapeamento:{' '}
+              {innerMapCoverage(town.id)}
+              {town.id === 'pallet' && ' · Pallet Woods fora do escopo, por decisão do Filipe'}
+            </p>
             {exploration.expansions[town.id] && (
               <p className="destination-description">{exploration.expansions[town.id]}</p>
             )}
@@ -1047,6 +1077,12 @@ export default function WorldMap({
                 />
               </>
             )}
+            {closingInnerMaps.zones[town.id] && (
+              <InnerMap
+                zone={closingInnerMaps.zones[town.id]}
+                version={closingInnerMaps.version}
+              />
+            )}
           </div>
         </aside>
       </div>
@@ -1138,7 +1174,7 @@ export default function WorldMap({
           ))}
           {mapPins.unmapped.tms.map((tm, index) => (
             <li key={`tm-${tm.id}-${index}`}>
-              {tm.name}: {tm.obtain ?? 'sem forma de obtenção conhecida nos dados'}
+              {tm.name}: {tm.obtain ?? 'a informar — sem forma de obtenção nos arquivos do jogo'}
             </li>
           ))}
           {mapPins.unmapped.trainers.map((trainer, index) => (
