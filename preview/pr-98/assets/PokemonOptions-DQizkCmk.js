@@ -1,0 +1,1 @@
+import{r as m,j as n}from"./vendor-DFg6svMO.js";import{v as r}from"./index-C8zH-5Ra.js";import{p as s}from"./pokedex-data-zS_FGgyM.js";const f=m.memo(function({names:e=!1,exclude:i=[]}){return s.filter(o=>!i.includes(o.id)).map(o=>n.jsxs("option",{value:e?o.name:o.id,children:["#",r(o.id)," ",o.name]},o.id))});export{f as P};
