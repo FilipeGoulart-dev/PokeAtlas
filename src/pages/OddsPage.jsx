@@ -1,9 +1,24 @@
-import { useMemo, useState } from 'react';
-import { Crown, Fish, Info, Sparkles, Target } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ChevronDown,
+  Crown,
+  Fish,
+  Info,
+  MapPin,
+  Moon,
+  RotateCcw,
+  Sparkles,
+  Sun,
+  Target,
+  Timer,
+  Undo2,
+  Vibrate,
+} from 'lucide-react';
+import { useSaved } from '../hooks/useSaved.js';
 import SectionTabs from '../components/SectionTabs.jsx';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import { pokemon, pokemonById } from '../pokedex.js';
-import { normalizeSearch } from '../lib.js';
+import { matchesPokemon, normalizeSearch } from '../lib.js';
 import { FISHING, FAIXA_LABELS, RARITY_LABELS } from '../pueProgress.js';
 import catchRates from '../data/pue-catch-rates.json' with { type: 'json' };
 import {
@@ -29,7 +44,9 @@ import {
   ALPHA_GROUPS_PER_HOUR,
   ALPHA_HORDE_TABLES,
   ALPHA_PATROLS,
+  ALPHA_PATROL_ZONES,
   ALPHA_TABLE_SOURCE,
+  ALPHA_TAUROS_SAFARI_GROUPS_PER_HOUR,
   alphaCumulative,
   alphaGroupsFor,
   alphaHuntMinutes,
@@ -37,6 +54,23 @@ import {
   alphaSpeciesIds,
   alphaTableEntries,
 } from '../alpha.js';
+import {
+  ALPHA_PATROL_KEY,
+  ALPHA_TABLE_MAP,
+  alphaCaptureChecklist,
+  alphaCollection,
+  alphaMapHref,
+  alphaRouteVisited,
+  alphaVisitedKeys,
+  formatGameTime,
+  gameWindowAt,
+  parseGameTimeInput,
+  patrolGoalCrossed,
+  patrolStats,
+  projectGameClock,
+  projectManualClock,
+  sanitizePatrolState,
+} from '../alphaHunt.js';
 import './OddsPage.css';
 
 const int = (value) => (value == null ? '—' : Math.round(value).toLocaleString('pt-BR'));
@@ -628,14 +662,704 @@ function huntTime(minutes) {
   return `~${(minutes / 60).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} h`;
 }
 
-function AlphaTab() {
+/** Segundos em "12min 05s" / "45s" para cronômetro e contagem regressiva. */
+function clockText(seconds) {
+  if (seconds == null || !Number.isFinite(seconds)) return '—';
+  const total = Math.max(0, Math.round(seconds));
+  const minutes = Math.floor(total / 60);
+  const rest = total % 60;
+  if (minutes >= 60)
+    return `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, '0')}min`;
+  return minutes > 0 ? `${minutes}min ${String(rest).padStart(2, '0')}s` : `${rest}s`;
+}
+
+/** Link para o mapa interno do destino, com a área destacada quando dá. */
+function AlphaMapLink({ tableId }) {
+  const href = alphaMapHref(tableId);
+  if (!href) return null;
+  const highlighted = ALPHA_TABLE_MAP[tableId]?.highlight;
+  return (
+    <a className="alpha-map-link" href={href}>
+      <MapPin size={13} aria-hidden="true" />
+      {highlighted ? 'Ver no mapa interno' : 'Ver destino no mapa (sem mapa interno desta área)'}
+    </a>
+  );
+}
+
+function AlphaVisitedBadge({ visited }) {
+  if (!visited) return null;
+  return <span className="alpha-visited-badge">destino já visitado</span>;
+}
+
+/**
+ * Seção personalizada pelo save (molde da Caça Shiny): coleção X/41 e
+ * faltantes com melhor ponto/horário. Sem save, convida a importar e a
+ * aba segue útil abaixo.
+ */
+function AlphaPersonal({ saveResumo, navigate, onHunt }) {
+  const [showAllMissing, setShowAllMissing] = useState(false);
+  const collection = useMemo(() => (saveResumo ? alphaCollection(saveResumo) : null), [saveResumo]);
+  if (!saveResumo || !collection) {
+    return (
+      <section className="alpha-card" aria-labelledby="alpha-personal-title">
+        <h3 id="alpha-personal-title" className="alpha-card-title">
+          <Crown size={17} aria-hidden="true" /> Caça Alfa personalizada
+        </h3>
+        <p className="odds-explain">
+          Importe seu save para ver aqui sua coleção Alfa (quantas das 41 espécies você já tem), as
+          faltantes com o melhor ponto e horário de cada uma, os destinos que você já visitou, a
+          janela dia/noite pelo relógio do seu jogo e o checklist de captura com as bolas da sua
+          mochila. A leitura é 100% local e somente leitura: nada sai do navegador e o save nunca é
+          modificado.
+        </p>
+        {navigate && (
+          <button
+            type="button"
+            className="alpha-action-button"
+            onClick={() => navigate('trainer/personalizar')}
+          >
+            Importar save em Personalizar treinador
+          </button>
+        )}
+      </section>
+    );
+  }
+  const visibleMissing = showAllMissing ? collection.missing : collection.missing.slice(0, 8);
+  return (
+    <section className="alpha-card" aria-labelledby="alpha-personal-title">
+      <h3 id="alpha-personal-title" className="alpha-card-title">
+        <Crown size={17} aria-hidden="true" /> Caça Alfa personalizada
+      </h3>
+      <div className="odds-results" aria-live="polite">
+        <ResultCard
+          highlight
+          label="Sua coleção Alfa"
+          value={`${collection.ownedCount}/${collection.total}`}
+          detail="Espécies com pelo menos um Alfa na equipe/caixa do resumo do seu save."
+        />
+        <ResultCard
+          label="Faltam"
+          value={int(collection.missing.length)}
+          detail="Ordenadas pela maior chance por manada no melhor ponto de cada espécie."
+        />
+      </div>
+      <div
+        className="alpha-progress"
+        role="progressbar"
+        aria-label="Progresso da coleção Alfa"
+        aria-valuemin={0}
+        aria-valuemax={collection.total}
+        aria-valuenow={collection.ownedCount}
+      >
+        <span style={{ width: `${(collection.ownedCount / collection.total) * 100}%` }} />
+      </div>
+      {collection.ownedIds.length > 0 && (
+        <>
+          <h4 className="alpha-subtitle">Você já tem</h4>
+          <ul className="alpha-owned-list">
+            {collection.ownedIds.map((id) => (
+              <li key={id}>
+                <PokemonSprite id={id} alt="" width="32" height="32" />
+                {pokemonById[id]?.name ?? `#${id}`}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <h4 className="alpha-subtitle">Faltantes e o melhor ponto de cada uma</h4>
+      {collection.missing.length ? (
+        <>
+          <ul className="alpha-missing-list">
+            {visibleMissing.map(({ id, best, bestVisited }) => (
+              <li key={id}>
+                <PokemonSprite id={id} alt="" width="36" height="36" />
+                <div className="alpha-missing-main">
+                  <strong>{pokemonById[id]?.name ?? `#${id}`}</strong>
+                  {best && (
+                    <small>
+                      {best.place} · {best.area} · {ALPHA_PERIOD_LABELS[best.huntPeriod]} · lidera{' '}
+                      {pct(best.tableShare)} · {pct(best.alphaChance)} por manada
+                    </small>
+                  )}
+                  <span className="alpha-missing-links">
+                    {best && <AlphaMapLink tableId={best.tableId} />}
+                    <AlphaVisitedBadge visited={bestVisited} />
+                  </span>
+                </div>
+                <button type="button" className="alpha-hunt-button" onClick={() => onHunt(id)}>
+                  Caçar
+                </button>
+              </li>
+            ))}
+          </ul>
+          {collection.missing.length > 8 && (
+            <button
+              type="button"
+              className="alpha-action-button"
+              aria-expanded={showAllMissing}
+              onClick={() => setShowAllMissing((value) => !value)}
+            >
+              {showAllMissing
+                ? 'Mostrar menos faltantes'
+                : `Mostrar todas as ${collection.missing.length} faltantes`}
+            </button>
+          )}
+        </>
+      ) : (
+        <p className="odds-explain">
+          Coleção completa: as 41 espécies Alfa estão na equipe/caixa do resumo. Parabéns!
+        </p>
+      )}
+      <p className="odds-note">
+        <Info size={15} aria-hidden="true" /> A caixa do resumo guarda até 30 Pokémon: um Alfa fora
+        da equipe/caixa do resumo não aparece aqui. O selo de destino visitado vem das flags de
+        visita/descoberta do save; a wiki não afirma gate de insígnia de nenhum ponto, porque isso
+        não está tabelado nos dados.
+      </p>
+    </section>
+  );
+}
+
+const MANUAL_CLOCK_KEY = 'pokeatlas-alpha-clock-manual';
+const sanitizeManualClock = (value) =>
+  value && Number.isFinite(Number(value.minutes)) && Number.isFinite(Number(value.anchorAt))
+    ? { minutes: Number(value.minutes), anchorAt: Number(value.anchorAt) }
+    : null;
+
+/**
+ * Janela dia/noite: com save, a hora gravada é fato e a hora atual é
+ * projeção rotulada (relógio 20×, se estiver jogando desde então); sem
+ * save, campo manual da hora do jogo com a mesma projeção.
+ */
+function AlphaClockWindow({ saveResumo }) {
+  const [now, setNow] = useState(() => Date.now());
+  const [manual, setManual] = useSaved(MANUAL_CLOCK_KEY, null, sanitizeManualClock);
+  const [manualInput, setManualInput] = useState('');
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  const fromSave = saveResumo
+    ? projectGameClock({
+        clockMinutes: saveResumo.relogio_jogo_minutos,
+        savedAt: saveResumo.save_gravado_em,
+        now,
+      })
+    : null;
+  const projection =
+    fromSave ??
+    (manual
+      ? projectManualClock({ minutesOfDay: manual.minutes, anchorAt: manual.anchorAt, now })
+      : null);
+  const windowInfo = projection ? gameWindowAt(projection.projectedMinutes) : null;
+  const PeriodIcon = windowInfo?.period === 'noite' ? Moon : Sun;
+  const applyManual = () => {
+    const minutes = parseGameTimeInput(manualInput);
+    if (minutes != null) setManual({ minutes, anchorAt: Date.now() });
+  };
+  return (
+    <section className="alpha-card" aria-labelledby="alpha-clock-title">
+      <h3 id="alpha-clock-title" className="alpha-card-title">
+        <Timer size={17} aria-hidden="true" /> Janela dia/noite
+      </h3>
+      {windowInfo ? (
+        <>
+          <div className="odds-results" aria-live="polite">
+            <ResultCard
+              highlight
+              label={
+                fromSave
+                  ? 'Se estiver jogando desde a gravação do save, agora no jogo ≈'
+                  : 'Pela hora que você informou, agora no jogo ≈'
+              }
+              value={`${formatGameTime(projection.projectedMinutes)} · ${ALPHA_PERIOD_LABELS[windowInfo.period]}`}
+              detail={
+                fromSave
+                  ? `Fato do save: o jogo foi gravado às ${formatGameTime(projection.savedMinutes)} do relógio do jogo. A projeção supõe jogo contínuo desde então, com o relógio 20×.`
+                  : `Você informou ${formatGameTime(projection.savedMinutes)} e a projeção anda com o relógio 20× desde então.`
+              }
+            />
+            <ResultCard
+              label={`Tempo real até ${windowInfo.period === 'dia' ? 'anoitecer (17:30)' : 'amanhecer (06:00)'}`}
+              value={clockText(windowInfo.remainingRealMinutes * 60)}
+              detail={`A janela ${windowInfo.period === 'dia' ? 'do dia (06:00–17:30)' : 'da noite (17:30–06:00)'} dura cerca de ${windowInfo.windowRealMinutes.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} minutos reais.`}
+            />
+          </div>
+          <p className="alpha-clock-period">
+            <PeriodIcon size={16} aria-hidden="true" />
+            {windowInfo.period === 'dia'
+              ? 'Agora é dia para os encontros: caçe as espécies diurnas antes das 17:30 do jogo.'
+              : 'Agora é noite para os encontros: caçe as espécies noturnas antes das 06:00 do jogo.'}
+          </p>
+        </>
+      ) : (
+        <p className="odds-explain">
+          {saveResumo
+            ? 'Seu resumo ainda não traz o relógio do jogo: reimporte o save para a janela vir dele, ou informe a hora atual do jogo abaixo.'
+            : 'Sem save importado, informe a hora atual do relógio do seu jogo para ver a janela dia/noite e a contagem regressiva em tempo real.'}
+        </p>
+      )}
+      {!fromSave && (
+        <div className="odds-controls">
+          <label className="odds-field" htmlFor="alpha-clock-manual">
+            <span>Hora atual no jogo (HH:MM)</span>
+            <input
+              id="alpha-clock-manual"
+              type="time"
+              value={manualInput}
+              onChange={(event) => setManualInput(event.target.value)}
+            />
+          </label>
+          <button type="button" className="alpha-action-button" onClick={applyManual}>
+            Usar esta hora
+          </button>
+        </div>
+      )}
+      <p className="odds-note">
+        <Info size={15} aria-hidden="true" /> O relógio do jogo anda 20×: a noite dos encontros
+        (17:30–06:00) dura cerca de 37,5 minutos reais e o dia (06:00–17:30), cerca de 34,5. Batalha
+        congela o ciclo das manadas, mas o relógio continua andando; menu e diálogo pausam o relógio
+        — por isso a projeção é um teto: se você pausou muito, o jogo está um pouco atrás dela.
+      </p>
+    </section>
+  );
+}
+
+/**
+ * Patrulha ao vivo: contador persistido de manadas vistas com toque
+ * grande, probabilidade acumulada ao vivo, metas 50/90/99%, cronômetro
+ * de ritmo por timestamps e vibração opcional ao bater a meta. Funciona
+ * offline (localStorage) e sobrevive a aba em segundo plano.
+ */
+function AlphaPatrolLive() {
+  const [state, setState] = useSaved(
+    ALPHA_PATROL_KEY,
+    { count: 0, startedAt: null, vibrate: false },
+    sanitizePatrolState,
+  );
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  const stats = patrolStats(state, now);
+  const nextGoal = stats.goals.find((goal) => !goal.reached) ?? null;
+  const tap = () => {
+    setState((previous) => {
+      const current = sanitizePatrolState(previous);
+      const next = {
+        ...current,
+        count: current.count + 1,
+        startedAt: current.startedAt ?? Date.now(),
+      };
+      if (current.vibrate && patrolGoalCrossed(current.count, next.count)) {
+        navigator.vibrate?.([120, 60, 120]);
+      }
+      return next;
+    });
+  };
+  const undo = () =>
+    setState((previous) => {
+      const current = sanitizePatrolState(previous);
+      const count = Math.max(0, current.count - 1);
+      return { ...current, count, startedAt: count > 0 ? current.startedAt : null };
+    });
+  const reset = () =>
+    setState((previous) => ({ ...sanitizePatrolState(previous), count: 0, startedAt: null }));
+  return (
+    <section className="alpha-card" aria-labelledby="alpha-patrol-live-title">
+      <h3 id="alpha-patrol-live-title" className="alpha-card-title">
+        <Target size={17} aria-hidden="true" /> Patrulha ao vivo
+      </h3>
+      <p className="odds-explain">
+        Toque a cada manada nova que você vir no campo. O contador fica salvo neste aparelho
+        (funciona offline) e mostra a chance acumulada de pelo menos um Alfa ter aparecido:{' '}
+        <strong>1 − (24/25)^n</strong>. Nada aqui aumenta o 1/25 de cada manada — o ganho é ver mais
+        líderes por hora e não perder o que aparecer.
+      </p>
+      <button type="button" className="alpha-tap-button" onClick={tap}>
+        +1 manada vista
+      </button>
+      <div className="odds-results" aria-live="polite">
+        <ResultCard
+          highlight
+          label="Manadas vistas nesta patrulha"
+          value={int(stats.count)}
+          detail={`Chance acumulada de pelo menos 1 Alfa: ${pct(stats.cumulative)}.`}
+        />
+        <ResultCard
+          label="Cronômetro da patrulha"
+          value={stats.elapsedSeconds == null ? '—' : clockText(stats.elapsedSeconds)}
+          detail={
+            stats.secondsPerGroup == null
+              ? 'Começa no primeiro toque. O ciclo de referência é ~35s por manada numa zona.'
+              : `Seu ritmo: ~${int(stats.secondsPerGroup)}s por manada (referência do ciclo: ~35s numa zona; patrulha de 3 zonas rende mais).`
+          }
+        />
+        <ResultCard
+          label={nextGoal ? `Próxima meta: ${pct(nextGoal.goal)}` : 'Metas batidas'}
+          value={nextGoal ? `${int(nextGoal.remaining)} manadas` : '99% ✓'}
+          detail={
+            nextGoal
+              ? `Faltam ${int(nextGoal.remaining)} manadas para ${int(nextGoal.groups)} no total — cerca de ${clockText(nextGoal.etaSeconds)} no seu ritmo atual.`
+              : 'Você passou das 113 manadas da meta de 99%. Se o Alfa ainda não veio, é azar estatístico, não erro seu.'
+          }
+        />
+      </div>
+      <div
+        className="alpha-progress"
+        role="progressbar"
+        aria-label="Chance acumulada de pelo menos um Alfa"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(stats.cumulative * 100)}
+      >
+        <span style={{ width: `${Math.min(100, stats.cumulative * 100)}%` }} />
+      </div>
+      <table className="odds-table">
+        <caption>Metas da patrulha (qualquer Alfa)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Meta</th>
+            <th scope="col">Manadas</th>
+            <th scope="col">Faltam</th>
+            <th scope="col">Tempo estimado</th>
+          </tr>
+        </thead>
+        <tbody>
+          {stats.goals.map((goal) => (
+            <tr key={goal.goal} className={goal.reached ? 'is-target' : ''}>
+              <th scope="row">
+                {pct(goal.goal)}
+                {goal.reached ? ' ✓' : ''}
+              </th>
+              <td>{int(goal.groups)}</td>
+              <td>{goal.reached ? '—' : int(goal.remaining)}</td>
+              <td>{goal.reached ? 'batida' : `~${clockText(goal.etaSeconds)}`}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="alpha-patrol-actions">
+        <button
+          type="button"
+          className="alpha-action-button"
+          onClick={undo}
+          disabled={!stats.count}
+        >
+          <Undo2 size={15} aria-hidden="true" /> Desfazer toque
+        </button>
+        <button
+          type="button"
+          className="alpha-action-button"
+          onClick={reset}
+          disabled={!stats.count}
+        >
+          <RotateCcw size={15} aria-hidden="true" /> Zerar patrulha
+        </button>
+        <label className="alpha-vibrate-toggle" htmlFor="alpha-patrol-vibrate">
+          <input
+            id="alpha-patrol-vibrate"
+            type="checkbox"
+            checked={sanitizePatrolState(state).vibrate}
+            onChange={(event) =>
+              setState((previous) => ({
+                ...sanitizePatrolState(previous),
+                vibrate: event.target.checked,
+              }))
+            }
+          />
+          <Vibrate size={15} aria-hidden="true" /> Vibrar ao bater a meta
+        </label>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Checklist de captura pela mochila para a espécie alvo no melhor ponto:
+ * bolas que tem × chance real no Alfa (HP cheio e HP quase zerado + sono).
+ */
+function AlphaCaptureChecklist({ species, best, saveResumo }) {
+  const catchRate = species ? catchRates.taxas[String(species.id)] : undefined;
+  const level = best ? Math.round((best.alphaLevelMin + best.alphaLevelMax) / 2) : null;
+  const rows = useMemo(
+    () =>
+      catchRate != null && level != null
+        ? alphaCaptureChecklist({
+            catchRate,
+            types: species.types,
+            level,
+            bag: saveResumo?.mochila ?? null,
+          })
+        : [],
+    [catchRate, level, species, saveResumo],
+  );
+  if (!species || !best) return null;
+  return (
+    <section className="alpha-card" aria-labelledby="alpha-checklist-title">
+      <h3 id="alpha-checklist-title" className="alpha-card-title">
+        <Target size={17} aria-hidden="true" /> Checklist de captura: {species.name} Alfa
+      </h3>
+      <p className="odds-explain">
+        Chance real de cada bola no Alfa do melhor ponto ({best.place} ·{' '}
+        {ALPHA_PERIOD_LABELS[best.huntPeriod]}), no nível ~{level} (meio da faixa{' '}
+        {best.alphaLevelMin}–{best.alphaLevelMax} desse ponto), com a taxa de captura pela metade
+        (piso 3). A Nest Ball rende mais quanto menor o nível: em Alfa de nível baixo ela pode
+        passar da Ultra Ball.
+      </p>
+      {catchRate == null ? (
+        <p className="odds-note" role="status">
+          {species.name} não está nos dados de espécies do PUE, então não há taxa de captura dele
+          nos arquivos do jogo — o checklist não inventa um valor.
+        </p>
+      ) : (
+        <table className="odds-table">
+          <caption>
+            {saveResumo
+              ? 'Bolas da sua mochila × chance no Alfa'
+              : 'Chance de cada bola no Alfa (sem save, sem quantidades)'}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Bola</th>
+              {saveResumo && <th scope="col">Você tem</th>}
+              <th scope="col">HP cheio</th>
+              <th scope="col">HP ~1% + sono</th>
+              {saveResumo && <th scope="col">Com seu estoque*</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.ballId} className={row.quantity > 0 ? 'is-target' : ''}>
+                <th scope="row">
+                  {row.ballName}
+                  {row.safariOnly ? <small> · só no Safári</small> : null}
+                  {row.ballId === 'nest_ball' ? (
+                    <small>
+                      {' '}
+                      · ×{row.ballMult.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} neste
+                      nível
+                    </small>
+                  ) : null}
+                </th>
+                {saveResumo && <td>{int(row.quantity)}</td>}
+                <td>{pct(row.fullHpChance)}</td>
+                <td>{pct(row.lowHpSleepChance)}</td>
+                {saveResumo && <td>{row.quantity > 0 ? pct(row.stockChance) : '—'}</td>}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <p className="odds-note">
+        <Info size={15} aria-hidden="true" />
+        {saveResumo
+          ? '*Chance acumulada gastando todo o estoque daquela bola no cenário de HP quase zerado (~1%, perto de 1 HP) + sono. Quantidades vêm da mochila do resumo do seu save.'
+          : 'Sem save importado, o checklist mostra só as chances, sem quantidades — importe o save para cruzar com as bolas da sua mochila. HP ~1% é perto de 1 HP; sono multiplica a taxa por 2,5.'}
+      </p>
+    </section>
+  );
+}
+
+/**
+ * Seleção da espécie alvo Alfa: botão recolhido (sprite + nome) que expande
+ * no fluxo da página um combobox com pesquisa por nome ou número da Dex,
+ * no padrão de acessibilidade da busca global. A lista é só as 41 espécies
+ * que podem liderar manada; escolher devolve o foco ao botão.
+ */
+function AlphaSpeciesPicker({ speciesIds, speciesId, onSelect }) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [active, setActive] = useState(0);
+  const containerRef = useRef(null);
+  const buttonRef = useRef(null);
+  const inputRef = useRef(null);
+  const listRef = useRef(null);
+  const target = pokemonById[speciesId];
+
+  const filtered = useMemo(() => {
+    const q = normalizeSearch(query);
+    if (!q) return speciesIds;
+    return speciesIds.filter((id) => {
+      const entry = pokemonById[id];
+      return entry ? matchesPokemon(entry, q) : String(id).includes(q.replace('#', ''));
+    });
+  }, [query, speciesIds]);
+
+  const close = ({ focusButton = false } = {}) => {
+    setOpen(false);
+    setQuery('');
+    if (focusButton) buttonRef.current?.focus();
+  };
+
+  const choose = (id) => {
+    if (id == null) return;
+    onSelect(id);
+    close({ focusButton: true });
+  };
+
+  const openPicker = () => {
+    setQuery('');
+    setActive(Math.max(0, speciesIds.indexOf(speciesId)));
+    setOpen(true);
+  };
+
+  // Ao abrir, o foco vai para a pesquisa e a espécie atual fica visível
+  // dentro da lista (rolagem interna, sem mexer na página).
+  useEffect(() => {
+    if (!open) return;
+    inputRef.current?.focus();
+    const list = listRef.current;
+    const selected = list?.querySelector('[aria-selected="true"]');
+    if (list && selected) {
+      list.scrollTop = Math.max(
+        0,
+        selected.offsetTop - list.clientHeight / 2 + selected.offsetHeight / 2,
+      );
+    }
+  }, [open]);
+
+  // Clique fora fecha sem trocar a espécie (e sem roubar o foco do clique).
+  useEffect(() => {
+    if (!open) return undefined;
+    const onPointerDown = (event) => {
+      if (!containerRef.current?.contains(event.target)) close();
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [open]);
+
+  // Mantém a linha ativa visível na rolagem interna da lista.
+  useEffect(() => {
+    if (!open) return;
+    const list = listRef.current;
+    const option = list?.querySelector('[data-active="true"]');
+    if (!list || !option) return;
+    if (option.offsetTop < list.scrollTop) list.scrollTop = option.offsetTop;
+    else if (option.offsetTop + option.offsetHeight > list.scrollTop + list.clientHeight) {
+      list.scrollTop = option.offsetTop + option.offsetHeight - list.clientHeight;
+    }
+  }, [active, filtered, open]);
+
+  const onInputKeyDown = (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close({ focusButton: true });
+    } else if (event.key === 'ArrowDown' && filtered.length) {
+      event.preventDefault();
+      setActive((value) => (value + 1) % filtered.length);
+    } else if (event.key === 'ArrowUp' && filtered.length) {
+      event.preventDefault();
+      setActive((value) => (value - 1 + filtered.length) % filtered.length);
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      choose(filtered[active]);
+    }
+  };
+
+  return (
+    <div className="odds-field alpha-species-picker" ref={containerRef}>
+      <span id="odds-alpha-species-label">Espécie alvo</span>
+      <button
+        ref={buttonRef}
+        type="button"
+        id="odds-alpha-species"
+        className="alpha-species-button"
+        aria-labelledby="odds-alpha-species-label odds-alpha-species-name"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls="odds-alpha-species-listbox"
+        onClick={() => (open ? close() : openPicker())}
+      >
+        <PokemonSprite id={speciesId} alt="" width="36" height="36" />
+        <span className="alpha-species-button-name" id="odds-alpha-species-name">
+          {target?.name ?? `#${speciesId}`}
+        </span>
+        <ChevronDown
+          size={18}
+          aria-hidden="true"
+          className={open ? 'alpha-species-chevron is-open' : 'alpha-species-chevron'}
+        />
+      </button>
+      {open && (
+        <div className="alpha-species-panel">
+          <input
+            ref={inputRef}
+            type="search"
+            className="alpha-species-search"
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setActive(0);
+            }}
+            onKeyDown={onInputKeyDown}
+            placeholder="Nome ou número"
+            aria-label="Buscar espécie alvo"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="odds-alpha-species-listbox"
+            aria-autocomplete="list"
+            aria-activedescendant={
+              filtered[active] != null ? `odds-alpha-species-option-${filtered[active]}` : undefined
+            }
+            autoComplete="off"
+          />
+          <div
+            id="odds-alpha-species-listbox"
+            ref={listRef}
+            className="alpha-species-list"
+            role="listbox"
+            aria-label="Espécie alvo"
+          >
+            {filtered.length === 0 ? (
+              <p className="alpha-species-empty" role="status">
+                Nenhuma espécie Alfa encontrada.
+              </p>
+            ) : (
+              filtered.map((id, index) => (
+                <button
+                  key={id}
+                  type="button"
+                  id={`odds-alpha-species-option-${id}`}
+                  role="option"
+                  tabIndex={-1}
+                  aria-selected={id === speciesId}
+                  data-active={index === active}
+                  className={`alpha-species-option${index === active ? ' is-active' : ''}${
+                    id === speciesId ? ' is-selected' : ''
+                  }`}
+                  onMouseEnter={() => setActive(index)}
+                  onClick={() => choose(id)}
+                >
+                  <PokemonSprite id={id} alt="" width="36" height="36" loading="lazy" />
+                  <span className="alpha-species-option-number">#{id}</span>
+                  <span className="alpha-species-option-name">
+                    {pokemonById[id]?.name ?? `#${id}`}
+                  </span>
+                </button>
+              ))
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function AlphaTab({ saveResumo = null, navigate } = {}) {
   const speciesIds = useMemo(() => alphaSpeciesIds(), []);
   const [speciesId, setSpeciesId] = useState(194); // Wooper: liderança total à noite em Cerulean.
   const [period, setPeriod] = useState('all');
   const [groups, setGroups] = useState(25);
   const target = pokemonById[speciesId];
   const routes = useMemo(() => alphaRoutesForSpecies(speciesId, period), [speciesId, period]);
+  // Local único vale para a espécie inteira (todos os horários), não para o
+  // recorte do filtro de horário: a nota nunca afirma menos locais do que há.
+  const allRoutes = useMemo(() => alphaRoutesForSpecies(speciesId, 'all'), [speciesId]);
+  const controlsRef = useRef(null);
   const best = routes[0];
+  const visitedKeys = useMemo(() => alphaVisitedKeys(saveResumo), [saveResumo]);
   const totalGroups = Math.max(0, Math.min(100000, Math.floor(Number(groups)) || 0));
   const anyAlpha = alphaCumulative(totalGroups);
   const targetAlpha = best ? alphaCumulative(totalGroups, best.alphaChance) : 0;
@@ -649,9 +1373,23 @@ function AlphaTab() {
       })).filter((spot) => spot.route),
     [],
   );
+  const patrolPerHour = ALPHA_GROUPS_PER_HOUR * ALPHA_PATROL_ZONES;
 
   return (
     <div className="odds-panel">
+      <AlphaPersonal
+        saveResumo={saveResumo}
+        navigate={navigate}
+        onHunt={(id) => {
+          setSpeciesId(id);
+          setPeriod('all');
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          controlsRef.current?.scrollIntoView({
+            behavior: reduced ? 'auto' : 'smooth',
+            block: 'start',
+          });
+        }}
+      />
       <p className="odds-explain">
         Pokémon Alfa não aparece em encontro solitário: só o{' '}
         <strong>líder de uma manada ou horda</strong> pode nascer Alfa, com{' '}
@@ -668,21 +1406,10 @@ function AlphaTab() {
         , porque eles mudam a espécie que lidera.
       </p>
 
-      <div className="odds-controls odds-controls-grid">
-        <label className="odds-field" htmlFor="odds-alpha-species">
-          <span>Espécie alvo</span>
-          <select
-            id="odds-alpha-species"
-            value={speciesId}
-            onChange={(event) => setSpeciesId(Number(event.target.value))}
-          >
-            {speciesIds.map((id) => (
-              <option key={id} value={id}>
-                {pokemonById[id]?.name ?? `#${id}`}
-              </option>
-            ))}
-          </select>
-        </label>
+      <AlphaClockWindow saveResumo={saveResumo} />
+
+      <div className="odds-controls odds-controls-grid alpha-controls" ref={controlsRef}>
+        <AlphaSpeciesPicker speciesIds={speciesIds} speciesId={speciesId} onSelect={setSpeciesId} />
         <label className="odds-field" htmlFor="odds-alpha-period">
           <span>Horário da caça</span>
           <select
@@ -709,6 +1436,13 @@ function AlphaTab() {
           />
         </label>
       </div>
+
+      {allRoutes.length === 1 && (
+        <p className="odds-note alpha-unique-note">
+          <Info size={15} aria-hidden="true" />
+          {`Único local onde ${target?.name ?? 'essa espécie'} pode aparecer Alfa.`}
+        </p>
+      )}
 
       {best ? (
         <>
@@ -775,6 +1509,12 @@ function AlphaTab() {
                   <th scope="row">
                     {route.place} <small>· {route.area}</small>
                     {route.safari ? <small> · sessão do Safári</small> : null}
+                    <span className="alpha-missing-links">
+                      <AlphaMapLink tableId={route.tableId} />
+                      <AlphaVisitedBadge
+                        visited={saveResumo ? alphaRouteVisited(route.tableId, visitedKeys) : false}
+                      />
+                    </span>
                   </th>
                   <td>{ALPHA_PERIOD_LABELS[route.huntPeriod]}</td>
                   <td>{int(route.zones)}</td>
@@ -789,6 +1529,8 @@ function AlphaTab() {
               ))}
             </tbody>
           </table>
+
+          <AlphaCaptureChecklist species={target} best={best} saveResumo={saveResumo} />
         </>
       ) : (
         <p className="odds-note" role="status">
@@ -796,6 +1538,8 @@ function AlphaTab() {
           o horário ou escolha outra espécie.
         </p>
       )}
+
+      <AlphaPatrolLive />
 
       <table className="odds-table">
         <caption>Melhores pontos: liderança total ou quase total da manada</caption>
@@ -824,6 +1568,12 @@ function AlphaTab() {
               </th>
               <td>
                 {spot.route.place} <small>· {spot.route.area}</small>
+                <span className="alpha-missing-links">
+                  <AlphaMapLink tableId={spot.tableId} />
+                  <AlphaVisitedBadge
+                    visited={saveResumo ? alphaRouteVisited(spot.tableId, visitedKeys) : false}
+                  />
+                </span>
               </td>
               <td>{ALPHA_PERIOD_LABELS[spot.period]}</td>
               <td>{pct(spot.route.tableShare)}</td>
@@ -842,18 +1592,21 @@ function AlphaTab() {
         um Alfa qualquer sai em média a cada {huntTime(alphaHuntMinutes())} numa zona boa (90% em{' '}
         {huntTime(alphaHuntMinutes(ALPHA_CHANCE, { target: 0.9 }))}, 99% em{' '}
         {huntTime(alphaHuntMinutes(ALPHA_CHANCE, { target: 0.99 }))}). Circular por{' '}
-        <strong>4 zonas próximas</strong> multiplica o ritmo para ~{int(ALPHA_GROUPS_PER_HOUR * 4)}{' '}
-        manadas por hora: média de {huntTime(alphaHuntMinutes(ALPHA_CHANCE, { zones: 4 }))}, 90% em{' '}
-        {huntTime(alphaHuntMinutes(ALPHA_CHANCE, { zones: 4, target: 0.9 }))} e 99% em{' '}
-        {huntTime(alphaHuntMinutes(ALPHA_CHANCE, { zones: 4, target: 0.99 }))}. São estimativas do
-        ciclo do código: deslocamento e batalhas atrasam a caça real — e lutar com manada comum
-        pausa o ciclo, então não lute com quem não é Alfa. O relógio do jogo anda 20×: o dia dos
-        encontros vai das 06:00 às 17:30 e a noite das 17:30 às 06:00 (janela da noite de cerca de
-        37 minutos reais).
+        <strong>3 zonas próximas</strong> é o ritmo realista de patrulha (4 zonas sem perder manada
+        não se sustenta no deslocamento): ~{int(patrolPerHour)} manadas por hora, cerca de{' '}
+        {(patrolPerHour / 25).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} Alfas esperados
+        por hora, espera média de{' '}
+        {huntTime(alphaHuntMinutes(ALPHA_CHANCE, { zones: ALPHA_PATROL_ZONES }))}, 90% em{' '}
+        {huntTime(alphaHuntMinutes(ALPHA_CHANCE, { zones: ALPHA_PATROL_ZONES, target: 0.9 }))} e 99%
+        em {huntTime(alphaHuntMinutes(ALPHA_CHANCE, { zones: ALPHA_PATROL_ZONES, target: 0.99 }))}.
+        São estimativas do ciclo do código: deslocamento e batalhas atrasam a caça real. Batalha
+        congela o ciclo das manadas, mas o relógio do jogo continua andando; menu e diálogo pausam o
+        relógio. Não lute com manada comum: além de congelar o ciclo, você gasta a janela do
+        horário.
       </p>
 
       <table className="odds-table">
-        <caption>Patrulhas de 4 zonas próximas (estimativa do ciclo do código)</caption>
+        <caption>Patrulhas reais de 3 zonas (estimativa do ciclo do código)</caption>
         <colgroup>
           <col style={{ width: '34%' }} />
           <col style={{ width: '13%' }} />
@@ -890,14 +1643,54 @@ function AlphaTab() {
         </tbody>
       </table>
 
+      <section className="alpha-card" aria-labelledby="alpha-honesty-title">
+        <h3 id="alpha-honesty-title" className="alpha-card-title">
+          <Info size={17} aria-hidden="true" /> Armadilhas e limites honestos da caça
+        </h3>
+        <ul className="alpha-honesty-list">
+          <li>
+            <strong>Sono noturno:</strong> espécies diurnas dormem das 19h às 6h do jogo e a visita
+            congela dormindo — a manada para de renovar. Nos pontos de liderança total à noite
+            (Wooper em Cerulean e Bellsprout na Rota 14), passe a menos de 3,5 m da manada a cada
+            ciclo para acordá-la, senão você espera à toa.
+          </li>
+          <li>
+            <strong>Observar segura o Alfa:</strong> abrir o cartão de observação pausa a visita e o
+            Alfa fica no campo enquanto você decide — use para preparar a captura sem perder o
+            líder.
+          </li>
+          <li>
+            <strong>Tauros no Vale do Safári é mais lento:</strong> o ciclo da planície é de ~45
+            segundos (~{int(ALPHA_TAUROS_SAFARI_GROUPS_PER_HOUR)} manadas/hora), abaixo das ~103 de
+            uma zona comum. A liderança de 100% continua valendo; o ritmo é que é menor.
+          </li>
+          <li>
+            <strong>Nest Ball em Alfa de nível baixo:</strong> o multiplicador dela cresce quanto
+            menor o nível, e Alfa de campo inicial nasce baixo — confira no checklist acima antes de
+            gastar Ultra Ball.
+          </li>
+          <li>
+            <strong>Alfa não foge em batalha:</strong> uma vez na luta, ele fica até o fim. O risco
+            é derrubar sem querer ou ficar sem bola, não ele escapar.
+          </li>
+          <li>
+            <strong>Nada aumenta o 1/25:</strong> sem amuleto, isca ou método que mude o sorteio, o
+            ganho real é ver mais líderes por hora (patrulha de 3 zonas) e não perder o que aparecer
+            (observar, sono noturno, checklist de bolas).
+          </li>
+        </ul>
+      </section>
+
       <p className="odds-explain">
         <strong>Como reconhecer e capturar.</strong> O Alfa selvagem é sempre agressivo: a menos de
         6 metros ele encara você e grita, a etiqueta ALFA aparece até cerca de 22 metros e ele não
-        foge — procure o corpo maior com aura vermelha antes de entrar na luta. Na captura, a taxa
-        base dele entra <strong>pela metade</strong> (piso 3): use a opção Pokémon Alfa na aba
-        Captura. Exemplos de HP cheio: Wooper Alfa fica em cerca de 26% com Poké Ball, 44% com Ultra
-        Ball e 59% com Net Ball; Tauros Alfa fica em cerca de 12% com Ultra Ball, subindo para cerca
-        de 51% com HP em 10% e sono.
+        foge — nem no campo, nem em batalha. Procure o corpo maior com aura vermelha antes de entrar
+        na luta e, se precisar de tempo, abra o cartão de observação: ele pausa a visita e segura o
+        Alfa. Na captura, a taxa base dele entra <strong>pela metade</strong> (piso 3): confira o
+        checklist da espécie alvo acima ou a opção Pokémon Alfa na aba Captura. Exemplos de HP
+        cheio: Wooper Alfa fica em cerca de 26% com Poké Ball, 44% com Ultra Ball e 59% com Net
+        Ball; Tauros Alfa fica em cerca de 12% com Ultra Ball, subindo para cerca de 51% com HP em
+        10% e sono.
       </p>
 
       <details className="odds-details">
@@ -928,6 +1721,9 @@ function AlphaTab() {
                 <tr key={table.id}>
                   <th scope="row">
                     {table.place} <small>· {table.area}</small>
+                    <span className="alpha-missing-links">
+                      <AlphaMapLink tableId={table.id} />
+                    </span>
                   </th>
                   <td>{int(table.zones)}</td>
                   <td>{names('dia') || '—'}</td>
@@ -961,7 +1757,12 @@ function AlphaTab() {
   );
 }
 
-export default function OddsPage({ initialTab = 'shiny', embedded = false } = {}) {
+export default function OddsPage({
+  initialTab = 'shiny',
+  embedded = false,
+  saveResumo = null,
+  navigate,
+} = {}) {
   const [tab, setTab] = useState(
     ['shiny', 'pesca', 'captura', 'alfa'].includes(initialTab) ? initialTab : 'shiny',
   );
@@ -995,7 +1796,7 @@ export default function OddsPage({ initialTab = 'shiny', embedded = false } = {}
         ) : tab === 'pesca' ? (
           <FishingTab />
         ) : tab === 'alfa' ? (
-          <AlphaTab />
+          <AlphaTab saveResumo={saveResumo} navigate={navigate} />
         ) : (
           <CaptureTab />
         )}

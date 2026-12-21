@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CircleDot,
   DoorOpen,
@@ -782,20 +782,42 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
   );
 }
 
-export default function InnerMap({ zone, version, embedded = false }) {
-  const [floorId, setFloorId] = useState(zone.defaultFloor ?? zone.floors[0].id);
+export default function InnerMap({ zone, version, embedded = false, highlightTable = null }) {
+  // Destaque vindo da Caça Alfa: se a tabela é desta zona, abre já no
+  // andar/setor dela, com a área selecionada e a camada de habitat ligada.
+  const highlighted = highlightTable && zone.tables[highlightTable] ? highlightTable : null;
+  const [floorId, setFloorId] = useState(
+    () =>
+      (highlighted ? floorIdForTable(zone, highlighted) : null) ??
+      zone.defaultFloor ??
+      zone.floors[0].id,
+  );
   const [layers, setLayers] = useState(
-    () => new Set(LAYERS.map(({ id }) => id).filter((id) => id !== 'habitat')),
+    () => new Set(LAYERS.map(({ id }) => id).filter((id) => highlighted || id !== 'habitat')),
   );
   const [selectedId, setSelectedId] = useState(zone.defaultPin ?? null);
-  const [areaTable, setAreaTable] = useState(null);
+  const [areaTable, setAreaTable] = useState(highlighted);
+  const sectionRef = useRef(null);
   // Trocar de destino reusa o componente: volta ao andar/pino padrão da
-  // nova zona em vez de manter o andar da zona anterior.
+  // nova zona em vez de manter o andar da zona anterior. Com destaque,
+  // aplica a área destacada da nova zona (ou nenhuma, se não for dela).
   useEffect(() => {
-    setFloorId(zone.defaultFloor ?? zone.floors[0].id);
+    setFloorId(
+      (highlighted ? floorIdForTable(zone, highlighted) : null) ??
+        zone.defaultFloor ??
+        zone.floors[0].id,
+    );
     setSelectedId(zone.defaultPin ?? null);
-    setAreaTable(null);
-  }, [zone.id]); // eslint-disable-line react-hooks/exhaustive-deps
+    setAreaTable(highlighted);
+    if (highlighted) {
+      setLayers((prev) => new Set(prev).add('habitat'));
+      const timer = setTimeout(
+        () => sectionRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }),
+        500,
+      );
+      return () => clearTimeout(timer);
+    }
+  }, [zone.id, highlighted]); // eslint-disable-line react-hooks/exhaustive-deps
   const floor = zone.floors.find((entry) => entry.id === floorId) ?? zone.floors[0];
   const unit = zone.unit ?? 'andar';
   const floorWidth = floor.width ?? floor.cols;
@@ -835,6 +857,7 @@ export default function InnerMap({ zone, version, embedded = false }) {
 
   return (
     <section
+      ref={sectionRef}
       className={`im-inner ${embedded ? 'im-embedded' : ''}`}
       aria-label={`Mapa interno de ${zone.pt ?? zone.name}`}
     >
@@ -848,6 +871,12 @@ export default function InnerMap({ zone, version, embedded = false }) {
           </div>
           <p className="im-inner-intro">{zone.intro}</p>
         </>
+      )}
+      {highlighted && areaTable === highlighted && (
+        <p className="im-inner-note" role="status">
+          Área destacada da Caça Alfa:{' '}
+          {zone.tables[highlighted].areaPt ?? zone.tables[highlighted].area}
+        </p>
       )}
       {zone.floors.length > 1 && (
         <div className="im-floors" role="group" aria-label={`Mapa do ${unit}`}>

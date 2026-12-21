@@ -35,7 +35,14 @@
 // Ciclo (estimativa a partir das constantes do código): a manada fica
 // 20–30 s no campo (VISIT_MIN/VISIT_MAX) e, abaixo do teto, uma nova
 // nasce após 8–12 s (respawn_min/respawn_max) — ciclo médio de ~35 s por
-// zona. Batalha pausa o ciclo, então lutar com manada comum atrasa a caça.
+// zona. Batalha congela o ciclo, mas o relógio do jogo continua andando;
+// menu e diálogo pausam o relógio. Observar (cartão de observação) pausa
+// a visita e segura o Alfa no campo. Espécies diurnas dormem das 19h às
+// 6h e a visita congela dormindo: nos pontos de liderança total à noite
+// (Wooper em Cerulean, Bellsprout na Rota 14) é preciso passar a menos
+// de 3,5 m a cada ciclo para acordar a manada. O Alfa não foge em
+// batalha. Nada aumenta o 1/25: o ganho é ver mais líderes por hora e
+// não perder o que aparecer (análise de 21/12/2026, PUE 1.0.11).
 
 export const ALPHA_ONE_IN = 25;
 export const ALPHA_CHANCE = 1 / ALPHA_ONE_IN;
@@ -70,18 +77,45 @@ export const ALPHA_BEST_SPOTS = [
   { pokemonId: 23, tableId: 'route_4_vale_horda', period: 'noite' }, // Ekans 90%
 ];
 
-/** Patrulhas de 4 zonas próximas (estimativa do ciclo do código). */
+/**
+ * Patrulha realista de 3 zonas (análise de 21/12/2026 nos arquivos do
+ * PUE 1.0.11): circular por 4 zonas sem perder manada não se sustenta no
+ * deslocamento real, então a promessa honesta é 3 zonas — ~309 manadas/h,
+ * ~12,4 Alfas esperados/h, espera média de ~5 min e 90% em ~11 min.
+ * Clusters reais de 3 zonas alcançáveis num circuito curto: de dia as
+ * Rotas 13, 14, 16/17 e 24/25; à noite, Rotas 24/25.
+ */
+export const ALPHA_PATROL_ZONES = 3;
 export const ALPHA_PATROLS = [
-  { id: 'rota-14-dia', period: 'dia', label: 'Rota 14 de dia', zones: 4 },
+  { id: 'rota-13-dia', period: 'dia', label: 'Rota 13 de dia', zones: ALPHA_PATROL_ZONES },
+  { id: 'rota-14-dia', period: 'dia', label: 'Rota 14 de dia', zones: ALPHA_PATROL_ZONES },
   {
-    id: 'pallet-bosque-rota-1-dia',
+    id: 'rotas-16-17-dia',
     period: 'dia',
-    label: 'Pallet, Bosque e Rota 1 de dia',
-    zones: 4,
+    label: 'Rotas 16 e 17 de dia',
+    zones: ALPHA_PATROL_ZONES,
   },
-  { id: 'rota-4-dia', period: 'dia', label: 'Rota 4 de dia', zones: 4 },
-  { id: 'rotas-24-25-noite', period: 'noite', label: 'Rotas 24 e 25 à noite', zones: 4 },
+  {
+    id: 'rotas-24-25-dia',
+    period: 'dia',
+    label: 'Rotas 24 e 25 de dia',
+    zones: ALPHA_PATROL_ZONES,
+  },
+  {
+    id: 'rotas-24-25-noite',
+    period: 'noite',
+    label: 'Rotas 24 e 25 à noite',
+    zones: ALPHA_PATROL_ZONES,
+  },
 ];
+
+/**
+ * Ciclo mais lento do Tauros no Vale do Safári (análise de 21/12/2026):
+ * ~45 s por manada na planície, ou ~80 manadas/h — abaixo do ciclo geral
+ * de ~35 s. A liderança de 100% continua valendo; o ritmo é que é menor.
+ */
+export const ALPHA_TAUROS_SAFARI_CYCLE_SECONDS = 45;
+export const ALPHA_TAUROS_SAFARI_GROUPS_PER_HOUR = 3600 / ALPHA_TAUROS_SAFARI_CYCLE_SECONDS;
 
 export const ALPHA_HORDE_TABLES = [
   {

@@ -206,6 +206,11 @@ const PATTERNS = [
       `${{ Malabarista: 'Juggler', 'Faixa Preta': 'Black Belt', Domador: 'Tamer', Pokémaníaco: 'Poké Maniac' }[cls]} ${name}`,
   ],
   // Localizador Alfa (PUE 1.0.11): cartões, tabelas e captura do Alfa.
+  [
+    /^(.+) · (.+) · (Dia|Noite|Qualquer horário) · lidera ([\d.,]+%) · ([\d.,]+%) por manada$/,
+    (_, place, area, period, share, chance, dictionary) =>
+      `${translateText(place, dictionary)} · ${translateText(area, dictionary)} · ${{ Dia: 'Day', Noite: 'Night', 'Qualquer horário': 'Any time' }[period]} · leads ${share} · ${chance} per herd`,
+  ],
   [/^Melhor ponto para (.+) Alfa$/, (_, species) => `Best spot for Alpha ${species}`],
   [
     /^(.+) · (Dia|Noite|Qualquer horário)$/,
@@ -261,6 +266,67 @@ const PATTERNS = [
     /^(.+) não lidera nenhuma tabela de manada nesse horário\. Troque o horário ou escolha outra espécie\.$/,
     (_, species) =>
       `${species} does not lead any herd table at that time. Change the time or pick another species.`,
+  ],
+  // Caça Alfa personalizada + patrulha ao vivo (21/12/2026).
+  [/^Mostrar todas as (\d+) faltantes$/, (_, count) => `Show all ${count} missing species`],
+  [
+    /^Fato do save: o jogo foi gravado às (\d{2}:\d{2}) do relógio do jogo\. A projeção supõe jogo contínuo desde então, com o relógio 20×\.$/,
+    (_, time) =>
+      `Save fact: the game was written at ${time} on the game clock. The projection assumes continuous play since then, with the 20× clock.`,
+  ],
+  [
+    /^Você informou (\d{2}:\d{2}) e a projeção anda com o relógio 20× desde então\.$/,
+    (_, time) => `You entered ${time} and the projection runs with the 20× clock from then on.`,
+  ],
+  [
+    /^Tempo real até (anoitecer \(17:30\)|amanhecer \(06:00\))$/,
+    (_, end) =>
+      `Real time until ${end.startsWith('anoitecer') ? 'nightfall (17:30)' : 'dawn (06:00)'}`,
+  ],
+  [
+    /^A janela (do dia \(06:00–17:30\)|da noite \(17:30–06:00\)) dura cerca de ([\d.,]+) minutos reais\.$/,
+    (_, window, minutes) =>
+      `The ${window.startsWith('do dia') ? 'day window (06:00–17:30)' : 'night window (17:30–06:00)'} lasts about ${minutes} real minutes.`,
+  ],
+  [
+    /^Chance acumulada de pelo menos 1 Alfa: ([\d.,]+%)\.$/,
+    (_, chance) => `Cumulative chance of at least 1 Alpha: ${chance}.`,
+  ],
+  [
+    /^Seu ritmo: ~([\d.]+)s por manada \(referência do ciclo: ~35s numa zona; patrulha de 3 zonas rende mais\)\.$/,
+    (_, pace) =>
+      `Your pace: ~${pace}s per herd (cycle reference: ~35s in one zone; a 3-zone patrol yields more).`,
+  ],
+  [/^Próxima meta: ([\d.,]+%)$/, (_, goal) => `Next goal: ${goal}`],
+  [/^([\d.]+) manadas$/, (_, count) => `${count} herds`],
+  [
+    /^Faltam ([\d.]+) manadas para ([\d.]+) no total — cerca de (.+) no seu ritmo atual\.$/,
+    (_, remaining, total, eta) =>
+      `${remaining} herds to go to reach ${total} in total — about ${eta} at your current pace.`,
+  ],
+  [/^Checklist de captura: (.+) Alfa$/, (_, species) => `Capture checklist: Alpha ${species}`],
+  [
+    /^Único local onde (.+) pode aparecer Alfa\.$/,
+    (_, species) => `The only place where ${species} can appear as an Alpha.`,
+  ],
+  [
+    /^Chance real de cada bola no Alfa do melhor ponto \((.+) · (Dia|Noite|Qualquer horário)\), no nível ~(\d+) \(meio da faixa (\d+)–(\d+) desse ponto\), com a taxa de captura pela metade \(piso 3\)\. A Nest Ball rende mais quanto menor o nível: em Alfa de nível baixo ela pode passar da Ultra Ball\.$/,
+    (_, place, period, level, min, max, dictionary) =>
+      `Real chance of each ball on the Alpha at the best spot (${translateText(place, dictionary)} · ${{ Dia: 'Day', Noite: 'Night', 'Qualquer horário': 'Any time' }[period]}), at level ~${level} (middle of that spot's ${min}–${max} range), with the capture rate halved (floor 3). The Nest Ball yields more the lower the level: on a low-level Alpha it can beat the Ultra Ball.`,
+  ],
+  [
+    /^(.+) não está nos dados de espécies do PUE, então não há taxa de captura dele nos arquivos do jogo — o checklist não inventa um valor\.$/,
+    (_, species) =>
+      `${species} is not in the PUE species data, so there is no capture rate for it in the game files — the checklist does not invent a value.`,
+  ],
+  [/^· ×([\d.,]+) neste nível$/, (_, mult) => `· ×${mult} at this level`],
+  [
+    /^Área destacada da Caça Alfa: (.+)$/,
+    (_, area, dictionary) => `Alpha Hunt highlighted area: ${translateText(area, dictionary)}`,
+  ],
+  [
+    /^Rotas (\d+) e (\d+) (de dia|à noite)$/,
+    (_, a, b, period) => `Routes ${a} and ${b} ${period === 'de dia' ? 'by day' : 'at night'}`,
   ],
 ];
 

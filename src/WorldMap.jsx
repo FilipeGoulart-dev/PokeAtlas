@@ -148,8 +148,7 @@ const innerMapDatasets = [
 ];
 export function innerMapCoverage(id) {
   if (id === 'unmapped') return 'sem posição definida nos dados, rotulado na lista';
-  const hasInner =
-    id === 'forest' || innerMapDatasets.some((dataset) => dataset.zones[id]);
+  const hasInner = id === 'forest' || innerMapDatasets.some((dataset) => dataset.zones[id]);
   const hasClosing = Boolean(closingInnerMaps.zones[id]);
   if (hasInner && hasClosing) return 'mapa interno + esquema de interiores';
   if (hasInner) return 'mapa interno';
@@ -178,10 +177,14 @@ export default function WorldMap({
   onAddCaptureTarget,
 }) {
   const [initialEncounter] = useState(() => resolveMapEncounter(captureRoute));
-  const placeId = captureRoute.startsWith('map/place/')
+  const placeRoute = captureRoute.startsWith('map/place/')
     ? captureRoute.slice('map/place/'.length)
     : '';
+  const placeId = placeRoute.split('?')[0];
   const linkedPlace = groupsById.has(placeId) ? placeId : null;
+  // Caça Alfa: #map/place/<destino>?alfa=<tabela> destaca a área do campo
+  // de manada no mapa interno do destino (quando o dataset tem a área).
+  const alfaHighlightTable = new URLSearchParams(placeRoute.split('?')[1] ?? '').get('alfa');
   const initialQuery = captureRoute.startsWith('map/search?')
     ? (new URLSearchParams(captureRoute.slice('map/search?'.length)).get('q') ?? '')
     : '';
@@ -1046,34 +1049,53 @@ export default function WorldMap({
               <p className="map-weight-note">{encounterCeilingNote}</p>
             )}
             <MapPinLayers entry={townPins} onPokemon={onPokemon} />
-            {town.id === 'forest' && <ViridianForestInnerMap />}
+            {town.id === 'forest' && <ViridianForestInnerMap highlightTable={alfaHighlightTable} />}
             {caveInnerMaps.zones[town.id] && (
-              <InnerMap zone={caveInnerMaps.zones[town.id]} version={caveInnerMaps.version} />
+              <InnerMap
+                zone={caveInnerMaps.zones[town.id]}
+                version={caveInnerMaps.version}
+                highlightTable={alfaHighlightTable}
+              />
             )}
             {dungeonInnerMapsA.zones[town.id] && (
               <InnerMap
                 zone={dungeonInnerMapsA.zones[town.id]}
                 version={dungeonInnerMapsA.version}
+                highlightTable={alfaHighlightTable}
               />
             )}
             {dungeonInnerMapsB.zones[town.id] && (
               <InnerMap
                 zone={dungeonInnerMapsB.zones[town.id]}
                 version={dungeonInnerMapsB.version}
+                highlightTable={alfaHighlightTable}
               />
             )}
             {routeInnerMaps.zones[town.id] && (
-              <InnerMap zone={routeInnerMaps.zones[town.id]} version={routeInnerMaps.version} />
+              <InnerMap
+                zone={routeInnerMaps.zones[town.id]}
+                version={routeInnerMaps.version}
+                highlightTable={alfaHighlightTable}
+              />
             )}
             {cityInnerMaps.zones[town.id] && (
-              <InnerMap zone={cityInnerMaps.zones[town.id]} version={cityInnerMaps.version} />
+              <InnerMap
+                zone={cityInnerMaps.zones[town.id]}
+                version={cityInnerMaps.version}
+                highlightTable={alfaHighlightTable}
+              />
             )}
             {town.id === 'safari' && (
               <>
-                <InnerMap zone={safariInnerMaps.zones.safari} version={safariInnerMaps.version} />
+                <InnerMap
+                  zone={safariInnerMaps.zones.safari}
+                  version={safariInnerMaps.version}
+                  highlightTable={alfaHighlightTable}
+                />
                 <InnerMap
                   zone={safariInnerMaps.zones['safari-vale']}
                   version={safariInnerMaps.version}
+                  highlightTable={alfaHighlightTable}
                 />
               </>
             )}
@@ -1081,6 +1103,7 @@ export default function WorldMap({
               <InnerMap
                 zone={closingInnerMaps.zones[town.id]}
                 version={closingInnerMaps.version}
+                highlightTable={alfaHighlightTable}
               />
             )}
           </div>
