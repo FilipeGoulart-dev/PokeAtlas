@@ -168,6 +168,15 @@ const THEME_ART = {
     plates: false,
     crystals: true,
   },
+  // Lote 13 (Vulcão de Cinnabar): basalto escuro, chão de pedra quente
+  // e brilho de lava — a lava em si vem dos retângulos reais do arquivo.
+  volcano: {
+    rock: ['#4a2c22', '#2e1a14', '#170c09'],
+    floor: ['#a97a5c', '#7d5540', '#54382a'],
+    glow: ['#ffd9a0', '#f2762e'],
+    plates: false,
+    crystals: false,
+  },
 };
 
 function FloorArt({ zone, floor, showHabitat, showSpin }) {
@@ -358,6 +367,26 @@ function FloorArt({ zone, floor, showHabitat, showSpin }) {
             height="13"
             rx="5.5"
           />
+        ))}
+        {/* Lagos/canais de lava: retângulos reais em coordenadas de
+            tile (inclusivos) do arquivo do vulcão. */}
+        {(floor.lava ?? []).map(([c0, r0, c1, r1], i) => (
+          <g key={`lava${i}`} className="im-lava">
+            <rect
+              x={c0 * 10 - 1.5}
+              y={r0 * 10 - 1.5}
+              width={(c1 - c0 + 1) * 10 + 3}
+              height={(r1 - r0 + 1) * 10 + 3}
+              rx="16"
+            />
+            <ellipse
+              className="im-lava-core"
+              cx={((c0 + c1 + 1) / 2) * 10}
+              cy={((r0 + r1 + 1) / 2) * 10}
+              rx={Math.min((c1 - c0 + 1) * 3.2, 46)}
+              ry={Math.min((r1 - r0 + 1) * 3.2, 46)}
+            />
+          </g>
         ))}
         {overlayCells.platform.map(([x, y], i) => (
           <rect
