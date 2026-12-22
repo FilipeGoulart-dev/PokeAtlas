@@ -11,8 +11,8 @@ const byCategory = (zone) => {
 };
 const find = (zone, id) => pinsOf(zone).find(({ pin }) => pin.id === id);
 
-test('lote A vem do PUE 1.0.9 com Rocket (Celadon), Torre e Diglett', () => {
-  assert.equal(data.version, 'PUE 1.0.9');
+test('lote A vem do PUE 1.0.11 com Rocket (Celadon), Torre e Diglett', () => {
+  assert.equal(data.version, 'PUE 1.0.11');
   assert.deepEqual(Object.keys(data.zones), ['celadon', 'tower', 'diglett']);
   const shape = (zone) => zone.floors.map((f) => `${f.id} ${f.cols}x${f.rows.length}`);
   assert.deepEqual(shape(data.zones.celadon), [

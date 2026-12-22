@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import data from '../src/data/viridian-forest-inner.json' with { type: 'json' };
 
-test('mapa interno da Floresta de Viridian vem do PUE 1.0.9 com geometria real', () => {
-  assert.equal(data.version, 'PUE 1.0.9');
+test('mapa interno da Floresta de Viridian vem do PUE 1.0.11 com geometria real', () => {
+  assert.equal(data.version, 'PUE 1.0.11');
   assert.ok(data.forest.paths.length >= 40, 'caminhos da floresta');
   assert.ok(data.forest.grass.length >= 40, 'grama alta da floresta');
   assert.ok(data.forest.trees.length >= 400, 'árvores da floresta');

@@ -190,12 +190,12 @@ test('captura do Alfa entra com a taxa pela metade (piso 3)', () => {
 });
 
 test('dados sincronizados sustentam a calculadora', () => {
-  assert.equal(catchRates._meta.versao_jogo, '1.0.9');
+  assert.equal(catchRates._meta.versao_jogo, '1.0.11');
   assert.equal(Object.keys(catchRates.taxas).length, 964);
   assert.equal(catchRates.taxas['1'], 45); // Bulbasaur
   assert.equal(catchRates.taxas['25'], 190); // Pikachu
   assert.equal(catchRates.taxas['150'], 3); // Mewtwo
-  // A pesca da wiki (658 registros) foi conferida idêntica à da 1.0.9.
+  // A pesca da wiki (658 registros) foi conferida idêntica à da 1.0.11.
   assert.equal(fishing.registros.length, 658);
   assert.ok(fishing.registros.some((entry) => entry.especie === 'Feebas'));
   for (const entry of fishing.registros) {

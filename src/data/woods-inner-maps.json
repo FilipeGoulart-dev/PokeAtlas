@@ -1,6 +1,6 @@
 {
- "version": "PUE 1.0.9",
- "source": "data/maps/viridian_old_woods.json, data/encounters/old_woods*.json, pond_swim.json e data/trainers.json do PUE 1.0.9",
+ "version": "PUE 1.0.11",
+ "source": "data/maps/viridian_old_woods.json, data/encounters/old_woods*.json, pond_swim.json e data/trainers.json do PUE 1.0.11",
  "zones": {
   "old-woods": {
    "id": "old-woods",

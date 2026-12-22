@@ -1,5 +1,5 @@
 // Fases 2 e 3 do plano do save (protótipo unificado de 18 dez 2026):
-// pesca (PUE 1.0.8), nadadores (PUE 1.0.9), Pokédex sincronizada,
+// pesca (PUE 1.0.11), nadadores (PUE 1.0.11), Pokédex sincronizada,
 // "O que falta" e dica por localização. Lógica pura, sem React, para testar.
 //
 // Honestidade de dados: chance é sempre peso dentro da tabela/faixa, nunca

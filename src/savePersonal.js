@@ -348,7 +348,7 @@ function bestBySpecies(registros, chanceKey) {
 /**
  * Caça Shiny personalizada: shinies possuídos (equipe + caixa do resumo) e
  * alvos restantes (todas as espécies sem shiny possuído), com o melhor ponto
- * de pesca (PUE 1.0.8) e de nadadores (PUE 1.0.9) quando os datasets têm a
+ * de pesca (PUE 1.0.11) e de nadadores (PUE 1.0.11) quando os datasets têm a
  * espécie. Chance shiny é 1/4096 por Pokémon encontrado; a chance combinada
  * na pesca é peso dentro da faixa × 1/4096, rotulada como tal na tela.
  */

@@ -16,8 +16,8 @@ const overlayCount = (floor, chars) =>
     .split('')
     .filter((c) => chars.includes(c)).length;
 
-test('lote B vem do PUE 1.0.9 com Victory, Cerulean Cave e Seafoam', () => {
-  assert.equal(data.version, 'PUE 1.0.9');
+test('lote B vem do PUE 1.0.11 com Victory, Cerulean Cave e Seafoam', () => {
+  assert.equal(data.version, 'PUE 1.0.11');
   assert.deepEqual(Object.keys(data.zones), ['victory', 'cerulean-cave', 'seafoam']);
   const shape = (zone) => zone.floors.map((f) => `${f.id} ${f.cols}x${f.rows.length}`);
   assert.deepEqual(shape(data.zones.victory), ['1f 48x22', '2f 51x22', '3f 45x22']);

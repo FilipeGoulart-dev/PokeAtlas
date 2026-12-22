@@ -11,8 +11,8 @@ const byCategory = (zone) => {
 };
 const find = (zone, id) => pinsOf(zone).find(({ pin }) => pin.id === id);
 
-test('mapa interno do lote 4 vem do PUE 1.0.9 só com o Bosque Antigo', () => {
-  assert.equal(data.version, 'PUE 1.0.9');
+test('mapa interno do lote 4 vem do PUE 1.0.11 só com o Bosque Antigo', () => {
+  assert.equal(data.version, 'PUE 1.0.11');
   // Sem Pallet Woods: o Filipe pediu para tirar esse mapa.
   assert.deepEqual(Object.keys(data.zones), ['old-woods']);
   // Retângulo de viridian_old_woods.json (48×92).

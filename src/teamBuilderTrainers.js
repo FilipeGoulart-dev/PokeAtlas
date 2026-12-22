@@ -5,8 +5,10 @@ import rosters from './data/pue-battle-rosters.json' with { type: 'json' };
 // Adversários do Montador de equipe a partir dos dados atuais do jogo
 // (equipes padrão e do ramo História), não das equipes clássicas resumidas.
 // Rótulo de versão: equipes conferidas com o PUE 1.0.9 na auditoria de
-// 19 dez 2026; a página de Líderes usa as mesmas fontes.
-export const TEAM_BUILDER_TRAINERS_VERSION = '1.0.9';
+// 19 dez 2026 e revalidadas registro a registro contra a extração 1.0.11 em
+// 22 dez 2026 (ginásios, Liga clássica, Liga História e regionais); a página
+// de Líderes usa as mesmas fontes.
+export const TEAM_BUILDER_TRAINERS_VERSION = '1.0.11';
 
 const gymKey = (id) => ({ lt_surge: 'surge', giovanni: 'giovanni_gym' })[id] ?? id;
 const partyPairs = (party) => party.map(({ id, level }) => [id, level]);

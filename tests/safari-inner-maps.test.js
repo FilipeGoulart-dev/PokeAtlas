@@ -10,8 +10,8 @@ const byCategory = (zone) => {
   return counts;
 };
 
-test('mapas internos do Safári vêm do PUE 1.0.9 com os 5 setores e o Vale', () => {
-  assert.equal(data.version, 'PUE 1.0.9');
+test('mapas internos do Safári vêm do PUE 1.0.11 com os 5 setores e o Vale', () => {
+  assert.equal(data.version, 'PUE 1.0.11');
   assert.deepEqual(Object.keys(data.zones), ['safari', 'safari-vale']);
   const shape = (zone) => zone.floors.map((floor) => `${floor.id} ${floor.width}x${floor.height}`);
   // Retângulos das regiões de safari_zone.json (242×112 no total).

@@ -6,7 +6,7 @@ import catalogue from './data/pba-game-catalogues.json' with { type: 'json' };
 import { pueBattle } from './pueBattle.js';
 import { daycareSpecies } from './pueDaycare.js';
 
-// Planejador de ovos do PUE 1.0.9. As regras vêm dos arquivos do jogo:
+// Planejador de ovos do PUE 1.0.11 (datasets pue-breeding/pue-daycare sincronizados da 1.0.11; regras conferidas na 1.0.9 e constantes da creche reconferidas na 1.0.11). As regras vêm dos arquivos do jogo:
 // - arena_advanced/creche.gd: casal, filhote, prazos e Everstone;
 // - arena_advanced/habilidade_oculta.gd: 60% de herança da oculta;
 // - arena_advanced/talentos.gd: natureza, golpe herdado e bônus de Criador;

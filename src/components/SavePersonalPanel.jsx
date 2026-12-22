@@ -617,7 +617,7 @@ export function DaycareTalents({ saveResumo = null, navigate, talentPlan }) {
           </>
         )}
         <p className="save-progress-note">
-          Regras conferidas no jogo (PUE 1.0.9): ovo só de casal compatível ou Ditto; filhote da
+          Regras conferidas no jogo (PUE 1.0.11): ovo só de casal compatível ou Ditto; filhote da
           família da mãe; 0,5–1 dia do jogo (mesma espécie) ou 0,75–1,25 (espécies
           diferentes/Ditto); ovo choca em 1.280 passos. O simulador de herança de IVs fica em{' '}
           <strong>PokeCriação</strong> e o casal/Habilidade Oculta no{' '}

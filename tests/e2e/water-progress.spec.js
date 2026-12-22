@@ -37,7 +37,7 @@ test('pesca e nadadores: guia, filtros, aviso de versão e status do save', asyn
   await expect(page.locator('.water-rows')).toContainText('dentro da faixa');
 
   await page.getByRole('tab', { name: 'Nadadores' }).click();
-  await expect(page.getByText(/Dados dos nadadores do/)).toContainText('PUE 1.0.9');
+  await expect(page.getByText(/Dados dos nadadores do/)).toContainText('PUE 1.0.11');
   await expect(page.getByText(/254 registros, 52 espécies/)).toBeVisible();
   await page.getByLabel('Filtrar por horário').selectOption('night');
   await expect(page.locator('.water-rows')).toContainText('na tabela, de noite');

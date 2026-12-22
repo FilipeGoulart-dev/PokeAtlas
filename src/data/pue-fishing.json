@@ -1,9 +1,9 @@
 {
  "_meta": {
   "descricao": "Pesca com vara do Project Ultimate Evolved.",
-  "versao_jogo": "1.0.8",
+  "versao_jogo": "1.0.11",
   "tabelas": "Pesca 1.0.5 (rótulo no arquivo do jogo)",
-  "fonte": "data/pue_pesca.json do jogo, extraído em 18 dez 2026 (somente leitura)",
+  "fonte": "data/pue_pesca.json do jogo, extraído em 18 dez 2026 e revalidado registro a registro contra a extração 1.0.11 em 22 dez 2026 (somente leitura): 658/658 registros idênticos (espécie, zona, faixa, níveis, chance na faixa, raridade, comportamento e vara) e os 16 exclusivos conferem",
   "contagens": {
    "registros": 658,
    "especies": 40,

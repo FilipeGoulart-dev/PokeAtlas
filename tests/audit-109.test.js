@@ -89,8 +89,8 @@ test('habilidades ocultas mapeadas e ability_slot 2 resolvido no save', () => {
   assert.equal(view.ability.hidden, true);
 });
 
-test('nadadores sincronizados com a 1.0.9 e treinadores regionais catalogados', () => {
-  assert.equal(swimmers._meta.versao_jogo, '1.0.9');
+test('nadadores sincronizados com a 1.0.11 e treinadores regionais catalogados', () => {
+  assert.equal(swimmers._meta.versao_jogo, '1.0.11');
   assert.equal(swimmers.registros.length, 254);
   assert.equal(new Set(swimmers.registros.map((r) => r.especie)).size, 52);
   const regionals = rosters.enemies.filter((e) => e.faction === 'regional_trainer');

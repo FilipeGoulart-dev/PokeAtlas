@@ -1,8 +1,8 @@
 {
   "_meta": {
     "descricao": "Taxa de captura base (catch_rate) de cada espécie no Project Ultimate Evolved.",
-    "versao_jogo": "1.0.9",
-    "fonte": "data/species.json do jogo (campo catch_rate, chave dex_no), extraído em 19 dez 2026 (somente leitura)",
+    "versao_jogo": "1.0.11",
+    "fonte": "data/species.json do jogo (campo catch_rate, chave dex_no), extraído em 19 dez 2026 e revalidado contra a extração 1.0.11 em 22 dez 2026 (somente leitura): 964/964 taxas idênticas, sem nenhuma divergência",
     "contagens": {
       "especies_no_jogo": 968,
       "dex_com_taxa": 964

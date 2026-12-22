@@ -105,7 +105,7 @@ export default function ShinyHuntsPage({
         <Dices size={22} aria-hidden="true" />
         <span>
           <strong>Calculadora de odds</strong>
-          Chance acumulada da caça, pesca com corrente e captura — fórmulas do PUE 1.0.9.
+          Chance acumulada da caça, pesca com corrente e captura — fórmulas do PUE 1.0.11.
         </span>
       </a>
       <ShinyPersonal saveResumo={saveResumo} navigate={navigate} onPokemon={onPokemon} />

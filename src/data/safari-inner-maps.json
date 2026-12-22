@@ -1,6 +1,6 @@
 {
-  "version": "PUE 1.0.9",
-  "source": "data/maps/safari_zone.json, data/maps/safari_vale.json, data/encounters/safari_*.json e data/trainers.json do PUE 1.0.9",
+  "version": "PUE 1.0.11",
+  "source": "data/maps/safari_zone.json, data/maps/safari_vale.json, data/encounters/safari_*.json e data/trainers.json do PUE 1.0.11",
   "zones": {
     "safari": {
       "id": "safari",

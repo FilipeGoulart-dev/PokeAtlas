@@ -23,17 +23,21 @@ const rawSave = readFileSync(new URL('./fixtures/save.json', import.meta.url), '
 const resumo = () => extractSaveSummary(validateGameSave(rawSave));
 
 test('datasets versionados batem com as contagens extraídas e rotulam a versão', () => {
-  assert.equal(FISHING._meta.versao_jogo, '1.0.8');
+  assert.equal(FISHING._meta.versao_jogo, '1.0.11');
   assert.equal(FISHING.registros.length, 658);
   assert.equal(FISHING.zonas.length, 42);
   assert.equal(FISHING.exclusivas_da_pesca.length, 16);
   assert.equal(FISHING.varas.length, 3);
-  assert.equal(SWIMMERS._meta.versao_jogo, '1.0.9');
+  assert.equal(SWIMMERS._meta.versao_jogo, '1.0.11');
   assert.equal(SWIMMERS.registros.length, 254);
   assert.equal(SWIMMERS.locais.length, 46);
   assert.equal(SWIMMERS._meta.contagens.especies, 52);
   assert.equal(PROGRESS.pedidos.length, 38);
   assert.equal(PROGRESS.lugares.total, 37);
+  assert.equal(PROGRESS._meta.lugares_versao_jogo, '1.0.11');
+  assert.equal(PROGRESS._meta.lugares_zonas_world, 43);
+  assert.equal(PROGRESS.lugares.ids.length, 37);
+  assert.equal(PROGRESS.dex_base.versao_jogo, '1.0.11');
   assert.equal(PROGRESS.segredos.total, 32);
   assert.equal(PROGRESS.encontros_terra.cobertura, 'parcial');
   // Módulos leves da Pokédex conferem com os datasets versionados.

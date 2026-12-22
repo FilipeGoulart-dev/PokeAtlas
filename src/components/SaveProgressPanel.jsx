@@ -188,8 +188,9 @@ export function WhatsMissing({ saveResumo = null, navigate }) {
             {places.lugares.total}
           </h3>
           <p className="save-progress-note">
-            Total derivado da regra de elegibilidade das zonas do jogo (PUE{' '}
-            {PROGRESS._meta.versao_jogo}): 37 das 43 zonas do world.json — fora da lista ficam
+            Total recalculado da regra de elegibilidade das zonas do jogo (PUE{' '}
+            {PROGRESS._meta.lugares_versao_jogo}): 37 das {PROGRESS._meta.lugares_zonas_world} zonas
+            do world.json — fora da lista ficam
             Indigo Plateau, Pallet Woods, Safari Zone, Viridian Forest, Old Woods e Safari Vale.
             Pode mudar entre versões.
           </p>
@@ -228,7 +229,7 @@ export function WhatsMissing({ saveResumo = null, navigate }) {
           </h3>
           <p className="save-progress-note">
             Total derivado da soma das clareiras secretas dos mapas de zona (PUE{' '}
-            {PROGRESS._meta.versao_jogo}); sem campo de segredos derivável nos dados da 1.0.9, segue
+            {PROGRESS._meta.versao_jogo}); sem campo de segredos derivável nos dados da 1.0.11, segue
             rotulado pela base antiga.
           </p>
           <p>
@@ -314,7 +315,7 @@ export function LocationTip({ saveResumo = null, navigate, onPokemon }) {
       <p className="water-warning" role="note">
         <AlertTriangle size={15} /> Cobertura parcial: encontros de terra só existem no dataset para{' '}
         {tip.coberturaTerra.areas.join(', ')} ({tip.coberturaTerra.registros.length} registros, PUE{' '}
-        {PROGRESS._meta.versao_jogo}). Pesca é do PUE 1.0.8 e nadadores do PUE 1.0.9. Sem casamento
+        {PROGRESS._meta.versao_jogo}). Pesca é do PUE 1.0.11 e nadadores do PUE 1.0.11. Sem casamento
         de local, a dica diz isso em vez de inventar proximidade.
       </p>
       <label className="water-check">
@@ -356,7 +357,7 @@ export function LocationTip({ saveResumo = null, navigate, onPokemon }) {
       {tip.nadadores.length > 0 && (
         <section aria-labelledby="tip-swim">
           <h3 id="tip-swim" className="save-progress-title">
-            <Waves size={17} /> Nadadores em {tip.localizacao} <small>(dados PUE 1.0.9)</small>
+            <Waves size={17} /> Nadadores em {tip.localizacao} <small>(dados PUE 1.0.11)</small>
           </h3>
           <TipRows
             rows={tip.nadadores}
@@ -373,7 +374,7 @@ export function LocationTip({ saveResumo = null, navigate, onPokemon }) {
       {tip.pesca.length > 0 && (
         <section aria-labelledby="tip-fishing">
           <h3 id="tip-fishing" className="save-progress-title">
-            <Fish size={17} /> Pesca em {tip.localizacao} <small>(dados PUE 1.0.8)</small>
+            <Fish size={17} /> Pesca em {tip.localizacao} <small>(dados PUE 1.0.11)</small>
           </h3>
           <TipRows
             rows={tip.pesca}
