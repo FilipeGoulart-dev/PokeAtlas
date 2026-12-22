@@ -135,6 +135,102 @@ const PATTERNS = [
   [/^\(1 em ([\d.]+)\)$/, (_, n) => `(1 in ${n})`],
   [/^1 em ([\d.]+)$/, (_, n) => `1 in ${n}`],
   [/^Nível (\d+)$/, (_, level) => `Level ${level}`],
+  [
+    /^Ver build de (.+?)(?: \(espaço (\d+)\))?$/,
+    (_, species, slot) => `View build for ${species}${slot ? ` (slot ${slot})` : ''}`,
+  ],
+  [
+    /^Remover (.+) da equipe(?: \(espaço (\d+)\))?$/,
+    (_, species, slot) => `Remove ${species} from team${slot ? ` (slot ${slot})` : ''}`,
+  ],
+  [/^Trocar (.+) por (.+)$/, (_, previous, next) => `Replace ${previous} with ${next}`],
+  [/^Abrir (.+) no simulador$/, (_, species) => `Open ${species} in simulator`],
+  [/^Ver (.+) na Pokédex$/, (_, species) => `View ${species} in the Pokédex`],
+  [/^Caixa do save \((\d+) Pokémon\)$/, (_, count) => `Save box (${count} Pokémon)`],
+  [/^Minha caixa \(save\) \((\d+) espécies\)$/, (_, count) => `My box (save) (${count} species)`],
+  [/^Avisos dos dados do save \((\d+)\)$/, (_, count) => `Save data warnings (${count})`],
+  [
+    /^Fora da Pokédex da wiki e não incluídos no montador: (.+)\.$/,
+    (_, names) => `Outside the wiki Pokédex and not included in the builder: ${names}.`,
+  ],
+  [
+    /^Talentos fora da base da wiki: (.+)\.$/,
+    (_, ids) => `Talents outside the wiki database: ${ids}.`,
+  ],
+  [
+    /^Plano manual preservado\. O save tem (\d+) pontos (aplicados|conhecidos)\.$/,
+    (_, count, kind) =>
+      `Manual plan kept. The save has ${count} ${kind === 'conhecidos' ? 'known' : 'applied'} points.`,
+  ],
+  [
+    /^Distribuição do save: (\d+) pontos (aplicados|conhecidos)\. Reimportar atualiza os pontos automaticamente\.$/,
+    (_, count, kind) =>
+      `Save distribution: ${count} ${kind === 'conhecidos' ? 'known' : 'applied'} points. Re-importing updates the points automatically.`,
+  ],
+  [
+    /^O save guarda XP de treinador \((.+)\), não o nível\. Informe seu nível para conferir o orçamento\.$/,
+    (_, xp) =>
+      `The save stores trainer XP (${xp === 'a informar' ? 'to be provided' : xp}), not the level. Enter your level to check the budget.`,
+  ],
+  [/^· (\d+) concluídos no save$/, (_, count) => `· ${count} completed in save`],
+  [
+    /^(\d+)–(\d+) de (\d+) pedidos$/,
+    (_, start, end, total) => `${start}–${end} of ${total} requests`,
+  ],
+  [/^· (\d+) redistribuições de talento$/, (_, count) => `· ${count} talent redistributions`],
+  [
+    /^Redistribuições registradas no save: (sim|não)\.$/,
+    (_, value) => `Redistributions recorded in the save: ${value === 'sim' ? 'yes' : 'no'}.`,
+  ],
+  [
+    /^· talentos fora da base: (.+) \(pontos a informar\)$/,
+    (_, ids) => `· talents outside the database: ${ids} (points to be provided)`,
+  ],
+  [/^· hoje no save: (\d+)\/(\d+)$/, (_, rank, max) => `· currently in save: ${rank}/${max}`],
+  [
+    /^(\d+) pontos (gastos|aplicados|conhecidos|disponíveis)$/,
+    (_, count, kind) =>
+      `${count} ${{ gastos: 'points spent', aplicados: 'points applied', conhecidos: 'known points', disponíveis: 'points available' }[kind]}`,
+  ],
+  [
+    /^Dados do save · (equipe|caixa)$/,
+    (_, origin) => `Save data · ${origin === 'equipe' ? 'team' : 'box'}`,
+  ],
+  [/^Nv\. a informar$/, () => 'Lv. to be provided'],
+  [/^nv a informar$/, () => 'Lv. to be provided'],
+  [/^(\d+) passos$/, (_, steps) => `${steps} steps`],
+  [
+    /^IVs ausentes no resumo \((.+)\): o simulador assume 31 nesses atributos\.$/,
+    (_, stats) =>
+      `IVs missing from the summary (${stats}): the simulator assumes 31 for these stats.`,
+  ],
+  [
+    /^EVs ausentes no resumo \((.+)\): o simulador assume 0 nesses atributos\.$/,
+    (_, stats) =>
+      `EVs missing from the summary (${stats}): the simulator assumes 0 for these stats.`,
+  ],
+  [
+    /^Natureza "(.+)" fora da lista do simulador\.$/,
+    (_, nature) => `Nature "${nature}" is outside the simulator list.`,
+  ],
+  [
+    /^Condição "(.+)" não é modelada no simulador\.$/,
+    (_, status) => `Condition "${status}" is not modeled in the simulator.`,
+  ],
+  [
+    /^Espécie "(.+)" não foi encontrada na Pokédex da wiki\.$/,
+    (_, species) => `Species "${species}" was not found in the wiki Pokédex.`,
+  ],
+  [
+    /^(.+) não está na base de batalha do PUE ([\d.]+) da wiki; stats e golpes do simulador ficam a informar\.$/,
+    (_, species, version) =>
+      `${species} is not in the wiki PUE ${version} battle database; simulator stats and moves are to be provided.`,
+  ],
+  [
+    /^Item segurado "(.+)" não tem efeito modelado no simulador; entra como "outro item"\.$/,
+    (_, item) =>
+      `Held item "${item}" has no modeled effect in the simulator; it is treated as "other item".`,
+  ],
   [/^(\d+) de (\d+)$/, (_, a, b) => `${a} of ${b}`],
   [/^(\d+) Pokémon$/, (_, n) => `${n} Pokémon`],
   [/^Tipo (.+)$/, (_, type) => `${TYPE_NAMES[type] ?? translateText(type)} type`],

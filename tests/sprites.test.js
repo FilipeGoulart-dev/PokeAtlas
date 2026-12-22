@@ -88,7 +88,10 @@ test('todos os sprites da Pokédex priorizam PokeStats, com reserva estática e 
 });
 
 test('reservas dos jogos seguem a ordem solicitada sem mudar forma, gênero ou Shiny', async () => {
-  const { spriteCandidates } = await import('../src/pokemonSprites.js');
+  const { hasFemaleSprite, spriteCandidates } = await import('../src/pokemonSprites.js');
+  assert.equal(hasFemaleSprite(25), true);
+  assert.equal(hasFemaleSprite(3), true);
+  assert.equal(hasFemaleSprite(92), false);
   const paths = [
     'generation-ix/scarlet-violet',
     'generation-ix/legends-za',

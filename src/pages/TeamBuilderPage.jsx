@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Users,
   Plus,
@@ -20,9 +20,11 @@ import {
   Share2,
   Copy,
   Check,
+  Download,
 } from 'lucide-react';
 import { pokemon, pokemonById as byId, dexCount } from '../pokedex.js';
 import PokemonSprite from '../components/PokemonSprite.jsx';
+import { hasFemaleSprite } from '../pokemonSprites.js';
 import SectionTabs from '../components/SectionTabs.jsx';
 import { BASE } from '../assetPath.js';
 import { battleScenarioHref } from '../battleScenario.js';
@@ -35,6 +37,7 @@ import TypeBadge from '../TypeBadge.jsx';
 import BuildSummary from '../components/BuildSummary.jsx';
 import {
   MAX_TEAM,
+  NATURES,
   STAT_LABELS,
   analyzeTeam,
   evTrainingSpots,
@@ -48,6 +51,8 @@ import { TEAM_SHARE_ERRORS, discordTeamText, readTeamShare, teamShareHref } from
 import { learnableMoves, evYield } from '../learnsets.js';
 import { moveCatalogue } from '../moveCatalogue.js';
 import { formatChance } from '../locations.js';
+import { teamBuilderMembers, titleCaseId } from '../savePersonal.js';
+import { sameTeam, saveBoxIds, saveTeamIds, saveTeamUnknown } from '../saveTools.js';
 
 const finalForms = pokemon.filter((p) => !p.evolution?.next?.length);
 const localTeamArt = new Set([3, 6, 9, 94, 144, 145, 146, 149, 150, 151]);
@@ -63,37 +68,53 @@ const teamTabs = [
   { id: 'builds', label: 'Melhor build', image: 'art/3.png' },
 ];
 
-function MemberArt({ id }) {
+function MemberArt({ id, shiny = false, female = false }) {
   const [artFailed, setArtFailed] = useState(false);
-  return localTeamArt.has(id) && !artFailed ? (
+  return localTeamArt.has(id) && !artFailed && !shiny && !(female && hasFemaleSprite(id)) ? (
     <img src={BASE + 'art/' + id + '.png'} alt="" onError={() => setArtFailed(true)} />
   ) : (
-    <PokemonSprite id={id} />
+    <PokemonSprite id={id} shiny={shiny} female={female} />
   );
 }
 const multiplierLabel = (m) =>
   m === 0 ? '0' : m === 0.25 ? '¼' : m === 0.5 ? '½' : m === 1 ? '' : `${m}`;
 
-function useMemberData(team) {
+function useMemberData(team, saveMembers) {
   return useMemo(
     () =>
       team
-        .map((id) => byId[id])
-        .filter(Boolean)
-        .map((p) => {
+        .map((id, index) => {
+          const p = byId[id];
+          if (!p) return null;
           const build = recommendBuild(p);
           const { primary, alternate } = suggestMoveSets(
             p,
             build,
             learnableMoves(p.id, moveCatalogue),
           );
-          return { p, build, moves: primary, alternateMoves: alternate };
-        }),
-    [team.join(',')],
+          return {
+            p,
+            build,
+            moves: primary,
+            alternateMoves: alternate,
+            save: saveMembers[index] ?? null,
+          };
+        })
+        .filter(Boolean),
+    [team, saveMembers],
   );
 }
 
-function Picker({ team, onAdd, caught, favorites, inputRef, replacement, onCancel }) {
+function Picker({
+  team,
+  onAdd,
+  caught,
+  favorites,
+  boxIds = null,
+  inputRef,
+  replacement,
+  onCancel,
+}) {
   const [query, setQuery] = useState('');
   const [source, setSource] = useState('all');
   const [limit, setLimit] = useState(24);
@@ -103,9 +124,11 @@ function Picker({ team, onAdd, caught, favorites, inputRef, replacement, onCance
       ? pokemon.filter((p) => caught.includes(p.id))
       : source === 'favorites'
         ? pokemon.filter((p) => favorites.includes(p.id))
-        : source === 'final'
-          ? finalForms
-          : pokemon;
+        : source === 'box'
+          ? pokemon.filter((p) => boxIds.includes(p.id))
+          : source === 'final'
+            ? finalForms
+            : pokemon;
   const list = pool.filter(
     (p) =>
       !team.includes(p.id) &&
@@ -162,6 +185,9 @@ function Picker({ team, onAdd, caught, favorites, inputRef, replacement, onCance
           <option value="final">Só formas finais</option>
           <option value="caught">Meus capturados ({caught.length})</option>
           <option value="favorites">Meus favoritos ({favorites.length})</option>
+          {boxIds !== null && (
+            <option value="box">Minha caixa (save) ({boxIds.length} espécies)</option>
+          )}
         </select>
       </div>
       {full && (
@@ -196,9 +222,11 @@ function Picker({ team, onAdd, caught, favorites, inputRef, replacement, onCance
         </div>
       ) : (
         <p className="empty-inline">
-          {source === 'caught' || source === 'favorites'
-            ? 'Nenhum Pokémon nesta lista ainda. Marque capturas e favoritos na Pokédex.'
-            : 'Nenhum Pokémon encontrado.'}
+          {source === 'box'
+            ? 'Nenhum Pokémon da caixa disponível nesta lista.'
+            : source === 'caught' || source === 'favorites'
+              ? 'Nenhum Pokémon nesta lista ainda. Marque capturas e favoritos na Pokédex.'
+              : 'Nenhum Pokémon encontrado.'}
         </p>
       )}
       {limit < list.length && (
@@ -230,10 +258,10 @@ function DefenseMatrix({ members, analysis }) {
           <thead>
             <tr>
               <th scope="col">Ataque</th>
-              {members.map(({ p }) => (
-                <th scope="col" key={p.id}>
-                  <PokemonSprite id={p.id} />
-                  <span className="team-matrix-name">{p.name}</span>
+              {members.map(({ p, save }, index) => (
+                <th scope="col" key={`${p.id}-${index}`}>
+                  <PokemonSprite id={p.id} shiny={save?.shiny} female={save?.gender === 'female'} />
+                  <span className="team-matrix-name">{save?.nickname || p.name}</span>
                 </th>
               ))}
               <th scope="col">Fracos</th>
@@ -249,11 +277,11 @@ function DefenseMatrix({ members, analysis }) {
                   <th scope="row">
                     <TypeBadge type={row.type} />
                   </th>
-                  {members.map(({ p }) => {
+                  {members.map(({ p }, index) => {
                     const m = row.multipliers[p.id];
                     return (
                       <td
-                        key={p.id}
+                        key={`${p.id}-${index}`}
                         className={`mult mult-${String(m).replace('.', '_')}`}
                         title={`${p.name} recebe ×${m} de ${typeNames[row.type]}`}
                       >
@@ -300,11 +328,8 @@ function TrainerMatchups({
   const trainers = teamBuilderTrainers(mode);
   const trainer = trainers.find((t) => t.id === trainerId) ?? trainers[0];
   const enemies = trainer.team.map(([id, level]) => ({ ...byId[id], level }));
-  const matchups = teamVsTrainer(
-    members.map((m) => m.p),
-    enemies,
-    attackTypes,
-  );
+  const uniqueMembers = [...new Map(members.map((member) => [member.p.id, member.p])).values()];
+  const matchups = teamVsTrainer(uniqueMembers, enemies, attackTypes);
   const readiness = trainerReadiness(matchups);
   const simulation = battleScenarioHref(trainer.name, enemies, members[0]?.p.id);
   return (
@@ -449,9 +474,175 @@ function EvSpots({ build }) {
   );
 }
 
+const SAVE_STATS = [
+  ['hp', 'HP'],
+  ['atk', 'Attack'],
+  ['def', 'Defense'],
+  ['spa', 'Sp. Attack'],
+  ['spd', 'Sp. Defense'],
+  ['spe', 'Speed'],
+];
+
+function activeSaveMoves(member) {
+  return member?.activeMoves ?? (member?.activeLoadout === 1 ? member.moves2 : member?.moves) ?? [];
+}
+
+function saveMoveTypes(member) {
+  return [
+    ...new Set(
+      activeSaveMoves(member).flatMap((move) => {
+        if (move.category === 'status' || !move.type) return [];
+        const type = TYPES.find((entry) => entry.toLowerCase() === move.type.toLowerCase());
+        return type ? [type] : [];
+      }),
+    ),
+  ];
+}
+
+function SaveMoveList({ moves }) {
+  return moves.length ? (
+    <ul className="team-save-moves">
+      {moves.map((move) => (
+        <li key={move.id}>
+          <strong>{move.name}</strong>
+          {move.category === 'status' && <small>status</small>}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <span>a informar</span>
+  );
+}
+
+function SaveTeamDetails({ member }) {
+  if (!member) return null;
+  const facts = [
+    ['Nível', member.level ?? 'a informar'],
+    [
+      'Natureza',
+      member.nature ? (NATURES[member.nature]?.name ?? titleCaseId(member.nature)) : 'a informar',
+    ],
+    [
+      'Habilidade',
+      member.ability
+        ? `${member.ability.name}${member.ability.hidden ? ' (oculta)' : ''}`
+        : 'a informar',
+    ],
+    ['Item', member.held || (member.heldKnown ? 'nenhum' : 'a informar')],
+    ['Bola', member.ball || 'a informar'],
+    [
+      'Sexo',
+      member.gender === 'female'
+        ? 'fêmea'
+        : member.gender === 'male'
+          ? 'macho'
+          : member.gender || 'a informar',
+    ],
+    [
+      'HP atual',
+      member.hp != null
+        ? `${member.hp}${member.stats ? ` / ${member.stats.hp}` : ''}`
+        : 'a informar',
+    ],
+    ['Amizade', member.friend ?? 'a informar'],
+    ['XP', member.xp ?? 'a informar'],
+    [
+      'PP',
+      member.pp != null
+        ? member.pp.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
+        : 'a informar',
+    ],
+    ['PP Ups', member.ppUps ?? 'a informar'],
+    ['Condição', member.statusLabel || (member.statusKnown ? 'nenhuma' : 'a informar')],
+  ];
+  if (member.egg === true)
+    facts.push([
+      'Ovo',
+      member.eggSteps != null ? `${member.eggSteps} passos` : 'passos a informar',
+    ]);
+  if (member.metZone)
+    facts.push([
+      'Encontro',
+      `${member.metZone}${member.metLevel ? ` · Nv. ${member.metLevel}` : ''}`,
+    ]);
+  return (
+    <section className="team-save-details" aria-label="Dados do save do Pokémon">
+      <h4>
+        <Download size={15} aria-hidden="true" /> Dados do save ·{' '}
+        {member.origin === 'caixa' ? 'caixa' : 'equipe'}
+      </h4>
+      {member.nickname && (
+        <p>
+          <strong>{member.nickname}</strong> · {member.species}
+        </p>
+      )}
+      <dl>
+        {facts.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <h5>{member.activeLoadout === 0 ? 'Kit 1 (ativo)' : 'Golpes / kit 1'}</h5>
+      <SaveMoveList moves={member.moves} />
+      {(member.moves2.length > 0 || member.activeLoadout === 1) && (
+        <>
+          <h5>{member.activeLoadout === 1 ? 'Kit 2 (ativo)' : 'Kit 2'}</h5>
+          <SaveMoveList moves={member.moves2} />
+        </>
+      )}
+      <div className="team-save-stat-scroll">
+        <table className="team-save-stats">
+          <caption>IVs, EVs e atributos no nível do save</caption>
+          <thead>
+            <tr>
+              <th>Atributo</th>
+              <th>IV</th>
+              <th>EV</th>
+              <th>Atual</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SAVE_STATS.map(([key, label]) => (
+              <tr key={key}>
+                <th scope="row">{STAT_LABELS[label]}</th>
+                <td>{member.ivs[key] ?? '—'}</td>
+                <td>{member.evs[key] ?? '—'}</td>
+                <td>{member.stats?.[key] ?? 'a informar'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {member.warnings.length > 0 && (
+        <details className="team-save-warnings">
+          <summary>Avisos dos dados do save ({member.warnings.length})</summary>
+          <ul>
+            {member.warnings.map((warning) => (
+              <li key={warning}>{warning}</li>
+            ))}
+          </ul>
+        </details>
+      )}
+      {member.origin === 'equipe' && member.side && (
+        <a className="secondary-button" href={`#tools/compare?equipe=${member.index}`}>
+          Abrir no simulador <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      )}
+    </section>
+  );
+}
+
 export default function TeamBuilderPage({
   team,
   setTeam,
+  saveResumo = null,
+  teamSource = 'auto',
+  applySaveTeam,
+  applyManualTeam,
+  manualTeam = [],
+  hasManualTeam = false,
   caught,
   favorites,
   onPokemon,
@@ -464,45 +655,55 @@ export default function TeamBuilderPage({
   const [dismissedShare, setDismissedShare] = useState(null);
   const [trainerId, setTrainerId] = useState('brock');
   const [trainerMode, setTrainerMode] = useState('historia');
-  const [coverageMode, setCoverageMode] = useState('stab');
+  const [coverageMode, setCoverageMode] = useState(teamSource === 'save' ? 'save' : 'stab');
   const [openBuild, setOpenBuild] = useState(null);
-  const [replacementId, setReplacementId] = useState(null);
+  const [replacementIndex, setReplacementIndex] = useState(null);
   const pickerInput = useRef(null);
   const analysisPanel = useRef(null);
-  const members = useMemberData(team);
+  const saveMembers = useMemo(
+    () => teamBuilderMembers(team, saveResumo, teamSource),
+    [team, saveResumo, teamSource],
+  );
+  const saveIds = useMemo(() => saveTeamIds(saveResumo), [saveResumo]);
+  const unknown = useMemo(() => saveTeamUnknown(saveResumo), [saveResumo]);
+  const boxIds = useMemo(() => (saveResumo ? saveBoxIds(saveResumo) : null), [saveResumo]);
+  const usingSave = Boolean(saveResumo) && teamSource === 'save';
+  useEffect(() => {
+    setCoverageMode(teamSource === 'save' ? 'save' : 'stab');
+  }, [teamSource]);
+  const members = useMemberData(team, saveMembers);
   const attackTypes =
-    coverageMode === 'moves'
-      ? Object.fromEntries(
-          members.map(({ p, moves }) => [
-            p.id,
-            [...new Set(moves.filter((m) => m.category !== 'Status').map((m) => m.type))],
-          ]),
-        )
-      : undefined;
+    coverageMode === 'stab'
+      ? undefined
+      : members.reduce((result, { p, moves, save }) => {
+          const types =
+            coverageMode === 'save'
+              ? saveMoveTypes(save)
+              : moves.filter((m) => m.category !== 'Status').map((m) => m.type);
+          result[p.id] = [...new Set([...(result[p.id] ?? []), ...types])];
+          return result;
+        }, {});
   const analysis = analyzeTeam(
     members.map((m) => m.p),
     attackTypes,
   );
   const suggestionPool =
     caught.length >= 6 ? pokemon.filter((p) => caught.includes(p.id)) : finalForms;
-  const suggestions = suggestTeammates(
-    members.map((m) => m.p),
-    suggestionPool,
-    3,
-  );
+  const uniqueSpecies = [...new Map(members.map((member) => [member.p.id, member.p])).values()];
+  const suggestions = suggestTeammates(uniqueSpecies, suggestionPool, 3);
   const add = (id) => {
     if (team.includes(id) || team.length >= MAX_TEAM) return;
     setTeam([...team, id]);
     flash?.(`${byId[id].name} entrou na equipe!`);
   };
-  const remove = (id) => {
-    setTeam(team.filter((member) => member !== id));
-    if (id === replacementId) setReplacementId(null);
+  const remove = (index) => {
+    setTeam(team.filter((_, i) => i !== index));
+    if (index === replacementIndex) setReplacementIndex(null);
     if (team.length === 1) setTab('assembly');
   };
-  const shown = openBuild && team.includes(openBuild) ? openBuild : members[0]?.p.id;
-  const detailed = members.find((member) => member.p.id === shown);
-  const replacement = team.includes(replacementId) ? byId[replacementId] : null;
+  const shown = openBuild !== null && members[openBuild] ? openBuild : 0;
+  const detailed = members[shown];
+  const replacement = replacementIndex !== null ? (members[replacementIndex]?.p ?? null) : null;
 
   // Equipe compartilhada por link (#team?equipe=v1-...): nunca sobrescreve a
   // equipe da pessoa sem ela confirmar no banner.
@@ -547,11 +748,18 @@ export default function TeamBuilderPage({
     window.setTimeout(() => setCopied((current) => (current === kind ? null : current)), 2400);
   };
   const discordText = discordTeamText(
-    members.map(({ p, build }) => ({
-      name: p.name,
-      typesLabel: p.types.map((type) => typeNames[type]).join('/'),
-      roleLabel: build.role.label,
-    })),
+    [
+      ...new Map(
+        members.map(({ p, build }) => [
+          p.id,
+          {
+            name: p.name,
+            typesLabel: p.types.map((type) => typeNames[type]).join('/'),
+            roleLabel: build.role.label,
+          },
+        ]),
+      ).values(),
+    ],
     shareUrl,
   );
 
@@ -561,8 +769,8 @@ export default function TeamBuilderPage({
       analysisPanel.current?.querySelector('[role="tab"][aria-selected="true"]')?.focus();
     });
   }
-  function openPicker(id = null) {
-    setReplacementId(id);
+  function openPicker(index = null) {
+    setReplacementIndex(index);
     setTab('assembly');
     requestAnimationFrame(() => pickerInput.current?.focus());
   }
@@ -573,9 +781,9 @@ export default function TeamBuilderPage({
       return;
     }
     if (team.includes(id)) return;
-    setTeam(team.map((member) => (member === replacement.id ? id : member)));
-    setReplacementId(null);
-    setOpenBuild(id);
+    setTeam(team.map((member, index) => (index === replacementIndex ? id : member)));
+    setReplacementIndex(null);
+    setOpenBuild(replacementIndex);
     flash?.(`${byId[id].name} entrou no lugar de ${replacement.name}.`);
     openAnalysis('builds');
   }
@@ -591,6 +799,63 @@ export default function TeamBuilderPage({
           <Users size={14} /> {team.length} / {MAX_TEAM} na equipe
         </span>
       </div>
+
+      {saveResumo && (
+        <div className="team-share-banner team-save-banner" role="status">
+          <Download size={18} aria-hidden="true" />
+          <div>
+            <strong>{usingSave ? 'Equipe do save' : 'Equipe do save disponível'}</strong>
+            <p>
+              {usingSave
+                ? 'A equipe acompanha o último save importado. Alterações manuais passam a ser sua equipe própria.'
+                : team.length
+                  ? 'Sua equipe manual foi mantida. Você pode usar a equipe do save sem perder a anterior.'
+                  : 'Use os Pokémon atuais do seu save no montador, com nível, golpes, natureza, IVs e EVs.'}
+            </p>
+            {unknown.length > 0 && (
+              <p>Fora da Pokédex da wiki e não incluídos no montador: {unknown.join(', ')}.</p>
+            )}
+          </div>
+          <div className="team-share-actions">
+            {usingSave ? (
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={() => {
+                  applyManualTeam?.();
+                  setCoverageMode('stab');
+                }}
+              >
+                {hasManualTeam ? 'Voltar à equipe manual' : 'Montar manualmente'}
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={() => {
+                  if (
+                    team.length &&
+                    !sameTeam(team, saveIds) &&
+                    !window.confirm(
+                      'Usar a equipe do save? Sua equipe manual será guardada para você voltar.',
+                    )
+                  )
+                    return;
+                  applySaveTeam?.();
+                  setCoverageMode('save');
+                }}
+              >
+                Usar equipe do save
+              </button>
+            )}
+            {!usingSave && hasManualTeam && !sameTeam(team, manualTeam) && (
+              <button type="button" className="text-button" onClick={() => applyManualTeam?.()}>
+                Restaurar equipe manual anterior
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       {showShared && !shared.ok && (
         <div className="team-share-banner team-share-error" role="alert">
@@ -658,34 +923,41 @@ export default function TeamBuilderPage({
                 <span>Adicionar</span>
               </button>
             );
-          const { p, build } = member;
+          const { p, build, save } = member;
+          const duplicate = team.filter((id) => id === p.id).length > 1;
+          const suffix = duplicate ? ` (espaço ${i + 1})` : '';
           return (
             <article
-              className={`team-slot ${shown === p.id ? 'active' : ''}`}
-              key={p.id}
+              className={`team-slot ${shown === i ? 'active' : ''}`}
+              key={`${p.id}-${i}`}
               style={{ '--poke-color': typeColors[p.types[0]] }}
             >
               <button
                 className="team-slot-main"
                 onClick={() => {
-                  setOpenBuild(p.id);
+                  setOpenBuild(i);
                   openAnalysis('builds');
                 }}
-                aria-label={`Ver build de ${p.name}`}
+                aria-label={`Ver build de ${p.name}${suffix}`}
               >
-                <MemberArt id={p.id} />
-                <strong>{p.name}</strong>
+                <MemberArt id={p.id} shiny={save?.shiny} female={save?.gender === 'female'} />
+                <strong>{save?.nickname || p.name}</strong>
+                {save?.nickname && <small className="team-slot-role">{p.name}</small>}
                 <span className="type-row">
                   {p.types.map((t) => (
                     <TypeBadge key={t} type={t} />
                   ))}
                 </span>
-                <small className="team-slot-role">{build.role.label}</small>
+                <small className="team-slot-role">
+                  {save
+                    ? `Nv. ${save.level ?? 'a informar'}${save.shiny ? ' · shiny' : ''}${save.alfa ? ' · Alfa' : ''}`
+                    : build.role.label}
+                </small>
               </button>
               <button
                 className="team-slot-remove"
-                onClick={() => remove(p.id)}
-                aria-label={`Remover ${p.name} da equipe`}
+                onClick={() => remove(i)}
+                aria-label={`Remover ${p.name} da equipe${suffix}`}
               >
                 <X size={14} />
               </button>
@@ -721,8 +993,10 @@ export default function TeamBuilderPage({
         <section className="team-share-panel" aria-label="Compartilhar equipe por link">
           <p>
             A equipe viaja no próprio link, sem servidor: quem abrir vê os mesmos{' '}
-            {team.length === 1 ? 'Pokémon' : `${team.length} Pokémon`} no montador e escolhe se quer
-            usar.
+            {new Set(team).size === 1 ? 'Pokémon' : `${new Set(team).size} Pokémon`} no montador e
+            escolhe se quer usar.
+            {new Set(team).size !== team.length &&
+              ' O link compartilha espécies únicas; repetições da equipe do save não entram nele.'}
           </p>
           <label className="team-share-link">
             <span>Link da equipe</span>
@@ -833,6 +1107,7 @@ export default function TeamBuilderPage({
                     onAdd={pick}
                     caught={caught}
                     favorites={favorites}
+                    boxIds={boxIds}
                     inputRef={pickerInput}
                     replacement={replacement}
                     onCancel={() => openPicker()}
@@ -924,6 +1199,17 @@ export default function TeamBuilderPage({
                       />
                       Golpes sugeridos
                     </label>
+                    {saveResumo && (
+                      <label>
+                        <input
+                          type="radio"
+                          name="coverage"
+                          checked={coverageMode === 'save'}
+                          onChange={() => setCoverageMode('save')}
+                        />
+                        Golpes do save
+                      </label>
+                    )}
                   </div>
                 )}
 
@@ -938,7 +1224,7 @@ export default function TeamBuilderPage({
                       >
                         <TypeBadge type={row.type} />
                         <div className="mini-sprites">
-                          {row.hitters.map((id) => (
+                          {[...new Set(row.hitters)].map((id) => (
                             <PokemonSprite
                               key={id}
                               id={id}
@@ -970,19 +1256,24 @@ export default function TeamBuilderPage({
                       role="tablist"
                       aria-label="Membro da equipe"
                     >
-                      {members.map(({ p }) => (
+                      {members.map(({ p, save }, index) => (
                         <button
-                          key={p.id}
+                          key={`${p.id}-${index}`}
                           role="tab"
-                          aria-selected={p.id === detailed.p.id}
-                          className={p.id === detailed.p.id ? 'active' : ''}
-                          onClick={() => setOpenBuild(p.id)}
+                          aria-selected={index === shown}
+                          className={index === shown ? 'active' : ''}
+                          onClick={() => setOpenBuild(index)}
                         >
-                          <PokemonSprite id={p.id} />
-                          {p.name}
+                          <PokemonSprite
+                            id={p.id}
+                            shiny={save?.shiny}
+                            female={save?.gender === 'female'}
+                          />
+                          {save?.nickname || p.name}
                         </button>
                       ))}
                     </div>
+                    <SaveTeamDetails member={detailed.save} />
                     <BuildSummary
                       p={detailed.p}
                       build={detailed.build}
@@ -994,7 +1285,7 @@ export default function TeamBuilderPage({
                         <button
                           type="button"
                           className="secondary-button"
-                          onClick={() => openPicker(detailed.p.id)}
+                          onClick={() => openPicker(shown)}
                         >
                           <ArrowLeftRight size={15} aria-hidden="true" /> Trocar {detailed.p.name}
                         </button>

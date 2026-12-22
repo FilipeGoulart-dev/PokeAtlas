@@ -223,8 +223,13 @@ export default function BattleToolsPage({
     ? new URLSearchParams(route.slice('tools/compare?'.length)).get('equipe')
     : null;
   const playerTeam = teamParam !== null ? simulatorPlayerTeam(saveResumo) : null;
+  const requestedMember = Number(teamParam);
+  const rawIndex =
+    playerTeam?.members.findIndex((member) => member.index === requestedMember) ?? -1;
   const initialMember = playerTeam
-    ? Math.min(Math.max(0, Number(teamParam) || 0), playerTeam.members.length - 1)
+    ? rawIndex >= 0
+      ? rawIndex
+      : Math.min(Math.max(0, Number(teamParam) || 0), playerTeam.members.length - 1)
     : 0;
   const [tab, setTab] = useState(() =>
     route === 'tools/mechanics'

@@ -1,6 +1,7 @@
 import { pokemon } from './pokedex.js';
 import { badgeByChapter, recordJourneyEvent } from './journeyDiary.js';
 import exploration from './data/pue-exploration.json' with { type: 'json' };
+import { currentTalentRanks } from './talentSave.js';
 
 // Importação do save do Pokémon Ultimate Evolved (Godot) — 100% local.
 //
@@ -114,8 +115,24 @@ const cleanString = (value, max = 80) =>
   typeof value === 'string' && value.trim() ? value.trim().slice(0, max) : null;
 
 function cleanInt(value, min = 0, max = Number.MAX_SAFE_INTEGER) {
+  if ((typeof value !== 'number' && typeof value !== 'string') || value === '') return null;
   const n = Math.round(Number(value));
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : null;
+}
+
+function cleanBoolean(value) {
+  return typeof value === 'boolean' ? value : null;
+}
+
+function cleanNumber(value, max = Number.MAX_SAFE_INTEGER) {
+  if ((typeof value !== 'number' && typeof value !== 'string') || value === '') return null;
+  const n = Number(value);
+  return Number.isFinite(n) && n >= 0 ? Math.min(max, n) : null;
+}
+
+function cleanLevel(value) {
+  const n = cleanInt(value);
+  return n !== null && n >= 1 && n <= 100 ? n : null;
 }
 
 function cleanStringList(value, maxCount = 1500, maxLength = 64) {
@@ -154,8 +171,8 @@ function cleanTalentos(value) {
   const out = {};
   if (!value || typeof value !== 'object') return out;
   for (const [talent, rank] of Object.entries(value).slice(0, 60)) {
-    const n = cleanInt(rank, 1, 10);
-    if (talent.length <= 48 && n !== null) out[talent] = n;
+    const n = cleanInt(rank, 0, 10);
+    if (talent.length <= 48 && n !== null && n > 0) out[talent] = n;
   }
   return out;
 }
@@ -168,22 +185,44 @@ function cleanPokemon(mon) {
   const clean = {
     species,
     nickname: cleanString(mon.nickname, 16),
-    level: cleanInt(mon.level, 1, 100) ?? 1,
+    level: cleanLevel(mon.level),
     gender: cleanString(mon.gender, 10),
     nature: cleanString(mon.nature, 24),
     shiny: mon.shiny === true,
     // Marca Alfa (1.0.6): o save guarda pue_alfa; no resumo já importado, alfa.
     alfa: mon.pue_alfa === true || mon.alfa === true,
-    friend: cleanInt(mon.friend, 0, 9999) ?? 0,
+    friend: cleanInt(mon.friend, 0, 255),
     met_zone: cleanString(mon.met_zone, 60),
     met_level: cleanInt(mon.met_level, 0, 100),
     moves,
+    moves2: cleanStringList(mon.moves2, 8, 40),
+    active_loadout: cleanInt(mon.active_loadout, 0, 1),
     ivs: cleanStatBlock(mon.ivs, STAT_KEYS, 31),
     evs: cleanStatBlock(mon.evs, STAT_KEYS, 252),
-    held: cleanString(mon.held, 40),
+    held: mon.held === '' ? '' : cleanString(mon.held, 40),
     ball: cleanString(mon.ball, 40),
-    ability_slot: cleanInt(mon.ability_slot, 0, 3) ?? 0,
-    hp: cleanInt(mon.hp, 0, 999) ?? 0,
+    ability_slot: cleanInt(mon.ability_slot, 0, 3),
+    hp: cleanInt(mon.hp, 0, 999),
+    status: mon.status === '' ? '' : cleanString(mon.status, 32),
+    xp: cleanInt(mon.xp),
+    pp: cleanNumber(mon.pp, 9999),
+    pp_ups: cleanInt(mon.pp_ups, 0, 3),
+    egg: cleanBoolean(mon.egg),
+    egg_steps: cleanInt(mon.egg_steps),
+    battle_role: cleanString(mon.battle_role, 32),
+    default_assist: cleanBoolean(mon.default_assist),
+    default_wild: cleanBoolean(mon.default_wild),
+    exp_share: cleanBoolean(mon.pue_exp_share ?? mon.exp_share),
+    loyal: cleanBoolean(mon.loyal),
+    evo_pending: cleanBoolean(mon.evo_pending),
+    evo_cancelled_level: cleanInt(mon.evo_cancelled_level, 0, 100),
+    ev_respec_used: cleanBoolean(mon.ev_respec_used),
+    doces: cleanInt(mon.pue_doces),
+    renomes: cleanInt(mon.pue_renomes),
+    slot: cleanInt(mon.pue_slot ?? mon.slot),
+    regiao: cleanInt(mon.pue_regiao ?? mon.regiao),
+    owner: cleanString(mon.owner, 32),
+    ot_id: cleanString(mon.ot_id, 32),
   };
   // Vontade/aversão só quando o próprio jogo já revelou (vista: true) —
   // decisão de spoiler pendente; por padrão não mostramos o que não viu.
@@ -201,13 +240,18 @@ function cleanPokemon(mon) {
   return clean;
 }
 
-function cleanPokemonList(value) {
+function cleanPokemonList(value, maxCount = Infinity, party = false) {
   if (!Array.isArray(value)) return [];
-  return value.map(cleanPokemon).filter(Boolean).slice(0, 30);
+  return value.slice(0, maxCount).flatMap((mon, index) => {
+    const clean = cleanPokemon(mon);
+    if (!clean) return [];
+    if (party) clean.team_index = cleanInt(mon.team_index, 0, 5) ?? index;
+    return [clean];
+  });
 }
 
 function cleanCreche(value) {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  if (!value || typeof value !== 'object') return null;
   if (!Object.keys(value).length) return null;
   try {
     const text = JSON.stringify(value);
@@ -242,15 +286,15 @@ export function extractSaveSummary(save, now = new Date()) {
       tempo_segundos: cleanInt(state.play_time, 0) ?? 0,
       dinheiro: cleanInt(state.money, 0) ?? 0,
       localizacao: cleanString(save.location, 60),
-      trainer_exp: cleanInt(state.trainer_exp, 0) ?? 0,
-      breeder_exp: cleanInt(state.breeder_exp, 0) ?? 0,
+      trainer_exp: cleanInt(state.trainer_exp),
+      breeder_exp: cleanInt(state.breeder_exp),
     },
     insignias: cleanStringList(state.badges, 8, 24),
     dex: {
       capturados: cleanStringList(state.dex_caught),
       vistos: cleanStringList(state.dex_seen),
     },
-    equipe: cleanPokemonList(state.party),
+    equipe: cleanPokemonList(state.party, 6, true),
     caixa: cleanPokemonList(state.box),
     pedidos_concluidos: pedidos.slice(0, 60),
     lugares_descobertos: Object.keys(flags)
@@ -264,6 +308,7 @@ export function extractSaveSummary(save, now = new Date()) {
       .sort()
       .slice(0, 120),
     talentos: cleanTalentos(flags.pue_talentos),
+    talentos_resets: cleanInt(flags.pue_talentos_resets),
     mochila: cleanBag(state.bag),
     creche: cleanCreche(state.daycare),
     // Caça Alfa personalizada: relógio do jogo na gravação (clock_minutes
@@ -324,6 +369,7 @@ function rebuildStoredResumo(value, importedAt) {
     flags: {
       pue_inicial: value.treinador?.inicial,
       pue_talentos: value.talentos,
+      pue_talentos_resets: value.talentos_resets,
       ...Object.fromEntries((value.zonas_visitadas ?? []).map((id) => ['visited_' + id, true])),
       ...Object.fromEntries(
         (value.lugares_descobertos ?? []).map((id) => ['place_discovered_' + id, true]),
@@ -407,6 +453,7 @@ export function describeResumo(resumo) {
     ...mon,
     id: ID_BY_SPECIES.get(mon.species) ?? null,
   }));
+  const talents = currentTalentRanks(resumo);
   return {
     importadoEm: resumo.importado_em ?? null,
     saveGravadoEm: resumo.save_gravado_em ?? null,
@@ -419,8 +466,8 @@ export function describeResumo(resumo) {
       localizacao: resumo.treinador?.localizacao ?? null,
       tempo: formatTempo(resumo.treinador?.tempo_segundos),
       dinheiro: formatDinheiro(resumo.treinador?.dinheiro),
-      trainerExp: resumo.treinador?.trainer_exp ?? 0,
-      breederExp: resumo.treinador?.breeder_exp ?? 0,
+      trainerExp: resumo.treinador?.trainer_exp ?? null,
+      breederExp: resumo.treinador?.breeder_exp ?? null,
     },
     insignias: describeBadges(resumo.insignias),
     dex: {
@@ -440,10 +487,9 @@ export function describeResumo(resumo) {
     caixa: Array.isArray(resumo.caixa) ? resumo.caixa.length : 0,
     mochila:
       resumo.mochila && typeof resumo.mochila === 'object' ? Object.keys(resumo.mochila).length : 0,
-    talentos: Object.values(resumo.talentos ?? {}).reduce(
-      (sum, rank) => sum + (Number(rank) || 0),
-      0,
-    ),
+    talentos: talents.spentTotal,
+    talentosDesconhecidos: talents.unknown,
+    talentosResets: resumo.talentos_resets ?? null,
     creche: Boolean(resumo.creche),
   };
 }
@@ -472,7 +518,7 @@ export function resumoFileName(now = new Date()) {
 export function parseResumoExport(input) {
   let value = input;
   if (typeof input === 'string') {
-    if (input.length > 512 * 1024) throw new Error('Arquivo de resumo grande demais.');
+    if (input.length > 5 * 1024 * 1024) throw new Error('Arquivo de resumo grande demais.');
     try {
       value = JSON.parse(input);
     } catch {

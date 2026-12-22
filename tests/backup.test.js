@@ -73,7 +73,7 @@ test('backups inválidos são recusados com mensagens em português', () => {
   assert.throws(() => parseBackup('{oops'), /JSON válido/);
   assert.throws(() => parseBackup({ app: 'Outro', format: 1, data: {} }), /não é um backup/);
   assert.throws(() => parseBackup({ app: 'PokeAtlas', format: 99, data: {} }), /Versão/);
-  assert.throws(() => parseBackup('x'.repeat(600 * 1024)), /grande demais/);
+  assert.throws(() => parseBackup('x'.repeat(6 * 1024 * 1024)), /grande demais/);
   const clean = parseBackup({
     app: 'PokeAtlas',
     format: 1,

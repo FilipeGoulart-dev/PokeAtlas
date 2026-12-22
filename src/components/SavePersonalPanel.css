@@ -43,6 +43,14 @@
   align-items: center;
   margin: 14px 0;
 }
+.save-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  margin: 12px 0;
+}
+.save-box .secondary-button {
+  margin-top: 8px;
+}
 .save-member-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));

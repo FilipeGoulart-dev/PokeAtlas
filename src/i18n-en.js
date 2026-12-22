@@ -4,6 +4,105 @@
 // Para traduzir textos novos, adicione a entrada PT→EN aqui; textos
 // dinâmicos são cobertos pelas regras de padrão em i18n.js.
 export const EN_DICTIONARY = {
+  'Equipe do save disponível': 'Save team available',
+  'A equipe acompanha o último save importado. Alterações manuais passam a ser sua equipe própria.':
+    'The team follows your latest imported save. Manual changes become your own team.',
+  'Sua equipe manual foi mantida. Você pode usar a equipe do save sem perder a anterior.':
+    'Your manual team was kept. You can use the save team without losing the previous one.',
+  'Use os Pokémon atuais do seu save no montador, com nível, golpes, natureza, IVs e EVs.':
+    'Use the current Pokémon from your save in the builder, with level, moves, nature, IVs and EVs.',
+  'Voltar à equipe manual': 'Return to manual team',
+  'Montar manualmente': 'Build manually',
+  'Usar equipe do save': 'Use save team',
+  'Restaurar equipe manual anterior': 'Restore previous manual team',
+  'Usar a equipe do save? Sua equipe manual será guardada para você voltar.':
+    'Use the save team? Your manual team will be kept so you can return to it.',
+  'O link compartilha espécies únicas; repetições da equipe do save não entram nele.':
+    'The link shares unique species; repeated save team members are not included.',
+  'Nenhum Pokémon da caixa disponível nesta lista.':
+    'No Pokémon from the box are available in this list.',
+  'Dados do save do Pokémon': 'Pokémon save data',
+  'Dados do save ·': 'Save data ·',
+  'Golpes / kit 1': 'Moves / set 1',
+  'Kit 1 (ativo)': 'Set 1 (active)',
+  'Kit 2 (ativo)': 'Set 2 (active)',
+  'Kit 2': 'Set 2',
+  'IVs, EVs e atributos no nível do save': 'IVs, EVs and stats at the save level',
+  Atributo: 'Stat',
+  Atual: 'Current',
+  Nível: 'Level',
+  Natureza: 'Nature',
+  Habilidade: 'Ability',
+  Item: 'Item',
+  Bola: 'Ball',
+  Sexo: 'Gender',
+  Amizade: 'Friendship',
+  'PP Ups': 'PP Ups',
+  Condição: 'Condition',
+  Ovo: 'Egg',
+  Encontro: 'Encounter',
+  nenhum: 'none',
+  nenhuma: 'none',
+  fêmea: 'female',
+  macho: 'male',
+  'passos a informar': 'steps to be provided',
+  'Golpes do save': 'Save moves',
+  'Abrir no simulador': 'Open in simulator',
+  'Usar distribuição do save': 'Use save distribution',
+  'Voltar ao plano manual': 'Return to manual plan',
+  'Plano manual preservado; reimportar não o altera.':
+    'Manual plan kept; re-importing does not change it.',
+  'Pontos disponíveis: a informar (nível não informado).':
+    'Available points: to be provided (level not entered).',
+  'Usar redistribuição do save': 'Use save redistribution',
+  'Concluído no save': 'Completed in save',
+  'Vara do save:': 'Save rod:',
+  'Você pode mudar o filtro sem alterar o save.':
+    'You can change the filter without changing the save.',
+  'Mostrar mais Pokémon da caixa': 'Show more Pokémon from the box',
+  'Nível ausente no resumo; o simulador usa 50 como referência.':
+    'Level missing from the summary; the simulator uses 50 as a reference.',
+  'Natureza ausente no resumo; o simulador usa natureza neutra.':
+    'Nature missing from the summary; the simulator uses a neutral nature.',
+  'HP atual ausente no resumo; o simulador usa 100%.':
+    'Current HP missing from the summary; the simulator uses 100%.',
+  'HP atual 0 no save (desmaiado); o simulador abre com 1% de HP.':
+    'Current HP is 0 in the save (fainted); the simulator opens at 1% HP.',
+  'PP do save excede a capacidade da base da wiki; o simulador usa o limite da wiki.':
+    'The save PP exceeds the wiki database capacity; the simulator uses the wiki limit.',
+  'às suas anotações manuais. Equipe e talentos preenchem o montador e o planejador automaticamente se você ainda não tiver escolhas manuais neles.':
+    'to your manual notes. Team and talents automatically fill the builder and planner if you have not made manual choices there.',
+  'anotações manuais do Diário, equipe e talentos.': 'manual Journal notes, team and talents.',
+  'nesta área pessoal, no montador e no simulador — não vão para ficha pública nem para o cartão.':
+    'in this personal area, builder and simulator — they do not go to the public profile or card.',
+  'Alvos restantes são todas as espécies sem shiny na equipe/caixa do resumo. A caixa inclui todos os Pokémon do arquivo; resumos antigos podem ter só 30, então reimporte se necessário.':
+    'Remaining targets are all species without a shiny in the summary team/box. The box includes every Pokémon in the file; older summaries may have only 30, so re-import if needed.',
+  'A caixa inclui todos os Pokémon do arquivo importado; resumos antigos podem ter só 30. Um Alfa fora da equipe/caixa do resumo não aparece aqui.':
+    'The box includes every Pokémon from the imported file; older summaries may have only 30. An Alpha outside the summary team/box does not appear here.',
+  'O selo de destino visitado vem das flags de visita/descoberta do save; a wiki não afirma gate de insígnia de nenhum ponto, porque isso não está tabelado nos dados.':
+    'The visited-destination badge comes from the save visit/discovery flags; the wiki does not claim a badge gate for any spot, because it is not tabulated in the data.',
+  'na caixa ·': 'in the box ·',
+  'itens na mochila ·': 'items in the bag ·',
+  'pontos de': 'points of',
+  'talento ·': 'talent ·',
+  'creche ocupada': 'Day Care occupied',
+  'creche vazia': 'Day Care empty',
+  'nível a informar': 'level to be provided',
+  'Caixa do save (': 'Save box (',
+  'Minha caixa (save) (': 'My box (save) (',
+  'espécies)': 'species)',
+  'Avisos dos dados do save (': 'Save data warnings (',
+  'Fora da Pokédex da wiki e não incluídos no montador:':
+    'Outside the wiki Pokédex and not included in the builder:',
+  'Talentos fora da base da wiki:': 'Talents outside the wiki database:',
+  'O save guarda XP de treinador (': 'The save stores trainer XP (',
+  '), não o nível. Informe seu nível para conferir o orçamento.':
+    '), not the level. Enter your level to check the budget.',
+  'Redistribuições registradas no save:': 'Redistributions recorded in the save:',
+  '· talentos fora da base:': '· talents outside the database:',
+  '(pontos a informar)': '(points to be provided)',
+  caixa: 'box',
+  equipe: 'team',
   '(a bola é recusada). Ao derrotá-la pela primeira vez, você recebe um ovo garantido (choca em 1.280 passos, nível 5). Nas vitórias posteriores, a chance é de 20%. Se a ave for Shiny, o ovo também será. A ave volta após três dias de jogo; se o time estiver cheio, o ovo vai para o PC.':
     '(the ball is rejected). The first time you defeat it, you receive a guaranteed egg (hatches in 1,280 steps, level 5). On subsequent victories, the chance is 20%. If the bird is Shiny, the egg will be too. The bird returns after three in-game days; if your party is full, the egg goes to the PC.',
   '(mãe) · 50%': '(mother) · 50%',
@@ -79,7 +178,7 @@ export const EN_DICTIONARY = {
   '· excede o orçamento em': '· exceeds the budget by',
   '· faixa': '· range',
   '· forma alternativa': '· alternate form',
-  '· hoje no save:': '· today in the save:',
+  '· hoje no save:': '· currently in save:',
   '· hoje no save: 0': '· today in the save: 0',
   '· HP atual': '· Current HP',
   '· importe o save em Personalizar treinador para ver capturado/visto':

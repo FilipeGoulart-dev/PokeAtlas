@@ -5,14 +5,16 @@ import {
   pueBattleMoves,
   pueHeldItems,
   pueNatures,
+  puePpCapacity,
   pueStatKeys,
   pueStats,
 } from './pueBattle.js';
 import { FISHING, PROGRESS, SWIMMERS, saveStatusSets, statusOf } from './pueProgress.js';
 import { describeResumo, formatDinheiro, formatTempo, mapSpeciesNames } from './saveImport.js';
 import { attemptsForChance } from './shinyHunts.js';
-import { talentPoints, talentTrees, treePoints } from './pueJourneyTools.js';
+import { statuses } from './savedBattleScenarios.js';
 import hiddenAbilities from './data/pue-hidden-abilities.json' with { type: 'json' };
+export { TALENT_SAVE_ID_TO_DATASET, currentTalentRanks } from './talentSave.js';
 
 // Áreas pessoais do save (equipe no simulador, Caça Shiny personalizada,
 // Creche/Talentos e cartão do treinador). Tudo deriva do resumo local já
@@ -66,6 +68,11 @@ export function teamMemberView(mon) {
 
   const nature = pueNatures.includes(mon.nature) ? mon.nature : null;
   if (mon.nature && !nature) warnings.push(`Natureza "${mon.nature}" fora da lista do simulador.`);
+  else if (!mon.nature)
+    warnings.push('Natureza ausente no resumo; o simulador usa natureza neutra.');
+  const level =
+    Number.isInteger(mon.level) && mon.level >= 1 && mon.level <= 100 ? mon.level : null;
+  if (!level) warnings.push('Nível ausente no resumo; o simulador usa 50 como referência.');
 
   // ability_slot 2 é a Habilidade Oculta da espécie (habilidade_oculta.gd);
   // 0 e 1 são as comuns da ficha de batalha.
@@ -89,22 +96,26 @@ export function teamMemberView(mon) {
     if (Number.isInteger(mon.evs?.[key])) evs[key] = mon.evs[key];
   }
   const missingIvs = pueStatKeys.filter((key) => !(key in ivs));
+  const missingEvs = pueStatKeys.filter((key) => !(key in evs));
   if (missingIvs.length)
     warnings.push(
       `IVs ausentes no resumo (${missingIvs.join(', ')}): o simulador assume 31 nesses atributos.`,
     );
+  if (missingEvs.length)
+    warnings.push(
+      `EVs ausentes no resumo (${missingEvs.join(', ')}): o simulador assume 0 nesses atributos.`,
+    );
 
-  const stats = species
-    ? pueStats(species, { level: mon.level, ivs, evs, nature: nature ?? 'hardy' })
-    : null;
+  const stats =
+    species && level ? pueStats(species, { level, ivs, evs, nature: nature ?? 'hardy' }) : null;
   let hpPercent = 100;
-  if (stats && Number.isInteger(mon.hp)) {
-    if (mon.hp <= 0) {
-      hpPercent = 1;
-      warnings.push('HP atual 0 no save (desmaiado); o simulador abre com 1% de HP.');
-    } else {
-      hpPercent = Math.min(100, Math.max(1, Math.round((mon.hp / stats.hp) * 100)));
-    }
+  if (Number.isInteger(mon.hp) && mon.hp <= 0) {
+    hpPercent = 1;
+    warnings.push('HP atual 0 no save (desmaiado); o simulador abre com 1% de HP.');
+  } else if (stats && Number.isInteger(mon.hp)) {
+    hpPercent = Math.min(100, Math.max(1, Math.round((mon.hp / stats.hp) * 100)));
+  } else if (!Number.isInteger(mon.hp)) {
+    warnings.push('HP atual ausente no resumo; o simulador usa 100%.');
   }
 
   const held = typeof mon.held === 'string' && mon.held ? mon.held : '';
@@ -114,15 +125,23 @@ export function teamMemberView(mon) {
       `Item segurado "${itemName(held)}" não tem efeito modelado no simulador; entra como "outro item".`,
     );
 
-  const moves = (Array.isArray(mon.moves) ? mon.moves : []).map((moveId) => ({
-    id: moveId,
-    name: moveName(moveId),
-    category: moveById.get(moveId)?.category ?? null,
-  }));
-  const simulatorMoves = species ? pueBattleMoves(species, mon.level) : [];
+  const describeMove = (moveId) => {
+    const move = moveById.get(moveId);
+    return {
+      id: moveId,
+      name: moveName(moveId),
+      category: move?.category ?? null,
+      type: move?.type ?? null,
+      power: move?.power ?? null,
+    };
+  };
+  const moves = (Array.isArray(mon.moves) ? mon.moves : []).map(describeMove);
+  const moves2 = (Array.isArray(mon.moves2) ? mon.moves2 : []).map(describeMove);
+  const simulatorMoves = species && level ? pueBattleMoves(species, level) : [];
   const simulatorMoveIds = new Set(simulatorMoves.map((move) => move.id));
-  const pick = moves.find((move) => simulatorMoveIds.has(move.id))?.id ?? null;
-  const outsideSimulator = moves.filter((move) => !simulatorMoveIds.has(move.id));
+  const activeMoves = mon.active_loadout === 1 ? moves2 : moves;
+  const pick = activeMoves.find((move) => simulatorMoveIds.has(move.id))?.id ?? null;
+  const outsideSimulator = activeMoves.filter((move) => !simulatorMoveIds.has(move.id));
   // Duas causas bem diferentes, avisos separados: golpe de status nunca entra
   // no cálculo de dano (não é erro); golpe de dano fora da lista da espécie
   // neste nível indica learnset divergente entre o save e a base da wiki.
@@ -140,7 +159,7 @@ export function teamMemberView(mon) {
         'Se o seu jogo está numa versão mais nova, o learnset pode ter mudado lá; ' +
         'atualizar a base de batalha da wiki para a versão atual do jogo resolve.',
     );
-  if (species && moves.length && !pick)
+  if (species && activeMoves.length && !pick)
     warnings.push(
       'Nenhum golpe do save está na lista de dano do simulador; ele escolhe o primeiro da lista.',
     );
@@ -154,12 +173,22 @@ export function teamMemberView(mon) {
           aversao: mon.vontade.a ? titleCaseId(mon.vontade.a) : null,
         }
       : null;
+  const status = mon.status || null;
+  const knownStatus = ['burn', 'poison', 'paralysis', 'sleep', 'freeze'].includes(status);
+  if (status && !knownStatus) warnings.push(`Condição "${status}" não é modelada no simulador.`);
+  const ppUps = Number.isInteger(mon.pp_ups) ? mon.pp_ups : null;
+  const pp = Number.isFinite(mon.pp) ? mon.pp : null;
+  const ppCapacity = species ? puePpCapacity({ species, ppUps: ppUps ?? 0 }) : null;
+  if (pp !== null && ppCapacity !== null && pp > ppCapacity)
+    warnings.push(
+      'PP do save excede a capacidade da base da wiki; o simulador usa o limite da wiki.',
+    );
 
   return {
     id,
     species: mon.species,
     nickname: mon.nickname || null,
-    level: mon.level,
+    level,
     gender: mon.gender || null,
     nature,
     shiny: mon.shiny === true,
@@ -169,6 +198,7 @@ export function teamMemberView(mon) {
     metLevel: Number.isInteger(mon.met_level) ? mon.met_level : null,
     ball: mon.ball ? itemName(mon.ball) : null,
     held: held ? itemName(held) : null,
+    heldKnown: typeof mon.held === 'string',
     ability: abilityId
       ? {
           id: abilityId,
@@ -183,21 +213,51 @@ export function teamMemberView(mon) {
     evs,
     ivTotal: Object.values(ivs).reduce((sum, value) => sum + value, 0),
     evTotal: Object.values(evs).reduce((sum, value) => sum + value, 0),
+    ivComplete: missingIvs.length === 0,
+    evComplete: missingEvs.length === 0,
     stats,
     hp: Number.isInteger(mon.hp) ? mon.hp : null,
     hpPercent,
     moves,
+    moves2,
+    activeMoves,
+    activeLoadout: Number.isInteger(mon.active_loadout) ? mon.active_loadout : null,
+    status,
+    statusLabel: status ? (statuses[status] ?? titleCaseId(status)) : null,
+    statusKnown: typeof mon.status === 'string',
+    xp: Number.isInteger(mon.xp) ? mon.xp : null,
+    pp,
+    ppUps,
+    egg: typeof mon.egg === 'boolean' ? mon.egg : null,
+    eggSteps: Number.isInteger(mon.egg_steps) ? mon.egg_steps : null,
+    battleRole: mon.battle_role ?? null,
+    defaultAssist: typeof mon.default_assist === 'boolean' ? mon.default_assist : null,
+    defaultWild: typeof mon.default_wild === 'boolean' ? mon.default_wild : null,
+    expShare: typeof mon.exp_share === 'boolean' ? mon.exp_share : null,
+    loyal: typeof mon.loyal === 'boolean' ? mon.loyal : null,
+    evoPending: typeof mon.evo_pending === 'boolean' ? mon.evo_pending : null,
+    evoCancelledLevel: Number.isInteger(mon.evo_cancelled_level) ? mon.evo_cancelled_level : null,
+    evRespecUsed: typeof mon.ev_respec_used === 'boolean' ? mon.ev_respec_used : null,
+    doces: Number.isInteger(mon.doces) ? mon.doces : null,
+    renomes: Number.isInteger(mon.renomes) ? mon.renomes : null,
+    slot: Number.isInteger(mon.slot) ? mon.slot : null,
+    regiao: Number.isInteger(mon.regiao) ? mon.regiao : null,
+    owner: mon.owner ?? null,
+    otId: mon.ot_id ?? null,
     vontade,
     warnings,
     // Lado pronto para o simulador existente (mesmo formato dos cenários salvos).
     side: id
       ? {
           id,
-          level: mon.level,
+          level: level ?? 50,
           hpPercent,
           ...(nature ? { nature } : {}),
           ...(abilityId ? { ability: abilityId } : {}),
           ...(held ? { item: heldInSimulator ? held : 'other' } : {}),
+          ...(knownStatus ? { status } : {}),
+          ...(ppUps !== null ? { ppUps } : {}),
+          ...(pp !== null && ppCapacity !== null ? { currentPp: Math.min(pp, ppCapacity) } : {}),
           ...(Number.isInteger(mon.friend)
             ? { friendship: Math.min(255, Math.max(0, mon.friend)) }
             : {}),
@@ -213,12 +273,62 @@ export function teamViews(resumo) {
   return (Array.isArray(resumo?.equipe) ? resumo.equipe : []).map(teamMemberView).filter(Boolean);
 }
 
+export function saveTeamSlots(resumo) {
+  if (!Array.isArray(resumo?.equipe)) return [];
+  return resumo.equipe
+    .slice(0, 6)
+    .map((mon, index) => {
+      const member = teamMemberView(mon);
+      const slot =
+        Number.isInteger(mon?.team_index) && mon.team_index >= 0 && mon.team_index < 6
+          ? mon.team_index
+          : index;
+      return member ? { ...member, index: slot, origin: 'equipe' } : null;
+    })
+    .filter(Boolean);
+}
+
+export function boxViews(resumo, ids = null, limit = Infinity) {
+  if (!Array.isArray(resumo?.caixa)) return [];
+  return resumo.caixa
+    .slice(0, limit)
+    .map((mon, index) => {
+      if (ids && !ids.has(speciesIdByName(mon?.species))) return null;
+      const member = teamMemberView(mon);
+      return member ? { ...member, index, origin: 'caixa' } : null;
+    })
+    .filter(Boolean);
+}
+
+/** Associa cada slot aos dados de um indivíduo, não apenas à espécie. */
+export function teamBuilderMembers(team, resumo, source) {
+  const slots = saveTeamSlots(resumo);
+  const party = slots.filter((member) => member.id);
+  const box = boxViews(resumo, new Set(team)).filter((member) => member.id);
+  const used = new Set();
+  return team.map((id, index) => {
+    const sameSlot = slots.find((member) => member.index === index);
+    const candidates = [
+      ...(source === 'save' && sameSlot?.id === id ? [sameSlot] : []),
+      ...party.filter((member) => member.id === id),
+      ...box.filter((member) => member.id === id),
+    ];
+    const member = candidates.find(
+      (candidate) => !used.has(`${candidate.origin}:${candidate.index}`),
+    );
+    if (!member) return null;
+    used.add(`${member.origin}:${member.index}`);
+    return member;
+  });
+}
+
 /** Equipe do save no formato do seletor "Minha equipe" do simulador. */
 export function simulatorPlayerTeam(resumo) {
-  const members = teamViews(resumo)
+  const members = saveTeamSlots(resumo)
     .filter((member) => member.side)
     .map((member) => ({
-      label: `${member.nickname || member.species} · Nv. ${member.level}`,
+      index: member.index,
+      label: `${member.nickname || member.species} · ${member.level ? `Nv. ${member.level}` : 'nível a informar'}`,
       side: member.side,
       pick: member.pick,
       warnings: member.warnings,
@@ -319,71 +429,6 @@ export function shinyPersonal(resumo) {
     denominator: SHINY_DENOMINATOR,
     attempts50: SHINY_ATTEMPTS_50,
     versoes: { pesca: FISHING._meta.versao_jogo, nadadores: SWIMMERS._meta.versao_jogo },
-  };
-}
-
-// Ids dos talentos no save (flags.pue_talentos) → ids do dataset da wiki
-// (src/data/pue-talents.json, 29 talentos). Mapeamento por nome, conferido
-// com a extração do PUE 1.0.3 do protótipo unificado.
-export const TALENT_SAVE_ID_TO_DATASET = {
-  des_folego: 'folego',
-  des_leitura: 'leitura-do-golpe',
-  des_ritmo: 'ritmo',
-  des_troca: 'terceira-troca',
-  des_instinto: 'instinto',
-  des_entrada: 'entrada-segura',
-  des_reserva: 'ultima-reserva',
-  des_segundo: 'segundo-folego',
-  cri_olho: 'olho-de-criador',
-  cri_observar: 'observar',
-  cri_iv: 'leitura-de-iv',
-  cri_ovos1: 'ovos-de-qualidade-i',
-  cri_faixas: 'faixas-de-potencial',
-  cri_ovos2: 'ovos-de-qualidade-ii',
-  cri_choca: 'choca-rapido',
-  cri_creche: 'creche-generosa',
-  cri_natureza: 'natureza-herdada',
-  cri_ovos3: 'ovos-de-qualidade-iii',
-  cri_heranca: 'golpe-de-heranca',
-  cri_linhagem: 'linhagem-perfeita',
-  cui_laco: 'laco-forte',
-  cui_cozinha: 'cozinha-de-campo',
-  cui_mao: 'mao-boa',
-  cui_recuperacao: 'recuperacao',
-  cui_exp: 'exp-compartilhada',
-  cui_banquete: 'banquete',
-  cui_firme: 'amizade-firme',
-  cui_voz: 'voz-de-confianca',
-  cui_nunca: 'nunca-sozinho',
-};
-
-const talentByDatasetId = new Map(
-  Object.values(talentTrees)
-    .flat()
-    .map((talent) => [talent.id, talent]),
-);
-
-/** Pontuação atual de talentos vinda do resumo, já no formato do planejador. */
-export function currentTalentRanks(resumo) {
-  const ranks = {};
-  const unknown = [];
-  for (const [saveId, rank] of Object.entries(resumo?.talentos ?? {})) {
-    const datasetId = TALENT_SAVE_ID_TO_DATASET[saveId];
-    const talent = datasetId ? talentByDatasetId.get(datasetId) : null;
-    if (!talent) {
-      unknown.push(saveId);
-      continue;
-    }
-    const value = Math.min(talent.max, Math.max(0, Math.round(Number(rank) || 0)));
-    if (value > 0) ranks[datasetId] = value;
-  }
-  return {
-    ranks,
-    unknown,
-    spentTotal: talentPoints(ranks),
-    spentByTree: Object.fromEntries(
-      Object.entries(talentTrees).map(([name, tree]) => [name, treePoints(tree, ranks)]),
-    ),
   };
 }
 

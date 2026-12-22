@@ -827,6 +827,94 @@
   flex: none;
 }
 
+.team-save-banner {
+  margin-top: 14px;
+}
+.team-save-details {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.team-save-details h4,
+.team-save-details h5,
+.team-save-details p {
+  margin: 0;
+}
+.team-save-details h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.team-save-details dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 6px 12px;
+  margin: 0;
+}
+.team-save-details dt {
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+.team-save-details dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.team-save-moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.team-save-moves li {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.team-save-moves small {
+  color: var(--ink-soft);
+}
+.team-save-stat-scroll {
+  overflow-x: auto;
+}
+.team-save-stats {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.team-save-stats caption {
+  text-align: left;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.team-save-stats th,
+.team-save-stats td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.team-save-warnings {
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+.team-save-warnings summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.team-save-details > a {
+  justify-self: start;
+}
+
 .team-share-panel {
   display: grid;
   gap: 10px;

@@ -288,6 +288,19 @@
   font-size: 0.84rem;
 }
 
+.guide-tool-save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.guide-tool-save p {
+  margin: 0;
+}
+
 .journey-requests {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
@@ -325,6 +338,16 @@
 .journey-request-prize {
   color: var(--ink-soft);
   font-size: 0.88rem;
+}
+.journey-request-done {
+  border-color: var(--journey-accent) !important;
+}
+.journey-request-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: var(--journey-accent);
 }
 
 .journey-pagination {

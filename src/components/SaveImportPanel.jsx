@@ -178,7 +178,8 @@ export default function SaveImportPanel({ resumo, onImport, flash }) {
         <div className="save-preview" role="group" aria-label="Prévia da importação">
           <p className="save-preview-intro">
             O que este arquivo preenche no seu PokéAtlas — nada é apagado: capturas e insígnias são
-            <strong> somadas</strong> às suas anotações manuais.
+            <strong> somadas</strong> às suas anotações manuais. Equipe e talentos preenchem o
+            montador e o planejador automaticamente se você ainda não tiver escolhas manuais neles.
           </p>
           <ul className="save-preview-list">
             <li>
@@ -221,7 +222,9 @@ export default function SaveImportPanel({ resumo, onImport, flash }) {
               <strong>Equipe</strong>
               <span>
                 {view.equipe.length
-                  ? view.equipe.map((mon) => `${mon.species} ${mon.level}`).join(' · ')
+                  ? view.equipe
+                      .map((mon) => `${mon.species} ${mon.level ?? 'nível a informar'}`)
+                      .join(' · ')
                   : 'vazia'}
               </span>
             </li>
@@ -230,6 +233,12 @@ export default function SaveImportPanel({ resumo, onImport, flash }) {
               <span>
                 {view.caixa} na caixa · {view.mochila} itens na mochila · {view.talentos} pontos de
                 talento · {view.creche ? 'creche ocupada' : 'creche vazia'}
+                {view.talentosDesconhecidos.length
+                  ? ` · talentos fora da base: ${view.talentosDesconhecidos.join(', ')} (pontos a informar)`
+                  : ''}
+                {view.talentosResets !== null
+                  ? ` · ${view.talentosResets} redistribuições de talento`
+                  : ''}
               </span>
             </li>
           </ul>
@@ -305,14 +314,18 @@ export default function SaveImportPanel({ resumo, onImport, flash }) {
                 {view.equipe.map((mon, index) => (
                   <li key={`${mon.species}-${index}`}>
                     {mon.id !== null ? (
-                      <PokemonSprite id={mon.id} />
+                      <PokemonSprite
+                        id={mon.id}
+                        shiny={mon.shiny}
+                        female={mon.gender === 'female'}
+                      />
                     ) : (
                       <span className="save-resumo-team-empty" aria-hidden="true" />
                     )}
                     <span>
                       <strong>{mon.nickname || mon.species}</strong>
                       <small>
-                        nv {mon.level}
+                        nv {mon.level ?? 'a informar'}
                         {mon.shiny ? ' · shiny' : ''}
                         {mon.nature ? ` · ${mon.nature}` : ''}
                       </small>
@@ -348,7 +361,7 @@ export default function SaveImportPanel({ resumo, onImport, flash }) {
           <p className="save-resumo-fineprint">
             <Sparkles size={12} aria-hidden="true" /> O resumo fica só neste navegador e entra no
             Backup do progresso (logo abaixo). Reimportar substitui o resumo e preserva suas
-            anotações manuais do Diário.
+            anotações manuais do Diário, equipe e talentos.
           </p>
         </div>
       )}

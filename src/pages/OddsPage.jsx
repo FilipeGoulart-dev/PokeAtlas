@@ -811,10 +811,10 @@ function AlphaPersonal({ saveResumo, navigate, onHunt }) {
         </p>
       )}
       <p className="odds-note">
-        <Info size={15} aria-hidden="true" /> A caixa do resumo guarda até 30 Pokémon: um Alfa fora
-        da equipe/caixa do resumo não aparece aqui. O selo de destino visitado vem das flags de
-        visita/descoberta do save; a wiki não afirma gate de insígnia de nenhum ponto, porque isso
-        não está tabelado nos dados.
+        <Info size={15} aria-hidden="true" /> A caixa inclui todos os Pokémon do arquivo importado;
+        resumos antigos podem ter só 30. Um Alfa fora da equipe/caixa do resumo não aparece aqui. O
+        selo de destino visitado vem das flags de visita/descoberta do save; a wiki não afirma gate
+        de insígnia de nenhum ponto, porque isso não está tabelado nos dados.
       </p>
     </section>
   );

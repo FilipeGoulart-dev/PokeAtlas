@@ -1,6 +1,6 @@
 import genderData from './data/pokemon-gender.json' with { type: 'json' };
 import forms from './data/pokemon-forms.json' with { type: 'json' };
-import { spriteCandidates } from './pokemonSprites.js';
+import { hasFemaleSprite, spriteCandidates } from './pokemonSprites.js';
 
 // gender_rate: -1 sem gênero, 0 só macho, 8 só fêmea, demais ambos.
 export function genderOptions(id) {
@@ -21,7 +21,7 @@ export function pokemonForms(id) {
 export function variantCandidates(id, shiny, gender, still, form = null) {
   // Os IDs de forma são identificadores da PokeAPI, não números da Pokédex.
   // Não presumimos que formas alternativas tenham os mesmos dimorfismos da base.
-  const female = !form && gender === 'F' && genderData[id]?.[1] === 1;
+  const female = !form && gender === 'F' && hasFemaleSprite(id);
   const selectedForm = pokemonForms(id).find((item) => item.id === Number(form));
   const game = selectedForm?.kind === 'mega' ? 'legends-za' : 'scarlet-violet';
   return spriteCandidates(form || id, { shiny, female, still, local: !form, game });

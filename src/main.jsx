@@ -47,6 +47,7 @@ import {
   markOnboardingCompleted,
 } from './trainerProfile.js';
 import { useSaved } from './hooks/useSaved.js';
+import { useSaveTools } from './hooks/useSaveTools.js';
 import { sanitizeCaptureTargets, saveCaptureTarget } from './captureRoute.js';
 import { recordJourneyEvent, sanitizeJourneyEvents } from './journeyDiary.js';
 import {
@@ -56,7 +57,7 @@ import {
   sanitizeSaveSummary,
   summaryBadgeChapterIds,
 } from './saveImport.js';
-import { sanitizeTeam, MAX_TEAM } from './teamBuilder.js';
+import { MAX_TEAM } from './teamBuilder.js';
 import { FISHING_EXCLUSIVE_IDS } from './fishingExclusive.js';
 import { saveStatusSets } from './saveStatusSets.js';
 import Pokeball from './components/Pokeball.jsx';
@@ -228,7 +229,6 @@ function App() {
       'pokeatlas-still',
       window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     ),
-    [team, setSavedTeam] = useSaved('pokeatlas-team', [], sanitizeTeam),
     [quizBest, setQuizBest] = useSaved('pokeatlas-quiz-best', 0),
     [nuzlocke, setNuzlocke] = useSaved('pokeatlas-nuzlocke', { startedAt: null, encounters: {} });
   const [journeyEvents, setJourneyEvents] = useSaved(
@@ -237,6 +237,16 @@ function App() {
     sanitizeJourneyEvents,
   );
   const [saveResumo, setSaveResumo] = useSaved(SAVE_RESUMO_KEY, null, sanitizeSaveSummary);
+  const {
+    team,
+    setTeam,
+    teamSource,
+    applySaveTeam,
+    applyManualTeam,
+    manualTeam,
+    hasManualTeam,
+    talentPlan,
+  } = useSaveTools(saveResumo);
   // Nome automático do save: adota/atualiza quando não há nome personalizado
   // manualmente (inclusive para quem já tinha importado antes desta função).
   useEffect(() => {
@@ -275,10 +285,10 @@ function App() {
     setCaptureTargets((previous) => previous.filter((target) => target.id !== id));
     flash('Alvo removido do roteiro.');
   };
-  const setTeam = (next) => setSavedTeam(sanitizeTeam(next));
   const toggleTeam = (id) => {
     if (team.includes(id)) {
-      setTeam(team.filter((x) => x !== id));
+      const index = team.indexOf(id);
+      setTeam(team.filter((_, i) => i !== index));
       flash(`${pokemonById[id].name} saiu da equipe.`);
     } else if (team.length < MAX_TEAM) {
       setTeam([...team, id]);
@@ -353,8 +363,8 @@ function App() {
     addJourneyEvent('hatch', id, 'hatch:' + crypto.randomUUID());
     flash('Eclosão registrada no diário.');
   };
-  // Importação do save do PUE: mescla (nunca substitui) capturas e insígnias
-  // no registro atual e guarda só o resumo no navegador.
+  // Importação do save do PUE: mescla capturas/insígnias e guarda só o resumo.
+  // O hook de ferramentas sincroniza equipe e talentos quando não há escolha manual.
   const applySaveImport = (resumo) => {
     const { ids, missing } = mapSpeciesNames(resumo?.dex?.capturados);
     const badgeChapters = summaryBadgeChapterIds(resumo?.insignias);
@@ -895,6 +905,8 @@ function App() {
                 setChapter={setChapter}
                 onPokemon={setSelected}
                 onLeaders={() => navigate('leaders')}
+                saveResumo={saveResumo}
+                talentPlan={talentPlan}
               />
             )}
             {page === 'leaders' && (
@@ -915,6 +927,12 @@ function App() {
                 route={route}
                 team={team}
                 setTeam={setTeam}
+                saveResumo={saveResumo}
+                teamSource={teamSource}
+                applySaveTeam={applySaveTeam}
+                applyManualTeam={applyManualTeam}
+                manualTeam={manualTeam}
+                hasManualTeam={hasManualTeam}
                 caught={caught}
                 favorites={favorites}
                 onPokemon={setSelected}
@@ -971,6 +989,7 @@ function App() {
                   navigate('guide');
                 }}
                 saveResumo={saveResumo}
+                talentPlan={talentPlan}
                 onImportSave={applySaveImport}
                 flash={flash}
                 profile={profile}

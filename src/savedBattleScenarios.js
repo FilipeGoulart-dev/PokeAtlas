@@ -1,5 +1,6 @@
 import { pokemonById } from './pokedex.js';
 import { pueBattle, pueHeldItems, pueNatures, puePpCapacity, pueStatKeys } from './pueBattle.js';
+import hiddenAbilities from './data/pue-hidden-abilities.json' with { type: 'json' };
 
 export const statuses = {
   '': 'Sem condição',
@@ -60,7 +61,11 @@ function sanitizeSide(value) {
   const form = pueBattle.forms[side.id]?.find(({ name }) => name === value.form);
   if (form) side.form = form.name;
   const species = form ?? pueBattle.species[side.id];
-  if (value.ability === '' || species?.abilities.includes(value.ability))
+  if (
+    value.ability === '' ||
+    species?.abilities.includes(value.ability) ||
+    (typeof value.ability === 'string' && hiddenAbilities.species[value.id] === value.ability)
+  )
     side.ability = value.ability;
   if (value.item === 'other' || pueHeldItems.some(({ id }) => id === value.item))
     side.item = value.item;
