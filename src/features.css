@@ -427,6 +427,21 @@
 .map-missing-badge {
   pointer-events: none;
 }
+.pue-map-marker .map-missing-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #d94b33;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  vertical-align: middle;
+}
 
 /* ---------- Pokédex: próximos alvos ---------- */
 .next-targets-card {

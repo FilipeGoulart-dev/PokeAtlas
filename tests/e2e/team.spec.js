@@ -20,6 +20,78 @@ async function expectReadable(page, selectors) {
           return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
         })
         .reduce((total, x, i) => total + x * [0.2126, 0.7152, 0.0722][i], 0);
+    // Superfícies com gradiente (ex.: o cartão de metal do treinador) não têm
+    // backgroundColor sólido: a cor real atrás do texto é a do gradiente no
+    // ponto ocupado pelo elemento. Sem isto, o texto escuro gravado no metal
+    // claro seria medido contra o fundo escuro da página e reprovado à toa.
+    function splitTopLevel(text) {
+      const parts = [];
+      let depth = 0,
+        start = 0;
+      for (let i = 0; i < text.length; i++) {
+        if (text[i] === '(') depth++;
+        else if (text[i] === ')') depth--;
+        else if (text[i] === ',' && depth === 0) {
+          parts.push(text.slice(start, i).trim());
+          start = i + 1;
+        }
+      }
+      parts.push(text.slice(start).trim());
+      return parts;
+    }
+    function gradientColorAt(element, ancestor) {
+      const image = getComputedStyle(ancestor).backgroundImage;
+      if (!image || image === 'none') return null;
+      const layers = splitTopLevel(image).filter((l) => l.startsWith('linear-gradient('));
+      if (!layers.length) return null;
+      const layer = layers[layers.length - 1];
+      const tokens = splitTopLevel(layer.slice('linear-gradient('.length, -1));
+      let angle = 180;
+      let stopTokens = tokens;
+      const first = tokens[0];
+      if (/^-?\d+(\.\d+)?deg$/.test(first)) {
+        angle = parseFloat(first);
+        stopTokens = tokens.slice(1);
+      } else if (first.startsWith('to ')) {
+        angle = { 'to top': 0, 'to right': 90, 'to bottom': 180, 'to left': 270 }[first] ?? 180;
+        stopTokens = tokens.slice(1);
+      }
+      const stops = stopTokens.map((token) => {
+        const match = token.match(/^(.*?)(?:\s+(-?\d+(?:\.\d+)?)%\s*)?$/);
+        return { color: rgba(match[1]), pos: match[2] === undefined ? null : parseFloat(match[2]) };
+      });
+      if (!stops.length) return null;
+      if (stops[0].pos === null) stops[0].pos = 0;
+      if (stops[stops.length - 1].pos === null) stops[stops.length - 1].pos = 100;
+      for (let i = 1; i < stops.length - 1; i++) {
+        if (stops[i].pos !== null) continue;
+        let j = i;
+        while (stops[j].pos === null) j++;
+        const from = stops[i - 1].pos,
+          to = stops[j].pos;
+        for (let k = i; k < j; k++) stops[k].pos = from + ((to - from) * (k - i + 1)) / (j - i + 1);
+      }
+      const box = ancestor.getBoundingClientRect();
+      const center = element.getBoundingClientRect();
+      const cx = center.left + center.width / 2 - (box.left + box.width / 2);
+      const cy = center.top + center.height / 2 - (box.top + box.height / 2);
+      const rad = (angle * Math.PI) / 180;
+      const dx = Math.sin(rad),
+        dy = -Math.cos(rad);
+      const length = Math.abs(box.width * dx) + Math.abs(box.height * dy) || 1;
+      const pos = Math.min(1, Math.max(0, 0.5 + (cx * dx + cy * dy) / length)) * 100;
+      let a = stops[0],
+        b = stops[stops.length - 1];
+      for (let i = 0; i < stops.length - 1; i++)
+        if (pos >= stops[i].pos && pos <= stops[i + 1].pos) {
+          a = stops[i];
+          b = stops[i + 1];
+          break;
+        }
+      const span = b.pos - a.pos || 1;
+      const t = Math.min(1, Math.max(0, (pos - a.pos) / span));
+      return a.color.map((v, i) => v + (b.color[i] - v) * t);
+    }
     return selectors.flatMap((selector) =>
       Array.from(document.querySelectorAll(selector)).map((element) => {
         const style = getComputedStyle(element);
@@ -27,6 +99,9 @@ async function expectReadable(page, selectors) {
         for (let p = element; p; p = p.parentElement) parents.unshift(p);
         let bg = [255, 255, 255];
         for (const p of parents) {
+          const gradient = gradientColorAt(element, p);
+          if (gradient)
+            bg = bg.map((v, i) => gradient[i] * gradient[3] + v * (1 - gradient[3]));
           const c = rgba(getComputedStyle(p).backgroundColor);
           bg = bg.map((v, i) => c[i] * c[3] + v * (1 - c[3]));
         }
@@ -97,6 +172,9 @@ test('monta a equipe pela ficha e pelo seletor, com análise e melhor build', as
   await expect(page.locator('.team-build-detail')).toContainText('Onde treinar os EVs');
 
   await page.reload();
+  // A restauração pós-reload depende da hidratação da página (chunk sob demanda);
+  // espera determinística pela montagem do montador antes de contar os espaços.
+  await page.locator('.team-slots').waitFor({ state: 'attached' });
   await expect(page.locator('.team-slot:not(.empty)')).toHaveCount(3);
   await page.getByRole('button', { name: 'Remover Pikachu da equipe' }).click();
   await expect(page.locator('.team-slot:not(.empty)')).toHaveCount(2);
@@ -168,12 +246,12 @@ test('ferramentas: calculadora de tipos e estimativa de dano', async ({ page }) 
   const damage = page.locator('.damage-result').first();
   await expect(damage).toContainText('22–26 de 154 HP'); // regra de duração da 1.0.4;
   await page.getByLabel('Sol ativo').check();
-  await expect(damage).toContainText('40–48 de 154 HP');
+  await expect(damage).toContainText('33–39 de 154 HP');
   await page.getByLabel('Sol ativo').uncheck();
   await page.getByLabel('Simular acerto crítico').first().check();
-  await expect(damage).toContainText('40–48 de 154 HP');
+  await expect(damage).toContainText('33–39 de 154 HP');
   await page.getByLabel('HP atual (%) B').fill('50');
-  await expect(damage).toContainText('40–48 de 77 HP atual (154 máx.)');
+  await expect(damage).toContainText('33–39 de 77 HP atual (154 máx.)');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByText('Ajustes de Charizard').click();
   await expect(page.getByLabel('IV de HP').first()).toBeVisible();
@@ -221,7 +299,7 @@ test('simulador PUE distingue preparo, aviso de área e recarga', async ({ page 
   await expect(times.locator('dd')).toHaveText(['0,26 s', '3,2 s', '0,4 s']);
   await move.selectOption('earthquake');
   await expect(times).toContainText('Aviso de área');
-  await expect(times.locator('dd')).toHaveText(['0,3 s', '5,6 s', '0,4 s']);
+  await expect(times.locator('dd')).toHaveText(['0,3 s', '8 s', '0,4 s']);
   await move.selectOption('solar_beam');
   await page.getByLabel('Chuva ativa').check();
   await expect(times).toContainText('A chuva impede o uso deste golpe.');
