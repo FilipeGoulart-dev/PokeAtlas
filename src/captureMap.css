@@ -126,3 +126,97 @@
   font-size: 0.76rem;
   text-align: left;
 }
+
+.feebas-fishing {
+  margin-bottom: 15px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.feebas-fishing h4 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.feebas-fishing h4 svg {
+  color: var(--capture-accent);
+}
+
+.feebas-fishing > p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.feebas-fishing-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feebas-fishing-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.feebas-fishing-place {
+  display: grid;
+  gap: 2px;
+}
+
+.feebas-fishing-place strong {
+  color: var(--text);
+  font-size: 12px;
+}
+
+.feebas-fishing-place small,
+.feebas-fishing-source {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.feebas-fishing-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 8px;
+  color: var(--text);
+  font-size: 10px;
+}
+
+.feebas-fishing-details span {
+  white-space: nowrap;
+}
+
+.feebas-fishing .capture-map-link {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.feebas-fishing > .fine-print {
+  margin: 10px 0 3px;
+}
+
+@media (max-width: 480px) {
+  .feebas-fishing-list li {
+    grid-template-columns: 1fr;
+  }
+
+  .feebas-fishing-details {
+    justify-content: flex-start;
+  }
+}

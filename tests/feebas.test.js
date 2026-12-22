@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fishing from '../src/data/pue-fishing.json' with { type: 'json' };
+import { destinationForZone } from '../src/mapPins.js';
 import {
   FEEBAS_GAMES,
   initialFeebasProgress,
@@ -35,4 +37,26 @@ test('chance condicional de não encontrar Feebas por peixe fisgado', () => {
   assert.equal(missedFeebasChance(1), 0.5);
   assert.equal(missedFeebasChance(5), 1 / 32);
   assert.equal(missedFeebasChance(-1), null);
+});
+
+test('PUE registra Feebas na pesca rasa de duas zonas, sem inventar a posição genérica', () => {
+  const records = fishing.registros.filter(({ dex_id }) => dex_id === 349);
+  assert.deepEqual(
+    records.map(({ zona_id, nivel_min, nivel_max, faixa, vara_minima, chance_na_faixa_pct }) => [
+      zona_id,
+      nivel_min,
+      nivel_max,
+      faixa,
+      vara_minima,
+      chance_na_faixa_pct,
+    ]),
+    [
+      ['pond_swim', 2, 5, 'raso', 'Old Rod', 4],
+      ['route_22_lake', 4, 8, 'raso', 'Old Rod', 4],
+    ],
+  );
+  assert.ok(records.every(({ exclusivo_da_pesca }) => exclusivo_da_pesca));
+  assert.equal(fishing._meta.versao_jogo, '1.0.8');
+  assert.equal(destinationForZone('route_22_lake'), 'route-22');
+  assert.equal(destinationForZone('pond_swim'), null);
 });

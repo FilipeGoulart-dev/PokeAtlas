@@ -3998,6 +3998,23 @@ export const EN_DICTIONARY = {
   'Onda Psíquica': 'Psywave',
   'Onde conseguir:': 'Where to get it:',
   'Onde encontrar': 'Where to find',
+  'Pesca no PUE': 'Fishing in PUE',
+  'Feebas aparece nas tabelas de pesca do PUE; não há diferença de dia/noite nos dados.':
+    'Feebas appears in the PUE fishing tables; the data does not distinguish day and night.',
+  'Lago da Rota 22': 'Route 22 lake',
+  'Zona genérica · Sem posição única no mapa': 'Generic zone · No single map position',
+  'Água rasa': 'Shallow water',
+  'Água média': 'Medium-depth water',
+  'Água funda': 'Deep water',
+  'Old Rod ou melhor': 'Old Rod or better',
+  'Peso na faixa:': 'Weight within the depth band:',
+  'Ver Rota 22 no mapa': 'View Route 22 on the map',
+  'O peso é da faixa, não a chance por lançamento; 7% das fisgadas sorteiam tesouro.':
+    'The weight is within the depth band, not the chance per cast; 7% of catches roll treasure.',
+  'Dados de pesca:': 'Fishing data:',
+  'Carregando dados de pesca…': 'Loading fishing data…',
+  'Sem registro de pesca de Feebas nas tabelas do projeto.':
+    'No Feebas fishing record in the project tables.',
   'Onde encontrar: a informar — localização ainda não confirmada nos arquivos do jogo.':
     'Where to find: to be announced — location not yet confirmed in the game files.',
   'Onde fica o save:': 'Where the save is:',
