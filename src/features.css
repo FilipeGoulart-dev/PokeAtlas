@@ -1,13 +1,13 @@
 /* Montador de equipe, ferramentas de batalha, quiz, treinador, backup e golpes. */
 :root {
-  --ink-soft: #56625a;
-  --accent-strong: #b44f2a;
+  --ink-soft: #43505c;
+  --accent-strong: #953812;
   --good: #2f7a4f;
   --good-soft: #e5f2e8;
   --bad: #b23a2a;
   --bad-soft: #fbe7e3;
   --warn-soft: #fff4e0;
-  --surface-2: #f3f5ee;
+  --surface-2: #cfd9e2;
 }
 :root[data-theme='dark'] {
   --ink-soft: #b8c7c0;
