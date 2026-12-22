@@ -41,8 +41,8 @@ test('áreas identificadas dos dados atuais aparecem nos destinos corretos do ma
   assert.ok(group('unmapped').areas.some((a) => a.name === 'Pokémon aquáticos dos lagos (nado)'));
 });
 
-test('os 46 pontos do PUE têm destinos próprios, incluindo marcos sem encontros', () => {
-  assert.equal(places.filter(({ entrance }) => !entrance).length, 46);
+test('os 47 pontos do PUE têm destinos próprios, incluindo marcos sem encontros', () => {
+  assert.equal(places.filter(({ entrance }) => !entrance).length, 47);
   assert.equal(new Set(places.map(({ id }) => id)).size, places.length);
   assert.equal(
     new Set(places.filter(({ entrance }) => !entrance).map(({ mapId }) => mapId)).size,
@@ -50,6 +50,13 @@ test('os 46 pontos do PUE têm destinos próprios, incluindo marcos sem encontro
   );
   assert.ok(places.every(({ mapId }) => group(mapId) && mapId !== 'unmapped'));
   assert.equal(places.filter(({ kind }) => kind === 'route').length, 26);
+  const daycare = places.find(({ id }) => id === 'route_5');
+  assert.equal(daycare.name, 'ROUTE 5 DAY CARE');
+  assert.equal(daycare.display, 'Creche da Rota 5');
+  assert.equal(daycare.mapId, 'route-5');
+  assert.ok(
+    searchMapGroups(region.groups, { layer: 'routes' }).some(({ id }) => id === daycare.mapId),
+  );
   assert.deepEqual(
     places.filter(({ marker, entrance }) => marker && !entrance).map(({ id, x, y }) => [id, x, y]),
     [

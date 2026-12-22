@@ -6,7 +6,10 @@ import { pokemon } from './pokedex.js';
 import { buildMapIndex } from './kantoMap.js';
 
 // Índice compartilhado: destinos do mapa com áreas e registros de encontro.
-const mapKinds = new Map(mapPlaces.map(({ mapId, kind }) => [mapId, kind]));
+const mapKinds = new Map();
+for (const { mapId, kind } of mapPlaces) {
+  if (!mapKinds.has(mapId) || kind === 'route') mapKinds.set(mapId, kind);
+}
 const nodes = mapNodes.map((node) => ({ ...node, mapKind: mapKinds.get(node.id) }));
 const species = { ...locations.species };
 for (const [id, event] of Object.entries(staticEncounters)) {

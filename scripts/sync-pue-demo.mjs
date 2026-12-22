@@ -259,11 +259,26 @@ for (const name of ['moves', 'items']) {
   const next = name === 'items'
     ? [...new Map([...file.items, ...file.balls].map((entry) => [entry.id, entry])).values()]
     : file.moves;
-  const previous = new Map(catalogue[name].map((entry) => [entry.id, JSON.stringify(entry)]));
-  console.log(name + ': ' + next.length + ' registros, ' + next.filter((entry) => previous.get(entry.id) !== JSON.stringify(entry)).length + ' novos ou alterados');
-  catalogue[name] = next;
+  const previous = new Map(catalogue[name].map((entry) => [entry.id, entry]));
+  const synced = name === 'items' ? next.map((entry) => {
+    const old = previous.get(entry.id);
+    return {
+      ...entry,
+      ...Object.fromEntries(['guideNamePt', 'guideDescriptionPt', 'guideObtain']
+        .filter((field) => old && Object.hasOwn(old, field))
+        .map((field) => [field, old[field]])),
+    };
+  }) : next;
+  console.log(name + ': ' + next.length + ' registros, ' + synced.filter((entry) => JSON.stringify(previous.get(entry.id)) !== JSON.stringify(entry)).length + ' novos ou alterados');
+  catalogue[name] = synced;
 }
-const info = { title, version, isDemo, extractedAt };
+catalogue.moveCount = catalogue.moves.length;
+catalogue.itemCount = catalogue.items.length;
+const releasePath = new URL('pue-release.json', out);
+const info = {
+  ...read(releasePath), title, version, isDemo, extractedAt,
+  movesItemsVersion: version, movesItemsExtractedAt: extractedAt,
+};
 const moveIds = new Set(catalogue.moves.map(({ id }) => id));
 const tmMoves = new Set(catalogue.items.map(({ effect }) => effect?.teach).filter(Boolean));
 const tutorMoves = new Map();
@@ -331,6 +346,8 @@ const daycare = { version, eggSpecies, plans: breeder.egg_ivs, inheritance: bree
 const pokedex = { version, species: Object.fromEntries(Object.entries(battleSpecies)
   .map(([id, { types, base, evolution }]) => [id, { types, base, evolution }])) };
 for (const [name, data] of Object.entries({ 'game-locations': locations, 'pba-game-catalogues': catalogue, 'pue-release': info, 'pue-abilities': abilities, 'pue-daycare': daycare, 'pue-battle': battle, 'pue-pokedex': pokedex, 'pue-type-chart': battle.chart })) {
-  writeFileSync(new URL(name + '.json', out), JSON.stringify(data) + '\n');
+  const path = new URL(name + '.json', out);
+  const pretty = name === 'pue-release' && readFileSync(path, 'utf8').startsWith('{\n');
+  writeFileSync(path, JSON.stringify(data, null, pretty ? 2 : 0) + '\n');
 }
 console.log(locations.coverage);
