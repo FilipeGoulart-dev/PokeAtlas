@@ -74,7 +74,7 @@ test('mergulho tem 14 espécies e montarias legadas têm velocidade', () => {
 });
 
 test('habilidades ocultas mapeadas e ability_slot 2 resolvido no save', () => {
-  assert.equal(hidden._meta.com_hidden_ability, 252);
+  assert.equal(hidden._meta.com_hidden_ability, 812);
   assert.equal(hidden.species[1], 'chlorophyll');
   const view = teamMemberView({
     species: 'Bulbasaur',
