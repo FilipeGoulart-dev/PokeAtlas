@@ -15,6 +15,10 @@ if (process.platform === 'linux' && !existsSync(`${libs}/lib/libnspr4.so`)) {
   execFileSync('tar', ['xf', `${libs}/al2023.tar`, '-C', libs]);
 }
 export default defineConfig({
+  // 60 s por teste: com o servidor de desenvolvimento frio, o primeiro
+  // carregamento de páginas sob demanda (mapa, diálogos) pode consumir boa
+  // parte dos 30 s padrão sem nenhuma asserção falhar.
+  timeout: 60000,
   testDir: './tests/e2e',
   fullyParallel: false,
   workers: 1,

@@ -99,7 +99,6 @@ test('dark palette keeps text readable across the Pokédex, map, guide and train
   ]);
   await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Mapa de encontros', exact: true }).click();
-  await page.getByRole('tab', { name: 'Battle Advanced e Coop' }).click();
   // Páginas carregam sob demanda: espera o conteúdo antes de medir.
   await page.locator('.destination-panel h2').first().waitFor();
   await expectReadable(page, [
@@ -112,12 +111,15 @@ test('dark palette keeps text readable across the Pokédex, map, guide and train
     '.region-filters select',
     '.map-disclaimer',
   ]);
-  await expect(page.locator('.map-main .kanto-svg > rect').first()).toHaveCSS(
-    'fill',
+  // O fundo do mapa no tema escuro é o mesmo verde-azulado de antes; hoje ele
+  // é a cor de fundo do canvas do mapa (o desenho não é mais um SVG com rect).
+  await expect(page.locator('.map-main .map-canvas')).toHaveCSS(
+    'background-color',
     'rgb(32, 62, 64)',
   );
   await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Guia da jornada', exact: true }).click();
+  await page.locator('.guide-intro').waitFor();
   await expectReadable(page, [
     '.guide-intro strong',
     '.guide-intro p',
@@ -128,6 +130,7 @@ test('dark palette keeps text readable across the Pokédex, map, guide and train
   ]);
   await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Líderes e adversários', exact: true }).click();
+  await page.locator('.trainer-card').first().waitFor();
   await expectReadable(page, [
     '.leaders-banner h3',
     '.leaders-banner p',
@@ -166,6 +169,9 @@ test('dark dialogs, encounters and mobile trainer editor use the same readable s
   await page.getByRole('button', { name: 'Preferências', exact: true }).click();
   await expectReadable(page, ['.setting-row strong', '.setting-row small', '.danger-button']);
   await page.getByRole('button', { name: /Personalizar nome e avatar/ }).click();
+  // A personalização virou a página #trainer/personalizar: espera o editor
+  // carregar antes de medir (página sob demanda).
+  await page.locator('.trainer-editor h2').waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await expectReadable(page, [
     '.trainer-editor h2',
@@ -184,7 +190,8 @@ test('dark dialogs, encounters and mobile trainer editor use the same readable s
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   ).toBeTruthy();
-  await page.getByRole('button', { name: 'Cancelar', exact: true }).click();
+  // Na página de personalização não há "Cancelar": sai pelo botão de voltar.
+  await page.locator('.trainer-back-button').click();
   await page.getByRole('button', { name: 'Ativar tema claro', exact: true }).click();
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'light');
 });

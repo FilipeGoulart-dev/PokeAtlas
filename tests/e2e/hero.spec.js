@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { mockSprites } from './sprites.js';
 
 const lineup = [
   ['Charizard', 6],
@@ -14,17 +15,22 @@ const lineup = [
 ];
 
 test.beforeEach(async ({ page }) => {
+  await mockSprites(page);
   await page.addInitScript(() => localStorage.setItem('pokeatlas-onboarded', 'true'));
 });
 
+// O herói usa a cadeia padrão de sprites (CDN PokeStats primeiro, com o CDN
+// simulado a imagem ativa é sempre a primeira candidata: Scarlet/Violet
+// animado). A arte local /art/<id>.png continua no pacote e é conferida no
+// primeiro teste.
 async function expectCurrent(page, [name, id]) {
   await expect(page.locator('.hero-pokemon-tag strong')).toHaveText(name);
   await expect(page.locator('.hero-number')).toHaveText(`#${String(id).padStart(3, '0')}`);
   await expect(page.locator('.hero-pokemon-image.is-active')).toHaveAttribute(
     'src',
-    `/art/${id}.png`,
+    `https://assets.pokestats.gg/pokeapi/v1/anim/pokemon/versions/generation-ix/scarlet-violet/${id}.webp`,
   );
-  await expect(page.getByRole('img', { name: `Ilustração de ${name}` })).toHaveCount(1);
+  await expect(page.getByRole('img', { name: `Sprite de ${name}` })).toHaveCount(1);
 }
 
 test('destaques giram suavemente, podem ser pausados e seguem a ordem solicitada', async ({
@@ -44,14 +50,16 @@ test('destaques giram suavemente, podem ser pausados e seguem a ordem solicitada
   await page.getByRole('button', { name: 'Pausar rotação dos Pokémon' }).click();
   await page.clock.fastForward(24000);
   await expectCurrent(page, lineup[1]);
-  for (const pokemon of lineup.slice(2)) {
+  // A rotação padrão usa os 6 primeiros da lista (a seleção é personalizável
+  // e limitada a 6); os 10 arquivos /art/ conferidos acima seguem no pacote.
+  for (const pokemon of lineup.slice(2, 6)) {
     await page.getByRole('button', { name: 'Próximo Pokémon em destaque' }).click();
     await expectCurrent(page, pokemon);
   }
   await page.getByRole('button', { name: 'Próximo Pokémon em destaque' }).click();
   await expectCurrent(page, lineup[0]);
   await page.getByRole('button', { name: 'Pokémon em destaque anterior' }).click();
-  await expectCurrent(page, lineup[9]);
+  await expectCurrent(page, lineup[5]);
   await page.getByRole('button', { name: 'Retomar rotação dos Pokémon' }).click();
   await page.clock.fastForward(8000);
   await expectCurrent(page, lineup[0]);

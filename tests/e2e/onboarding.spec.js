@@ -178,7 +178,9 @@ test('exibe tela de boas-vindas com personalização seguida de explicação ape
   );
   await page.keyboard.press('Escape');
   await expect(aboutDialog).toBeHidden();
-  await expect(aboutButton).toBeFocused();
+  // O botão "Sobre o projeto" fica na barra lateral, que fecha ao abrir o
+  // modal; ao fechar, o foco vai para o botão do menu (sempre presente).
+  await expect(page.getByRole('button', { name: 'Abrir menu', exact: true })).toBeFocused();
 
   // Recarrega e navega: NÃO aparece novamente após o primeiro acesso
   await page.reload();

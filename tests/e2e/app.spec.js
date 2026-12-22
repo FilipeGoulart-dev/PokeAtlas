@@ -1,5 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { mockSprites, isSpriteRequest } from './sprites.js';
+
+const { source: encounterSource, coverage } = JSON.parse(
+  readFileSync(new URL('../../src/data/game-locations.json', import.meta.url), 'utf8'),
+);
 
 test.beforeEach(async ({ page }) => {
   await mockSprites(page);
@@ -19,9 +24,10 @@ test('search, details, captures and favorites persist', async ({ page }) => {
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.getByRole('button', { name: 'Marcar como capturado' }).click();
   await page.getByRole('tab', { name: 'Onde encontrar' }).click();
-  await expect(page.locator('.wiki-encounter-list')).toContainText('Floresta Viridiana');
+  await expect(page.locator('.wiki-encounter-list')).toContainText('Floresta de Viridian');
   await expect(page.getByLabel('Jogo e fonte dos encontros')).toHaveCount(0);
-  await expect(page.locator('.wiki-encounter-list')).toContainText('0,23%');
+  await expect(page.locator('.wiki-encounter-list')).toContainText('Nv. 3–5');
+  await expect(page.locator('.wiki-encounter-list')).toContainText('Peso 10');
   await page.getByRole('tab', { name: 'Evoluções' }).click();
   await expect(page.locator('.evolution-line')).toContainText('Raichu');
   await page.keyboard.press('Escape');
@@ -62,7 +68,9 @@ test('map destinations and related guide', async ({ page, request }) => {
   await expect(page.locator('.chapter-content')).toContainText('O Gyarados do cabo');
   await page.getByRole('button', { name: 'Marcar etapa como concluída' }).click();
   await page.reload();
-  await expect(page.locator('.guide-intro')).toContainText('1 de 7 etapas');
+  // Página sob demanda: espera o guia recarregar antes de conferir o progresso.
+  await page.locator('.guide-intro').waitFor();
+  await expect(page.locator('.guide-intro')).toContainText('1 de 21 etapas');
 });
 test('gym leaders, league, rivals and original sprites', async ({ page }) => {
   await page.goto('/#leaders');
@@ -87,7 +95,7 @@ test('gym leaders, league, rivals and original sprites', async ({ page }) => {
   await league.getByRole('tab', { name: 'Elite dos Quatro' }).click();
   await expect(league.locator('.trainer-card')).toHaveCount(4);
   await expect(league.getByRole('heading', { name: 'Lorelei' })).toBeVisible();
-  await categories.getByRole('tab', { name: 'Rival Clássico', exact: true }).click();
+  await categories.getByRole('tab', { name: 'Rival', exact: true }).click();
   const rival = page.getByRole('tabpanel', { name: 'Rival' });
   await expect(rival.getByRole('heading', { name: 'Kai' }).first()).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
@@ -135,17 +143,23 @@ test('mobile menu, no horizontal overflow and theme', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
-test('wiki is the only location source and period filtering still works', async ({ page }) => {
+test('game files are the only location source and period filtering still works', async ({
+  page,
+}) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Ver detalhes de Bulbasaur' }).click();
   await page.getByRole('tab', { name: 'Onde encontrar' }).click();
   await expect(page.getByLabel('Jogo e fonte dos encontros')).toHaveCount(0);
-  await expect(page.locator('.wiki-encounter')).toContainText('Floresta Viridiana');
-  await expect(page.locator('.wiki-encounter')).toContainText('0,09%');
-  await expect(page.locator('.wiki-encounter')).toContainText('Noite');
-  await expect(page.locator('.pokemon-locations')).not.toContainText('Escolha inicial');
-  await page.getByLabel('Período do encontro').selectOption('dia');
-  await expect(page.locator('.wiki-filter-empty')).toBeVisible();
+  // Encontros atuais vêm das tabelas do PUE 1.0.11 (validadas contra o jogo):
+  // Bulbasaur aparece na Floresta de Viridian por peso de slot, sem %.
+  await expect(page.locator('.wiki-encounter')).toHaveCount(3);
+  await expect(page.locator('.wiki-encounter').first()).toContainText(
+    'Floresta de Viridian (Bosque Antigo)',
+  );
+  await expect(page.locator('.wiki-encounter').first()).toContainText('Peso 0,3');
+  await expect(page.locator('.wiki-encounter').first()).toContainText('Dia');
+  await expect(page.locator('.pokemon-locations')).toContainText('Pokémon inicial');
+  await expect(page.locator('.pokemon-locations')).toContainText('Dados do jogo');
   await expect(page.locator('.pokemon-locations')).not.toContainText('FireRed');
   await expect(page.locator('.pokemon-locations')).not.toContainText('LeafGreen');
   await expect(page.locator('.pokemon-locations option')).toHaveText([
@@ -153,43 +167,44 @@ test('wiki is the only location source and period filtering still works', async 
     'Dia',
     'Noite',
   ]);
-  await expect(page.locator('.wiki-original-link')).toHaveAttribute(
-    'href',
-    'https://pbawiki.server.tec.br/pt/pokedex/Bulbasaur',
-  );
+  await page.getByLabel('Período do encontro').selectOption('dia');
+  await expect(page.locator('.wiki-encounter')).toHaveCount(3);
+  await page.getByLabel('Período do encontro').selectOption('noite');
+  await expect(page.locator('.wiki-encounter')).toHaveCount(1);
+  await expect(page.locator('.wiki-encounter')).toContainText('Qualquer horário');
   await page.getByLabel('Período do encontro').selectOption('all');
-  await expect(page.locator('.wiki-encounter')).toContainText('Noite');
+  await expect(page.locator('.wiki-encounter')).toHaveCount(3);
   await expect(page.getByLabel('Período do encontro')).toHaveValue('all');
 });
-test('explicit empty Markdown entries are not presented as missing imports', async ({ page }) => {
+test('species with few records show real data instead of missing-import placeholders', async ({
+  page,
+}) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Ver detalhes de Ivysaur' }).click();
   await page.getByRole('tab', { name: 'Onde encontrar' }).click();
+  // Nas tabelas atuais do PUE o Ivysaur tem um encontro real (Rota 14).
   await expect(page.locator('.wiki-pending')).toHaveCount(0);
-  await expect(page.locator('.pokemon-locations select')).toHaveCount(0);
-  await expect(page.locator('.wiki-no-records')).toContainText('Sem registro de encontro selvagem');
-  await expect(page.locator('.wiki-original-link')).toHaveAttribute(
-    'href',
-    'https://pbawiki.server.tec.br/pt/pokedex/Ivysaur',
-  );
+  await expect(page.locator('.wiki-encounter')).toHaveCount(1);
+  await expect(page.locator('.wiki-encounter')).toContainText('Rota 14 (bosque)');
+  await expect(page.locator('.wiki-encounter')).toContainText('Nv. 28–30');
+  await expect(page.locator('.wiki-encounter')).toContainText('Peso 0,3');
   await expect(page.locator('.pokemon-locations')).not.toContainText('Obtenha por evolução');
   await page.getByRole('button', { name: 'Fechar janela' }).click();
   await page.getByRole('textbox', { name: 'Buscar Pokémon' }).fill('150');
   await page.getByRole('button', { name: 'Ver detalhes de Mewtwo' }).click();
   await page.getByRole('tab', { name: 'Onde encontrar' }).click();
-  await expect(page.locator('.wiki-no-records')).toContainText('Sem registro de encontro selvagem');
+  // Mewtwo não está nas tabelas selvagens, mas tem o evento da história
+  // (PR #106): a ficha mostra o evento em vez de um vazio genérico.
   await expect(page.locator('.wiki-no-records')).toContainText(
-    'Outras formas de obtenção não verificadas',
+    'Sem registro de encontro selvagem nas tabelas',
   );
   await expect(page.locator('.wiki-pending')).toHaveCount(0);
-  await expect(page.locator('.pokemon-locations')).not.toContainText('Cerulean Cave');
+  await expect(page.locator('.pokemon-locations')).toContainText('Evento da História');
+  await expect(page.locator('.pokemon-locations')).toContainText('Caverna de Cerulean');
+  await expect(page.locator('.pokemon-locations')).toContainText('Nv. 90');
   await expect(page.locator('.pokemon-locations select')).toHaveCount(0);
-  await expect(page.locator('.wiki-original-link')).toHaveAttribute(
-    'href',
-    'https://pbawiki.server.tec.br/pt/pokedex/Mewtwo',
-  );
 });
-test('all Caterpie records come from the Markdown and retain the compact mobile layout', async ({
+test('all Caterpie records come from the game tables and retain the compact mobile layout', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -198,28 +213,30 @@ test('all Caterpie records come from the Markdown and retain the compact mobile 
   await page.getByRole('button', { name: 'Ver detalhes de Caterpie' }).click();
   await page.getByRole('tab', { name: 'Onde encontrar' }).click();
   await expect(page.locator('.wiki-scope-note')).toHaveCount(0);
-  await expect(page.locator('.wiki-encounter')).toHaveCount(12);
-  await expect(
-    page.locator('.wiki-encounter').filter({ hasText: 'Floresta Viridiana' }),
-  ).toContainText('18,54%');
-  await expect(
-    page.locator('.wiki-encounter').filter({ hasText: 'Parte interna da Floresta de Viridian' }),
-  ).toContainText('40%');
-  await expect(
-    page.locator('.wiki-encounter').filter({ hasText: 'Arredores da Floresta de Viridian' }),
-  ).toContainText('70%');
-  await expect(page.locator('.wiki-encounter-list')).not.toContainText('manteiga');
-  await expect(page.locator('.wiki-encounter').first()).toContainText('Pewter City');
-  await expect(page.locator('.wiki-original-link')).toHaveAttribute(
-    'href',
-    'https://pbawiki.server.tec.br/pt/pokedex/Caterpie',
+  // 16 registros nas tabelas do PUE 1.0.11 (game-locations.json, espécie 10).
+  await expect(page.locator('.wiki-encounter')).toHaveCount(16);
+  await expect(page.locator('.wiki-encounter').first()).toContainText(
+    'Cidade de Lavender (bosque)',
   );
+  await expect(
+    page
+      .locator('.wiki-encounter')
+      .filter({ hasText: 'Floresta de Viridian (todos os modos de encontro)' }),
+  ).toContainText('Peso 23,85');
+  await expect(
+    page.locator('.wiki-encounter').filter({ hasText: 'Floresta de Viridian (Bosque Oeste)' }),
+  ).toContainText('Peso 22,85');
+  await expect(
+    page
+      .locator('.wiki-encounter')
+      .filter({ hasText: 'Floresta de Viridian (interior do enxame de Butterfree)' }),
+  ).toContainText('Peso 96');
   expect(await page.locator('.modal').evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(
     true,
   );
 });
 
-test('location cards contain only location, level, percentage and time', async ({ page }) => {
+test('location cards contain only location, level, weight and time', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('textbox', { name: 'Buscar Pokémon' }).fill('025');
   await page.getByRole('button', { name: 'Ver detalhes de Pikachu' }).click();
@@ -227,17 +244,14 @@ test('location cards contain only location, level, percentage and time', async (
   const rows = page.locator('.wiki-encounter');
   await expect(rows).toHaveCount(4);
   await expect(rows.first().locator(':scope > *')).toHaveCount(4);
-  await expect(rows.first().locator('.wiki-encounter-name')).toHaveText('Floresta Viridiana');
-  await expect(rows.first().locator('.wiki-level')).toHaveText('Nv. 3–5');
-  await expect(rows.first().locator('.wiki-chance')).toHaveText('0,23%');
-  await expect(rows.first().locator('.wiki-period')).toHaveText('Dia');
+  await expect(rows.first().locator('.wiki-encounter-name')).toContainText(
+    'Usina de Energia (encontros visíveis)',
+  );
+  await expect(rows.first().locator('.wiki-level')).toHaveText('Nv. 17–22');
+  await expect(rows.first().locator('.wiki-chance')).toHaveText('Peso 10');
+  await expect(rows.first().locator('.wiki-period')).toHaveText('Qualquer horário');
   await expect(page.locator('.wiki-source-card, .wiki-consulted, .wiki-footnote')).toHaveCount(0);
   await expect(page.locator('.modal .source-note')).toHaveCount(0);
-  await expect(page.locator('.wiki-original-link')).toHaveText('PBA Wiki');
-  await expect(page.locator('.wiki-original-link')).toHaveAttribute(
-    'title',
-    'Dados do Markdown · extração em 04/12/2026',
-  );
   await page.getByLabel('Período do encontro').selectOption('noite');
   await expect(rows).toHaveCount(2);
   await expect(rows.last().locator('.wiki-period')).toHaveText('Qualquer horário');
@@ -251,7 +265,7 @@ test('location cards contain only location, level, percentage and time', async (
   }
 });
 
-test('Markdown supplies previously missing locations without any external data requests', async ({
+test('game tables supply previously missing locations without any external data requests', async ({
   page,
 }) => {
   const external = [];
@@ -265,61 +279,84 @@ test('Markdown supplies previously missing locations without any external data r
   await page.getByRole('button', { name: 'Ver detalhes de Venusaur' }).click();
   await page.getByRole('tab', { name: 'Onde encontrar' }).click();
   await expect(page.locator('.wiki-encounter')).toHaveCount(1);
-  await expect(page.locator('.wiki-encounter')).toContainText('Zona Safari Norte');
+  await expect(page.locator('.wiki-encounter')).toContainText('Zona Safari (norte)');
   await expect(page.locator('.wiki-level')).toHaveText('Nv. 38–40');
-  await expect(page.locator('.wiki-chance')).toHaveText('0,42%');
+  await expect(page.locator('.wiki-chance')).toHaveText('Peso 0,3');
   await expect(page.locator('.wiki-period')).toHaveText('Qualquer horário');
   await expect(page.locator('.wiki-pending, .wiki-scope-note')).toHaveCount(0);
   await page.getByRole('button', { name: 'Fechar janela' }).click();
   await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Sobre o projeto' }).click();
-  await expect(page.getByRole('dialog')).toContainText('pba_localizacoes_pokemon.md');
-  await expect(page.getByRole('dialog')).toContainText('151');
-  await expect(page.getByRole('dialog')).toContainText('1.016');
-  await expect(page.getByRole('dialog')).not.toContainText('base local ainda parcial');
+  const aboutDialog = page.getByRole('dialog');
+  await expect(aboutDialog).toContainText(encounterSource.fileName);
+  await expect(aboutDialog).toContainText(
+    coverage.encounterRecords.toLocaleString('pt-BR') + ' registros de encontro',
+  );
+  await expect(aboutDialog).toContainText(
+    coverage.speciesWithEncounters.toLocaleString('pt-BR') + ' espécies',
+  );
+  await expect(aboutDialog).not.toContainText('base local ainda parcial');
   expect(external).toEqual([]);
 });
 
-test('map searches Markdown encounters, filters time and opens capture details', async ({
+test('map searches game-table encounters, filters time and opens capture details', async ({
   page,
 }) => {
-  await page.goto('/#map-pba');
-  await expect(page.locator('.region-totals')).toContainText('132');
+  // Primeiro teste a carregar a página do mapa: a compilação inicial do
+  // servidor de desenvolvimento pode passar do timeout padrão de 30 s.
+  test.setTimeout(120000);
+  await page.goto('/#map-pba', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.region-totals')).toContainText('204 áreas');
+  await expect(page.locator('.region-totals')).toContainText('1.445 registros');
   await page.getByRole('textbox', { name: 'Buscar no mapa' }).fill('Bulbasaur');
   await expect(page.locator('.destination-grid .destination-item')).toHaveCount(1);
   await expect(page.locator('.destination-panel h2')).toHaveText('Viridian Forest');
-  await expect(page.locator('.map-encounter')).toHaveCount(1);
-  await expect(page.locator('.map-encounter')).toContainText('Nv. 4–6');
-  await expect(page.locator('.map-encounter')).toContainText('0,09%');
+  await expect(page.locator('.map-encounter')).toHaveCount(3);
+  await expect(page.locator('.map-encounter').filter({ hasText: 'Nv. 4–6' })).toContainText(
+    'Peso 0,3',
+  );
   await page.getByLabel('Horário dos encontros no mapa').selectOption('dia');
-  await expect(page.locator('.map-no-results')).toContainText('Nenhum destino encontrado');
-  await expect(page.locator('.map-encounter')).toHaveCount(0);
+  await expect(page.locator('.map-encounter')).toHaveCount(3);
   await page.getByLabel('Horário dos encontros no mapa').selectOption('noite');
+  await expect(page.locator('.map-encounter')).toHaveCount(1);
+  await expect(page.locator('.map-encounter')).toContainText('Sempre');
+  await page.getByLabel('Horário dos encontros no mapa').selectOption('all');
   await page
-    .getByRole('button', { name: 'Ver captura de Bulbasaur em Floresta Viridiana' })
+    .getByRole('button', {
+      name: 'Ver captura de Bulbasaur em Floresta de Viridian (todos os modos de encontro)',
+    })
     .click();
   await expect(page.getByRole('dialog')).toBeVisible();
-  await expect(page.locator('.pokemon-locations')).toContainText('Floresta Viridiana');
-  await expect(page.locator('.pokemon-locations')).toContainText('0,09%');
+  await expect(page.locator('.pokemon-locations')).toContainText('Floresta de Viridian');
+  await expect(page.locator('.pokemon-locations')).toContainText('Peso 0,3');
 });
 
 test('map retains source subareas and unpositioned locations with keyboard markers', async ({
   page,
 }) => {
   await page.goto('/#map-pba');
-  await page.getByRole('textbox', { name: 'Buscar no mapa' }).fill('route_24_water');
+  // A busca é por nome de destino/espécie; as subáreas vêm das tabelas do jogo
+  // e são escolhidas no seletor de área do destino (nomes em português).
+  await page.getByRole('textbox', { name: 'Buscar no mapa' }).fill('Rota 24');
   await expect(page.locator('.destination-panel h2')).toHaveText('Rota 24');
   await expect(page.locator('.destination-grid .destination-item')).toHaveCount(1);
-  await page.getByLabel('Área de encontro no destino').selectOption('route_24_water');
-  await expect(page.locator('.map-encounter').first()).toContainText('route_24_water');
-  await page.getByRole('textbox', { name: 'Buscar no mapa' }).fill('Nadadores de lagoa');
+  const areaSelect = page.getByLabel('Área de encontro no destino');
+  await expect(areaSelect.locator('option')).toHaveText([
+    'Todas as áreas deste destino',
+    'Águas da Rota 24 (nado)',
+    'Rota 24 (todos os modos de encontro)',
+  ]);
+  await areaSelect.selectOption({ label: 'Águas da Rota 24 (nado)' });
+  await expect(page.locator('.map-encounter').first()).toContainText('Águas da Rota 24');
+  await page.getByRole('textbox', { name: 'Buscar no mapa' }).fill('');
+  await page.locator('.destination-item', { hasText: 'Sem posição definida' }).click();
   await expect(page.locator('.destination-panel h2')).toHaveText('Sem posição definida');
   await expect(page.locator('.destination-description')).toContainText('não permite posicioná-las');
-  await expect(page.locator('.map-encounter').first()).toContainText('Nadadores de lagoa');
-  await page.getByRole('button', { name: 'Limpar busca do mapa' }).click();
-  await page.getByLabel('Filtrar pontos do mapa').selectOption('routes');
-  await expect(page.locator('.destination-grid .destination-item')).toHaveCount(25);
-  const route = page.locator('.map-main').getByRole('button', { name: 'Rota 25', exact: true });
+  await expect(page.locator('.map-encounter').first()).toContainText('Pokémon aquáticos dos lagos');
+  await expect(page.locator('.destination-grid .destination-item')).toHaveCount(52);
+  const route = page
+    .locator('.map-main')
+    .getByRole('button', { name: 'Abrir Rota 25', exact: true });
   await route.focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('.destination-panel h2')).toHaveText('Rota 25');
@@ -438,19 +475,23 @@ test('trainer profile works on mobile, with keyboard avatar selection and malfor
   ).toBeTruthy();
 });
 
-test('Coop family supports capture, navigation, evolution and estimated encounter', async ({
+test('Coop family supports capture, navigation and evolution without inventing encounters', async ({
   page,
 }) => {
+  // Fluxo longo com diálogo sob demanda e reload; sob carga o timeout padrão
+  // de 30 s estoura sem nenhuma asserção falhar.
+  test.setTimeout(120000);
   await page.goto('/');
   await page.getByRole('textbox', { name: 'Buscar Pokémon' }).fill('0443');
   await page.getByRole('button', { name: 'Ver detalhes de Gible' }).click();
   const dialog = page.getByRole('dialog');
-  await expect(dialog).toContainText('POKÉMON BATTLE ADVANCED COOP');
+  await expect(dialog).toContainText('POKÉDEX DO PUE · Nº 0443');
   await page.getByRole('button', { name: 'Marcar como capturado' }).click();
   await page.getByRole('tab', { name: 'Onde encontrar' }).click();
-  await expect(dialog).toContainText('Túnel de rocha B1F');
-  await expect(dialog).toContainText('16,67% (estimada)');
-  await expect(dialog).toContainText('Nível não informado');
+  // O Gible não está nas tabelas selvagens do PUE: nada de encontro estimado.
+  await expect(dialog).toContainText('Sem registro de encontro selvagem nas tabelas do projeto');
+  await expect(dialog).not.toContainText('16,67%');
+  await expect(dialog.locator('.wiki-encounter')).toHaveCount(0);
   await page.getByRole('tab', { name: 'Evoluções' }).click();
   await dialog.getByRole('button', { name: /Gabite/ }).click();
   await expect(dialog).toContainText('Gabite');
@@ -460,24 +501,15 @@ test('Coop family supports capture, navigation, evolution and estimated encounte
   await page.getByRole('button', { name: /Anterior/ }).click();
   await expect(dialog).toContainText('Gabite');
   await page.keyboard.press('Escape');
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.locator('.collection-label')).toContainText('1 / 1025');
 });
 
-test('Coop Gible is discoverable on the map without attributing its estimated encounter to the Wiki', async ({
-  page,
-}) => {
+test('Gible has no encounter on the map, matching the game tables', async ({ page }) => {
   await page.goto('/#map-pba');
   await page.getByRole('textbox', { name: 'Buscar no mapa' }).fill('Gible');
-  await expect(page.locator('.destination-panel h2')).toHaveText('Rock Tunnel');
-  const encounter = page.getByRole('button', {
-    name: 'Ver captura de Gible em Túnel de rocha B1F',
-  });
-  await expect(encounter).toContainText('16,67% estimada · Coop');
-  await expect(encounter).toContainText('Horário não informado');
-  await encounter.click();
-  await expect(page.getByRole('dialog')).toContainText('não é uma taxa confirmada do mod');
-  await expect(page.getByRole('dialog').getByRole('link', { name: 'PBA Wiki' })).toHaveCount(0);
+  await expect(page.locator('.map-no-results')).toContainText('Nenhum destino encontrado');
+  await expect(page.locator('.destination-grid .destination-item')).toHaveCount(0);
 });
 
 test('novo guia mantém o progresso antigo separado e percorre as cenas do PDF', async ({
@@ -485,20 +517,22 @@ test('novo guia mantém o progresso antigo separado e percorre as cenas do PDF',
 }) => {
   await page.addInitScript(() => localStorage.setItem('pokeatlas-progress', '[1,2,12]'));
   await page.goto('/#guide');
-  await expect(page.locator('.guide-intro')).toContainText('0 de 7 etapas');
-  await expect(page.locator('.chapter-content')).toContainText('pue_historia');
+  await page.locator('.guide-intro').waitFor();
+  await expect(page.locator('.guide-intro')).toContainText('0 de 21 etapas');
+  await expect(page.locator('.chapter-content')).toContainText('A luz sobre Pallet');
   await page.getByRole('button', { name: 'Marcar etapa como concluída' }).click();
   await page.getByRole('button', { name: 'Próxima etapa' }).click();
-  await expect(page.locator('.chapter-content')).toContainText('Daisy');
+  await expect(page.locator('.chapter-content')).toContainText('A encomenda e a Pokédex');
   await page.getByRole('button', { name: /O museu de Pewter/ }).click();
   await expect(page.locator('.chapter-pokemon')).toHaveAttribute(
     'src',
     'https://assets.pokestats.gg/pokeapi/v1/pokemon/versions/generation-ix/scarlet-violet/208.webp',
   );
-  await page.getByRole('button', { name: /O caminho para a Silph/ }).click();
-  await expect(page.locator('.chapter-content')).toContainText('não detalha a venda');
+  await page.getByRole('button', { name: /As fichas de custódia/ }).click();
+  await expect(page.locator('.chapter-content')).toContainText('Centro Pokémon de New Bark Town');
   await expect(page.getByRole('button', { name: 'Próxima etapa' })).toBeDisabled();
   await page.reload();
-  await expect(page.locator('.guide-intro')).toContainText('1 de 7 etapas');
+  await page.locator('.guide-intro').waitFor();
+  await expect(page.locator('.guide-intro')).toContainText('1 de 21 etapas');
   expect(await page.evaluate(() => localStorage.getItem('pokeatlas-progress'))).toBe('[1,2,12]');
 });

@@ -16,12 +16,12 @@ test('da ficha de Pecharunt à equipe, ao registro de capturas e aos favoritos',
   await page.getByRole('button', { name: 'Ver detalhes de Pecharunt' }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toContainText('Fraquezas de tipo');
-  await expect(dialog).toContainText('não foi confirmada');
+  await expect(dialog).toContainText('não foram confirmadas');
   await dialog.getByRole('button', { name: 'Marcar como capturado' }).click();
   await dialog.getByRole('button', { name: 'Favoritar' }).click();
   await dialog.getByRole('button', { name: 'Adicionar à equipe' }).click();
   await dialog.getByRole('tab', { name: 'Onde encontrar' }).click();
-  await expect(dialog).toContainText('Não há dados de encontro de Pecharunt');
+  await expect(dialog).toContainText('Sem registro de encontro selvagem nas tabelas do projeto');
   await expect(dialog.locator('.wiki-encounter')).toHaveCount(0);
   await dialog.getByRole('tab', { name: 'Golpes' }).click();
   await expect(dialog.locator('.learnset-table')).toContainText('Malignant Chain');
@@ -40,8 +40,10 @@ test('da ficha de Pecharunt à equipe, ao registro de capturas e aos favoritos',
     await search.fill(`#${id}`);
     await page.getByRole('button', { name: `Adicionar ${name} à equipe`, exact: true }).click();
   }
-  await page.reload();
-  await expect(page.locator('.team-slot:not(.empty)')).toHaveCount(4);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  // A página da equipe é carregada sob demanda; sob carga o chunk pode passar
+  // do timeout padrão — a asserção é a mesma, com espera determinística maior.
+  await expect(page.locator('.team-slot:not(.empty)')).toHaveCount(4, { timeout: 20000 });
   await page.getByRole('tab', { name: 'Defesa' }).click();
   await expect(page.locator('.type-matrix tbody tr')).toHaveCount(18);
   await page.getByRole('tab', { name: 'Montagem' }).click();
@@ -52,9 +54,10 @@ test('da ficha de Pecharunt à equipe, ao registro de capturas e aos favoritos',
     await expect(page.locator('.team-picker-grid')).toContainText('Pecharunt');
   }
   await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
-  await page.getByRole('button', { name: 'Meu treinador' }).click();
+  await page.getByRole('button', { name: 'Meu treinador', exact: true }).click();
   await expect(page.locator('.trainer-hero')).toContainText('1 captur');
-  await page.getByRole('tab', { name: 'Estatísticas' }).click();
+  // Sem barra de abas: as ferramentas do Meu Treinador abrem pelos cartões.
+  await page.locator('.trainer-tool-card', { hasText: 'Estatísticas' }).click();
   await expect(page.locator('.trainer-stat-cards')).toContainText('de 1.025 capturados');
   await expect(page.locator('.type-progress li')).toHaveCount(18);
   await expect(page.locator('.type-progress li').filter({ hasText: 'Fantasma' })).toContainText(
@@ -150,8 +153,8 @@ test('caças e registros manuais de Nuzlocke não inventam encontros no mapa', a
   await page.getByRole('button', { name: 'Iniciar caça' }).click();
   await expect(page.locator('.shiny-hunt')).toContainText('Pecharunt');
   await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
-  await page.getByRole('button', { name: 'Meu treinador' }).click();
-  await page.getByRole('tab', { name: 'Nuzlocke' }).click();
+  await page.getByRole('button', { name: 'Meu treinador', exact: true }).click();
+  await page.locator('.trainer-tool-card', { hasText: 'Nuzlocke' }).click();
   const select = page.getByLabel('Primeiro encontro em Rota 1', { exact: true });
   await select.focus();
   await expect(select.locator('option')).toHaveCount(1026);
@@ -159,28 +162,11 @@ test('caças e registros manuais de Nuzlocke não inventam encontros no mapa', a
   await expect(page.getByRole('button', { name: 'Ver Pecharunt' })).toBeVisible();
   await expect(page.getByText('Registro manual', { exact: true })).toBeVisible();
   await page.reload();
-  await page.getByRole('tab', { name: 'Nuzlocke' }).click();
+  await page.locator('.trainer-tool-card', { hasText: 'Nuzlocke' }).click();
   await expect(select).toHaveValue('1025');
   await page.goto('/#map-pba');
   await page.getByLabel('Buscar no mapa').fill('Pecharunt');
   await expect(page.locator('.map-no-results')).toBeVisible();
-});
-
-test('mapa oficial filtra pela Pokédex sem misturar encontros do mod Coop', async ({ page }) => {
-  await page.goto('/#map');
-  const filter = page.getByLabel('Filtrar encontros por Pokémon');
-  await expect(filter.locator('option')).toHaveCount(1026);
-  await filter.selectOption('443');
-  await expect(page.locator('.official-destination')).toContainText(
-    'Nenhum dado de encontro disponível para Gible',
-  );
-  await page.getByLabel('Região do mapa').selectOption('4');
-  await expect(page.locator('.official-destination h2')).toContainText('Wayward Cave');
-  await expect(page.locator('.map-encounter').first()).toContainText('Gible');
-  await filter.selectOption('1025');
-  await expect(page.locator('.map-encounter')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Ver ficha de Pecharunt' }).click();
-  await expect(page.getByRole('dialog')).toContainText('Pecharunt');
 });
 
 test('a busca reversa do guia encontra aprendizes de todas as gerações', async ({ page }) => {

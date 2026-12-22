@@ -28,7 +28,19 @@ export default function Modal({ onClose, children, className = '', label }) {
     return () => {
       document.body.style.overflow = old;
       document.removeEventListener('keydown', key);
-      prev?.focus();
+      // O botão que abriu o modal pode não aceitar foco ao fechar: a barra
+      // lateral fecha ao abrir o "Sobre" e fica fora da tela/inert (o botão
+      // continua no DOM, mas o navegador ignora o focus), ele pode ter saído
+      // do DOM ou ser o próprio modal (quando o efeito roda de novo e captura
+      // o diálogo já focado). Tenta restaurar e confere; se não pegou, o foco
+      // vai para o botão do menu, sempre visível, em vez de se perder.
+      const canRestore =
+        prev && prev !== document.body && prev.isConnected && !ref.current?.contains(prev);
+      if (canRestore) {
+        prev.focus();
+        if (document.activeElement === prev) return;
+      }
+      document.querySelector('.menu-toggle')?.focus();
     };
   }, [onClose]);
   return (
