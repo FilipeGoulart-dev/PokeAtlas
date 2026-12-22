@@ -5,10 +5,11 @@ import pueBattle from '../src/data/pue-battle.json' with { type: 'json' };
 import pueShops from '../src/data/pue-shops.json' with { type: 'json' };
 import release from '../src/data/pue-release.json' with { type: 'json' };
 
-describe('sincronização de golpes e TMs (PUE 1.0.9)', () => {
+describe('sincronização de golpes e TMs (PUE 1.0.11)', () => {
   it('rotula a versão dos dados de golpes/itens', () => {
-    assert.equal(release.movesItemsVersion, '1.0.9');
-    assert.equal(pueBattle.version, '1.0.9');
+    assert.equal(release.movesItemsVersion, '1.0.11');
+    assert.equal(release.movesItemsExtractedAt, '2026-12-21');
+    assert.equal(pueBattle.version, '1.0.11');
     assert.equal(catalogues.moveCount, catalogues.moves.length);
     assert.equal(catalogues.itemCount, catalogues.items.length);
   });

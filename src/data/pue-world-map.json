@@ -694,6 +694,17 @@
     "plaque": "MILL HILL"
   },
   {
+    "id": "route_5",
+    "name": "ROUTE 5 DAY CARE",
+    "display": "Creche da Rota 5",
+    "kind": "poi",
+    "mapId": "route-5",
+    "x": 0.613,
+    "y": 0.306,
+    "badge": null,
+    "plaque": "CRECHE DA ROTA 5"
+  },
+  {
     "id": "entrance-cerulean-cave",
     "display": "Caverna de Cerulean",
     "kind": "poi",

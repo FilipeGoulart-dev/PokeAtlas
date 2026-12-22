@@ -56,6 +56,9 @@ export function filterItems(items, { query = '', category = 'all', sort = 'name'
     );
 }
 const officialItemSpriteSlugs = new Set(['antidote', 'burn-heal', 'awakening', 'escape-rope', 'ether', 'dragon-scale', 'big-mushroom', 'dome-fossil', 'helix-fossil', 'elixir', 'bluk-berry', 'fire-stone', 'ice-heal', 'full-heal', 'cheri-berry', 'everstone', 'cleanse-tag', 'chesto-berry', 'iron', 'full-restore', 'hyper-potion', 'fresh-water', 'dire-hit', 'hp-up', 'calcium', 'carbos', 'air-balloon', 'honey', 'coin-case', 'bike-voucher', 'bicycle', 'focus-band', 'hard-stone', 'charcoal', 'dragon-fang', 'big-pearl', 'aspear-berry', 'auspicious-armor', 'black-augurite', 'chipped-pot', 'cracked-pot', 'dawn-stone', 'deep-sea-scale', 'deep-sea-tooth', 'dubious-disc', 'dusk-stone', 'electirizer', 'ice-stone', 'great-ball']);
+const manifestByNormalizedName = new Map(
+  Object.entries(imageManifest.images).map(([name, image]) => [normalizeGuideText(name), image]),
+);
 export function itemImage(item, moves) {
   if (item.move) {
     const move = moves.find((move) => move.name === item.move.name);
@@ -64,7 +67,10 @@ export function itemImage(item, moves) {
       : null;
   }
   if (Object.hasOwn(imageManifest.images, item.name)) return imageManifest.images[item.name];
-  const slug = normalizeGuideText(item.name).replaceAll(' ', '-');
+  const normalizedName = normalizeGuideText(item.name);
+  const manifestImage = manifestByNormalizedName.get(normalizedName);
+  if (manifestImage) return manifestImage;
+  const slug = normalizedName.replaceAll(' ', '-');
   return officialItemSpriteSlugs.has(slug)
     ? { url: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${slug}.png`, kind: 'sprite', sourcePath: `sprites/items/${slug}.png` }
     : null;

@@ -48,8 +48,9 @@ test('dano da 1.0.4: fator 0,65, eficácia suavizada e firmeza de 65% do HP', ()
   assert.equal(fixed.max, Math.round(40 * 0.65));
 });
 
-test('mergulho tem 14 espécies e montarias legadas saíram', () => {
+test('mergulho tem 14 espécies e montarias legadas têm velocidade', () => {
   assert.equal(exploration.diving.length, 14);
+  assert.equal(new Set(exploration.mounts.map(({ name }) => name)).size, exploration.mounts.length);
   for (const name of [
     'Starmie',
     'Sharpedo',
@@ -63,6 +64,13 @@ test('mergulho tem 14 espécies e montarias legadas saíram', () => {
   assert.ok(
     !exploration.mounts.some((m) => ['Mewtwo', 'Entei'].includes(m.name) && m.speed == null),
   );
+  for (const name of ['Mewtwo', 'Entei'])
+    assert.equal(exploration.mounts.find((mount) => mount.name === name)?.speed, 9, name);
+  for (const name of ['Ursaluna', 'Wyrdeer'])
+    assert.ok(
+      exploration.mounts.some((mount) => mount.name === name),
+      name,
+    );
 });
 
 test('habilidades ocultas mapeadas e ability_slot 2 resolvido no save', () => {

@@ -298,7 +298,7 @@ for (const name of ['Gligar', 'Swellow', 'Celebi', 'Riolu', 'Ralts']) {
 }
 const chart = game('data/town_map');
 const previousMap = new Map(atlas('pue-world-map').map((place) => [place.id, place]));
-const landmarkIds = { sea_cottage: 'sea-cottage', mill_hill: 'mill-hill' };
+const landmarkIds = { sea_cottage: 'sea-cottage', mill_hill: 'mill-hill', route_5: 'route-5' };
 const translatedPlaces = {
   'INDIGO PLATEAU': 'Planalto Índigo',
   'VICTORY ROAD': 'Estrada da Vitória',
@@ -309,6 +309,7 @@ const translatedPlaces = {
   'SAFARI ZONE': 'Zona Safari',
   'SEAFOAM ISLANDS': 'Ilhas Seafoam',
   'MILL HILL': 'Mill Hill',
+  'ROUTE 5 DAY CARE': 'Creche da Rota 5',
 };
 const places = chart.places.map(({ id, name, kind, x, y, badge }) => {
   const previous = previousMap.get(id);
@@ -492,13 +493,19 @@ const requests = game('arena_advanced/pedidos').pedidos.map((entry) => ({
 }));
 const diving = game('arena_advanced/mergulho');
 const cooking = game('data/recipes');
+const previousExploration = atlas('pue-exploration');
 const mounts = Object.entries(game('data/mounts'))
   .filter(([name, value]) => !name.startsWith('_') && value && typeof value === 'object')
-  .map(([name, value]) => ({ name, type: value.air ? 'aérea' : value.mode === 'water' ? 'aquática' : value.mode === 'both' ? 'terrestre e aquática' : 'terrestre' }));
+  .map(([name, value]) => ({
+    name,
+    type: value.air ? 'aérea' : value.mode === 'water' ? 'aquática' : value.mode === 'both' ? 'terrestre e aquática' : 'terrestre',
+    ...(typeof value.speed === 'number' && { speed: value.speed }),
+  }));
 const regionScript = readFileSync(join(root, 'arena_advanced/regioes.gd'), 'utf8');
 const badges = regionScript.match(/TETO_INSIGNIAS\s*:=\s*(\[[^\]]+\])/);
 const champion = regionScript.match(/TETO_CAMPEAO\s*:=\s*(\d+)/);
 save('pue-exploration', {
   requests, diving: diving.divers, mealsPerDay: cooking.meals_per_day, mounts, westernBadges: regions.gate_badges,
   ...(badges && champion && { levelCeilings: { badges: JSON.parse(badges[1]), champion: Number(champion[1]) } }),
+  ...(previousExploration.expansions && { expansions: previousExploration.expansions }),
 });

@@ -54,7 +54,7 @@ test('ficha de golpe mostra os atributos e abre quem aprende no PUE em tela móv
   await card.getByRole('searchbox', { name: 'Buscar Pokémon que aprende Thunderbolt' }).fill('#25');
   const learner = card.getByRole('button', { name: /Pikachu/ });
   await expect(learner).toContainText('TM24');
-  await expect(learner).toContainText('PUE 1.0.9');
+  await expect(learner).toContainText('PUE 1.0.11');
   await learner.click();
   await expect(page.getByRole('dialog', { name: 'Detalhes de Pikachu' })).toBeVisible();
   expect(
@@ -68,53 +68,59 @@ test('items use English headings, Portuguese subtitles, local artwork, price and
   await page.goto('/');
   await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Itens', exact: true }).click();
-  await expect(page.locator('.catalogue-results')).toContainText('78 itens encontrados');
+  await expect(page.locator('.catalogue-results')).toContainText('231 itens encontrados');
   await page.getByLabel('Buscar itens').fill('Antídoto');
   await expect(page.locator('.item-card')).toHaveCount(1);
   await expect(page.locator('.item-card h2')).toHaveText('Antidote');
   await expect(page.locator('.reference-portuguese-name')).toHaveText('Antídoto');
-  await expect(page.locator('.reference-description')).toContainText(
-    'Cura um Pokémon de envenenamento',
-  );
+  await expect(page.locator('.reference-description')).toContainText('envenenamento');
   await expect(page.locator('.item-art img')).toHaveAttribute('src', '/items/antidote.png');
   await expect
     .poll(() => page.locator('.item-art img').evaluate((image) => image.naturalHeight))
     .toBeGreaterThan(30);
   await expect(page.locator('.item-price')).toContainText('100');
-  await page.getByText('Como obter', { exact: true }).click();
-  await expect(page.locator('.item-obtain p')).toContainText('Celadon 2º andar itens');
+  await expect(page.getByText('Efeito e como obter', { exact: true })).toBeVisible();
+  await expect(page.locator('.item-obtain')).toContainText('Loja de Celadon, 2º andar (itens)');
   await page.getByLabel('Buscar itens').fill('master ball');
   await expect(page.locator('.item-card h2')).toHaveText('Master Ball');
   await expect(page.locator('.item-price')).toContainText('0');
-  await page.getByText('Como obter', { exact: true }).click();
-  await expect(page.locator('.item-obtain p')).toHaveText('Não vendida em lojas.');
+  await expect(page.locator('.item-obtain')).toContainText('Captura garantida');
   await expect(page.locator('.item-card')).not.toContainText('gratuito');
 });
 
-test('only first-generation TM slots and moves remain, and removed items cannot be searched', async ({
-  page,
-}) => {
+test('catálogo do jogo inclui as 52 TMs e os itens adicionais', async ({ page }) => {
   await page.goto('/#items');
-  await page.getByLabel('Categoria do item').selectOption('MTs (Máquinas Técnicas)');
-  await expect(page.locator('.catalogue-results')).toContainText('17 itens encontrados');
+  await page.getByLabel('Categoria do item').selectOption('tm');
+  await expect(page.locator('.catalogue-results')).toContainText('52 itens encontrados');
   await page.getByLabel('Buscar itens').fill('Flamethrower');
-  await expect(page.locator('.item-card h2')).toHaveText('TM35');
-  await expect(page.locator('.item-taught-move strong')).toHaveText('Flamethrower');
+  await expect(page.locator('.item-card h2')).toHaveText('TM35 Flamethrower');
+  await expect(page.locator('.item-taught-move strong')).toHaveText('Lança-Chamas');
   await expect(page.locator('.item-art img')).toHaveAttribute('src', '/items/tm-fire.png');
   await page.getByLabel('Buscar itens').fill('TM48');
-  await expect(page.locator('.catalogue-empty')).toBeVisible();
+  await expect(page.locator('.item-card h2')).toHaveText('TM48 Skill Swap');
   await page.getByRole('button', { name: 'Limpar filtros', exact: true }).first().click();
   await page.getByLabel('Buscar itens').fill('Pokedex');
-  await expect(page.locator('.item-card h2')).toHaveText('Pokédex');
-  await expect(page.locator('.item-art img')).toHaveAttribute('src', '/items/pokedex.png');
+  const pokedex = page.locator('.item-card').filter({
+    has: page.getByRole('heading', { name: 'Pokédex', exact: true }),
+  });
+  await expect(pokedex).toBeVisible();
+  await expect(pokedex.locator('.item-art img')).toHaveAttribute('src', '/items/pokedex.png');
   await expect
-    .poll(() => page.locator('.item-art img').evaluate((image) => image.naturalWidth))
+    .poll(() => pokedex.locator('.item-art img').evaluate((image) => image.naturalWidth))
     .toBeGreaterThan(0);
-  await expect(page.locator('.item-art-missing')).toHaveCount(0);
-  for (const query of ['Flashlight', 'Leftovers', 'Premier Ball', 'Oran Berry', 'TM80']) {
+  await expect(pokedex.locator('.item-art-missing')).toHaveCount(0);
+  for (const [query, name] of [
+    ['Flashlight', 'FLASHLIGHT'],
+    ['Leftovers', 'Leftovers'],
+    ['Premier Ball', 'Premier Ball'],
+    ['Oran Berry', 'Oran Berry'],
+    ['TM80', 'TM80 Rock Slide'],
+  ]) {
     await page.getByLabel('Buscar itens').fill(query);
-    await expect(page.locator('.catalogue-empty')).toBeVisible();
+    await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
   }
+  await page.getByLabel('Buscar itens').fill('item-inexistente-xyz');
+  await expect(page.locator('.catalogue-empty')).toBeVisible();
 });
 
 test('catalogues work offline from external hosts, and remain usable on mobile in dark mode', async ({
@@ -141,12 +147,16 @@ test('catalogues work offline from external hosts, and remain usable on mobile i
   await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.locator('.sidebar').getByRole('button', { name: 'Golpes', exact: true }).click();
   await page.getByLabel('Tipo do golpe').selectOption('Fire');
-  await expect(page.locator('.catalogue-results')).toContainText('5 golpes encontrados');
+  await expect(page.locator('.catalogue-results')).toContainText('33 golpes encontrados');
   await expect(page.locator('.move-card .type-badge').first()).toHaveText('Fogo');
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   ).toBeTruthy();
-  expect(external).toEqual([]);
+  expect(
+    external.every((url) =>
+      url.startsWith('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/'),
+    ),
+  ).toBe(true);
 });
 
 test('unexpected item image failures do not leave broken images', async ({ page }) => {

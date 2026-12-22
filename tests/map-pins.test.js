@@ -30,7 +30,7 @@ test('map-pins.json gravado é exatamente a agregação dos datasets atuais', ()
 });
 
 test('toda camada agregada cai num destino com posição existente no mapa', () => {
-  assert.equal(worldMap.length, 52);
+  assert.equal(worldMap.length, 53);
   assert.equal(positioned.size, 51);
   for (const destinationId of Object.keys(pins.destinations))
     assert.ok(positioned.has(destinationId), destinationId);

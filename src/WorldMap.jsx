@@ -68,6 +68,22 @@ const formatWorldPosition = ([x, z]) =>
 const routeCount = mapPlaces.filter((place) => place.kind === 'route').length;
 const groupsById = new Map(region.groups.map((group) => [group.id, group]));
 const destinationsWithMarkers = new Set(mapPlaces.map(({ mapId }) => mapId));
+// A Creche pode compartilhar a âncora da Rota 5; mantenha os dois botões acessíveis.
+const markerPosition = (place) => {
+  if (place.marker) return place.marker;
+  if (
+    place.id === 'route_5' &&
+    mapPlaces.some(
+      (other) =>
+        other.id !== place.id &&
+        other.mapId === place.mapId &&
+        other.x === place.x &&
+        other.y === place.y,
+    )
+  )
+    return { x: place.x + 0.08, y: place.y };
+  return place;
+};
 const referencesByDestination = new Map();
 for (const place of mapPlaces) {
   for (const id of place.nearby ?? []) {
@@ -565,7 +581,7 @@ export default function WorldMap({
                 {visiblePlaces.map((place) => {
                   const city = place.kind === 'city' || place.kind === 'town';
                   const route = place.kind === 'route';
-                  const marker = place.marker ?? place;
+                  const marker = markerPosition(place);
                   const active = point ? point.id === place.id : place.target === town.id;
                   const title =
                     place.target === place.mapId
