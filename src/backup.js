@@ -6,13 +6,14 @@ export const BACKUP_APP = 'PokeAtlas';
 export const BACKUP_FORMAT = 1;
 export const STORAGE_PREFIX = 'pokeatlas-';
 export const TRANSFER_PREFIX = 'PKA1.';
-const MAX_BACKUP_BYTES = 512 * 1024;
+const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
 const NUMBER_LIST_KEYS = [
   'pokeatlas-caught',
   'pokeatlas-favorites',
   'pokeatlas-progress',
   'pokeatlas-story-progress',
   'pokeatlas-team',
+  'pokeatlas-team-manual',
 ];
 
 function storageKeys(storage) {
@@ -66,7 +67,15 @@ export function parseBackup(input) {
           ...new Set(item.map(Number).filter((n) => Number.isInteger(n) && n > 0 && n < 10000)),
         ];
       } else {
-        data[key] = key === 'pokeatlas-team' ? sanitizeTeam(item) : sanitizePokemonIds(item);
+        data[key] =
+          key === 'pokeatlas-team' || key === 'pokeatlas-team-manual'
+            ? sanitizeTeam(
+                item,
+                undefined,
+                key === 'pokeatlas-team-manual' ||
+                  ['save', 'manual'].includes(value.data['pokeatlas-team-source']),
+              )
+            : sanitizePokemonIds(item);
       }
       continue;
     }

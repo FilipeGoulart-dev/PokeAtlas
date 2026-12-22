@@ -15,6 +15,7 @@ import {
   RARITY_LABELS,
   FAIXA_LABELS,
 } from '../pueProgress.js';
+import { bestSaveRod } from '../saveTools.js';
 import './WaterPage.css';
 
 const PAGE_SIZE = 60;
@@ -76,10 +77,12 @@ function FishingGuide({ vara, onVara }) {
   );
 }
 
-function FishingTab({ sets, onPokemon }) {
+function FishingTab({ sets, onPokemon, saveResumo }) {
   const [search, setSearch] = useState('');
   const [faixa, setFaixa] = useState('all');
-  const [vara, setVara] = useState('all');
+  const [manualVara, setManualVara] = useState(null);
+  const saveRod = bestSaveRod(saveResumo);
+  const vara = manualVara ?? saveRod ?? 'all';
   const [onlyExclusive, setOnlyExclusive] = useState(false);
   const [limit, setLimit] = useState(PAGE_SIZE);
   const rows = useMemo(
@@ -88,7 +91,12 @@ function FishingTab({ sets, onPokemon }) {
   );
   return (
     <>
-      <FishingGuide vara={vara} onVara={setVara} />
+      <FishingGuide vara={vara} onVara={setManualVara} />
+      {saveRod && manualVara === null && (
+        <p className="water-note">
+          Vara do save: <strong>{saveRod}</strong>. Você pode mudar o filtro sem alterar o save.
+        </p>
+      )}
       <div className="depth-picker" role="group" aria-label="Escolher faixa de profundidade">
         {[
           ['all', 'Todas', 'qualquer profundidade'],
@@ -148,7 +156,7 @@ function FishingTab({ sets, onPokemon }) {
           <select
             aria-label="Filtrar pela vara que tenho"
             value={vara}
-            onChange={(e) => setVara(e.target.value)}
+            onChange={(e) => setManualVara(e.target.value)}
           >
             <option value="all">Qualquer vara</option>
             <option value="Old Rod">Só Old Rod (raso)</option>
@@ -391,7 +399,7 @@ export default function WaterPage({ initialTab = 'pesca', saveResumo = null, onP
         ]}
       >
         {tab === 'pesca' ? (
-          <FishingTab sets={sets} onPokemon={onPokemon} />
+          <FishingTab sets={sets} onPokemon={onPokemon} saveResumo={saveResumo} />
         ) : (
           <SwimmersTab sets={sets} onPokemon={onPokemon} />
         )}

@@ -58,6 +58,30 @@ test('textos dinâmicos e números são convertidos', () => {
   assert.equal(formatNumber(1025, 'pt-BR'), '1.025');
 });
 
+test('integração do save traduz ações e textos dinâmicos', () => {
+  assert.equal(translateText('Equipe do save disponível', EN_DICTIONARY), 'Save team available');
+  assert.equal(translateText('Voltar ao plano manual', EN_DICTIONARY), 'Return to manual plan');
+  assert.equal(
+    translateText('Ver build de Pikachu (espaço 2)', EN_DICTIONARY),
+    'View build for Pikachu (slot 2)',
+  );
+  assert.equal(
+    translateText('Remover Pikachu da equipe (espaço 1)', EN_DICTIONARY),
+    'Remove Pikachu from team (slot 1)',
+  );
+  assert.equal(translateText('Caixa do save (35 Pokémon)', EN_DICTIONARY), 'Save box (35 Pokémon)');
+  assert.equal(
+    translateText('Avisos dos dados do save (2)', EN_DICTIONARY),
+    'Save data warnings (2)',
+  );
+  assert.equal(translateText('· hoje no save: 1/3', EN_DICTIONARY), '· currently in save: 1/3');
+  assert.equal(
+    translateText('Plano manual preservado. O save tem 3 pontos aplicados.', EN_DICTIONARY),
+    'Manual plan kept. The save has 3 applied points.',
+  );
+  assert.equal(translateText('3 pontos gastos', EN_DICTIONARY), '3 points spent');
+});
+
 test('texto sem tradução permanece como está', () => {
   assert.equal(translateText('Pikachu'), 'Pikachu');
   assert.equal(translateText(''), '');

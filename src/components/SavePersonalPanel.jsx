@@ -31,13 +31,15 @@ import { BADGE_GEM_ART } from '../data/badgeGemArt.js';
 import { PUE_LOGO_PATH } from '../pueLogoMark.js';
 import {
   currentTalentRanks,
+  boxViews,
   daycareCompatibility,
   daycareView,
   discordCardText,
   shinyPersonal,
-  teamViews,
+  saveTeamSlots,
   trainerCardData,
 } from '../savePersonal.js';
+import { sameTalentRanks } from '../saveTools.js';
 import './SavePersonalPanel.css';
 
 // Áreas pessoais do save importado. IVs/EVs e vontade/aversão (só a já
@@ -85,7 +87,12 @@ function MemberCard({ member, origem, onPokemon, action }) {
             onClick={() => onPokemon?.(member.id)}
             aria-label={`Ver ${member.species} na Pokédex`}
           >
-            <PokemonSprite id={member.id} alt={member.species} />
+            <PokemonSprite
+              id={member.id}
+              alt={member.species}
+              shiny={member.shiny}
+              female={member.gender === 'female'}
+            />
           </button>
         ) : (
           <span className="save-member-sprite" aria-hidden="true" />
@@ -97,7 +104,7 @@ function MemberCard({ member, origem, onPokemon, action }) {
             {member.alfa ? ' · ALFA' : ''}
           </strong>
           <small>
-            Nv. {member.level}
+            Nv. {member.level ?? 'a informar'}
             {member.nature ? ` · natureza ${member.nature}` : ' · natureza a informar'}
             {origem ? ` · na ${origem}` : ''}
             {member.gender
@@ -125,6 +132,16 @@ function MemberCard({ member, origem, onPokemon, action }) {
           <span>a informar</span>
         )}
       </p>
+      {member.moves2?.length > 0 && (
+        <p className="save-member-moves">
+          <span className="save-member-moves-label">Kit 2</span>
+          {member.moves2.map((move) => (
+            <span key={move.id} className={`move-chip move-${move.category ?? 'unknown'}`}>
+              {move.name}
+            </span>
+          ))}
+        </p>
+      )}
       <div className="save-member-stats" aria-label={`Atributos de ${member.species}`}>
         {STAT_LABELS.map(([key, label]) => (
           <span key={key}>
@@ -137,9 +154,18 @@ function MemberCard({ member, origem, onPokemon, action }) {
         ))}
       </div>
       <p className="save-member-meta">
-        Soma de IVs {member.ivTotal}/186 · EVs {member.evTotal}/510 · amizade{' '}
+        Soma de IVs {member.ivComplete ? `${member.ivTotal}/186` : 'a informar'} · EVs{' '}
+        {member.evComplete ? `${member.evTotal}/510` : 'a informar'} · amizade{' '}
         {member.friend ?? 'a informar'}
         {member.hp != null && member.stats ? ` · HP atual ${member.hp}/${member.stats.hp}` : ''}
+        {member.status ? ` · condição ${member.statusLabel}` : ''}
+        {member.xp != null ? ` · XP ${member.xp}` : ''}
+        {member.pp != null
+          ? ` · PP ${member.pp.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}`
+          : ''}
+        {member.egg === true
+          ? ` · ovo${member.eggSteps != null ? ` (${member.eggSteps} passos)` : ''}`
+          : ''}
         {member.metZone
           ? ` · encontrado em ${member.metZone}${member.metLevel ? ` no Nv. ${member.metLevel}` : ''}`
           : ''}
@@ -162,7 +188,13 @@ function MemberCard({ member, origem, onPokemon, action }) {
 }
 
 export function MyTeam({ saveResumo = null, navigate, onPokemon }) {
-  const members = useMemo(() => teamViews(saveResumo), [saveResumo]);
+  const members = useMemo(() => saveTeamSlots(saveResumo), [saveResumo]);
+  const [boxOpen, setBoxOpen] = useState(false);
+  const [boxLimit, setBoxLimit] = useState(12);
+  const box = useMemo(
+    () => (boxOpen ? boxViews(saveResumo, null, boxLimit) : []),
+    [saveResumo, boxOpen, boxLimit],
+  );
   if (!saveResumo) return <NoSave navigate={navigate} />;
   return (
     <div className="save-personal">
@@ -175,13 +207,14 @@ export function MyTeam({ saveResumo = null, navigate, onPokemon }) {
           natureza, golpes, IVs e EVs. Os atributos finais são calculados pela wiki a partir da
           ficha da espécie; a habilidade é cruzada pelo <em>ability_slot</em>, porque o save não
           guarda o nome dela. Vontade/aversão só aparece quando o jogo já revelou. IVs/EVs ficam
-          nesta área pessoal e no simulador — não vão para ficha pública nem para o cartão.
+          nesta área pessoal, no montador e no simulador — não vão para ficha pública nem para o
+          cartão.
         </p>
         {members.length ? (
           <div className="save-member-grid">
-            {members.map((member, index) => (
+            {members.map((member) => (
               <MemberCard
-                key={`${member.species}-${index}`}
+                key={`${member.species}-${member.index}`}
                 member={member}
                 onPokemon={onPokemon}
                 action={
@@ -189,7 +222,7 @@ export function MyTeam({ saveResumo = null, navigate, onPokemon }) {
                     <button
                       type="button"
                       className="primary-button"
-                      onClick={() => navigate(`tools/compare?equipe=${index}`)}
+                      onClick={() => navigate(`tools/compare?equipe=${member.index}`)}
                     >
                       <Swords size={15} /> Abrir {member.species} no simulador
                     </button>
@@ -200,6 +233,34 @@ export function MyTeam({ saveResumo = null, navigate, onPokemon }) {
           </div>
         ) : (
           <p className="save-progress-note">Equipe vazia no resumo importado.</p>
+        )}
+        {saveResumo.caixa?.length > 0 && (
+          <details className="save-box" onToggle={(event) => setBoxOpen(event.currentTarget.open)}>
+            <summary>Caixa do save ({saveResumo.caixa.length} Pokémon)</summary>
+            {boxOpen && (
+              <>
+                <div className="save-member-grid">
+                  {box.map((member) => (
+                    <MemberCard
+                      key={`${member.species}-${member.index}`}
+                      member={member}
+                      origem="caixa"
+                      onPokemon={onPokemon}
+                    />
+                  ))}
+                </div>
+                {boxLimit < saveResumo.caixa.length && (
+                  <button
+                    type="button"
+                    className="secondary-button"
+                    onClick={() => setBoxLimit((limit) => limit + 12)}
+                  >
+                    Mostrar mais Pokémon da caixa
+                  </button>
+                )}
+              </>
+            )}
+          </details>
         )}
         <p className="save-progress-note">
           No simulador, o seletor <strong>Minha equipe (save)</strong> troca entre os membros já com
@@ -262,10 +323,11 @@ export function ShinyPersonal({ saveResumo = null, navigate, onPokemon }) {
           </article>
         </div>
         <p className="save-progress-note">
-          Alvos restantes são todas as espécies sem shiny na equipe/caixa do resumo (a caixa do
-          resumo guarda até 30 Pokémon). Melhores pontos vêm da pesca do PUE {data.versoes.pesca} e
-          dos nadadores do PUE {data.versoes.nadadores} (254 registros/52 espécies). A chance do
-          ponto é <strong>peso dentro da faixa</strong> (pesca) ou <strong>dentro da tabela</strong>{' '}
+          Alvos restantes são todas as espécies sem shiny na equipe/caixa do resumo. A caixa inclui
+          todos os Pokémon do arquivo; resumos antigos podem ter só 30, então reimporte se
+          necessário. Melhores pontos vêm da pesca do PUE {data.versoes.pesca} e dos nadadores do
+          PUE {data.versoes.nadadores} (254 registros/52 espécies). A chance do ponto é{' '}
+          <strong>peso dentro da faixa</strong> (pesca) ou <strong>dentro da tabela</strong>{' '}
           (nadadores), não chance por minuto; a combinada com shiny multiplica esse peso por
           1/4.096, antes dos 7% de tesouro e do bônus de corrente da pesca (corrente ≥ 20 dá uma 2ª
           rolagem shiny).
@@ -408,12 +470,16 @@ export function ShinyPersonal({ saveResumo = null, navigate, onPokemon }) {
   );
 }
 
-export function DaycareTalents({ saveResumo = null, navigate }) {
+export function DaycareTalents({ saveResumo = null, navigate, talentPlan }) {
   const daycare = useMemo(() => daycareView(saveResumo), [saveResumo]);
   const current = useMemo(() => currentTalentRanks(saveResumo), [saveResumo]);
-  const [ranks, setRanks] = useState(null);
+  const [localRanks, setLocalRanks] = useState(null);
+  const [localLevel, setLocalLevel] = useState('');
   const [treeName, setTreeName] = useState('Criador');
-  const [level, setLevel] = useState('');
+  const ranks = talentPlan?.ranks ?? localRanks;
+  const setRanks = talentPlan?.setRanks ?? setLocalRanks;
+  const level = talentPlan?.level ?? localLevel;
+  const setLevel = talentPlan?.setLevel ?? setLocalLevel;
   const planned = ranks ?? current.ranks;
   const catalogueById = useMemo(
     () => new Map(breedingCatalogue.map((entry) => [entry.id, entry])),
@@ -648,10 +714,28 @@ export function DaycareTalents({ saveResumo = null, navigate }) {
               ))}
             </select>
           </label>
-          <button type="button" className="secondary-button" onClick={() => setRanks(null)}>
+          <button
+            type="button"
+            className="secondary-button"
+            onClick={() =>
+              talentPlan?.applySaveRanks ? talentPlan.applySaveRanks() : setRanks(null)
+            }
+          >
             Recomeçar do save
           </button>
+          {talentPlan?.source === 'save' && talentPlan.manualRanks != null && (
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={talentPlan.applyManualRanks}
+            >
+              Voltar ao plano manual
+            </button>
+          )}
         </div>
+        {talentPlan?.source === 'manual' && (
+          <p className="save-progress-note">Plano manual preservado; reimportar não o altera.</p>
+        )}
         <p className="save-progress-note" role="status" aria-live="polite">
           <strong>Plano atual: {spent} pontos</strong>
           {validLevel
@@ -659,7 +743,9 @@ export function DaycareTalents({ saveResumo = null, navigate }) {
               ? ` · ${remaining} disponíveis no nível ${trainerLevel}`
               : ` · excede o orçamento em ${-remaining} pontos`
             : ' · sem nível informado, não dá para conferir o total disponível'}
-          {ranks ? ' · plano diferente do save; nada foi gravado no jogo' : ''}
+          {!sameTalentRanks(planned, current.ranks)
+            ? ' · plano diferente do save; nada foi gravado no jogo'
+            : ''}
         </p>
         <ul className="talent-planner-list">
           {tree.map((talent) => {

@@ -28,7 +28,7 @@ test('alternador EN traduz menu e ferramenta, persiste e mantém a rota', async 
   // Menu em inglês.
   await page.getByRole('button', { name: 'Open menu' }).click();
   await expect(page.getByRole('button', { name: /Encounter Map/ })).toBeVisible();
-  await expect(page.getByRole('button', { name: /My Trainer/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'My Trainer', exact: true })).toBeVisible();
 
   // Voltar para PT restaura o português.
   await page.getByRole('button', { name: 'Close menu' }).first().click();

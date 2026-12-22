@@ -181,6 +181,12 @@ function ScenarioSide({ side, species, onChange, label, move }) {
                 onChange={select('ability')}
               >
                 <option value="">Sem habilidade</option>
+                {side.ability && !species.abilities.includes(side.ability) && (
+                  <option value={side.ability}>
+                    {pueBattle.abilities[side.ability] ??
+                      side.ability.split('_').map(titleCase).join(' ')}
+                  </option>
+                )}
                 {species.abilities.map((ability) => (
                   <option key={ability} value={ability}>
                     {pueBattle.abilities[ability] ?? ability}

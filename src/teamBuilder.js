@@ -1,4 +1,4 @@
-import { sanitizePokemonIds } from './pokedex.js';
+import { sanitizePokemonId, sanitizePokemonIds } from './pokedex.js';
 import { TYPES, attackMultiplier, defenseMatchups } from './typeChart.js';
 
 // ---------------------------------------------------------------------------
@@ -32,21 +32,25 @@ export const NATURES = {
   adamant: { name: 'Firme', up: 'Attack', down: 'Sp. Attack' },
   naughty: { name: 'Danada', up: 'Attack', down: 'Sp. Defense' },
   bold: { name: 'Ousada', up: 'Defense', down: 'Attack' },
+  docile: { name: 'Dócil', up: null, down: null },
   relaxed: { name: 'Relaxada', up: 'Defense', down: 'Speed' },
   impish: { name: 'Arteira', up: 'Defense', down: 'Sp. Attack' },
   lax: { name: 'Desleixada', up: 'Defense', down: 'Sp. Defense' },
   timid: { name: 'Tímida', up: 'Speed', down: 'Attack' },
   hasty: { name: 'Apressada', up: 'Speed', down: 'Defense' },
+  serious: { name: 'Séria', up: null, down: null },
   jolly: { name: 'Alegre', up: 'Speed', down: 'Sp. Attack' },
   naive: { name: 'Ingênua', up: 'Speed', down: 'Sp. Defense' },
   modest: { name: 'Modesta', up: 'Sp. Attack', down: 'Attack' },
   mild: { name: 'Suave', up: 'Sp. Attack', down: 'Defense' },
   quiet: { name: 'Quieta', up: 'Sp. Attack', down: 'Speed' },
+  bashful: { name: 'Envergonhada', up: null, down: null },
   rash: { name: 'Precipitada', up: 'Sp. Attack', down: 'Sp. Defense' },
   calm: { name: 'Calma', up: 'Sp. Defense', down: 'Attack' },
   gentle: { name: 'Gentil', up: 'Sp. Defense', down: 'Defense' },
   sassy: { name: 'Atrevida', up: 'Sp. Defense', down: 'Speed' },
   careful: { name: 'Cuidadosa', up: 'Sp. Defense', down: 'Sp. Attack' },
+  quirky: { name: 'Excêntrica', up: null, down: null },
 };
 
 export function natureInfo(id) {
@@ -761,6 +765,11 @@ export function suggestTeammates(members, pool, limit = 3) {
   return scored.slice(0, limit);
 }
 
-export function sanitizeTeam(value, validIds) {
-  return sanitizePokemonIds(value, validIds).slice(0, MAX_TEAM);
+export function sanitizeTeam(value, validIds, allowDuplicates = false) {
+  if (!allowDuplicates) return sanitizePokemonIds(value, validIds).slice(0, MAX_TEAM);
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((id) => sanitizePokemonId(id, validIds))
+    .filter((id) => id !== null)
+    .slice(0, MAX_TEAM);
 }

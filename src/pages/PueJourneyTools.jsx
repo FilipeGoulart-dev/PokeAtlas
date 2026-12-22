@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import JourneySection from '../components/JourneySection.jsx';
-import { useSaved } from '../hooks/useSaved.js';
 import {
   captureContests,
   contestResult,
@@ -8,7 +7,6 @@ import {
   miningItems,
   miningResult,
   removeTalentRank,
-  sanitizeTalentRanks,
   talentBlock,
   talentEffect,
   talentPoints,
@@ -21,7 +19,7 @@ const percent = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFracti
 const estimatedChance = (value) => (value >= 0.99995 ? 'mais de 99,99%' : percent.format(value));
 const money = new Intl.NumberFormat('pt-BR');
 
-function NumberField({ label, value, setValue, min, max }) {
+function NumberField({ label, value, setValue, min, max, placeholder }) {
   return (
     <label className="tool-select">
       <span>{label}</span>
@@ -32,34 +30,41 @@ function NumberField({ label, value, setValue, min, max }) {
         step="1"
         inputMode="numeric"
         value={value}
+        placeholder={placeholder}
         onChange={(event) => setValue(event.target.value)}
       />
     </label>
   );
 }
 
-function sanitizeLevel(value) {
-  const level = Number(value);
-  return Number.isInteger(level) && level >= 1 && level <= 50 ? String(level) : '12';
-}
-
-export function TalentPlanner() {
-  const [ranks, setRanks] = useSaved('pokeatlas-pue-talents', {}, sanitizeTalentRanks);
-  const [savedLevel, setSavedLevel] = useSaved('pokeatlas-pue-talents-level', '12', sanitizeLevel);
-  const [level, setLevel] = useState(savedLevel);
-  const [treeName, setTree] = useState('Desafiante');
-  const [alreadyReset, setAlreadyReset] = useState(false);
+export function TalentPlanner({ plan, saveResumo = null }) {
+  const {
+    ranks = {},
+    setRanks = () => {},
+    source = 'auto',
+    current = { ranks: {}, spentTotal: 0, spentByTree: {}, unknown: [] },
+    applySaveRanks,
+    applyManualRanks,
+    manualRanks = null,
+    level = '12',
+    setLevel = () => {},
+    alreadyReset = false,
+    saveReset = null,
+    resetFromSave = false,
+    setAlreadyReset = () => {},
+    applySaveReset,
+  } = plan ?? {};
+  const [selectedTree, setTree] = useState(null);
+  const preferredTree = Object.entries(talentTrees)
+    .map(([name, tree]) => [name, treePoints(tree, ranks)])
+    .sort((a, b) => b[1] - a[1])
+    .find(([, points]) => points > 0)?.[0];
+  const treeName = selectedTree ?? preferredTree ?? 'Desafiante';
   const tree = talentTrees[treeName];
   const spent = talentPoints(ranks);
   const trainerLevel = Number(level);
   const validLevel = Number.isInteger(trainerLevel) && trainerLevel >= 1 && trainerLevel <= 50;
-  const remaining = validLevel ? trainerLevel - spent : 0;
-
-  function changeLevel(value) {
-    setLevel(value);
-    const next = Number(value);
-    if (Number.isInteger(next) && next >= 1 && next <= 50) setSavedLevel(String(next));
-  }
+  const remaining = validLevel ? trainerLevel - spent : saveResumo ? Infinity : 0;
 
   return (
     <JourneySection id="journey-planejador-talentos" title="Planejador de talentos">
@@ -67,13 +72,49 @@ export function TalentPlanner() {
         Distribua um ponto por nível entre as três árvores. A distribuição fica salva neste
         navegador.
       </p>
+      {saveResumo && (
+        <div className="guide-tool-save" role="status">
+          <p>
+            {source === 'manual'
+              ? `Plano manual preservado. O save tem ${current.spentTotal} pontos ${current.unknown.length ? 'conhecidos' : 'aplicados'}.`
+              : `Distribuição do save: ${current.spentTotal} pontos ${current.unknown.length ? 'conhecidos' : 'aplicados'}. Reimportar atualiza os pontos automaticamente.`}
+          </p>
+          {source === 'manual' ? (
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => {
+                setTree(null);
+                applySaveRanks?.();
+              }}
+            >
+              Usar distribuição do save
+            </button>
+          ) : manualRanks !== null ? (
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => {
+                setTree(null);
+                applyManualRanks?.();
+              }}
+            >
+              Voltar ao plano manual
+            </button>
+          ) : null}
+          {current.unknown.length > 0 && (
+            <p>Talentos fora da base da wiki: {current.unknown.join(', ')}.</p>
+          )}
+        </div>
+      )}
       <div className="guide-tool-inputs">
         <NumberField
           label="Nível de Treinador"
           value={level}
-          setValue={changeLevel}
+          setValue={setLevel}
           min={1}
           max={50}
+          placeholder={saveResumo ? 'a informar' : undefined}
         />
         <label className="tool-select">
           <span>Árvore de talentos</span>
@@ -93,14 +134,23 @@ export function TalentPlanner() {
           ? remaining >= 0
             ? remaining + ' pontos disponíveis'
             : 'Excede o orçamento em ' + -remaining + ' pontos'
-          : 'Informe um nível de 1 a 50.'}
+          : saveResumo
+            ? 'Pontos disponíveis: a informar (nível não informado).'
+            : 'Informe um nível de 1 a 50.'}
       </p>
+      {saveResumo && (
+        <p className="fine-print">
+          O save guarda XP de treinador ({saveResumo.treinador?.trainer_exp ?? 'a informar'}), não o
+          nível. Informe seu nível para conferir o orçamento.
+        </p>
+      )}
       <ul className="talent-planner-list">
         {tree.map((talent) => {
           const rank = ranks[talent.id] || 0;
-          const block = validLevel
-            ? talentBlock(talent, tree, ranks, remaining)
-            : 'Informe um nível válido.';
+          const block =
+            validLevel || saveResumo
+              ? talentBlock(talent, tree, ranks, remaining)
+              : 'Informe um nível válido.';
           const reduced = removeTalentRank(talent, tree, ranks);
           return (
             <li key={talent.id} className="talent-planner-row">
@@ -109,6 +159,9 @@ export function TalentPlanner() {
                 <span>
                   Faixa {talent.tier} · {talent.cost} {talent.cost === 1 ? 'ponto' : 'pontos'} por
                   nível
+                  {saveResumo
+                    ? ` · hoje no save: ${current.ranks[talent.id] ?? 0}/${talent.max}`
+                    : ''}
                 </span>
                 <p>{talentEffect(talent, rank)}</p>
                 {block && <small>{block}</small>}
@@ -158,7 +211,14 @@ export function TalentPlanner() {
           {alreadyReset ? '₽' + money.format(spent * 1000) : 'grátis na primeira vez'}
         </strong>
         .
+        {resetFromSave &&
+          ' Redistribuições registradas no save: ' + (saveReset ? 'sim' : 'não') + '.'}
       </p>
+      {saveReset !== null && !resetFromSave && (
+        <button type="button" className="text-button" onClick={applySaveReset}>
+          Usar redistribuição do save
+        </button>
+      )}
       <button
         type="button"
         className="secondary-button"

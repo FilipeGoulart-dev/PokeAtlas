@@ -1,4 +1,5 @@
 import { BASE } from './assetPath.js';
+import genderData from './data/pokemon-gender.json' with { type: 'json' };
 
 const SPRITE_ROOT = 'https://assets.pokestats.gg/pokeapi/v1/pokemon';
 const GAME_SPRITES = [
@@ -12,6 +13,10 @@ const GAME_SPRITES = [
 const EXTRA_LOCAL_SPRITE_IDS = new Set([
   169, 178, 181, 182, 195, 196, 199, 207, 208, 219, 239, 251, 277, 280, 315, 447,
 ]);
+
+export function hasFemaleSprite(id) {
+  return genderData[id]?.[1] === 1;
+}
 
 // Só estes PNGs fazem parte do pacote local; os IDs nacionais não implicam
 // que exista um arquivo correspondente em public/sprites.
@@ -65,8 +70,8 @@ export function advanceSprite(event, candidates) {
   return false;
 }
 
-export function useSpriteFallback(event, id, still = false) {
-  if (advanceSprite(event, spriteCandidates(id, { still, local: true }))) return true;
+export function useSpriteFallback(event, id, still = false, options = {}) {
+  if (advanceSprite(event, spriteCandidates(id, { still, local: true, ...options }))) return true;
   const image = event.currentTarget;
   const placeholder = `${BASE}favicon.svg`;
   if (image.getAttribute('src') !== placeholder) image.src = placeholder;

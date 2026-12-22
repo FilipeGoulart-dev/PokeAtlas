@@ -140,8 +140,8 @@ export function alphaRouteVisited(tableId, visitedKeys) {
  * Coleção Alfa do resumo: espécies das 41 com pelo menos um Alfa na
  * equipe/caixa (marca pue_alfa/alfa do resumo) e as faltantes com o
  * melhor ponto/horário de cada uma, da maior para a menor chance por
- * manada. A caixa do resumo guarda até 30 Pokémon — Alfa fora dela não
- * aparece aqui, e a tela diz isso.
+ * manada. A caixa inclui todos os Pokémon do arquivo importado; resumos
+ * antigos podem ter só 30. Alfa fora da equipe/caixa não aparece aqui.
  */
 export function alphaCollection(resumo) {
   const speciesIds = alphaSpeciesIds();

@@ -110,9 +110,11 @@ const normalizeSearch = (value) =>
 const itemLabel = (id) =>
   id.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
 
-function RequestsGuide() {
+function RequestsGuide({ saveResumo }) {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
+  const done = new Set(saveResumo?.pedidos_concluidos ?? []);
+  const completed = exploration.requests.filter(({ id }) => done.has(id)).length;
   const search = normalizeSearch(query);
   const results = exploration.requests.filter(({ area, npc, title }) =>
     normalizeSearch([area, title, npc].join(' ')).includes(search),
@@ -146,13 +148,19 @@ function RequestsGuide() {
         {results.length
           ? start + 1 + '–' + end + ' de ' + results.length + ' pedidos'
           : 'Nenhum pedido encontrado.'}
+        {saveResumo ? ` · ${completed} concluídos no save` : ''}
       </p>
       <div className="journey-requests">
         {results.slice(start, end).map(({ id, area, title, npc, summary, prize }) => (
-          <article key={id}>
+          <article key={id} className={done.has(id) ? 'journey-request-done' : ''}>
             <p className="journey-request-location">
               <MapPin size={14} aria-hidden="true" />
               {area}
+              {done.has(id) && (
+                <span className="journey-request-status">
+                  <CheckCircle2 size={13} aria-hidden="true" /> Concluído no save
+                </span>
+              )}
             </p>
             <h4>
               {title} · {npc}
@@ -194,10 +202,10 @@ function RequestsGuide() {
   );
 }
 
-function ExplorationGuide() {
+function ExplorationGuide({ saveResumo }) {
   return (
     <>
-      <RequestsGuide />
+      <RequestsGuide saveResumo={saveResumo} />
       <JourneySection id="journey-montarias" title="Montarias e mergulho" image="sprites/121.png">
         <p>
           Desbloqueie o mergulho com a Insígnia do Pântano e após o evento do Gyarados do cabo. Use
@@ -574,7 +582,7 @@ export default function GuidePage(props) {
           <>
             <h2>Atividades e pedidos de Kanto</h2>
             <JourneyTopicsNav links={explorationLinks} />
-            <ExplorationGuide />
+            <ExplorationGuide saveResumo={props.saveResumo} />
             <ExplorationTopics mealsPerDay={exploration.mealsPerDay} />
           </>
         )}
@@ -582,7 +590,7 @@ export default function GuidePage(props) {
           <>
             <h2>Experiência, talentos e amizade</h2>
             <JourneyTopicsNav links={progressionLinks} />
-            <ProgressionTopics />
+            <ProgressionTopics talentPlan={props.talentPlan} saveResumo={props.saveResumo} />
           </>
         )}
         {tab === 'secrets' && (

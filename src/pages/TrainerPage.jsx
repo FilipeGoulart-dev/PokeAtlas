@@ -335,6 +335,7 @@ export default function TrainerPage({
   onRemoveHatch,
   onGuide,
   saveResumo = null,
+  talentPlan,
   onImportSave,
   flash,
   navigate,
@@ -465,7 +466,9 @@ export default function TrainerPage({
             {tab === 'shiny' && (
               <ShinyPersonal saveResumo={saveResumo} navigate={navigate} onPokemon={onPokemon} />
             )}
-            {tab === 'daycare' && <DaycareTalents saveResumo={saveResumo} navigate={navigate} />}
+            {tab === 'daycare' && (
+              <DaycareTalents saveResumo={saveResumo} navigate={navigate} talentPlan={talentPlan} />
+            )}
             {tab === 'card' && <TrainerCard saveResumo={saveResumo} navigate={navigate} />}
             {tab === 'achievements' && <Achievements achievements={achievements} />}
             {tab === 'stats' && <Stats caught={caught} completedAreas={completedAreas} />}

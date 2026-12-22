@@ -311,7 +311,7 @@ export function ExplorationTopics({ mealsPerDay }) {
   );
 }
 
-export function ProgressionTopics() {
+export function ProgressionTopics({ talentPlan, saveResumo }) {
   return (
     <>
       <JourneySection
@@ -378,7 +378,7 @@ export function ProgressionTopics() {
           </li>
         </ul>
       </JourneySection>
-      <TalentPlanner />
+      <TalentPlanner plan={talentPlan} saveResumo={saveResumo} />
       <JourneySection
         id="journey-amizade"
         title="Amizade, Vontades e Aversões"
