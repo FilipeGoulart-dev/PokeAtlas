@@ -120,27 +120,19 @@ export default function PokemonLocations({ p, onMapLink, onAddCaptureTarget, pla
       </div>
       {fixed && (
         <div className="info-note capture-fixed">
-          {fixed.scripted ? (
-            <p>
-              O evento de Mewtwo no covil da Caverna de Cerulean está desativado na História PUE.
-            </p>
-          ) : (
-            <>
-              <p>
-                <strong>
-                  {fixed.method ?? 'Encontro fixo'} · {fixed.levelText ?? 'Nv. ' + fixed.level}.
-                </strong>{' '}
-                {fixed.place}. {fixed.note}
-              </p>
-              <MapEncounterLink
-                href={encounterMapHref(p.id, { location: fixed.place, nodeId: fixed.nodeId })}
-                location={fixed.place}
-                onMapLink={onMapLink}
-                onAddCaptureTarget={onAddCaptureTarget}
-                plannedHref={plannedHref}
-              />
-            </>
-          )}
+          <p>
+            <strong>
+              {fixed.method ?? 'Encontro fixo'} · {fixed.levelText ?? 'Nv. ' + fixed.level}.
+            </strong>{' '}
+            {fixed.place}. {fixed.note}
+          </p>
+          <MapEncounterLink
+            href={encounterMapHref(p.id, { location: fixed.place, nodeId: fixed.nodeId })}
+            location={fixed.place}
+            onMapLink={onMapLink}
+            onAddCaptureTarget={onAddCaptureTarget}
+            plannedHref={plannedHref}
+          />
         </div>
       )}
       {!fixed && guideEncounter && <p className="info-note">{guideEncounter}</p>}
