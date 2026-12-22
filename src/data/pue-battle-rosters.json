@@ -2578,7 +2578,7 @@
       "sprite": "npc_youngster.png",
       "faction": "regional_trainer",
       "area": "Rota 1 leste",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Rattata",
@@ -2602,7 +2602,7 @@
       "sprite": "npc_lass.png",
       "faction": "regional_trainer",
       "area": "Rota 1 leste",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Pidgey",
@@ -2626,7 +2626,7 @@
       "sprite": "hd2d/NPC_056_School_Kid_M.png",
       "faction": "regional_trainer",
       "area": "Rota 1 leste",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Zigzagoon",
@@ -2657,7 +2657,7 @@
       "sprite": "hd2d/NPC_009_Battle_Girl.png",
       "faction": "regional_trainer",
       "area": "Viridian leste",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Mankey",
@@ -2681,7 +2681,7 @@
       "sprite": "hd2d/NPC_023_Youngster.png",
       "faction": "regional_trainer",
       "area": "Viridian leste",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Nidoran M",
@@ -2712,7 +2712,7 @@
       "sprite": "hd2d/NPC_015_Camper.png",
       "faction": "regional_trainer",
       "area": "Rota 2 oeste",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Mankey",
@@ -2736,7 +2736,7 @@
       "sprite": "hd2d/NPC_016_Picnicker.png",
       "faction": "regional_trainer",
       "area": "Rota 2 oeste",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Nidoran F",
@@ -2767,7 +2767,7 @@
       "sprite": "hd2d/NPC_023_Youngster.png",
       "faction": "regional_trainer",
       "area": "Rota 2 oeste",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Spearow",
@@ -2798,7 +2798,7 @@
       "sprite": "npc_bug_catcher.png",
       "faction": "regional_trainer",
       "area": "Floresta de Viridian oeste",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Wurmple",
@@ -2829,7 +2829,7 @@
       "sprite": "npc_lass.png",
       "faction": "regional_trainer",
       "area": "Floresta de Viridian oeste",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Budew",
@@ -2853,7 +2853,7 @@
       "sprite": "npc_camper.png",
       "faction": "regional_trainer",
       "area": "Floresta de Viridian oeste",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Seedot",
@@ -2877,7 +2877,7 @@
       "sprite": "hd2d/NPC_014_Bug_Catcher.png",
       "faction": "regional_trainer",
       "area": "Floresta de Viridian oeste",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Venipede",
@@ -2908,7 +2908,7 @@
       "sprite": "npc_hiker.png",
       "faction": "regional_trainer",
       "area": "Pewter norte",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Geodude",
@@ -2939,7 +2939,7 @@
       "sprite": "npc_hiker.png",
       "faction": "regional_trainer",
       "area": "Rota 3 sul",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Geodude",
@@ -2963,7 +2963,7 @@
       "sprite": "hd2d/NPC_015_Camper.png",
       "faction": "regional_trainer",
       "area": "Rota 3 sul",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Mankey",
@@ -2994,7 +2994,7 @@
       "sprite": "hd2d/NPC_016_Picnicker.png",
       "faction": "regional_trainer",
       "area": "Rota 3 sul",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Jigglypuff",
@@ -3025,7 +3025,7 @@
       "sprite": "npc_youngster.png",
       "faction": "regional_trainer",
       "area": "Rota 3 sul",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Rattata",
@@ -3049,7 +3049,7 @@
       "sprite": "npc_hiker.png",
       "faction": "regional_trainer",
       "area": "Rota 4 sul",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Geodude",
@@ -3073,7 +3073,7 @@
       "sprite": "hd2d/NPC_026_Lass.png",
       "faction": "regional_trainer",
       "area": "Rota 4 sul",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Oddish",
@@ -3104,7 +3104,7 @@
       "sprite": "npc_youngster.png",
       "faction": "regional_trainer",
       "area": "Rota 4 sul",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Rattata",
@@ -3135,7 +3135,7 @@
       "sprite": "hd2d/NPC_084_Poke_Maniac.png",
       "faction": "regional_trainer",
       "area": "Rota 4 sul",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Cubone",
@@ -3159,7 +3159,7 @@
       "sprite": "hd2d/NPC_068_Fisherman.png",
       "faction": "regional_trainer",
       "area": "Cerulean oeste",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Poliwag",
@@ -3190,7 +3190,7 @@
       "sprite": "hd2d/NPC_029_Swimmer_F.png",
       "faction": "regional_trainer",
       "area": "Cerulean oeste",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Psyduck",
@@ -3214,7 +3214,7 @@
       "sprite": "npc_cooltrainer_m.png",
       "faction": "regional_trainer",
       "area": "Rota 25 norte",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Wingull",
@@ -3238,7 +3238,7 @@
       "sprite": "hd2d/NPC_068_Fisherman.png",
       "faction": "regional_trainer",
       "area": "Rota 25 norte",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Krabby",
@@ -3269,7 +3269,7 @@
       "sprite": "npc_cooltrainer_f.png",
       "faction": "regional_trainer",
       "area": "Rota 25 norte",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Abra",
@@ -3300,7 +3300,7 @@
       "sprite": "hd2d/NPC_015_Camper.png",
       "faction": "regional_trainer",
       "area": "Rota 25 norte",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Bellsprout",
@@ -3331,7 +3331,7 @@
       "sprite": "npc_cooltrainer_m.png",
       "faction": "regional_trainer",
       "area": "Rota 5 leste",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Ponyta",
@@ -3355,7 +3355,7 @@
       "sprite": "hd2d/NPC_026_Lass.png",
       "faction": "regional_trainer",
       "area": "Rota 5 leste",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Skitty",
@@ -3379,7 +3379,7 @@
       "sprite": "hd2d/NPC_087_Jogger.png",
       "faction": "regional_trainer",
       "area": "Rota 5 leste",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Doduo",
@@ -3403,7 +3403,7 @@
       "sprite": "npc_hiker.png",
       "faction": "regional_trainer",
       "area": "Bosque Antigo (Old Woods)",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Geodude",
@@ -3427,7 +3427,7 @@
       "sprite": "npc_lass.png",
       "faction": "regional_trainer",
       "area": "Bosque Antigo (Old Woods)",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Deerling",
@@ -3451,7 +3451,7 @@
       "sprite": "hd2d/NPC_081_Ruin_Maniac.png",
       "faction": "regional_trainer",
       "area": "Bosque Antigo (Old Woods)",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Baltoy",
@@ -3475,7 +3475,7 @@
       "sprite": "hd2d/NPC_080_Worker.png",
       "faction": "regional_trainer",
       "area": "Porto de Vermilion",
-      "note": "Treinador das áreas expandidas do PUE (dados 1.0.9).",
+      "note": "Treinador das áreas expandidas do PUE (dados 1.0.11).",
       "party": [
         {
           "species": "Wingull",
@@ -8901,7 +8901,7 @@
               "species": "Delcatty",
               "level": 60,
               "moves": [
-                "fury_swipes",
+                "body_slam",
                 "iron_tail",
                 "play_rough",
                 "thunder_wave"

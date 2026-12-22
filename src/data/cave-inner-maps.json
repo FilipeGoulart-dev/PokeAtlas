@@ -1,5 +1,5 @@
 {
- "version": "PUE 1.0.9",
+ "version": "PUE 1.0.11",
  "source": "Arquivos do jogo (somente leitura): data/maps/*_floors.json, *_events.json e *_zones.json, data/encounters/*.json e data/trainers.json. Gerado por scripts/build-cave-inner-maps.mjs.",
  "zones": {
   "power": {

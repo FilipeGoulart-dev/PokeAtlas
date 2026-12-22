@@ -644,8 +644,8 @@ export default function LeadersPage({
         )}
       </SectionTabs>
       <p className="info-note">
-        Equipes conferidas com {release.title} {release.leadersVersion} (auditoria de 19 dez 2026);
-        retratos conferidos com os arquivos do jogo (PUE 1.0.9); quem não tem arte no jogo (Equipe
+        Equipes conferidas com {release.title} {release.leadersVersion} (auditoria de 19 dez 2026, revalidação de 22 dez 2026);
+        retratos conferidos com os arquivos do jogo (PUE 1.0.11); quem não tem arte no jogo (Equipe
         Galáctica, Liga História, regionais sem classe mapeada e NPCs do guia) usa retrato próprio
         do PokéAtlas, identificado no cartão.
       </p>

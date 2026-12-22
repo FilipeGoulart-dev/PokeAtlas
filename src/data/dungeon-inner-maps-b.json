@@ -1,5 +1,5 @@
 {
- "version": "PUE 1.0.9",
+ "version": "PUE 1.0.11",
  "source": "Arquivos do jogo (somente leitura): data/maps/*_floors.json, *_events.json e *_zones.json, data/encounters/*.json e data/trainers.json. Gerado por scripts/build-dungeon-inner-maps.mjs.",
  "zones": {
   "victory": {
@@ -1092,7 +1092,7 @@
    "pt": "Caverna de Cerulean",
    "theme": "cerulean",
    "intro": "A Caverna de Cerulean, andar por andar, desenhada da grade de tiles do jogo: o lago subterrâneo desenhado tile a tile, plataformas, pedras quebráveis, itens e o caminho até o covil do Mewtwo no B1F. Toque num pino para ver o que há ali.",
-   "note": "Os dados desta caverna são “raw” (grade/eventos da base FRLG que o PUE usa): cada pino foi conferido contra a grade, e o que não confirmou ficou fora. O covil do Mewtwo (Den) é uma sala própria sem grade nos arquivos — o pino marca a região oeste do B1F, não a posição exata. A tabela de selvagens do 2F vem vazia nos dados 1.0.9.",
+   "note": "Os dados desta caverna são “raw” (grade/eventos da base FRLG que o PUE usa): cada pino foi conferido contra a grade, e o que não confirmou ficou fora. O covil do Mewtwo (Den) é uma sala própria sem grade nos arquivos — o pino marca a região oeste do B1F, não a posição exata. A tabela de selvagens do 2F vem vazia nos dados 1.0.11.",
    "defaultFloor": "1f",
    "defaultPin": "sub-1f_west_hall",
    "floors": [
@@ -1996,7 +1996,7 @@
      "area": "Cerulean Cave 2F",
      "areaPt": "Caverna de Cerulean 2F",
      "floor": "2f",
-     "note": "A tabela de selvagens do 2F vem vazia nos dados do jogo 1.0.9 — sem inventar entradas.",
+     "note": "A tabela de selvagens do 2F vem vazia nos dados do jogo 1.0.11 — sem inventar entradas.",
      "entries": []
     },
     "cerulean_cave_b1f": {

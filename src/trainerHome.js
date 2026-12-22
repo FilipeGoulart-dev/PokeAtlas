@@ -171,7 +171,7 @@ export const TRAINER_TOOLS = [
     route: 'roteiro/odds',
     emoji: '🎲',
     titulo: 'Calculadora de odds',
-    descricao: 'Chances reais de shiny, pesca, captura e Pokémon Alfa no PUE 1.0.9.',
+    descricao: 'Chances reais de shiny, pesca, captura e Pokémon Alfa no PUE 1.0.11.',
     cor: '#6a1b9a',
   },
   {

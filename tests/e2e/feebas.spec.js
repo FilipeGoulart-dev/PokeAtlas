@@ -54,7 +54,7 @@ test('a ficha mostra os spawns de pesca do PUE sem confundi-los com os jogos ofi
 
   const fishing = page.getByRole('region', { name: 'Pesca no PUE' });
   await expect(fishing).toBeVisible();
-  await expect(fishing).toContainText('PUE 1.0.8');
+  await expect(fishing).toContainText('PUE 1.0.11');
   await expect(fishing).toContainText('só pescando');
   const pond = fishing.getByRole('listitem').filter({ hasText: 'Pond swimmers' });
   await expect(pond).toContainText('Nv. 2–5');

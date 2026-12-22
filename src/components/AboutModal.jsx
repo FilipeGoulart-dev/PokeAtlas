@@ -37,7 +37,7 @@ export default function AboutModal({ onClose }) {
         <p>
           <strong>Cada informação tem sua fonte.</strong>
           <br />
-          Golpes, itens, equipes e o guia foram conferidos com o PUE {release.currentVersion} em 19
+          Golpes, itens, equipes e o guia foram conferidos com o PUE {release.currentVersion} em 22
           dez 2026. Parte dos textos de consulta vem do Guia do Jogador do PUE{' '}
           {release.guideVersion}, e cada tela rotula a versão dos seus dados. A Pokédex nacional
           inclui espécies de referência. A ausência de encontro selvagem não exclui obtenção por

@@ -1,6 +1,11 @@
-// Calculadora de odds do PokéAtlas — fórmulas conferidas nos arquivos do
-// Project Ultimate Evolved 1.0.9 (somente leitura, 19 dez 2026). Nada aqui é
-// fórmula de outro jogo: cada constante cita o arquivo/função de origem.
+// Calculadora de odds do PokéAtlas — fórmulas extraídas dos arquivos do
+// Project Ultimate Evolved 1.0.9 (somente leitura, 19 dez 2026) e revalidadas
+// constante a constante contra a extração 1.0.11 em 22 dez 2026: shiny_pity.gd
+// (PUE_ODDS 1/4096), capture.gd (STATUS_MULT, CHECKS, level_mult, shake_prob),
+// arena_advanced/pesca.gd (TESOURO, GARRAFA, RAROS, corrente), os
+// multiplicadores de bola de data/items.json e o catch_rate de 964 espécies —
+// tudo idêntico. Nada aqui é fórmula de outro jogo: cada constante cita o
+// arquivo/função de origem.
 //
 // Shiny: scripts/shiny_pity.gd — PUE_ODDS = 1/4096 e
 //   chance() = 1 - (1 - PUE_ODDS) ^ pue_rolls, com pue_rolls = 1.
@@ -21,7 +26,7 @@
 //   Taxa base por espécie: data/species.json (campo catch_rate), sincronizada
 //   em src/data/pue-catch-rates.json.
 
-export const PUE_VERSION = '1.0.9';
+export const PUE_VERSION = '1.0.11';
 
 /** Chance shiny base por encontro/peixe: 1/4096 (shiny_pity.gd, PUE_ODDS). */
 export const SHINY_BASE = 1 / 4096;

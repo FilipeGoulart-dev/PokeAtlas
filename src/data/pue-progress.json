@@ -3,13 +3,16 @@
     "descricao": "Pedidos, totais de lugares/segredos, base da Pokédex do PUE e encontros de terra de cobertura parcial, para as telas O que falta e Dica por localização.",
     "versao_jogo": "1.0.3",
     "extraido_em": "2026-12-18",
+    "lugares_versao_jogo": "1.0.11",
+    "lugares_zonas_world": 43,
     "notas": [
       "Pedidos: 38, com título, local, tipo, requisito, recompensa resumida e resumo; falas omitidas. Requisito ausente nos dados aparece como a informar na interface.",
       "Lugares: total 37 derivado da regra de elegibilidade das zonas do jogo; segredos: total 32 derivado da soma das clareiras secretas dos mapas de zona. Totais derivados, podem mudar entre versões.",
       "Base da Pokédex do PUE: 968 entradas = 964 números de Dex + 4 formas extras; 61 dos 1025 números não estão na base do jogo (dados 1.0.3).",
       "Encontros de terra: cobertura PARCIAL — só Rota 3, Rota 4 e Cerulean City (107 registros). Fora dessas áreas a dica por localização usa pesca e nadadores e diz que não há tabela de terra no dataset.",
       "Conferido com o PUE 1.0.9 em 19 dez 2026: pedidos seguem 38 (resumos completados); base da Pokédex segue 968 espécies. Totais de lugares (37) e segredos (32) são derivados da 1.0.3 e não foram recalculados — o world.json da 1.0.9 tem 43 zonas e nenhum campo de segredos derivável.",
-      "Reinvestigação em 20 dez 2026: world.json tem 43 zonas; o total de lugares (37) exclui Indigo Plateau, Pallet Woods, Safari Zone, Viridian Forest, Old Woods e Safari Vale. Sem campo de segredos derivável nos dados disponíveis, o total de segredos (32) segue rotulado como derivado da 1.0.3."
+      "Reinvestigação em 20 dez 2026: world.json tem 43 zonas; o total de lugares (37) exclui Indigo Plateau, Pallet Woods, Safari Zone, Viridian Forest, Old Woods e Safari Vale. Sem campo de segredos derivável nos dados disponíveis, o total de segredos (32) segue rotulado como derivado da 1.0.3.",
+      "Recálculo em 22 dez 2026 contra o world.json da extração 1.0.11: 43 zonas; reaplicada a mesma regra de exclusão (Indigo Plateau, Pallet Woods, Safari Zone, Viridian Forest, Old Woods e Safari Vale), o total de lugares segue 37 e a lista de ids confere 37/37 com as zonas elegíveis. Pedidos revalidados na 1.0.11 pela PR #105 (38/38, com 5 ids alinhados) e base da Pokédex confirmada no species.json da 1.0.11 (968 entradas, 964 números). Segredos (32) seguem derivados da 1.0.3: nenhum campo de segredos derivável nos dados da 1.0.11."
     ]
   },
   "pedidos": [
@@ -404,7 +407,7 @@
   "dex_base": {
     "entradas": 968,
     "numeros": 964,
-    "versao_jogo": "1.0.9"
+    "versao_jogo": "1.0.11"
   },
   "insignias": [
     {

@@ -5,7 +5,7 @@ import { eggCatalogue, hiddenRoute, planPair } from '../src/eggPlanner.js';
 const chances = (result, child = 0) =>
   Object.fromEntries(result.offspring[child].abilities.map(({ id, chance }) => [id, chance]));
 
-test('catálogo usa as 964 espécies e a versão do PUE 1.0.9', () => {
+test('catálogo usa as 964 espécies e a versão do PUE 1.0.11', () => {
   assert.equal(eggCatalogue.length, 964);
   assert.equal(eggCatalogue.find(({ id }) => id === 133).femaleRatio, 0.875);
   assert.equal(eggCatalogue.find(({ id }) => id === 132).isDitto, true);
@@ -80,7 +80,7 @@ test('Nidoran e Volbeat/Illumise geram os dois filhotes em 50/50', () => {
   );
 });
 
-test('tempos da 1.0.9, talentos de prazo e passos de eclosão', () => {
+test('tempos da 1.0.11, talentos de prazo e passos de eclosão', () => {
   const same = planPair({ motherId: 25, fatherId: 25 });
   assert.deepEqual(same.timing.gameDays, [0.5, 1]);
   assert.deepEqual(same.timing.playedMinutes, [36, 72]);

@@ -9,8 +9,8 @@ const byCategory = (zone) => {
   return counts;
 };
 
-test('mapas internos das cavernas clássicas vêm do PUE 1.0.9 com grade real', () => {
-  assert.equal(data.version, 'PUE 1.0.9');
+test('mapas internos das cavernas clássicas vêm do PUE 1.0.11 com grade real', () => {
+  assert.equal(data.version, 'PUE 1.0.11');
   assert.deepEqual(Object.keys(data.zones), ['power', 'moon', 'rock']);
   const shape = (zone) =>
     zone.floors.map((floor) => `${floor.label} ${floor.cols}x${floor.rows.length}`);

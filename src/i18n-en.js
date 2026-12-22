@@ -230,8 +230,7 @@ export const EN_DICTIONARY = {
   '(ambos os pais da mesma espécie).': '(both parents of the same species).',
   '(Bola Mestre não é herdável)': '(Master Ball cannot be inherited)',
   '(Bola Mestre reverte para Pokébola)': '(Master Ball reverts to Poké Ball)',
-  '(dados PUE 1.0.8)': '(PUE 1.0.8 data)',
-  '(dados PUE 1.0.9)': '(PUE 1.0.9 data)',
+  '(dados PUE 1.0.11)': '(PUE 1.0.11 data)',
   '(do save).': '(from the save).',
   '(é preciso o casal completo com espécie e sexo no resumo).':
     '(the full pair, with species and gender, must be in the summary).',
@@ -682,8 +681,8 @@ export const EN_DICTIONARY = {
   'Catálogo de golpes do PUE': 'PUE move catalog',
   'Chance de Habilidade Oculta': 'Hidden Ability chance',
   'Chance de shiny, pesca e captura': 'Shiny, fishing and catch chances',
-  'Chances reais de shiny, pesca, captura e Pokémon Alfa no PUE 1.0.9.':
-    'Real shiny, fishing, catch and Alpha Pokémon chances in PUE 1.0.9.',
+  'Chances reais de shiny, pesca, captura e Pokémon Alfa no PUE 1.0.11.':
+    'Real shiny, fishing, catch and Alpha Pokémon chances in PUE 1.0.11.',
   'Choca Rápido': 'Quick Hatch',
   'Compartilhar equipe por link': 'Share team by link',
   'Compra: Loja de Celadon…': 'Buy: Celadon Department Store…',
@@ -697,7 +696,7 @@ export const EN_DICTIONARY = {
   'Água 2': 'Water 2',
   'Água 3': 'Water 3',
   'água a informar': 'water to be provided',
-  'ÁGUA DO PUE · PESCA 1.0.8 · NADADORES 1.0.9': 'PUE WATER · FISHING 1.0.8 · SWIMMERS 1.0.9',
+  'ÁGUA DO PUE · PESCA 1.0.11 · NADADORES 1.0.11': 'PUE WATER · FISHING 1.0.11 · SWIMMERS 1.0.11',
   'Água e Planta são boas opções. Gelo também ajuda contra os tipos Terra. Guarde seu progresso antes da última insígnia e prepare a equipe para a Victory Road.':
     'Water and Grass are good options. Ice also helps against Ground types. Save your progress before the last Badge and prepare your team for Victory Road.',
   'Água Fresca': 'Fresh Water',
@@ -1232,22 +1231,22 @@ export const EN_DICTIONARY = {
     'Cerulean City (grasslands and riverside gardens)',
   'Chá de Ervas': 'Herbal Tea',
   'Chance acumulada': 'Cumulative chance',
-  'Chance acumulada da caça, pesca com corrente e captura — fórmulas do PUE 1.0.9.':
-    'Cumulative chance for hunting, chain fishing and catching — PUE 1.0.9 formulas.',
+  'Chance acumulada da caça, pesca com corrente e captura — fórmulas do PUE 1.0.11.':
+    'Cumulative chance for hunting, chain fishing and catching — PUE 1.0.11 formulas.',
   'Chance de cada balanço segurar': 'Chance for each shake to hold',
   'Chance de capturar': 'Catch chance',
   'Chance de IV': 'IV chance',
   'Chance de pelo menos 1 shiny em': 'Chance of at least 1 shiny in',
   'Chance por encontro': 'Chance per encounter',
-  'Chance por fisgada com tesouro, corrente e segunda rolagem shiny — fórmulas do PUE 1.0.9.':
-    'Chance per bite with treasure, chain and second shiny roll — PUE 1.0.9 formulas.',
+  'Chance por fisgada com tesouro, corrente e segunda rolagem shiny — fórmulas do PUE 1.0.11.':
+    'Chance per bite with treasure, chain and second shiny roll — PUE 1.0.11 formulas.',
   'Chance por tentativa': 'Chance per attempt',
   'Chance por veio': 'Chance per vein',
   'chance shiny por Pokémon no PUE': 'shiny chance per Pokémon in PUE',
   'Chances de herança': 'Inheritance chances',
   'Chances por atributo e bônus de Criador': 'Odds by stat and Breeder bonuses',
-  'Chances reais de shiny, pesca e captura no PUE 1.0.9.':
-    'Real shiny, fishing and catch odds in PUE 1.0.9.',
+  'Chances reais de shiny, pesca e captura no PUE 1.0.11.':
+    'Real shiny, fishing and catch odds in PUE 1.0.11.',
   'Charme Fofo': 'Cute Charm',
   'Chave Azul Silph': 'Silph Blue Key',
   'CHAVE DO ELEVADOR': 'LIFT KEY',
@@ -6108,7 +6107,7 @@ export const EN_DICTIONARY = {
   'O resumo fica só neste navegador e entra no Backup do progresso (logo abaixo). Reimportar substitui o resumo e preserva suas anotações manuais do Diário.':
     'The summary stays only in this browser and is included in the Progress backup (right below). Re-importing replaces the summary and keeps your manual Diary notes.',
   'Mapa interno': 'Inner map',
-  'Dados do jogo · PUE 1.0.9': 'Game data · PUE 1.0.9',
+  'Dados do jogo · PUE 1.0.11': 'Game data · PUE 1.0.11',
   'Sublocais e clareiras': 'Sub-areas and clearings',
   Treinadores: 'Trainers',
   Entradas: 'Entrances',
@@ -6410,8 +6409,8 @@ export const EN_DICTIONARY = {
   'O rival Blue espera no 2F para batalhar.': 'Rival Blue waits on 2F to battle.',
   'Sem Pokémon selvagens neste andar nos dados do jogo.':
     'No wild Pokémon on this floor in the game data.',
-  'A tabela de selvagens do 6F vem vazia nos dados do jogo 1.0.9; o encontro marcante do andar é o Marowak fantasma de nv. 30.':
-    'The 6F wild table is empty in the 1.0.9 game data; the notable encounter on this floor is the Lv. 30 ghost Marowak.',
+  'A tabela de selvagens do 6F vem vazia nos dados do jogo 1.0.11; o encontro marcante do andar é o Marowak fantasma de nv. 30.':
+    'The 6F wild table is empty in the 1.0.11 game data; the notable encounter on this floor is the Lv. 30 ghost Marowak.',
   'O esconderijo da Equipe Rocket sob o Game Corner de Celadon, andar por andar, desenhado da grade de tiles do jogo: os painéis giratórios (spin tiles) do B2F e do B3F com a direção de cada seta, o elevador, a Lift Key e o Giovanni com o Silph Scope no B4F. Toque num pino para ver o que há ali.':
     'The Team Rocket hideout under the Celadon Game Corner, floor by floor, drawn from the game tile grid: the B2F and B3F spin tiles with each arrow direction, the elevator, the Lift Key and Giovanni with the Silph Scope on B4F. Tap a pin to see what is there.',
   'As setas desenhadas no B2F/B3F são os spin tiles dos dados do jogo (a direção é para onde o painel empurra); os círculos são os tiles de parada. A camada “Painéis giratórios” liga e desliga esse desenho. Não há Pokémon selvagens no esconderijo.':
@@ -6465,8 +6464,8 @@ export const EN_DICTIONARY = {
   'Encontros nadando no lago do B1F.': 'Swimming encounters in the B1F lake.',
   'Encontros nadando no lago do B4F.': 'Swimming encounters in the B4F lake.',
   'Encontros nadando no rio do B3F.': 'Swimming encounters in the B3F river.',
-  'A tabela de selvagens do 2F vem vazia nos dados do jogo 1.0.9 — sem inventar entradas.':
-    'The 2F wild table is empty in the 1.0.9 game data — no invented entries.',
+  'A tabela de selvagens do 2F vem vazia nos dados do jogo 1.0.11 — sem inventar entradas.':
+    'The 2F wild table is empty in the 1.0.11 game data — no invented entries.',
   'O Mewtwo fica no covil (Den), uma sala própria do PUE sem grade nos arquivos de andares. Este pino marca a área oeste do B1F onde ficava o objeto do Mewtwo na base do jogo — referência da região do covil, não a posição exata dentro da sala.':
     'Mewtwo is in the Den, a PUE room of its own with no grid in the floor files. This pin marks the west B1F area where the Mewtwo object sat in the game base — a reference for the den region, not the exact position inside the room.',
   'O Articuno fica no ninho subterrâneo (Nest), uma sala própria do PUE sem grade nos arquivos de andares, ligada a esta área noroeste do B4F (a subzona b4f_nest_exit dos dados). Este pino marca a região do ninho, não a posição exata dentro da sala.':
@@ -6477,8 +6476,8 @@ export const EN_DICTIONARY = {
     'The named Victory Road sub-zones (victory_road_zones.json) do not match the scale/origin of the floor tile grid — their centres land on rock or outside the drawing — so they did not become pins, to avoid inventing positions. The pins here are the warps, objects and triggers checked tile by tile.',
   'A Caverna de Cerulean, andar por andar, desenhada da grade de tiles do jogo: o lago subterrâneo desenhado tile a tile, plataformas, pedras quebráveis, itens e o caminho até o covil do Mewtwo no B1F. Toque num pino para ver o que há ali.':
     "Cerulean Cave, floor by floor, drawn from the game tile grid: the underground lake drawn tile by tile, platforms, breakable rocks, items and the way to Mewtwo's den on B1F. Tap a pin to see what is there.",
-  'Os dados desta caverna são “raw” (grade/eventos da base FRLG que o PUE usa): cada pino foi conferido contra a grade, e o que não confirmou ficou fora. O covil do Mewtwo (Den) é uma sala própria sem grade nos arquivos — o pino marca a região oeste do B1F, não a posição exata. A tabela de selvagens do 2F vem vazia nos dados 1.0.9.':
-    "This cave's data is “raw” (grid/events from the FRLG base the PUE uses): every pin was checked against the grid, and anything unconfirmed was left out. Mewtwo's Den is a room of its own with no grid in the files — the pin marks the west B1F region, not the exact position. The 2F wild table is empty in the 1.0.9 data.",
+  'Os dados desta caverna são “raw” (grade/eventos da base FRLG que o PUE usa): cada pino foi conferido contra a grade, e o que não confirmou ficou fora. O covil do Mewtwo (Den) é uma sala própria sem grade nos arquivos — o pino marca a região oeste do B1F, não a posição exata. A tabela de selvagens do 2F vem vazia nos dados 1.0.11.':
+    "This cave's data is “raw” (grid/events from the FRLG base the PUE uses): every pin was checked against the grid, and anything unconfirmed was left out. Mewtwo's Den is a room of its own with no grid in the files — the pin marks the west B1F region, not the exact position. The 2F wild table is empty in the 1.0.11 data.",
   'As Ilhas Seafoam, andar por andar, desenhadas da grade de tiles do jogo: gelo e plataformas, o rio e o lago com as correntes desenhadas tile a tile (as setas mostram para onde a água empurra), cachoeiras, pedras empurráveis para parar a correnteza e o ninho do Articuno no B4F. Toque num pino para ver o que há ali.':
     "Seafoam Islands, floor by floor, drawn from the game tile grid: ice and platforms, the river and lake with currents drawn tile by tile (the arrows show where the water pushes you), waterfalls, pushable boulders to stop the current and Articuno's nest on B4F. Tap a pin to see what is there.",
   'O desenho usa os andares com a correnteza ativa; depois de empurrar as pedras, os dados têm grades “paradas” (b3f_stopped/b4f_stopped) que não viraram um segundo desenho. O ninho do Articuno (Nest) é sala própria sem grade — o pino marca a região noroeste do B4F. As entradas leste/oeste e o lago esculpido têm grade própria nos dados (seafoam_floors.json), sem eventos ligados a ela; por isso o mapa segue os 5 andares com warps e itens conferidos.':
