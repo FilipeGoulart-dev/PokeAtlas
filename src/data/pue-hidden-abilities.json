@@ -3,7 +3,7 @@
     "descricao": "Habilidade Oculta (Hidden Ability) por espécie do Project Ultimate Evolved.",
     "versao_jogo": "1.0.11",
     "extraido_em": "2026-12-22",
-    "fonte": "data/species.json do jogo (campo hidden_ability), extraído em 19 dez 2026 (somente leitura)",
+    "fonte": "data/species.json do jogo (campo hidden_ability), conferido em 22 dez 2026 contra a extração 1.0.11 (somente leitura)",
     "total_especies": 968,
     "com_hidden_ability": 812
   },
