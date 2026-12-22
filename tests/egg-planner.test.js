@@ -141,5 +141,8 @@ test('busca inversa explica mãe com oculta, Ditto e alvo sem oculta', () => {
   assert.ok(pikachu.partners.length > 100);
 
   const eevee = hiddenRoute(133);
-  assert.equal(eevee.hasHidden, false);
+  assert.equal(eevee.hasHidden, true);
+
+  const gastly = hiddenRoute(92);
+  assert.equal(gastly.hasHidden, false);
 });

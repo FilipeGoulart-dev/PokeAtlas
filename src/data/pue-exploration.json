@@ -689,11 +689,11 @@
       }
     },
     {
-      "id": "o_rio_escondido",
+      "id": "safari_rio_escondido",
       "title": "O Rio Escondido",
       "npc": "Pesquisadora Lina",
       "area": "ZONA SAFÁRI",
-      "summary": "Uma foto antiga mostra DUAS cachoeiras no vale do SAFÁRI; hoje só existe uma.",
+      "summary": "Uma foto antiga mostra DUAS cachoeiras no vale do SAFÁRI; hoje só existe uma. Ache as quatro inscrições gravadas (Centro, Leste, Oeste e Norte), observe a manada do mirante alto e descubra para onde foi a segunda queda. A LINA, na estação de pesquisa depois do túnel norte, guarda as anotações.",
       "prize": {
         "dinheiro": 3000,
         "itens": [
@@ -709,7 +709,7 @@
       }
     },
     {
-      "id": "um_forro_para_o_sino",
+      "id": "lavender_sino_forro",
       "title": "Um forro para o sino",
       "npc": "Artesã Íris",
       "area": "LAVENDER",
@@ -720,7 +720,7 @@
       }
     },
     {
-      "id": "o_sino_do_portao",
+      "id": "lavender_sino_portao",
       "title": "O sino do portão",
       "npc": "Artesã Íris",
       "area": "LAVENDER",
@@ -747,7 +747,7 @@
       }
     },
     {
-      "id": "uma_foto_para_a_vitrine",
+      "id": "celadon_foto_entrega",
       "title": "Uma foto para a vitrine",
       "npc": "Livreira Sônia",
       "area": "CELADON",
@@ -763,11 +763,11 @@
       }
     },
     {
-      "id": "o_porto_de_nico",
+      "id": "int_pal_porto",
       "title": "O porto de Nico",
       "npc": "Nico",
       "area": "CASA DA FAROLEIRA, PALLET",
-      "summary": "O Nico desenhou a costa de PALLET para um trabalho e a folha voltou com três círculos vermelhos em terra firme.",
+      "summary": "O Nico desenhou a costa de PALLET para um trabalho e a folha voltou com três círculos vermelhos em terra firme. A mãe dele diz que ali tinha barco. Confira a régua de marés na varanda dos fundos e desça à casa das boias, embaixo do farol, com o KRABBY da casa.",
       "prize": {
         "dinheiro": 350,
         "itens": []
@@ -805,12 +805,12 @@
     {
       "name": "Tauros",
       "type": "terrestre",
-      "speed": 8
+      "speed": 8.0
     },
     {
       "name": "Dodrio",
       "type": "terrestre",
-      "speed": 8
+      "speed": 8.0
     },
     {
       "name": "Kangaskhan",
@@ -820,17 +820,17 @@
     {
       "name": "Ninetales",
       "type": "terrestre",
-      "speed": 7
+      "speed": 7.0
     },
     {
       "name": "Ponyta",
       "type": "terrestre",
-      "speed": 7
+      "speed": 7.0
     },
     {
       "name": "Nidoking",
       "type": "terrestre e aquática",
-      "speed": 7
+      "speed": 7.0
     },
     {
       "name": "Venusaur",
@@ -844,7 +844,7 @@
     },
     {
       "name": "Nidoqueen",
-      "type": "terrestre",
+      "type": "terrestre e aquática",
       "speed": 6.5
     },
     {
@@ -855,7 +855,7 @@
     {
       "name": "Persian",
       "type": "terrestre",
-      "speed": 6
+      "speed": 6.0
     },
     {
       "name": "Rhydon",
@@ -880,12 +880,12 @@
     {
       "name": "Snorlax",
       "type": "terrestre",
-      "speed": 4
+      "speed": 4.0
     },
     {
       "name": "Aerodactyl",
       "type": "aérea",
-      "speed": 10
+      "speed": 10.0
     },
     {
       "name": "Dragonite",
@@ -895,22 +895,17 @@
     {
       "name": "Charizard",
       "type": "aérea",
-      "speed": 9
+      "speed": 9.0
     },
     {
       "name": "Pidgeot",
       "type": "aérea",
-      "speed": 9
+      "speed": 9.0
     },
     {
       "name": "Fearow",
       "type": "aérea",
       "speed": 8.5
-    },
-    {
-      "name": "Golbat",
-      "type": "aérea",
-      "speed": 8
     },
     {
       "name": "Pidgeotto",
@@ -920,7 +915,7 @@
     {
       "name": "Venomoth",
       "type": "aérea",
-      "speed": 7
+      "speed": 7.0
     },
     {
       "name": "Butterfree",
@@ -930,22 +925,22 @@
     {
       "name": "Seaking",
       "type": "aquática",
-      "speed": 7
+      "speed": 7.0
     },
     {
       "name": "Gyarados",
       "type": "aquática",
-      "speed": 8
+      "speed": 8.0
     },
     {
       "name": "Lapras",
       "type": "aquática",
-      "speed": 7
+      "speed": 7.0
     },
     {
       "name": "Tentacruel",
       "type": "aquática",
-      "speed": 7
+      "speed": 7.0
     },
     {
       "name": "Poliwhirl",
@@ -955,7 +950,7 @@
     {
       "name": "Poliwrath",
       "type": "terrestre e aquática",
-      "speed": 7
+      "speed": 7.0
     },
     {
       "name": "Seadra",
@@ -980,35 +975,197 @@
     {
       "name": "Zapdos",
       "type": "aérea",
-      "speed": 10
+      "speed": 10.0
     },
     {
       "name": "Moltres",
       "type": "aérea",
-      "speed": 10
-    },
-    {
-      "name": "Starmie",
-      "type": "aquática",
-      "speed": 7
+      "speed": 10.0
     },
     {
       "name": "Mewtwo",
       "type": "aérea",
-      "speed": 9
+      "speed": 9.0
     },
     {
       "name": "Entei",
       "type": "terrestre",
-      "speed": 9
+      "speed": 9.0
+    },
+    {
+      "name": "Starmie",
+      "type": "aquática",
+      "speed": 7.0
+    },
+    {
+      "name": "Feraligatr",
+      "type": "terrestre e aquática",
+      "speed": 6.5
+    },
+    {
+      "name": "Swampert",
+      "type": "terrestre e aquática",
+      "speed": 6.5
+    },
+    {
+      "name": "Sharpedo",
+      "type": "aquática",
+      "speed": 8.5
+    },
+    {
+      "name": "Mantine",
+      "type": "aquática",
+      "speed": 8.0
+    },
+    {
+      "name": "Dewgong",
+      "type": "aquática",
+      "speed": 7.0
+    },
+    {
+      "name": "Onix",
+      "type": "terrestre",
+      "speed": 6.0
     },
     {
       "name": "Ursaluna",
-      "type": "terrestre"
+      "type": "terrestre",
+      "speed": 6.5
     },
     {
       "name": "Wyrdeer",
-      "type": "terrestre"
+      "type": "terrestre",
+      "speed": 8.5
+    },
+    {
+      "name": "Gogoat",
+      "type": "terrestre",
+      "speed": 7.5
+    },
+    {
+      "name": "Stoutland",
+      "type": "terrestre",
+      "speed": 7.5
+    },
+    {
+      "name": "Typhlosion",
+      "type": "terrestre",
+      "speed": 7.5
+    },
+    {
+      "name": "Meganium",
+      "type": "terrestre",
+      "speed": 6.5
+    },
+    {
+      "name": "Golduck",
+      "type": "terrestre e aquática",
+      "speed": 7.0
+    },
+    {
+      "name": "Slowking",
+      "type": "terrestre e aquática",
+      "speed": 5.5
+    },
+    {
+      "name": "Quagsire",
+      "type": "terrestre e aquática",
+      "speed": 6.0
+    },
+    {
+      "name": "Seismitoad",
+      "type": "terrestre e aquática",
+      "speed": 6.5
+    },
+    {
+      "name": "Golisopod",
+      "type": "terrestre e aquática",
+      "speed": 6.5
+    },
+    {
+      "name": "Kingler",
+      "type": "terrestre e aquática",
+      "speed": 6.0
+    },
+    {
+      "name": "Drednaw",
+      "type": "terrestre e aquática",
+      "speed": 6.0
+    },
+    {
+      "name": "Araquanid",
+      "type": "terrestre e aquática",
+      "speed": 6.0
+    },
+    {
+      "name": "Cloyster",
+      "type": "aquática",
+      "speed": 6.5
+    },
+    {
+      "name": "Gorebyss",
+      "type": "aquática",
+      "speed": 7.5
+    },
+    {
+      "name": "Dragalge",
+      "type": "aquática",
+      "speed": 7.0
+    },
+    {
+      "name": "Clawitzer",
+      "type": "aquática",
+      "speed": 7.0
+    },
+    {
+      "name": "Steelix",
+      "type": "terrestre",
+      "speed": 6.0
+    },
+    {
+      "name": "Donphan",
+      "type": "terrestre",
+      "speed": 7.5
+    },
+    {
+      "name": "Sawsbuck",
+      "type": "terrestre",
+      "speed": 8.5
+    },
+    {
+      "name": "Stantler",
+      "type": "terrestre",
+      "speed": 8.0
+    },
+    {
+      "name": "Luxray",
+      "type": "terrestre",
+      "speed": 8.5
+    },
+    {
+      "name": "Manectric",
+      "type": "terrestre",
+      "speed": 8.5
+    },
+    {
+      "name": "Houndoom",
+      "type": "terrestre",
+      "speed": 8.5
+    },
+    {
+      "name": "Tyranitar",
+      "type": "terrestre",
+      "speed": 5.5
+    },
+    {
+      "name": "Aggron",
+      "type": "terrestre",
+      "speed": 5.0
+    },
+    {
+      "name": "Rhyperior",
+      "type": "terrestre",
+      "speed": 5.5
     }
   ],
   "westernBadges": 4,

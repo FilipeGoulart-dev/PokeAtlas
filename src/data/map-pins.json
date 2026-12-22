@@ -5256,7 +5256,7 @@
      "summary": "Uma foto emoldurada caiu no balcão de entregas da livraria. Ela mostra três arcos de alturas diferentes. Pergunte pela avenida (a loja de fotografia conhece as próprias impressões) e ache o lugar da foto."
     },
     {
-     "id": "uma_foto_para_a_vitrine",
+     "id": "celadon_foto_entrega",
      "title": "Uma foto para a vitrine",
      "npc": "Livreira Sônia",
      "area": "CELADON",
@@ -7958,11 +7958,11 @@
    "secrets": [],
    "requests": [
     {
-     "id": "o_rio_escondido",
+     "id": "safari_rio_escondido",
      "title": "O Rio Escondido",
      "npc": "Pesquisadora Lina",
      "area": "ZONA SAFÁRI",
-     "summary": "Uma foto antiga mostra DUAS cachoeiras no vale do SAFÁRI; hoje só existe uma."
+     "summary": "Uma foto antiga mostra DUAS cachoeiras no vale do SAFÁRI; hoje só existe uma. Ache as quatro inscrições gravadas (Centro, Leste, Oeste e Norte), observe a manada do mirante alto e descubra para onde foi a segunda queda. A LINA, na estação de pesquisa depois do túnel norte, guarda as anotações."
     }
    ],
    "trainers": []
@@ -10736,11 +10736,11 @@
      "summary": "A DONA CELESTE, do CHALÉ DAS ERVAS no leste de PALLET, pediu que você leve uma lata de chá à VOVÓ ROSA, que mora no lado leste de VIRIDIAN."
     },
     {
-     "id": "o_porto_de_nico",
+     "id": "int_pal_porto",
      "title": "O porto de Nico",
      "npc": "Nico",
      "area": "CASA DA FAROLEIRA, PALLET",
-     "summary": "O Nico desenhou a costa de PALLET para um trabalho e a folha voltou com três círculos vermelhos em terra firme."
+     "summary": "O Nico desenhou a costa de PALLET para um trabalho e a folha voltou com três círculos vermelhos em terra firme. A mãe dele diz que ali tinha barco. Confira a régua de marés na varanda dos fundos e desça à casa das boias, embaixo do farol, com o KRABBY da casa."
     }
    ],
    "trainers": []
@@ -10836,14 +10836,14 @@
    "secrets": [],
    "requests": [
     {
-     "id": "um_forro_para_o_sino",
+     "id": "lavender_sino_forro",
      "title": "Um forro para o sino",
      "npc": "Artesã Íris",
      "area": "LAVENDER",
      "summary": "O sino do portão dos Voluntários rachou e o toque assusta um POKÉMON tímido. A ÍRIS, da OFICINA DOS SINOS a leste do riacho, precisa de um forro de tecido: peça à MARTA, perto do varal da praça."
     },
     {
-     "id": "o_sino_do_portao",
+     "id": "lavender_sino_portao",
      "title": "O sino do portão",
      "npc": "Artesã Íris",
      "area": "LAVENDER",
