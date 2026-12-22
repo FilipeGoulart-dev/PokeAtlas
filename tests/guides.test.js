@@ -243,6 +243,7 @@ test('all 78 items have local images including the supplied Pokédex artwork', (
     ).file,
     'pokedex.png',
   );
+  assert.equal(itemImage({ name: 'Pokédex' }, moves.entries).file, 'pokedex.png');
 });
 test('display localization translates labels without modifying the supplied records', () => {
   assert.equal(displayItemName({ name: 'Hp Up' }), 'HP Up');

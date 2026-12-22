@@ -100,7 +100,15 @@ test('catálogo do jogo inclui as 52 TMs e os itens adicionais', async ({ page }
   await expect(page.locator('.item-card h2')).toHaveText('TM48 Skill Swap');
   await page.getByRole('button', { name: 'Limpar filtros', exact: true }).first().click();
   await page.getByLabel('Buscar itens').fill('Pokedex');
-  await expect(page.getByRole('heading', { name: 'Pokédex', exact: true })).toBeVisible();
+  const pokedex = page.locator('.item-card').filter({
+    has: page.getByRole('heading', { name: 'Pokédex', exact: true }),
+  });
+  await expect(pokedex).toBeVisible();
+  await expect(pokedex.locator('.item-art img')).toHaveAttribute('src', '/items/pokedex.png');
+  await expect
+    .poll(() => pokedex.locator('.item-art img').evaluate((image) => image.naturalWidth))
+    .toBeGreaterThan(0);
+  await expect(pokedex.locator('.item-art-missing')).toHaveCount(0);
   for (const [query, name] of [
     ['Flashlight', 'FLASHLIGHT'],
     ['Leftovers', 'Leftovers'],

@@ -50,6 +50,7 @@ test('dano da 1.0.4: fator 0,65, eficácia suavizada e firmeza de 65% do HP', ()
 
 test('mergulho tem 14 espécies e montarias legadas têm velocidade', () => {
   assert.equal(exploration.diving.length, 14);
+  assert.equal(new Set(exploration.mounts.map(({ name }) => name)).size, exploration.mounts.length);
   for (const name of [
     'Starmie',
     'Sharpedo',
