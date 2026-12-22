@@ -61,16 +61,25 @@ test('caça e diário guardam progresso ao reabrir a página', async ({ page }) 
   await expect(page.getByRole('link', { name: /Pontos de Feebas/ })).toHaveCount(0);
 
   await page.goto('/#pokedex');
+  // A barra lateral fica oculta atrás do menu: os grupos só existem no DOM
+  // com o menu aberto.
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await expect(page.getByRole('group', { name: 'REFERÊNCIA' })).toBeAttached();
   await expect(page.getByRole('link', { name: /Pontos de Feebas/ })).toHaveCount(0);
+  await page.keyboard.press('Escape');
   await page.getByRole('textbox', { name: 'Buscar Pokémon' }).fill('Feebas');
   await page.getByRole('button', { name: 'Ver detalhes de Feebas' }).click();
   await page.getByRole('tab', { name: 'Onde encontrar' }).click();
-  await expect(page.getByRole('heading', { name: 'Jogos oficiais' })).toBeVisible();
-  await page.getByRole('link', { name: 'Abrir diário dos Pontos de Feebas' }).click();
-  await expect(page.getByRole('dialog')).toHaveCount(0);
+  // Desde a PR #102 a ficha mostra os pontos de pesca do PUE (sem diário de
+  // pontos dos jogos oficiais); o diário vive na página Pontos de Feebas.
+  await expect(page.locator('.pokemon-locations')).toContainText('Pesca no PUE');
+  await expect(page.locator('.pokemon-locations')).toContainText('Lago da Rota 22');
+  await page.keyboard.press('Escape');
+  await page.goto('/#feebas');
+  await expect(page.locator('.feebas-point-current')).toContainText('Ponto 001');
   await page.getByRole('button', { name: 'Marcar como testado e avançar' }).click();
   await page.reload();
+  await page.locator('.feebas-point-log').waitFor();
   await expect(page.locator('.feebas-point-log')).toContainText('Ponto 001');
   await expect(page.locator('.feebas-point-current')).toContainText('Ponto 002');
 });

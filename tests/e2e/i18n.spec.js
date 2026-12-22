@@ -6,7 +6,10 @@ test.beforeEach(async ({ page }) => {
 
 test('alternador EN traduz menu e ferramenta, persiste e mantém a rota', async ({ page }) => {
   await page.goto('/#odds');
-  await expect(page.getByRole('heading', { name: 'Roteiro de captura.' })).toBeVisible();
+  // Página sob demanda: em ambiente frio o chunk pode passar dos 5s padrão.
+  await expect(page.getByRole('heading', { name: 'Roteiro de captura.' })).toBeVisible({
+    timeout: 20000,
+  });
   await expect(page.getByRole('tab', { name: 'Calculadora de odds' })).toHaveAttribute(
     'aria-selected',
     'true',
@@ -33,7 +36,9 @@ test('alternador EN traduz menu e ferramenta, persiste e mantém a rota', async 
   // Voltar para PT restaura o português.
   await page.getByRole('button', { name: 'Close menu' }).first().click();
   await page.getByRole('button', { name: 'PT', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Roteiro de captura.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Roteiro de captura.' })).toBeVisible({
+    timeout: 20000,
+  });
   await expect(page.getByRole('tab', { name: 'Calculadora de odds' })).toHaveAttribute(
     'aria-selected',
     'true',
