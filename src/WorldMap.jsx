@@ -125,6 +125,15 @@ const pinTypeLabel = Object.fromEntries(PIN_TYPES.map(({ id, label }) => [id, la
 
 // Selos das camadas dentro da própria plaquinha/pino (faixa inferior da
 // peça), para nenhum selo flutuar sobre a plaquinha ou o ponto vizinho.
+function MissingBadge({ count }) {
+  if (!count) return null;
+  return (
+    <span className="map-missing-badge" aria-hidden="true">
+      {count > 99 ? '99+' : count}
+    </span>
+  );
+}
+
 function PinBadges({ badges, activeType }) {
   if (!badges.length) return null;
   return (
@@ -589,6 +598,10 @@ export default function WorldMap({
                       : `${groupsById.get(place.target).pt} · ${place.display}`;
                   const types = pinTypesByDestination.get(place.target) ?? [];
                   const badges = types.filter((type) => type !== 'encounters');
+                  // O selo de faltantes vive no modo "só o que falta capturar":
+                  // fora dele, some da plaquinha para não poluir o mapa nem
+                  // quebrar o layout sem sobreposições dos marcadores.
+                  const missingCount = missingOnly ? (missing[place.target] ?? 0) : 0;
                   const filteredOut = pinType !== 'all' && !types.includes(pinType);
                   return (
                     <button
@@ -627,12 +640,14 @@ export default function WorldMap({
                             </small>
                             <strong>{place.plaque}</strong>
                             <PinBadges badges={badges} activeType={pinType} />
+                            <MissingBadge count={missingCount} />
                           </span>
                         </span>
                       ) : route ? (
                         <span className="pue-route-pin">
                           <span className="pue-route-number">{place.plaque}</span>
                           <PinBadges badges={badges} activeType={pinType} />
+                          <MissingBadge count={missingCount} />
                         </span>
                       ) : place.entrance ? (
                         <span className="pue-entry-plaque">
@@ -641,11 +656,13 @@ export default function WorldMap({
                             {place.plaque}
                           </span>
                           <PinBadges badges={badges} activeType={pinType} />
+                          <MissingBadge count={missingCount} />
                         </span>
                       ) : (
                         <span className="pue-poi-pin">
                           <MapPin size={12} />
                           <PinBadges badges={badges} activeType={pinType} />
+                          <MissingBadge count={missingCount} />
                         </span>
                       )}
                     </button>
