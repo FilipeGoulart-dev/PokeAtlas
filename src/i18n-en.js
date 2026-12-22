@@ -1175,8 +1175,8 @@ export const EN_DICTIONARY = {
   'Capture Garchomp, da linha adicionada pelo mod Coop.':
     'Catch Garchomp, from the line added by the Coop mod.',
   'Capture Omanyte, Kabuto e Aerodactyl.': 'Catch Omanyte, Kabuto and Aerodactyl.',
-  'Capture Relicanth, do encontro único nas Profundezas de Cerulean. (Mew e Mewtwo seguem indisponíveis no PUE.)':
-    'Catch Relicanth, from the one-time encounter in the Cerulean Depths. (Mew and Mewtwo remain unavailable in PUE.)',
+  'Capture Relicanth, do encontro único nas Profundezas de Cerulean. (Mew segue indisponível no PUE.)':
+    'Catch Relicanth, from the one-time encounter in the Cerulean Depths. (Mew remains unavailable in PUE.)',
   'Capture todas as espécies de um destino do mapa.': 'Catch every species from a map destination.',
   'Capture todos os Pokémon de Kanto.': 'Catch every Pokémon in Kanto.',
   'Capture um Diglett na Diglett’s Cave. O tipo Terra é imune a Elétrico. Use Cut para chegar ao ginásio; encontre os dois interruptores vizinhos nas lixeiras.':
@@ -2010,6 +2010,9 @@ export const EN_DICTIONARY = {
     'Cargo labels from the S.S. Anne hold. Someone stuck a Hoenn address over “Team Aqua”.',
   EV: 'EV',
   'EV de': 'EV of',
+  'Evento da História': 'Story event',
+  'Evento único pós-Liga: como campeão, fale com Blaine na entrada da Caverna de Cerulean para liberar a passagem ao covil. Lá, você e Blaine enfrentam o Mewtwo Nv. 90 juntos — durante a luta, ele rebate qualquer Poké Bola. No fim, após a aparição de Mew, você tem 6 segundos para jogar uma bola: vencendo a luta, a captura é garantida com qualquer bola; perdendo, a chance é de 25% (Poké), 33% (Great), 50% (Ultra) ou 100% (Master). Sem nenhuma dessas bolas, Blaine entrega uma Ultra Ball. Se ele escapar, não volta: é uma única chance.':
+    'One-time post-League event: as champion, talk to Blaine at the Cerulean Cave entrance to open the way to the den. There, you and Blaine face the Lv. 90 Mewtwo together — during the fight, it deflects any Poké Ball. At the end, after Mew appears, you have 6 seconds to throw a ball: win the fight and the catch is guaranteed with any ball; lose, and the chance is 25% (Poké), 33% (Great), 50% (Ultra) or 100% (Master). With none of those balls, Blaine hands you an Ultra Ball. If it escapes, it never comes back: you get a single chance.',
   'Evento opcional de Ralts': 'Optional Ralts event',
   'Evento opcional de Riolu': 'Optional Riolu event',
   'Eventos aleatórios do mapa:': 'Random map events:',
@@ -2721,6 +2724,8 @@ export const EN_DICTIONARY = {
   'Meus alvos': 'My targets',
   'Meus cenários': 'My scenarios',
   'Meus favoritos': 'My Favorites',
+  'Mewtwo espera no covil da Caverna de Cerulean, mas só para quem já venceu a Liga: Blaine abre a passagem e luta ao seu lado contra o Nv. 90, que rebate Poké Bolas durante a luta. No fim do evento, uma única bola decide: captura garantida se você venceu a luta — e, se ele escapar, não volta. Mew aparece na cena final do evento, mas segue sem captura no jogo.':
+    'Mewtwo waits in the Cerulean Cave den, but only for those who have already won the League: Blaine opens the way and fights at your side against the Lv. 90, which deflects Poké Balls during the battle. At the end of the event, a single ball decides it: a guaranteed catch if you won the fight — and if it escapes, it never comes back. Mew appears in the event’s final scene, but it still cannot be caught in the game.',
   'Milk e 3 pares de frutas de sabores distintos':
     'Milk and 3 pairs of fruits with different flavors',
   Mímica: 'Mimic',
@@ -3101,8 +3106,6 @@ export const EN_DICTIONARY = {
     'The destination of explorers and the gateway to the Safari Zone.',
   'O documento informa os encontros destas áreas, mas não permite posicioná-las com segurança no mapa. Os registros continuam disponíveis aqui.':
     "The document lists these areas' encounters but doesn't allow placing them safely on the map. The records remain available here.",
-  'O evento de Mewtwo no covil da Caverna de Cerulean está desativado na História PUE.':
-    'The Mewtwo event in the Cerulean Cave den is disabled in the PUE Story.',
   'O filhote nasce no nível 5.': 'The baby hatches at level 5.',
   'O fôlego recupera 10% do PP restante por segundo, ou 8% sob paralisia. A esquiva pausa essa recuperação por 0,5 s e a exaustão por 2 s.':
     'Stamina recovers 10% of remaining PP per second, or 8% while paralyzed. Dodging pauses this recovery for 0.5 s and exhaustion for 2 s.',

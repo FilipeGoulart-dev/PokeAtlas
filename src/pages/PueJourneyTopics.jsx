@@ -517,7 +517,13 @@ export function SecretsTopics({ onPokemon }) {
             Relicanth tem um encontro único nas Profundezas de Cerulean, acessíveis com mergulho; o
             nível acompanha o do seu Pokémon mais forte, respeitando o teto por insígnias.
           </li>
-          <li>Mew e Mewtwo seguem indisponíveis no PUE {release.currentVersion}.</li>
+          <li>
+            Mewtwo espera no covil da Caverna de Cerulean, mas só para quem já venceu a Liga:
+            Blaine abre a passagem e luta ao seu lado contra o Nv. 90, que rebate Poké Bolas
+            durante a luta. No fim do evento, uma única bola decide: captura garantida se você
+            venceu a luta — e, se ele escapar, não volta. Mew aparece na cena final do evento,
+            mas segue sem captura no jogo.
+          </li>
         </ul>
         <p>
           <strong>Eventos aleatórios do mapa:</strong> ao ar livre (fora do Safári e do Platô

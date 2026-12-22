@@ -450,6 +450,10 @@ const statics = [
     species[name].dex_no,
     {
       place, level: encounterLevels[uid] ?? Number(match[1]), flag, nodeId, scripted: name === 'Mewtwo',
+      ...(name === 'Mewtwo' && {
+        method: 'Evento da História',
+        note: 'Evento único pós-Liga: como campeão, fale com Blaine na entrada da Caverna de Cerulean para liberar a passagem ao covil. Lá, você e Blaine enfrentam o Mewtwo Nv. 90 juntos — durante a luta, ele rebate qualquer Poké Bola. No fim, após a aparição de Mew, você tem 6 segundos para jogar uma bola: vencendo a luta, a captura é garantida com qualquer bola; perdendo, a chance é de 25% (Poké), 33% (Great), 50% (Ultra) ou 100% (Master). Sem nenhuma dessas bolas, Blaine entrega uma Ultra Ball. Se ele escapar, não volta: é uma única chance.',
+      }),
       ...(uid && hasBossEggs && {
         method: 'Ovo de chefe',
         note: 'Libere a ave no terraço da Silph Co. e vença-a no habitat. Com espaço no time ou no PC, o primeiro ovo é garantido. Depois, a chance é de 20% por vitória. A ave reaparece em três dias do jogo. O ovo leva 1.280 passos para chocar no nível 5.',

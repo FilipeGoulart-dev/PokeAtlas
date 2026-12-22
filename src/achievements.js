@@ -93,7 +93,7 @@ export function computeAchievements(state) {
     [
       'legends',
       'Encontro raro',
-      'Capture Relicanth, do encontro único nas Profundezas de Cerulean. (Mew e Mewtwo seguem indisponíveis no PUE.)',
+      'Capture Relicanth, do encontro único nas Profundezas de Cerulean. (Mew segue indisponível no PUE.)',
       has(owned, [369]) ? 1 : 0,
       1,
     ],
