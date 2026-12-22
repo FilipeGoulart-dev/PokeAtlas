@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { MapPin, Info, Sun, Moon, Clock, ArrowUpRight } from 'lucide-react';
 import locations from './data/pba-locations.js';
 import { encounterMapHref, mapEncounterMethod } from './kantoMap.js';
@@ -12,6 +12,8 @@ import {
   formatSourceDate,
   periodLabels,
 } from './locations';
+
+const FeebasFishing = lazy(() => import('./components/FeebasFishing.jsx'));
 
 function formatWeight(value) {
   return new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(value);
@@ -98,6 +100,8 @@ export default function PokemonLocations({ p, onMapLink, onAddCaptureTarget, pla
   const filtered = filterWikiEncounters(encounters, period);
   const fixed = staticEncounters[p.id];
   const guideEncounter = guideReference.specialEncounters[p.id];
+  const isFeebas = p.id === 349;
+  const showNoWildRecords = encounters.length === 0 && !isFeebas && !(fixed && !fixed.scripted);
   return (
     <section className="pokemon-locations" aria-label="Localizações do Pokémon">
       <div className="location-filter">
@@ -140,19 +144,24 @@ export default function PokemonLocations({ p, onMapLink, onAddCaptureTarget, pla
         </div>
       )}
       {!fixed && guideEncounter && <p className="info-note">{guideEncounter}</p>}
-      {!entry ? (
+      {isFeebas && (
+        <Suspense fallback={<p className="subtle">Carregando dados de pesca…</p>}>
+          <FeebasFishing onMapLink={onMapLink} />
+        </Suspense>
+      )}
+      {!entry && !isFeebas ? (
         <div className="wiki-pending location-empty">
           <MapPin size={20} />
           <p>Não há dados de encontro de {p.name} nas tabelas do projeto.</p>
           <small>A presença na Pokédex nacional não confirma a disponibilidade no jogo.</small>
         </div>
-      ) : encounters.length === 0 && fixed && !fixed.scripted ? null : encounters.length === 0 ? (
+      ) : showNoWildRecords ? (
         <div className="wiki-no-records location-empty">
           <Info size={20} />
           <p>Sem registro de encontro selvagem nas tabelas do projeto.</p>
           <small>Isso não exclui obtenção por evolução, presente ou evento.</small>
         </div>
-      ) : (
+      ) : encounters.length === 0 ? null : (
         <>
           {filtered.length ? (
             <>
@@ -180,21 +189,25 @@ export default function PokemonLocations({ p, onMapLink, onAddCaptureTarget, pla
           )}
         </>
       )}
-      <p className="fine-print">
-        O peso é o valor do slot na tabela de encontros, não uma porcentagem de chance. Os locais,
-        níveis, horários e condições vêm dos arquivos do PUE.
-      </p>
+      {(!isFeebas || encounters.length > 0) && (
+        <p className="fine-print">
+          O peso é o valor do slot na tabela de encontros, não uma porcentagem de chance. Os locais,
+          níveis, horários e condições vêm dos arquivos do PUE.
+        </p>
+      )}
       {encounters.some(({ scalesWithParty }) => scalesWithParty) && (
         <p className="info-note">
           Os níveis selvagens vão do nível ajustado da equipe menos três até esse nível, com mínimo
           de 2. {encounterCeilingNote}
         </p>
       )}
-      <footer className="wiki-location-footer">
-        <span className="wiki-original-link" title={locations.source.name}>
-          Dados do jogo · {formatSourceDate(locations.source.extractedAt)}
-        </span>
-      </footer>
+      {(!isFeebas || encounters.length > 0) && (
+        <footer className="wiki-location-footer">
+          <span className="wiki-original-link" title={locations.source.name}>
+            Dados do jogo · {formatSourceDate(locations.source.extractedAt)}
+          </span>
+        </footer>
+      )}
     </section>
   );
 }
