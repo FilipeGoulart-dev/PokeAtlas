@@ -70,12 +70,12 @@ test('system preference is the initial theme, but explicit light choice persists
   await page.getByRole('button', { name: 'Ativar tema claro', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'light');
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f8f9f6');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#edf0f2');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('.pokemon-card').first()).toHaveCSS(
     'background-color',
-    'rgb(255, 255, 255)',
+    'rgb(248, 249, 247)',
   );
 });
 
@@ -140,6 +140,37 @@ test('dark palette keeps text readable across the Pokédex, map, guide and train
   ]);
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+test('light palette keeps text readable across the Pokédex and map', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  // Fundo da página suavizado e cartão em off-white (não mais branco puro).
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(237, 240, 242)');
+  // Mede o texto corrido das superfícies novas (fundo, cartões, barra
+  // lateral). Os acentos de design do tema claro (cores de tipo, laranja do
+  // item ativo, valores em bronze) são pré-existentes e ficam fora desta
+  // medição — no tema escuro eles são medidos pelo teste acima.
+  await expectReadable(page, [
+    '.profile-text strong',
+    '.profile-text small',
+    '.card-bottom h3',
+    '.search-box input',
+    '.journey-card h3',
+    '.journey-card > p',
+  ]);
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
+  await page.getByRole('button', { name: 'Mapa de encontros', exact: true }).click();
+  await page.locator('.destination-panel h2').first().waitFor();
+  await expectReadable(page, [
+    '.page-title h1',
+    '.page-title p',
+    '.destination-panel h2',
+    '.map-encounter-copy > strong',
+    '.map-encounter-copy > small',
+    '.region-filters select',
+  ]);
 });
 
 test('dark dialogs, encounters and mobile trainer editor use the same readable surfaces', async ({

@@ -30,8 +30,8 @@ export default defineConfig(({ command, isPreview }) => ({
         description:
           'Pokédex, mapa de encontros, Guia da Jornada e simuladores de Project Ultimate Evolved.',
         lang: 'pt-BR',
-        theme_color: '#f8f9f6',
-        background_color: '#f8f9f6',
+        theme_color: '#edf0f2',
+        background_color: '#edf0f2',
         display: 'standalone',
         categories: ['games', 'entertainment', 'education'],
         icons: [
