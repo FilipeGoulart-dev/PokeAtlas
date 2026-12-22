@@ -18,18 +18,19 @@
   background: var(--bg);
   font-synthesis: none;
   font-weight: 400;
-  /* Tema claro suavizado: fundo cinza-azulado macio, cartões em off-white
-     (mais claros que o fundo, como o painel é mais claro que o fundo no
-     tema escuro) e superfícies internas um degrau abaixo do cartão. */
-  --bg: #edf0f2;
-  --panel: #f8f9f7;
-  --text: #2c3431;
-  --muted: #646a64;
-  --line: #d8ddd8;
+  /* Tema claro "azul nevoeiro": fundo azul-acinzentado macio, cartões em
+     off-white azulado (mais claros que o fundo, como o painel é mais claro
+     que o fundo no tema escuro), barra lateral entre o fundo e o cartão e
+     superfícies internas um degrau abaixo do fundo. */
+  --bg: #dde5ec;
+  --panel: #f0f4f7;
+  --text: #29333c;
+  --muted: #525f6b;
+  --line: #b7c6d2;
   --orange: #e97850;
   --soft-orange: #fdf0e9;
   --green: #426956;
-  --sidebar: #f3f5f3;
+  --sidebar: #e9eff4;
   --radius: 14px;
 }
 * {
