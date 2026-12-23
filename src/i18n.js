@@ -424,6 +424,19 @@ const PATTERNS = [
     /^Rotas (\d+) e (\d+) (de dia|à noite)$/,
     (_, a, b, period) => `Routes ${a} and ${b} ${period === 'de dia' ? 'by day' : 'at night'}`,
   ],
+  // Depois da Liga (#pos-liga): detalhes dinâmicos da checklist.
+  [
+    /^Seu save registra (\d+) ovos desta ave\.$/,
+    (_, n) => `Your save records ${n} eggs from this bird.`,
+  ],
+  [
+    /^Seu save registra (\d+) vitória\(s\) sobre a Guardiã\.$/,
+    (_, n) => `Your save records ${n} win(s) over the Guardian.`,
+  ],
+  [
+    /^Seu save registra (\d+) de 3 baús secretos abertos\.$/,
+    (_, n) => `Your save records ${n} of 3 secret chests opened.`,
+  ],
 ];
 
 export function translateText(text, dictionary = EN_DICTIONARY) {
