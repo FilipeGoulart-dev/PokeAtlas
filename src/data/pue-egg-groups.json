@@ -1,0 +1,5213 @@
+{
+ "_meta": {
+  "descricao": "Grupos de ovo (Egg Groups) das espécies do Project Ultimate Evolved, com os bloqueios de criação (lendários, bebês e grupo no-eggs).",
+  "versao_jogo": "1.0.11",
+  "extraido_em": "2026-12-23",
+  "fonte": "data/pue_creche.json do jogo (grupos baixados pelo próprio jogo da PokeAPI), cruzado com as 964 espécies de data/species.json; regras de casal em arena_advanced/creche.gd",
+  "total_especies": 964,
+  "total_grupos": 15
+ },
+ "species": {
+  "1": {
+   "grupos": [
+    "monster",
+    "plant"
+   ]
+  },
+  "2": {
+   "grupos": [
+    "monster",
+    "plant"
+   ]
+  },
+  "3": {
+   "grupos": [
+    "monster",
+    "plant"
+   ]
+  },
+  "4": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "5": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "6": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "7": {
+   "grupos": [
+    "monster",
+    "water1"
+   ]
+  },
+  "8": {
+   "grupos": [
+    "monster",
+    "water1"
+   ]
+  },
+  "9": {
+   "grupos": [
+    "monster",
+    "water1"
+   ]
+  },
+  "10": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "11": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "12": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "13": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "14": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "15": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "16": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "17": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "18": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "19": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "20": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "21": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "22": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "23": {
+   "grupos": [
+    "ground",
+    "dragon"
+   ]
+  },
+  "24": {
+   "grupos": [
+    "ground",
+    "dragon"
+   ]
+  },
+  "25": {
+   "grupos": [
+    "ground",
+    "fairy"
+   ]
+  },
+  "26": {
+   "grupos": [
+    "ground",
+    "fairy"
+   ]
+  },
+  "27": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "28": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "29": {
+   "grupos": [
+    "monster",
+    "ground"
+   ]
+  },
+  "30": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "31": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "32": {
+   "grupos": [
+    "monster",
+    "ground"
+   ]
+  },
+  "33": {
+   "grupos": [
+    "monster",
+    "ground"
+   ]
+  },
+  "34": {
+   "grupos": [
+    "monster",
+    "ground"
+   ]
+  },
+  "35": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "36": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "37": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "38": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "39": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "40": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "41": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "42": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "43": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "44": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "45": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "46": {
+   "grupos": [
+    "bug",
+    "plant"
+   ]
+  },
+  "47": {
+   "grupos": [
+    "bug",
+    "plant"
+   ]
+  },
+  "48": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "49": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "50": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "51": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "52": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "53": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "54": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "55": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "56": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "57": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "58": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "59": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "60": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "61": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "62": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "63": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "64": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "65": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "66": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "67": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "68": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "69": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "70": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "71": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "72": {
+   "grupos": [
+    "water3"
+   ]
+  },
+  "73": {
+   "grupos": [
+    "water3"
+   ]
+  },
+  "74": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "75": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "76": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "77": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "78": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "79": {
+   "grupos": [
+    "monster",
+    "water1"
+   ]
+  },
+  "80": {
+   "grupos": [
+    "monster",
+    "water1"
+   ]
+  },
+  "81": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "82": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "83": {
+   "grupos": [
+    "flying",
+    "ground"
+   ]
+  },
+  "84": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "85": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "86": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "87": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "88": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "89": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "90": {
+   "grupos": [
+    "water3"
+   ]
+  },
+  "91": {
+   "grupos": [
+    "water3"
+   ]
+  },
+  "92": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "93": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "94": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "95": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "96": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "97": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "98": {
+   "grupos": [
+    "water3"
+   ]
+  },
+  "99": {
+   "grupos": [
+    "water3"
+   ]
+  },
+  "100": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "101": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "102": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "103": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "104": {
+   "grupos": [
+    "monster"
+   ]
+  },
+  "105": {
+   "grupos": [
+    "monster"
+   ]
+  },
+  "106": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "107": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "108": {
+   "grupos": [
+    "monster"
+   ]
+  },
+  "109": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "110": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "111": {
+   "grupos": [
+    "monster",
+    "ground"
+   ]
+  },
+  "112": {
+   "grupos": [
+    "monster",
+    "ground"
+   ]
+  },
+  "113": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "114": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "115": {
+   "grupos": [
+    "monster"
+   ]
+  },
+  "116": {
+   "grupos": [
+    "water1",
+    "dragon"
+   ]
+  },
+  "117": {
+   "grupos": [
+    "water1",
+    "dragon"
+   ]
+  },
+  "118": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "119": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "120": {
+   "grupos": [
+    "water3"
+   ]
+  },
+  "121": {
+   "grupos": [
+    "water3"
+   ]
+  },
+  "122": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "123": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "124": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "125": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "126": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "127": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "128": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "129": {
+   "grupos": [
+    "water2",
+    "dragon"
+   ]
+  },
+  "130": {
+   "grupos": [
+    "water2",
+    "dragon"
+   ]
+  },
+  "131": {
+   "grupos": [
+    "monster",
+    "water1"
+   ]
+  },
+  "132": {
+   "grupos": [
+    "ditto"
+   ]
+  },
+  "133": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "134": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "135": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "136": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "137": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "138": {
+   "grupos": [
+    "water1",
+    "water3"
+   ]
+  },
+  "139": {
+   "grupos": [
+    "water1",
+    "water3"
+   ]
+  },
+  "140": {
+   "grupos": [
+    "water1",
+    "water3"
+   ]
+  },
+  "141": {
+   "grupos": [
+    "water1",
+    "water3"
+   ]
+  },
+  "142": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "143": {
+   "grupos": [
+    "monster"
+   ]
+  },
+  "144": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "145": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "146": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "147": {
+   "grupos": [
+    "water1",
+    "dragon"
+   ]
+  },
+  "148": {
+   "grupos": [
+    "water1",
+    "dragon"
+   ]
+  },
+  "149": {
+   "grupos": [
+    "water1",
+    "dragon"
+   ]
+  },
+  "150": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "151": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "152": {
+   "grupos": [
+    "monster",
+    "plant"
+   ]
+  },
+  "153": {
+   "grupos": [
+    "monster",
+    "plant"
+   ]
+  },
+  "154": {
+   "grupos": [
+    "monster",
+    "plant"
+   ]
+  },
+  "155": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "156": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "157": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "158": {
+   "grupos": [
+    "monster",
+    "water1"
+   ]
+  },
+  "159": {
+   "grupos": [
+    "monster",
+    "water1"
+   ]
+  },
+  "160": {
+   "grupos": [
+    "monster",
+    "water1"
+   ]
+  },
+  "161": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "162": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "163": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "164": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "165": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "166": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "167": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "168": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "169": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "170": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "171": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "172": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "173": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "174": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "175": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "176": {
+   "grupos": [
+    "flying",
+    "fairy"
+   ]
+  },
+  "177": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "178": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "179": {
+   "grupos": [
+    "monster",
+    "ground"
+   ]
+  },
+  "180": {
+   "grupos": [
+    "monster",
+    "ground"
+   ]
+  },
+  "181": {
+   "grupos": [
+    "monster",
+    "ground"
+   ]
+  },
+  "182": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "183": {
+   "grupos": [
+    "water1",
+    "fairy"
+   ]
+  },
+  "184": {
+   "grupos": [
+    "water1",
+    "fairy"
+   ]
+  },
+  "185": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "186": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "187": {
+   "grupos": [
+    "fairy",
+    "plant"
+   ]
+  },
+  "188": {
+   "grupos": [
+    "fairy",
+    "plant"
+   ]
+  },
+  "189": {
+   "grupos": [
+    "fairy",
+    "plant"
+   ]
+  },
+  "190": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "191": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "192": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "193": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "194": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "195": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "196": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "197": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "198": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "199": {
+   "grupos": [
+    "monster",
+    "water1"
+   ]
+  },
+  "200": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "201": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "202": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "203": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "204": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "205": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "206": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "207": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "208": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "209": {
+   "grupos": [
+    "ground",
+    "fairy"
+   ]
+  },
+  "210": {
+   "grupos": [
+    "ground",
+    "fairy"
+   ]
+  },
+  "211": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "212": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "213": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "214": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "215": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "216": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "217": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "218": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "219": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "220": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "221": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "222": {
+   "grupos": [
+    "water1",
+    "water3"
+   ]
+  },
+  "223": {
+   "grupos": [
+    "water1",
+    "water2"
+   ]
+  },
+  "224": {
+   "grupos": [
+    "water1",
+    "water2"
+   ]
+  },
+  "225": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "226": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "227": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "228": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "229": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "230": {
+   "grupos": [
+    "water1",
+    "dragon"
+   ]
+  },
+  "231": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "232": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "233": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "234": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "235": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "236": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "237": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "238": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "239": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "240": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "241": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "242": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "243": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "244": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "245": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "246": {
+   "grupos": [
+    "monster"
+   ]
+  },
+  "247": {
+   "grupos": [
+    "monster"
+   ]
+  },
+  "248": {
+   "grupos": [
+    "monster"
+   ]
+  },
+  "249": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "250": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "251": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "252": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "253": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "254": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "255": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "256": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "257": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "258": {
+   "grupos": [
+    "monster",
+    "water1"
+   ]
+  },
+  "259": {
+   "grupos": [
+    "monster",
+    "water1"
+   ]
+  },
+  "260": {
+   "grupos": [
+    "monster",
+    "water1"
+   ]
+  },
+  "261": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "262": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "263": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "264": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "265": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "266": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "267": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "268": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "269": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "270": {
+   "grupos": [
+    "water1",
+    "plant"
+   ]
+  },
+  "271": {
+   "grupos": [
+    "water1",
+    "plant"
+   ]
+  },
+  "272": {
+   "grupos": [
+    "water1",
+    "plant"
+   ]
+  },
+  "273": {
+   "grupos": [
+    "ground",
+    "plant"
+   ]
+  },
+  "274": {
+   "grupos": [
+    "ground",
+    "plant"
+   ]
+  },
+  "275": {
+   "grupos": [
+    "ground",
+    "plant"
+   ]
+  },
+  "276": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "277": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "278": {
+   "grupos": [
+    "water1",
+    "flying"
+   ]
+  },
+  "279": {
+   "grupos": [
+    "water1",
+    "flying"
+   ]
+  },
+  "280": {
+   "grupos": [
+    "humanshape",
+    "indeterminate"
+   ]
+  },
+  "281": {
+   "grupos": [
+    "humanshape",
+    "indeterminate"
+   ]
+  },
+  "282": {
+   "grupos": [
+    "humanshape",
+    "indeterminate"
+   ]
+  },
+  "283": {
+   "grupos": [
+    "water1",
+    "bug"
+   ]
+  },
+  "284": {
+   "grupos": [
+    "water1",
+    "bug"
+   ]
+  },
+  "285": {
+   "grupos": [
+    "fairy",
+    "plant"
+   ]
+  },
+  "286": {
+   "grupos": [
+    "fairy",
+    "plant"
+   ]
+  },
+  "287": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "288": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "289": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "290": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "291": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "292": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "293": {
+   "grupos": [
+    "monster",
+    "ground"
+   ]
+  },
+  "294": {
+   "grupos": [
+    "monster",
+    "ground"
+   ]
+  },
+  "295": {
+   "grupos": [
+    "monster",
+    "ground"
+   ]
+  },
+  "296": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "297": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "298": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "299": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "300": {
+   "grupos": [
+    "ground",
+    "fairy"
+   ]
+  },
+  "301": {
+   "grupos": [
+    "ground",
+    "fairy"
+   ]
+  },
+  "302": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "303": {
+   "grupos": [
+    "ground",
+    "fairy"
+   ]
+  },
+  "304": {
+   "grupos": [
+    "monster"
+   ]
+  },
+  "305": {
+   "grupos": [
+    "monster"
+   ]
+  },
+  "306": {
+   "grupos": [
+    "monster"
+   ]
+  },
+  "307": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "308": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "309": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "310": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "311": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "312": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "313": {
+   "grupos": [
+    "bug",
+    "humanshape"
+   ]
+  },
+  "314": {
+   "grupos": [
+    "bug",
+    "humanshape"
+   ]
+  },
+  "315": {
+   "grupos": [
+    "fairy",
+    "plant"
+   ]
+  },
+  "316": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "317": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "318": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "319": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "320": {
+   "grupos": [
+    "ground",
+    "water2"
+   ]
+  },
+  "321": {
+   "grupos": [
+    "ground",
+    "water2"
+   ]
+  },
+  "322": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "323": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "324": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "325": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "326": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "327": {
+   "grupos": [
+    "ground",
+    "humanshape"
+   ]
+  },
+  "328": {
+   "grupos": [
+    "bug",
+    "dragon"
+   ]
+  },
+  "329": {
+   "grupos": [
+    "bug",
+    "dragon"
+   ]
+  },
+  "330": {
+   "grupos": [
+    "bug",
+    "dragon"
+   ]
+  },
+  "331": {
+   "grupos": [
+    "plant",
+    "humanshape"
+   ]
+  },
+  "332": {
+   "grupos": [
+    "plant",
+    "humanshape"
+   ]
+  },
+  "333": {
+   "grupos": [
+    "flying",
+    "dragon"
+   ]
+  },
+  "334": {
+   "grupos": [
+    "flying",
+    "dragon"
+   ]
+  },
+  "335": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "336": {
+   "grupos": [
+    "ground",
+    "dragon"
+   ]
+  },
+  "337": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "338": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "339": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "340": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "341": {
+   "grupos": [
+    "water1",
+    "water3"
+   ]
+  },
+  "342": {
+   "grupos": [
+    "water1",
+    "water3"
+   ]
+  },
+  "343": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "344": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "345": {
+   "grupos": [
+    "water3"
+   ]
+  },
+  "346": {
+   "grupos": [
+    "water3"
+   ]
+  },
+  "347": {
+   "grupos": [
+    "water3"
+   ]
+  },
+  "348": {
+   "grupos": [
+    "water3"
+   ]
+  },
+  "349": {
+   "grupos": [
+    "water1",
+    "dragon"
+   ]
+  },
+  "350": {
+   "grupos": [
+    "water1",
+    "dragon"
+   ]
+  },
+  "351": {
+   "grupos": [
+    "fairy",
+    "indeterminate"
+   ]
+  },
+  "352": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "353": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "354": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "355": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "356": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "357": {
+   "grupos": [
+    "monster",
+    "plant"
+   ]
+  },
+  "358": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "359": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "360": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "361": {
+   "grupos": [
+    "fairy",
+    "mineral"
+   ]
+  },
+  "362": {
+   "grupos": [
+    "fairy",
+    "mineral"
+   ]
+  },
+  "363": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "364": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "365": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "366": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "367": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "368": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "369": {
+   "grupos": [
+    "water1",
+    "water2"
+   ]
+  },
+  "370": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "371": {
+   "grupos": [
+    "dragon"
+   ]
+  },
+  "372": {
+   "grupos": [
+    "dragon"
+   ]
+  },
+  "373": {
+   "grupos": [
+    "dragon"
+   ]
+  },
+  "374": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "375": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "376": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "377": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "378": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "379": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "380": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "381": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "382": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "383": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "384": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "385": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "386": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "387": {
+   "grupos": [
+    "monster",
+    "plant"
+   ]
+  },
+  "388": {
+   "grupos": [
+    "monster",
+    "plant"
+   ]
+  },
+  "389": {
+   "grupos": [
+    "monster",
+    "plant"
+   ]
+  },
+  "390": {
+   "grupos": [
+    "ground",
+    "humanshape"
+   ]
+  },
+  "391": {
+   "grupos": [
+    "ground",
+    "humanshape"
+   ]
+  },
+  "392": {
+   "grupos": [
+    "ground",
+    "humanshape"
+   ]
+  },
+  "393": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "394": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "395": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "396": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "397": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "398": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "399": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "400": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "401": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "402": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "403": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "404": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "405": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "406": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "407": {
+   "grupos": [
+    "fairy",
+    "plant"
+   ]
+  },
+  "408": {
+   "grupos": [
+    "monster"
+   ]
+  },
+  "409": {
+   "grupos": [
+    "monster"
+   ]
+  },
+  "410": {
+   "grupos": [
+    "monster"
+   ]
+  },
+  "411": {
+   "grupos": [
+    "monster"
+   ]
+  },
+  "412": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "413": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "414": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "415": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "416": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "417": {
+   "grupos": [
+    "ground",
+    "fairy"
+   ]
+  },
+  "418": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "419": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "420": {
+   "grupos": [
+    "fairy",
+    "plant"
+   ]
+  },
+  "421": {
+   "grupos": [
+    "fairy",
+    "plant"
+   ]
+  },
+  "422": {
+   "grupos": [
+    "water1",
+    "indeterminate"
+   ]
+  },
+  "423": {
+   "grupos": [
+    "water1",
+    "indeterminate"
+   ]
+  },
+  "424": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "425": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "426": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "427": {
+   "grupos": [
+    "ground",
+    "humanshape"
+   ]
+  },
+  "428": {
+   "grupos": [
+    "ground",
+    "humanshape"
+   ]
+  },
+  "429": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "430": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "431": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "432": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "433": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "434": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "435": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "436": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "437": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "438": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "439": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "440": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "441": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "442": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "443": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "444": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "445": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "446": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "447": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "448": {
+   "grupos": [
+    "ground",
+    "humanshape"
+   ]
+  },
+  "449": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "450": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "451": {
+   "grupos": [
+    "bug",
+    "water3"
+   ]
+  },
+  "452": {
+   "grupos": [
+    "bug",
+    "water3"
+   ]
+  },
+  "453": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "454": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "455": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "456": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "457": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "458": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "459": {
+   "grupos": [
+    "monster",
+    "plant"
+   ]
+  },
+  "460": {
+   "grupos": [
+    "monster",
+    "plant"
+   ]
+  },
+  "461": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "462": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "463": {
+   "grupos": [
+    "monster"
+   ]
+  },
+  "464": {
+   "grupos": [
+    "monster",
+    "ground"
+   ]
+  },
+  "465": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "466": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "467": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "468": {
+   "grupos": [
+    "flying",
+    "fairy"
+   ]
+  },
+  "469": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "470": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "471": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "472": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "473": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "474": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "475": {
+   "grupos": [
+    "humanshape",
+    "indeterminate"
+   ]
+  },
+  "476": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "477": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "478": {
+   "grupos": [
+    "fairy",
+    "mineral"
+   ]
+  },
+  "479": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "480": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "481": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "482": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "483": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "484": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "485": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "486": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "487": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "488": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "489": {
+   "grupos": [
+    "water1",
+    "fairy"
+   ]
+  },
+  "490": {
+   "grupos": [
+    "water1",
+    "fairy"
+   ]
+  },
+  "491": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "492": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "493": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "494": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "495": {
+   "grupos": [
+    "ground",
+    "plant"
+   ]
+  },
+  "496": {
+   "grupos": [
+    "ground",
+    "plant"
+   ]
+  },
+  "497": {
+   "grupos": [
+    "ground",
+    "plant"
+   ]
+  },
+  "498": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "499": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "500": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "501": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "502": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "503": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "504": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "505": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "506": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "507": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "508": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "509": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "510": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "511": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "512": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "513": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "515": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "517": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "518": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "519": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "521": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "524": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "525": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "526": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "527": {
+   "grupos": [
+    "ground",
+    "flying"
+   ]
+  },
+  "528": {
+   "grupos": [
+    "ground",
+    "flying"
+   ]
+  },
+  "529": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "530": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "531": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "532": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "533": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "534": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "535": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "536": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "537": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "539": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "540": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "541": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "542": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "543": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "544": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "545": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "546": {
+   "grupos": [
+    "plant",
+    "fairy"
+   ]
+  },
+  "547": {
+   "grupos": [
+    "plant",
+    "fairy"
+   ]
+  },
+  "548": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "549": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "550": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "551": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "552": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "553": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "554": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "555": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "556": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "557": {
+   "grupos": [
+    "bug",
+    "mineral"
+   ]
+  },
+  "559": {
+   "grupos": [
+    "ground",
+    "dragon"
+   ]
+  },
+  "560": {
+   "grupos": [
+    "ground",
+    "dragon"
+   ]
+  },
+  "561": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "562": {
+   "grupos": [
+    "mineral",
+    "indeterminate"
+   ]
+  },
+  "563": {
+   "grupos": [
+    "mineral",
+    "indeterminate"
+   ]
+  },
+  "566": {
+   "grupos": [
+    "flying",
+    "water3"
+   ]
+  },
+  "567": {
+   "grupos": [
+    "flying",
+    "water3"
+   ]
+  },
+  "568": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "569": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "570": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "571": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "572": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "573": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "574": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "575": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "576": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "577": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "578": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "579": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "580": {
+   "grupos": [
+    "water1",
+    "flying"
+   ]
+  },
+  "581": {
+   "grupos": [
+    "water1",
+    "flying"
+   ]
+  },
+  "582": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "583": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "584": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "585": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "586": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "587": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "588": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "589": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "590": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "594": {
+   "grupos": [
+    "water1",
+    "water2"
+   ]
+  },
+  "595": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "596": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "597": {
+   "grupos": [
+    "plant",
+    "mineral"
+   ]
+  },
+  "598": {
+   "grupos": [
+    "plant",
+    "mineral"
+   ]
+  },
+  "599": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "600": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "601": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "602": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "603": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "604": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "605": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "606": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "607": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "608": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "609": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "610": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "611": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "612": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "613": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "614": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "615": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "617": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "619": {
+   "grupos": [
+    "ground",
+    "humanshape"
+   ]
+  },
+  "620": {
+   "grupos": [
+    "ground",
+    "humanshape"
+   ]
+  },
+  "621": {
+   "grupos": [
+    "dragon",
+    "monster"
+   ]
+  },
+  "622": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "623": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "624": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "625": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "627": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "628": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "629": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "630": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "631": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "632": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "633": {
+   "grupos": [
+    "dragon"
+   ]
+  },
+  "634": {
+   "grupos": [
+    "dragon"
+   ]
+  },
+  "635": {
+   "grupos": [
+    "dragon"
+   ]
+  },
+  "636": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "637": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "638": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "639": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "640": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "641": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "642": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "643": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "644": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "645": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "646": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "647": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "648": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "649": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "650": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "651": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "652": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "653": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "654": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "655": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "656": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "657": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "658": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "659": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "660": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "661": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "662": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "663": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "664": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "665": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "666": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "667": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "669": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "670": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "671": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "672": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "673": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "674": {
+   "grupos": [
+    "ground",
+    "humanshape"
+   ]
+  },
+  "675": {
+   "grupos": [
+    "ground",
+    "humanshape"
+   ]
+  },
+  "676": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "677": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "678": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "679": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "680": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "681": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "682": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "684": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "685": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "686": {
+   "grupos": [
+    "water1",
+    "water2"
+   ]
+  },
+  "687": {
+   "grupos": [
+    "water1",
+    "water2"
+   ]
+  },
+  "688": {
+   "grupos": [
+    "water3"
+   ]
+  },
+  "689": {
+   "grupos": [
+    "water3"
+   ]
+  },
+  "690": {
+   "grupos": [
+    "water1",
+    "dragon"
+   ]
+  },
+  "691": {
+   "grupos": [
+    "water1",
+    "dragon"
+   ]
+  },
+  "692": {
+   "grupos": [
+    "water1",
+    "water3"
+   ]
+  },
+  "693": {
+   "grupos": [
+    "water1",
+    "water3"
+   ]
+  },
+  "694": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "695": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "696": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "697": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "698": {
+   "grupos": [
+    "monster"
+   ]
+  },
+  "699": {
+   "grupos": [
+    "monster"
+   ]
+  },
+  "700": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "701": {
+   "grupos": [
+    "flying",
+    "humanshape"
+   ]
+  },
+  "702": {
+   "grupos": [
+    "ground",
+    "fairy"
+   ]
+  },
+  "703": {
+   "grupos": [
+    "fairy",
+    "mineral"
+   ]
+  },
+  "704": {
+   "grupos": [
+    "dragon"
+   ]
+  },
+  "705": {
+   "grupos": [
+    "dragon"
+   ]
+  },
+  "706": {
+   "grupos": [
+    "dragon"
+   ]
+  },
+  "707": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "708": {
+   "grupos": [
+    "plant",
+    "indeterminate"
+   ]
+  },
+  "709": {
+   "grupos": [
+    "plant",
+    "indeterminate"
+   ]
+  },
+  "710": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "711": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "712": {
+   "grupos": [
+    "monster",
+    "mineral"
+   ]
+  },
+  "713": {
+   "grupos": [
+    "monster",
+    "mineral"
+   ]
+  },
+  "714": {
+   "grupos": [
+    "flying",
+    "dragon"
+   ]
+  },
+  "715": {
+   "grupos": [
+    "flying",
+    "dragon"
+   ]
+  },
+  "716": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "717": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "718": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "719": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "720": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "721": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "722": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "723": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "724": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "725": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "726": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "727": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "728": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "729": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "730": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "731": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "734": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "736": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "737": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "738": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "739": {
+   "grupos": [
+    "water3"
+   ]
+  },
+  "740": {
+   "grupos": [
+    "water3"
+   ]
+  },
+  "741": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "742": {
+   "grupos": [
+    "bug",
+    "fairy"
+   ]
+  },
+  "743": {
+   "grupos": [
+    "bug",
+    "fairy"
+   ]
+  },
+  "744": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "745": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "746": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "747": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "748": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "749": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "750": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "751": {
+   "grupos": [
+    "water1",
+    "bug"
+   ]
+  },
+  "752": {
+   "grupos": [
+    "water1",
+    "bug"
+   ]
+  },
+  "753": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "754": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "755": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "757": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "758": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "759": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "760": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "761": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "762": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "763": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "764": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "766": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "767": {
+   "grupos": [
+    "bug",
+    "water3"
+   ]
+  },
+  "768": {
+   "grupos": [
+    "bug",
+    "water3"
+   ]
+  },
+  "769": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "770": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "771": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "772": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "773": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "774": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "775": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "776": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "777": {
+   "grupos": [
+    "ground",
+    "fairy"
+   ]
+  },
+  "778": {
+   "grupos": [
+    "indeterminate"
+   ]
+  },
+  "779": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "780": {
+   "grupos": [
+    "monster",
+    "dragon"
+   ]
+  },
+  "781": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "782": {
+   "grupos": [
+    "dragon"
+   ]
+  },
+  "783": {
+   "grupos": [
+    "dragon"
+   ]
+  },
+  "784": {
+   "grupos": [
+    "dragon"
+   ]
+  },
+  "785": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "786": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "787": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "788": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "789": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "790": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "791": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "792": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "793": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "794": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "795": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "796": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "797": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "798": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "799": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "800": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "801": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "802": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "803": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "804": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "805": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "806": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "807": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "808": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "809": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "810": {
+   "grupos": [
+    "ground",
+    "plant"
+   ]
+  },
+  "811": {
+   "grupos": [
+    "ground",
+    "plant"
+   ]
+  },
+  "812": {
+   "grupos": [
+    "ground",
+    "plant"
+   ]
+  },
+  "813": {
+   "grupos": [
+    "ground",
+    "humanshape"
+   ]
+  },
+  "814": {
+   "grupos": [
+    "ground",
+    "humanshape"
+   ]
+  },
+  "815": {
+   "grupos": [
+    "ground",
+    "humanshape"
+   ]
+  },
+  "816": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "817": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "818": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "819": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "820": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "821": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "822": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "823": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "824": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "825": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "826": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "827": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "828": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "829": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "830": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "831": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "832": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "833": {
+   "grupos": [
+    "monster",
+    "water1"
+   ]
+  },
+  "834": {
+   "grupos": [
+    "monster",
+    "water1"
+   ]
+  },
+  "835": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "836": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "837": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "840": {
+   "grupos": [
+    "plant",
+    "dragon"
+   ]
+  },
+  "841": {
+   "grupos": [
+    "plant",
+    "dragon"
+   ]
+  },
+  "842": {
+   "grupos": [
+    "plant",
+    "dragon"
+   ]
+  },
+  "843": {
+   "grupos": [
+    "ground",
+    "dragon"
+   ]
+  },
+  "844": {
+   "grupos": [
+    "ground",
+    "dragon"
+   ]
+  },
+  "845": {
+   "grupos": [
+    "water1",
+    "flying"
+   ]
+  },
+  "846": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "847": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "848": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "849": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "850": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "851": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "852": {
+   "grupos": [
+    "water1",
+    "humanshape"
+   ]
+  },
+  "853": {
+   "grupos": [
+    "water1",
+    "humanshape"
+   ]
+  },
+  "854": {
+   "grupos": [
+    "mineral",
+    "indeterminate"
+   ]
+  },
+  "855": {
+   "grupos": [
+    "mineral",
+    "indeterminate"
+   ]
+  },
+  "856": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "857": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "858": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "859": {
+   "grupos": [
+    "fairy",
+    "humanshape"
+   ]
+  },
+  "860": {
+   "grupos": [
+    "fairy",
+    "humanshape"
+   ]
+  },
+  "861": {
+   "grupos": [
+    "fairy",
+    "humanshape"
+   ]
+  },
+  "862": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "863": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "864": {
+   "grupos": [
+    "water1",
+    "water3"
+   ]
+  },
+  "867": {
+   "grupos": [
+    "mineral",
+    "indeterminate"
+   ]
+  },
+  "869": {
+   "grupos": [
+    "fairy",
+    "indeterminate"
+   ]
+  },
+  "871": {
+   "grupos": [
+    "water1",
+    "indeterminate"
+   ]
+  },
+  "872": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "873": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "875": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "876": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "877": {
+   "grupos": [
+    "ground",
+    "fairy"
+   ]
+  },
+  "878": {
+   "grupos": [
+    "ground",
+    "mineral"
+   ]
+  },
+  "880": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "881": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "882": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "884": {
+   "grupos": [
+    "mineral",
+    "dragon"
+   ]
+  },
+  "885": {
+   "grupos": [
+    "indeterminate",
+    "dragon"
+   ]
+  },
+  "886": {
+   "grupos": [
+    "indeterminate",
+    "dragon"
+   ]
+  },
+  "887": {
+   "grupos": [
+    "indeterminate",
+    "dragon"
+   ]
+  },
+  "888": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "889": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "890": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "891": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "892": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "894": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "895": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "896": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "897": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "898": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "899": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "900": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "901": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "902": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "903": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "904": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "905": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "906": {
+   "grupos": [
+    "ground",
+    "plant"
+   ]
+  },
+  "907": {
+   "grupos": [
+    "ground",
+    "plant"
+   ]
+  },
+  "908": {
+   "grupos": [
+    "ground",
+    "plant"
+   ]
+  },
+  "909": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "910": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "911": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "912": {
+   "grupos": [
+    "flying",
+    "water1"
+   ]
+  },
+  "913": {
+   "grupos": [
+    "flying",
+    "water1"
+   ]
+  },
+  "914": {
+   "grupos": [
+    "flying",
+    "water1"
+   ]
+  },
+  "915": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "916": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "918": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "919": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "920": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "921": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "922": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "923": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "924": {
+   "grupos": [
+    "ground",
+    "fairy"
+   ]
+  },
+  "925": {
+   "grupos": [
+    "ground",
+    "fairy"
+   ]
+  },
+  "926": {
+   "grupos": [
+    "ground",
+    "mineral"
+   ]
+  },
+  "927": {
+   "grupos": [
+    "ground",
+    "mineral"
+   ]
+  },
+  "928": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "930": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "932": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "933": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "934": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "935": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "936": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "937": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "938": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "939": {
+   "grupos": [
+    "water1"
+   ]
+  },
+  "940": {
+   "grupos": [
+    "water1",
+    "flying"
+   ]
+  },
+  "941": {
+   "grupos": [
+    "water1",
+    "flying"
+   ]
+  },
+  "946": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "951": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "952": {
+   "grupos": [
+    "plant"
+   ]
+  },
+  "953": {
+   "grupos": [
+    "bug"
+   ]
+  },
+  "955": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "957": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "958": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "959": {
+   "grupos": [
+    "fairy"
+   ]
+  },
+  "960": {
+   "grupos": [
+    "water3"
+   ]
+  },
+  "961": {
+   "grupos": [
+    "water3"
+   ]
+  },
+  "962": {
+   "grupos": [
+    "flying"
+   ]
+  },
+  "963": {
+   "grupos": [
+    "ground",
+    "water2"
+   ]
+  },
+  "964": {
+   "grupos": [
+    "ground",
+    "water2"
+   ]
+  },
+  "965": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "966": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "967": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "969": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "970": {
+   "grupos": [
+    "mineral"
+   ]
+  },
+  "971": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "972": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "974": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "975": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "976": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "977": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "978": {
+   "grupos": [
+    "water2"
+   ]
+  },
+  "979": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "980": {
+   "grupos": [
+    "water1",
+    "ground"
+   ]
+  },
+  "981": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "982": {
+   "grupos": [
+    "ground"
+   ]
+  },
+  "983": {
+   "grupos": [
+    "humanshape"
+   ]
+  },
+  "984": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "985": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "987": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "988": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "989": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "991": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "992": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "994": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "995": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "996": {
+   "grupos": [
+    "dragon",
+    "mineral"
+   ]
+  },
+  "997": {
+   "grupos": [
+    "dragon",
+    "mineral"
+   ]
+  },
+  "998": {
+   "grupos": [
+    "dragon",
+    "mineral"
+   ]
+  },
+  "1000": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "1004": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "1005": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "1006": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "1007": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "1009": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "1010": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "1011": {
+   "grupos": [
+    "plant",
+    "dragon"
+   ]
+  },
+  "1012": {
+   "grupos": [
+    "mineral",
+    "indeterminate"
+   ]
+  },
+  "1013": {
+   "grupos": [
+    "mineral",
+    "indeterminate"
+   ]
+  },
+  "1015": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "1016": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "1017": {
+   "grupos": [
+    "no-eggs"
+   ]
+  },
+  "1018": {
+   "grupos": [
+    "mineral",
+    "dragon"
+   ]
+  },
+  "1019": {
+   "grupos": [
+    "plant",
+    "dragon"
+   ]
+  },
+  "1024": {
+   "grupos": [
+    "no-eggs"
+   ]
+  }
+ },
+ "lendarios": [
+  144,
+  145,
+  146,
+  150,
+  151,
+  243,
+  244,
+  245,
+  249,
+  250,
+  251,
+  377,
+  378,
+  379,
+  380,
+  381,
+  382,
+  383,
+  384,
+  385,
+  386,
+  480,
+  481,
+  482,
+  483,
+  484,
+  485,
+  486,
+  487,
+  488,
+  489,
+  490,
+  491,
+  492,
+  493,
+  494,
+  638,
+  639,
+  640,
+  641,
+  642,
+  643,
+  644,
+  645,
+  646,
+  647,
+  648,
+  649,
+  716,
+  717,
+  718,
+  719,
+  720,
+  721,
+  772,
+  773,
+  785,
+  786,
+  787,
+  788,
+  789,
+  790,
+  791,
+  792,
+  800,
+  801,
+  802,
+  807,
+  808,
+  809,
+  888,
+  889,
+  890,
+  891,
+  892,
+  894,
+  895,
+  896,
+  897,
+  898,
+  905,
+  1004,
+  1007,
+  1015,
+  1016,
+  1017,
+  1024
+ ],
+ "bebes": [
+  172,
+  173,
+  174,
+  175,
+  236,
+  238,
+  239,
+  240,
+  298,
+  360,
+  406,
+  433,
+  438,
+  439,
+  440,
+  446,
+  447,
+  458,
+  848
+ ]
+}

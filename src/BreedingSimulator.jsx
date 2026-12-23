@@ -191,16 +191,38 @@ export function BreedingSimulatorPage({
   initialPokemon,
   onRecordHatch,
   initialTab = 'simulator',
+  initialSection = null,
   eggTarget = null,
   navigate,
 }) {
-  const [tab, setTab] = useState(initialTab);
+  // A antiga aba 'groups' foi unificada ao Planejador: quem chega pela
+  // rota #breeding/grupos cai no Planejador, na seção de referência.
+  const normalizeTab = (value) => (value === 'groups' ? 'planner' : value);
+  const [tab, setTab] = useState(() => normalizeTab(initialTab));
   const [plannerTarget, setPlannerTarget] = useState(eggTarget);
   useEffect(() => {
-    setTab(initialTab);
+    setTab(normalizeTab(initialTab));
     if (eggTarget) setPlannerTarget(eggTarget);
   }, [initialTab, eggTarget]);
   const pageRef = useRef(null);
+  const groupsScrolledRef = useRef(false);
+  useEffect(() => {
+    if (initialSection !== 'groups' || tab !== 'planner' || groupsScrolledRef.current)
+      return undefined;
+    const timer = setInterval(() => {
+      const target = document.getElementById('grupos-de-ovo');
+      if (target) {
+        groupsScrolledRef.current = true;
+        target.scrollIntoView({ block: 'start' });
+        clearInterval(timer);
+      }
+    }, 150);
+    const stop = setTimeout(() => clearInterval(timer), 5000);
+    return () => {
+      clearInterval(timer);
+      clearTimeout(stop);
+    };
+  }, [initialSection, tab]);
   const [selected, setSelected] = useState(() =>
     daycareSpecies[initialPokemon] && pokemonById[initialPokemon] ? initialPokemon : 6,
   );

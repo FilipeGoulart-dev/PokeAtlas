@@ -51,6 +51,36 @@
   color: var(--muted);
   line-height: 1.45;
 }
+.egg-group-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.egg-group-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+  background: var(--panel);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.egg-group-chip.is-shared {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 1px var(--orange);
+  background: var(--soft-orange);
+  font-weight: 800;
+}
+.egg-group-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex: none;
+}
 .egg-field {
   display: grid;
   gap: 6px;

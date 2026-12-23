@@ -165,7 +165,7 @@ function App() {
   const page =
     routePage === 'map-pba'
       ? 'map'
-      : routePage === 'ovos'
+      : routePage === 'ovos' || routePage === 'grupos'
         ? 'breeding'
         : routePage === 'shiny' || routePage === 'odds'
           ? 'roteiro'
@@ -826,9 +826,15 @@ function App() {
                   route.startsWith('breeding/pokemon/') ? Number(route.split('/')[2]) : null
                 }
                 initialTab={
-                  routePage === 'ovos' || route.startsWith('breeding/ovos')
+                  routePage === 'grupos' ||
+                  route.startsWith('breeding/grupos') ||
+                  routePage === 'ovos' ||
+                  route.startsWith('breeding/ovos')
                     ? 'planner'
                     : 'simulator'
+                }
+                initialSection={
+                  routePage === 'grupos' || route.startsWith('breeding/grupos') ? 'groups' : null
                 }
                 eggTarget={
                   routePage === 'ovos'

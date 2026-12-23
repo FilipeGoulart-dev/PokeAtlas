@@ -10657,6 +10657,62 @@ export const EN_DICTIONARY = {
   'Como montar:': 'How to ride:',
   'Velocidades e terrenos conferidos nos arquivos do jogo (PUE 1.0.11). Para comparar: andar a pé faz 3,0 m/s e correr, 5,0 m/s.':
     'Speeds and terrains checked against the game files (PUE 1.0.11). For comparison: walking is 3.0 m/s and running is 5.0 m/s.',
+  // Grupos de ovo (referência na página do Planejador, #breeding/ovos)
+  'Grupos de ovo': 'Egg Groups',
+  'Os 15 grupos e quem cruza com quem': 'The 15 groups and who breeds with whom',
+  'CRIAÇÃO · PUE 1.0.11': 'BREEDING · PUE 1.0.11',
+  'Toda espécie do jogo pertence a um ou dois dos':
+    'Every species in the game belongs to one or two of the',
+  '15 Egg Groups': '15 Egg Groups',
+  '— é esse grupo que decide quem cruza com quem na Creche. Abaixo estão as espécies de cada grupo; para ver os grupos de uma espécie e testar um casal, use o Planejador de ovos logo acima.':
+    '— and that group decides who breeds with whom at the Daycare. Below are the species in each group; to see a species’ groups and test a pair, use the Egg Planner right above.',
+  'Grupo em comum com o outro Pokémon': 'Group shared with the other Pokémon',
+  'Como a Creche decide quem cruza': 'How the Daycare decides who breeds',
+  'Casal com grupo em comum': 'A pair sharing a group',
+  'O ovo só sai de um macho e uma fêmea que compartilhem ao menos um grupo de ovo. Sem grupo em comum, não há ovo.':
+    'An egg only comes from a male and a female that share at least one egg group. With no group in common, there is no egg.',
+  'Ditto, o curinga': 'Ditto, the wildcard',
+  'Ditto cruza com qualquer Pokémon que possa gerar ovo — menos com outro Ditto. Com Ditto, o filhote é da família do outro Pokémon.':
+    'Ditto breeds with any Pokémon that can produce an egg — except another Ditto. With Ditto, the offspring belongs to the other Pokémon’s family.',
+  'Quem não gera ovo': 'Who cannot produce an egg',
+  'Lendários e míticos, bebês e espécies do grupo Não põe ovos não geram ovo na Creche — nem com Ditto.':
+    'Legendary and mythical Pokémon, babies and species in the No Eggs group do not produce eggs at the Daycare — not even with Ditto.',
+  'Filhote, prazos e eclosão': 'Offspring, timing and hatching',
+  'O filhote é a forma base da mãe (exceção: Nidoran♀/♂ e Volbeat/Illumise podem gerar qualquer um dos dois). Casal da mesma espécie: ovo em 0,5 a 1 dia de jogo; espécies diferentes ou Ditto: 0,75 a 1,25 dia. Todo ovo choca com 1.280 passos e o filhote nasce no nível 5.':
+    'The offspring is the mother’s base form (exception: Nidoran♀/♂ and Volbeat/Illumise can produce either one). Same-species pair: an egg in 0.5 to 1 in-game day; different species or Ditto: 0.75 to 1.25 days. Every egg hatches in 1,280 steps and the offspring is born at level 5.',
+  'Herança do casal': 'What the pair passes down',
+  'Cada IV do filhote é sorteado entre os dois pais. A natureza vem da mãe — e quem segura Everstone passa a própria natureza. A Habilidade Oculta da mãe tem 60% de chance de passar, e um golpe dos pais pode ser herdado pelo filhote.':
+    'Each of the offspring’s IVs is drawn from one of the two parents. Nature comes from the mother — and whoever holds an Everstone passes its own nature. The mother’s Hidden Ability has a 60% chance to pass down, and one of the parents’ moves can be inherited by the offspring.',
+  'Busque uma espécie': 'Search a species',
+  'Buscar espécie pelo nome ou número': 'Search species by name or number',
+  'Nome ou número da Pokédex…': 'Pokédex name or number…',
+  'Nenhuma espécie encontrada com essa busca.': 'No species found with this search.',
+  'Resultados da busca': 'Search results',
+  'Pode gerar ovo na Creche.': 'Can produce an egg at the Daycare.',
+  'Não gera ovo na Creche.': 'Cannot produce an egg at the Daycare.',
+  'lendário ou mítico não gera ovo na Creche':
+    'legendary or mythical Pokémon do not produce eggs at the Daycare',
+  'bebê não gera ovo; ele precisa evoluir primeiro':
+    'babies do not produce eggs; it must evolve first',
+  'grupo “Não põe ovos”': '“No Eggs” group',
+  'Cruza com os grupos:': 'Breeds with the groups:',
+  'todos os grupos de quem pode gerar ovo (Ditto é o curinga).':
+    'every group of species that can produce an egg (Ditto is the wildcard).',
+  'Abrir ficha na Pokédex': 'Open the Pokédex entry',
+  'Planejar este ovo': 'Plan this egg',
+  'Os 15 grupos': 'The 15 groups',
+  'Os 15 grupos de ovo': 'The 15 egg groups',
+  Monstro: 'Monster',
+  Planta: 'Plant',
+  Inseto: 'Bug',
+  Voador: 'Flying',
+  Fada: 'Fairy',
+  Humanoide: 'Human-Like',
+  Mineral: 'Mineral',
+  Amorfo: 'Amorphous',
+  Dragão: 'Dragon',
+  'Não põe ovos': 'No Eggs',
+  'Carregando grupos de ovo…': 'Loading egg groups…',
   // Ditto disfarçado (#ditto)
   'Ditto disfarçado': 'Disguised Ditto',
   'CURIOSIDADE · PUE 1.0.11': 'CURIOSITY · PUE 1.0.11',

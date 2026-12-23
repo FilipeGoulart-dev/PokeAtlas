@@ -90,7 +90,12 @@ test('PokeCriação usa um Pokémon e calcula a herança da Creche', async ({ pa
   await expect(page.getByRole('meter', { name: 'Chance de IV 31' })).toBeVisible();
   await inheritance.press('ArrowRight');
   await expect(tabs.getByRole('tab', { name: 'Planejador de ovos' })).toBeFocused();
+  // A referência de grupos de ovo foi unificada à aba do Planejador.
+  await expect(page.getByRole('tabpanel', { name: 'Planejador de ovos' })).toContainText(
+    'pue_creche.json',
+  );
   await tabs.getByRole('tab', { name: 'Planejador de ovos' }).press('ArrowRight');
+  await expect(tabs.getByRole('tab', { name: 'Guia da Creche' })).toBeFocused();
   await expect(
     page.getByRole('heading', { name: 'Como funciona a Creche no PUE 1.0.2' }),
   ).toBeVisible();

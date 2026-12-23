@@ -448,6 +448,23 @@ const PATTERNS = [
       `have a ${name} on your team. ${translateText(rest, dictionary)}`,
   ],
   [/^Abrir ficha de (.+) na Pokédex$/, (_, name) => `Open ${name}'s entry in the Pokédex`],
+  // Grupos de ovo (#breeding/grupos): textos dinâmicos.
+  [
+    /^Egg Groups — dados do PUE ([\d.]+) \(pue_creche\.json\), idênticos aos oficiais \(PokeAPI\)\.$/,
+    (_, version) =>
+      `Egg Groups — data from PUE ${version} (pue_creche.json), identical to the official ones (PokeAPI).`,
+  ],
+  [
+    /^Mostrando (\d+) espécies? do grupo (.+) \((.+)\)$/,
+    (_, shown, _pt, en) => `Showing ${shown} species in the ${en} group`,
+  ],
+  [/^(\d+) espécies$/, (_, shown) => `${shown} species`],
+  [/^1 espécie$/, () => '1 species'],
+  [
+    /^Contagem do jogo: (\d+) das (\d+) espécies podem gerar ovo; as demais esbarram em algum bloqueio \(lendário ou mítico, bebê ou grupo Não põe ovos — os bloqueios se sobrepõem\)\. Grupos e bloqueios conferidos no arquivo pue_creche\.json do PUE ([\d.]+), o mesmo que a Creche consulta\.$/,
+    (_, breedable, total, version) =>
+      `Game count: ${breedable} of the ${total} species can produce an egg; the rest hit a block (legendary or mythical, baby or the No Eggs group — the blocks overlap). Groups and blocks checked against the pue_creche.json file from PUE ${version}, the same one the Daycare reads.`,
+  ],
   // Ditto disfarçado (#ditto): textos dinâmicos.
   [
     /^Mostrando (\d+) de (\d+) disfarces$/,
