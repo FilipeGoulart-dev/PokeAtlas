@@ -10716,6 +10716,49 @@ export const EN_DICTIONARY = {
   'No PUE, todo Ditto selvagem nasce disfarçado de outra espécie e só se revela na captura ou no desmaio. Os encontros marcados como “Disfarçado” acima são as áreas furtivas, onde qualquer encontro de terra pode ser ele.':
     'In PUE, every wild Ditto is born disguised as another species and only reveals itself on capture or faint. The encounters marked “Disguised” above are the stealth areas, where any land encounter can be it.',
   'Abrir o guia do Ditto disfarçado': 'Open the Disguised Ditto guide',
+  // Resgates selvagens (#resgates)
+  'Resgates selvagens': 'Wild Rescues',
+  'EXPLORAÇÃO · PUE 1.0.11': 'EXPLORATION · PUE 1.0.11',
+  'Explorando as rotas, o Mt. Moon e o Rock Tunnel, você pode ouvir um':
+    'While exploring the routes, Mt. Moon and Rock Tunnel, you may hear a',
+  'Pokémon chorando, encurralado por atacantes':
+    'Pokémon crying, cornered by attackers',
+  '. É um resgate: vença o chefe do cerco e a vítima — um':
+    '. It is a rescue: beat the boss of the standoff and the victim — a',
+  'bom espécime': 'good specimen',
+  '— passa a seguir você como companheira.':
+    '— starts following you as a companion.',
+  'O choro entrega': 'The crying gives it away',
+  'A batalha é com o chefe': 'The battle is with the boss',
+  'Ao aceitar ajudar, os outros atacantes se dispersam e você enfrenta só o chefe, 1 nível acima da vítima. Vencer ou capturar o chefe completa o resgate; perder ou desistir faz a vítima fugir.':
+    'When you accept to help, the other attackers scatter and you face only the boss, 1 level above the victim. Winning or catching the boss completes the rescue; losing or giving up makes the victim flee.',
+  'Bom espécime': 'Good specimen',
+  'Companheira, não equipe': 'A companion, not a team member',
+  'Amizade até a captura': 'Friendship until the catch',
+  'Nem todo evento de rota é resgate: o mesmo sorteio pode trazer um Pokémon ferido para curar, um sistema irmão deste. E as Rotas 1 e 2 não têm resgate de propósito — o primeiro é o tutorial da Floresta de Viridian, com um Caterpie encurralado por um Kakuna e dois Weedle.':
+    'Not every route event is a rescue: the same roll can bring a wounded Pokémon to heal, a sibling system to this one. And Routes 1 and 2 have no rescue on purpose — the first one is the Viridian Forest tutorial, with a Caterpie cornered by a Kakuna and two Weedle.',
+  'Os jackpots: peso 1': 'The jackpots: weight 1',
+  'Em cada tabela, quase todas as vítimas têm peso 12–40. As de':
+    'In each table, almost every victim weighs 12–40. The ones with',
+  'peso 1': 'weight 1',
+  'são as mais raras do resgate — rotuladas aqui como peso 1, sem maquiagem:':
+    'are the rarest of the rescue — labelled here as weight 1, no makeup:',
+  'Zonas, vítimas e atacantes': 'Zones, victims and attackers',
+  'Buscar por zona, vítima ou atacante': 'Search by zone, victim or attacker',
+  'Buscar por zona, vítima ou atacante…': 'Search by zone, victim or attacker…',
+  'Nenhuma zona encontrada com essa busca.': 'No zone found with that search.',
+  'Atacantes:': 'Attackers:',
+  '(chefe)': '(boss)',
+  'Floresta de Viridian': 'Viridian Forest',
+  'Mt. Moon (1º andar)': 'Mt. Moon (1F)',
+  'Mt. Moon (subsolo)': 'Mt. Moon (B1F)',
+  'Rock Tunnel (1º andar)': 'Rock Tunnel (1F)',
+  'Rock Tunnel (subsolo)': 'Rock Tunnel (B1F)',
+  'A vítima fica encurralada por 2 ou 3 atacantes. Se o confronto completar':
+    'The victim is cornered by 2 or 3 attackers. If the standoff reaches',
+  'segundos sem você intervir, ela foge — e, depois que um evento termina, o próximo só pode nascer após':
+    'seconds without you stepping in, it flees — and, after an event ends, the next one can only appear after',
+  'minutos.': 'minutes.',
   // Rótulos das áreas do Ditto (mesmas grafias das fichas e dos mapas).
   'Cidade de Celadon (Jardim de Erika)': 'Celadon City (Erika\u2019s Garden)',
   'New Bark Town (juncos)': 'New Bark Town (reeds)',

@@ -465,6 +465,46 @@ const PATTERNS = [
     (_, version) =>
       `Data checked against the game files (PUE ${version}): the disguise list, the encounter tables and the mechanic's script.`,
   ],
+  // Resgates selvagens (#resgates): textos dinâmicos.
+  [
+    /^Este guia cobre as (\d+) zonas onde o resgate acontece, as (\d+) vítimas possíveis de cada uma e as espécies raríssimas de peso 1 escondidas nas tabelas\.$/,
+    (_, zonas, vitimas) =>
+      `This guide covers the ${zonas} zones where rescues happen, the ${vitimas} possible victims in each one and the ultra-rare weight-1 species hidden in the tables.`,
+  ],
+  [
+    /^O resgate nasce a (\d+)–(\d+) m de você, e a vítima chora a cada (\d+) segundos\. Siga o som: sem chegar perto, nada acontece\.$/,
+    (_, min, max, choro) =>
+      `The rescue appears ${min}–${max} m away from you, and the victim cries every ${choro} seconds. Follow the sound: nothing happens until you get close.`,
+  ],
+  [/^(\d+) minutos de cerco$/, (_, n) => `${n} minutes of standoff`],
+  [
+    /^Toda vítima nasce com a natureza perfeita para a espécie e IVs altos: cada atributo é sorteado entre (\d+) e (\d+) \(o máximo é (\d+)\)\. É um Pokémon acima da média antes mesmo de entrar numa Poké Bola\.$/,
+    (_, min, max, teto) =>
+      `Every victim is born with the perfect nature for its species and high IVs: each stat is rolled between ${min} and ${max} (the maximum is ${teto}). It is an above-average Pokémon before it ever enters a Poké Ball.`,
+  ],
+  [
+    /^A vítima resgatada não entra na equipe na hora: ela vira uma companheira selvagem que segue você pelo mapa \(no máximo (\d+) ao mesmo tempo\)\. Com (\d+) companheiras, nenhum resgate novo aparece\.$/,
+    (_, max, max2) =>
+      `The rescued victim does not join your team right away: it becomes a wild companion that follows you around the map (at most ${max} at a time). With ${max2} companions, no new rescue appears.`,
+  ],
+  [
+    /^Ela começa com amizade (\d+)\. Andar junto, fazer carinho, alimentar e fazer piquenique aumentam a amizade; a captura só abre com (\d+) ou mais — e com (\d+) ou mais a captura é garantida e ela passa a ser guardada no seu save\.$/,
+    (_, inicio, abre, vinculo) =>
+      `It starts with friendship ${inicio}. Walking together, petting, feeding and picnicking raise friendship; catching only opens at ${abre} or more — and at ${vinculo} or more the catch is guaranteed and it starts being kept in your save.`,
+  ],
+  [/^Mostrando (\d+) de (\d+) zonas$/, (_, shown, total) => `Showing ${shown} of ${total} zones`],
+  [/^(\d+) vítimas$/, (_, n) => `${n} victims`],
+  [/^peso (\d+) · ([\d,]+)%$/, (_, peso, pct) => `weight ${peso} · ${pct.replace(',', '.')}%`],
+  [
+    /^(.+) · peso 1 · ([\d,]+)%$/,
+    (_, rotulo, pct, dictionary) =>
+      `${translateText(rotulo, dictionary)} · weight 1 · ${pct.replace(',', '.')}%`,
+  ],
+  [
+    /^Dados conferidos nos arquivos do jogo \(PUE ([\d.]+)\): a tabela de resgates, as tabelas de encontros e os scripts da mecânica\.$/,
+    (_, version) =>
+      `Data checked against the game files (PUE ${version}): the rescue table, the encounter tables and the mechanic's scripts.`,
+  ],
 ];
 
 export function translateText(text, dictionary = EN_DICTIONARY) {

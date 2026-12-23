@@ -255,6 +255,12 @@ const toolEntries = [
     'ditto disfarcado disfarce furtivo inedito entei raikou suicune shiny falso caverna cerulean rota 13 rota 14',
   ],
   [
+    'resgates',
+    'Resgates selvagens',
+    'Pokémon encurralados: onde resgatar, vítimas, atacantes e os raros de peso 1',
+    'resgate resgates selvagem encurralado chorando vitima atacante chefe bom especime companheiro amizade bulbasaur mr mime chansey furret muk weezing pidgeot',
+  ],
+  [
     'trainer/diario',
     'Diário da jornada',
     'Registros da sua jornada',
