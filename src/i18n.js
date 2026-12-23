@@ -438,12 +438,33 @@ const PATTERNS = [
     (_, n) => `Your save records ${n} of 3 secret chests opened.`,
   ],
   // Guia de Montarias (#montarias): textos dinâmicos.
-  [/^Mostrando (\d+) de (\d+) montarias$/, (_, shown, total) => `Showing ${shown} of ${total} mounts`],
+  [
+    /^Mostrando (\d+) de (\d+) montarias$/,
+    (_, shown, total) => `Showing ${shown} of ${total} mounts`,
+  ],
   [
     /^tenha um (.+) na equipe\. (.+)$/,
-    (_, name, rest, dictionary) => `have a ${name} on your team. ${translateText(rest, dictionary)}`,
+    (_, name, rest, dictionary) =>
+      `have a ${name} on your team. ${translateText(rest, dictionary)}`,
   ],
   [/^Abrir ficha de (.+) na Pokédex$/, (_, name) => `Open ${name}'s entry in the Pokédex`],
+  // Ditto disfarçado (#ditto): textos dinâmicos.
+  [
+    /^Mostrando (\d+) de (\d+) disfarces$/,
+    (_, shown, total) => `Showing ${shown} of ${total} disguises`,
+  ],
+  [/^O Ditto furtivo — (\d+) áreas$/, (_, n) => `The stealth Ditto — ${n} areas`],
+  [/^Os (\d+) disfarces inéditos$/, (_, n) => `The ${n} unseen disguises`],
+  [
+    /^Uma das (\d+) espécies que não aparecem de nenhum outro jeito no jogo \(lista completa abaixo\)\. Se você encontrar um Pokémon que não deveria existir neste mundo, já sabe: é um Ditto\.$/,
+    (_, n) =>
+      `One of the ${n} species that appear in no other way in the game (full list below). If you meet a Pokémon that should not exist in this world, you know: it is a Ditto.`,
+  ],
+  [
+    /^Dados conferidos nos arquivos do jogo \(PUE ([\d.]+)\): a lista de disfarces, as tabelas de encontros e o script da mecânica\.$/,
+    (_, version) =>
+      `Data checked against the game files (PUE ${version}): the disguise list, the encounter tables and the mechanic's script.`,
+  ],
 ];
 
 export function translateText(text, dictionary = EN_DICTIONARY) {

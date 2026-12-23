@@ -249,6 +249,12 @@ const toolEntries = [
     'montarias montaria montar guia velocidade terra agua voo arcanine dragonite gyarados insignia alma vulcao fuchsia cinnabar',
   ],
   [
+    'ditto',
+    'Ditto disfarçado',
+    'Onde o Ditto aparece disfarçado, quais disfarces ele usa e como revelar',
+    'ditto disfarcado disfarce furtivo inedito entei raikou suicune shiny falso caverna cerulean rota 13 rota 14',
+  ],
+  [
     'trainer/diario',
     'Diário da jornada',
     'Registros da sua jornada',
