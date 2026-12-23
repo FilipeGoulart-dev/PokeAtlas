@@ -326,6 +326,55 @@ export function extractSaveSummary(save, now = new Date()) {
       .map((key) => key.slice('visited_'.length))
       .sort()
       .slice(0, 200),
+    // Depois da Liga (hub #pos-liga): 7 grupos de marcas do pós-jogo, lidos
+    // das mesmas flags. Resumos antigos não têm o campo e a página trata
+    // como "a informar" até reimportar (mesmo padrão da Caça Alfa).
+    pos_jogo: extractPosJogo(flags),
+  };
+}
+
+// Uids das aves dos habitats no ovo_chefe.gd (flags pue_ovo_<uid>/pue_ovos_<uid>).
+export const BOSS_BIRD_UIDS = { articuno: 'sf_articuno', zapdos: 'r10_zapdos', moltres: 'vc_moltres' };
+// Salas secretas do Santuário Lunar: pue_dg1_<sala> só é gravado para elas
+// (ao abrir o baú); as demais salas não têm marca no save (dungeon1.gd).
+export const SANCTUARY_SECRET_ROOMS = ['s1', 's2', 's3'];
+
+function extractPosJogo(flags) {
+  const flagBool = (key) => flags[key] === true;
+  const flagInt = (key) => {
+    const n = cleanInt(flags[key], 0, 999999);
+    return n;
+  };
+  const ovos = {};
+  for (const [ave, uid] of Object.entries(BOSS_BIRD_UIDS)) {
+    ovos[ave] = { ovo: flagBool(`pue_ovo_${uid}`), total: flagInt(`pue_ovos_${uid}`) ?? 0 };
+  }
+  const revanchesIds = Object.keys(flags)
+    .filter((key) => key.startsWith('pue_rev_') && flags[key] && typeof flags[key] === 'object')
+    .map((key) => key.slice('pue_rev_'.length))
+    .sort()
+    .slice(0, 500);
+  return {
+    campeao: {
+      hall_fama: flagBool('pue_hall_fama'),
+      league_champion: flagBool('league_champion'),
+    },
+    mewtwo: {
+      feito: flagBool('mewtwo_event_done'),
+      capturado: flagBool('mewtwo_caught'),
+      escapou: flagBool('mewtwo_gone'),
+    },
+    ovos,
+    santuario: {
+      vitorias: flagInt('pue_dg1_vitorias'),
+      primeira: flagBool('pue_dg1_primeira'),
+      salas_secretas: SANCTUARY_SECRET_ROOMS.filter((sala) => flagBool(`pue_dg1_${sala}`)),
+    },
+    revanches: {
+      treinadores: revanchesIds,
+      lia_especial: revanchesIds.includes('pue_lia_revanche'),
+    },
+    liga_edicoes: flagInt('pue_liga_edicoes'),
   };
 }
 
@@ -350,6 +399,34 @@ export function sanitizeSaveSummary(value) {
       ? value.save_gravado_em
       : null;
   return clean;
+}
+
+/** Reconstrói as flags do pós-jogo a partir do pos_jogo guardado (round-trip do resumo). */
+function posJogoFlags(pos) {
+  if (!pos || typeof pos !== 'object') return {};
+  const flags = {};
+  if (pos.campeao?.hall_fama) flags.pue_hall_fama = true;
+  if (pos.campeao?.league_champion) flags.league_champion = true;
+  if (pos.mewtwo?.feito) flags.mewtwo_event_done = true;
+  if (pos.mewtwo?.capturado) flags.mewtwo_caught = true;
+  if (pos.mewtwo?.escapou) flags.mewtwo_gone = true;
+  for (const [ave, uid] of Object.entries(BOSS_BIRD_UIDS)) {
+    const entry = pos.ovos?.[ave];
+    if (!entry) continue;
+    if (entry.ovo) flags[`pue_ovo_${uid}`] = true;
+    if (Number.isInteger(entry.total) && entry.total > 0) flags[`pue_ovos_${uid}`] = entry.total;
+  }
+  const santuario = pos.santuario;
+  if (santuario) {
+    if (Number.isInteger(santuario.vitorias)) flags.pue_dg1_vitorias = santuario.vitorias;
+    if (santuario.primeira) flags.pue_dg1_primeira = true;
+    for (const sala of Array.isArray(santuario.salas_secretas) ? santuario.salas_secretas : [])
+      if (SANCTUARY_SECRET_ROOMS.includes(sala)) flags[`pue_dg1_${sala}`] = true;
+  }
+  for (const id of Array.isArray(pos.revanches?.treinadores) ? pos.revanches.treinadores : [])
+    if (typeof id === 'string' && id) flags[`pue_rev_${id}`] = {};
+  if (Number.isInteger(pos.liga_edicoes)) flags.pue_liga_edicoes = pos.liga_edicoes;
+  return flags;
 }
 
 function rebuildStoredResumo(value, importedAt) {
@@ -378,6 +455,7 @@ function rebuildStoredResumo(value, importedAt) {
         (value.segredos_descobertos ?? []).map((id) => ['secret_discovered_' + id, true]),
       ),
       ...Object.fromEntries((value.pedidos_concluidos ?? []).map((id) => ['pq_' + id, 2])),
+      ...posJogoFlags(value.pos_jogo),
     },
   };
   const fake = {

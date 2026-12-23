@@ -1,0 +1,214 @@
+.postgame-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.postgame-hero {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+
+.postgame-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-strong);
+}
+
+.postgame-hero h1 {
+  margin: 6px 0 8px;
+  font-size: 28px;
+}
+
+.postgame-hero p {
+  margin: 6px 0;
+  color: var(--text);
+  max-width: 72ch;
+}
+
+.postgame-spoiler {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.postgame-progress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: var(--catalogue-soft);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.postgame-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent-strong);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.postgame-h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: 20px;
+}
+
+.postgame-h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  font-size: 16px;
+}
+
+.postgame-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.postgame-check {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.postgame-check-main {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+}
+
+label.postgame-check-main {
+  cursor: pointer;
+}
+
+.postgame-check-main input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-strong);
+}
+
+.postgame-check.is-feito .postgame-check-label {
+  color: var(--green);
+}
+
+.postgame-check-side {
+  display: flex;
+  gap: 6px;
+}
+
+.postgame-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 8px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.postgame-badge.is-feito {
+  color: var(--green);
+}
+
+.postgame-check-detail {
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+
+.postgame-note {
+  color: var(--muted);
+  margin: 0;
+  max-width: 78ch;
+}
+
+.postgame-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.postgame-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.postgame-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.postgame-card h3 small {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.postgame-card p {
+  margin: 5px 0;
+}
+
+.postgame-card-req,
+.postgame-card-local {
+  color: var(--ink-soft);
+}
+
+.postgame-card-save {
+  background: var(--catalogue-soft);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+
+.postgame-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  color: var(--accent-strong);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.postgame-card-link:hover {
+  text-decoration: underline;
+}
+
+.postgame-waves {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.postgame-boss {
+  border-color: var(--accent-strong);
+}

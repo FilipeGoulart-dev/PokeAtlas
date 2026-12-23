@@ -1,0 +1,252 @@
+{
+ "_meta": {
+  "arquivos": [
+   "data/maps/cerulean_city.json (porta da Caverna de Cerulean e NPC Blaine: requires_flag league_champion)",
+   "data/maps/safari_zone.json (trainer e4_lance: requires_flag league_champion)",
+   "arena_advanced/historia.gd (revanche especial da Lia: pue_hall_fama + trainer_surge)",
+   "arena_advanced/revanche.gd (sistema de revanches: degraus até 5, descansos, marcas pue_rev_<id> e rematch_<id>)",
+   "data/trainers.json (464 treinadores, 325 com bloco rematch — contagem conferida)",
+   "arena_advanced/liga.gd (pue_liga_edicoes sobe na inscrição de cada edição do torneio)",
+   "arena_advanced/ovo_chefe.gd (aves sf_articuno/r10_zapdos/vc_moltres; flags pue_ovo_<uid> e pue_ovos_<uid>)",
+   "arena_advanced/dungeon1.gd (Santuário Lunar: ZONAS, NOMES, ONDAS_*, BAUS, baú do chefe, flags pue_dg1_*)"
+  ],
+  "fonte": "Pokémon Ultimate Evolved 1.0.11 (PC do Filipe, leitura em 22 dez 2026)",
+  "notas": [
+   "Varredura da Fase 0 (22 dez 2026): league_champion/pue_hall_fama conferidos nos scripts centrais da arena_advanced e nos mapas de Cerulean, Safari, Índigo e Vermilion — nenhum conteúdo novo travado por campeão além dos 8 itens.",
+   "O save NÃO marca as 9 salas do Santuário: pue_dg1_<sala> só é gravado para as 3 salas secretas (s1/s2/s3, ao abrir o baú), além de pue_dg1_vitorias/pue_dg1_primeira do chefe.",
+   "pue_liga_edicoes conta inscrições em edições do torneio (sobe ao assinar a ficha), não títulos.",
+   "O degrau exato de revanche de cada treinador NÃO é prometido: o save guarda pue_rev_<id> e rematch_<id>, mas a relação contador×degrau exibido não foi confirmada nos arquivos — a wiki mostra só quem já teve revanche."
+  ]
+ },
+ "itens": [
+  {
+   "categoria": "pos-liga",
+   "checklist": "mewtwo",
+   "id": "mewtwo",
+   "link": {
+    "hash": "#map/place/cerulean-cave",
+    "rotulo": "Ver no mapa interno da Caverna de Cerulean"
+   },
+   "local": "Caverna de Cerulean · Covil do Mewtwo",
+   "requisito": "Ser campeão da Liga (Hall da Fama)",
+   "resumo": "Evento único com o Blaine de aliado contra o Mewtwo nv. 90. Vencendo a luta, a captura é garantida com qualquer bola; perdendo, a chance cai para 25% (Poké), 33% (Great) ou 50% (Ultra) — Master Ball sempre funciona. Se ele escapar, não volta.",
+   "spoiler": true,
+   "titulo": "Evento do Mewtwo"
+  },
+  {
+   "categoria": "pos-liga",
+   "checklist": null,
+   "id": "lia",
+   "link": {
+    "hash": "#guide",
+    "rotulo": "Ver no Guia da Jornada (revanches)"
+   },
+   "local": "Vermilion · lugar da Lia",
+   "requisito": "Hall da Fama + revanche comum da Lia feita",
+   "resumo": "Depois do Hall da Fama, a Lia ganha uma revanche própria, uma por semana do jogo. A equipe dela escala com o seu Pokémon mais forte (nv. 46–50 ou 51–55).",
+   "spoiler": false,
+   "titulo": "Revanche especial da Lia"
+  },
+  {
+   "categoria": "pos-liga",
+   "checklist": "bruno",
+   "id": "bruno",
+   "link": {
+    "hash": "#map/place/rock",
+    "rotulo": "Ver no mapa interno do Rock Tunnel"
+   },
+   "local": "Rock Tunnel · B1F",
+   "requisito": "Pós-Liga",
+   "resumo": "O Bruno, da Elite Four, treina na pedreira do Rock Tunnel com uma equipe nv. 66–71 (Onix, Hitmonchan, Hitmonlee, Onix e Machamp).",
+   "spoiler": false,
+   "titulo": "Pedreira do Bruno"
+  },
+  {
+   "categoria": "pos-liga",
+   "checklist": "lance",
+   "id": "lance",
+   "link": {
+    "hash": "#map/place/safari",
+    "rotulo": "Ver no mapa interno do Safari"
+   },
+   "local": "Safari Zone · setor Central, margem norte do lago",
+   "requisito": "Ser campeão da Liga",
+   "resumo": "O Lance espera no Safari com um Dragonite nv. 75 na equipe. O encontro só aparece para quem já é campeão.",
+   "spoiler": false,
+   "titulo": "Lance no Safari"
+  },
+  {
+   "categoria": "sistema",
+   "checklist": null,
+   "id": "revanches",
+   "link": {
+    "hash": "#guide",
+    "rotulo": "Ver as regras no Guia da Jornada"
+   },
+   "local": "Kanto inteira",
+   "requisito": "Sem exigência de Liga — sistema contínuo de fim de jogo",
+   "resumo": "325 dos 464 treinadores aceitam revanche. Cada vitória sobe um degrau, até o 5º, e a equipe do treinador acompanha a sua. Descanso: 1 dia do jogo para treinadores comuns (máx. 3 por semana) e 1 semana para líderes. Revanche rende metade do XP.",
+   "spoiler": false,
+   "titulo": "Revanches evolutivas"
+  },
+  {
+   "categoria": "sistema",
+   "checklist": null,
+   "id": "liga-torneio",
+   "link": {
+    "hash": "#guide",
+    "rotulo": "Ver no Guia da Jornada (Liga)"
+   },
+   "local": "Planalto Índigo",
+   "requisito": "A primeira edição é o caminho do título; repetir é atividade de campeão",
+   "resumo": "O torneio de 16 participantes pode ser disputado de novo: na primeira vez o rival final é o Blue; nas edições seguintes, o Ace campeão. O save conta em quantas edições você já se inscreveu.",
+   "spoiler": false,
+   "titulo": "Liga de torneio repetível"
+  },
+  {
+   "categoria": "chefe",
+   "checklist": "ovos",
+   "id": "ovos-aves",
+   "link": {
+    "hash": "#guide",
+    "rotulo": "Ver no Guia da Jornada (aves lendárias)"
+   },
+   "local": "Seafoam (Articuno) · Rota 10, Usina (Zapdos) · Ilha Cinnabar, Vulcão (Moltres)",
+   "requisito": "Depois da Silph Co. (NÃO é pós-Liga)",
+   "resumo": "Articuno, Zapdos e Moltres nv. 55 não são capturados nos habitats: ao vencer cada ave, o primeiro ovo é garantido e os seguintes têm 20% de chance por vitória. A ave volta em 3 dias do jogo. O ovo choca em 1.280 passos, no nível 5.",
+   "spoiler": true,
+   "titulo": "Ovos de chefe das aves"
+  },
+  {
+   "categoria": "dungeon",
+   "checklist": "santuario",
+   "id": "santuario",
+   "link": {
+    "hash": "#map/place/moon",
+    "rotulo": "Ver no mapa interno do Mt. Moon"
+   },
+   "local": "Sob o Mt. Moon · fenda no B2F",
+   "requisito": "Insígnia da Rocha + Rockets do Mt. Moon derrotados (NÃO é pós-Liga)",
+   "resumo": "A dungeon nova da 1.0.11: 9 salas ligadas por portões, ondas de Pokémon por sala, um Geodude Alfa fixo que não pode ser capturado e a Guardiã no altar final. Vencer a Guardiã rende baú diário; as 3 salas secretas guardam baús próprios.",
+   "spoiler": true,
+   "titulo": "Santuário Lunar"
+  }
+ ],
+ "santuario": {
+  "chefe": {
+   "bau": "Primeira vitória e primeira do dia: 1 Rare Candy + 1 Big Mushroom. Repetindo no mesmo dia: 2 Tiny Mushroom. Vencer sem quedas rende +1 Stardust.",
+   "nivel": 27,
+   "nome": "Clefable, a Guardiã Lunar",
+   "regras": "Clefable nv. 27 com HP triplicado e travas de HP (66% e 33%): ela não cai de uma vez. Um coro de Clefairy a cura enquanto estiver de pé — derrube o coro primeiro. Na lua cheia (20 s), raios atingem o altar e causam 35% de dano."
+  },
+  "entrada": "Fenda no B2F do Mt. Moon. Exige a Insígnia da Rocha e os Rockets do Mt. Moon derrotados.",
+  "nivelBase": 25,
+  "ondas": [
+   {
+    "ondas": [
+     [
+      "Zubat 22",
+      "Zubat 22",
+      "Paras 23"
+     ]
+    ],
+    "sala": "v"
+   },
+   {
+    "ondas": [
+     [
+      "Geodude 23",
+      "Clefairy 23"
+     ],
+     [
+      "Sandshrew 24",
+      "Zubat 23"
+     ],
+     [
+      "Clefairy 24",
+      "Geodude 24",
+      "Sandshrew 24"
+     ]
+    ],
+    "sala": "m"
+   },
+   {
+    "ondas": [
+     [
+      "Geodude 24",
+      "Zubat 24",
+      "Paras 24"
+     ],
+     [
+      "Clefairy 25",
+      "Sandshrew 24",
+      "Geodude 25"
+     ],
+     [
+      "Geodude Alfa 28",
+      "Zubat 25"
+     ]
+    ],
+    "sala": "n"
+   }
+  ],
+  "repeticao": "Cada Pokémon seu só volta à dungeon depois de 3 h do relógio do jogo. O baú do chefe renova por dia do jogo.",
+  "salas": [
+   {
+    "id": "v",
+    "nome": "Vestíbulo",
+    "nomeEn": "Vestibule",
+    "nota": "Sala de chegada. A fonte cura uma vez por visita."
+   },
+   {
+    "id": "c",
+    "nome": "Salão dos Cristais",
+    "nomeEn": "Crystal Hall",
+    "nota": "Cristais guardam a passagem; os portões das salas secretas S1 e S3 saem daqui."
+   },
+   {
+    "id": "m",
+    "nome": "Galeria das Marés",
+    "nomeEn": "Tide Gallery",
+    "nota": "Três ondas acionadas pela alavanca; a água e os espelhos escondem o caminho da S2."
+   },
+   {
+    "id": "n",
+    "nome": "Ninho",
+    "nomeEn": "The Nest",
+    "nota": "Três ondas. Na última, um Geodude Alfa nv. 28 fixo — ele não pode ser capturado. Um Great Ball está escondido atrás do cristal, sem brilho."
+   },
+   {
+    "id": "a",
+    "nome": "Antecâmara",
+    "nomeEn": "Antechamber",
+    "nota": "Preparação antes do altar: placas e a pedra de início ficam aqui."
+   },
+   {
+    "id": "b",
+    "nome": "Altar da Guardiã",
+    "nomeEn": "Guardian's Altar",
+    "nota": "A Guardiã (nv. 27) defende o fragmento. Na lua cheia, raios caem no altar — cuidado com o dano em área."
+   },
+   {
+    "id": "s1",
+    "nome": "Veio Rachado",
+    "nomeEn": "Cracked Vein",
+    "nota": "Sala secreta. Baú: 2 Tiny Mushroom e 1 Big Mushroom."
+   },
+   {
+    "id": "s3",
+    "nome": "Altar da Lua",
+    "nomeEn": "Moon Altar",
+    "nota": "Sala secreta. Baú: 1 Star Piece."
+   },
+   {
+    "id": "s2",
+    "nome": "Câmara dos Espelhos",
+    "nomeEn": "Mirror Chamber",
+    "nota": "Sala secreta. Baú: 2 Stardust."
+   }
+  ]
+ },
+ "versao": "1.0.11"
+}

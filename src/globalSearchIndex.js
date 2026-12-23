@@ -237,6 +237,12 @@ const toolEntries = [
     'meu treinador cartao insignias progresso save',
   ],
   [
+    'pos-liga',
+    'Depois da Liga',
+    'Pós-jogo: Mewtwo, revanches, chefes e Santuário Lunar',
+    'depois da liga pos jogo posgame mewtwo santuario lunar revanche bruno lance ovos aves campeao hall da fama',
+  ],
+  [
     'trainer/diario',
     'Diário da jornada',
     'Registros da sua jornada',

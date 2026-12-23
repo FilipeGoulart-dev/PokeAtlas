@@ -10613,4 +10613,168 @@ export const EN_DICTIONARY = {
   bosque: 'grove',
   manada: 'herd',
   planície: 'plain',
+  // Depois da Liga (#pos-liga)
+  'Depois da Liga': 'After the League',
+  'PÓS-JOGO · PUE 1.0.11': 'POST-GAME · PUE 1.0.11',
+  'Você virou campeão. E agora? Esta página junta tudo que o fim de jogo abre — evento, revanches, chefes e a dungeon nova — com uma checklist que lê o seu save onde o jogo guarda marca e aceita marcação manual onde ele não guarda.':
+    'You became champion. Now what? This page gathers everything the endgame opens — event, rematches, bosses and the new dungeon — with a checklist that reads your save where the game keeps a record and accepts manual marks where it does not.',
+  'Aviso de spoiler: esta página inteira é sobre o fim do jogo.':
+    'Spoiler warning: this whole page is about the end of the game.',
+  'Seu save diz:': 'Your save says:',
+  'você é campeão': 'you are the champion',
+  'Checklist:': 'Checklist:',
+  'itens feitos': 'items done',
+  'Sem save importado: a página funciona como guia e a checklist fica só manual.':
+    'No save imported: the page works as a guide and the checklist is manual only.',
+  'Importar meu save': 'Import my save',
+  'para o PokéAtlas marcar os itens automáticos por você.':
+    'so PokéAtlas can mark the automatic items for you.',
+  'Checklist do pós-jogo': 'Post-game checklist',
+  'Virar campeão da Liga': 'Become League champion',
+  'Evento do Mewtwo': 'The Mewtwo event',
+  'Ovo de chefe · Articuno': 'Boss egg · Articuno',
+  'Ovo de chefe · Zapdos': 'Boss egg · Zapdos',
+  'Ovo de chefe · Moltres': 'Boss egg · Moltres',
+  'Vencer a Guardiã do Santuário Lunar': 'Defeat the Lunar Sanctuary Guardian',
+  'Abrir os 3 baús secretos do Santuário': 'Open the 3 secret chests of the Sanctuary',
+  'Enfrentar o Bruno na Pedreira': 'Face Bruno at the Quarry',
+  'Enfrentar o Lance no Safari': 'Face Lance at the Safari',
+  Feito: 'Done',
+  Pendente: 'Pending',
+  'Em andamento': 'In progress',
+  'Sem save': 'No save',
+  Manual: 'Manual',
+  'pelo seu save': 'from your save',
+  'marcado por você': 'marked by you',
+  'Marcado por você.': 'Marked by you.',
+  'O save não registra este encontro — marque você mesmo.':
+    'The save does not record this encounter — mark it yourself.',
+  'Importe seu save para o PokéAtlas marcar este item sozinho.':
+    'Import your save so PokéAtlas can mark this item on its own.',
+  'Resumo antigo: importe o save de novo para o PokéAtlas ler as marcas do pós-jogo.':
+    'Old summary: import the save again so PokéAtlas can read the post-game records.',
+  'Seu save registra a entrada no Hall da Fama.': 'Your save records the Hall of Fame entry.',
+  'Seu save ainda não registra o Hall da Fama.': 'Your save does not record the Hall of Fame yet.',
+  'Seu save registra: Mewtwo capturado.': 'Your save records: Mewtwo caught.',
+  'Seu save registra: o evento terminou e o Mewtwo escapou (ele não volta).':
+    'Your save records: the event ended and Mewtwo escaped (it does not come back).',
+  'Seu save registra o evento concluído.': 'Your save records the event as completed.',
+  'O evento ainda não aconteceu no seu save.': 'The event has not happened in your save yet.',
+  'Seu save registra o primeiro ovo desta ave.': 'Your save records the first egg from this bird.',
+  'Nenhum ovo desta ave no seu save ainda.': 'No egg from this bird in your save yet.',
+  'A Guardiã ainda não foi vencida no seu save.': 'The Guardian has not been defeated in your save yet.',
+  'Seu save registra os 3 baús secretos abertos.': 'Your save records all 3 secret chests opened.',
+  'Nenhum baú secreto aberto no seu save ainda.': 'No secret chest opened in your save yet.',
+  'Item': 'Item',
+  'é lido do resumo importado (o PokéAtlas nunca escreve no seu save). Item':
+    'is read from the imported summary (PokéAtlas never writes to your save). Item',
+  'fica guardado só neste navegador.': 'is kept only in this browser.',
+  'O que abre no fim de jogo': 'What opens in the endgame',
+  Exige: 'Requires',
+  Onde: 'Where',
+  'Ver no mapa interno da Caverna de Cerulean': 'See the Cerulean Cave inner map',
+  'Ver no Guia da Jornada (revanches)': 'See the Journey Guide (rematches)',
+  'Ver no mapa interno do Rock Tunnel': 'See the Rock Tunnel inner map',
+  'Ver no mapa interno do Safari': 'See the Safari inner map',
+  'Ver as regras no Guia da Jornada': 'See the rules in the Journey Guide',
+  'Ver no Guia da Jornada (Liga)': 'See the Journey Guide (League)',
+  'Ver no Guia da Jornada (aves lendárias)': 'See the Journey Guide (legendary birds)',
+  'Ver no mapa interno do Mt. Moon': 'See the Mt. Moon inner map',
+  'Revanche especial da Lia': "Lia's special rematch",
+  'Pedreira do Bruno': "Bruno's Quarry",
+  'Lance no Safari': 'Lance at the Safari',
+  'Revanches evolutivas': 'Evolving rematches',
+  'Liga de torneio repetível': 'Repeatable tournament League',
+  'Ovos de chefe das aves': 'Boss eggs of the birds',
+  'Santuário Lunar': 'Lunar Sanctuary',
+  'Ser campeão da Liga (Hall da Fama)': 'Be the League champion (Hall of Fame)',
+  'Hall da Fama + revanche comum da Lia feita': "Hall of Fame + Lia's regular rematch done",
+  'Pós-Liga': 'Post-League',
+  'Ser campeão da Liga': 'Be the League champion',
+  'Sem exigência de Liga — sistema contínuo de fim de jogo':
+    'No League requirement — a continuous endgame system',
+  'A primeira edição é o caminho do título; repetir é atividade de campeão':
+    'The first edition is the path to the title; repeating it is champion activity',
+  'Depois da Silph Co. (NÃO é pós-Liga)': 'After Silph Co. (NOT post-League)',
+  'Insígnia da Rocha + Rockets do Mt. Moon derrotados (NÃO é pós-Liga)':
+    'Boulder Badge + Mt. Moon Rockets defeated (NOT post-League)',
+  'Caverna de Cerulean · Covil do Mewtwo': 'Cerulean Cave · Mewtwo Den',
+  'Vermilion · lugar da Lia': "Vermilion · Lia's spot",
+  'Rock Tunnel · B1F': 'Rock Tunnel · B1F',
+  'Safari Zone · setor Central, margem norte do lago':
+    'Safari Zone · Central sector, north shore of the lake',
+  'Kanto inteira': 'All of Kanto',
+  'Planalto Índigo': 'Indigo Plateau',
+  'Seafoam (Articuno) · Rota 10, Usina (Zapdos) · Ilha Cinnabar, Vulcão (Moltres)':
+    'Seafoam (Articuno) · Route 10, Power Plant (Zapdos) · Cinnabar Island, Volcano (Moltres)',
+  'Sob o Mt. Moon · fenda no B2F': 'Under Mt. Moon · rift on B2F',
+  'Evento único com o Blaine de aliado contra o Mewtwo nv. 90. Vencendo a luta, a captura é garantida com qualquer bola; perdendo, a chance cai para 25% (Poké), 33% (Great) ou 50% (Ultra) — Master Ball sempre funciona. Se ele escapar, não volta.':
+    'A one-time event with Blaine as your ally against the level 90 Mewtwo. Win the fight and the capture is guaranteed with any ball; lose and the chance drops to 25% (Poké), 33% (Great) or 50% (Ultra) — a Master Ball always works. If it escapes, it does not come back.',
+  'Depois do Hall da Fama, a Lia ganha uma revanche própria, uma por semana do jogo. A equipe dela escala com o seu Pokémon mais forte (nv. 46–50 ou 51–55).':
+    "After the Hall of Fame, Lia gets her own rematch, once per in-game week. Her team scales with your strongest Pokémon (lv. 46–50 or 51–55).",
+  'O Bruno, da Elite Four, treina na pedreira do Rock Tunnel com uma equipe nv. 66–71 (Onix, Hitmonchan, Hitmonlee, Onix e Machamp).':
+    'Bruno, of the Elite Four, trains at the Rock Tunnel quarry with a level 66–71 team (Onix, Hitmonchan, Hitmonlee, Onix and Machamp).',
+  'O Lance espera no Safari com um Dragonite nv. 75 na equipe. O encontro só aparece para quem já é campeão.':
+    'Lance waits at the Safari with a level 75 Dragonite on his team. The encounter only appears for champions.',
+  '325 dos 464 treinadores aceitam revanche. Cada vitória sobe um degrau, até o 5º, e a equipe do treinador acompanha a sua. Descanso: 1 dia do jogo para treinadores comuns (máx. 3 por semana) e 1 semana para líderes. Revanche rende metade do XP.':
+    '325 of the 464 trainers accept rematches. Each win raises one tier, up to the 5th, and the trainer team keeps up with yours. Rest: 1 in-game day for regular trainers (max. 3 per week) and 1 week for leaders. Rematches yield half XP.',
+  'O torneio de 16 participantes pode ser disputado de novo: na primeira vez o rival final é o Blue; nas edições seguintes, o Ace campeão. O save conta em quantas edições você já se inscreveu.':
+    'The 16-player tournament can be played again: the first time the final rival is Blue; in later editions, the champion Ace. The save counts how many editions you have entered.',
+  'Articuno, Zapdos e Moltres nv. 55 não são capturados nos habitats: ao vencer cada ave, o primeiro ovo é garantido e os seguintes têm 20% de chance por vitória. A ave volta em 3 dias do jogo. O ovo choca em 1.280 passos, no nível 5.':
+    'Articuno, Zapdos and Moltres (lv. 55) are not caught in their habitats: beating each bird guarantees the first egg, and later eggs have a 20% chance per win. The bird returns in 3 in-game days. The egg hatches in 1,280 steps, at level 5.',
+  'A dungeon nova da 1.0.11: 9 salas ligadas por portões, ondas de Pokémon por sala, um Geodude Alfa fixo que não pode ser capturado e a Guardiã no altar final. Vencer a Guardiã rende baú diário; as 3 salas secretas guardam baús próprios.':
+    'The new 1.0.11 dungeon: 9 rooms linked by gates, waves of Pokémon per room, a fixed Alpha Geodude that cannot be caught and the Guardian at the final altar. Beating the Guardian yields a daily chest; the 3 secret rooms hold their own chests.',
+  'No seu save: revanche registrada com': 'In your save: rematch recorded with',
+  'treinador(es)': 'trainer(s)',
+  '; a revanche especial da Lia já foi vencida.': "; Lia's special rematch has already been won.",
+  '; a revanche especial da Lia ainda não aparece.': "; Lia's special rematch does not appear yet.",
+  'O degrau exato de cada treinador não é mostrado porque o save não o confirma.':
+    "Each trainer's exact tier is not shown because the save does not confirm it.",
+  'No seu save:': 'In your save:',
+  'inscrição(ões)': 'entry(ies)',
+  'em edições do torneio (o jogo conta inscrições, não títulos).':
+    'in tournament editions (the game counts entries, not titles).',
+  'Reforço do seu save: o Mewtwo está na sua Pokédex de capturados.':
+    'Backed by your save: Mewtwo is in your caught Pokédex.',
+  'Guia rápido do Santuário Lunar': 'Lunar Sanctuary quick guide',
+  'Fenda no B2F do Mt. Moon. Exige a Insígnia da Rocha e os Rockets do Mt. Moon derrotados.':
+    'A rift on Mt. Moon B2F. Requires the Boulder Badge and the Mt. Moon Rockets defeated.',
+  'Nível base da dungeon:': "The dungeon's base level:",
+  'Cada Pokémon seu só volta à dungeon depois de 3 h do relógio do jogo. O baú do chefe renova por dia do jogo.':
+    'Each of your Pokémon can only re-enter the dungeon after 3 h of in-game time. The boss chest renews per in-game day.',
+  Vestíbulo: 'Vestibule',
+  'Salão dos Cristais': 'Crystal Hall',
+  'Galeria das Marés': 'Tide Gallery',
+  Ninho: 'The Nest',
+  Antecâmara: 'Antechamber',
+  'Altar da Guardiã': "Guardian's Altar",
+  'Veio Rachado': 'Cracked Vein',
+  'Altar da Lua': 'Moon Altar',
+  'Câmara dos Espelhos': 'Mirror Chamber',
+  'Sala de chegada. A fonte cura uma vez por visita.':
+    'Arrival room. The fountain heals once per visit.',
+  'Cristais guardam a passagem; os portões das salas secretas S1 e S3 saem daqui.':
+    'Crystals guard the way; the gates to secret rooms S1 and S3 leave from here.',
+  'Três ondas acionadas pela alavanca; a água e os espelhos escondem o caminho da S2.':
+    'Three waves triggered by the lever; the water and mirrors hide the way to S2.',
+  'Três ondas. Na última, um Geodude Alfa nv. 28 fixo — ele não pode ser capturado. Um Great Ball está escondido atrás do cristal, sem brilho.':
+    'Three waves. In the last one, a fixed Alpha Geodude lv. 28 — it cannot be caught. A Great Ball is hidden behind the crystal, with no sparkle.',
+  'Preparação antes do altar: placas e a pedra de início ficam aqui.':
+    'Preparation before the altar: the plaques and the start stone are here.',
+  'A Guardiã (nv. 27) defende o fragmento. Na lua cheia, raios caem no altar — cuidado com o dano em área.':
+    'The Guardian (lv. 27) defends the shard. During the full moon, lightning strikes the altar — watch out for area damage.',
+  'Sala secreta. Baú: 2 Tiny Mushroom e 1 Big Mushroom.':
+    'Secret room. Chest: 2 Tiny Mushroom and 1 Big Mushroom.',
+  'Sala secreta. Baú: 1 Star Piece.': 'Secret room. Chest: 1 Star Piece.',
+  'Sala secreta. Baú: 2 Stardust.': 'Secret room. Chest: 2 Stardust.',
+  'Ondas por sala': 'Waves by room',
+  Onda: 'Wave',
+  'Clefable, a Guardiã Lunar': 'Clefable, the Lunar Guardian',
+  'Clefable nv. 27 com HP triplicado e travas de HP (66% e 33%): ela não cai de uma vez. Um coro de Clefairy a cura enquanto estiver de pé — derrube o coro primeiro. Na lua cheia (20 s), raios atingem o altar e causam 35% de dano.':
+    'Clefable lv. 27 with tripled HP and HP locks (66% and 33%): she does not go down at once. A choir of Clefairy heals her while it stands — take the choir down first. During the full moon (20 s), lightning strikes the altar for 35% damage.',
+  'Baú do chefe:': 'Boss chest:',
+  'Primeira vitória e primeira do dia: 1 Rare Candy + 1 Big Mushroom. Repetindo no mesmo dia: 2 Tiny Mushroom. Vencer sem quedas rende +1 Stardust.':
+    'First win and first of the day: 1 Rare Candy + 1 Big Mushroom. Repeating on the same day: 2 Tiny Mushroom. Winning with no faints yields +1 Stardust.',
+  'Pós-jogo: Mewtwo, revanches, chefes e Santuário Lunar':
+    'Post-game: Mewtwo, rematches, bosses and the Lunar Sanctuary',
 };

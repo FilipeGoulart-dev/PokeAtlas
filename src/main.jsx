@@ -28,6 +28,7 @@ import {
   Target,
   Fish,
   Languages,
+  Trophy,
 } from 'lucide-react';
 import { getStoredLang, setStoredLang, startEnglishTranslation } from './i18n.js';
 import { pokemon, pokemonById, sanitizePokemonIds } from './pokedex.js';
@@ -112,6 +113,8 @@ const OddsPage = lazy(() => import('./pages/OddsPage.jsx'));
 // (arte do PokéAtlas), que não devem pesar a abertura da Pokédex.
 const GuidePage = lazy(() => import('./pages/GuidePage.jsx'));
 const LeadersPage = lazy(() => import('./pages/LeadersPage.jsx'));
+// Depois da Liga (pós-jogo): página sob demanda, fora do pacote inicial.
+const PostGamePage = lazy(() => import('./pages/PostGamePage.jsx'));
 
 const PAGES = [
   'pokedex',
@@ -131,6 +134,7 @@ const PAGES = [
   'agua',
   'quiz',
   'trainer',
+  'pos-liga',
   'favorites',
 ];
 
@@ -447,6 +451,7 @@ function App() {
       [
         ['quiz', 'Quem é esse Pokémon?', HelpCircle, 132],
         ['trainer', 'Meu treinador', Award, 26],
+        ['pos-liga', 'Depois da Liga', Trophy, 150],
         ['favorites', 'Meus favoritos', Heart, 39],
       ],
     ],
@@ -468,6 +473,7 @@ function App() {
     agua: 'Pesca e nadadores',
     quiz: 'Quem é esse Pokémon?',
     trainer: 'Meu treinador',
+    'pos-liga': 'Depois da Liga',
   }[navPage];
   const openLocations = (id) => {
     setDetailInitialTab('locations');
@@ -954,6 +960,9 @@ function App() {
                 setQuizBest={setQuizBest}
                 onPokemon={setSelected}
               />
+            )}
+            {page === 'pos-liga' && (
+              <PostGamePage saveResumo={saveResumo} navigate={navigate} />
             )}
             {page === 'trainer' && (
               <TrainerPage
