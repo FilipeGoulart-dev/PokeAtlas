@@ -1,0 +1,1 @@
+function u(r,i){return!Number.isFinite(r)||!Number.isFinite(i)||r<0||i<1?null:i===1?r===0?0:1:-Math.expm1(Math.floor(r)*Math.log1p(-1/i))}function l(r,i){return!Number.isFinite(i)||i<1?null:i===1?1:Math.ceil(Math.log1p(-.5)/Math.log1p(-1/i))}export{l as a,u as s};
