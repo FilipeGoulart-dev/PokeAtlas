@@ -10621,7 +10621,8 @@ export const EN_DICTIONARY = {
   '75 Pokémon podem ser montados no Pokémon Ultimate Evolved — e montar não pede item nem evento especial: basta ter o Pokémon na sua equipe. O que destrava é o':
     '75 Pokémon can be ridden in Pokémon Ultimate Evolved — and riding needs no special item or event: you just need the Pokémon on your team. What unlocks it is the',
   terreno: 'terrain',
-  ': em terra é livre, entrar na água pede a': ': on land it is free, entering the water requires the',
+  ': em terra é livre, entrar na água pede a':
+    ': on land it is free, entering the water requires the',
   'Insígnia da Alma (Fuchsia)': 'Soul Badge (Fuchsia)',
   'e voar pede a': 'and flying requires the',
   'Insígnia do Vulcão (Cinnabar)': 'Volcano Badge (Cinnabar)',
@@ -10656,6 +10657,96 @@ export const EN_DICTIONARY = {
   'Como montar:': 'How to ride:',
   'Velocidades e terrenos conferidos nos arquivos do jogo (PUE 1.0.11). Para comparar: andar a pé faz 3,0 m/s e correr, 5,0 m/s.':
     'Speeds and terrains checked against the game files (PUE 1.0.11). For comparison: walking is 3.0 m/s and running is 5.0 m/s.',
+  // Ditto disfarçado (#ditto)
+  'Ditto disfarçado': 'Disguised Ditto',
+  'CURIOSIDADE · PUE 1.0.11': 'CURIOSITY · PUE 1.0.11',
+  'No Pokémon Ultimate Evolved,': 'In Pokémon Ultimate Evolved,',
+  'todo Ditto selvagem nasce disfarçado': 'every wild Ditto is born in disguise',
+  'de outra espécie — e só vira Ditto quando é':
+    'as another species — and only turns back into Ditto when it is',
+  'capturado ou desmaia': 'caught or faints',
+  '. Ele luta a luta inteira com os tipos, os golpes e os atributos do disfarce (menos o HP), e o nome que você vê no mapa e na batalha é o do disfarce.':
+    '. It fights the whole battle with the disguise\u2019s types, moves and stats (except HP), and the name you see on the map and in battle is the disguise\u2019s.',
+  'Este guia junta onde ele se esconde, quais disfarces ele pode usar e o único sinal que pode entregar o segredo.':
+    'This guide gathers where it hides, which disguises it can wear and the only tell that can give the secret away.',
+  'Abrir a ficha do Ditto na Pokédex': 'Open Ditto\u2019s entry in the Pokédex',
+  'Como funciona': 'How it works',
+  'Nasce disfarçado': 'Born in disguise',
+  'O disfarce vale para tudo que você enxerga: sprite, nome, tipos e golpes. A Pokédex também só registra o Ditto como visto quando o disfarce cai — antes disso, ela mostra a espécie do disfarce.':
+    'The disguise covers everything you can see: sprite, name, types and moves. The Pokédex also only records Ditto as seen when the disguise drops — before that, it shows the disguise\u2019s species.',
+  'Sem pista — quase': 'No tell — almost',
+  'Nada no comportamento denuncia o disfarce. A única exceção:':
+    'Nothing in its behaviour gives the disguise away. The only exception:',
+  '5% dos disfarçados têm a cor de um shiny, mas sem o brilho':
+    '5% of disguised Dittos have a shiny\u2019s colours, but without the sparkle',
+  'de shiny. Viu um “shiny” que não brilhou ao aparecer? Pode ser um Ditto. Um Ditto shiny de verdade, por outro lado, brilha normalmente — com a paleta shiny do disfarce.':
+    'of a shiny. Saw a “shiny” that did not sparkle when it appeared? It may be a Ditto. A truly shiny Ditto, on the other hand, sparkles as usual — wearing the disguise\u2019s shiny palette.',
+  'A revelação': 'The reveal',
+  'Na captura ou no desmaio, o disfarce cai num puf rosa e o jogo avisa:':
+    'On capture or faint, the disguise drops in a pink puff and the game announces:',
+  '“Era um Ditto!”': '“It was a Ditto!”',
+  '. Só nesse momento o Ditto entra como visto na sua Pokédex.':
+    '. Only then is Ditto marked as seen in your Pokédex.',
+  'As três faixas do disfarce': 'The three disguise bands',
+  'Disfarce local': 'Local disguise',
+  'Uma espécie da mesma área e do mesmo horário em que você está — o disfarce mais comum e o mais difícil de desconfiar.':
+    'A species from the same area and time of day you are in — the most common disguise, and the hardest to suspect.',
+  'Espécie inédita': 'Unseen species',
+  'Cão lendário': 'Legendary beast',
+  '— os únicos lendários que viram disfarce. Só um pode estar vivo por vez, e em vez de ficar na área onde nasceu, ele':
+    '— the only legendaries that become disguises. Only one can be alive at a time, and instead of staying in the area where it spawned, it',
+  'anda pelo mapa inteiro': 'roams the whole map',
+  ', de zona em zona.': ', from zone to zone.',
+  'Onde ele se esconde': 'Where it hides',
+  'Nessas áreas, qualquer Pokémon selvagem de terra que aparece tem':
+    'In these areas, every wild land Pokémon that appears has',
+  '0,4% de chance de ser um Ditto disfarçado dele mesmo':
+    'a 0.4% chance of being a Ditto disguised as itself',
+  '. A troca não acontece em encontros na água, com lendários e ultra-raros, nem com o líder da manada. A faixa de nível é a registrada na tabela de cada área; o nível do Ditto acompanha o encontro que ele substitui.':
+    '. The swap never happens for water encounters, for legendaries and ultra-rares, or for the herd leader. The level range is the one recorded in each area\u2019s table; Ditto\u2019s level follows the encounter it replaces.',
+  'Onde o Ditto é encontro normal — e também nasce disfarçado':
+    'Where Ditto is a regular encounter — and is still born in disguise',
+  'Nestas áreas o Ditto aparece na tabela como qualquer outro Pokémon; quando ele é sorteado, nasce disfarçado do mesmo jeito.':
+    'In these areas Ditto appears in the table like any other Pokémon; when it is rolled, it is born in disguise just the same.',
+  Área: 'Area',
+  'A lista completa das espécies que só existem no jogo como disfarce do Ditto. Use a busca para conferir um nome.':
+    'The full list of species that exist in the game only as Ditto disguises. Use the search to check a name.',
+  'Buscar disfarce inédito pelo nome': 'Search unseen disguises by name',
+  'Nenhum disfarce encontrado com esse nome.': 'No disguise found with that name.',
+  'No PUE, todo Ditto selvagem nasce disfarçado de outra espécie e só se revela na captura ou no desmaio. Os encontros marcados como “Disfarçado” acima são as áreas furtivas, onde qualquer encontro de terra pode ser ele.':
+    'In PUE, every wild Ditto is born disguised as another species and only reveals itself on capture or faint. The encounters marked “Disguised” above are the stealth areas, where any land encounter can be it.',
+  'Abrir o guia do Ditto disfarçado': 'Open the Disguised Ditto guide',
+  // Rótulos das áreas do Ditto (mesmas grafias das fichas e dos mapas).
+  'Cidade de Celadon (Jardim de Erika)': 'Celadon City (Erika\u2019s Garden)',
+  'New Bark Town (juncos)': 'New Bark Town (reeds)',
+  'Floresta de Viridian (Bosque Antigo)': 'Viridian Forest (Old Woods)',
+  'Floresta de Viridian (Clareira dos Cervos)': 'Viridian Forest (Deer Glade)',
+  'Floresta de Viridian (Gigante Caído)': 'Viridian Forest (Fallen Giant)',
+  'Cidade de Pewter (arvoredo e jardim de flores)': 'Pewter City (grove and flower garden)',
+  'Cidade de Pewter (Pedreira Antiga)': 'Pewter City (Old Quarry)',
+  'Cidade de Pewter (Piso da Pedreira)': 'Pewter City (Quarry Floor)',
+  'Bosques da Rota 5': 'Route 5 Groves',
+  'Cidade de Vermilion (orla)': 'Vermilion City (shore)',
+  'Cidade de Vermilion (bosque leste)': 'Vermilion City (east grove)',
+  '(rochedos)': '(crags)',
+  '(gramado)': '(grass)',
+  '(bosques)': '(groves)',
+  '(bosque)': '(grove)',
+  '(crista)': '(ridge)',
+  '(matagal)': '(thicket)',
+  '(O Ninho)': '(The Nest)',
+  '(Pastagens da Creche Pokémon)': '(Day Care Pastures)',
+  '(Campo das Ovelhas)': '(Sheep Field)',
+  '(Prado da Lua)': '(Moon Meadow)',
+  '(Trilha do Sopé)': '(Foothill Trail)',
+  '(Campo do Sopé)': '(Foothill Field)',
+  '(Pequena Cratera)': '(Small Crater)',
+  '(Vale Inferior)': '(Lower Valley)',
+  '(Campo do Vale)': '(Valley Field)',
+  '(Promontório do Cabo)': '(Cape Promontory)',
+  '(Campo dos Ventos)': '(Wind Field)',
+  '(1º andar)': '(1st floor)',
+  '(1º subsolo)': '(basement 1)',
   'PÓS-JOGO · PUE 1.0.11': 'POST-GAME · PUE 1.0.11',
   'Você virou campeão. E agora? Esta página junta tudo que o fim de jogo abre — evento, revanches, chefes e a dungeon nova — com uma checklist que lê o seu save onde o jogo guarda marca e aceita marcação manual onde ele não guarda.':
     'You became champion. Now what? This page gathers everything the endgame opens — event, rematches, bosses and the new dungeon — with a checklist that reads your save where the game keeps a record and accepts manual marks where it does not.',
@@ -10703,10 +10794,11 @@ export const EN_DICTIONARY = {
   'O evento ainda não aconteceu no seu save.': 'The event has not happened in your save yet.',
   'Seu save registra o primeiro ovo desta ave.': 'Your save records the first egg from this bird.',
   'Nenhum ovo desta ave no seu save ainda.': 'No egg from this bird in your save yet.',
-  'A Guardiã ainda não foi vencida no seu save.': 'The Guardian has not been defeated in your save yet.',
+  'A Guardiã ainda não foi vencida no seu save.':
+    'The Guardian has not been defeated in your save yet.',
   'Seu save registra os 3 baús secretos abertos.': 'Your save records all 3 secret chests opened.',
   'Nenhum baú secreto aberto no seu save ainda.': 'No secret chest opened in your save yet.',
-  'Item': 'Item',
+  Item: 'Item',
   'é lido do resumo importado (o PokéAtlas nunca escreve no seu save). Item':
     'is read from the imported summary (PokéAtlas never writes to your save). Item',
   'fica guardado só neste navegador.': 'is kept only in this browser.',
@@ -10752,7 +10844,7 @@ export const EN_DICTIONARY = {
   'Evento único com o Blaine de aliado contra o Mewtwo nv. 90. Vencendo a luta, a captura é garantida com qualquer bola; perdendo, a chance cai para 25% (Poké), 33% (Great) ou 50% (Ultra) — Master Ball sempre funciona. Se ele escapar, não volta.':
     'A one-time event with Blaine as your ally against the level 90 Mewtwo. Win the fight and the capture is guaranteed with any ball; lose and the chance drops to 25% (Poké), 33% (Great) or 50% (Ultra) — a Master Ball always works. If it escapes, it does not come back.',
   'Depois do Hall da Fama, a Lia ganha uma revanche própria, uma por semana do jogo. A equipe dela escala com o seu Pokémon mais forte (nv. 46–50 ou 51–55).':
-    "After the Hall of Fame, Lia gets her own rematch, once per in-game week. Her team scales with your strongest Pokémon (lv. 46–50 or 51–55).",
+    'After the Hall of Fame, Lia gets her own rematch, once per in-game week. Her team scales with your strongest Pokémon (lv. 46–50 or 51–55).',
   'O Bruno, da Elite Four, treina na pedreira do Rock Tunnel com uma equipe nv. 66–71 (Onix, Hitmonchan, Hitmonlee, Onix e Machamp).':
     'Bruno, of the Elite Four, trains at the Rock Tunnel quarry with a level 66–71 team (Onix, Hitmonchan, Hitmonlee, Onix and Machamp).',
   'O Lance espera no Safari com um Dragonite nv. 75 na equipe. O encontro só aparece para quem já é campeão.':

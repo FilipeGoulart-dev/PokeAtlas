@@ -117,6 +117,8 @@ const LeadersPage = lazy(() => import('./pages/LeadersPage.jsx'));
 const PostGamePage = lazy(() => import('./pages/PostGamePage.jsx'));
 // Guia de Montarias: página sob demanda, fora do pacote inicial.
 const MountsPage = lazy(() => import('./pages/MountsPage.jsx'));
+// Ditto disfarçado: guia curto sob demanda, fora do pacote inicial.
+const DittoPage = lazy(() => import('./pages/DittoPage.jsx'));
 
 const PAGES = [
   'pokedex',
@@ -138,6 +140,7 @@ const PAGES = [
   'trainer',
   'pos-liga',
   'montarias',
+  'ditto',
   'favorites',
 ];
 
@@ -479,6 +482,7 @@ function App() {
     trainer: 'Meu treinador',
     'pos-liga': 'Depois da Liga',
     montarias: 'Guia de Montarias',
+    ditto: 'Ditto disfarçado',
   }[navPage];
   const openLocations = (id) => {
     setDetailInitialTab('locations');
@@ -966,10 +970,9 @@ function App() {
                 onPokemon={setSelected}
               />
             )}
-            {page === 'pos-liga' && (
-              <PostGamePage saveResumo={saveResumo} navigate={navigate} />
-            )}
+            {page === 'pos-liga' && <PostGamePage saveResumo={saveResumo} navigate={navigate} />}
             {page === 'montarias' && <MountsPage onPokemon={setSelected} />}
+            {page === 'ditto' && <DittoPage onPokemon={setSelected} />}
             {page === 'trainer' && (
               <TrainerPage
                 key={route}

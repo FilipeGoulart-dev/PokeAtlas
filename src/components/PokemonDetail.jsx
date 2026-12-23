@@ -404,6 +404,26 @@ export default function PokemonDetail({
                   </a>
                 </div>
               )}
+              {p.id === 132 && (
+                <div className="info-note">
+                  <h3>Ditto disfarçado</h3>
+                  <p>
+                    No PUE, todo Ditto selvagem nasce disfarçado de outra espécie e só se revela na
+                    captura ou no desmaio. Os encontros marcados como “Disfarçado” acima são as
+                    áreas furtivas, onde qualquer encontro de terra pode ser ele.
+                  </p>
+                  <a
+                    className="text-button"
+                    href="#ditto"
+                    onClick={(event) => {
+                      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey)
+                        onClose();
+                    }}
+                  >
+                    Abrir o guia do Ditto disfarçado
+                  </a>
+                </div>
+              )}
               {daycareSpecies[p.id] && onOpenBreeding && (
                 <button
                   type="button"
