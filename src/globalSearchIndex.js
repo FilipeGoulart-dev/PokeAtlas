@@ -243,6 +243,12 @@ const toolEntries = [
     'depois da liga pos jogo posgame mewtwo santuario lunar revanche bruno lance ovos aves campeao hall da fama',
   ],
   [
+    'montarias',
+    'Guia de Montarias',
+    'As 75 montarias: velocidade, terreno e desbloqueio por insígnia',
+    'montarias montaria montar guia velocidade terra agua voo arcanine dragonite gyarados insignia alma vulcao fuchsia cinnabar',
+  ],
+  [
     'trainer/diario',
     'Diário da jornada',
     'Registros da sua jornada',

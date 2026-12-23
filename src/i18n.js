@@ -437,6 +437,13 @@ const PATTERNS = [
     /^Seu save registra (\d+) de 3 baús secretos abertos\.$/,
     (_, n) => `Your save records ${n} of 3 secret chests opened.`,
   ],
+  // Guia de Montarias (#montarias): textos dinâmicos.
+  [/^Mostrando (\d+) de (\d+) montarias$/, (_, shown, total) => `Showing ${shown} of ${total} mounts`],
+  [
+    /^tenha um (.+) na equipe\. (.+)$/,
+    (_, name, rest, dictionary) => `have a ${name} on your team. ${translateText(rest, dictionary)}`,
+  ],
+  [/^Abrir ficha de (.+) na Pokédex$/, (_, name) => `Open ${name}'s entry in the Pokédex`],
 ];
 
 export function translateText(text, dictionary = EN_DICTIONARY) {

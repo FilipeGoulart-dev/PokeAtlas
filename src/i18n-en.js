@@ -10615,6 +10615,47 @@ export const EN_DICTIONARY = {
   planície: 'plain',
   // Depois da Liga (#pos-liga)
   'Depois da Liga': 'After the League',
+  // Guia de Montarias (#montarias)
+  'Guia de Montarias': 'Mount Guide',
+  'EXPLORAÇÃO · PUE 1.0.11': 'EXPLORATION · PUE 1.0.11',
+  '75 Pokémon podem ser montados no Pokémon Ultimate Evolved — e montar não pede item nem evento especial: basta ter o Pokémon na sua equipe. O que destrava é o':
+    '75 Pokémon can be ridden in Pokémon Ultimate Evolved — and riding needs no special item or event: you just need the Pokémon on your team. What unlocks it is the',
+  terreno: 'terrain',
+  ': em terra é livre, entrar na água pede a': ': on land it is free, entering the water requires the',
+  'Insígnia da Alma (Fuchsia)': 'Soul Badge (Fuchsia)',
+  'e voar pede a': 'and flying requires the',
+  'Insígnia do Vulcão (Cinnabar)': 'Volcano Badge (Cinnabar)',
+  'Para saber onde capturar ou como evoluir cada espécie, abra a ficha dela na Pokédex — este guia cobre só a montaria: velocidade, terreno e desbloqueio.':
+    'To find where to catch each species or how to evolve it, open its entry in the Pokédex — this guide covers only the mount: speed, terrain and unlock.',
+  'Melhor montaria para cada situação': 'Best mount for each situation',
+  'Mais rápida em terra': 'Fastest on land',
+  'Mais rápida na água': 'Fastest on water',
+  'Terra e água numa só': 'Land and water in one',
+  'Voo mais rápido': 'Fastest flight',
+  'Sem insígnia: monta em terra desde o começo.': 'No badge needed: rides on land from the start.',
+  'Entrar na água exige a Insígnia da Alma (Fuchsia).':
+    'Entering the water requires the Soul Badge (Fuchsia).',
+  'Voar exige a Insígnia do Vulcão (Cinnabar).': 'Flying requires the Volcano Badge (Cinnabar).',
+  'Em terra é livre; entrar na água exige a Insígnia da Alma (Fuchsia).':
+    'On land it is free; entering the water requires the Soul Badge (Fuchsia).',
+  'Todas as montarias': 'All mounts',
+  Todas: 'All',
+  Terra: 'Land',
+  Água: 'Water',
+  'Terra e água': 'Land and water',
+  Voo: 'Flight',
+  'Filtrar por terreno': 'Filter by terrain',
+  'Buscar montaria pelo nome': 'Search mounts by name',
+  'Buscar pelo nome…': 'Search by name…',
+  Ordenar: 'Sort',
+  'Ordenar montarias': 'Sort mounts',
+  'Mais rápidas': 'Fastest first',
+  'Mais lentas': 'Slowest first',
+  'Nome (A–Z)': 'Name (A–Z)',
+  'Nenhuma montaria encontrada com esses filtros.': 'No mounts found with these filters.',
+  'Como montar:': 'How to ride:',
+  'Velocidades e terrenos conferidos nos arquivos do jogo (PUE 1.0.11). Para comparar: andar a pé faz 3,0 m/s e correr, 5,0 m/s.':
+    'Speeds and terrains checked against the game files (PUE 1.0.11). For comparison: walking is 3.0 m/s and running is 5.0 m/s.',
   'PÓS-JOGO · PUE 1.0.11': 'POST-GAME · PUE 1.0.11',
   'Você virou campeão. E agora? Esta página junta tudo que o fim de jogo abre — evento, revanches, chefes e a dungeon nova — com uma checklist que lê o seu save onde o jogo guarda marca e aceita marcação manual onde ele não guarda.':
     'You became champion. Now what? This page gathers everything the endgame opens — event, rematches, bosses and the new dungeon — with a checklist that reads your save where the game keeps a record and accepts manual marks where it does not.',
