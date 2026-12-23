@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronRight, Dna, Egg, RotateCcw, Search } from 'lucide-react';
+import { ArrowRight, ChevronRight, Dna, Egg, Layers, RotateCcw, Search } from 'lucide-react';
 import { pokemon, pokemonById } from './pokedex.js';
 import PokemonSprite from './components/PokemonSprite.jsx';
 import SectionTabs from './components/SectionTabs.jsx';
@@ -16,6 +16,7 @@ import {
 import './daycare.css';
 
 const EggPlannerPage = lazy(() => import('./pages/EggPlannerPage.jsx'));
+const EggGroupsPage = lazy(() => import('./pages/EggGroupsPage.jsx'));
 
 const catalogue = pokemon.filter(({ id }) => daycareSpecies[id]);
 const defaultIVs = () => Object.fromEntries(daycareStats.map(([key]) => [key, '20']));
@@ -42,6 +43,12 @@ const daycareTabs = [
     label: 'Planejador de ovos',
     description: 'Casal, filhote e Habilidade Oculta',
     art: 'egg.png',
+  },
+  {
+    id: 'groups',
+    label: 'Grupos de ovo',
+    description: 'Os 15 grupos e quem cruza com quem',
+    icon: Layers,
   },
   {
     id: 'guide',
@@ -420,6 +427,17 @@ export function BreedingSimulatorPage({
               initialTarget={plannerTarget}
               navigate={navigate}
               onPokemon={onPokemon}
+            />
+          </Suspense>
+        )}
+        {tab === 'groups' && (
+          <Suspense fallback={<p role="status">Carregando grupos de ovo…</p>}>
+            <EggGroupsPage
+              onPokemon={onPokemon}
+              onPlanEgg={(id) => {
+                setPlannerTarget(id);
+                openTab('planner');
+              }}
             />
           </Suspense>
         )}

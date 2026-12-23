@@ -221,6 +221,12 @@ const toolEntries = [
     'itens tms maquinas tecnicas onde encontrar',
   ],
   ['breeding', 'PokeCriação', 'Creche, ovos e herança', 'pokecriacao creche ovos breeding filhote'],
+  [
+    'breeding/grupos',
+    'Grupos de ovo',
+    'Os 15 Egg Groups, compatibilidade e quem não gera ovo',
+    'grupos de ovo egg groups criacao compatibilidade ditto monstro campo fada amorfo nao poe ovos lendario bebe',
+  ],
   ['shiny', 'Caça Shiny', 'Alvos e contadores de shiny', 'caca shiny brilhante contador'],
   [
     'odds',

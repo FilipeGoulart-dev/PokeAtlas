@@ -63,7 +63,7 @@ test('PokeCriação usa um Pokémon e calcula a herança da Creche', async ({ pa
   const parent = page.getByRole('combobox', { name: 'Pokémon depositado', exact: true });
   await expect(parent).toHaveCount(1);
   const tabs = page.getByRole('tablist', { name: 'Funções do PokeCriação' });
-  await expect(tabs.getByRole('tab')).toHaveCount(4);
+  await expect(tabs.getByRole('tab')).toHaveCount(5);
   await expect
     .poll(() =>
       tabs
@@ -91,6 +91,11 @@ test('PokeCriação usa um Pokémon e calcula a herança da Creche', async ({ pa
   await inheritance.press('ArrowRight');
   await expect(tabs.getByRole('tab', { name: 'Planejador de ovos' })).toBeFocused();
   await tabs.getByRole('tab', { name: 'Planejador de ovos' }).press('ArrowRight');
+  await expect(tabs.getByRole('tab', { name: 'Grupos de ovo' })).toBeFocused();
+  await expect(page.getByRole('tabpanel', { name: 'Grupos de ovo' })).toContainText(
+    'pue_creche.json',
+  );
+  await tabs.getByRole('tab', { name: 'Grupos de ovo' }).press('ArrowRight');
   await expect(
     page.getByRole('heading', { name: 'Como funciona a Creche no PUE 1.0.2' }),
   ).toBeVisible();
