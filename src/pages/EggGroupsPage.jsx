@@ -1,24 +1,25 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Ban, BookOpen, Dna, Egg, Heart, Search, Sparkles } from 'lucide-react';
+import { Ban, Dna, Egg, Heart, Sparkles } from 'lucide-react';
 import { pokemonSprite, useSpriteFallback } from '../pokemonSprites.js';
 import {
   EGG_GROUP_CATALOGUE,
   EGG_GROUP_INFO,
   EGG_GROUPS_VERSION,
-  compatibleGroupIds,
   eggGroupInfo,
-  searchEggSpecies,
-  speciesEggInfo,
   speciesInGroup,
 } from '../eggGroups.js';
 import './EggGroupsPage.css';
 
-// Grupos de ovo (#breeding/grupos): os 15 Egg Groups das 964 espécies do
-// PUE 1.0.11, do arquivo data/pue_creche.json que a própria Creche do jogo
-// consulta (arena_advanced/creche.gd). Os grupos são idênticos aos oficiais
-// (o jogo os baixou da PokeAPI). As regras abaixo são as do jogo — nada de
-// ciclos de ovo por espécie nem de egg moves dos jogos oficiais, que o PUE
-// não usa (todo ovo choca em 1.280 passos; o golpe herdado vem dos pais).
+// Grupos de ovo: referência exibida na mesma página do Planejador de ovos
+// (#breeding/ovos; a rota antiga #breeding/grupos leva para esta seção).
+// São os 15 Egg Groups das 964 espécies do PUE 1.0.11, do arquivo
+// data/pue_creche.json que a própria Creche do jogo consulta
+// (arena_advanced/creche.gd). Os grupos são idênticos aos oficiais (o jogo
+// os baixou da PokeAPI). As regras abaixo são as do jogo — nada de ciclos
+// de ovo por espécie nem de egg moves dos jogos oficiais, que o PUE não
+// usa (todo ovo choca em 1.280 passos; o golpe herdado vem dos pais).
+// A consulta de uma espécie (grupos, bloqueio e compatibilidade) é feita
+// nos seletores do Planejador, logo acima desta referência.
 
 const RULES = [
   {
@@ -53,55 +54,29 @@ const RULES = [
   },
 ];
 
-function GroupChip({ groupId }) {
-  const info = eggGroupInfo(groupId);
-  if (!info) return null;
-  return (
-    <span className="egg-groups-chip">
-      <span className="egg-groups-dot" style={{ background: info.cor }} aria-hidden="true" />
-      {info.pt}
-    </span>
-  );
-}
-
-export default function EggGroupsPage({ onPokemon, onPlanEgg }) {
-  const [busca, setBusca] = useState('');
-  const [selectedId, setSelectedId] = useState(null);
+export function EggGroupsReference({ onPokemon }) {
   const [grupo, setGrupo] = useState('monster');
 
-  const matches = useMemo(() => (busca.trim() ? searchEggSpecies(busca) : []), [busca]);
-  const detail = useMemo(() => {
-    if (selectedId != null) return speciesEggInfo(selectedId);
-    return matches.length === 1 ? matches[0] : null;
-  }, [selectedId, matches]);
-  const detailCompatible = detail ? compatibleGroupIds(detail) : [];
   const groupSpecies = useMemo(() => speciesInGroup(grupo), [grupo]);
   const groupInfo = eggGroupInfo(grupo);
   const breedable = useMemo(() => EGG_GROUP_CATALOGUE.filter((entry) => entry.canBreed).length, []);
 
-  const pickSpecies = (id) => setSelectedId(id);
-  const changeSearch = (value) => {
-    setBusca(value);
-    setSelectedId(null);
-  };
-
   return (
-    <section className="egg-groups-page">
-      <header className="egg-groups-hero">
-        <span className="egg-groups-kicker">
-          <Egg size={15} /> CRIAÇÃO · PUE {EGG_GROUPS_VERSION}
-        </span>
-        <h2>Grupos de ovo</h2>
-        <p>
-          Toda espécie do jogo pertence a um ou dois dos <strong>15 Egg Groups</strong> — é esse
-          grupo que decide quem cruza com quem na Creche. Aqui você confere os grupos de cada
-          espécie, quem não gera ovo e com quais grupos cada um é compatível.
-        </p>
-        <p className="egg-groups-note">
-          Egg Groups — dados do PUE {EGG_GROUPS_VERSION} (pue_creche.json), idênticos aos oficiais
-          (PokeAPI).
-        </p>
-      </header>
+    <section
+      className="egg-groups-reference"
+      id="grupos-de-ovo"
+      aria-labelledby="egg-groups-reference-title"
+    >
+      <h2 id="egg-groups-reference-title">Grupos de ovo</h2>
+      <p className="egg-groups-intro">
+        Toda espécie do jogo pertence a um ou dois dos <strong>15 Egg Groups</strong> — é esse grupo
+        que decide quem cruza com quem na Creche. Abaixo estão as espécies de cada grupo; para ver
+        os grupos de uma espécie e testar um casal, use o Planejador de ovos logo acima.
+      </p>
+      <p className="egg-groups-note">
+        Egg Groups — dados do PUE {EGG_GROUPS_VERSION} (pue_creche.json), idênticos aos oficiais
+        (PokeAPI).
+      </p>
 
       <h3 className="egg-groups-h3">Como a Creche decide quem cruza</h3>
       <div className="egg-groups-rules">
@@ -114,91 +89,6 @@ export default function EggGroupsPage({ onPokemon, onPlanEgg }) {
           </article>
         ))}
       </div>
-
-      <h3 className="egg-groups-h3">
-        <Search size={19} /> Busque uma espécie
-      </h3>
-      <label className="egg-groups-search">
-        <Search size={15} />
-        <input
-          type="search"
-          aria-label="Buscar espécie pelo nome ou número"
-          placeholder="Nome ou número da Pokédex…"
-          value={busca}
-          onChange={(event) => changeSearch(event.target.value)}
-        />
-      </label>
-      {busca.trim() && matches.length === 0 && (
-        <p className="egg-groups-empty">Nenhuma espécie encontrada com essa busca.</p>
-      )}
-      {matches.length > 1 && (
-        <div className="egg-groups-results" role="group" aria-label="Resultados da busca">
-          {matches.slice(0, 12).map((entry) => (
-            <button
-              key={entry.id}
-              type="button"
-              className={detail?.id === entry.id ? 'is-active' : ''}
-              aria-pressed={detail?.id === entry.id}
-              onClick={() => pickSpecies(entry.id)}
-            >
-              {entry.name}
-            </button>
-          ))}
-        </div>
-      )}
-      {detail && (
-        <article className="egg-groups-detail">
-          <div className="egg-groups-detail-main">
-            <img
-              src={pokemonSprite(detail.id, true)}
-              onError={(event) => useSpriteFallback(event, detail.id, true)}
-              alt=""
-              loading="lazy"
-              width="84"
-              height="84"
-            />
-            <div>
-              <h4>{detail.name}</h4>
-              <p className="egg-groups-detail-dex">Nº {String(detail.id).padStart(4, '0')}</p>
-              <p className="egg-groups-chips">
-                {detail.groups.map((groupId) => (
-                  <GroupChip key={groupId} groupId={groupId} />
-                ))}
-              </p>
-            </div>
-          </div>
-          {detail.canBreed ? (
-            <p className="egg-groups-status is-ok">Pode gerar ovo na Creche.</p>
-          ) : (
-            <>
-              <p className="egg-groups-status is-blocked">Não gera ovo na Creche.</p>
-              <ul className="egg-groups-reasons">
-                {detail.blockReasons.map((reason) => (
-                  <li key={reason}>{reason}</li>
-                ))}
-              </ul>
-            </>
-          )}
-          {detail.canBreed && (
-            <p className="egg-groups-compat">
-              <strong>Cruza com os grupos:</strong>{' '}
-              {detail.isDitto
-                ? 'todos os grupos de quem pode gerar ovo (Ditto é o curinga).'
-                : detailCompatible.map((groupId) => eggGroupInfo(groupId)?.pt).join(', ') + '.'}
-            </p>
-          )}
-          <div className="egg-groups-actions">
-            <button type="button" onClick={() => onPokemon?.(detail.id)}>
-              <BookOpen size={15} /> Abrir ficha na Pokédex
-            </button>
-            {detail.canBreed && onPlanEgg && (
-              <button type="button" onClick={() => onPlanEgg(detail.id)}>
-                Planejar este ovo <ArrowRight size={15} />
-              </button>
-            )}
-          </div>
-        </article>
-      )}
 
       <h3 className="egg-groups-h3">Os 15 grupos</h3>
       <div className="egg-groups-grid" role="group" aria-label="Os 15 grupos de ovo">
@@ -269,3 +159,5 @@ export default function EggGroupsPage({ onPokemon, onPlanEgg }) {
     </section>
   );
 }
+
+export default EggGroupsReference;

@@ -826,11 +826,15 @@ function App() {
                   route.startsWith('breeding/pokemon/') ? Number(route.split('/')[2]) : null
                 }
                 initialTab={
-                  routePage === 'grupos' || route.startsWith('breeding/grupos')
-                    ? 'groups'
-                    : routePage === 'ovos' || route.startsWith('breeding/ovos')
-                      ? 'planner'
-                      : 'simulator'
+                  routePage === 'grupos' ||
+                  route.startsWith('breeding/grupos') ||
+                  routePage === 'ovos' ||
+                  route.startsWith('breeding/ovos')
+                    ? 'planner'
+                    : 'simulator'
+                }
+                initialSection={
+                  routePage === 'grupos' || route.startsWith('breeding/grupos') ? 'groups' : null
                 }
                 eggTarget={
                   routePage === 'ovos'

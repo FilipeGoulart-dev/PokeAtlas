@@ -2,7 +2,8 @@ import eggGroupsData from './data/pue-egg-groups.json' with { type: 'json' };
 import { pokemonById } from './pokedex.js';
 import { normalizeSearch } from './lib.js';
 
-// Grupos de ovo (#breeding/grupos): os 15 Egg Groups das 964 espécies do
+// Grupos de ovo (referência na página do Planejador, #breeding/ovos): os
+// 15 Egg Groups das 964 espécies do
 // PUE 1.0.11. Os grupos vêm de data/pue_creche.json do jogo — o arquivo que
 // a própria Creche consulta (arena_advanced/creche.gd) e que o jogo baixou
 // da PokeAPI, por isso os slugs e os grupos são idênticos aos oficiais.

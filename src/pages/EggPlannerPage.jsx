@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Egg, Heart, Info, Search, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, Egg, Heart, Info, Search, Sparkles } from 'lucide-react';
 import SectionTabs from '../components/SectionTabs.jsx';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import { normalizeSearch, pad } from '../lib.js';
@@ -12,13 +12,15 @@ import {
   hiddenRoute,
   planPair,
 } from '../eggPlanner.js';
+import { eggGroupInfo } from '../eggGroups.js';
+import { EggGroupsReference } from './EggGroupsPage.jsx';
 import './EggPlannerPage.css';
 
 const GENDER_LABELS = { female: 'Fêmea', male: 'Macho', genderless: 'Sem sexo' };
 const pct = (chance) => `${(chance * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`;
 const number = (value) => Number(value).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
 
-function SpeciesPicker({ label, value, onChange }) {
+function SpeciesPicker({ label, value, onChange, highlightGroups = [] }) {
   const [query, setQuery] = useState('');
   const term = normalizeSearch(query);
   const choices = term
@@ -62,12 +64,34 @@ function SpeciesPicker({ label, value, onChange }) {
           ))}
         </select>
         {selected && (
-          <small>
-            Grupos: {selected.groupLabels.join(' + ')}
-            {selected.hiddenAbility
-              ? ` · Oculta: ${abilityLabel(selected.hiddenAbility)}`
-              : ' · Sem oculta no PUE'}
-          </small>
+          <>
+            <span className="egg-group-chips" role="list" aria-label="Grupos de ovo">
+              {selected.groups.map((groupId, index) => {
+                const shared = highlightGroups.includes(groupId);
+                return (
+                  <span
+                    key={groupId}
+                    role="listitem"
+                    className={`egg-group-chip${shared ? ' is-shared' : ''}`}
+                    title={shared ? 'Grupo em comum com o outro Pokémon' : undefined}
+                  >
+                    <span
+                      className="egg-group-dot"
+                      style={{ background: eggGroupInfo(groupId)?.cor ?? 'var(--muted)' }}
+                      aria-hidden="true"
+                    />
+                    {selected.groupLabels[index]}
+                    {shared && <Check size={13} aria-hidden="true" />}
+                  </span>
+                );
+              })}
+            </span>
+            <small>
+              {selected.hiddenAbility
+                ? `Oculta: ${abilityLabel(selected.hiddenAbility)}`
+                : 'Sem oculta no PUE'}
+            </small>
+          </>
         )}
       </div>
     </div>
@@ -142,6 +166,22 @@ function PairPlanner({ navigate, onPokemon, preset, setPreset }) {
 
   const mother = eggById.get(motherId);
   const father = eggById.get(fatherId);
+  // Destaque dos chips: o grupo em comum dos dois (sem o “Sem ovos”); com
+  // Ditto, valem todos os grupos do parceiro que pode gerar ovo, e o chip
+  // do próprio Ditto — é por eles que o casal se conecta.
+  const sharedGroups = mother.groups.filter(
+    (group) => group !== 'no-eggs' && father.groups.includes(group),
+  );
+  const dittoHighlights = (entry, other) =>
+    other.isDitto && !entry.isDitto
+      ? entry.canBreed
+        ? entry.groups.filter((group) => group !== 'no-eggs')
+        : []
+      : entry.isDitto && !other.isDitto && other.canBreed
+        ? ['ditto']
+        : sharedGroups;
+  const motherHighlight = dittoHighlights(mother, father);
+  const fatherHighlight = dittoHighlights(father, mother);
   const result = useMemo(
     () =>
       planPair({
@@ -214,7 +254,12 @@ function PairPlanner({ navigate, onPokemon, preset, setPreset }) {
           A mãe decide a espécie do filhote. Com Ditto, quem decide é o outro Pokémon — inclusive
           para passar a Habilidade Oculta.
         </p>
-        <SpeciesPicker label="Mãe" value={motherId} onChange={changeMother} />
+        <SpeciesPicker
+          label="Mãe"
+          value={motherId}
+          onChange={changeMother}
+          highlightGroups={motherHighlight}
+        />
         <ParentControls
           title="Mãe"
           entry={mother}
@@ -228,7 +273,12 @@ function PairPlanner({ navigate, onPokemon, preset, setPreset }) {
         <div className="egg-heart" aria-hidden="true">
           <Heart size={20} />
         </div>
-        <SpeciesPicker label="Pai" value={fatherId} onChange={changeFather} />
+        <SpeciesPicker
+          label="Pai"
+          value={fatherId}
+          onChange={changeFather}
+          highlightGroups={fatherHighlight}
+        />
         <ParentControls
           title="Pai"
           entry={father}
@@ -663,6 +713,7 @@ export default function EggPlannerPage({ navigate, onPokemon, initialTarget, emb
           />
         )}
       </SectionTabs>
+      <EggGroupsReference onPokemon={onPokemon} />
       <p className="egg-source">
         Dados e regras conferidos nos arquivos do PUE {EGG_PLANNER_VERSION} (Creche, Habilidade
         Oculta, talentos e espécies). O planejador só consulta: nada é alterado no seu save. Sem

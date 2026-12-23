@@ -10657,15 +10657,16 @@ export const EN_DICTIONARY = {
   'Como montar:': 'How to ride:',
   'Velocidades e terrenos conferidos nos arquivos do jogo (PUE 1.0.11). Para comparar: andar a pé faz 3,0 m/s e correr, 5,0 m/s.':
     'Speeds and terrains checked against the game files (PUE 1.0.11). For comparison: walking is 3.0 m/s and running is 5.0 m/s.',
-  // Grupos de ovo (#breeding/grupos)
+  // Grupos de ovo (referência na página do Planejador, #breeding/ovos)
   'Grupos de ovo': 'Egg Groups',
   'Os 15 grupos e quem cruza com quem': 'The 15 groups and who breeds with whom',
   'CRIAÇÃO · PUE 1.0.11': 'BREEDING · PUE 1.0.11',
   'Toda espécie do jogo pertence a um ou dois dos':
     'Every species in the game belongs to one or two of the',
   '15 Egg Groups': '15 Egg Groups',
-  '— é esse grupo que decide quem cruza com quem na Creche. Aqui você confere os grupos de cada espécie, quem não gera ovo e com quais grupos cada um é compatível.':
-    '— and that group decides who breeds with whom at the Daycare. Here you can check each species’ groups, who cannot produce an egg and which groups each one is compatible with.',
+  '— é esse grupo que decide quem cruza com quem na Creche. Abaixo estão as espécies de cada grupo; para ver os grupos de uma espécie e testar um casal, use o Planejador de ovos logo acima.':
+    '— and that group decides who breeds with whom at the Daycare. Below are the species in each group; to see a species’ groups and test a pair, use the Egg Planner right above.',
+  'Grupo em comum com o outro Pokémon': 'Group shared with the other Pokémon',
   'Como a Creche decide quem cruza': 'How the Daycare decides who breeds',
   'Casal com grupo em comum': 'A pair sharing a group',
   'O ovo só sai de um macho e uma fêmea que compartilhem ao menos um grupo de ovo. Sem grupo em comum, não há ovo.':
