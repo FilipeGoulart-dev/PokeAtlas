@@ -24,34 +24,67 @@ export const STAT_SHORT = {
 export const MAX_TEAM = 6;
 export const EV_TOTAL_LIMIT = 510;
 
-// Mesmos nomes em português usados na PokeCriação.
+// Nomes originais em inglês, como o PUE usa (decisão do Filipe, 24 dez 2026).
+// Os pares sobe/desce são os mesmos da tabela NATURES de scripts/stats/stat_calc.gd.
 export const NATURES = {
-  hardy: { name: 'Forte', up: null, down: null },
-  lonely: { name: 'Solitária', up: 'Attack', down: 'Defense' },
-  brave: { name: 'Valente', up: 'Attack', down: 'Speed' },
-  adamant: { name: 'Firme', up: 'Attack', down: 'Sp. Attack' },
-  naughty: { name: 'Danada', up: 'Attack', down: 'Sp. Defense' },
-  bold: { name: 'Ousada', up: 'Defense', down: 'Attack' },
-  docile: { name: 'Dócil', up: null, down: null },
-  relaxed: { name: 'Relaxada', up: 'Defense', down: 'Speed' },
-  impish: { name: 'Arteira', up: 'Defense', down: 'Sp. Attack' },
-  lax: { name: 'Desleixada', up: 'Defense', down: 'Sp. Defense' },
-  timid: { name: 'Tímida', up: 'Speed', down: 'Attack' },
-  hasty: { name: 'Apressada', up: 'Speed', down: 'Defense' },
-  serious: { name: 'Séria', up: null, down: null },
-  jolly: { name: 'Alegre', up: 'Speed', down: 'Sp. Attack' },
-  naive: { name: 'Ingênua', up: 'Speed', down: 'Sp. Defense' },
-  modest: { name: 'Modesta', up: 'Sp. Attack', down: 'Attack' },
-  mild: { name: 'Suave', up: 'Sp. Attack', down: 'Defense' },
-  quiet: { name: 'Quieta', up: 'Sp. Attack', down: 'Speed' },
-  bashful: { name: 'Envergonhada', up: null, down: null },
-  rash: { name: 'Precipitada', up: 'Sp. Attack', down: 'Sp. Defense' },
-  calm: { name: 'Calma', up: 'Sp. Defense', down: 'Attack' },
-  gentle: { name: 'Gentil', up: 'Sp. Defense', down: 'Defense' },
-  sassy: { name: 'Atrevida', up: 'Sp. Defense', down: 'Speed' },
-  careful: { name: 'Cuidadosa', up: 'Sp. Defense', down: 'Sp. Attack' },
-  quirky: { name: 'Excêntrica', up: null, down: null },
+  hardy: { name: 'Hardy', up: null, down: null },
+  lonely: { name: 'Lonely', up: 'Attack', down: 'Defense' },
+  brave: { name: 'Brave', up: 'Attack', down: 'Speed' },
+  adamant: { name: 'Adamant', up: 'Attack', down: 'Sp. Attack' },
+  naughty: { name: 'Naughty', up: 'Attack', down: 'Sp. Defense' },
+  bold: { name: 'Bold', up: 'Defense', down: 'Attack' },
+  docile: { name: 'Docile', up: null, down: null },
+  relaxed: { name: 'Relaxed', up: 'Defense', down: 'Speed' },
+  impish: { name: 'Impish', up: 'Defense', down: 'Sp. Attack' },
+  lax: { name: 'Lax', up: 'Defense', down: 'Sp. Defense' },
+  timid: { name: 'Timid', up: 'Speed', down: 'Attack' },
+  hasty: { name: 'Hasty', up: 'Speed', down: 'Defense' },
+  serious: { name: 'Serious', up: null, down: null },
+  jolly: { name: 'Jolly', up: 'Speed', down: 'Sp. Attack' },
+  naive: { name: 'Naive', up: 'Speed', down: 'Sp. Defense' },
+  modest: { name: 'Modest', up: 'Sp. Attack', down: 'Attack' },
+  mild: { name: 'Mild', up: 'Sp. Attack', down: 'Defense' },
+  quiet: { name: 'Quiet', up: 'Sp. Attack', down: 'Speed' },
+  bashful: { name: 'Bashful', up: null, down: null },
+  rash: { name: 'Rash', up: 'Sp. Attack', down: 'Sp. Defense' },
+  calm: { name: 'Calm', up: 'Sp. Defense', down: 'Attack' },
+  gentle: { name: 'Gentle', up: 'Sp. Defense', down: 'Defense' },
+  sassy: { name: 'Sassy', up: 'Sp. Defense', down: 'Speed' },
+  careful: { name: 'Careful', up: 'Sp. Defense', down: 'Sp. Attack' },
+  quirky: { name: 'Quirky', up: null, down: null },
 };
+
+/**
+ * Natureza ideal segundo a regra do próprio PUE — porte fiel de
+ * StatCalc.perfect_nature (scripts/stats/stat_calc.gd), a mesma que o jogo
+ * aplica aos espécimes de resgate ("bom espécime"):
+ * sobe o maior entre Ataque e Atq. especial (empate → Ataque); Velocidade só
+ * sobe se for ESTRITAMENTE maior que os dois ataques; desce o outro ataque
+ * (com Velocidade em cima, desce o ataque mais fraco; empate → Atq. especial).
+ * Por isso só devolve Adamant, Modest, Jolly ou Timid — nunca desce defesa.
+ */
+export function perfectNatureId(stats) {
+  const atk = stats.Attack;
+  const spa = stats['Sp. Attack'];
+  const spe = stats.Speed;
+  const up = spe > Math.max(atk, spa) ? 'Speed' : atk >= spa ? 'Attack' : 'Sp. Attack';
+  const down =
+    up === 'Attack' ? 'Sp. Attack' : up === 'Sp. Attack' ? 'Attack' : atk < spa ? 'Attack' : 'Sp. Attack';
+  return Object.keys(NATURES).find((id) => NATURES[id].up === up && NATURES[id].down === down);
+}
+
+export function perfectNature(stats) {
+  return natureInfo(perfectNatureId(stats));
+}
+
+/** Perfil ofensivo imposto por uma natureza: 'physical', 'special' ou null. */
+export function natureProfile(id) {
+  const nature = NATURES[id];
+  if (!nature) return null;
+  if (nature.up === 'Attack') return 'physical';
+  if (nature.up === 'Sp. Attack') return 'special';
+  return null;
+}
 
 export function natureInfo(id) {
   const nature = NATURES[id] || NATURES.hardy;
@@ -201,8 +234,8 @@ export function recommendBuild(p) {
     );
     reasons.push(
       mixed
-        ? `Ataque ${atk} e Atq. especial ${spa} são parecidos; a natureza reduz a Def. especial, que pouco importa a um atacante.`
-        : `${physical ? 'Ataque' : 'Atq. especial'} ${offense} é o atributo ofensivo principal; o outro (${physical ? spa : atk}) é sacrificado pela natureza.`,
+        ? `Ataque ${atk} e Atq. especial ${spa} são parecidos: ele pega de surpresa muralhas físicas e especiais.`
+        : `${physical ? 'Ataque' : 'Atq. especial'} ${offense} é o atributo ofensivo principal; o outro (${physical ? spa : atk}) é o sacrificado pela natureza ideal do PUE.`,
     );
   } else if (offense >= 90 && offense >= bestDefense) {
     role = mixed ? 'bulky-mixed' : physical ? 'bulky-physical' : 'bulky-special';
@@ -252,7 +285,7 @@ export function recommendBuild(p) {
       );
     }
     reasons.push(
-      `A natureza reduz o ${physical ? 'Atq. especial' : 'Ataque'}, o atributo ofensivo que ${p.name} menos usa.`,
+      `O investimento ignora o ${physical ? 'Atq. especial' : 'Ataque'}, o atributo ofensivo que ${p.name} menos usa.`,
     );
   }
 
@@ -397,13 +430,13 @@ export function effectivePower(move) {
  * Até 4 golpes: melhor golpe com bônus de mesmo tipo (STAB), cobertura de tipos e,
  * conforme o papel, um golpe de apoio. `moves` vem de learnableMoves().
  */
-export function suggestMoves(p, build, moves) {
+export function suggestMoves(p, build, moves, profile = null) {
   if (!moves?.length) return [];
   if (build.role.id === 'transform') return moves.filter((m) => m.key === 'transform');
   const roleId = build.role.id;
-  const wantsPhysical = /physical/.test(roleId);
-  const wantsSpecial = /special/.test(roleId);
-  const mixedOrWall = /mixed/.test(roleId) || roleId.startsWith('wall');
+  const wantsPhysical = profile ? profile === 'physical' : /physical/.test(roleId);
+  const wantsSpecial = profile ? profile === 'special' : /special/.test(roleId);
+  const mixedOrWall = !profile && (/mixed/.test(roleId) || roleId.startsWith('wall'));
   const attackerBias = (move) => {
     if (mixedOrWall)
       return move.category === 'Físico'
@@ -524,16 +557,16 @@ const PRIORITY_MOVES = ['quickattack', 'machpunch', 'extremespeed'];
  * competitivos — STAB secundário, cobertura nova, utilidade e prioridade.
  * Exclui os golpes da primeira aba (`primaryMoves`).
  */
-export function suggestAlternateMoves(p, build, moves, primaryMoves = []) {
+export function suggestAlternateMoves(p, build, moves, primaryMoves = [], profile = null) {
   if (!moves?.length) return [];
   if (build.role.id === 'transform') return [];
   const excluded = new Set(primaryMoves.map((m) => m.key));
   const pool = moves.filter((m) => !excluded.has(m.key));
   if (!pool.length) return [];
   const roleId = build.role.id;
-  const wantsPhysical = /physical/.test(roleId);
-  const wantsSpecial = /special/.test(roleId);
-  const mixedOrWall = /mixed/.test(roleId) || roleId.startsWith('wall');
+  const wantsPhysical = profile ? profile === 'physical' : /physical/.test(roleId);
+  const wantsSpecial = profile ? profile === 'special' : /special/.test(roleId);
+  const mixedOrWall = !profile && (/mixed/.test(roleId) || roleId.startsWith('wall'));
   const attackerBias = (move) => {
     if (mixedOrWall)
       return move.category === 'Físico'
@@ -611,9 +644,9 @@ export function suggestAlternateMoves(p, build, moves, primaryMoves = []) {
 }
 
 /** As duas abas de golpes sugeridos (4 + 4), sem repetição entre elas. */
-export function suggestMoveSets(p, build, moves) {
-  const primary = suggestMoves(p, build, moves);
-  const alternate = suggestAlternateMoves(p, build, moves, primary);
+export function suggestMoveSets(p, build, moves, profile = null) {
+  const primary = suggestMoves(p, build, moves, profile);
+  const alternate = suggestAlternateMoves(p, build, moves, primary, profile);
   return { primary, alternate };
 }
 

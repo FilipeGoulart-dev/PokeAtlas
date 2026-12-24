@@ -139,6 +139,18 @@ const PATTERNS = [
     /^Ver build de (.+?)(?: \(espaço (\d+)\))?$/,
     (_, species, slot) => `View build for ${species}${slot ? ` (slot ${slot})` : ''}`,
   ],
+  [/^Voltar à natureza ideal \((.+)\)$/, (_, name) => `Back to the ideal nature (${name})`],
+  [
+    /^Natureza personalizada\. A ideal do PUE para (.+) é (.+) \(regra do jogo\)\.$/,
+    (_, species, name) => `Custom nature. PUE's ideal for ${species} is ${name} (game rule).`,
+  ],
+  [/^Total de EVs: (\d+)\/510$/, (_, total) => `EV total: ${total}/510`],
+  [
+    /^(\w+) \(\+(.+?), −(.+?)\)( ★)?$/,
+    (_, name, up, down, star) =>
+      `${name} (+${translateText(up)}, −${translateText(down)})${star ? ' ★' : ''}`,
+  ],
+  [/^(\w+) \(neutra\)( ★)?$/, (_, name, star) => `${name} (neutral)${star ? ' ★' : ''}`],
   [
     /^Remover (.+) da equipe(?: \(espaço (\d+)\))?$/,
     (_, species, slot) => `Remove ${species} from team${slot ? ` (slot ${slot})` : ''}`,

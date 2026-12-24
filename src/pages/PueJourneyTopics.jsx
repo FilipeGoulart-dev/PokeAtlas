@@ -418,6 +418,90 @@ export function ProgressionTopics({ talentPlan, saveResumo }) {
         </p>
       </JourneySection>
       <JourneySection
+        id="journey-naturezas"
+        title="Naturezas no PUE: as 25 e a natureza ideal"
+        image="sprites/133.png"
+      >
+        <p>
+          O PUE usa as <strong>25 naturezas oficiais</strong>, com os nomes em inglês e o efeito
+          clássico: uma aumenta um atributo em <strong>10%</strong> e reduz outro em{' '}
+          <strong>10%</strong>; o HP nunca muda. A fórmula é a oficial:{' '}
+          <code>⌊(2 × base + IV + ⌊EV ÷ 4⌋) × nível ÷ 100⌋</code>, com +5 e o ajuste da natureza
+          nos demais atributos (no HP, +nível +10, sem natureza).
+        </p>
+        <ReferenceTable
+          caption="As 25 naturezas do PUE"
+          columns={['Natureza', 'Sobe (+10%)', 'Desce (−10%)']}
+          rows={[
+            ['Lonely', 'Ataque', 'Defesa'],
+            ['Brave', 'Ataque', 'Velocidade'],
+            ['Adamant', 'Ataque', 'Atq. Esp.'],
+            ['Naughty', 'Ataque', 'Def. Esp.'],
+            ['Bold', 'Defesa', 'Ataque'],
+            ['Relaxed', 'Defesa', 'Velocidade'],
+            ['Impish', 'Defesa', 'Atq. Esp.'],
+            ['Lax', 'Defesa', 'Def. Esp.'],
+            ['Timid', 'Velocidade', 'Ataque'],
+            ['Hasty', 'Velocidade', 'Defesa'],
+            ['Jolly', 'Velocidade', 'Atq. Esp.'],
+            ['Naive', 'Velocidade', 'Def. Esp.'],
+            ['Modest', 'Atq. Esp.', 'Ataque'],
+            ['Mild', 'Atq. Esp.', 'Defesa'],
+            ['Quiet', 'Atq. Esp.', 'Velocidade'],
+            ['Rash', 'Atq. Esp.', 'Def. Esp.'],
+            ['Calm', 'Def. Esp.', 'Ataque'],
+            ['Gentle', 'Def. Esp.', 'Defesa'],
+            ['Sassy', 'Def. Esp.', 'Velocidade'],
+            ['Careful', 'Def. Esp.', 'Atq. Esp.'],
+            ['Hardy', '— (neutra)', '—'],
+            ['Docile', '— (neutra)', '—'],
+            ['Serious', '— (neutra)', '—'],
+            ['Bashful', '— (neutra)', '—'],
+            ['Quirky', '— (neutra)', '—'],
+          ]}
+        />
+        <p>
+          <strong>Natureza ideal (regra do jogo).</strong> O PUE tem uma noção própria de natureza
+          perfeita, a mesma que ele aplica aos espécimes de resgate (o "bom espécime"): sobe o
+          maior entre Ataque e Atq. Esp. (empate vai para o físico); a Velocidade só sobe se for{' '}
+          <em>maior</em> que os dois ataques; e quem desce é sempre o ataque não usado — nunca uma
+          defesa. Por isso a natureza ideal de qualquer espécie é sempre Adamant, Modest, Jolly
+          ou Timid. A aba <strong>Melhor build</strong> da ficha de cada Pokémon abre justamente
+          nela, num simulador para testar as 25.
+        </p>
+        <ul>
+          <li>
+            <strong>Natureza é permanente:</strong> no PUE {release.version} não existem Nature
+            Mints nem NPC que troque a natureza depois da captura.
+          </li>
+          <li>
+            <strong>Sorteio uniforme:</strong> selvagens, inicial e presentes comuns sorteiam
+            entre as 25 com a mesma chance. A habilidade Synchronize{' '}
+            <strong>não</strong> influencia a natureza de selvagens aqui — ela só devolve status
+            em batalha.
+          </li>
+          <li>
+            <strong>Na criação:</strong> quem segura a Everstone passa a própria natureza ao ovo
+            (se os dois pais seguram, sorteia entre as duas); com o talento Natureza Herdada do
+            Criador, o ovo herda a natureza da mãe mesmo sem a pedra.
+          </li>
+          <li>
+            <strong>Natureza e personalidade:</strong> a natureza também pesa no sorteio da{' '}
+            <strong>Vontade</strong> e da <strong>Aversão</strong> do Pokémon — naturezas que
+            sobem Ataque puxam vontades como Guerreiro e Competitivo; as que descem Defesa pesam
+            para a aversão Medroso.
+          </li>
+          <li>
+            <strong>Leitura no resumo:</strong> enxergar a natureza de um Pokémon no resumo
+            depende do talento de leitura da árvore de Criador.
+          </li>
+        </ul>
+        <p className="fine-print">
+          Tabela e regras conferidas nos arquivos do PUE {release.version} (stat_calc.gd e
+          pue_vontades.json).
+        </p>
+      </JourneySection>
+      <JourneySection
         id="journey-rankings"
         title="Rankings, PvP ranqueado e Liga online"
         image="items/poke-ball.png"
