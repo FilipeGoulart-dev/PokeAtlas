@@ -133,7 +133,7 @@ export default function WelcomeOnboarding({
           </span>
           <span>
             Poké<span className="brand-light">Atlas</span>
-            <small>BATTLE ADVANCED</small>
+            <small>ULTIMATE EVOLVED</small>
           </span>
         </div>
 

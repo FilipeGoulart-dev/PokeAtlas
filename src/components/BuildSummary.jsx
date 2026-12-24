@@ -128,7 +128,7 @@ export default function BuildSummary({ p, build, moves = [], alternateMoves = []
       {referenceGame(p.id) && (
         <p className="fine-print">
           Build de referência · golpes de {referenceGame(p.id)} (PokeAPI). As regras e a
-          disponibilidade em Battle Advanced podem variar.
+          disponibilidade em Pokémon Ultimate Evolved podem variar.
         </p>
       )}
       <div className="build-headline">

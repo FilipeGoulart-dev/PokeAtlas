@@ -113,7 +113,7 @@ export default function PokedexPage({
       <section className="hero">
         <div className="hero-copy">
           <div className="hero-kicker">
-            <span /> O SEU GUIA PARA POKÉMON BATTLE ADVANCED
+            <span /> O SEU GUIA PARA POKÉMON ULTIMATE EVOLVED
           </div>
           <h1>
             Nove gerações.
