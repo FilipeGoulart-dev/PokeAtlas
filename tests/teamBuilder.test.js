@@ -22,10 +22,10 @@ const pokemon = JSON.parse(readFileSync(new URL('../src/data/pokemon.json', impo
 const byId = (id) => pokemon.find((p) => p.id === id);
 
 test('fórmula de atributos da Geração III (IV 31, EVs e natureza)', () => {
-  // Charizard Tímida (Speed +, Attack -) com 252 EVs em Speed e Sp. Attack no nível 50.
+  // Charizard Timid (Speed +, Attack -) com 252 EVs em Speed e Sp. Attack no nível 50.
   const charizard = byId(6);
   const build = recommendBuild(charizard);
-  assert.equal(build.nature.name, 'Tímida');
+  assert.equal(build.nature.name, 'Timid');
   const stats = statsAt(charizard, build, 50);
   assert.equal(stats.Speed, 167);
   assert.equal(stats['Sp. Attack'], 161);

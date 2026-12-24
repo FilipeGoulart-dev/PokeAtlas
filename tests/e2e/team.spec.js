@@ -140,8 +140,10 @@ test('monta a equipe pela ficha e pelo seletor, com análise e melhor build', as
   await page.getByRole('button', { name: 'Ver detalhes de Charizard', exact: true }).click();
   await page.getByRole('tab', { name: 'Melhor build', exact: true }).click();
   await expect(page.locator('.build-summary')).toContainText('Atacante especial veloz');
-  await expect(page.locator('.build-summary')).toContainText('Natureza Tímida');
-  await expect(page.locator('.build-stats')).toContainText('167');
+  // Simulador de naturezas: abre na ideal do PUE para o Charizard (Modest, regra do jogo).
+  await expect(page.getByLabel('Natureza do simulador')).toHaveValue('modest');
+  await expect(page.locator('.build-summary')).toContainText('Natureza ideal no PUE');
+  await expect(page.locator('.build-stats')).toContainText('177');
   await expect(page.locator('.suggested-moves li')).toHaveCount(4);
   // Segunda aba de golpes sugeridos (curadoria alternativa).
   await expect(page.locator('.suggested-moves-switch')).toBeAttached();

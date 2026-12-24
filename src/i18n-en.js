@@ -2694,6 +2694,24 @@ export const EN_DICTIONARY = {
   Mel: 'Honey',
   'Mel doce para infusões de ervas.': 'Sweet honey for herbal infusions.',
   'Melhor build': 'Best build',
+  'Naturezas no PUE: as 25 e a natureza ideal': 'Natures in PUE: the 25 and the ideal nature',
+  'As 25 naturezas do PUE': "PUE's 25 natures",
+  'Sobe (+10%)': 'Raises (+10%)',
+  'Desce (−10%)': 'Lowers (−10%)',
+  '— (neutra)': '— (neutral)',
+  'Natureza do simulador': 'Simulator nature',
+  'Nível do simulador': 'Simulator level',
+  'Natureza ideal no PUE (regra do jogo): é a que o jogo aplica aos espécimes de resgate — sobe o melhor atributo ofensivo (ou a Velocidade, se ela for maior que os dois ataques) e reduz o ataque não usado.':
+    "PUE's ideal nature (game rule): the one the game gives rescued specimens — it raises the best offensive stat (or Speed, if Speed beats both attacks) and lowers the unused attack.",
+  ' — acima do limite do jogo.': " — over the game's limit.",
+  'As duas abas são geradas do learnset do PUE 1.0.11 e acompanham o perfil da natureza escolhida (físico ou especial).':
+    "Both tabs are generated from PUE 1.0.11's learnset and follow the chosen nature's profile (physical or special).",
+  'Simulador com a fórmula e as 25 naturezas do PUE 1.0.11: HP não muda com a natureza; os demais atributos variam +10%/−10%. Papel e EVs começam da sugestão automática — ajuste ao seu estilo.':
+    "Simulator using PUE 1.0.11's formula and its 25 natures: HP never changes with nature; the other stats vary by +10%/−10%. Role and EVs start from the automatic suggestion — adjust them to your style.",
+  'Build de referência · golpes de': 'Reference build · moves from',
+  ' (PokeAPI). As regras e a disponibilidade no PUE podem variar.':
+    ' (PokeAPI). Rules and availability in PUE may vary.',
+  'EVs sugeridos:': 'Suggested EVs:',
   'Melhor horário': 'Best time',
   'Melhor ponto para': 'Best spot for',
   'melhora amizade, cura e EXP Share, além de liberar receitas.':

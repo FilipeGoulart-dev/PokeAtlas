@@ -167,7 +167,7 @@ test('PokeCriação calcula probabilidades exatas de IVs (Laço do Destino), Bri
   assert.ok(Math.abs(gen8Eval.ivOdds.prob6Perfect - 1 / 32) < 1e-6);
   assert.ok(Math.abs(gen8Eval.shinyOdds.probability - 1 / 512) < 1e-6);
   assert.equal(gen8Eval.natureOdds.chancePct, 100);
-  assert.ok(gen8Eval.natureOdds.summary.includes('Alegre'));
+  assert.ok(gen8Eval.natureOdds.summary.includes('Jolly'));
 });
 
 test('PokeCriação encontra caminhos em cadeia de 1 ponte e 2 pontes na Pokédex nacional', () => {

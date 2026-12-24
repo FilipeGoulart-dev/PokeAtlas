@@ -496,6 +496,7 @@ const progressionLinks = [
   ['planejador-talentos', 'Planejador de talentos'],
   ['amizade', 'Amizade'],
   ['evolucao', 'Evolução'],
+  ['naturezas', 'Naturezas'],
   ['rankings', 'Rankings e PvP'],
 ];
 
