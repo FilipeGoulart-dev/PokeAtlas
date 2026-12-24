@@ -47,37 +47,31 @@ export default function AboutModal({ onClose }) {
       <h3>Fontes e créditos</h3>
       <ul className="sources-list">
         <li>
+          <strong>Pokémon Ultimate Evolved · criado por Lyran (Lyran Games)</strong>
+          <span>
+            O jogo documentado por esta wiki. Os canais oficiais abaixo são os que o próprio jogo
+            indica nos seus arquivos.
+          </span>
+        </li>
+        <li>
+          <a href="https://discord.gg/NAy8W3H33W" target="_blank" rel="noreferrer">
+            Discord · servidor do projeto <ExternalLink size={14} />
+          </a>
+          <span>Servidor oficial da comunidade do Pokémon Ultimate Evolved.</span>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@LyranGames" target="_blank" rel="noreferrer">
+            YouTube · @LyranGames <ExternalLink size={14} />
+          </a>
+          <span>Canal do Lyran, criador do jogo, no YouTube.</span>
+        </li>
+        <li>
           <strong>{source.name} · tabelas de encontros extraídas do jogo</strong>
           <span>
             O arquivo {source.fileName} reúne {coverage.encounterRecords.toLocaleString('pt-BR')}{' '}
             registros de encontro de {coverage.speciesWithEncounters.toLocaleString('pt-BR')}{' '}
             espécies em {coverage.encounterTables.toLocaleString('pt-BR')} tabelas. Os dados de
             local, nível, peso e horário são consultados localmente.
-          </span>
-        </li>
-        <li>
-          <a href="https://www.patreon.com/cw/DaiganGames" target="_blank" rel="noreferrer">
-            Daigan Games · página do criador <ExternalLink size={14} />
-          </a>
-          <span>Resumos públicos consultados. Publicações completas com acesso restrito.</span>
-        </li>
-        <li>
-          <a href="https://pbawiki.server.tec.br/pt/golpes" target="_blank" rel="noreferrer">
-            PBA Wiki · golpes <ExternalLink size={14} />
-          </a>
-          <span>
-            155 golpes da primeira geração em pba_golpes_pokemon.md, com nomes em inglês, tipos e
-            informações em português.
-          </span>
-        </li>
-        <li>
-          <a href="https://pbawiki.server.tec.br/pt/itens" target="_blank" rel="noreferrer">
-            PBA Wiki · itens <ExternalLink size={14} />
-          </a>
-          <span>
-            78 itens da primeira geração em pba_itens_pokemon.md. Preços, efeitos e obtenção seguem
-            o documento fornecido; imagens são referências dos jogos Pokémon, não extrações de
-            Battle Advanced.
           </span>
         </li>
         <li>

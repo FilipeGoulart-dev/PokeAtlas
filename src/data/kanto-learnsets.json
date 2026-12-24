@@ -9,7 +9,7 @@
       "src/data/battle_moves.h",
       "src/data/pokemon/species_info.h"
     ],
-    "note": "Golpes por nível, MT/MO e EVs de FireRed/LeafGreen. Battle Advanced pode diferir."
+    "note": "Golpes por nível, MT/MO e EVs de FireRed/LeafGreen. Pokémon Ultimate Evolved pode diferir."
   },
   "moves": {
     "absorb": {

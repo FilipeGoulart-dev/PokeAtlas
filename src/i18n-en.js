@@ -379,8 +379,6 @@ export const EN_DICTIONARY = {
   '100% Pokébola padrão (na 6ª Geração, machos e sem gênero com Ditto usam Pokébola).':
     '100% standard Poké Ball (in Generation 6, males and genderless Pokémon bred with Ditto use a Poké Ball).',
   '12,5% Macho · 87,5% Fêmea': '12.5% Male · 87.5% Female',
-  '155 golpes da primeira geração em pba_golpes_pokemon.md, com nomes em inglês, tipos e informações em português.':
-    '155 first-generation moves in pba_golpes_pokemon.md, with English names, types and information in Portuguese.',
   '1º andar': '1st floor',
   '2 a 4 dias de jogo': '2 to 4 in-game days',
   '2 Fresh Water': '2 Fresh Water',
@@ -1028,7 +1026,6 @@ export const EN_DICTIONARY = {
   'Base da cobertura': 'Coverage base',
   'Baseado nos eventos e dados de batalha da versão atual do PUE. As etapas seguem a História PUE, disponível em jogos novos.':
     'Based on the events and battle data from the current PUE version. The steps follow the PUE Story, available in new games.',
-  'BATTLE ADVANCED': 'BATTLE ADVANCED',
   'Battle Armor': 'Battle Armor',
   'Bebida nutritiva para Pokémon. Aumenta o valor base de Defesa Especial de um Pokémon.':
     'A nutritious drink for Pokémon. It raises the base SP. DEF stat of one Pokémon.',
@@ -1521,12 +1518,11 @@ export const EN_DICTIONARY = {
   'da Pokédex nacional': 'of the national Pokédex',
   'da wiki;': 'from the wiki;',
   'da wiki:': 'from the wiki:',
-  'Dados de referência: PokeAPI. A disponibilidade e as regras no Pokémon Battle Advanced não foram confirmadas. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.':
-    'Reference data: PokeAPI. Availability and rules in Pokémon Battle Advanced have not been confirmed. Sprites: Scarlet/Violet and Mega from Legends: Z-A on PokeStats, with fallbacks when needed.',
+  'Dados de referência: PokeAPI. A disponibilidade e as regras no Pokémon Ultimate Evolved não foram confirmadas. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.':
+    'Reference data: PokeAPI. Availability and rules in Pokémon Ultimate Evolved have not been confirmed. Sprites: Scarlet/Violet and Mega from Legends: Z-A on PokeStats, with fallbacks when needed.',
   'Dados extraídos de': 'Data extracted from',
   'Dados: PokeAPI · encontros dos jogos oficiais':
     'Data: PokeAPI · encounters from the official games',
-  'Daigan Games · página do criador': "Daigan Games · creator's page",
   'Damp impede este golpe.': 'Damp prevents this move.',
   'Dança das Espadas': 'Swords Dance',
   'Dança das Pétalas': 'Petal Dance',
@@ -1653,6 +1649,7 @@ export const EN_DICTIONARY = {
   'Disco transparente com dados suspeitos. Use-o ou troque um Pokémon que o esteja segurando para fazê-lo evoluir.':
     'A clear disc of doubtful data. Use it, or trade a Pokémon holding it, to evolve certain kinds of Pokémon.',
   'Discord de Pokémon Ultimate Evolved': 'Pokémon Ultimate Evolved Discord',
+  'Discord · servidor do projeto': 'Discord · project server',
   'Discord, nuvem e cópia de segurança': 'Discord, cloud and backup',
   'Dispara espinhos afiados contra o alvo em rápida sequência.':
     'Sharp spikes are shot at the foe in rapid succession.',
@@ -1669,8 +1666,8 @@ export const EN_DICTIONARY = {
   'Ditto com Ditto não gera ovo.': 'Ditto with Ditto does not produce an egg.',
   'Ditto com parceiro que pode ter ovo.': 'Ditto with a partner that can produce eggs.',
   'Dividir Dor': 'Pain Split',
-  'Dizem que, quando corre em alta velocidade, suas asas criam lâminas de vento capazes de derrubar árvores próximas. No PokéAtlas, integra a linha Coop de Pokémon Battle Advanced.':
-    'They say that when it runs at high speed, its wings create blades of wind capable of knocking down nearby trees. In PokéAtlas, it is part of the Pokémon Battle Advanced Coop line.',
+  'Dizem que, quando corre em alta velocidade, suas asas criam lâminas de vento capazes de derrubar árvores próximas. No PokéAtlas, integra a linha Coop de Pokémon Ultimate Evolved.':
+    'They say that when it runs at high speed, its wings create blades of wind capable of knocking down nearby trees. In PokéAtlas, it is part of the Pokémon Ultimate Evolved Coop line.',
   'do local, recalculada só com as linhas do período quando você filtra por horário — não é chance por minuto. Tipo de água é classificação derivada do nome da área, não um campo do jogo.':
     'of the location, recalculated using only the rows for that period when you filter by time — it is not a chance per minute. Water type is a classification derived from the area name, not a game field.',
   'Do ovo à eclosão': 'From egg to hatching',
@@ -1773,8 +1770,8 @@ export const EN_DICTIONARY = {
     'In trainer battles, the game restores 25% of max PP after 10 s with no PP for the cheapest move in the equipped set.',
   'Em campo aberto podem surgir brilhos no chão, árvores com um ponto de interrogação e surtos de selvagens. Em resgates, vença o grupo atacante ou trate o Pokémon ferido com um item adequado. Com amizade a partir de 50, é possível oferecer uma bola ao Pokémon amigo.':
     'In the open field, sparkles on the ground, trees with a question mark and wild outbreaks can appear. In rescues, defeat the attacking group or treat the injured Pokémon with a suitable item. With friendship of 50 or more, you can offer a ball to the friendly Pokémon.',
-  'Em casos raros, troca de pele e perde as escamas. Remédios feitos com elas podem revigorar até um corpo exausto. No PokéAtlas, integra a linha Coop de Pokémon Battle Advanced.':
-    'In rare cases, it sheds its skin and loses its scales. Remedies made from them can reinvigorate even an exhausted body. In PokéAtlas, it is part of the Coop line of Pokémon Battle Advanced.',
+  'Em casos raros, troca de pele e perde as escamas. Remédios feitos com elas podem revigorar até um corpo exausto. No PokéAtlas, integra a linha Coop de Pokémon Ultimate Evolved.':
+    'In rare cases, it sheds its skin and loses its scales. Remedies made from them can reinvigorate even an exhausted body. In PokéAtlas, it is part of the Coop line of Pokémon Ultimate Evolved.',
   'Em Jubilife TV, registre os números de dois dias consecutivos. Um único número não determina os pontos com segurança.':
     'On Jubilife TV, record the numbers from two consecutive days. A single number does not determine the spots reliably.',
   'Em Lavender, procure Fuji na Casa dos Voluntários e mostre as etiquetas do navio. Examine a lamparina do memorial na Torre Pokémon para ver o eco. Volte a Fuji para receber a Poké Flauta.':
@@ -1918,8 +1915,8 @@ export const EN_DICTIONARY = {
   'Escolher faixa de profundidade': 'Choose depth range',
   'Escolher Pokémon': 'Choose Pokémon',
   'Escolher Pokémon para a equipe': 'Choose Pokémon for the team',
-  'Esconde-se em cavernas e, quando uma presa ou um inimigo passa, salta para fora e morde. A força do ataque às vezes chega a lascar seus dentes. No PokéAtlas, integra a linha Coop de Pokémon Battle Advanced.':
-    'It hides in caves and, when prey or an enemy passes by, leaps out and bites. The force of its attack sometimes even chips its teeth. In PokéAtlas, it is part of the Coop line of Pokémon Battle Advanced.',
+  'Esconde-se em cavernas e, quando uma presa ou um inimigo passa, salta para fora e morde. A força do ataque às vezes chega a lascar seus dentes. No PokéAtlas, integra a linha Coop de Pokémon Ultimate Evolved.':
+    'It hides in caves and, when prey or an enemy passes by, leaps out and bites. The force of its attack sometimes even chips its teeth. In PokéAtlas, it is part of the Coop line of Pokémon Ultimate Evolved.',
   'Esconder já capturados': 'Hide already caught',
   'Esconder texto': 'Hide text',
   'Esconderijo Rocket · Celadon': 'Rocket Hideout · Celadon',
@@ -2176,8 +2173,8 @@ export const EN_DICTIONARY = {
   'Forma do Pokémon': 'Pokémon form',
   'Forma original': 'Original form',
   'Formato de backup inválido.': 'Invalid backup format.',
-  'Fórmulas de FR/LG e tabela de tipos estendida com Fada. Sugestões baseadas nos atributos da Pokédex, com golpes de FR/LG para Kanto e da PokeAPI para as demais espécies. Não garantem disponibilidade em Battle Advanced.':
-    'FR/LG formulas and type chart extended with Fairy. Suggestions based on Pokédex stats, with FR/LG moves for Kanto and PokeAPI moves for the other species. They do not guarantee availability in Battle Advanced.',
+  'Fórmulas de FR/LG e tabela de tipos estendida com Fada. Sugestões baseadas nos atributos da Pokédex, com golpes de FR/LG para Kanto e da PokeAPI para as demais espécies. Não garantem disponibilidade em Pokémon Ultimate Evolved.':
+    'FR/LG formulas and type chart extended with Fairy. Suggestions based on Pokédex stats, with FR/LG moves for Kanto and PokeAPI moves for the other species. They do not guarantee availability in Pokémon Ultimate Evolved.',
   'Fóssil Domo': 'Dome Fossil',
   'Fóssil Hélice': 'Helix Fossil',
   'Foto de New Bark Town, com a data no verso. Falta um canto da placa da maré.':
@@ -2424,8 +2421,8 @@ export const EN_DICTIONARY = {
   'insígnias somadas ao Diário': 'badges added to the Journal',
   'insígnias,': 'Badges,',
   Insônia: 'Insomnia',
-  'integra a Pokédex nacional. Sua disponibilidade em Pokémon Battle Advanced não foi confirmada.':
-    'is part of the National Pokédex. Its availability in Pokémon Battle Advanced has not been confirmed.',
+  'integra a Pokédex nacional. Sua disponibilidade em Pokémon Ultimate Evolved não foi confirmada.':
+    'is part of the National Pokédex. Its availability in Pokémon Ultimate Evolved has not been confirmed.',
   'Interaja com o ponto indicado para enfrentar as aves em ordem: Articuno, Zapdos e Moltres.':
     'Interact with the marked spot to face the birds in order: Articuno, Zapdos and Moltres.',
   'Interaja com os Receptores de teste do laboratório para fazer o ensaio com Nádia. Escolha o intervalo de silêncio para receber o Calibrador Portátil.':
@@ -3240,8 +3237,8 @@ export const EN_DICTIONARY = {
   'O Pokémon marcado recebe': 'The marked Pokémon receives',
   'O Pokémon que a segura sempre consegue fugir de Pokémon selvagens, mesmo quando está preso.':
     'A Pokémon holding it can always run from a wild Pokémon, even a trapping one. (Held.)',
-  'O PokeStats oferece mapas de encontros até a geração IV. Os registros exibidos aqui vêm da PokeAPI, têm cobertura variável e não representam os encontros do mod Battle Advanced.':
-    'PokeStats offers encounter maps up to Generation IV. The records shown here come from PokeAPI, have variable coverage and do not represent the encounters in the Battle Advanced mod.',
+  'O PokeStats oferece mapas de encontros até a geração IV. Os registros exibidos aqui vêm da PokeAPI, têm cobertura variável e não representam os encontros do Pokémon Ultimate Evolved.':
+    'PokeStats offers encounter maps up to Generation IV. The records shown here come from PokeAPI, have variable coverage and do not represent the encounters in Pokémon Ultimate Evolved.',
   'O primeiro grande encontro com a natureza de Kanto.':
     "The first great encounter with Kanto's nature.",
   'O próximo golpe faz a diferença.': 'The next move makes the difference.',
@@ -3266,7 +3263,7 @@ export const EN_DICTIONARY = {
     "The imported summary doesn't include the save location (field to be provided). Re-import your save under Customize Trainer to update it.",
   'O save é lido': 'The save is read',
   'O save marca': 'The save marks',
-  'O SEU GUIA PARA POKÉMON BATTLE ADVANCED': 'YOUR GUIDE TO POKÉMON BATTLE ADVANCED',
+  'O SEU GUIA PARA POKÉMON ULTIMATE EVOLVED': 'YOUR GUIDE TO POKÉMON ULTIMATE EVOLVED',
   'O simulador do PokéAtlas já aplica essa regra nas estimativas de dano.':
     'The PokéAtlas simulator already applies this rule in its damage estimates.',
   'O tipo Gelo bloqueia Sheer Cold.': 'The Ice type blocks Sheer Cold.',
@@ -4234,8 +4231,6 @@ export const EN_DICTIONARY = {
   'Pátio da torre lavanda': 'Lavender Tower Courtyard',
   'Pausar rotação dos Pokémon': 'Pause Pokémon rotation',
   'PBA Wiki': 'PBA Wiki',
-  'PBA Wiki · golpes': 'PBA Wiki · moves',
-  'PBA Wiki · itens': 'PBA Wiki · items',
   'PBA Wiki e Coop · FR/LG e PokeAPI.': 'PBA Wiki and Coop · FR/LG and PokeAPI.',
   'Pearl, Stardust e afins. A garrafa com mensagem é':
     'Pearl, Stardust and the like. The bottle with a message is',
@@ -4426,7 +4421,7 @@ export const EN_DICTIONARY = {
   Pokémon: 'Pokémon',
   POKÉMON: 'POKÉMON',
   'Pokémon Alfa e Habilidade Oculta': 'Alpha Pokémon and Hidden Ability',
-  'POKÉMON BATTLE ADVANCED COOP': 'POKÉMON BATTLE ADVANCED COOP',
+  'POKÉMON ULTIMATE EVOLVED COOP': 'POKÉMON ULTIMATE EVOLVED COOP',
   'Pokémon capturados': 'Caught Pokémon',
   'Pokémon compatíveis': 'Compatible Pokémon',
   'Pokémon da horda': 'Horde Pokémon',
@@ -4516,8 +4511,8 @@ export const EN_DICTIONARY = {
   'Planejador de ovos': 'Egg planner',
   'Planejador de ovos.': 'Egg planner.',
   'PokeCriação.': 'PokeBreeding.',
-  'Pokémon adicionado com o mod Pokémon Battle Advanced Coop. Atributos, habilidades e evoluções usam dados oficiais de referência; a implementação do mod pode variar. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.':
-    "Pokémon added by the Pokémon Battle Advanced Coop mod. Stats, abilities, and evolutions use official reference data; the mod's implementation may vary. Sprites: Scarlet/Violet and Mega from Legends: Z-A on PokeStats, with fallbacks when needed.",
+  'Pokémon adicionado com o mod Pokémon Ultimate Evolved Coop. Atributos, habilidades e evoluções usam dados oficiais de referência; a implementação do mod pode variar. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.':
+    "Pokémon added by the Pokémon Ultimate Evolved Coop mod. Stats, abilities, and evolutions use official reference data; the mod's implementation may vary. Sprites: Scarlet/Violet and Mega from Legends: Z-A on PokeStats, with fallbacks when needed.",
   'Pokémon alvo': 'Target Pokémon',
   'Pokémon capturados e vistos': 'Caught and seen Pokémon',
   'Pokémon favoritados': 'Favorited Pokémon',
@@ -4783,8 +4778,6 @@ export const EN_DICTIONARY = {
   'Resumo dos pontos de talento': 'Talent points summary',
   'Resumo exportado. Ele não contém o save — só o resumo do PokéAtlas.':
     'Summary exported. It does not contain the save — only the PokéAtlas summary.',
-  'Resumos públicos consultados. Publicações completas com acesso restrito.':
-    'Public summaries consulted. Full publications with restricted access.',
   'Retomar rotação dos Pokémon': 'Resume Pokémon rotation',
   'Retrato de': 'Portrait of',
   'Retrato de confronto de': 'Showdown portrait of',
@@ -5119,8 +5112,8 @@ export const EN_DICTIONARY = {
   'Substituir a sua equipe atual pela equipe compartilhada?':
     'Replace your current team with the shared team?',
   'sugerido à equipe': 'suggested for the team',
-  'Sugestão automática baseada nos atributos base (padrão competitivo da Geração III: IV 31, até 510 EVs). Ajuste ao seu estilo e às regras de Battle Advanced.':
-    'Automatic suggestion based on base stats (Generation III competitive standard: 31 IVs, up to 510 EVs). Adjust it to your style and to the Battle Advanced rules.',
+  'Sugestão automática baseada nos atributos base (padrão competitivo da Geração III: IV 31, até 510 EVs). Ajuste ao seu estilo e às regras do Pokémon Ultimate Evolved.':
+    'Automatic suggestion based on base stats (Generation III competitive standard: 31 IVs, up to 510 EVs). Adjust it to your style and to the Pokémon Ultimate Evolved rules.',
   'Sugestões para completar': 'Suggestions to complete it',
   'Super Chute Pulo': 'Jump Kick',
   'Super efetivo': 'Super effective',
@@ -10984,4 +10977,12 @@ export const EN_DICTIONARY = {
     'First win and first of the day: 1 Rare Candy + 1 Big Mushroom. Repeating on the same day: 2 Tiny Mushroom. Winning with no faints yields +1 Stardust.',
   'Pós-jogo: Mewtwo, revanches, chefes e Santuário Lunar':
     'Post-game: Mewtwo, rematches, bosses and the Lunar Sanctuary',
+  'Pokémon Ultimate Evolved · criado por Lyran (Lyran Games)':
+    'Pokémon Ultimate Evolved · created by Lyran (Lyran Games)',
+  'O jogo documentado por esta wiki. Os canais oficiais abaixo são os que o próprio jogo indica nos seus arquivos.':
+    'The game documented by this wiki. The official channels below are the ones the game itself lists in its files.',
+  'Servidor oficial da comunidade do Pokémon Ultimate Evolved.':
+    'Official community server of Pokémon Ultimate Evolved.',
+  'Canal do Lyran, criador do jogo, no YouTube.': "Lyran's channel on YouTube, the game's creator.",
+  'YouTube · @LyranGames': 'YouTube · @LyranGames',
 };

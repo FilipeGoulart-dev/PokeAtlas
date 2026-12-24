@@ -1308,7 +1308,7 @@ export default function TeamBuilderPage({
           <Info size={14} />
           Fórmulas de FR/LG e tabela de tipos estendida com Fada. Sugestões baseadas nos atributos
           da Pokédex, com golpes de FR/LG para Kanto e da PokeAPI para as demais espécies. Não
-          garantem disponibilidade em Battle Advanced.
+          garantem disponibilidade em Pokémon Ultimate Evolved.
         </p>
       </div>
     </section>

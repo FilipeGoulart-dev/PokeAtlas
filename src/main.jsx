@@ -1042,7 +1042,7 @@ function App() {
                 Filipe Goulart
               </a>{' '}
               ·{' '}
-              <a href="https://discord.gg/7wTQdDPst" target="_blank" rel="noreferrer">
+              <a href="https://discord.gg/NAy8W3H33W" target="_blank" rel="noreferrer">
                 Discord de Pokémon Ultimate Evolved <ArrowUpRight size={12} />
               </a>
             </span>

@@ -54,9 +54,9 @@ export const descriptions = {
   133: 'Sua evolução se adapta a diferentes condições. Em Kanto, Water Stone, Thunder Stone e Fire Stone oferecem três caminhos.',
   150: 'Um Pokémon criado a partir de pesquisas genéticas, com notável poder psíquico.',
   151: 'Um Pokémon mítico de Kanto, conhecido por sua grande versatilidade de golpes.',
-  443: 'Esconde-se em cavernas e, quando uma presa ou um inimigo passa, salta para fora e morde. A força do ataque às vezes chega a lascar seus dentes. No PokéAtlas, integra a linha Coop de Pokémon Battle Advanced.',
-  444: 'Em casos raros, troca de pele e perde as escamas. Remédios feitos com elas podem revigorar até um corpo exausto. No PokéAtlas, integra a linha Coop de Pokémon Battle Advanced.',
-  445: 'Dizem que, quando corre em alta velocidade, suas asas criam lâminas de vento capazes de derrubar árvores próximas. No PokéAtlas, integra a linha Coop de Pokémon Battle Advanced.',
+  443: 'Esconde-se em cavernas e, quando uma presa ou um inimigo passa, salta para fora e morde. A força do ataque às vezes chega a lascar seus dentes. No PokéAtlas, integra a linha Coop de Pokémon Ultimate Evolved.',
+  444: 'Em casos raros, troca de pele e perde as escamas. Remédios feitos com elas podem revigorar até um corpo exausto. No PokéAtlas, integra a linha Coop de Pokémon Ultimate Evolved.',
+  445: 'Dizem que, quando corre em alta velocidade, suas asas criam lâminas de vento capazes de derrubar árvores próximas. No PokéAtlas, integra a linha Coop de Pokémon Ultimate Evolved.',
 };
 // Limites da Pokédex nacional para cada geração.
 export const generationRegions = [

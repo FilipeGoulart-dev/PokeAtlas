@@ -90,7 +90,7 @@ export default function PokemonMoves({ p }) {
       ) : (
         game && (
           <p className="fine-print">
-            Referência: {game} · PokeAPI. Não confirma os golpes em Battle Advanced.
+            Referência: {game} · PokeAPI. Não confirma os golpes em Pokémon Ultimate Evolved.
           </p>
         )
       )}
@@ -130,7 +130,7 @@ export default function PokemonMoves({ p }) {
         <p className="fine-print">
           Fonte: {learnsetSource.repository.replace('https://github.com/', '')} (FireRed/LeafGreen).
           Golpes da 1ª geração usam nome em português, categoria e poder do catálogo da PBA Wiki;
-          Battle Advanced pode ter alterações.
+          Pokémon Ultimate Evolved pode ter alterações.
         </p>
       )}
     </div>

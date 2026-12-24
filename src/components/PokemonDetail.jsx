@@ -246,7 +246,7 @@ export default function PokemonDetail({
           {game
             ? 'POKÉDEX DO PUE'
             : p.special
-              ? 'POKÉMON BATTLE ADVANCED COOP'
+              ? 'POKÉMON ULTIMATE EVOLVED COOP'
               : p.referenceOnly
                 ? 'POKÉDEX NACIONAL · REFERÊNCIA'
                 : 'POKÉDEX DE KANTO'}{' '}
@@ -330,7 +330,7 @@ export default function PokemonDetail({
               <p className="pokemon-description">
                 {descriptions[p.id] ||
                   (p.referenceOnly
-                    ? `${p.name} integra a Pokédex nacional. Sua disponibilidade em Pokémon Battle Advanced não foi confirmada.`
+                    ? `${p.name} integra a Pokédex nacional. Sua disponibilidade em Pokémon Ultimate Evolved não foi confirmada.`
                     : `${p.name} faz parte dos 151 Pokémon originais de Kanto. Consulte os atributos de FireRed/LeafGreen e os locais de encontro nas outras abas para planejar sua equipe.`)}
               </p>
               <AbilityDetails pokemon={p} onOpenEggPlanner={onOpenEggPlanner} />
@@ -491,9 +491,9 @@ export default function PokemonDetail({
                   puePokedex.version +
                   '. Consulte Onde encontrar para verificar os encontros.'
                 : p.referenceOnly
-                  ? 'Dados de referência: PokeAPI. A disponibilidade e as regras no Pokémon Battle Advanced não foram confirmadas. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.'
+                  ? 'Dados de referência: PokeAPI. A disponibilidade e as regras no Pokémon Ultimate Evolved não foram confirmadas. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.'
                   : p.special
-                    ? 'Pokémon adicionado com o mod Pokémon Battle Advanced Coop. Atributos, habilidades e evoluções usam dados oficiais de referência; a implementação do mod pode variar. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.'
+                    ? 'Pokémon adicionado com o mod Pokémon Ultimate Evolved Coop. Atributos, habilidades e evoluções usam dados oficiais de referência; a implementação do mod pode variar. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.'
                     : 'Localizações: PBA Wiki, a partir do Markdown fornecido. Atributos de FireRed/LeafGreen; a linha evolutiva inclui as gerações posteriores. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.'}
             </p>
           )}

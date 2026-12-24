@@ -67,7 +67,7 @@ test('descrições PT-BR da Pokédex da linha Coop usam registros de Pokémon Sc
   assert.match(descriptions[444], /revigorar até um corpo exausto/);
   assert.match(descriptions[445], /lâminas de vento capazes de derrubar árvores próximas/);
   for (const id of [443, 444, 445])
-    assert.match(descriptions[id], /linha Coop de Pokémon Battle Advanced/);
+    assert.match(descriptions[id], /linha Coop de Pokémon Ultimate Evolved/);
 });
 
 test('descrições PT-BR cobrem todas as espécies da Pokédex nacional', () => {
