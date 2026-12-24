@@ -2,7 +2,7 @@
 
 > **Wiki independente feita por fãs de Pokémon Ultimate Evolved, com Pokédex nacional e ferramentas para a jornada.**
 >
-> [Discord de Pokémon Ultimate Evolved](https://discord.gg/7wTQdDPst)
+> [Discord de Pokémon Ultimate Evolved](https://discord.gg/NAy8W3H33W)
 >
 > Idealizado e desenvolvido por **[Filipe Goularte de Andrade Resende (`@FilipeGoulart-dev`)](https://github.com/FilipeGoulart-dev)**.
 
