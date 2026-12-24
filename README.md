@@ -281,8 +281,8 @@ tests/
 
 ### Fontes de Dados e Referências Visuais
 
-- **Tabelas do projeto Godot** — Fonte das localizações atualmente exibidas na Pokédex do PokeAtlas. O arquivo antigo da PBA Wiki permanece apenas como referência histórica.
-- **[Daigan Games](https://www.patreon.com/cw/DaiganGames)** — Criador do fangame _Pokémon Battle Advanced_.
+- **[Pokémon Ultimate Evolved](https://discord.gg/NAy8W3H33W)** — Fangame criado por **Lyran (Lyran Games)**, o jogo documentado por esta wiki. O link é o servidor oficial do projeto no Discord; o canal do criador no YouTube é [@LyranGames](https://www.youtube.com/@LyranGames). Links indicados nos arquivos do próprio jogo (`scripts/front/game_links.gd`).
+- **Tabelas do projeto Godot** — Fonte das localizações atualmente exibidas na Pokédex do PokéAtlas.
 - **[pret/pokefirered](https://github.com/pret/pokefirered)** — Referência de código da Geração III para atributos, tipos, habilidades, grupos de ovos, ciclos de eclosão, movimentos de ovo e sprites de treinadores.
 - **[PokeStats](https://pokestats.gg/)** — fonte dos sprites exibidos na Pokédex, incluindo imagens de Pokémon Showdown e da PokeAPI.
 - **[PokeAPI / sprites](https://github.com/PokeAPI/sprites)** & **[Purukitto / pokemon-data.json](https://github.com/Purukitto/pokemon-data.json)** — Sprites de referência, artes de itens e metadados básicos da 1ª geração. Os 154 GIFs que já estão no repositório vieram do `animated` do Black/White desta fonte.

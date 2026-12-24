@@ -379,8 +379,6 @@ export const EN_DICTIONARY = {
   '100% Pokébola padrão (na 6ª Geração, machos e sem gênero com Ditto usam Pokébola).':
     '100% standard Poké Ball (in Generation 6, males and genderless Pokémon bred with Ditto use a Poké Ball).',
   '12,5% Macho · 87,5% Fêmea': '12.5% Male · 87.5% Female',
-  '155 golpes da primeira geração em pba_golpes_pokemon.md, com nomes em inglês, tipos e informações em português.':
-    '155 first-generation moves in pba_golpes_pokemon.md, with English names, types and information in Portuguese.',
   '1º andar': '1st floor',
   '2 a 4 dias de jogo': '2 to 4 in-game days',
   '2 Fresh Water': '2 Fresh Water',
@@ -1525,7 +1523,6 @@ export const EN_DICTIONARY = {
   'Dados extraídos de': 'Data extracted from',
   'Dados: PokeAPI · encontros dos jogos oficiais':
     'Data: PokeAPI · encounters from the official games',
-  'Daigan Games · página do criador': "Daigan Games · creator's page",
   'Damp impede este golpe.': 'Damp prevents this move.',
   'Dança das Espadas': 'Swords Dance',
   'Dança das Pétalas': 'Petal Dance',
@@ -1652,6 +1649,7 @@ export const EN_DICTIONARY = {
   'Disco transparente com dados suspeitos. Use-o ou troque um Pokémon que o esteja segurando para fazê-lo evoluir.':
     'A clear disc of doubtful data. Use it, or trade a Pokémon holding it, to evolve certain kinds of Pokémon.',
   'Discord de Pokémon Ultimate Evolved': 'Pokémon Ultimate Evolved Discord',
+  'Discord · servidor do projeto': 'Discord · project server',
   'Discord, nuvem e cópia de segurança': 'Discord, cloud and backup',
   'Dispara espinhos afiados contra o alvo em rápida sequência.':
     'Sharp spikes are shot at the foe in rapid succession.',
@@ -4233,8 +4231,6 @@ export const EN_DICTIONARY = {
   'Pátio da torre lavanda': 'Lavender Tower Courtyard',
   'Pausar rotação dos Pokémon': 'Pause Pokémon rotation',
   'PBA Wiki': 'PBA Wiki',
-  'PBA Wiki · golpes': 'PBA Wiki · moves',
-  'PBA Wiki · itens': 'PBA Wiki · items',
   'PBA Wiki e Coop · FR/LG e PokeAPI.': 'PBA Wiki and Coop · FR/LG and PokeAPI.',
   'Pearl, Stardust e afins. A garrafa com mensagem é':
     'Pearl, Stardust and the like. The bottle with a message is',
@@ -4782,8 +4778,6 @@ export const EN_DICTIONARY = {
   'Resumo dos pontos de talento': 'Talent points summary',
   'Resumo exportado. Ele não contém o save — só o resumo do PokéAtlas.':
     'Summary exported. It does not contain the save — only the PokéAtlas summary.',
-  'Resumos públicos consultados. Publicações completas com acesso restrito.':
-    'Public summaries consulted. Full publications with restricted access.',
   'Retomar rotação dos Pokémon': 'Resume Pokémon rotation',
   'Retrato de': 'Portrait of',
   'Retrato de confronto de': 'Showdown portrait of',
@@ -10983,4 +10977,12 @@ export const EN_DICTIONARY = {
     'First win and first of the day: 1 Rare Candy + 1 Big Mushroom. Repeating on the same day: 2 Tiny Mushroom. Winning with no faints yields +1 Stardust.',
   'Pós-jogo: Mewtwo, revanches, chefes e Santuário Lunar':
     'Post-game: Mewtwo, rematches, bosses and the Lunar Sanctuary',
+  'Pokémon Ultimate Evolved · criado por Lyran (Lyran Games)':
+    'Pokémon Ultimate Evolved · created by Lyran (Lyran Games)',
+  'O jogo documentado por esta wiki. Os canais oficiais abaixo são os que o próprio jogo indica nos seus arquivos.':
+    'The game documented by this wiki. The official channels below are the ones the game itself lists in its files.',
+  'Servidor oficial da comunidade do Pokémon Ultimate Evolved.':
+    'Official community server of Pokémon Ultimate Evolved.',
+  'Canal do Lyran, criador do jogo, no YouTube.': "Lyran's channel on YouTube, the game's creator.",
+  'YouTube · @LyranGames': 'YouTube · @LyranGames',
 };
