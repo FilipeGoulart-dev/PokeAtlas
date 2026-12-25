@@ -1616,6 +1616,65 @@
 .suggestion-grid .secondary-button {
   padding: 8px;
 }
+.suggestion-grid article {
+  align-items: flex-start;
+}
+.suggestion-actions {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+}
+.suggestion-actions .text-button {
+  font-size: 10px;
+  white-space: nowrap;
+}
+.suggestion-obtain {
+  display: flex;
+  gap: 3px;
+  align-items: flex-start;
+}
+.teammate-undocumented {
+  margin-top: 14px;
+}
+.teammate-undocumented h4 {
+  font-size: 12.5px;
+  margin-bottom: 8px;
+  color: var(--ink-soft);
+}
+.teammate-undocumented ul {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.teammate-undocumented li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border: 1px dashed var(--line);
+  border-radius: 11px;
+  padding: 6px 10px;
+  background: var(--panel);
+  font-size: 12px;
+}
+.teammate-undocumented img {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+.teammate-undocumented .secondary-button {
+  padding: 6px;
+  margin-left: auto;
+}
+.obtain-unknown {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
 
 /* ---------- Ferramentas de batalha ---------- */
 .tool-panel {

@@ -227,6 +227,35 @@ test('cards abrem o seletor ou a build e trocam um membro sem alterar os outros'
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
+test('sugestões para completar 2.0: cartão com natureza, golpes e obtenção no PUE', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('pokeatlas-team', '[6,9,25]');
+  });
+  await page.goto('/#team');
+  const section = page.locator('.teammate-suggestions');
+  await expect(section.getByRole('heading', { name: /Sugestões para completar/ })).toBeVisible();
+  const cards = section.locator('.suggestion-grid article');
+  await expect(cards).toHaveCount(3);
+  // Cartão completo: natureza ideal do jogo, golpes-chave e rota de obtenção.
+  for (const card of await cards.all()) {
+    await expect(card).toContainText('Natureza ideal no PUE:');
+    await expect(card).toContainText('Golpes:');
+    await expect(card.locator('.suggestion-obtain')).toContainText(
+      /Onde pegar:|Encontro especial:|Pesca:|Como obter:/,
+    );
+  }
+  // Quem combina mas não tem obtenção documentada fica fora do topo, marcado.
+  const undocumented = section.locator('.teammate-undocumented');
+  await expect(undocumented).toContainText('Obtenção a informar');
+  await expect(page.locator('.source-note')).toContainText('obtenção documentada no PUE 1.0.11');
+  // "Ver ficha" abre a ficha do Pokémon sugerido.
+  const firstName = await cards.first().locator('strong').first().innerText();
+  await cards.first().getByRole('button', { name: 'Ver ficha' }).click();
+  await expect(page.getByRole('dialog')).toContainText(firstName);
+});
+
 test('ferramentas: calculadora de tipos e estimativa de dano', async ({ page }) => {
   await page.goto('/#tools');
   await expect(page.locator('.type-result')).toContainText('×4');

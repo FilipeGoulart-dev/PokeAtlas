@@ -13,7 +13,7 @@ import {
   recommendBuild,
   suggestMoveSets,
 } from '../teamBuilder.js';
-import { learnableMoves, referenceGame } from '../learnsets.js';
+import { suggestionMoves } from '../pueLearnsets.js';
 import { moveCatalogue } from '../moveCatalogue.js';
 
 const clamp = (value, min, max) => {
@@ -46,7 +46,8 @@ export default function PokemonBuildTab({ p, onOpenTeam }) {
 
   const nature = natureInfo(natureId);
   const profile = natureProfile(natureId);
-  const allMoves = useMemo(() => learnableMoves(p.id, moveCatalogue), [p]);
+  const moveData = useMemo(() => suggestionMoves(p.id, moveCatalogue), [p]);
+  const allMoves = moveData.moves;
   const { primary, alternate } = useMemo(
     () => suggestMoveSets(p, base, allMoves, profile),
     [p, base, allMoves, profile],
@@ -56,9 +57,9 @@ export default function PokemonBuildTab({ p, onOpenTeam }) {
 
   return (
     <section className="build-summary" aria-label={`Build recomendada para ${p.name}`}>
-      {referenceGame(p.id) && (
+      {moveData.source === 'reference' && moveData.reference && (
         <p className="fine-print">
-          Build de referência · golpes de {referenceGame(p.id)} (PokeAPI). As regras e a
+          Build de referência · golpes de {moveData.reference} (PokeAPI). As regras e a
           disponibilidade no PUE podem variar.
         </p>
       )}
@@ -200,8 +201,9 @@ export default function PokemonBuildTab({ p, onOpenTeam }) {
           <h4 className="build-subtitle">Golpes sugeridos</h4>
           <SuggestedMovesTabs primary={primary} alternate={alternate} />
           <p className="fine-print">
-            As duas abas são geradas do learnset do PUE 1.0.11 e acompanham o perfil da natureza
-            escolhida (físico ou especial).
+            {moveData.source === 'pue'
+              ? 'As duas abas são geradas do learnset do PUE 1.0.11 e acompanham o perfil da natureza escolhida (físico ou especial).'
+              : `As duas abas usam o learnset de referência (${moveData.reference ?? 'FR/LG'}), porque ${p.name} não está no dataset de golpes do PUE 1.0.11. Elas acompanham o perfil da natureza escolhida (físico ou especial).`}
           </p>
         </>
       ) : (

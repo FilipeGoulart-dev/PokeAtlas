@@ -124,6 +124,21 @@ const TYPE_NAMES = {
 };
 
 // Regras para textos dinâmicos que o dicionário exato não alcança.
+// Passos de evolução do cartão de sugestões ("Corvisquire no nível 18 →
+// Corviknight com Thunder Stone") para as regras de padrão abaixo.
+function translateEvoSteps(steps) {
+  return steps
+    .split(' → ')
+    .map((step) => {
+      const level = step.match(/^(.+) no nível (\d+)$/);
+      if (level) return `${level[1]} at level ${level[2]}`;
+      const item = step.match(/^(.+) com (.+)$/);
+      if (item) return `${item[1]} with a ${item[2]}`;
+      return step;
+    })
+    .join(' → ');
+}
+
 const PATTERNS = [
   [/^Página atual: (.+)$/, (_, title) => `Current page: ${translateText(title)}`],
   [/^Personalizar treinador: (.+)$/, (_, name) => `Customize trainer: ${name}`],
@@ -493,6 +508,75 @@ const PATTERNS = [
     /^Dados conferidos nos arquivos do jogo \(PUE ([\d.]+)\): a lista de disfarces, as tabelas de encontros e o script da mecânica\.$/,
     (_, version) =>
       `Data checked against the game files (PUE ${version}): the disguise list, the encounter tables and the mechanic's script.`,
+  ],
+  // Completar o time 2.0: cartão de sugestões do Montador e ficha.
+  [
+    /^Natureza ideal no PUE: (.+?) \(\+(.+?), −(.+?)\)$/,
+    (_, name, up, down) =>
+      `PUE ideal nature: ${name} (+${translateText(up)}, −${translateText(down)})`,
+  ],
+  [
+    /^Natureza ideal no PUE: (.+?) \(Neutra \(sem bônus\)\)$/,
+    (_, name) => `PUE ideal nature: ${name} (Neutral, no bonus)`,
+  ],
+  [
+    /^Golpes: (.+?)( \(learnset de referência\))?$/,
+    (_, list, ref) => `Moves: ${list}${ref ? ' (reference learnset)' : ''}`,
+  ],
+  [
+    /^O time não tem ninguém rápido; ele é (.+)\.$/,
+    (_, role) =>
+      `The team has no fast member; this one is a ${translateText(role[0].toUpperCase() + role.slice(1))}.`,
+  ],
+  [
+    /^O time não tem um tanque; ele é (.+)\.$/,
+    (_, role) =>
+      `The team has no tank; this one is a ${translateText(role[0].toUpperCase() + role.slice(1))}.`,
+  ],
+  [
+    /^O time está carregado no ataque físico; ele é (.+)\.$/,
+    (_, role) =>
+      `The team leans physical; this one is a ${translateText(role[0].toUpperCase() + role.slice(1))}.`,
+  ],
+  [
+    /^O time está carregado no ataque especial; ele é (.+)\.$/,
+    (_, role) =>
+      `The team leans special; this one is a ${translateText(role[0].toUpperCase() + role.slice(1))}.`,
+  ],
+  [
+    /^Onde pegar: capture (.+?) em (.+) · Peso ([\d.,]+) · (.+?) e evolua: (.+)$/,
+    (_, base, location, weight, level, steps) =>
+      `Where to get it: catch ${base} at ${location} · Weight ${weight} · ${translateText(level)} and evolve: ${translateEvoSteps(steps)}`,
+  ],
+  [
+    /^Onde pegar: capture (.+?) no encontro especial em (.+?) e evolua: (.+)$/,
+    (_, base, place, steps) =>
+      `Where to get it: get ${base} at the special encounter in ${place} and evolve: ${translateEvoSteps(steps)}`,
+  ],
+  [
+    /^Onde pegar: capture (.+?) pescando em (.+?) · ([\d.,]+)% na faixa e evolua: (.+)$/,
+    (_, base, zone, pct, steps) =>
+      `Where to get it: fish ${base} at ${zone} · ${pct}% in the band and evolve: ${translateEvoSteps(steps)}`,
+  ],
+  [
+    /^Onde pegar: (.+) · Peso ([\d.,]+) · (.+) · (.+)$/,
+    (_, location, weight, period, level) =>
+      `Where to get it: ${location} · Weight ${weight} · ${translateText(period)} · ${translateText(level)}`,
+  ],
+  [
+    /^Encontro especial: (.+) · (.+?)(?: · Nv\. (\d+))?$/,
+    (_, place, method, level) =>
+      `Special encounter: ${place} · ${translateText(method)}${level ? ` · Lv. ${level}` : ''}`,
+  ],
+  [
+    /^Pesca: (.+?)(?: · ([\d.,]+)% na faixa)?(?: · (.+?))?(?: · Nv\. (\d+)–(\d+))?$/,
+    (_, zone, pct, rod, min, max) =>
+      `Fishing: ${zone}${pct ? ` · ${pct}% in the band` : ''}${rod ? ` · ${rod}` : ''}${min ? ` · Lv. ${min}–${max}` : ''}`,
+  ],
+  [
+    /^As duas abas usam o learnset de referência \((.+?)\), porque (.+?) não está no dataset de golpes do PUE 1\.0\.11\. Elas acompanham o perfil da natureza escolhida \(físico ou especial\)\.$/,
+    (_, ref, name) =>
+      `Both tabs use the reference learnset (${ref}) because ${name} is not in the PUE 1.0.11 move dataset. They follow the chosen nature's profile (physical or special).`,
   ],
 ];
 

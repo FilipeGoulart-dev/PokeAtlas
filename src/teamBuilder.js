@@ -765,16 +765,37 @@ export function trainerReadiness(matchups) {
 }
 
 /**
- * Sugere Pokémon que corrigem fraquezas compartilhadas e ampliam a cobertura.
- * `pool` normalmente são as formas finais ou os Pokémon capturados.
+ * Classifica candidatos a completar a equipe (Completar o time 2.0).
+ *
+ * Pontuação: corrigir fraqueza compartilhada (×3), resistir a tipo sem
+ * resistência (×1) e ampliar a cobertura ofensiva (×2) — a cobertura agora é
+ * calculada pelos GOLPES SUGERIDOS do candidato (context.movesFor), não só
+ * pelo STAB; sem movesFor, volta ao STAB. Traz fraqueza compartilhada nova
+ * penaliza (−3). Bônus de papel (+2 por lacuna): time sem ninguém rápido,
+ * sem tanque (muralha/força bruta) ou desequilibrado físico × especial —
+ * pelos papéis de recommendBuild, que são HEURÍSTICA de referência, não
+ * regra do jogo.
+ *
+ * Com context.obtainFor, candidatos sem obtenção documentada no PUE saem da
+ * lista principal quando context.requireObtain está ligado e vão para
+ * `undocumented` (a interface os mostra marcados "obtenção a informar").
+ * Cada item traz build, natureza ideal do jogo, golpes-chave e a rota de
+ * obtenção para o cartão completo da interface.
  */
-export function suggestTeammates(members, pool, limit = 3) {
-  if (!members.length || members.length >= MAX_TEAM) return [];
+export function teammateCandidates(members, pool, context = {}) {
+  if (!members.length || members.length >= MAX_TEAM) return { main: [], undocumented: [] };
   const analysis = analyzeTeam(members);
   const weakTypes = analysis.sharedWeaknesses.map((row) => row.type);
   const unresisted = analysis.unresisted;
   const uncovered = analysis.uncovered;
   const memberIds = new Set(members.map((m) => m.id));
+
+  const memberRoles = members.map((m) => recommendBuild(m).role.id);
+  const hasFast = memberRoles.some((role) => role.startsWith('fast'));
+  const hasTank = memberRoles.some((role) => role.startsWith('wall') || role.startsWith('bulky'));
+  const physicalCount = memberRoles.filter((role) => role.includes('physical')).length;
+  const specialCount = memberRoles.filter((role) => role.includes('special')).length;
+
   const scored = pool
     .filter((p) => !memberIds.has(p.id))
     .map((p) => {
@@ -782,20 +803,81 @@ export function suggestTeammates(members, pool, limit = 3) {
       const resists = (type) => (matchups.find((m) => m.type === type)?.multiplier ?? 1) < 1;
       const fixes = weakTypes.filter(resists);
       const walls = unresisted.filter(resists);
-      const adds = uncovered.filter((type) => bestMultiplier(p.types, [type]) >= 2);
+      const suggestion = context.movesFor ? context.movesFor(p) : null;
+      const keyMoves = suggestion?.moves ?? [];
+      const attackTypes = keyMoves.length
+        ? [...new Set(keyMoves.filter((m) => m.category !== 'Status').map((m) => m.type))]
+        : p.types;
+      const adds = uncovered.filter((type) => bestMultiplier(attackTypes, [type]) >= 2);
       const newWeak = analysis.sharedWeaknesses.length
         ? weakTypes.filter(
             (type) =>
               !resists(type) && (matchups.find((m) => m.type === type)?.multiplier ?? 1) > 1,
           ).length
         : 0;
+
+      const build = recommendBuild(p);
+      const role = build.role.id;
+      const roleReasons = [];
+      let roleBonus = 0;
+      if (!hasFast && role.startsWith('fast')) {
+        roleBonus += 2;
+        roleReasons.push({ kind: 'fast', roleLabel: build.role.label });
+      }
+      if (!hasTank && (role.startsWith('wall') || role.startsWith('bulky'))) {
+        roleBonus += 2;
+        roleReasons.push({ kind: 'tank', roleLabel: build.role.label });
+      }
+      const candidatePhysical = role.includes('physical');
+      const candidateSpecial = role.includes('special');
+      if (physicalCount - specialCount >= 2 && candidateSpecial && !candidatePhysical) {
+        roleBonus += 2;
+        roleReasons.push({ kind: 'special', roleLabel: build.role.label });
+      }
+      if (specialCount - physicalCount >= 2 && candidatePhysical && !candidateSpecial) {
+        roleBonus += 2;
+        roleReasons.push({ kind: 'physical', roleLabel: build.role.label });
+      }
+
       const score =
-        fixes.length * 3 + walls.length + adds.length * 2 - newWeak * 3 + total(p.stats) / 200;
-      return { pokemon: p, fixes, walls, adds, score };
+        fixes.length * 3 +
+        walls.length +
+        adds.length * 2 -
+        newWeak * 3 +
+        roleBonus +
+        total(p.stats) / 200;
+      const obtain = context.obtainFor ? context.obtainFor(p) : undefined;
+      return {
+        pokemon: p,
+        fixes,
+        walls,
+        adds,
+        score,
+        build,
+        roleReasons,
+        nature: perfectNature(p.stats),
+        keyMoves,
+        movesSource: suggestion?.source ?? null,
+        obtain,
+      };
     })
     .filter((s) => s.fixes.length || s.adds.length || s.walls.length)
     .sort((a, b) => b.score - a.score || a.pokemon.id - b.pokemon.id);
-  return scored.slice(0, limit);
+
+  if (!context.obtainFor || !context.requireObtain) return { main: scored, undocumented: [] };
+  return {
+    main: scored.filter((s) => s.obtain),
+    undocumented: scored.filter((s) => !s.obtain),
+  };
+}
+
+/**
+ * Sugere Pokémon que corrigem fraquezas compartilhadas e ampliam a cobertura.
+ * `pool` normalmente são as formas finais ou os Pokémon capturados.
+ * Devolve só a lista principal de teammateCandidates (ver acima).
+ */
+export function suggestTeammates(members, pool, limit = 3, context = {}) {
+  return teammateCandidates(members, pool, context).main.slice(0, limit);
 }
 
 export function sanitizeTeam(value, validIds, allowDuplicates = false) {

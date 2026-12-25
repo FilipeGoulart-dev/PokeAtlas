@@ -42,15 +42,18 @@ import {
   analyzeTeam,
   evTrainingSpots,
   recommendBuild,
+  suggestMoves,
   suggestMoveSets,
-  suggestTeammates,
+  teammateCandidates,
   teamVsTrainer,
   trainerReadiness,
 } from '../teamBuilder.js';
 import { TEAM_SHARE_ERRORS, discordTeamText, readTeamShare, teamShareHref } from '../teamShare.js';
-import { learnableMoves, evYield } from '../learnsets.js';
+import { evYield } from '../learnsets.js';
+import { suggestionMoves } from '../pueLearnsets.js';
+import { obtainRoute } from '../pueObtain.js';
 import { moveCatalogue } from '../moveCatalogue.js';
-import { formatChance } from '../locations.js';
+import { encounterLevelLabel, formatChance, periodLabels } from '../locations.js';
 import { teamBuilderMembers, titleCaseId } from '../savePersonal.js';
 import { sameTeam, saveBoxIds, saveTeamIds, saveTeamUnknown } from '../saveTools.js';
 
@@ -90,7 +93,7 @@ function useMemberData(team, saveMembers) {
           const { primary, alternate } = suggestMoveSets(
             p,
             build,
-            learnableMoves(p.id, moveCatalogue),
+            suggestionMoves(p.id, moveCatalogue).moves,
           );
           return {
             p,
@@ -634,6 +637,66 @@ function SaveTeamDetails({ member }) {
   );
 }
 
+// Golpes sugeridos de cada candidato são determinísticos por espécie:
+// o cache evita recalcular o pool inteiro a cada mudança da equipe.
+const candidateMovesCache = new Map();
+function candidateSuggestionMoves(p) {
+  if (candidateMovesCache.has(p.id)) return candidateMovesCache.get(p.id);
+  const source = suggestionMoves(p.id, moveCatalogue);
+  const result = source.moves.length
+    ? { moves: suggestMoves(p, recommendBuild(p), source.moves), source: source.source }
+    : null;
+  candidateMovesCache.set(p.id, result);
+  return result;
+}
+
+const formatWeight = (value) =>
+  new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(value);
+
+const lowerFirst = (text) => (text ? text[0].toLowerCase() + text.slice(1) : text);
+
+function roleReasonText({ kind, roleLabel }) {
+  const role = lowerFirst(roleLabel);
+  if (kind === 'fast') return `O time não tem ninguém rápido; ele é ${role}.`;
+  if (kind === 'tank') return `O time não tem um tanque; ele é ${role}.`;
+  if (kind === 'special') return `O time está carregado no ataque físico; ele é ${role}.`;
+  if (kind === 'physical') return `O time está carregado no ataque especial; ele é ${role}.`;
+  return null;
+}
+
+function stepText(step) {
+  if (step.method === 'level') return `${step.toName} no nível ${step.level}`;
+  if (step.method === 'item') return `${step.toName} com ${step.item}`;
+  if (step.text) return `${step.toName} (${step.text})`;
+  return step.toName;
+}
+
+function baseRouteText(route) {
+  if (route.kind === 'wild')
+    return `em ${route.location} · Peso ${formatWeight(route.weight)} · ${encounterLevelLabel(route)}`;
+  if (route.kind === 'static') return `no encontro especial em ${route.place}`;
+  if (route.kind === 'fishing')
+    return `pescando em ${route.zone}${route.chancePct != null ? ` · ${formatChance(route.chancePct)} na faixa` : ''}`;
+  return '';
+}
+
+/** Linha "onde/como pegar" do cartão de sugestão, a partir da rota documentada. */
+function obtainText(route, targetName) {
+  if (!route) return null;
+  if (route.kind === 'wild')
+    return `Onde pegar: ${route.location} · Peso ${formatWeight(route.weight)} · ${periodLabels[route.period] || 'Qualquer horário'} · ${encounterLevelLabel(route)}`;
+  if (route.kind === 'static')
+    return `Encontro especial: ${route.place} · ${route.method}${route.level ? ` · Nv. ${route.level}` : ''}`;
+  if (route.kind === 'fishing')
+    return `Pesca: ${route.zone}${route.chancePct != null ? ` · ${formatChance(route.chancePct)} na faixa` : ''}${route.rod ? ` · ${route.rod}` : ''}${route.min != null ? ` · Nv. ${route.min}–${route.max}` : ''}`;
+  if (route.kind === 'evolution') {
+    const baseName = route.steps[0]?.fromName ?? targetName;
+    return `Onde pegar: capture ${baseName} ${baseRouteText(route.base)} e evolua: ${route.steps.map(stepText).join(' → ')}`;
+  }
+  if (route.kind === 'note') return `Como obter: ${route.text}`;
+  return null;
+}
+
 export default function TeamBuilderPage({
   team,
   setTeam,
@@ -689,8 +752,18 @@ export default function TeamBuilderPage({
   );
   const suggestionPool =
     caught.length >= 6 ? pokemon.filter((p) => caught.includes(p.id)) : finalForms;
-  const uniqueSpecies = [...new Map(members.map((member) => [member.p.id, member.p])).values()];
-  const suggestions = suggestTeammates(uniqueSpecies, suggestionPool, 3);
+  const suggestionData = useMemo(() => {
+    const uniqueSpecies = [...new Map(members.map((member) => [member.p.id, member.p])).values()];
+    return teammateCandidates(uniqueSpecies, suggestionPool, {
+      // Entre as formas finais, sugestão principal exige obtenção documentada
+      // no PUE; entre os capturados do usuário, a posse já é a obtenção.
+      requireObtain: suggestionPool === finalForms,
+      movesFor: (p) => candidateSuggestionMoves(p),
+      obtainFor: (p) => obtainRoute(p.id),
+    });
+  }, [members, suggestionPool]);
+  const suggestions = suggestionData.main.slice(0, 3);
+  const undocumentedSuggestions = suggestionData.undocumented.slice(0, 3);
   const add = (id) => {
     if (team.includes(id) || team.length >= MAX_TEAM) return;
     setTeam([...team, id]);
@@ -1112,7 +1185,7 @@ export default function TeamBuilderPage({
                     replacement={replacement}
                     onCancel={() => openPicker()}
                   />
-                  {!replacement && suggestions.length > 0 && (
+                  {!replacement && (suggestions.length > 0 || undocumentedSuggestions.length > 0) && (
                     <section className="teammate-suggestions">
                       <h3>
                         <Lightbulb size={17} /> Sugestões para completar
@@ -1123,44 +1196,96 @@ export default function TeamBuilderPage({
                         </small>
                       </h3>
                       <div className="suggestion-grid">
-                        {suggestions.map(({ pokemon: p, fixes, walls, adds }) => (
-                          <article key={p.id}>
-                            <PokemonSprite id={p.id} />
-                            <div>
-                              <strong>{p.name}</strong>
-                              {fixes.map((type) => {
-                                const count = analysis.defense.find((row) => row.type === type).weak
-                                  .length;
-                                return (
-                                  <small key={type}>
-                                    Resiste a {typeNames[type]}, fraqueza de {count} membros.
+                        {suggestions.map((suggestion) => {
+                          const { pokemon: p, fixes, walls, adds } = suggestion;
+                          const obtain = obtainText(suggestion.obtain, p.name);
+                          return (
+                            <article key={p.id}>
+                              <PokemonSprite id={p.id} />
+                              <div>
+                                <strong>{p.name}</strong>
+                                {fixes.map((type) => {
+                                  const count = analysis.defense.find(
+                                    (row) => row.type === type,
+                                  ).weak.length;
+                                  return (
+                                    <small key={type}>
+                                      Resiste a {typeNames[type]}, fraqueza de {count} membros.
+                                    </small>
+                                  );
+                                })}
+                                {walls.length > 0 && (
+                                  <small>
+                                    Adiciona resistência a{' '}
+                                    {walls.map((type) => typeNames[type]).join(', ')}.
                                   </small>
-                                );
-                              })}
-                              {walls.length > 0 && (
+                                )}
+                                {adds.length > 0 && (
+                                  <small>
+                                    Amplia a cobertura contra{' '}
+                                    {adds.map((type) => typeNames[type]).join(', ')}.
+                                  </small>
+                                )}
+                                {suggestion.roleReasons.map((reason) => (
+                                  <small key={reason.kind}>{roleReasonText(reason)}</small>
+                                ))}
                                 <small>
-                                  Adiciona resistência a{' '}
-                                  {walls.map((type) => typeNames[type]).join(', ')}.
+                                  {`Natureza ideal no PUE: ${suggestion.nature.name} (${suggestion.nature.effect})`}
                                 </small>
-                              )}
-                              {adds.length > 0 && (
-                                <small>
-                                  Amplia a cobertura contra{' '}
-                                  {adds.map((type) => typeNames[type]).join(', ')}.
-                                </small>
-                              )}
-                            </div>
-                            <button
-                              type="button"
-                              className="secondary-button"
-                              onClick={() => add(p.id)}
-                              aria-label={`Adicionar ${p.name} sugerido à equipe`}
-                            >
-                              <Plus size={14} aria-hidden="true" />
-                            </button>
-                          </article>
-                        ))}
+                                {suggestion.keyMoves.length > 0 && (
+                                  <small>
+                                    {`Golpes: ${suggestion.keyMoves.map((move) => move.name).join(', ')}${suggestion.movesSource === 'reference' ? ' (learnset de referência)' : ''}`}
+                                  </small>
+                                )}
+                                {obtain && (
+                                  <small className="suggestion-obtain">
+                                    <MapPin size={10} /> {obtain}
+                                  </small>
+                                )}
+                              </div>
+                              <div className="suggestion-actions">
+                                <button
+                                  type="button"
+                                  className="secondary-button"
+                                  onClick={() => add(p.id)}
+                                  aria-label={`Adicionar ${p.name} sugerido à equipe`}
+                                >
+                                  <Plus size={14} aria-hidden="true" />
+                                </button>
+                                <button
+                                  type="button"
+                                  className="text-button"
+                                  onClick={() => onPokemon(p.id)}
+                                >
+                                  Ver ficha
+                                </button>
+                              </div>
+                            </article>
+                          );
+                        })}
                       </div>
+                      {undocumentedSuggestions.length > 0 && (
+                        <div className="teammate-undocumented">
+                          <h4>Também combinam, mas sem obtenção documentada no PUE</h4>
+                          <ul>
+                            {undocumentedSuggestions.map(({ pokemon: p }) => (
+                              <li key={p.id}>
+                                <PokemonSprite id={p.id} />
+                                <span>{p.name}</span>
+                                <span className="obtain-unknown">Obtenção a informar</span>
+                                <button
+                                  type="button"
+                                  className="secondary-button"
+                                  onClick={() => add(p.id)}
+                                  aria-label={`Adicionar ${p.name} sugerido à equipe`}
+                                >
+                                  <Plus size={14} aria-hidden="true" />
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                     </section>
                   )}
                 </>
@@ -1306,9 +1431,13 @@ export default function TeamBuilderPage({
         />
         <p className="source-note">
           <Info size={14} />
-          Fórmulas de FR/LG e tabela de tipos estendida com Fada. Sugestões baseadas nos atributos
-          da Pokédex, com golpes de FR/LG para Kanto e da PokeAPI para as demais espécies. Não
-          garantem disponibilidade em Pokémon Ultimate Evolved.
+          Fórmulas de FR/LG e tabela de tipos estendida com Fada. Os golpes sugeridos vêm do
+          learnset do PUE 1.0.11 (dataset do jogo); quando a espécie não está no dataset, o cartão
+          indica o learnset de referência (FR/LG ou PokeAPI). As sugestões para completar o time só
+          entram como principais quando a espécie tem obtenção documentada no PUE 1.0.11 (encontro
+          selvagem, evolução, pesca ou evento); as demais aparecem marcadas como “obtenção a
+          informar”. Os papéis citados nas sugestões são uma heurística de referência, não uma
+          regra do jogo.
         </p>
       </div>
     </section>
