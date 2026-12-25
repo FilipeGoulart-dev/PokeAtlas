@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Trash2 } from 'lucide-react';
 import { itemImage } from '../guideCatalogue.js';
+import { PUE_DISH_ART } from '../data/pueItemArt.js';
 import {
   addBaseItem,
   addBerry,
@@ -28,12 +29,13 @@ import './PicnicPot.css';
 
 const percent = new Intl.NumberFormat('pt-BR', { style: 'percent' });
 
-// Arte do item pela mesma regra do catálogo de itens: sprite quando o
-// repositório tem um confirmado; senão, o chip usa a cor registrada do
-// item (frutas e cogumelos) ou um ponto neutro (ingredientes).
+// Arte do item pela mesma regra do catálogo de itens: frutas, ingredientes
+// e cogumelos usam a arte de pueItemArt.js (desenhada para a wiki ou a do
+// próprio jogo, no caso dos ingredientes); sem arte, o chip cai para o
+// ponto com a cor registrada do item.
 function ItemArt({ enName, itemId }) {
   const [failed, setFailed] = useState(false);
-  const image = itemImage({ name: enName }, []);
+  const image = itemImage({ name: enName, id: itemId }, []);
   if (image && !failed) {
     return (
       <img
@@ -276,6 +278,12 @@ export default function PicnicPot() {
         {recipe ? (
           <>
             <p>
+              <img
+                className="picnic-result-art"
+                src={PUE_DISH_ART[recipe.id]}
+                alt=""
+                loading="lazy"
+              />
               <strong>{dishNames[recipe.id]}</strong>
               {' · '}
               Requisito: {dishRequirements[recipe.id]}

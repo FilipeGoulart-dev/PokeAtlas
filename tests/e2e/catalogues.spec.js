@@ -74,7 +74,10 @@ test('items use English headings, Portuguese subtitles, local artwork, price and
   await expect(page.locator('.item-card h2')).toHaveText('Antidote');
   await expect(page.locator('.reference-portuguese-name')).toHaveText('Antídoto');
   await expect(page.locator('.reference-description')).toContainText('envenenamento');
-  await expect(page.locator('.item-art img')).toHaveAttribute('src', '/items/antidote.png');
+  await expect(page.locator('.item-art img')).toHaveAttribute(
+    'src',
+    /^data:image\/webp;base64,/,
+  );
   await expect
     .poll(() => page.locator('.item-art img').evaluate((image) => image.naturalHeight))
     .toBeGreaterThan(30);
@@ -95,7 +98,10 @@ test('catálogo do jogo inclui as 52 TMs e os itens adicionais', async ({ page }
   await page.getByLabel('Buscar itens').fill('Flamethrower');
   await expect(page.locator('.item-card h2')).toHaveText('TM35 Flamethrower');
   await expect(page.locator('.item-taught-move strong')).toHaveText('Lança-Chamas');
-  await expect(page.locator('.item-art img')).toHaveAttribute('src', '/items/tm-fire.png');
+  await expect(page.locator('.item-art img')).toHaveAttribute(
+    'src',
+    /^data:image\/webp;base64,/,
+  );
   await page.getByLabel('Buscar itens').fill('TM48');
   await expect(page.locator('.item-card h2')).toHaveText('TM48 Skill Swap');
   await page.getByRole('button', { name: 'Limpar filtros', exact: true }).first().click();
@@ -104,7 +110,10 @@ test('catálogo do jogo inclui as 52 TMs e os itens adicionais', async ({ page }
     has: page.getByRole('heading', { name: 'Pokédex', exact: true }),
   });
   await expect(pokedex).toBeVisible();
-  await expect(pokedex.locator('.item-art img')).toHaveAttribute('src', '/items/pokedex.png');
+  await expect(pokedex.locator('.item-art img')).toHaveAttribute(
+    'src',
+    /^data:image\/webp;base64,/,
+  );
   await expect
     .poll(() => pokedex.locator('.item-art img').evaluate((image) => image.naturalWidth))
     .toBeGreaterThan(0);
@@ -159,11 +168,16 @@ test('catalogues work offline from external hosts, and remain usable on mobile i
   ).toBe(true);
 });
 
-test('unexpected item image failures do not leave broken images', async ({ page }) => {
+test('embedded item artwork does not depend on the old local sprite files', async ({ page }) => {
+  // A arte dos itens do jogo é embutida (data URL WebP): mesmo com o
+  // arquivo antigo do manifesto indisponível, o cartão mostra a arte.
   await page.route('**/items/antidote.png', (route) => route.abort());
   await page.goto('/#items');
   await page.getByLabel('Buscar itens').fill('antidote');
-  await expect(page.locator('.item-art-missing')).toContainText('Sem imagem');
-  await expect(page.locator('.item-art img')).toHaveCount(0);
+  await expect(page.locator('.item-art img')).toHaveAttribute(
+    'src',
+    /^data:image\/webp;base64,/,
+  );
+  await expect(page.locator('.item-art-missing')).toHaveCount(0);
   await expect(page.locator('.reference-description')).toContainText('envenenamento');
 });

@@ -1,7 +1,15 @@
 import { useId, useState } from 'react';
 import JourneySection from '../components/JourneySection.jsx';
 import PicnicPot from '../components/PicnicPot.jsx';
-import { berryNames, cookingBerries, flavorNames, statNames, statusNames } from '../picnic.js';
+import {
+  berryNames,
+  cookingBerries,
+  dishNames,
+  flavorNames,
+  statNames,
+  statusNames,
+} from '../picnic.js';
+import { PUE_DISH_ART, PUE_ITEM_ART } from '../data/pueItemArt.js';
 import { CaptureContestCalculator, MiningPlanner, TalentPlanner } from './PueJourneyTools.jsx';
 import release from '../data/pue-release.json' with { type: 'json' };
 import mining from '../data/pue-guide-mining.json' with { type: 'json' };
@@ -59,12 +67,35 @@ const recipes = [
   ],
 ];
 
+// A primeira célula traz o ícone próprio da fruta (pueItemArt.js), o mesmo
+// que a Panela Interativa mostra nos chips e nas vagas.
 const berryRows = cookingBerries.map((berry) => [
-  berryNames[berry.id],
+  <span className="berry-name-cell">
+    <img className="berry-name-art" src={PUE_ITEM_ART[berry.id]} alt="" loading="lazy" />
+    {berryNames[berry.id]}
+  </span>,
   flavorNames[berry.flavor],
   statNames[berry.stat],
   statNames[berry.opposite],
   berry.status ? statusNames[berry.status] : '—',
+]);
+
+// A primeira célula traz a arte do prato (PUE_DISH_ART, arte do próprio
+// jogo), no mesmo padrão da tabela de frutas.
+const dishIdByName = Object.fromEntries(
+  Object.entries(dishNames).map(([id, name]) => [name, id]),
+);
+const recipeRows = recipes.map(([name, ...values]) => [
+  <span className="berry-name-cell">
+    <img
+      className="berry-name-art"
+      src={PUE_DISH_ART[dishIdByName[name]]}
+      alt=""
+      loading="lazy"
+    />
+    {name}
+  </span>,
+  ...values,
 ]);
 
 // As tabelas de referência ficam atrás do botão "Ver receitas": quem quer
@@ -89,7 +120,7 @@ function PicnicRecipesReveal() {
           <ReferenceTable
             caption="Receitas do piquenique"
             columns={['Prato', 'Requisito', 'Ingredientes', 'Cura imediata', 'Bônus']}
-            rows={recipes}
+            rows={recipeRows}
           />
           <p>
             Sabores picante, azedo, doce, seco e amargo favorecem Ataque, Defesa, Velocidade, Ataque
@@ -127,8 +158,8 @@ function ReferenceTable({ caption, columns, rows }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map(([name, ...values]) => (
-            <tr key={name}>
+          {rows.map(([name, ...values], rowIndex) => (
+            <tr key={typeof name === 'string' ? name : rowIndex}>
               <th scope="row">{name}</th>
               {values.map((value, index) => (
                 <td key={columns[index + 1]}>{value}</td>

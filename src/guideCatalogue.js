@@ -1,4 +1,5 @@
 import imageManifest from './data/item-images.json' with { type: 'json' };
+import { PUE_ITEM_ART } from './data/pueItemArt.js';
 
 export const normalizeGuideText = (value) =>
   String(value)
@@ -66,6 +67,14 @@ export function itemImage(item, moves) {
       ? { file: `tm-${move.type.toLowerCase()}.png`, kind: 'sprite', sourcePath: `sprites/items/tm-${move.type.toLowerCase()}.png` }
       : null;
   }
+  // Arte do PokéAtlas (mapa leve de pueItemArt.js: frutas, Pokébolas,
+  // ingredientes e cogumelos) tem prioridade sobre os sprites externos:
+  // é a arte que vale no catálogo e na Panela Interativa. A chave é o id
+  // do catálogo do jogo; os itens do guia usam ids com hífen e não
+  // colidem com este mapa.
+  if (item.id && Object.hasOwn(PUE_ITEM_ART, item.id)) {
+    return { url: PUE_ITEM_ART[item.id], kind: 'artwork' };
+  }
   if (Object.hasOwn(imageManifest.images, item.name)) return imageManifest.images[item.name];
   const normalizedName = normalizeGuideText(item.name);
   const manifestImage = manifestByNormalizedName.get(normalizedName);
@@ -74,6 +83,18 @@ export function itemImage(item, moves) {
   return officialItemSpriteSlugs.has(slug)
     ? { url: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${slug}.png`, kind: 'sprite', sourcePath: `sprites/items/${slug}.png` }
     : null;
+}
+// Como `itemImage`, mas consultando ANTES um mapa de arte adicional —
+// o mapa do catálogo (pueItemArtCatalogue.js: TMs, itens-chave, remédios,
+// batalha e valiosos), que só a página de itens importa, para o chunk
+// compartilhado não carregar os ~200 ícones a mais. A arte do mapa vence
+// inclusive o sprite genérico de TM do ramo `item.move` acima: TM com
+// arte própria mostra o estojo desenhado para a wiki.
+export function itemImageWithArt(item, moves, artMap) {
+  if (item.id && artMap && Object.hasOwn(artMap, item.id)) {
+    return { url: artMap[item.id], kind: 'artwork' };
+  }
+  return itemImage(item, moves);
 }
 export function displayItemName(item) {
   return (
