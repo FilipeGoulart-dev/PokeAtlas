@@ -1,0 +1,209 @@
+{
+  "source": "data/recipes.json de Pokémon Ultimate Evolved",
+  "version": "1.0.14",
+  "extractedAt": "2026-12-24",
+  "meals_per_day": 3,
+  "berries": {
+    "cheri_berry": {
+      "flavor": "spicy",
+      "stat": "atk",
+      "opposite": "spa",
+      "status": "paralysis"
+    },
+    "persim_berry": {
+      "flavor": "spicy",
+      "stat": "atk",
+      "opposite": "spa",
+      "status": "confusion"
+    },
+    "pinap_berry": {
+      "flavor": "spicy",
+      "stat": "atk",
+      "opposite": "spa",
+      "status": ""
+    },
+    "oran_berry": {
+      "flavor": "sour",
+      "stat": "def",
+      "opposite": "spd",
+      "status": ""
+    },
+    "razz_berry": {
+      "flavor": "sour",
+      "stat": "def",
+      "opposite": "spd",
+      "status": ""
+    },
+    "pecha_berry": {
+      "flavor": "sweet",
+      "stat": "spe",
+      "opposite": "spd",
+      "status": "poison"
+    },
+    "nanab_berry": {
+      "flavor": "sweet",
+      "stat": "spe",
+      "opposite": "spd",
+      "status": "poison"
+    },
+    "sitrus_berry": {
+      "flavor": "dry",
+      "stat": "spa",
+      "opposite": "atk",
+      "status": ""
+    },
+    "bluk_berry": {
+      "flavor": "dry",
+      "stat": "spa",
+      "opposite": "atk",
+      "status": ""
+    },
+    "chesto_berry": {
+      "flavor": "bitter",
+      "stat": "spd",
+      "opposite": "def",
+      "status": "sleep"
+    },
+    "rawst_berry": {
+      "flavor": "bitter",
+      "stat": "spd",
+      "opposite": "def",
+      "status": "burn"
+    },
+    "leppa_berry": {
+      "flavor": "bitter",
+      "stat": "spd",
+      "opposite": "def",
+      "status": ""
+    },
+    "lum_berry": {
+      "flavor": "wild",
+      "stat": "random",
+      "opposite": "random",
+      "status": "random"
+    }
+  },
+  "recipes": [
+    {
+      "id": "porridge",
+      "name": "Porridge",
+      "level": 1,
+      "flavor_slots": 2,
+      "status_slots": 0,
+      "ingredients": {
+        "rice": 1
+      },
+      "mode": "stat",
+      "xp": 4,
+      "duration_min": 150,
+      "heal": 0.25
+    },
+    {
+      "id": "vegetables",
+      "name": "Vegetables",
+      "level": 3,
+      "flavor_slots": 2,
+      "status_slots": 0,
+      "ingredients": {
+        "bitter_herbs": 1,
+        "salt": 1
+      },
+      "mode": "tradeoff",
+      "xp": 8,
+      "duration_min": 150,
+      "heal": 0.35
+    },
+    {
+      "id": "tisane",
+      "name": "Herbal Tea",
+      "level": 6,
+      "flavor_slots": 0,
+      "status_slots": 2,
+      "ingredients": {
+        "honey": 1
+      },
+      "mode": "shield",
+      "xp": 12,
+      "duration_min": 150,
+      "heal": 0.3
+    },
+    {
+      "id": "stew",
+      "name": "Stew",
+      "level": 8,
+      "flavor_slots": 2,
+      "status_slots": 0,
+      "ingredients": {
+        "tiny_mushroom": 2
+      },
+      "mode": "stew",
+      "xp": 14,
+      "duration_min": 150,
+      "heal": 0.5
+    },
+    {
+      "id": "curry",
+      "name": "Curry",
+      "level": 10,
+      "flavor_slots": 2,
+      "status_slots": 2,
+      "ingredients": {
+        "rice": 1,
+        "spices": 1
+      },
+      "mode": "curry",
+      "xp": 16,
+      "duration_min": 150,
+      "heal": 0.6
+    },
+    {
+      "id": "gratin",
+      "name": "Gratin",
+      "level": 12,
+      "flavor_slots": 6,
+      "status_slots": 0,
+      "ingredients": {
+        "milk": 1
+      },
+      "mode": "gratin",
+      "xp": 18,
+      "duration_min": 150,
+      "heal": 0.6
+    },
+    {
+      "id": "broth",
+      "name": "Broth",
+      "level": 14,
+      "flavor_slots": 0,
+      "status_slots": 2,
+      "ingredients": {
+        "big_mushroom": 1,
+        "bitter_herbs": 2,
+        "salt": 1,
+        "rice": 1
+      },
+      "mode": "broth",
+      "xp": 19,
+      "duration_min": 150,
+      "heal": 0.75
+    },
+    {
+      "id": "feast",
+      "name": "Feast",
+      "level": 15,
+      "flavor_slots": 2,
+      "status_slots": 2,
+      "ingredients": {
+        "big_mushroom": 1,
+        "milk": 1,
+        "honey": 1,
+        "rice": 1,
+        "spices": 1
+      },
+      "mode": "feast",
+      "xp": 20,
+      "duration_min": 180,
+      "heal": 1
+    }
+  ]
+}

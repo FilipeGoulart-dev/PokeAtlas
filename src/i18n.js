@@ -150,6 +150,25 @@ const PATTERNS = [
   [/^\(1 em ([\d.]+)\)$/, (_, n) => `(1 in ${n})`],
   [/^1 em ([\d.]+)$/, (_, n) => `1 in ${n}`],
   [/^Nível (\d+)$/, (_, level) => `Level ${level}`],
+  [/^(\d+) minutos$/, (_, n) => `${n} minutes`],
+  [
+    /^A (.+) não cobre nenhum status; ela só entra nas vagas de sabor\.$/,
+    (_, name, dictionary) =>
+      `The ${translateText(name, dictionary)} covers no status; it only fits the flavor slots.`,
+  ],
+  [
+    /^Remover (.+) da panela$/,
+    (_, name, dictionary) => `Remove ${translateText(name, dictionary)} from the pot`,
+  ],
+  [
+    /^Remover (.+) da vaga de (sabor|status)$/,
+    (_, name, slot, dictionary) =>
+      `Remove ${translateText(name, dictionary)} from the ${slot === 'sabor' ? 'flavor' : 'status'} slot`,
+  ],
+  [
+    /^Escolher fruta para a vaga de (sabor|status)$/,
+    (_, slot) => `Choose a berry for the ${slot === 'sabor' ? 'flavor' : 'status'} slot`,
+  ],
   [
     /^Ver build de (.+?)(?: \(espaço (\d+)\))?$/,
     (_, species, slot) => `View build for ${species}${slot ? ` (slot ${slot})` : ''}`,

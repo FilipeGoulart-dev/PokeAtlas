@@ -1,4 +1,7 @@
+import { useId, useState } from 'react';
 import JourneySection from '../components/JourneySection.jsx';
+import PicnicPot from '../components/PicnicPot.jsx';
+import { berryNames, cookingBerries, flavorNames, statNames, statusNames } from '../picnic.js';
 import { CaptureContestCalculator, MiningPlanner, TalentPlanner } from './PueJourneyTools.jsx';
 import release from '../data/pue-release.json' with { type: 'json' };
 import mining from '../data/pue-guide-mining.json' with { type: 'json' };
@@ -55,6 +58,59 @@ const recipes = [
     '+2 em um atributo, −1 no oposto e imunidade',
   ],
 ];
+
+const berryRows = cookingBerries.map((berry) => [
+  berryNames[berry.id],
+  flavorNames[berry.flavor],
+  statNames[berry.stat],
+  statNames[berry.opposite],
+  berry.status ? statusNames[berry.status] : '—',
+]);
+
+// As tabelas de referência ficam atrás do botão "Ver receitas": quem quer
+// testar a mistura usa a panela interativa; quem quer a receita pronta
+// clica e abre as tabelas (receitas e frutas da mesa de cozinha).
+function PicnicRecipesReveal() {
+  const [open, setOpen] = useState(false);
+  const regionId = useId();
+  return (
+    <div className="picnic-recipes-reveal">
+      <button
+        type="button"
+        className="secondary-button"
+        aria-expanded={open}
+        aria-controls={regionId}
+        onClick={() => setOpen(!open)}
+      >
+        {open ? 'Ocultar receitas' : 'Ver receitas'}
+      </button>
+      {open && (
+        <div id={regionId}>
+          <ReferenceTable
+            caption="Receitas do piquenique"
+            columns={['Prato', 'Requisito', 'Ingredientes', 'Cura imediata', 'Bônus']}
+            rows={recipes}
+          />
+          <p>
+            Sabores picante, azedo, doce, seco e amargo favorecem Ataque, Defesa, Velocidade, Ataque
+            Especial e Defesa Especial, respectivamente.
+          </p>
+          <ReferenceTable
+            caption="Frutas da mesa de cozinha"
+            columns={[
+              'Fruta',
+              'Sabor',
+              'Atributo favorecido',
+              'Atributo oposto',
+              'Status que cura',
+            ]}
+            rows={berryRows}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
 
 function ReferenceTable({ caption, columns, rows }) {
   return (
@@ -147,18 +203,11 @@ export function ExplorationTopics({ mealsPerDay }) {
           Banquete dura 180 minutos e exige Cozinha de Campo no nível 3 e cinco pontos gastos em
           Cuidador.
         </p>
-        <ReferenceTable
-          caption="Receitas do piquenique"
-          columns={['Prato', 'Requisito', 'Ingredientes', 'Cura imediata', 'Bônus']}
-          rows={recipes}
-        />
-        <p>
-          Sabores picante, azedo, doce, seco e amargo favorecem Ataque, Defesa, Velocidade, Ataque
-          Especial e Defesa Especial, respectivamente.
-        </p>
+        <PicnicPot />
         <p>
           <a href="#items">Consultar ingredientes e locais de compra</a>
         </p>
+        <PicnicRecipesReveal />
       </JourneySection>
       <JourneySection
         id="journey-concursos"
@@ -426,8 +475,8 @@ export function ProgressionTopics({ talentPlan, saveResumo }) {
           O PUE usa as <strong>25 naturezas oficiais</strong>, com os nomes em inglês e o efeito
           clássico: uma aumenta um atributo em <strong>10%</strong> e reduz outro em{' '}
           <strong>10%</strong>; o HP nunca muda. A fórmula é a oficial:{' '}
-          <code>⌊(2 × base + IV + ⌊EV ÷ 4⌋) × nível ÷ 100⌋</code>, com +5 e o ajuste da natureza
-          nos demais atributos (no HP, +nível +10, sem natureza).
+          <code>⌊(2 × base + IV + ⌊EV ÷ 4⌋) × nível ÷ 100⌋</code>, com +5 e o ajuste da natureza nos
+          demais atributos (no HP, +nível +10, sem natureza).
         </p>
         <ReferenceTable
           caption="As 25 naturezas do PUE"
@@ -462,12 +511,12 @@ export function ProgressionTopics({ talentPlan, saveResumo }) {
         />
         <p>
           <strong>Natureza ideal (regra do jogo).</strong> O PUE tem uma noção própria de natureza
-          perfeita, a mesma que ele aplica aos espécimes de resgate (o "bom espécime"): sobe o
-          maior entre Ataque e Atq. Esp. (empate vai para o físico); a Velocidade só sobe se for{' '}
+          perfeita, a mesma que ele aplica aos espécimes de resgate (o "bom espécime"): sobe o maior
+          entre Ataque e Atq. Esp. (empate vai para o físico); a Velocidade só sobe se for{' '}
           <em>maior</em> que os dois ataques; e quem desce é sempre o ataque não usado — nunca uma
-          defesa. Por isso a natureza ideal de qualquer espécie é sempre Adamant, Modest, Jolly
-          ou Timid. A aba <strong>Melhor build</strong> da ficha de cada Pokémon abre justamente
-          nela, num simulador para testar as 25.
+          defesa. Por isso a natureza ideal de qualquer espécie é sempre Adamant, Modest, Jolly ou
+          Timid. A aba <strong>Melhor build</strong> da ficha de cada Pokémon abre justamente nela,
+          num simulador para testar as 25.
         </p>
         <ul>
           <li>
@@ -475,25 +524,24 @@ export function ProgressionTopics({ talentPlan, saveResumo }) {
             Mints nem NPC que troque a natureza depois da captura.
           </li>
           <li>
-            <strong>Sorteio uniforme:</strong> selvagens, inicial e presentes comuns sorteiam
-            entre as 25 com a mesma chance. A habilidade Synchronize{' '}
-            <strong>não</strong> influencia a natureza de selvagens aqui — ela só devolve status
-            em batalha.
+            <strong>Sorteio uniforme:</strong> selvagens, inicial e presentes comuns sorteiam entre
+            as 25 com a mesma chance. A habilidade Synchronize <strong>não</strong> influencia a
+            natureza de selvagens aqui — ela só devolve status em batalha.
           </li>
           <li>
-            <strong>Na criação:</strong> quem segura a Everstone passa a própria natureza ao ovo
-            (se os dois pais seguram, sorteia entre as duas); com o talento Natureza Herdada do
-            Criador, o ovo herda a natureza da mãe mesmo sem a pedra.
+            <strong>Na criação:</strong> quem segura a Everstone passa a própria natureza ao ovo (se
+            os dois pais seguram, sorteia entre as duas); com o talento Natureza Herdada do Criador,
+            o ovo herda a natureza da mãe mesmo sem a pedra.
           </li>
           <li>
             <strong>Natureza e personalidade:</strong> a natureza também pesa no sorteio da{' '}
-            <strong>Vontade</strong> e da <strong>Aversão</strong> do Pokémon — naturezas que
-            sobem Ataque puxam vontades como Guerreiro e Competitivo; as que descem Defesa pesam
-            para a aversão Medroso.
+            <strong>Vontade</strong> e da <strong>Aversão</strong> do Pokémon — naturezas que sobem
+            Ataque puxam vontades como Guerreiro e Competitivo; as que descem Defesa pesam para a
+            aversão Medroso.
           </li>
           <li>
-            <strong>Leitura no resumo:</strong> enxergar a natureza de um Pokémon no resumo
-            depende do talento de leitura da árvore de Criador.
+            <strong>Leitura no resumo:</strong> enxergar a natureza de um Pokémon no resumo depende
+            do talento de leitura da árvore de Criador.
           </li>
         </ul>
         <p className="fine-print">
@@ -602,11 +650,11 @@ export function SecretsTopics({ onPokemon }) {
             nível acompanha o do seu Pokémon mais forte, respeitando o teto por insígnias.
           </li>
           <li>
-            Mewtwo espera no covil da Caverna de Cerulean, mas só para quem já venceu a Liga:
-            Blaine abre a passagem e luta ao seu lado contra o Nv. 90, que rebate Poké Bolas
-            durante a luta. No fim do evento, uma única bola decide: captura garantida se você
-            venceu a luta — e, se ele escapar, não volta. Mew aparece na cena final do evento,
-            mas segue sem captura no jogo.
+            Mewtwo espera no covil da Caverna de Cerulean, mas só para quem já venceu a Liga: Blaine
+            abre a passagem e luta ao seu lado contra o Nv. 90, que rebate Poké Bolas durante a
+            luta. No fim do evento, uma única bola decide: captura garantida se você venceu a luta —
+            e, se ele escapar, não volta. Mew aparece na cena final do evento, mas segue sem captura
+            no jogo.
           </li>
         </ul>
         <p>

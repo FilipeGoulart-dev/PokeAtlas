@@ -324,10 +324,13 @@ test('PUE 1.0.2 organizes the journey and combat references into accessible tabs
   await expect(exploration.locator('#journey-piquenique')).toBeFocused();
   await expect(page).toHaveURL(/#guide$/);
   await expect(exploration.getByRole('table', { name: 'Achados da Pedreira Velha' })).toBeVisible();
+  await exploration.getByRole('button', { name: 'Ver receitas' }).click();
   await expect(exploration.getByRole('table', { name: 'Receitas do piquenique' })).toBeVisible();
   await expect
     .poll(() =>
-      exploration.locator('#journey-piquenique img').evaluate((image) => image.naturalWidth),
+      exploration
+        .locator('#journey-piquenique .journey-section-art img')
+        .evaluate((image) => image.naturalWidth),
     )
     .toBeGreaterThan(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
