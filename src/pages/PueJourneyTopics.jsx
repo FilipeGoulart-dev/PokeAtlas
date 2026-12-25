@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import JourneySection from '../components/JourneySection.jsx';
 import PicnicPot from '../components/PicnicPot.jsx';
 import { berryNames, cookingBerries, flavorNames, statNames, statusNames } from '../picnic.js';
+import { PUE_ITEM_ART } from '../data/pueItemArt.js';
 import { CaptureContestCalculator, MiningPlanner, TalentPlanner } from './PueJourneyTools.jsx';
 import release from '../data/pue-release.json' with { type: 'json' };
 import mining from '../data/pue-guide-mining.json' with { type: 'json' };
@@ -59,8 +60,13 @@ const recipes = [
   ],
 ];
 
+// A primeira célula traz o ícone próprio da fruta (pueItemArt.js), o mesmo
+// que a Panela Interativa mostra nos chips e nas vagas.
 const berryRows = cookingBerries.map((berry) => [
-  berryNames[berry.id],
+  <span className="berry-name-cell">
+    <img className="berry-name-art" src={PUE_ITEM_ART[berry.id]} alt="" loading="lazy" />
+    {berryNames[berry.id]}
+  </span>,
   flavorNames[berry.flavor],
   statNames[berry.stat],
   statNames[berry.opposite],
@@ -127,8 +133,8 @@ function ReferenceTable({ caption, columns, rows }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map(([name, ...values]) => (
-            <tr key={name}>
+          {rows.map(([name, ...values], rowIndex) => (
+            <tr key={typeof name === 'string' ? name : rowIndex}>
               <th scope="row">{name}</th>
               {values.map((value, index) => (
                 <td key={columns[index + 1]}>{value}</td>

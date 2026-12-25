@@ -28,12 +28,13 @@ import './PicnicPot.css';
 
 const percent = new Intl.NumberFormat('pt-BR', { style: 'percent' });
 
-// Arte do item pela mesma regra do catálogo de itens: sprite quando o
-// repositório tem um confirmado; senão, o chip usa a cor registrada do
-// item (frutas e cogumelos) ou um ponto neutro (ingredientes).
+// Arte do item pela mesma regra do catálogo de itens: as frutas usam a
+// arte própria desenhada para a wiki (pueItemArt.js); os ingredientes
+// seguem o sprite confirmado do catálogo; sem arte, o chip usa a cor
+// registrada do item (cogumelos) ou um ponto neutro (ingredientes).
 function ItemArt({ enName, itemId }) {
   const [failed, setFailed] = useState(false);
-  const image = itemImage({ name: enName }, []);
+  const image = itemImage({ name: enName, id: itemId }, []);
   if (image && !failed) {
     return (
       <img

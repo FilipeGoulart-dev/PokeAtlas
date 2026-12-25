@@ -288,3 +288,17 @@
 .picnic-recipes-reveal {
   margin-top: 1rem;
 }
+
+/* Ícone próprio da fruta na primeira célula da tabela de frutas. */
+.berry-name-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.berry-name-art {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
