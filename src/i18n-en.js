@@ -4,6 +4,13 @@
 // Para traduzir textos novos, adicione a entrada PT→EN aqui; textos
 // dinâmicos são cobertos pelas regras de padrão em i18n.js.
 export const EN_DICTIONARY = {
+  'Obtenção a informar': 'How to obtain: to be provided',
+  'Ver ficha': 'View entry',
+  'Ovo de chefe': 'Boss egg',
+  'Defesa': 'Defense',
+  'Fórmulas de FR/LG e tabela de tipos estendida com Fada. Os golpes sugeridos vêm do learnset do PUE 1.0.11 (dataset do jogo); quando a espécie não está no dataset, o cartão indica o learnset de referência (FR/LG ou PokeAPI). As sugestões para completar o time consideram apenas os Pokémon com obtenção documentada no PUE 1.0.11 — encontro selvagem, encontro especial, pesca ou evolução de uma forma obtível — e equilibram o time por tipos (fraquezas compartilhadas e cobertura pelos golpes de verdade), atributos e papéis. Os papéis citados nas sugestões são uma heurística de referência, não uma regra do jogo.':
+    'FR/LG formulas and a type chart extended with Fairy. Suggested moves come from the PUE 1.0.11 learnset (the game dataset); when a species is not in the dataset, the card marks the reference learnset (FR/LG or PokeAPI). Team-completion suggestions consider only Pokémon with documented obtainment in PUE 1.0.11 — wild encounter, special encounter, fishing, or evolution from an obtainable form — and balance the team by types (shared weaknesses and coverage from real moves), stats and roles. The roles mentioned in the suggestions are a reference heuristic, not a game rule.',
+  'Só Pokémon obteníveis no jogo': 'Only Pokémon obtainable in the game',
   'Equipe do save disponível': 'Save team available',
   'A equipe acompanha o último save importado. Alterações manuais passam a ser sua equipe própria.':
     'The team follows your latest imported save. Manual changes become your own team.',

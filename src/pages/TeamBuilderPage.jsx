@@ -21,6 +21,7 @@ import {
   Copy,
   Check,
   Download,
+  ChevronDown,
 } from 'lucide-react';
 import { pokemon, pokemonById as byId, dexCount } from '../pokedex.js';
 import PokemonSprite from '../components/PokemonSprite.jsx';
@@ -42,19 +43,28 @@ import {
   analyzeTeam,
   evTrainingSpots,
   recommendBuild,
+  suggestMoves,
   suggestMoveSets,
-  suggestTeammates,
+  teammateCandidates,
   teamVsTrainer,
   trainerReadiness,
 } from '../teamBuilder.js';
 import { TEAM_SHARE_ERRORS, discordTeamText, readTeamShare, teamShareHref } from '../teamShare.js';
-import { learnableMoves, evYield } from '../learnsets.js';
+import { evYield } from '../learnsets.js';
+import { hasPueLearnset, suggestionMoves } from '../pueLearnsets.js';
+import { obtainRoute } from '../pueObtain.js';
 import { moveCatalogue } from '../moveCatalogue.js';
-import { formatChance } from '../locations.js';
+import { encounterLevelLabel, formatChance, periodLabels } from '../locations.js';
 import { teamBuilderMembers, titleCaseId } from '../savePersonal.js';
 import { sameTeam, saveBoxIds, saveTeamIds, saveTeamUnknown } from '../saveTools.js';
 
 const finalForms = pokemon.filter((p) => !p.evolution?.next?.length);
+// Pool das sugestões: formas finais da Pokédex do jogo presentes no dataset
+// do PUE. O portão de obtenção documentada é aplicado dentro de
+// teammateCandidates (via obtainFor): "por enquanto", só é sugerido quem
+// dá para obter no jogo hoje (decisão do Filipe, 24 dez 2026). Capturado
+// pelo usuário ou não, não entra na conta.
+const gameFinalForms = finalForms.filter((p) => hasPueLearnset(p.id));
 const localTeamArt = new Set([3, 6, 9, 94, 144, 145, 146, 149, 150, 151]);
 const teamTabs = [
   { id: 'assembly', label: 'Montagem', image: 'sprites/25.png' },
@@ -90,7 +100,7 @@ function useMemberData(team, saveMembers) {
           const { primary, alternate } = suggestMoveSets(
             p,
             build,
-            learnableMoves(p.id, moveCatalogue),
+            suggestionMoves(p.id, moveCatalogue).moves,
           );
           return {
             p,
@@ -634,6 +644,102 @@ function SaveTeamDetails({ member }) {
   );
 }
 
+// Golpes sugeridos de cada candidato são determinísticos por espécie:
+// o cache evita recalcular o pool inteiro a cada mudança da equipe.
+const candidateMovesCache = new Map();
+function candidateSuggestionMoves(p) {
+  if (candidateMovesCache.has(p.id)) return candidateMovesCache.get(p.id);
+  const source = suggestionMoves(p.id, moveCatalogue);
+  const result = source.moves.length
+    ? { moves: suggestMoves(p, recommendBuild(p), source.moves), source: source.source }
+    : null;
+  candidateMovesCache.set(p.id, result);
+  return result;
+}
+
+// Learnset completo (dataset do jogo ou referência rotulada) para o cálculo
+// de cobertura das sugestões — também determinístico por espécie.
+const candidateLearnsetCache = new Map();
+function candidateLearnset(p) {
+  if (candidateLearnsetCache.has(p.id)) return candidateLearnsetCache.get(p.id);
+  const source = suggestionMoves(p.id, moveCatalogue);
+  const result = source.moves.length ? source : null;
+  candidateLearnsetCache.set(p.id, result);
+  return result;
+}
+
+const formatWeight = (value) =>
+  new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(value);
+
+const lowerFirst = (text) => (text ? text[0].toLowerCase() + text.slice(1) : text);
+
+function statReasonText({ stat, teamAvg, value }) {
+  return `Eleva ${STAT_LABELS[stat]} do time: média atual de ${teamAvg}, ele tem ${value}.`;
+}
+
+/** Motivo principal do cartão compacto: a primeira razão do balanço. */
+function mainReasonText(suggestion, analysis) {
+  const { fixes, walls, adds } = suggestion;
+  if (fixes.length) {
+    const type = fixes[0];
+    const count = analysis.defense.find((row) => row.type === type)?.weak.length ?? 0;
+    return `Resiste a ${typeNames[type]}, fraqueza de ${count} membros.`;
+  }
+  if (walls.length)
+    return `Adiciona resistência a ${walls.map((type) => typeNames[type]).join(', ')}.`;
+  if (adds.length) {
+    const add = adds[0];
+    return add.move
+      ? `Cobre ${typeNames[add.type]} com ${add.move}.`
+      : `Amplia a cobertura contra ${typeNames[add.type]}.`;
+  }
+  if (suggestion.statReasons.length) return statReasonText(suggestion.statReasons[0]);
+  if (suggestion.roleReasons.length) return roleReasonText(suggestion.roleReasons[0]);
+  return null;
+}
+
+function roleReasonText({ kind, roleLabel }) {
+  const role = lowerFirst(roleLabel);
+  if (kind === 'fast') return `O time não tem ninguém rápido; ele é ${role}.`;
+  if (kind === 'tank') return `O time não tem um tanque; ele é ${role}.`;
+  if (kind === 'special') return `O time está carregado no ataque físico; ele é ${role}.`;
+  if (kind === 'physical') return `O time está carregado no ataque especial; ele é ${role}.`;
+  return null;
+}
+
+function stepText(step) {
+  if (step.method === 'level') return `${step.toName} no nível ${step.level}`;
+  if (step.method === 'item') return `${step.toName} com ${step.item}`;
+  if (step.text) return `${step.toName} (${step.text})`;
+  return step.toName;
+}
+
+function baseRouteText(route) {
+  if (route.kind === 'wild')
+    return `em ${route.location} · Peso ${formatWeight(route.weight)} · ${encounterLevelLabel(route)}`;
+  if (route.kind === 'static') return `no encontro especial em ${route.place}`;
+  if (route.kind === 'fishing')
+    return `pescando em ${route.zone}${route.chancePct != null ? ` · ${formatChance(route.chancePct)} na faixa` : ''}`;
+  return '';
+}
+
+/** Linha "onde/como pegar" do cartão de sugestão, a partir da rota documentada. */
+function obtainText(route, targetName) {
+  if (!route) return null;
+  if (route.kind === 'wild')
+    return `Onde pegar: ${route.location} · Peso ${formatWeight(route.weight)} · ${periodLabels[route.period] || 'Qualquer horário'} · ${encounterLevelLabel(route)}`;
+  if (route.kind === 'static')
+    return `Encontro especial: ${route.place} · ${route.method}${route.level ? ` · Nv. ${route.level}` : ''}`;
+  if (route.kind === 'fishing')
+    return `Pesca: ${route.zone}${route.chancePct != null ? ` · ${formatChance(route.chancePct)} na faixa` : ''}${route.rod ? ` · ${route.rod}` : ''}${route.min != null ? ` · Nv. ${route.min}–${route.max}` : ''}`;
+  if (route.kind === 'evolution') {
+    const baseName = route.steps[0]?.fromName ?? targetName;
+    return `Onde pegar: capture ${baseName} ${baseRouteText(route.base)} e evolua: ${route.steps.map(stepText).join(' → ')}`;
+  }
+  if (route.kind === 'note') return `Como obter: ${route.text}`;
+  return null;
+}
+
 export default function TeamBuilderPage({
   team,
   setTeam,
@@ -687,10 +793,26 @@ export default function TeamBuilderPage({
     members.map((m) => m.p),
     attackTypes,
   );
-  const suggestionPool =
-    caught.length >= 6 ? pokemon.filter((p) => caught.includes(p.id)) : finalForms;
-  const uniqueSpecies = [...new Map(members.map((member) => [member.p.id, member.p])).values()];
-  const suggestions = suggestTeammates(uniqueSpecies, suggestionPool, 3);
+  const suggestionPool = gameFinalForms;
+  const suggestionData = useMemo(() => {
+    const uniqueSpecies = [...new Map(members.map((member) => [member.p.id, member.p])).values()];
+    return teammateCandidates(uniqueSpecies, suggestionPool, {
+      // obtainFor liga o portão de obtenção documentada e anota o cartão.
+      learnsetFor: (p) => candidateLearnset(p),
+      movesFor: (p) => candidateSuggestionMoves(p),
+      obtainFor: (p) => obtainRoute(p.id),
+    });
+  }, [members, suggestionPool]);
+  const suggestions = suggestionData.main.slice(0, 3);
+  // Cartões de sugestão começam compactos; clicar expande um por um.
+  const [expandedSuggestions, setExpandedSuggestions] = useState(() => new Set());
+  const toggleSuggestion = (id) =>
+    setExpandedSuggestions((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
   const add = (id) => {
     if (team.includes(id) || team.length >= MAX_TEAM) return;
     setTeam([...team, id]);
@@ -1116,50 +1238,110 @@ export default function TeamBuilderPage({
                     <section className="teammate-suggestions">
                       <h3>
                         <Lightbulb size={17} /> Sugestões para completar
-                        <small>
-                          {suggestionPool === finalForms
-                            ? 'Entre as formas finais'
-                            : 'Entre seus capturados'}
-                        </small>
+                        <small>Só Pokémon obteníveis no jogo</small>
                       </h3>
                       <div className="suggestion-grid">
-                        {suggestions.map(({ pokemon: p, fixes, walls, adds }) => (
-                          <article key={p.id}>
-                            <PokemonSprite id={p.id} />
-                            <div>
-                              <strong>{p.name}</strong>
-                              {fixes.map((type) => {
-                                const count = analysis.defense.find((row) => row.type === type).weak
-                                  .length;
-                                return (
-                                  <small key={type}>
-                                    Resiste a {typeNames[type]}, fraqueza de {count} membros.
-                                  </small>
-                                );
-                              })}
-                              {walls.length > 0 && (
-                                <small>
-                                  Adiciona resistência a{' '}
-                                  {walls.map((type) => typeNames[type]).join(', ')}.
-                                </small>
-                              )}
-                              {adds.length > 0 && (
-                                <small>
-                                  Amplia a cobertura contra{' '}
-                                  {adds.map((type) => typeNames[type]).join(', ')}.
-                                </small>
-                              )}
-                            </div>
-                            <button
-                              type="button"
-                              className="secondary-button"
-                              onClick={() => add(p.id)}
-                              aria-label={`Adicionar ${p.name} sugerido à equipe`}
+                        {suggestions.map((suggestion) => {
+                          const { pokemon: p, fixes, walls, adds } = suggestion;
+                          const obtain = obtainText(suggestion.obtain, p.name);
+                          const expanded = expandedSuggestions.has(p.id);
+                          const mainReason = mainReasonText(suggestion, analysis);
+                          return (
+                            <article
+                              key={p.id}
+                              className={`suggestion-card${expanded ? ' is-expanded' : ''}`}
+                              onClick={() => toggleSuggestion(p.id)}
+                              aria-expanded={expanded}
                             >
-                              <Plus size={14} aria-hidden="true" />
-                            </button>
-                          </article>
-                        ))}
+                              <PokemonSprite id={p.id} />
+                              <div className="suggestion-main">
+                                <strong>{p.name}</strong>
+                                <span className="suggestion-types">
+                                  {p.types.map((type) => (
+                                    <TypeBadge key={type} type={type} />
+                                  ))}
+                                </span>
+                                {mainReason && (
+                                  <small className="suggestion-main-reason">{mainReason}</small>
+                                )}
+                              </div>
+                              <div className="suggestion-actions">
+                                <button
+                                  type="button"
+                                  className="secondary-button"
+                                  onClick={(event) => {
+                                    event.stopPropagation();
+                                    add(p.id);
+                                  }}
+                                  aria-label={`Adicionar ${p.name} sugerido à equipe`}
+                                >
+                                  <Plus size={14} aria-hidden="true" />
+                                </button>
+                                <ChevronDown
+                                  size={15}
+                                  aria-hidden="true"
+                                  className="suggestion-chevron"
+                                />
+                              </div>
+                              {expanded && (
+                                <div className="suggestion-details">
+                                  {fixes.map((type) => {
+                                    const count = analysis.defense.find(
+                                      (row) => row.type === type,
+                                    ).weak.length;
+                                    return (
+                                      <small key={type}>
+                                        Resiste a {typeNames[type]}, fraqueza de {count} membros.
+                                      </small>
+                                    );
+                                  })}
+                                  {walls.length > 0 && (
+                                    <small>
+                                      Adiciona resistência a{' '}
+                                      {walls.map((type) => typeNames[type]).join(', ')}.
+                                    </small>
+                                  )}
+                                  {adds.map((add) => (
+                                    <small key={add.type}>
+                                      {add.move
+                                        ? `Cobre ${typeNames[add.type]} com ${add.move}.`
+                                        : `Amplia a cobertura contra ${typeNames[add.type]}.`}
+                                    </small>
+                                  ))}
+                                  {suggestion.statReasons.map((reason) => (
+                                    <small key={reason.stat}>{statReasonText(reason)}</small>
+                                  ))}
+                                  {suggestion.roleReasons.map((reason) => (
+                                    <small key={reason.kind}>{roleReasonText(reason)}</small>
+                                  ))}
+                                  <small>
+                                    {`Natureza ideal no PUE: ${suggestion.nature.name} (${suggestion.nature.effect})`}
+                                  </small>
+                                  {suggestion.keyMoves.length > 0 && (
+                                    <small>
+                                      {`Golpes: ${suggestion.keyMoves.map((move) => move.name).join(', ')}${suggestion.movesSource === 'reference' ? ' (learnset de referência)' : ''}`}
+                                    </small>
+                                  )}
+                                  {obtain && (
+                                    <small className="suggestion-obtain">
+                                      <MapPin size={10} /> {obtain}
+                                    </small>
+                                  )}
+                                  <button
+                                    type="button"
+                                    className="text-button suggestion-detail-button"
+                                    onClick={(event) => {
+                                      event.stopPropagation();
+                                      onPokemon(p.id);
+                                    }}
+                                  >
+                                    Ver ficha
+                                  </button>
+                                </div>
+                              )}
+                            </article>
+                          );
+                        })}
                       </div>
                     </section>
                   )}
@@ -1306,9 +1488,14 @@ export default function TeamBuilderPage({
         />
         <p className="source-note">
           <Info size={14} />
-          Fórmulas de FR/LG e tabela de tipos estendida com Fada. Sugestões baseadas nos atributos
-          da Pokédex, com golpes de FR/LG para Kanto e da PokeAPI para as demais espécies. Não
-          garantem disponibilidade em Pokémon Ultimate Evolved.
+          Fórmulas de FR/LG e tabela de tipos estendida com Fada. Os golpes sugeridos vêm do
+          learnset do PUE 1.0.11 (dataset do jogo); quando a espécie não está no dataset, o cartão
+          indica o learnset de referência (FR/LG ou PokeAPI). As sugestões para completar o time
+          consideram apenas os Pokémon com obtenção documentada no PUE 1.0.11 — encontro
+          selvagem, encontro especial, pesca ou evolução de uma forma obtível — e equilibram o
+          time por tipos (fraquezas compartilhadas e cobertura pelos golpes de verdade),
+          atributos e papéis. Os papéis citados nas sugestões são uma heurística de referência,
+          não uma regra do jogo.
         </p>
       </div>
     </section>
