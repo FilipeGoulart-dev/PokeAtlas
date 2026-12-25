@@ -15,7 +15,7 @@
    "registrosPesca": 658,
    "locaisNadadores": 46,
    "registrosNadadores": 254,
-   "obtencoesTm": 53,
+   "obtencoesTm": 54,
    "tmsSemObtencao": 1,
    "segredos": 6,
    "pedidos": 38,
@@ -1774,6 +1774,11 @@
      "id": "tm03",
      "name": "TM03 Water Pulse",
      "obtain": "Recompensa do ginásio de Cerulean (Misty), com a Insígnia da Cascata"
+    },
+    {
+     "id": "tm28",
+     "name": "TM28 Dig",
+     "obtain": "Presente do morador da casa arrombada de Cerulean, após o confronto com Proton"
     }
    ],
    "secrets": [],
