@@ -163,7 +163,7 @@ test('models the first contact through decoys, Minimize, Sand Veil and Foresight
 });
 
 test('uses the PUE stats, dex forms and moves rather than the national game data', () => {
-  assert.equal(pueBattle.version, '1.0.11');
+  assert.equal(pueBattle.version, '1.0.14');
   assert.deepEqual(
     pueBattle.forms[745].map(({ name }) => name),
     ['Lycanroc Midnight', 'Lycanroc Dusk'],

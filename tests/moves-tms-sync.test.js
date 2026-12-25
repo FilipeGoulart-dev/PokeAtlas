@@ -5,11 +5,11 @@ import pueBattle from '../src/data/pue-battle.json' with { type: 'json' };
 import pueShops from '../src/data/pue-shops.json' with { type: 'json' };
 import release from '../src/data/pue-release.json' with { type: 'json' };
 
-describe('sincronização de golpes e TMs (PUE 1.0.11)', () => {
+describe('sincronização de golpes e TMs (PUE 1.0.14)', () => {
   it('rotula a versão dos dados de golpes/itens', () => {
-    assert.equal(release.movesItemsVersion, '1.0.11');
-    assert.equal(release.movesItemsExtractedAt, '2026-12-21');
-    assert.equal(pueBattle.version, '1.0.11');
+    assert.equal(release.movesItemsVersion, '1.0.14');
+    assert.equal(release.movesItemsExtractedAt, '2026-12-24');
+    assert.equal(pueBattle.version, '1.0.14');
     assert.equal(catalogues.moveCount, catalogues.moves.length);
     assert.equal(catalogues.itemCount, catalogues.items.length);
   });
@@ -34,6 +34,24 @@ describe('sincronização de golpes e TMs (PUE 1.0.11)', () => {
     assert.match(byId.tm39.guideObtain.join(' '), /Pewter/);
     assert.match(byId.tm29.guideObtain.join(' '), /Mr\. Psychic/);
     assert.match(byId.tm16.guideObtain.join(' '), /Fresh Water/);
+  });
+
+  it('itens sem localização ganham a fonte comprovada nos arquivos do PUE 1.0.14', () => {
+    const byId = Object.fromEntries(catalogues.items.map((item) => [item.id, item]));
+    // Presentes de treinadores (campo gift de data/trainers.json).
+    assert.match(byId.silph_key_blue.guideObtain.join(' '), /Ariana.*Silph Co\. \(5º andar\)/);
+    assert.match(byId.silph_scope.guideObtain.join(' '), /Esconderijo Rocket/);
+    // Pickups nos mapas (data/maps/*.json).
+    assert.match(byId.leftovers.guideObtain.join(' '), /Rota 12, item escondido/);
+    assert.match(byId.spell_tag.guideObtain.join(' '), /Bosque Antigo, item no chão/);
+    // Itens segurados por Pokémon selvagens (wild_held de data/species.json).
+    assert.match(byId.lucky_egg.guideObtain.join(' '), /Chansey pode segurar \(5%\)/);
+    assert.match(byId.dragon_fang.guideObtain.join(' '), /Dragonair e Dragonite/);
+    // Vendido por caixeiro viajante (data/shops.json) sem a linha de compra.
+    assert.match(byId.mystic_water.guideObtain.join(' '), /Caixeiro viajante/);
+    // Sem fonte em nenhum arquivo do jogo: continua sem localização.
+    assert.deepEqual(byId.charcoal.guideObtain, []);
+    assert.deepEqual(byId.master_ball.guideObtain, []);
   });
 
   it('inclui as varas de pesca com onde obter', () => {

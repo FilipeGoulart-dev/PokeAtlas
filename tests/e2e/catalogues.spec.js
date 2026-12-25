@@ -54,7 +54,7 @@ test('ficha de golpe mostra os atributos e abre quem aprende no PUE em tela móv
   await card.getByRole('searchbox', { name: 'Buscar Pokémon que aprende Thunderbolt' }).fill('#25');
   const learner = card.getByRole('button', { name: /Pikachu/ });
   await expect(learner).toContainText('TM24');
-  await expect(learner).toContainText('PUE 1.0.11');
+  await expect(learner).toContainText('PUE 1.0.14');
   await learner.click();
   await expect(page.getByRole('dialog', { name: 'Detalhes de Pikachu' })).toBeVisible();
   expect(
