@@ -1,8 +1,15 @@
 import { useId, useState } from 'react';
 import JourneySection from '../components/JourneySection.jsx';
 import PicnicPot from '../components/PicnicPot.jsx';
-import { berryNames, cookingBerries, flavorNames, statNames, statusNames } from '../picnic.js';
-import { PUE_ITEM_ART } from '../data/pueItemArt.js';
+import {
+  berryNames,
+  cookingBerries,
+  dishNames,
+  flavorNames,
+  statNames,
+  statusNames,
+} from '../picnic.js';
+import { PUE_DISH_ART, PUE_ITEM_ART } from '../data/pueItemArt.js';
 import { CaptureContestCalculator, MiningPlanner, TalentPlanner } from './PueJourneyTools.jsx';
 import release from '../data/pue-release.json' with { type: 'json' };
 import mining from '../data/pue-guide-mining.json' with { type: 'json' };
@@ -73,6 +80,24 @@ const berryRows = cookingBerries.map((berry) => [
   berry.status ? statusNames[berry.status] : '—',
 ]);
 
+// A primeira célula traz a arte do prato (PUE_DISH_ART, arte do próprio
+// jogo), no mesmo padrão da tabela de frutas.
+const dishIdByName = Object.fromEntries(
+  Object.entries(dishNames).map(([id, name]) => [name, id]),
+);
+const recipeRows = recipes.map(([name, ...values]) => [
+  <span className="berry-name-cell">
+    <img
+      className="berry-name-art"
+      src={PUE_DISH_ART[dishIdByName[name]]}
+      alt=""
+      loading="lazy"
+    />
+    {name}
+  </span>,
+  ...values,
+]);
+
 // As tabelas de referência ficam atrás do botão "Ver receitas": quem quer
 // testar a mistura usa a panela interativa; quem quer a receita pronta
 // clica e abre as tabelas (receitas e frutas da mesa de cozinha).
@@ -95,7 +120,7 @@ function PicnicRecipesReveal() {
           <ReferenceTable
             caption="Receitas do piquenique"
             columns={['Prato', 'Requisito', 'Ingredientes', 'Cura imediata', 'Bônus']}
-            rows={recipes}
+            rows={recipeRows}
           />
           <p>
             Sabores picante, azedo, doce, seco e amargo favorecem Ataque, Defesa, Velocidade, Ataque

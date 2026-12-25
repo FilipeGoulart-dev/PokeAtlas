@@ -22,10 +22,12 @@ import {
   filterMoves,
   filterItems,
   itemImage,
+  itemImageWithArt,
   displayItemName,
   portugueseGuideText,
   normalizeGuideText,
 } from './guideCatalogue.js';
+import { PUE_ITEM_ART_CATALOGUE } from './data/pueItemArtCatalogue.js';
 import { generationOneSources } from './generationOne.js';
 import { formatSourceDate } from './locations.js';
 import { learnersOf, levelLabel, referenceGame } from './learnsets.js';
@@ -462,7 +464,13 @@ export function ItemsPage({ initialQuery = '' }) {
 
 function ItemCard({ item, gameSource = false }) {
   const moves = gameSource ? gameMoves : movesGuide.entries;
-  const image = itemImage(item, moves);
+  // Itens do jogo consultam antes o mapa de arte do catálogo
+  // (pueItemArtCatalogue.js): todo item do jogo tem arte própria, que
+  // vence o sprite genérico — inclusive o de TM. Itens do guia seguem a
+  // resolução anterior de `itemImage`.
+  const image = gameSource
+    ? itemImageWithArt(item, moves, PUE_ITEM_ART_CATALOGUE)
+    : itemImage(item, moves);
   const [failed, setFailed] = useState(false);
   const move = item.move && moves.find((entry) =>
     gameSource ? entry.id === item.move.id : entry.name === item.move.name
