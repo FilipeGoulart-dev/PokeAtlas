@@ -765,29 +765,49 @@ export function trainerReadiness(matchups) {
 }
 
 /**
- * Classifica candidatos a completar a equipe (Completar o time 2.0).
+ * Classifica candidatos a completar a equipe (Completar o time 2.0, revisto).
  *
- * Pontuação: corrigir fraqueza compartilhada (×3), resistir a tipo sem
- * resistência (×1) e ampliar a cobertura ofensiva (×2) — a cobertura agora é
- * calculada pelos GOLPES SUGERIDOS do candidato (context.movesFor), não só
- * pelo STAB; sem movesFor, volta ao STAB. Traz fraqueza compartilhada nova
- * penaliza (−3). Bônus de papel (+2 por lacuna): time sem ninguém rápido,
- * sem tanque (muralha/força bruta) ou desequilibrado físico × especial —
- * pelos papéis de recommendBuild, que são HEURÍSTICA de referência, não
- * regra do jogo.
+ * A pergunta da sugestão é "qual Pokémon equilibra ESTE time" — o pool é
+ * quem o chamador passar (a interface usa as formas finais da Pokédex do
+ * jogo); obtenção NÃO filtra nem rebaixa ninguém: context.obtainFor só
+ * anota o cartão (rota documentada ou null = "obtenção a informar").
  *
- * Com context.obtainFor, candidatos sem obtenção documentada no PUE saem da
- * lista principal quando context.requireObtain está ligado e vão para
- * `undocumented` (a interface os mostra marcados "obtenção a informar").
- * Cada item traz build, natureza ideal do jogo, golpes-chave e a rota de
- * obtenção para o cartão completo da interface.
+ * Pontuação em quatro componentes, todos de dados reais da wiki:
+ * 1. DEFESA ponderada — resistir a fraqueza compartilhada vale 2 por membro
+ *    fraco àquele tipo (imunidade 2,5); resistir a tipo que ninguém resiste
+ *    vale 1,5. Ser fraco a tipo já problemático penaliza na mesma proporção
+ *    (fraqueza compartilhada: −2 por membro fraco; um membro fraco: −1,5;
+ *    tipo ainda sem fraco no time: −0,75; fraqueza ×4 pesa 1,5× mais).
+ * 2. ATAQUE pelos golpes de verdade — o candidato só cobre um tipo se tiver
+ *    golpe danoso real dele (context.learnsetFor; reserva: golpes sugeridos
+ *    de context.movesFor; sem nenhum dos dois, STAB nominal). Qualidade do
+ *    golpe = poder efetivo (potência × precisão × penalidades) × categoria
+ *    (lado forte do candidato vale cheio; lado fraco vale 0,6 — ou 0,85 se
+ *    Ataque e Atq. especial são próximos) × 1,5 se for STAB. Tipo defensivo
+ *    novo coberto vale 2 × qualidade normalizada; tipo que o time já cobre
+ *    tem retorno decrescente (redundância).
+ * 3. ATRIBUTOS stat a stat — para cada atributo (HP, Ataque, Defesa, Atq.
+ *    especial, Def. especial, Velocidade), o candidato pontua pelo quanto
+ *    levanta a média do time, com peso maior (1,5) nos atributos em que a
+ *    média do time está abaixo da média do pool, e menor (0,75) nos demais;
+ *    teto de 3 por atributo e 6 no componente. As maiores contribuições em
+ *    atributos carentes viram statReasons (a explicação do cartão).
+ * 4. PAPEL (+2 por lacuna) — time sem ninguém rápido, sem tanque (muralha/
+ *    força bruta) ou desequilibrado físico × especial, pelos papéis de
+ *    recommendBuild, que são HEURÍSTICA de referência, não regra do jogo.
+ * Desempate: soma de atributos base / 200.
+ *
+ * Cada item traz scoreParts { defense, offense, stats, role }, as razões
+ * (fixes/walls/adds com o golpe usado, statReasons, roleReasons), build,
+ * natureza ideal do jogo, golpes-chave e a anotação de obtenção.
  */
 export function teammateCandidates(members, pool, context = {}) {
   if (!members.length || members.length >= MAX_TEAM) return { main: [], undocumented: [] };
   const analysis = analyzeTeam(members);
-  const weakTypes = analysis.sharedWeaknesses.map((row) => row.type);
+  const sharedWeak = new Map(analysis.sharedWeaknesses.map((row) => [row.type, row.weak.length]));
+  const weakCount = new Map(analysis.defense.map((row) => [row.type, row.weak.length]));
   const unresisted = analysis.unresisted;
-  const uncovered = analysis.uncovered;
+  const uncovered = new Set(analysis.uncovered);
   const memberIds = new Set(members.map((m) => m.id));
 
   const memberRoles = members.map((m) => recommendBuild(m).role.id);
@@ -796,79 +816,181 @@ export function teammateCandidates(members, pool, context = {}) {
   const physicalCount = memberRoles.filter((role) => role.includes('physical')).length;
   const specialCount = memberRoles.filter((role) => role.includes('special')).length;
 
+  // Perfil de atributos: média do time × média do pool, atributo a atributo.
+  const average = (list, key) => list.reduce((sum, p) => sum + p.stats[key], 0) / list.length;
+  const teamAvg = Object.fromEntries(STAT_KEYS.map((key) => [key, average(members, key)]));
+  const poolAvg = Object.fromEntries(STAT_KEYS.map((key) => [key, average(pool, key)]));
+
+  // Golpes utilizáveis de uma espécie: learnset completo quando o chamador
+  // fornece; senão os golpes sugeridos; senão null (cai para o STAB).
+  const movesOf = (p) => {
+    const learnset = context.learnsetFor ? context.learnsetFor(p) : null;
+    if (learnset?.moves?.length) return learnset.moves;
+    const suggestion = context.movesFor ? context.movesFor(p) : null;
+    return suggestion?.moves?.length ? suggestion.moves : null;
+  };
+  // Melhor golpe danoso por tipo de ataque, com qualidade (ver cabeçalho).
+  const attackQuality = (p, moves) => {
+    const best = new Map();
+    if (!moves) {
+      // Sem learnset conhecido: STAB nominal (golpe de poder ~67 com STAB).
+      for (const type of p.types) best.set(type, { quality: 100, move: null });
+      return best;
+    }
+    const strongPhysical = p.stats.Attack >= p.stats['Sp. Attack'];
+    const closeSides = Math.abs(p.stats.Attack - p.stats['Sp. Attack']) <= 10;
+    for (const move of moves) {
+      const power = effectivePower(move);
+      if (power <= 0) continue;
+      const onStrongSide = (move.category === 'Físico') === strongPhysical;
+      const categoryFactor = onStrongSide ? 1 : closeSides ? 0.85 : 0.6;
+      const quality = power * categoryFactor * (p.types.includes(move.type) ? 1.5 : 1);
+      if (quality > (best.get(move.type)?.quality ?? 0)) best.set(move.type, { quality, move });
+    }
+    return best;
+  };
+  // Quanto o time atual já bate forte em cada tipo de ataque (redundância).
+  const teamQuality = new Map();
+  for (const member of members)
+    for (const [type, entry] of attackQuality(member, movesOf(member)))
+      if (entry.quality > (teamQuality.get(type)?.quality ?? 0))
+        teamQuality.set(type, entry);
+
   const scored = pool
     .filter((p) => !memberIds.has(p.id))
     .map((p) => {
       const matchups = defenseMatchups(p.types);
-      const resists = (type) => (matchups.find((m) => m.type === type)?.multiplier ?? 1) < 1;
-      const fixes = weakTypes.filter(resists);
-      const walls = unresisted.filter(resists);
-      const suggestion = context.movesFor ? context.movesFor(p) : null;
-      const keyMoves = suggestion?.moves ?? [];
-      const attackTypes = keyMoves.length
-        ? [...new Set(keyMoves.filter((m) => m.category !== 'Status').map((m) => m.type))]
-        : p.types;
-      const adds = uncovered.filter((type) => bestMultiplier(attackTypes, [type]) >= 2);
-      const newWeak = analysis.sharedWeaknesses.length
-        ? weakTypes.filter(
-            (type) =>
-              !resists(type) && (matchups.find((m) => m.type === type)?.multiplier ?? 1) > 1,
-          ).length
-        : 0;
+      const multiplier = (type) => matchups.find((m) => m.type === type)?.multiplier ?? 1;
 
+      // 1) Defesa ponderada.
+      let defenseScore = 0;
+      const fixes = [];
+      const walls = [];
+      for (const [type, count] of sharedWeak) {
+        const m = multiplier(type);
+        if (m === 0) {
+          defenseScore += 2.5 * count;
+          fixes.push(type);
+        } else if (m < 1) {
+          defenseScore += 2 * count;
+          fixes.push(type);
+        } else if (m > 1) {
+          defenseScore -= 2 * count * (m >= 4 ? 1.5 : 1);
+        }
+      }
+      for (const type of unresisted) {
+        if (multiplier(type) < 1) {
+          defenseScore += 1.5;
+          if (!fixes.includes(type)) walls.push(type);
+        }
+      }
+      for (const [type, count] of weakCount) {
+        if (sharedWeak.has(type)) continue;
+        const m = multiplier(type);
+        if (m > 1) defenseScore -= (count >= 1 ? 1.5 : 0.75) * (m >= 4 ? 1.5 : 1);
+      }
+
+      // 2) Ataque pelos golpes, com redundância.
+      const quality = attackQuality(p, movesOf(p));
+      let offenseScore = 0;
+      let redundancyScore = 0;
+      const adds = [];
+      for (const defType of TYPES) {
+        let best = null;
+        for (const [atkType, entry] of quality)
+          if (
+            attackMultiplier(atkType, [defType]) >= 2 &&
+            (!best || entry.quality > best.quality)
+          )
+            best = { atkType, ...entry };
+        if (!best) continue;
+        const normalized = Math.min(best.quality, 130) / 100;
+        if (uncovered.has(defType)) {
+          offenseScore += 2 * normalized;
+          adds.push({
+            type: defType,
+            move: best.move?.name ?? null,
+            moveType: best.atkType,
+            quality: best.quality,
+          });
+        } else {
+          const teamBest = teamQuality.get(best.atkType)?.quality ?? 0;
+          redundancyScore += 2 * normalized * (teamBest >= best.quality ? 0.15 : 0.35) * 0.5;
+        }
+      }
+      offenseScore += Math.min(redundancyScore, 1.5);
+
+      // 3) Atributos stat a stat.
+      let statScore = 0;
+      const statParts = [];
+      for (const key of STAT_KEYS) {
+        const edge = p.stats[key] - teamAvg[key];
+        if (edge <= 0) continue;
+        const gap = poolAvg[key] - teamAvg[key];
+        const contribution = Math.min(3, (edge / 25) * (gap > 0 ? 1.5 : 0.75));
+        statScore += contribution;
+        statParts.push({
+          stat: key,
+          teamAvg: Math.round(teamAvg[key]),
+          value: p.stats[key],
+          gap: Math.round(gap),
+          contribution,
+        });
+      }
+      statScore = Math.min(statScore, 6);
+      const statReasons = statParts
+        .filter((part) => part.gap >= 5 && part.value - part.teamAvg >= 15)
+        .sort((a, b) => b.contribution - a.contribution)
+        .slice(0, 2)
+        .map(({ stat, teamAvg: avgNow, value }) => ({ kind: 'stat', stat, teamAvg: avgNow, value }));
+
+      // 4) Papel (heurística de referência, como na 2.0).
       const build = recommendBuild(p);
       const role = build.role.id;
       const roleReasons = [];
-      let roleBonus = 0;
+      let roleScore = 0;
       if (!hasFast && role.startsWith('fast')) {
-        roleBonus += 2;
+        roleScore += 2;
         roleReasons.push({ kind: 'fast', roleLabel: build.role.label });
       }
       if (!hasTank && (role.startsWith('wall') || role.startsWith('bulky'))) {
-        roleBonus += 2;
+        roleScore += 2;
         roleReasons.push({ kind: 'tank', roleLabel: build.role.label });
       }
       const candidatePhysical = role.includes('physical');
       const candidateSpecial = role.includes('special');
       if (physicalCount - specialCount >= 2 && candidateSpecial && !candidatePhysical) {
-        roleBonus += 2;
+        roleScore += 2;
         roleReasons.push({ kind: 'special', roleLabel: build.role.label });
       }
       if (specialCount - physicalCount >= 2 && candidatePhysical && !candidateSpecial) {
-        roleBonus += 2;
+        roleScore += 2;
         roleReasons.push({ kind: 'physical', roleLabel: build.role.label });
       }
 
-      const score =
-        fixes.length * 3 +
-        walls.length +
-        adds.length * 2 -
-        newWeak * 3 +
-        roleBonus +
-        total(p.stats) / 200;
-      const obtain = context.obtainFor ? context.obtainFor(p) : undefined;
+      const suggestion = context.movesFor ? context.movesFor(p) : null;
+      const scoreParts = { defense: defenseScore, offense: offenseScore, stats: statScore, role: roleScore };
       return {
         pokemon: p,
         fixes,
         walls,
         adds,
-        score,
+        score: defenseScore + offenseScore + statScore + roleScore + total(p.stats) / 200,
+        scoreParts,
         build,
         roleReasons,
+        statReasons,
         nature: perfectNature(p.stats),
-        keyMoves,
+        keyMoves: suggestion?.moves ?? [],
         movesSource: suggestion?.source ?? null,
-        obtain,
+        // Obtenção é só anotação do cartão: rota documentada ou null.
+        obtain: context.obtainFor ? context.obtainFor(p) : undefined,
       };
     })
     .filter((s) => s.fixes.length || s.adds.length || s.walls.length)
     .sort((a, b) => b.score - a.score || a.pokemon.id - b.pokemon.id);
 
-  if (!context.obtainFor || !context.requireObtain) return { main: scored, undocumented: [] };
-  return {
-    main: scored.filter((s) => s.obtain),
-    undocumented: scored.filter((s) => !s.obtain),
-  };
+  return { main: scored, undocumented: [] };
 }
 
 /**

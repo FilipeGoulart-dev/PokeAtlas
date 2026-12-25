@@ -544,6 +544,15 @@ const PATTERNS = [
       `The team leans special; this one is a ${translateText(role[0].toUpperCase() + role.slice(1))}.`,
   ],
   [
+    /^Cobre (.+?) com (.+)\.$/,
+    (_, type, move) => `Covers ${translateText(type)} with ${move}.`,
+  ],
+  [
+    /^Eleva (.+?) do time: média atual de (\d+), ele tem (\d+)\.$/,
+    (_, label, avg, value) =>
+      `Raises the team's ${translateText(label)}: current average ${avg}, this one has ${value}.`,
+  ],
+  [
     /^Onde pegar: capture (.+?) em (.+) · Peso ([\d.,]+) · (.+?) e evolua: (.+)$/,
     (_, base, location, weight, level, steps) =>
       `Where to get it: catch ${base} at ${location} · Weight ${weight} · ${translateText(level)} and evolve: ${translateEvoSteps(steps)}`,

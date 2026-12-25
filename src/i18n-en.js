@@ -4,13 +4,12 @@
 // Para traduzir textos novos, adicione a entrada PT→EN aqui; textos
 // dinâmicos são cobertos pelas regras de padrão em i18n.js.
 export const EN_DICTIONARY = {
-  'Também combinam, mas sem obtenção documentada no PUE':
-    'Also a good fit, but with no documented way to obtain them in PUE',
   'Obtenção a informar': 'How to obtain: to be provided',
   'Ver ficha': 'View entry',
   'Ovo de chefe': 'Boss egg',
-  'Fórmulas de FR/LG e tabela de tipos estendida com Fada. Os golpes sugeridos vêm do learnset do PUE 1.0.11 (dataset do jogo); quando a espécie não está no dataset, o cartão indica o learnset de referência (FR/LG ou PokeAPI). As sugestões para completar o time só entram como principais quando a espécie tem obtenção documentada no PUE 1.0.11 (encontro selvagem, evolução, pesca ou evento); as demais aparecem marcadas como “obtenção a informar”. Os papéis citados nas sugestões são uma heurística de referência, não uma regra do jogo.':
-    'FR/LG formulas and a type chart extended with Fairy. Suggested moves come from the PUE 1.0.11 learnset (the game dataset); when a species is not in the dataset, the card marks the reference learnset (FR/LG or PokeAPI). Team-completion suggestions only rank as main picks when the species has a documented way to be obtained in PUE 1.0.11 (wild encounter, evolution, fishing or event); the rest are shown marked as “how to obtain: to be provided”. The roles mentioned in the suggestions are a reference heuristic, not a game rule.',
+  'Defesa': 'Defense',
+  'Fórmulas de FR/LG e tabela de tipos estendida com Fada. Os golpes sugeridos vêm do learnset do PUE 1.0.11 (dataset do jogo); quando a espécie não está no dataset, o cartão indica o learnset de referência (FR/LG ou PokeAPI). As sugestões para completar o time consideram qualquer Pokémon da Pokédex do jogo e equilibram o time por tipos (fraquezas compartilhadas e cobertura pelos golpes de verdade), atributos e papéis — tenha você capturado a espécie ou não. A linha de obtenção do cartão é só uma anotação: quando a wiki não documenta como obter a espécie, ela aparece como “obtenção a informar”, sem peso nenhum na sugestão. Os papéis citados nas sugestões são uma heurística de referência, não uma regra do jogo.':
+    'FR/LG formulas and a type chart extended with Fairy. Suggested moves come from the PUE 1.0.11 learnset (the game dataset); when a species is not in the dataset, the card marks the reference learnset (FR/LG or PokeAPI). Team-completion suggestions consider any Pokémon in the game Pokédex and balance the team by types (shared weaknesses and coverage from real moves), stats and roles — whether you have caught the species or not. The obtain line on the card is only a note: when the wiki does not document how to obtain the species, it shows as “how to obtain: to be provided”, with no weight on the suggestion. The roles mentioned in the suggestions are a reference heuristic, not a game rule.',
   'Equipe do save disponível': 'Save team available',
   'A equipe acompanha o último save importado. Alterações manuais passam a ser sua equipe própria.':
     'The team follows your latest imported save. Manual changes become your own team.',

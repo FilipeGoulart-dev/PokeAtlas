@@ -50,7 +50,7 @@ import {
 } from '../teamBuilder.js';
 import { TEAM_SHARE_ERRORS, discordTeamText, readTeamShare, teamShareHref } from '../teamShare.js';
 import { evYield } from '../learnsets.js';
-import { suggestionMoves } from '../pueLearnsets.js';
+import { hasPueLearnset, suggestionMoves } from '../pueLearnsets.js';
 import { obtainRoute } from '../pueObtain.js';
 import { moveCatalogue } from '../moveCatalogue.js';
 import { encounterLevelLabel, formatChance, periodLabels } from '../locations.js';
@@ -58,6 +58,10 @@ import { teamBuilderMembers, titleCaseId } from '../savePersonal.js';
 import { sameTeam, saveBoxIds, saveTeamIds, saveTeamUnknown } from '../saveTools.js';
 
 const finalForms = pokemon.filter((p) => !p.evolution?.next?.length);
+// Pool das sugestões: formas finais da Pokédex DO JOGO (espécies presentes
+// no dataset do PUE) — capturado, visto ou nem visto pelo usuário não entra
+// na conta; a sugestão é sobre equilibrar o time.
+const gameFinalForms = finalForms.filter((p) => hasPueLearnset(p.id));
 const localTeamArt = new Set([3, 6, 9, 94, 144, 145, 146, 149, 150, 151]);
 const teamTabs = [
   { id: 'assembly', label: 'Montagem', image: 'sprites/25.png' },
@@ -650,10 +654,25 @@ function candidateSuggestionMoves(p) {
   return result;
 }
 
+// Learnset completo (dataset do jogo ou referência rotulada) para o cálculo
+// de cobertura das sugestões — também determinístico por espécie.
+const candidateLearnsetCache = new Map();
+function candidateLearnset(p) {
+  if (candidateLearnsetCache.has(p.id)) return candidateLearnsetCache.get(p.id);
+  const source = suggestionMoves(p.id, moveCatalogue);
+  const result = source.moves.length ? source : null;
+  candidateLearnsetCache.set(p.id, result);
+  return result;
+}
+
 const formatWeight = (value) =>
   new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(value);
 
 const lowerFirst = (text) => (text ? text[0].toLowerCase() + text.slice(1) : text);
+
+function statReasonText({ stat, teamAvg, value }) {
+  return `Eleva ${STAT_LABELS[stat]} do time: média atual de ${teamAvg}, ele tem ${value}.`;
+}
 
 function roleReasonText({ kind, roleLabel }) {
   const role = lowerFirst(roleLabel);
@@ -750,20 +769,17 @@ export default function TeamBuilderPage({
     members.map((m) => m.p),
     attackTypes,
   );
-  const suggestionPool =
-    caught.length >= 6 ? pokemon.filter((p) => caught.includes(p.id)) : finalForms;
+  const suggestionPool = gameFinalForms;
   const suggestionData = useMemo(() => {
     const uniqueSpecies = [...new Map(members.map((member) => [member.p.id, member.p])).values()];
     return teammateCandidates(uniqueSpecies, suggestionPool, {
-      // Entre as formas finais, sugestão principal exige obtenção documentada
-      // no PUE; entre os capturados do usuário, a posse já é a obtenção.
-      requireObtain: suggestionPool === finalForms,
+      // Obtenção não filtra nem rebaixa: só anota o cartão (rota ou null).
+      learnsetFor: (p) => candidateLearnset(p),
       movesFor: (p) => candidateSuggestionMoves(p),
       obtainFor: (p) => obtainRoute(p.id),
     });
   }, [members, suggestionPool]);
   const suggestions = suggestionData.main.slice(0, 3);
-  const undocumentedSuggestions = suggestionData.undocumented.slice(0, 3);
   const add = (id) => {
     if (team.includes(id) || team.length >= MAX_TEAM) return;
     setTeam([...team, id]);
@@ -1185,15 +1201,11 @@ export default function TeamBuilderPage({
                     replacement={replacement}
                     onCancel={() => openPicker()}
                   />
-                  {!replacement && (suggestions.length > 0 || undocumentedSuggestions.length > 0) && (
+                  {!replacement && suggestions.length > 0 && (
                     <section className="teammate-suggestions">
                       <h3>
                         <Lightbulb size={17} /> Sugestões para completar
-                        <small>
-                          {suggestionPool === finalForms
-                            ? 'Entre as formas finais'
-                            : 'Entre seus capturados'}
-                        </small>
+                        <small>Entre as formas finais</small>
                       </h3>
                       <div className="suggestion-grid">
                         {suggestions.map((suggestion) => {
@@ -1220,12 +1232,16 @@ export default function TeamBuilderPage({
                                     {walls.map((type) => typeNames[type]).join(', ')}.
                                   </small>
                                 )}
-                                {adds.length > 0 && (
-                                  <small>
-                                    Amplia a cobertura contra{' '}
-                                    {adds.map((type) => typeNames[type]).join(', ')}.
+                                {adds.map((add) => (
+                                  <small key={add.type}>
+                                    {add.move
+                                      ? `Cobre ${typeNames[add.type]} com ${add.move}.`
+                                      : `Amplia a cobertura contra ${typeNames[add.type]}.`}
                                   </small>
-                                )}
+                                ))}
+                                {suggestion.statReasons.map((reason) => (
+                                  <small key={reason.stat}>{statReasonText(reason)}</small>
+                                ))}
                                 {suggestion.roleReasons.map((reason) => (
                                   <small key={reason.kind}>{roleReasonText(reason)}</small>
                                 ))}
@@ -1237,11 +1253,9 @@ export default function TeamBuilderPage({
                                     {`Golpes: ${suggestion.keyMoves.map((move) => move.name).join(', ')}${suggestion.movesSource === 'reference' ? ' (learnset de referência)' : ''}`}
                                   </small>
                                 )}
-                                {obtain && (
-                                  <small className="suggestion-obtain">
-                                    <MapPin size={10} /> {obtain}
-                                  </small>
-                                )}
+                                <small className="suggestion-obtain">
+                                  <MapPin size={10} /> {obtain ?? 'Obtenção a informar'}
+                                </small>
                               </div>
                               <div className="suggestion-actions">
                                 <button
@@ -1264,28 +1278,6 @@ export default function TeamBuilderPage({
                           );
                         })}
                       </div>
-                      {undocumentedSuggestions.length > 0 && (
-                        <div className="teammate-undocumented">
-                          <h4>Também combinam, mas sem obtenção documentada no PUE</h4>
-                          <ul>
-                            {undocumentedSuggestions.map(({ pokemon: p }) => (
-                              <li key={p.id}>
-                                <PokemonSprite id={p.id} />
-                                <span>{p.name}</span>
-                                <span className="obtain-unknown">Obtenção a informar</span>
-                                <button
-                                  type="button"
-                                  className="secondary-button"
-                                  onClick={() => add(p.id)}
-                                  aria-label={`Adicionar ${p.name} sugerido à equipe`}
-                                >
-                                  <Plus size={14} aria-hidden="true" />
-                                </button>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
                     </section>
                   )}
                 </>
@@ -1433,11 +1425,13 @@ export default function TeamBuilderPage({
           <Info size={14} />
           Fórmulas de FR/LG e tabela de tipos estendida com Fada. Os golpes sugeridos vêm do
           learnset do PUE 1.0.11 (dataset do jogo); quando a espécie não está no dataset, o cartão
-          indica o learnset de referência (FR/LG ou PokeAPI). As sugestões para completar o time só
-          entram como principais quando a espécie tem obtenção documentada no PUE 1.0.11 (encontro
-          selvagem, evolução, pesca ou evento); as demais aparecem marcadas como “obtenção a
-          informar”. Os papéis citados nas sugestões são uma heurística de referência, não uma
-          regra do jogo.
+          indica o learnset de referência (FR/LG ou PokeAPI). As sugestões para completar o time
+          consideram qualquer Pokémon da Pokédex do jogo e equilibram o time por tipos (fraquezas
+          compartilhadas e cobertura pelos golpes de verdade), atributos e papéis — tenha você
+          capturado a espécie ou não. A linha de obtenção do cartão é só uma anotação: quando a
+          wiki não documenta como obter a espécie, ela aparece como “obtenção a informar”, sem
+          peso nenhum na sugestão. Os papéis citados nas sugestões são uma heurística de
+          referência, não uma regra do jogo.
         </p>
       </div>
     </section>

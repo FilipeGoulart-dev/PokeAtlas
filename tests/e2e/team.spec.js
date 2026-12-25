@@ -238,18 +238,23 @@ test('sugestões para completar 2.0: cartão com natureza, golpes e obtenção n
   await expect(section.getByRole('heading', { name: /Sugestões para completar/ })).toBeVisible();
   const cards = section.locator('.suggestion-grid article');
   await expect(cards).toHaveCount(3);
-  // Cartão completo: natureza ideal do jogo, golpes-chave e rota de obtenção.
+  // Cartão completo: natureza ideal do jogo, golpes-chave e a anotação de
+  // obtenção (rota documentada OU "a informar" — mesmo peso visual, sem
+  // seção separada e sem ninguém excluído por isso).
   for (const card of await cards.all()) {
     await expect(card).toContainText('Natureza ideal no PUE:');
     await expect(card).toContainText('Golpes:');
     await expect(card.locator('.suggestion-obtain')).toContainText(
-      /Onde pegar:|Encontro especial:|Pesca:|Como obter:/,
+      /Onde pegar:|Encontro especial:|Pesca:|Como obter:|Obtenção a informar/,
     );
   }
-  // Quem combina mas não tem obtenção documentada fica fora do topo, marcado.
-  const undocumented = section.locator('.teammate-undocumented');
-  await expect(undocumented).toContainText('Obtenção a informar');
-  await expect(page.locator('.source-note')).toContainText('obtenção documentada no PUE 1.0.11');
+  await expect(section.locator('.teammate-undocumented')).toHaveCount(0);
+  // O topo é de quem equilibra o time: Steelix, imune a Elétrico (fraqueza
+  // compartilhada de Charizard e Blastoise), abre o ranking.
+  await expect(cards.first()).toContainText('Steelix');
+  await expect(cards.first()).toContainText('Resiste a Elétrico');
+  await expect(page.locator('.source-note')).toContainText('Pokédex do jogo');
+  await expect(page.locator('.source-note')).toContainText('sem peso nenhum na sugestão');
   // "Ver ficha" abre a ficha do Pokémon sugerido.
   const firstName = await cards.first().locator('strong').first().innerText();
   await cards.first().getByRole('button', { name: 'Ver ficha' }).click();
