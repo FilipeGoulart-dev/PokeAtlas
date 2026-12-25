@@ -292,7 +292,7 @@ test('PUE 1.0.11 mostra os pesos e marcos do Safári e os adversários do ginás
   await expect(bento).toContainText('Dugtrio');
   await expect(bento).toContainText('Golem');
   await expect(
-    page.getByText(/Equipes conferidas com Project Ultimate Evolved 1.0.11/),
+    page.getByText(/Equipes conferidas com Project Ultimate Evolved 1.0.14/),
   ).toBeVisible();
 });
 
