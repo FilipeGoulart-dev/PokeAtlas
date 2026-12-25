@@ -1,0 +1,290 @@
+/* Panela interativa do piquenique — usa as variáveis de tema do site
+   (--panel, --line, --text, --muted...), valendo para os temas claro e
+   escuro sem regras próprias de cor fixa. */
+
+.picnic-pot-tool {
+  margin-top: 1rem;
+}
+
+.picnic-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 760px) {
+  .picnic-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.picnic-palette-title {
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+.picnic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+
+.picnic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.picnic-chip:hover {
+  border-color: var(--orange);
+}
+
+.picnic-chip:active {
+  cursor: grabbing;
+}
+
+.picnic-chip-text {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.picnic-chip-text small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.picnic-art {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.picnic-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  flex: none;
+}
+
+.picnic-count {
+  font-weight: 700;
+  color: var(--orange);
+}
+
+.picnic-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.picnic-pot-zone {
+  width: 100%;
+  padding: 1rem 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-align: center;
+}
+
+.picnic-pot-visual {
+  position: relative;
+  width: 180px;
+  height: 104px;
+  margin: 0 auto 0.4rem;
+}
+
+.picnic-pot-body {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 168px;
+  height: 76px;
+  transform: translateX(-50%);
+  border: 3px solid var(--muted);
+  border-top-width: 10px;
+  border-radius: 14px 14px 70px 70px / 12px 12px 46px 46px;
+  background: linear-gradient(180deg, var(--sidebar), var(--panel));
+}
+
+.picnic-steam {
+  position: absolute;
+  bottom: 84px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: 0;
+}
+
+.picnic-steam.s1 {
+  left: 58px;
+}
+
+.picnic-steam.s2 {
+  left: 85px;
+}
+
+.picnic-steam.s3 {
+  left: 112px;
+}
+
+.picnic-pot-zone.is-ready .picnic-steam {
+  animation: picnic-steam-rise 2.4s ease-in-out infinite;
+}
+
+.picnic-pot-zone.is-ready .picnic-steam.s2 {
+  animation-delay: 0.5s;
+}
+
+.picnic-pot-zone.is-ready .picnic-steam.s3 {
+  animation-delay: 1s;
+}
+
+@keyframes picnic-steam-rise {
+  0% {
+    transform: translateY(6px) scale(0.7);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-16px) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picnic-pot-zone.is-ready .picnic-steam {
+    animation: none;
+    opacity: 0.35;
+  }
+}
+
+.picnic-pot-empty {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+.picnic-pot-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: center;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.picnic-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.picnic-slots {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.picnic-slot-group {
+  text-align: left;
+}
+
+.picnic-slot-label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.picnic-slot-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.picnic-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 92px;
+  min-height: 42px;
+  padding: 0.35rem 0.6rem;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.picnic-slot.is-empty {
+  justify-content: center;
+  border: 1.5px dashed var(--line);
+  background: transparent;
+  color: var(--muted);
+}
+
+.picnic-slot.is-empty.is-active {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.picnic-slot.is-filled {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+}
+
+.picnic-slot .picnic-art {
+  width: 24px;
+  height: 24px;
+}
+
+.picnic-note {
+  margin: 0.6rem 0 0;
+  color: var(--orange);
+  font-weight: 600;
+}
+
+.picnic-result {
+  margin-top: 0.9rem;
+}
+
+.picnic-tag {
+  display: inline-block;
+  margin: 0.1rem 0.15rem;
+  padding: 0.08rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--soft-orange);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.picnic-tag.is-opposite {
+  background: var(--panel);
+  color: var(--muted);
+}
+
+/* Área das tabelas reveladas pelo botão "Ver receitas" (na mesma seção). */
+.picnic-recipes-reveal {
+  margin-top: 1rem;
+}
