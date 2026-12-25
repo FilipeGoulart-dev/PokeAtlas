@@ -21,6 +21,7 @@ import {
   Copy,
   Check,
   Download,
+  ChevronDown,
 } from 'lucide-react';
 import { pokemon, pokemonById as byId, dexCount } from '../pokedex.js';
 import PokemonSprite from '../components/PokemonSprite.jsx';
@@ -58,9 +59,11 @@ import { teamBuilderMembers, titleCaseId } from '../savePersonal.js';
 import { sameTeam, saveBoxIds, saveTeamIds, saveTeamUnknown } from '../saveTools.js';
 
 const finalForms = pokemon.filter((p) => !p.evolution?.next?.length);
-// Pool das sugestões: formas finais da Pokédex DO JOGO (espécies presentes
-// no dataset do PUE) — capturado, visto ou nem visto pelo usuário não entra
-// na conta; a sugestão é sobre equilibrar o time.
+// Pool das sugestões: formas finais da Pokédex do jogo presentes no dataset
+// do PUE. O portão de obtenção documentada é aplicado dentro de
+// teammateCandidates (via obtainFor): "por enquanto", só é sugerido quem
+// dá para obter no jogo hoje (decisão do Filipe, 24 dez 2026). Capturado
+// pelo usuário ou não, não entra na conta.
 const gameFinalForms = finalForms.filter((p) => hasPueLearnset(p.id));
 const localTeamArt = new Set([3, 6, 9, 94, 144, 145, 146, 149, 150, 151]);
 const teamTabs = [
@@ -674,6 +677,27 @@ function statReasonText({ stat, teamAvg, value }) {
   return `Eleva ${STAT_LABELS[stat]} do time: média atual de ${teamAvg}, ele tem ${value}.`;
 }
 
+/** Motivo principal do cartão compacto: a primeira razão do balanço. */
+function mainReasonText(suggestion, analysis) {
+  const { fixes, walls, adds } = suggestion;
+  if (fixes.length) {
+    const type = fixes[0];
+    const count = analysis.defense.find((row) => row.type === type)?.weak.length ?? 0;
+    return `Resiste a ${typeNames[type]}, fraqueza de ${count} membros.`;
+  }
+  if (walls.length)
+    return `Adiciona resistência a ${walls.map((type) => typeNames[type]).join(', ')}.`;
+  if (adds.length) {
+    const add = adds[0];
+    return add.move
+      ? `Cobre ${typeNames[add.type]} com ${add.move}.`
+      : `Amplia a cobertura contra ${typeNames[add.type]}.`;
+  }
+  if (suggestion.statReasons.length) return statReasonText(suggestion.statReasons[0]);
+  if (suggestion.roleReasons.length) return roleReasonText(suggestion.roleReasons[0]);
+  return null;
+}
+
 function roleReasonText({ kind, roleLabel }) {
   const role = lowerFirst(roleLabel);
   if (kind === 'fast') return `O time não tem ninguém rápido; ele é ${role}.`;
@@ -773,13 +797,22 @@ export default function TeamBuilderPage({
   const suggestionData = useMemo(() => {
     const uniqueSpecies = [...new Map(members.map((member) => [member.p.id, member.p])).values()];
     return teammateCandidates(uniqueSpecies, suggestionPool, {
-      // Obtenção não filtra nem rebaixa: só anota o cartão (rota ou null).
+      // obtainFor liga o portão de obtenção documentada e anota o cartão.
       learnsetFor: (p) => candidateLearnset(p),
       movesFor: (p) => candidateSuggestionMoves(p),
       obtainFor: (p) => obtainRoute(p.id),
     });
   }, [members, suggestionPool]);
   const suggestions = suggestionData.main.slice(0, 3);
+  // Cartões de sugestão começam compactos; clicar expande um por um.
+  const [expandedSuggestions, setExpandedSuggestions] = useState(() => new Set());
+  const toggleSuggestion = (id) =>
+    setExpandedSuggestions((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
   const add = (id) => {
     if (team.includes(id) || team.length >= MAX_TEAM) return;
     setTeam([...team, id]);
@@ -1205,75 +1238,107 @@ export default function TeamBuilderPage({
                     <section className="teammate-suggestions">
                       <h3>
                         <Lightbulb size={17} /> Sugestões para completar
-                        <small>Entre as formas finais</small>
+                        <small>Só Pokémon obteníveis no jogo</small>
                       </h3>
                       <div className="suggestion-grid">
                         {suggestions.map((suggestion) => {
                           const { pokemon: p, fixes, walls, adds } = suggestion;
                           const obtain = obtainText(suggestion.obtain, p.name);
+                          const expanded = expandedSuggestions.has(p.id);
+                          const mainReason = mainReasonText(suggestion, analysis);
                           return (
-                            <article key={p.id}>
+                            <article
+                              key={p.id}
+                              className={`suggestion-card${expanded ? ' is-expanded' : ''}`}
+                              onClick={() => toggleSuggestion(p.id)}
+                              aria-expanded={expanded}
+                            >
                               <PokemonSprite id={p.id} />
-                              <div>
+                              <div className="suggestion-main">
                                 <strong>{p.name}</strong>
-                                {fixes.map((type) => {
-                                  const count = analysis.defense.find(
-                                    (row) => row.type === type,
-                                  ).weak.length;
-                                  return (
-                                    <small key={type}>
-                                      Resiste a {typeNames[type]}, fraqueza de {count} membros.
-                                    </small>
-                                  );
-                                })}
-                                {walls.length > 0 && (
-                                  <small>
-                                    Adiciona resistência a{' '}
-                                    {walls.map((type) => typeNames[type]).join(', ')}.
-                                  </small>
+                                <span className="suggestion-types">
+                                  {p.types.map((type) => (
+                                    <TypeBadge key={type} type={type} />
+                                  ))}
+                                </span>
+                                {mainReason && (
+                                  <small className="suggestion-main-reason">{mainReason}</small>
                                 )}
-                                {adds.map((add) => (
-                                  <small key={add.type}>
-                                    {add.move
-                                      ? `Cobre ${typeNames[add.type]} com ${add.move}.`
-                                      : `Amplia a cobertura contra ${typeNames[add.type]}.`}
-                                  </small>
-                                ))}
-                                {suggestion.statReasons.map((reason) => (
-                                  <small key={reason.stat}>{statReasonText(reason)}</small>
-                                ))}
-                                {suggestion.roleReasons.map((reason) => (
-                                  <small key={reason.kind}>{roleReasonText(reason)}</small>
-                                ))}
-                                <small>
-                                  {`Natureza ideal no PUE: ${suggestion.nature.name} (${suggestion.nature.effect})`}
-                                </small>
-                                {suggestion.keyMoves.length > 0 && (
-                                  <small>
-                                    {`Golpes: ${suggestion.keyMoves.map((move) => move.name).join(', ')}${suggestion.movesSource === 'reference' ? ' (learnset de referência)' : ''}`}
-                                  </small>
-                                )}
-                                <small className="suggestion-obtain">
-                                  <MapPin size={10} /> {obtain ?? 'Obtenção a informar'}
-                                </small>
                               </div>
                               <div className="suggestion-actions">
                                 <button
                                   type="button"
                                   className="secondary-button"
-                                  onClick={() => add(p.id)}
+                                  onClick={(event) => {
+                                    event.stopPropagation();
+                                    add(p.id);
+                                  }}
                                   aria-label={`Adicionar ${p.name} sugerido à equipe`}
                                 >
                                   <Plus size={14} aria-hidden="true" />
                                 </button>
-                                <button
-                                  type="button"
-                                  className="text-button"
-                                  onClick={() => onPokemon(p.id)}
-                                >
-                                  Ver ficha
-                                </button>
+                                <ChevronDown
+                                  size={15}
+                                  aria-hidden="true"
+                                  className="suggestion-chevron"
+                                />
                               </div>
+                              {expanded && (
+                                <div className="suggestion-details">
+                                  {fixes.map((type) => {
+                                    const count = analysis.defense.find(
+                                      (row) => row.type === type,
+                                    ).weak.length;
+                                    return (
+                                      <small key={type}>
+                                        Resiste a {typeNames[type]}, fraqueza de {count} membros.
+                                      </small>
+                                    );
+                                  })}
+                                  {walls.length > 0 && (
+                                    <small>
+                                      Adiciona resistência a{' '}
+                                      {walls.map((type) => typeNames[type]).join(', ')}.
+                                    </small>
+                                  )}
+                                  {adds.map((add) => (
+                                    <small key={add.type}>
+                                      {add.move
+                                        ? `Cobre ${typeNames[add.type]} com ${add.move}.`
+                                        : `Amplia a cobertura contra ${typeNames[add.type]}.`}
+                                    </small>
+                                  ))}
+                                  {suggestion.statReasons.map((reason) => (
+                                    <small key={reason.stat}>{statReasonText(reason)}</small>
+                                  ))}
+                                  {suggestion.roleReasons.map((reason) => (
+                                    <small key={reason.kind}>{roleReasonText(reason)}</small>
+                                  ))}
+                                  <small>
+                                    {`Natureza ideal no PUE: ${suggestion.nature.name} (${suggestion.nature.effect})`}
+                                  </small>
+                                  {suggestion.keyMoves.length > 0 && (
+                                    <small>
+                                      {`Golpes: ${suggestion.keyMoves.map((move) => move.name).join(', ')}${suggestion.movesSource === 'reference' ? ' (learnset de referência)' : ''}`}
+                                    </small>
+                                  )}
+                                  {obtain && (
+                                    <small className="suggestion-obtain">
+                                      <MapPin size={10} /> {obtain}
+                                    </small>
+                                  )}
+                                  <button
+                                    type="button"
+                                    className="text-button suggestion-detail-button"
+                                    onClick={(event) => {
+                                      event.stopPropagation();
+                                      onPokemon(p.id);
+                                    }}
+                                  >
+                                    Ver ficha
+                                  </button>
+                                </div>
+                              )}
                             </article>
                           );
                         })}
@@ -1426,12 +1491,11 @@ export default function TeamBuilderPage({
           Fórmulas de FR/LG e tabela de tipos estendida com Fada. Os golpes sugeridos vêm do
           learnset do PUE 1.0.11 (dataset do jogo); quando a espécie não está no dataset, o cartão
           indica o learnset de referência (FR/LG ou PokeAPI). As sugestões para completar o time
-          consideram qualquer Pokémon da Pokédex do jogo e equilibram o time por tipos (fraquezas
-          compartilhadas e cobertura pelos golpes de verdade), atributos e papéis — tenha você
-          capturado a espécie ou não. A linha de obtenção do cartão é só uma anotação: quando a
-          wiki não documenta como obter a espécie, ela aparece como “obtenção a informar”, sem
-          peso nenhum na sugestão. Os papéis citados nas sugestões são uma heurística de
-          referência, não uma regra do jogo.
+          consideram apenas os Pokémon com obtenção documentada no PUE 1.0.11 — encontro
+          selvagem, encontro especial, pesca ou evolução de uma forma obtível — e equilibram o
+          time por tipos (fraquezas compartilhadas e cobertura pelos golpes de verdade),
+          atributos e papéis. Os papéis citados nas sugestões são uma heurística de referência,
+          não uma regra do jogo.
         </p>
       </div>
     </section>

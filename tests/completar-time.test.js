@@ -127,8 +127,11 @@ test('obtenção: sem fonte documentada, devolve null (a informar, nunca chute)'
 });
 
 // ---------------------------------------------------------------------------
-// Pontuação revista: balanço por tipo, atributos e golpes — obtenção anota,
-// não filtra (correção do Filipe, 24 dez 2026)
+// Pontuação: balanço profundo por tipo, atributos e golpes sobre o pool
+// OBTENÍVEL — obtenção documentada é o portão do ranking (decisão do
+// Filipe, 24 dez 2026, 2ª revisão: "por enquanto", só quem dá para ter
+// no jogo hoje; Dialga e Magearna, que estão no dataset mas não são
+// obteníveis, ficam fora).
 // ---------------------------------------------------------------------------
 test('papéis: time lento e físico recebe sugestões com bônus de velocidade e de especial', () => {
   const team = [143, 464, 68].map(byId); // Snorlax, Rhyperior, Machamp: bulky-physical
@@ -149,62 +152,61 @@ test('cobertura ofensiva usa os golpes de verdade (learnset), não só o STAB', 
   const team = [byId(25)];
   const withMoves = teammateCandidates(team, gameFinalForms, context);
   const stabOnly = teammateCandidates(team, gameFinalForms, {});
-  const magearnaMoves = withMoves.main.find((s) => s.pokemon.id === 801);
-  const magearnaStab = stabOnly.main.find((s) => s.pokemon.id === 801);
-  assert.ok(magearnaMoves && magearnaStab, 'Magearna deveria ser candidata nos dois modos');
-  // Magearna é Aço/Fada; Ground e Grass só entram pela cobertura dos golpes,
-  // e cada cobertura nova diz QUAL golpe a faz.
-  const moveTypes = magearnaMoves.adds.map((a) => a.type);
-  assert.ok(moveTypes.includes('Ground'));
+  const aggronMoves = withMoves.main.find((s) => s.pokemon.id === 306);
+  const aggronStab = stabOnly.main.find((s) => s.pokemon.id === 306);
+  assert.ok(aggronMoves && aggronStab, 'Aggron deveria ser candidato nos dois modos');
+  // Aggron é Aço/Pedra; Elétrico (Earthquake) e Planta (Ice Punch) só entram
+  // pela cobertura dos golpes, e cada cobertura nova diz QUAL golpe a faz.
+  const moveTypes = aggronMoves.adds.map((a) => a.type);
+  assert.ok(moveTypes.includes('Electric'));
   assert.ok(moveTypes.includes('Grass'));
-  assert.ok(magearnaMoves.adds.every((a) => a.move));
-  assert.ok(!magearnaStab.adds.map((a) => a.type).includes('Ground'));
-  assert.ok(!magearnaStab.adds.map((a) => a.type).includes('Grass'));
+  assert.ok(aggronMoves.adds.every((a) => a.move));
+  assert.ok(!aggronStab.adds.map((a) => a.type).includes('Electric'));
+  assert.ok(!aggronStab.adds.map((a) => a.type).includes('Grass'));
 });
 
 test('cobertura por golpe: categoria do lado forte vale cheio, a do lado fraco vale menos', () => {
-  // Scrafty (560) é físico (Atk 90 × SpA 45): Crunch (físico, STAB) cobre
-  // Psychic com qualidade cheia; Sludge Bomb (especial) cobre Fairy valendo 0,6.
+  // Steelix (208) é físico (Atk 85 × SpA 55): Earthquake (físico, STAB de
+  // Terrestre) cobre Electric com qualidade cheia × 1,5 de STAB.
+  // Scizor (212) também é físico (Atk 130 × SpA 55): Steel Beam (especial,
+  // STAB de Aço) cobre Fairy valendo 0,6 × 1,5.
   const { main } = teammateCandidates([6, 9, 25].map(byId), gameFinalForms, context);
-  const scrafty = main.find((s) => s.pokemon.id === 560);
-  assert.ok(scrafty, 'Scrafty deveria ser candidato');
-  const learnset = suggestionMoves(560, null).moves;
-  const crunch = learnset.find((m) => m.key === 'crunch');
-  const sludge = learnset.find((m) => m.key === 'sludgebomb');
-  const psychic = scrafty.adds.find((a) => a.type === 'Psychic');
-  const fairy = scrafty.adds.find((a) => a.type === 'Fairy');
-  assert.equal(psychic.move, crunch.name);
-  assert.ok(Math.abs(psychic.quality - effectivePower(crunch) * 1.5) < 1e-9);
-  assert.equal(fairy.move, sludge.name);
-  assert.ok(Math.abs(fairy.quality - effectivePower(sludge) * 0.6) < 1e-9);
+  const steelix = main.find((s) => s.pokemon.id === 208);
+  assert.ok(steelix, 'Steelix deveria ser candidato');
+  const quake = suggestionMoves(208, null).moves.find((m) => m.key === 'earthquake');
+  const electric = steelix.adds.find((a) => a.type === 'Electric');
+  assert.equal(electric.move, quake.name);
+  assert.ok(Math.abs(electric.quality - effectivePower(quake) * 1.5) < 1e-9);
+  const scizor = main.find((s) => s.pokemon.id === 212);
+  assert.ok(scizor, 'Scizor deveria ser candidato');
+  const beam = suggestionMoves(212, null).moves.find((m) => m.key === 'steelbeam');
+  const fairy = scizor.adds.find((a) => a.type === 'Fairy');
+  assert.equal(fairy.move, beam.name);
+  assert.ok(Math.abs(fairy.quality - effectivePower(beam) * 0.6 * 1.5) < 1e-9);
 });
 
-test('obtenção não filtra: sem rota documentada continua sugestão principal, só anotada', () => {
+test('obtenção é o portão: sem rota documentada, a espécie fica fora do ranking', () => {
   const pool = [byId(823), byId(249)]; // Corviknight (evolução) × Lugia (sem fonte)
   const { main, undocumented } = teammateCandidates([byId(25)], pool, context);
   assert.deepEqual(undocumented, []);
   assert.deepEqual(
-    main.map((s) => s.pokemon.id).sort((a, b) => a - b),
-    [249, 823],
-    'ninguém é excluído por falta de obtenção documentada',
+    main.map((s) => s.pokemon.id),
+    [823],
+    'Lugia, sem obtenção documentada, não pode aparecer como sugestão',
   );
-  assert.equal(main.find((s) => s.pokemon.id === 823).obtain.kind, 'evolution');
-  assert.equal(main.find((s) => s.pokemon.id === 249).obtain, null);
+  assert.equal(main[0].obtain.kind, 'evolution');
 });
 
-test('pool completo da Pokédex do jogo: o topo mistura rota documentada e “a informar”', () => {
+test('pool obtenível: Dialga e Magearna (no dataset, sem obtenção) fora; Steelix abre', () => {
   const { main, undocumented } = teammateCandidates([6, 9, 25].map(byId), gameFinalForms, context);
   assert.deepEqual(undocumented, []);
   assert.ok(main.every((s) => gameFinalForms.includes(s.pokemon)));
-  const top = main.slice(0, 3);
   assert.ok(
-    top.some((s) => s.obtain === null),
-    'o topo deveria incluir espécie sem obtenção documentada (anotação, não filtro)',
+    main.every((s) => s.obtain),
+    'toda sugestão principal tem obtenção documentada no PUE',
   );
-  assert.ok(
-    top.some((s) => s.obtain),
-    'o topo deveria incluir espécie com rota documentada',
-  );
+  assert.ok(!main.some((s) => s.pokemon.id === 483), 'Dialga não é obtenível: fora');
+  assert.ok(!main.some((s) => s.pokemon.id === 801), 'Magearna não é obtenível: fora');
   // Steelix é imune a Elétrico, a fraqueza compartilhada do time: tem que abrir o ranking.
   assert.equal(main[0].pokemon.id, 208);
   assert.ok(main[0].fixes.includes('Electric'));
@@ -229,25 +231,25 @@ test('defesa ponderada: tampar fraqueza de 3 membros vale mais que a de 2', () =
 test('atributos stat a stat: candidato que levanta a dimensão carente pontua e explica', () => {
   const team = [143, 464, 68].map(byId); // lento (Vel. média 42) e físico (Atq.Esp. médio 62)
   const { main } = teammateCandidates(team, gameFinalForms, context);
-  const gholdengo = main.find((s) => s.pokemon.id === 1000);
-  assert.ok(gholdengo, 'Gholdengo deveria ser candidato');
-  assert.ok(gholdengo.scoreParts.stats > 0);
-  const stats = gholdengo.statReasons.map((r) => r.stat);
+  const gengar = main.find((s) => s.pokemon.id === 94);
+  assert.ok(gengar, 'Gengar deveria ser candidato');
+  assert.ok(gengar.scoreParts.stats > 0);
+  const stats = gengar.statReasons.map((r) => r.stat);
   assert.ok(stats.includes('Speed'), 'a explicação deveria citar a Velocidade');
   assert.ok(stats.includes('Sp. Attack'), 'a explicação deveria citar o Atq. especial');
-  const speed = gholdengo.statReasons.find((r) => r.stat === 'Speed');
+  const speed = gengar.statReasons.find((r) => r.stat === 'Speed');
   assert.equal(speed.teamAvg, 42);
-  assert.equal(speed.value, 84);
+  assert.equal(speed.value, 110);
 });
 
-test('cartão completo: natureza ideal do jogo, golpes-chave, papel e anotação de obtenção', () => {
+test('cartão completo: natureza ideal do jogo, golpes-chave, papel e rota de obtenção', () => {
   const { main } = teammateCandidates([6, 9, 25].map(byId), gameFinalForms, context);
   assert.ok(main.length >= 3);
   for (const s of main.slice(0, 3)) {
     assert.ok(s.nature.name, 'sem natureza ideal');
     assert.ok(s.build.role.label, 'sem papel');
     assert.ok(s.keyMoves.length > 0, `${s.pokemon.name} sem golpes-chave`);
-    assert.ok(s.obtain === null || typeof s.obtain === 'object', 'obtenção é anotação ou null');
+    assert.ok(s.obtain && typeof s.obtain === 'object', 'com o portão, toda sugestão tem rota');
     assert.equal(s.movesSource, 'pue');
   }
 });

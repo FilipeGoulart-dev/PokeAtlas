@@ -227,7 +227,7 @@ test('cards abrem o seletor ou a build e trocam um membro sem alterar os outros'
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
-test('sugestões para completar 2.0: cartão com natureza, golpes e obtenção no PUE', async ({
+test('sugestões para completar 2.0: pool obtenível e cartão compacto que expande ao clique', async ({
   page,
 }) => {
   await page.addInitScript(() => {
@@ -238,26 +238,48 @@ test('sugestões para completar 2.0: cartão com natureza, golpes e obtenção n
   await expect(section.getByRole('heading', { name: /Sugestões para completar/ })).toBeVisible();
   const cards = section.locator('.suggestion-grid article');
   await expect(cards).toHaveCount(3);
-  // Cartão completo: natureza ideal do jogo, golpes-chave e a anotação de
-  // obtenção (rota documentada OU "a informar" — mesmo peso visual, sem
-  // seção separada e sem ninguém excluído por isso).
-  for (const card of await cards.all()) {
-    await expect(card).toContainText('Natureza ideal no PUE:');
-    await expect(card).toContainText('Golpes:');
-    await expect(card.locator('.suggestion-obtain')).toContainText(
-      /Onde pegar:|Encontro especial:|Pesca:|Como obter:|Obtenção a informar/,
-    );
-  }
+  // Pool obtenível: Dialga e Magearna estão no dataset do jogo, mas não são
+  // obteníveis no PUE atual — não podem aparecer como sugestão.
+  await expect(section).not.toContainText('Dialga');
+  await expect(section).not.toContainText('Magearna');
   await expect(section.locator('.teammate-undocumented')).toHaveCount(0);
   // O topo é de quem equilibra o time: Steelix, imune a Elétrico (fraqueza
   // compartilhada de Charizard e Blastoise), abre o ranking.
-  await expect(cards.first()).toContainText('Steelix');
-  await expect(cards.first()).toContainText('Resiste a Elétrico');
-  await expect(page.locator('.source-note')).toContainText('Pokédex do jogo');
-  await expect(page.locator('.source-note')).toContainText('sem peso nenhum na sugestão');
-  // "Ver ficha" abre a ficha do Pokémon sugerido.
-  const firstName = await cards.first().locator('strong').first().innerText();
-  await cards.first().getByRole('button', { name: 'Ver ficha' }).click();
+  const first = cards.first();
+  await expect(first).toContainText('Steelix');
+  // Cartão FECHADO (padrão): nome, tipos e UMA linha de motivo — sem os
+  // detalhes (natureza, golpes, obtenção ficam escondidos).
+  await expect(first.locator('.suggestion-main-reason')).toContainText('Resiste a Elétrico');
+  for (const card of await cards.all()) {
+    await expect(card).toHaveAttribute('aria-expanded', 'false');
+    await expect(card.locator('.suggestion-details')).toHaveCount(0);
+    await expect(card).not.toContainText('Natureza ideal no PUE:');
+  }
+  await expect(page.locator('.source-note')).toContainText('obtenção documentada no PUE');
+  // Clicar no cartão EXPANDE: aparecem todas as razões, golpes, natureza
+  // ideal e a rota de obtenção (sempre documentada, com o portão ativo).
+  await first.click();
+  await expect(first).toHaveAttribute('aria-expanded', 'true');
+  const details = first.locator('.suggestion-details');
+  await expect(details).toContainText('Natureza ideal no PUE:');
+  await expect(details).toContainText('Golpes:');
+  await expect(details.locator('.suggestion-obtain')).toContainText(
+    /Onde pegar:|Encontro especial:|Pesca:|Como obter:/,
+  );
+  // Os outros cartões seguem fechados (expansão é por cartão).
+  await expect(cards.nth(1)).toHaveAttribute('aria-expanded', 'false');
+  // Clicar de novo RECOLHE o cartão.
+  await first.click();
+  await expect(first).toHaveAttribute('aria-expanded', 'false');
+  await expect(first.locator('.suggestion-details')).toHaveCount(0);
+  // Reabre e usa o "Ver ficha" de dentro dos detalhes.
+  await first.click();
+  await expect(first).toHaveAttribute('aria-expanded', 'true');
+  const firstName = await first.locator('strong').first().innerText();
+  await first
+    .locator('.suggestion-details')
+    .getByRole('button', { name: 'Ver ficha' })
+    .click();
   await expect(page.getByRole('dialog')).toContainText(firstName);
 });
 

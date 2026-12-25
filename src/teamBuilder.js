@@ -765,12 +765,16 @@ export function trainerReadiness(matchups) {
 }
 
 /**
- * Classifica candidatos a completar a equipe (Completar o time 2.0, revisto).
+ * Classifica candidatos a completar a equipe (Completar o time 2.0, 2ª revisão).
  *
- * A pergunta da sugestão é "qual Pokémon equilibra ESTE time" — o pool é
- * quem o chamador passar (a interface usa as formas finais da Pokédex do
- * jogo); obtenção NÃO filtra nem rebaixa ninguém: context.obtainFor só
- * anota o cartão (rota documentada ou null = "obtenção a informar").
+ * A pergunta da sugestão é "qual Pokémon equilibra ESTE time" — e, por
+ * decisão do Filipe (24 dez 2026), "por enquanto" só entra quem dá para
+ * ter no jogo HOJE: com context.obtainFor, o pool passa pelo portão de
+ * obtenção documentada no PUE (encontro, evento, pesca, evolução de forma
+ * obtível ou nota do guia); espécie sem rota documentada fica FORA do
+ * ranking. Sem context.obtainFor, nenhum portão (contrato antigo). A
+ * preferência pelos capturados do usuário NÃO existe: captura pessoal
+ * não entra na conta em nenhum dos modos.
  *
  * Pontuação em quatro componentes, todos de dados reais da wiki:
  * 1. DEFESA ponderada — resistir a fraqueza compartilhada vale 2 por membro
@@ -816,10 +820,20 @@ export function teammateCandidates(members, pool, context = {}) {
   const physicalCount = memberRoles.filter((role) => role.includes('physical')).length;
   const specialCount = memberRoles.filter((role) => role.includes('special')).length;
 
+  // Portão de obtenção: com obtainFor, só seguem as espécies com rota
+  // documentada; a rota de cada uma é calculada uma única vez e reusada
+  // como anotação do cartão.
+  const obtainMap = context.obtainFor
+    ? new Map(pool.map((p) => [p.id, context.obtainFor(p)]))
+    : null;
+  const candidates = obtainMap ? pool.filter((p) => obtainMap.get(p.id)) : pool;
+
   // Perfil de atributos: média do time × média do pool, atributo a atributo.
   const average = (list, key) => list.reduce((sum, p) => sum + p.stats[key], 0) / list.length;
   const teamAvg = Object.fromEntries(STAT_KEYS.map((key) => [key, average(members, key)]));
-  const poolAvg = Object.fromEntries(STAT_KEYS.map((key) => [key, average(pool, key)]));
+  const poolAvg = Object.fromEntries(
+    STAT_KEYS.map((key) => [key, candidates.length ? average(candidates, key) : 0]),
+  );
 
   // Golpes utilizáveis de uma espécie: learnset completo quando o chamador
   // fornece; senão os golpes sugeridos; senão null (cai para o STAB).
@@ -856,7 +870,7 @@ export function teammateCandidates(members, pool, context = {}) {
       if (entry.quality > (teamQuality.get(type)?.quality ?? 0))
         teamQuality.set(type, entry);
 
-  const scored = pool
+  const scored = candidates
     .filter((p) => !memberIds.has(p.id))
     .map((p) => {
       const matchups = defenseMatchups(p.types);
@@ -983,8 +997,9 @@ export function teammateCandidates(members, pool, context = {}) {
         nature: perfectNature(p.stats),
         keyMoves: suggestion?.moves ?? [],
         movesSource: suggestion?.source ?? null,
-        // Obtenção é só anotação do cartão: rota documentada ou null.
-        obtain: context.obtainFor ? context.obtainFor(p) : undefined,
+        // Rota de obtenção (anotação do cartão); com o portão ativo, toda
+        // sugestão da lista principal tem rota documentada.
+        obtain: obtainMap ? obtainMap.get(p.id) : undefined,
       };
     })
     .filter((s) => s.fixes.length || s.adds.length || s.walls.length)
@@ -995,7 +1010,6 @@ export function teammateCandidates(members, pool, context = {}) {
 
 /**
  * Sugere Pokémon que corrigem fraquezas compartilhadas e ampliam a cobertura.
- * `pool` normalmente são as formas finais ou os Pokémon capturados.
  * Devolve só a lista principal de teammateCandidates (ver acima).
  */
 export function suggestTeammates(members, pool, limit = 3, context = {}) {
