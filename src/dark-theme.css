@@ -487,6 +487,12 @@
 [data-theme='dark'] :is(.results-line strong, .guide-intro strong) {
   color: var(--text);
 }
+[data-theme='dark'] .update-check-status {
+  color: var(--muted);
+}
+[data-theme='dark'] .update-check-status .update-check-version {
+  color: var(--muted);
+}
 [data-theme='dark'] :is(.round-icon, .fire-medallion) {
   color: #f0c28b;
   background: #44392b;

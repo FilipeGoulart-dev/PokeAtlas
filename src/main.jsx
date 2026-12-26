@@ -68,6 +68,7 @@ import PokemonDetail from './components/PokemonDetail.jsx';
 import SettingsModal from './components/SettingsModal.jsx';
 import AboutModal from './components/AboutModal.jsx';
 import PwaPrompts from './components/PwaPrompts.jsx';
+import UpdateCheckButton from './components/UpdateCheckButton.jsx';
 import { PWA_OFFLINE_READY_EVENT, PWA_UPDATE_EVENT } from './pwa.js';
 import PokedexPage from './pages/PokedexPage.jsx';
 import GlobalSearch from './components/GlobalSearch.jsx';
@@ -637,6 +638,7 @@ function App() {
             <Info size={17} />
             Sobre o projeto <ArrowUpRight size={14} />
           </button>
+          <UpdateCheckButton />
           <div className="sidebar-footer">
             <span className="live-dot" /> Criado por{' '}
             <a href="https://github.com/FilipeGoulart-dev" target="_blank" rel="noreferrer">
