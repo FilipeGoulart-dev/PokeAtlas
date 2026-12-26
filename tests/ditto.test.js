@@ -12,11 +12,12 @@ import {
   searchIneditas,
 } from '../src/ditto.js';
 
-// Ditto disfarçado: dataset minerado do PUE 1.0.11 (data/pue_ditto.json,
-// data/encounters/*.json e arena_advanced/ditto.gd).
+// Ditto disfarçado: dataset minerado do PUE 1.0.11 e revalidado no
+// 1.0.15 (data/pue_ditto.json, data/encounters/*.json e
+// arena_advanced/ditto.gd).
 
-test('dataset do Ditto: versão e contagens da fonte 1.0.11', () => {
-  assert.equal(DITTO_DATA.versao, '1.0.11');
+test('dataset do Ditto: versão e contagens da fonte (1.0.11, revalidada na 1.0.15)', () => {
+  assert.equal(DITTO_DATA.versao, '1.0.15');
   assert.equal(ZONAS_FURTIVAS.length, 46);
   assert.equal(ZONAS_DIRETAS.length, 5);
   assert.equal(INEDITAS.length, 429);
