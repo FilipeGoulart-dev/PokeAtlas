@@ -314,7 +314,8 @@ export function MiningPlanner() {
     <JourneySection id="journey-planejador-mineracao" title="Planejador de mineração">
       <p>
         Compare a Pedreira Velha de Pewter com os veios de caverna das Rotas 3 e 4. As estimativas
-        tratam cada veio como uma tentativa independente.
+        tratam cada veio como uma tentativa independente e usam as chances efetivas por veio, já com
+        a emboscada de 15% descontada.
       </p>
       <div className="guide-tool-inputs">
         <label className="tool-select">

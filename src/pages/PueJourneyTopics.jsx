@@ -172,7 +172,10 @@ function ReferenceTable({ caption, columns, rows }) {
   );
 }
 
-const percent = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
+const percent = new Intl.NumberFormat('pt-BR', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
 
 export function ExplorationTopics({ mealsPerDay }) {
   return (
@@ -187,8 +190,16 @@ export function ExplorationTopics({ mealsPerDay }) {
           usa os talentos de Cuidador para desbloquear pratos.
         </p>
         <p>
-          Interaja com os veios usando <kbd>E</kbd>. Tenha um Pokémon saudável, pois alguns veios
-          iniciam uma emboscada. A reposição ocorre após 30 minutos reais.
+          Interaja com os veios usando <kbd>E</kbd>. Em 15% das tentativas, em vez do achado, um
+          Pokémon que dormia na pedra acorda e luta: Geodude (10% por tentativa) ou Sandshrew (5%),
+          nos níveis 8 a 11. A emboscada só acontece com um Pokémon saudável no time, e o veio é
+          consumido nos dois desfechos — achado ou luta. A reposição ocorre após 30 minutos de
+          tempo jogado (o relógio do PC não conta).
+        </p>
+        <p>
+          As chances das tabelas abaixo já são as efetivas por veio: já descontam a emboscada de
+          15%. Sem um Pokémon saudável no time, não há emboscada e as chances de cada item são um
+          pouco maiores.
         </p>
         <ul>
           <li>Pedreira Velha, ao norte de Pewter · 5 veios.</li>
@@ -668,7 +679,7 @@ export function SecretsTopics({ onPokemon }) {
             No Mt. Moon, escolha Helix Fossil (Omanyte) ou Dome Fossil (Kabuto); depois de reviver o
             primeiro no laboratório de Cinnabar (nível 5), o cientista entrega o fóssil que sobrou.
             A Nádia entrega o Old Amber (Aerodactyl) após a luta do ginásio. Veios da Pedreira Velha
-            também podem dar os três fósseis (cerca de 1% cada por veio).
+            também podem dar os três fósseis (cerca de 0,8% cada por veio).
           </li>
           <li>
             Prêmios de Pokémon do Game Corner de Celadon (fichas a ₽20): Abra nível 9 por 180,

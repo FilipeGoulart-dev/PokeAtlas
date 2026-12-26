@@ -65,8 +65,14 @@ test('mining combines independent attempts with separate odds per area', () => {
   assert.equal(miningResult('Fire Stone', -1, 8), null);
   assert.equal(miningResult('missing', 1, 8), null);
   const plan = miningResult('Hard Stone', 5, 8);
-  assert.equal(plan.quarry, 24.1);
-  assert.equal(plan.cave, 18.8);
+  assert.equal(plan.quarry, 21.67);
+  assert.equal(plan.cave, 16.85);
+  // Chances efetivas (1.0.15b): peso ÷ total × 0,85 — a emboscada de 15% é
+  // sorteada antes do item (Everstone pesa 2 desde a 1.0.6, não 8).
+  assert.equal(miningResult('Everstone', 1, 1).quarry, 1.67);
+  assert.equal(miningResult('Everstone', 1, 1).cave, 1.53);
+  assert.equal(miningResult('Helix Fossil', 1, 0).quarry, 0.83);
+  assert.equal(miningResult('Rare Candy', 0, 1).cave, 0.77);
   const expected = 1 - (1 - plan.quarry / 100) ** 5 * (1 - plan.cave / 100) ** 8;
   assert.ok(Math.abs(plan.total - expected) < 1e-12);
 });

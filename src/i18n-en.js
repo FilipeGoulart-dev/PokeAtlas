@@ -248,8 +248,10 @@ export const EN_DICTIONARY = {
     ". Solo, outbreak, trainer, gift, starter, egg, static-encounter and legendary Pokémon are never Alpha, and eggs don't inherit the mark.",
   '. Tempo até o ovo do casal atual: a informar — o resumo não guarda esse relógio de forma documentada.':
     ". Time until the current pair's Egg: to be provided — the summary does not store that timer in a documented way.",
-  '. Tenha um Pokémon saudável, pois alguns veios iniciam uma emboscada. A reposição ocorre após 30 minutos reais.':
-    '. Bring a healthy Pokémon, as some veins trigger an ambush. They replenish after 30 real minutes.',
+  '. Em 15% das tentativas, em vez do achado, um Pokémon que dormia na pedra acorda e luta: Geodude (10% por tentativa) ou Sandshrew (5%), nos níveis 8 a 11. A emboscada só acontece com um Pokémon saudável no time, e o veio é consumido nos dois desfechos — achado ou luta. A reposição ocorre após 30 minutos de tempo jogado (o relógio do PC não conta).':
+    '. In 15% of attempts, instead of a find, a Pokémon sleeping in the rock wakes up and fights: Geodude (10% per attempt) or Sandshrew (5%), at levels 8 to 11. The ambush only happens with a healthy Pokémon in your party, and the vein is used up either way — find or fight. It replenishes after 30 minutes of play time (your PC clock does not count).',
+  'As chances das tabelas abaixo já são as efetivas por veio: já descontam a emboscada de 15%. Sem um Pokémon saudável no time, não há emboscada e as chances de cada item são um pouco maiores.':
+    "The chances in the tables below are already the effective ones per vein: they already account for the 15% ambush. With no healthy Pokémon in your party, there is no ambush and each item's chances are a little higher.",
   '. Treinador, presente, inicial, encontro fixo e lendário de evento nunca trazem Habilidade Oculta. A ficha de cada espécie na Pokédex mostra a Habilidade Oculta quando ela existe no jogo.':
     ". Trainer, gift, starter, fixed-encounter, and event Legendary Pokémon never have a Hidden Ability. Each species' Pokédex profile shows its Hidden Ability when it exists in the game.",
   '. Use os botões': '. Use the buttons',
@@ -1453,8 +1455,8 @@ export const EN_DICTIONARY = {
   'Como PP e fôlego se recuperam no PUE': 'How PP and stamina recover in PUE',
   'Como usar esta tela': 'How to use this screen',
   'Comparar e calcular dano': 'Compare and calculate damage',
-  'Compare a Pedreira Velha de Pewter com os veios de caverna das Rotas 3 e 4. As estimativas tratam cada veio como uma tentativa independente.':
-    "Compare Pewter's Pedreira Velha with the cave veins on Routes 3 and 4. The estimates treat each vein as an independent attempt.",
+  'Compare a Pedreira Velha de Pewter com os veios de caverna das Rotas 3 e 4. As estimativas tratam cada veio como uma tentativa independente e usam as chances efetivas por veio, já com a emboscada de 15% descontada.':
+    "Compare Pewter's Pedreira Velha with the cave veins on Routes 3 and 4. The estimates treat each vein as an independent attempt and use the effective chances per vein, with the 15% ambush already accounted for.",
   'Compatibilidade, grupos de ovo e espécie provável do filhote.':
     "Compatibility, Egg Groups, and the offspring's likely species.",
   'Compatibilidade, ovos e eclosão': 'Compatibility, Eggs and hatching',
@@ -3031,8 +3033,8 @@ export const EN_DICTIONARY = {
   'Nidoran F': 'Nidoran♀',
   'Nidoran M': 'Nidoran M',
   'Ninguém segura': 'No one holds it',
-  'No Mt. Moon, escolha Helix Fossil (Omanyte) ou Dome Fossil (Kabuto); depois de reviver o primeiro no laboratório de Cinnabar (nível 5), o cientista entrega o fóssil que sobrou. A Nádia entrega o Old Amber (Aerodactyl) após a luta do ginásio. Veios da Pedreira Velha também podem dar os três fósseis (cerca de 1% cada por veio).':
-    'At Mt. Moon, choose the Helix Fossil (Omanyte) or the Dome Fossil (Kabuto); after you revive the first one at the Cinnabar lab (level 5), the scientist hands over the remaining fossil. Nádia gives you the Old Amber (Aerodactyl) after the gym battle. Veins in Pedreira Velha can also yield all three fossils (about 1% each per vein).',
+  'No Mt. Moon, escolha Helix Fossil (Omanyte) ou Dome Fossil (Kabuto); depois de reviver o primeiro no laboratório de Cinnabar (nível 5), o cientista entrega o fóssil que sobrou. A Nádia entrega o Old Amber (Aerodactyl) após a luta do ginásio. Veios da Pedreira Velha também podem dar os três fósseis (cerca de 0,8% cada por veio).':
+    'At Mt. Moon, choose the Helix Fossil (Omanyte) or the Dome Fossil (Kabuto); after you revive the first one at the Cinnabar lab (level 5), the scientist hands over the remaining fossil. Nádia gives you the Old Amber (Aerodactyl) after the gym battle. Veins in Pedreira Velha can also yield all three fossils (about 0.8% each per vein).',
   níveis: 'levels',
   Níveis: 'Levels',
   nível: 'level',
