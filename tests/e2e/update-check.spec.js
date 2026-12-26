@@ -29,7 +29,7 @@ test('botão Buscar atualizações fica abaixo de Sobre o projeto e confirma a v
   await expect(page.locator('.update-check-status')).toContainText(
     'Você está na versão mais recente',
   );
-  await expect(page.locator('.update-check-status')).toContainText('Dados do jogo · PUE 1.0.14');
+  await expect(page.locator('.update-check-status')).toContainText('Dados do jogo · PUE 1.0.15');
 });
 
 test('build servido diferente mostra Atualização disponível e a ação de recarregar', async ({

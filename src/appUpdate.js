@@ -76,7 +76,7 @@ export function servedIndexUrl(baseUrl, now) {
 }
 
 // A versão dos dados do jogo vigente: o maior selo de versão entre os
-// conjuntos conferidos em src/data/pue-release.json (hoje 1.0.14).
+// conjuntos conferidos em src/data/pue-release.json (hoje 1.0.15).
 export function dataVersionOf(release) {
   const candidates = [release?.movesItemsVersion, release?.leadersVersion, release?.currentVersion]
     .filter((value) => typeof value === 'string' && /^\d+\.\d+\.\d+$/.test(value));
