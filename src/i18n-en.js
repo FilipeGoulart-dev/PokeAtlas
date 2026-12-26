@@ -1089,6 +1089,10 @@ export const EN_DICTIONARY = {
   'Buscar alvo shiny': 'Search shiny target',
   'Buscar golpes': 'Search moves',
   'Buscar itens': 'Search items',
+  'Buscar atualizações': 'Check for updates',
+  'Verificando…': 'Checking…',
+  'Atualização disponível': 'Update available',
+  'Recarregar para atualizar': 'Reload to update',
   'Buscar local': 'Search location',
   'Buscar local oficial': 'Search official location',
   'Buscar no mapa': 'Search the map',
@@ -2881,6 +2885,8 @@ export const EN_DICTIONARY = {
   'Não foi encontrado um caminho de até 2 pontes entre esses Pokémon na Pokédex nacional.':
     'No path of up to 2 bridges was found between these Pokémon in the National Pokédex.',
   'Não foi possível ler o arquivo.': 'Could not read the file.',
+  'Não foi possível verificar agora. Tente de novo mais tarde.':
+    'Could not check right now. Please try again later.',
   'Não foi possível ler o resumo.': 'Could not read the summary.',
   'não gera ovo': 'does not produce an Egg',
   'não informado': 'not provided',
@@ -6073,6 +6079,7 @@ export const EN_DICTIONARY = {
   'Você abriu uma equipe compartilhada': 'You opened a shared team',
   'Você chegou longe!': 'You have come far!',
   'Você está aqui': 'You are here',
+  'Você está na versão mais recente': 'You are on the latest version',
   'Você já capturou todas as': 'You have already caught all the',
   'Você poderá alterar seu nome e avatar a qualquer momento no topo do guia.':
     'You can change your name and avatar at any time at the top of the guide.',
@@ -6181,6 +6188,7 @@ export const EN_DICTIONARY = {
     'The summary stays only in this browser and is included in the Progress backup (right below). Re-importing replaces the summary and keeps your manual Diary notes.',
   'Mapa interno': 'Inner map',
   'Dados do jogo · PUE 1.0.11': 'Game data · PUE 1.0.11',
+  'Dados do jogo · PUE 1.0.14': 'Game data · PUE 1.0.14',
   'Sublocais e clareiras': 'Sub-areas and clearings',
   Treinadores: 'Trainers',
   Entradas: 'Entrances',
