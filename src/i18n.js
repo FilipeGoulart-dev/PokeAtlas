@@ -517,6 +517,11 @@ const PATTERNS = [
     (_, shown, total) => `Showing ${shown} of ${total} disguises`,
   ],
   [/^O Ditto furtivo — (\d+) áreas$/, (_, n) => `The stealth Ditto — ${n} areas`],
+  // Locais de treinamento (#treino): textos dinâmicos.
+  [
+    /^Mostrando (\d+) de (\d+) locais$/,
+    (_, shown, total) => `Showing ${shown} of ${total} locations`,
+  ],
   [/^Os (\d+) disfarces inéditos$/, (_, n) => `The ${n} unseen disguises`],
   [
     /^Uma das (\d+) espécies que não aparecem de nenhum outro jeito no jogo \(lista completa abaixo\)\. Se você encontrar um Pokémon que não deveria existir neste mundo, já sabe: é um Ditto\.$/,

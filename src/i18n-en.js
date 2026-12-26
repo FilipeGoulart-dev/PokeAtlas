@@ -10871,6 +10871,77 @@ export const EN_DICTIONARY = {
   'No PUE, todo Ditto selvagem nasce disfarçado de outra espécie e só se revela na captura ou no desmaio. Os encontros marcados como “Disfarçado” acima são as áreas furtivas, onde qualquer encontro de terra pode ser ele.':
     'In PUE, every wild Ditto is born disguised as another species and only reveals itself on capture or faint. The encounters marked “Disguised” above are the stealth areas, where any land encounter can be it.',
   'Abrir o guia do Ditto disfarçado': 'Open the Disguised Ditto guide',
+  // Locais de treinamento (#treino)
+  'GUIA DE TREINO · PUE 1.0.15': 'TRAINING GUIDE · PUE 1.0.15',
+  'Locais de treinamento': 'Training locations',
+  'Escolha o tipo do Pokémon que você quer treinar e veja ':
+    'Pick the type of the Pokémon you want to train and see ',
+  'onde ele rende mais experiência': 'where it earns the most experience',
+  ': o ranking cruza as tabelas de encontros do próprio jogo com a tabela de tipos e aponta os locais onde a maioria dos selvagens é fraca contra esse tipo — e em nível bom para valer a batalha.':
+    ': the ranking crosses the game\u2019s own encounter tables with the type chart and points to the places where most wild Pokémon are weak to that type — at a level worth the battle.',
+  'Exemplo: um Pokémon de ': 'Example: a ',
+  'Pedra e Terra': 'Rock and Ground',
+  ', como o Rhyhorn, rende muito na Usina de Energia, onde tudo é Elétrico. E cuidado com o ':
+    ' Pokémon, like Rhyhorn, does great at the Power Plant, where everything is Electric. And watch out for the ',
+  perigo: 'danger',
+  ': local cheio de Pokémon cujos tipos batem forte no seu pode ser armadilha, mesmo rendendo bem.':
+    ': a place full of Pokémon whose types hit yours hard can be a trap, even when the yield is good.',
+  'Tipo de quem treina': 'Type you are training',
+  'Segundo tipo (opcional)': 'Second type (optional)',
+  Nenhum: 'None',
+  Veneno: 'Poison',
+  Fogo: 'Fire',
+  Lutador: 'Fighting',
+  Pedra: 'Rock',
+  Gelo: 'Ice',
+  Fantasma: 'Ghost',
+  Sombrio: 'Dark',
+  'Treinando um Pokémon do tipo ': 'Training a Pokémon of the type ',
+  'Melhores locais': 'Best locations',
+  'Todos os modos de encontro': 'All encounter modes',
+  'Encontros visíveis': 'Visible encounters',
+  Nado: 'Swimming',
+  'Pesca · Vara Velha': 'Fishing · Old Rod',
+  'Pesca · Vara Boa': 'Fishing · Good Rod',
+  'Pesca · Super Vara': 'Fishing · Super Rod',
+  'Nível acompanha a equipe': 'Level follows your team',
+  Rendimento: 'Yield',
+  'Fracos contra o tipo': 'Weak to the type',
+  'Nível médio': 'Average level',
+  Perigo: 'Danger',
+  Alto: 'High',
+  Médio: 'Medium',
+  Baixo: 'Low',
+  'Mostrar mais locais': 'Show more locations',
+  'Como o ranking é calculado': 'How the ranking is calculated',
+  'Para cada local, somamos cada espécie selvagem: ':
+    'For each location, we add up every wild species: ',
+  'fatia na tabela': 'share in the table',
+  eficácia: 'effectiveness',
+  ' do melhor ataque do seu tipo contra ela × ': ' of your type\u2019s best attack against it × ',
+  'experiência base': 'base experience',
+  ' da espécie × ': ' of the species × ',
+  'nível médio': 'average level',
+  ' dela. O melhor local vale 100 e os demais são proporcionais a ele.':
+    '. The best location scores 100 and the rest are proportional to it.',
+  'É a fatia dos encontros cuja espécie tem um tipo que bate ':
+    'It is the share of encounters whose species has a type that hits your Pokémon ',
+  'super-efetivo (2× ou mais)': 'super-effectively (2× or more)',
+  ' no seu Pokémon. Perigo alto não apaga o rendimento — mas avisa onde o treino pode sair caro em poções e centro Pokémon.':
+    '. High danger does not erase the yield — but it warns where training can get expensive in potions and Pokémon Center trips.',
+  'Pesca conta como local': 'Fishing counts as a location',
+  'Cada zona de pesca entra com a tabela da ': 'Each fishing zone enters with the table of the ',
+  vara: 'rod',
+  ' (Velha, Boa ou Super): quem treina pescando enfrenta exatamente aquela tabela, então ela disputa o ranking com os locais de terra e de nado.':
+    ' (Old, Good or Super): training by fishing means facing exactly that table, so it competes in the ranking with land and swimming locations.',
+  'O que fica de fora': 'What is left out',
+  'Encontros que só acontecem ': 'Encounters that only happen ',
+  'com chuva': 'in the rain',
+  ' e o ': ' and the ',
+  ' não entram nas contas. Nos locais marcados com “nível acompanha a equipe”, o nível dos selvagens segue o seu Pokémon mais forte — o ranking usa a faixa de referência da tabela. Dia e noite dividem a mesma tabela aqui; a chance exata por período está na ficha de cada Pokémon.':
+    ' are left out of the math. In locations marked “level follows your team”, wild levels follow your strongest Pokémon — the ranking uses the table\u2019s reference range. Day and night share the same table here; the exact chance per period is on each Pokémon\u2019s entry.',
+  'Dados conferidos nos arquivos do jogo (PUE 1.0.15): tabelas de encontros, tabelas de pesca, tipos e experiência base de cada espécie.':
+    'Data checked against the game files (PUE 1.0.15): encounter tables, fishing tables, types and each species\u2019 base experience.',
   // Rótulos das áreas do Ditto (mesmas grafias das fichas e dos mapas).
   'Cidade de Celadon (Jardim de Erika)': 'Celadon City (Erika\u2019s Garden)',
   'New Bark Town (juncos)': 'New Bark Town (reeds)',

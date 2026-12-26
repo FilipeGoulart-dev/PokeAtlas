@@ -261,6 +261,12 @@ const toolEntries = [
     'ditto disfarcado disfarce furtivo inedito entei raikou suicune shiny falso caverna cerulean rota 13 rota 14',
   ],
   [
+    'treino',
+    'Locais de treinamento',
+    'Onde treinar cada tipo: ranking de locais por vantagem de tipo, experiência e perigo',
+    'treino treinamento locais tipo upar nivel experiencia xp pedra terra rhyhorn usina vulcao moinho perigo fraco super efetivo',
+  ],
+  [
     'trainer/diario',
     'Diário da jornada',
     'Registros da sua jornada',
