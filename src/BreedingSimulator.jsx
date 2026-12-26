@@ -252,9 +252,8 @@ export function BreedingSimulatorPage({
   };
 
   function openTab(next) {
-    const { label } = daycareTabs.find(({ id }) => id === next);
     setTab(next);
-    pageRef.current?.querySelector('[role="tab"][aria-label="' + label + '"]')?.focus();
+    pageRef.current?.querySelector(`[role="tab"][data-tab-id="${next}"]`)?.focus();
   }
 
   return (

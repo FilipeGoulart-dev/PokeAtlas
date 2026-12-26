@@ -9,6 +9,8 @@ import {
   translateText,
 } from '../src/i18n.js';
 import { EN_DICTIONARY } from '../src/i18n-en.js';
+import { EN_REQUESTS } from '../src/i18n-requests-en.js';
+import exploration from '../src/data/pue-exploration.json' with { type: 'json' };
 
 test('idioma padrão é PT-BR e só EN é aceito como alternativa', () => {
   assert.equal(normalizeLang(undefined), 'pt-BR');
@@ -85,4 +87,37 @@ test('integração do save traduz ações e textos dinâmicos', () => {
 test('texto sem tradução permanece como está', () => {
   assert.equal(translateText('Pikachu'), 'Pikachu');
   assert.equal(translateText(''), '');
+});
+
+test('títulos da jornada e condições de encontro aparecem em inglês', () => {
+  assert.equal(translateText('O Fantasma da Pousada', EN_DICTIONARY), 'The Ghost at the Inn');
+  assert.equal(
+    translateText('Vila Pallet (bosques) (todos os modos de encontro)', EN_DICTIONARY),
+    'Pallet Town (groves) (all encounter modes)',
+  );
+});
+
+test('todas as missões têm título, NPC, local e resumo disponíveis no modo inglês', () => {
+  assert.equal(exploration.requests.length, 38);
+  for (const request of exploration.requests) {
+    for (const field of ['title', 'npc', 'area', 'summary']) {
+      assert.ok(EN_REQUESTS[request[field]], request.id + ' / ' + field);
+    }
+    assert.notEqual(translateText(request.summary, EN_DICTIONARY), request.summary);
+  }
+});
+
+test('o mapa traduz condições, contagens e rótulos compostos', () => {
+  assert.equal(
+    translateText('Fishing: 7 espécies em 1 zona (15 registros)', EN_DICTIONARY),
+    'Fishing: 7 species across 1 zone (15 entries)',
+  );
+  assert.equal(
+    translateText('Zona Safari (norte) (todos os modos de encontro)', EN_DICTIONARY),
+    'Safari Zone (north) (all encounter modes)',
+  );
+  assert.equal(
+    translateText('Encontros · Nadadores · Pedidos e treinadores', EN_DICTIONARY),
+    'Encounters · Swimming Pokémon · Requests and trainers',
+  );
 });

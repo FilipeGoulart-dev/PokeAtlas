@@ -37,6 +37,7 @@ export default function SectionTabs({
             key={tab.id}
             type="button"
             role="tab"
+            data-tab-id={tab.id}
             id={id + '-' + tab.id}
             ref={(button) => {
               buttons.current[index] = button;

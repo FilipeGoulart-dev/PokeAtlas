@@ -506,7 +506,7 @@ export function ProgressionTopics({ talentPlan, saveResumo }) {
           O PUE usa as <strong>25 naturezas oficiais</strong>, com os nomes em inglês e o efeito
           clássico: uma aumenta um atributo em <strong>10%</strong> e reduz outro em{' '}
           <strong>10%</strong>; o HP nunca muda. A fórmula é a oficial:{' '}
-          <code>⌊(2 × base + IV + ⌊EV ÷ 4⌋) × nível ÷ 100⌋</code>, com +5 e o ajuste da natureza nos
+          <code data-i18n-text>⌊(2 × base + IV + ⌊EV ÷ 4⌋) × nível ÷ 100⌋</code>, com +5 e o ajuste da natureza nos
           demais atributos (no HP, +nível +10, sem natureza).
         </p>
         <ReferenceTable
@@ -556,8 +556,7 @@ export function ProgressionTopics({ talentPlan, saveResumo }) {
           </li>
           <li>
             <strong>Sorteio uniforme:</strong> selvagens, inicial e presentes comuns sorteiam entre
-            as 25 com a mesma chance. A habilidade Synchronize <strong>não</strong> influencia a
-            natureza de selvagens aqui — ela só devolve status em batalha.
+            as 25 com a mesma chance. Synchronize não afeta a natureza de Pokémon selvagens no PUE. A habilidade só devolve condições de status em batalha.
           </li>
           <li>
             <strong>Na criação:</strong> quem segura a Everstone passa a própria natureza ao ovo (se

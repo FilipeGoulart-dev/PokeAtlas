@@ -1,3 +1,4 @@
+import MoveTutors from './components/MoveTutors.jsx';
 import { useMemo, useState } from 'react';
 import {
   Search,
@@ -316,7 +317,7 @@ function formatMoveNumber(value, unit = '') {
   return Number.isFinite(value) ? value.toLocaleString('pt-BR') + unit : '—';
 }
 
-function MoveCard({ move, onPokemon }) {
+function MoveCard({ move, onPokemon, en }) {
   const CategoryIcon = categories[move.category] || Swords;
   const translatedName = portugueseGuideText(move.portugueseName);
   const highlights = [
@@ -345,7 +346,7 @@ function MoveCard({ move, onPokemon }) {
         {translatedName && <span className="reference-portuguese-name">{translatedName}</span>}
       </header>
       <p className="reference-description">
-        {portugueseGuideText(move.descriptionPt || move.description) || 'Descrição não informada no arquivo.'}
+        {(en ? move.description || move.descriptionPt : portugueseGuideText(move.descriptionPt || move.description)) || 'Descrição não informada no arquivo.'}
       </p>
       <dl className="move-attributes">
         {highlights.map(([label, value]) => (
@@ -370,7 +371,7 @@ const moveTypes = [...new Set(gameMoves.map((move) => move.type))]
   .map((type) => ({ value: type ?? 'unknown', label: typeNames[type] || 'Não informado' }))
   .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'));
 
-export function MovesPage({ onPokemon, initialQuery = '' }) {
+export function MovesPage({ onPokemon, initialQuery = '', view = 'moves', en = false }) {
   const [filters, setFilters] = useState({ ...initialMoveFilters, query: initialQuery });
   const [limit, setLimit] = useState(24);
   const update = (key, value) => {
@@ -390,6 +391,11 @@ export function MovesPage({ onPokemon, initialQuery = '' }) {
           <p>Catálogo de Project Ultimate Evolved</p>
         </div>
       </div>
+      <nav className="catalogue-tm-nav" aria-label={en ? 'Move guides' : 'Guias de golpes'}>
+        <a className="secondary-button" href="#moves" aria-current={view === 'moves' ? 'page' : undefined}>{en ? 'Move catalogue' : 'Catálogo de golpes'}</a>
+        <a className="secondary-button" href="#moves?view=tutors" aria-current={view === 'tutors' ? 'page' : undefined}>{en ? 'Move tutors' : 'Tutores de golpes'}</a>
+      </nav>
+      {view === 'tutors' ? <MoveTutors en={en} onPokemon={onPokemon} /> : <>
       <div className="move-filter-panel">
         <div className="catalogue-filters">
           <SearchField query={filters.query} onChange={(value) => update('query', value)} />
@@ -428,13 +434,14 @@ export function MovesPage({ onPokemon, initialQuery = '' }) {
       {results.length ? (
         <>
           <div className="reference-grid moves-grid">
-            {results.slice(0, limit).map((move) => <MoveCard key={move.id} move={move} onPokemon={onPokemon} />)}
+            {results.slice(0, limit).map((move) => <MoveCard key={move.id} move={move} onPokemon={onPokemon} en={en} />)}
           </div>
           <LoadMore count={limit} total={results.length} onClick={() => setLimit((count) => count + 24)} />
         </>
       ) : <Empty onClear={reset} />}
-      <p className="fine-print">Golpes e learnsets do jogo · PUE {release.movesItemsVersion}. Descrições em PT-BR e métodos TM/tutor do Guia do Jogador · PUE {release.guideVersion}.</p>
+      <p className="fine-print">{en ? `Game moves and learnsets · PUE ${release.movesItemsVersion}. TM and tutor methods from the Player Guide · PUE ${release.guideVersion}.` : `Golpes e learnsets do jogo · PUE ${release.movesItemsVersion}. Descrições em PT-BR e métodos TM/tutor do Guia do Jogador · PUE ${release.guideVersion}.`}</p>
       <GameSourceNote />
+      </>}
     </section>
   );
 }

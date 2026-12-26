@@ -9,8 +9,7 @@
 //
 // Para traduzir textos novos: adicione a entrada PT→EN em `i18n-en.js`.
 // Textos dinâmicos (com números/nomes no meio) são cobertos pelas regras de
-// padrão abaixo; o que ainda não tiver tradução permanece em PT-BR, com o
-// aviso exibido no topo da versão em inglês.
+// padrão abaixo. Textos futuros sem tradução usam a língua-fonte.
 // O dicionário completo é carregado sob demanda, só na versão em inglês,
 // para não pesar o carregamento de quem usa PT-BR.
 let EN_DICTIONARY = {};
@@ -140,6 +139,84 @@ function translateEvoSteps(steps) {
 }
 
 const PATTERNS = [
+  [/^Abrir (.+)$/, (_, target, dictionary) => `Open ${translateText(target, dictionary)}`],
+  [/^(\d+) lugares?$/, (_, places) => `${places} ${places === '1' ? 'place' : 'places'}`],
+  [
+    /^Segredos: (\d+) encontros? únicos?$/,
+    (_, count) => `Secrets: ${count} unique ${count === '1' ? 'encounter' : 'encounters'}`,
+  ],
+  [
+    /^(?:Ver |View )captura de (.+?)(?: em (.+))?$/,
+    (_, name, place, dictionary) =>
+      `View encounter for ${name}${place ? ` at ${translateText(place, dictionary)}` : ''}`,
+  ],
+  [
+    /^Cobertura do mapeamento: (.+)$/,
+    (_, detail, dictionary) => `Mapping coverage: ${translateText(detail, dictionary)}`,
+  ],
+  [
+    /^Mapa interno de (.+)$/,
+    (_, place, dictionary) => `Inner map of ${translateText(place, dictionary)}`,
+  ],
+  [
+    /^Desenho interno de (.+), (andar|setor|área|câmara|trecho) (.+)$/,
+    (_, place, unit, floor, dictionary) => {
+      const units = {
+        andar: 'floor',
+        setor: 'sector',
+        área: 'area',
+        câmara: 'chamber',
+        trecho: 'section',
+      };
+      return `Inner map layout for ${translateText(place, dictionary)}, ${units[unit]} ${translateText(floor, dictionary)}`;
+    },
+  ],
+  [
+    /^(?:Pesca|Fishing): (\d+) espécies em (\d+) zonas? \((\d+) registros\)$/,
+    (_, species, zones, records) =>
+      `Fishing: ${species} species across ${zones} ${zones === '1' ? 'zone' : 'zones'} (${records} ${records === '1' ? 'entry' : 'entries'})`,
+  ],
+  [
+    /^Nadadores: (\d+) espécies \((\d+) registros\)$/,
+    (_, species, records) =>
+      `Swimming Pokémon: ${species} species (${records} ${records === '1' ? 'entry' : 'entries'})`,
+  ],
+  [/^(\d+) registros$/, (_, records) => `${records} ${records === '1' ? 'entry' : 'entries'}`],
+  [
+    /^(\d+) áreas? de encontro neste destino\.$/,
+    (_, areas) => `${areas} encounter ${areas === '1' ? 'area' : 'areas'} at this destination.`,
+  ],
+  [/^Faixa de escala da equipe: (\d+–\d+)$/, (_, range) => `Party scaling range: ${range}`],
+  [
+    /^(Encontros(?: · (?:Pedidos e treinadores|TMs|Segredos|Pesca|Nadadores))+)$/,
+    (_, labels, dictionary) =>
+      labels
+        .split(' · ')
+        .map((label) => translateText(label, dictionary))
+        .join(' · '),
+  ],
+  [
+    /^Compra: Loja de Celadon, (\d+)º andar \((.+)\)$/,
+    (_, floor, section, dictionary) =>
+      `Purchase: Celadon Department Store, ${floor}F (${translateText(section, dictionary)})`,
+  ],
+  [
+    /^Recompensa da missão "(.+)" \((.+)\)$/,
+    (_, quest, area, dictionary) =>
+      `Reward for “${translateText(quest, dictionary)}” (${translateText(area, dictionary)})`,
+  ],
+  [
+    /^(.+ \((?:todos os modos de encontro|encontros visíveis|nado|água|grama alta)(?:; [^)]+)?\)) · ([\d.,]+%)$/,
+    (_, location, percent, dictionary) => `${translateText(location, dictionary)} · ${percent}`,
+  ],
+  [
+    /^(.+) \(((?:todos os modos de encontro|encontros visíveis|nado|água|grama alta)(?:; [^)]+)?)\)$/,
+    (_, place, conditions, dictionary) =>
+      `${translateText(place, dictionary)} (${conditions
+        .split('; ')
+        .map((value) => translateText(value, dictionary))
+        .join('; ')})`,
+  ],
   [/^Página atual: (.+)$/, (_, title) => `Current page: ${translateText(title)}`],
   [/^Personalizar treinador: (.+)$/, (_, name) => `Customize trainer: ${name}`],
   [/^Meu treinador: (.+)$/, (_, name) => `My Trainer: ${name}`],
@@ -291,6 +368,29 @@ const PATTERNS = [
     /^(.*)Insígnia (Rocha|Cascata|Trovão|Arco-íris|Alma|Pântano|Vulcão|Terra)$/,
     (_, prefix, badge) =>
       `${prefix}${{ Rocha: 'Boulder', Cascata: 'Cascade', Trovão: 'Thunder', 'Arco-íris': 'Rainbow', Alma: 'Soul', Pântano: 'Marsh', Vulcão: 'Volcano', Terra: 'Earth' }[badge]} Badge`,
+  ],
+  [/^Águas da Rota (\d+)$/, (_, route) => `Route ${route} Waters`],
+  [
+    /^(Pokémon do tipo|espécies:) (.+?)(?: \(qtd (\d+)\))?; requer: (starter_chosen|has_pokedex)$/,
+    (_, kind, target, quantity, flag) => {
+      const name =
+        kind === 'espécies:' ? target : `${target[0].toUpperCase()}${target.slice(1)}-type Pokémon`;
+      const requirement = flag === 'starter_chosen' ? 'choose a starter' : 'obtain the Pokédex';
+      return `${name}${quantity ? ` ×${quantity}` : ''} · Requires: ${requirement}`;
+    },
+  ],
+  [/^(\d+)º (andar|subsolo)$/, (_, n, kind) => (kind === 'subsolo' ? `B${n}F` : `${n}F`)],
+  [
+    /^(.+) \(([^()]+)\)$/,
+    (_, place, area, dictionary) => {
+      const segments = area.split(' · ');
+      const translated = segments.map((part) => translateText(part, dictionary));
+      if (translated.some((part, i) => part !== segments[i])) {
+        return `${translateText(place, dictionary)} (${translated.join(' · ')})`;
+      }
+      const translatedPlace = translateText(place, dictionary);
+      return translatedPlace !== place ? `${translatedPlace} (${area})` : undefined;
+    },
   ],
   [/^Rota (\d+)(.*)$/, (_, n, rest) => `Route ${n}${translateText(rest)}`],
   [/^Feito por fãs, para treinadores\.$/, () => 'Made by fans, for trainers.'],
@@ -562,10 +662,7 @@ const PATTERNS = [
     (_, role) =>
       `The team leans special; this one is a ${translateText(role[0].toUpperCase() + role.slice(1))}.`,
   ],
-  [
-    /^Cobre (.+?) com (.+)\.$/,
-    (_, type, move) => `Covers ${translateText(type)} with ${move}.`,
-  ],
+  [/^Cobre (.+?) com (.+)\.$/, (_, type, move) => `Covers ${translateText(type)} with ${move}.`],
   [
     /^Eleva (.+?) do time: média atual de (\d+), ele tem (\d+)\.$/,
     (_, label, avg, value) =>
@@ -617,7 +714,9 @@ export function translateText(text, dictionary = EN_DICTIONARY) {
   if (exact) return `${leading}${exact}${trailing}`;
   for (const [pattern, replace] of PATTERNS) {
     const match = core.match(pattern);
-    if (match) return `${leading}${convertPtNumbers(replace(...match, dictionary))}${trailing}`;
+    if (!match) continue;
+    const value = replace(...match, dictionary);
+    if (value !== undefined) return `${leading}${convertPtNumbers(value)}${trailing}`;
   }
   return convertPtNumbers(text);
 }
@@ -631,11 +730,16 @@ function translateNode(root, dictionary) {
   if (!doc) return;
   const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
   const textNodes = [];
-  const elements = [];
+  const elements = root.nodeType === 1 && !SKIP_TAGS.has(root.tagName) ? [root] : [];
   let node = walker.nextNode();
   while (node) {
     if (node.nodeType === 3) {
-      if (!SKIP_TAGS.has(node.parentElement?.tagName)) textNodes.push(node);
+      if (
+        !SKIP_TAGS.has(node.parentElement?.tagName) ||
+        node.parentElement?.hasAttribute('data-i18n-text')
+      ) {
+        textNodes.push(node);
+      }
     } else if (node.nodeType === 1 && !SKIP_TAGS.has(node.tagName)) {
       elements.push(node);
     }

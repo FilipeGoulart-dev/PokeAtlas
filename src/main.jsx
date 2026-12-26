@@ -194,9 +194,6 @@ function App() {
     [toast, setToast] = useState(''),
     [chapter, setChapter] = useState(1),
     [lang] = useState(() => getStoredLang()),
-    [i18nNoticeDismissed, setI18nNoticeDismissed] = useState(
-      () => sessionStorage.getItem('pokeatlas-i18n-notice') === 'dismissed',
-    ),
     [offline, setOffline] = useState(() => !navigator.onLine);
   // Versão em inglês: traduz a interface renderizada sem mudar rotas.
   // Trocar de idioma recarrega preservando o hash (links intactos).
@@ -762,25 +759,6 @@ function App() {
             </button>
           </div>
         </header>
-        {lang === 'en' && !i18nNoticeDismissed && (
-          <div className="i18n-notice" role="note">
-            <Languages size={14} aria-hidden="true" />
-            <span>
-              English version in progress: the interface and tools are translated, but some long
-              guide and story texts may still appear in Portuguese.
-            </span>
-            <button
-              type="button"
-              aria-label="Dismiss English version notice"
-              onClick={() => {
-                sessionStorage.setItem('pokeatlas-i18n-notice', 'dismissed');
-                setI18nNoticeDismissed(true);
-              }}
-            >
-              <X size={14} />
-            </button>
-          </div>
-        )}
         <main className="main-content">
           {(page === 'pokedex' || page === 'favorites') && (
             <PokedexPage
@@ -822,6 +800,8 @@ function App() {
               <MovesPage
                 key={route}
                 initialQuery={routeQuery.get('q') ?? ''}
+                view={routeQuery.get('view') === 'tutors' ? 'tutors' : 'moves'}
+                en={lang === 'en'}
                 onPokemon={setSelected}
               />
             )}
