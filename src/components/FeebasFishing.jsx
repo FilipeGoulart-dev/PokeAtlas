@@ -44,7 +44,7 @@ export default function FeebasFishing({ onMapLink }) {
                 <span>{depthNames[record.faixa] ?? record.faixa}</span>
                 <span>{record.vara_minima} ou melhor</span>
                 <span>
-                  Peso na faixa: <strong>{formatWeight(record.chance_na_faixa_pct)}</strong>
+                  Chance na faixa: <strong>{formatWeight(record.chance_na_faixa_pct)}</strong>
                 </span>
               </div>
               {destination && (
@@ -62,7 +62,7 @@ export default function FeebasFishing({ onMapLink }) {
         })}
       </ul>
       <p className="fine-print">
-        O peso é da faixa, não a chance por lançamento; 7% das fisgadas sorteiam tesouro.
+        A chance é a da faixa, não a chance por lançamento; 7% das fisgadas sorteiam tesouro.
       </p>
       <small className="feebas-fishing-source">
         Dados de pesca: <strong>PUE {fishing._meta.versao_jogo}</strong>

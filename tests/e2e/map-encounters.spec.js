@@ -24,8 +24,8 @@ test('selecionar uma cidade revela Pokémon e conserva os dados detalhados de en
   ).toHaveCount(1);
   await expect(grid.locator('button')).toHaveCount(16);
   await expect(details.locator('.map-encounter').first()).toContainText('Vila Pallet');
-  await expect(details.locator('.map-encounter').first()).toContainText('Peso 70');
-  await expect(details).toContainText('não uma porcentagem de chance');
+  await expect(details.locator('.map-encounter').first()).toContainText('70%');
+  await expect(details.locator('.map-weight-note').first()).toContainText('Nas linhas sem chance fixa');
   await grid.getByRole('button', { name: 'Ver captura de Pidgey', exact: true }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.getByRole('dialog')).toContainText('Pidgey');
@@ -203,7 +203,7 @@ test('a ficha de captura leva à área, espécie e horário e o link pode ser re
   await expect(page.getByLabel('Horário dos encontros no mapa')).toHaveValue('dia');
   const rows = details.locator('.map-encounter');
   await expect(rows).toHaveCount(1);
-  await expect(rows.first()).toContainText('Peso 0,3');
+  await expect(rows.first()).toContainText('0,3%');
   await details.getByRole('button', { name: 'Ver ponto no mapa' }).click();
   await expect(page.getByRole('button', { name: 'Abrir Rota 24', exact: true })).toBeFocused();
 

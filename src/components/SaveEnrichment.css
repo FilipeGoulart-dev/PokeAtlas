@@ -1,0 +1,113 @@
+.enrichment {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.enrichment-section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+
+.enrichment-section h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+
+.enrichment-subtitle {
+  margin: 14px 0 8px;
+  font-size: 15px;
+}
+
+.enrichment-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px 20px;
+}
+
+.enrichment-bar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.enrichment-bars small,
+.enrichment-note,
+.enrichment-milestones {
+  color: var(--muted);
+}
+
+.enrichment-seals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.enrichment-seals li {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 11px;
+  opacity: 0.75;
+}
+
+.enrichment-seals li.is-unlocked {
+  opacity: 1;
+}
+
+.enrichment-seals small {
+  display: block;
+  color: var(--muted);
+}
+
+.enrichment-seal-icon {
+  color: var(--accent-strong);
+}
+
+.enrichment-stat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.enrichment-stat-cards article {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.enrichment-stat-cards strong {
+  font-size: 22px;
+}
+
+.enrichment-stat-cards span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.enrichment-by-type {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.enrichment-by-type li {
+  display: inline-flex;
+  gap: 6px;
+}

@@ -42,6 +42,12 @@ function directRoute(pokemonId) {
       speciesId: pokemonId,
       location: best.location,
       weight: best.weight,
+      // Chance real da PR #126 (peso ÷ soma da mesma tabela/modo, em %):
+      // presente só onde a tabela define chance fixa — ausente (null) em
+      // tabelas que escalam com a equipe, registros de chuva e linhas do
+      // Ditto furtivo, onde o consumidor deve manter o Peso.
+      chance: best.chance ?? null,
+      scalesWithParty: Boolean(best.scalesWithParty),
       period: best.period,
       min: best.min,
       max: best.max,

@@ -4,6 +4,7 @@ import {
   BookOpen,
   Map,
   Compass,
+  Dumbbell,
   Heart,
   ChevronRight,
   ChevronDown,
@@ -120,6 +121,7 @@ const PostGamePage = lazy(() => import('./pages/PostGamePage.jsx'));
 const MountsPage = lazy(() => import('./pages/MountsPage.jsx'));
 // Ditto disfarçado: guia curto sob demanda, fora do pacote inicial.
 const DittoPage = lazy(() => import('./pages/DittoPage.jsx'));
+const TrainingLocationsPage = lazy(() => import('./pages/TrainingLocationsPage.jsx'));
 
 const PAGES = [
   'pokedex',
@@ -142,6 +144,7 @@ const PAGES = [
   'pos-liga',
   'montarias',
   'ditto',
+  'treinamento',
   'favorites',
 ];
 
@@ -435,6 +438,7 @@ function App() {
         ['roteiro', 'Roteiro de captura', Target, 133],
         ['agua', 'Pesca e nadadores', Fish, 129],
         ['montarias', 'Guia de Montarias', Compass, 150],
+        ['treinamento', 'Locais de treinamento por tipo', Dumbbell, 100],
         ['guide', 'Guia da jornada', Compass, 1],
       ],
     ],
@@ -484,6 +488,7 @@ function App() {
     'pos-liga': 'Depois da Liga',
     montarias: 'Guia de Montarias',
     ditto: 'Ditto disfarçado',
+    treinamento: 'Locais de treinamento por tipo',
   }[navPage];
   const openLocations = (id) => {
     setDetailInitialTab('locations');
@@ -981,6 +986,7 @@ function App() {
             {page === 'pos-liga' && <PostGamePage saveResumo={saveResumo} navigate={navigate} />}
             {page === 'montarias' && <MountsPage onPokemon={setSelected} />}
             {page === 'ditto' && <DittoPage onPokemon={setSelected} />}
+            {page === 'treinamento' && <TrainingLocationsPage onPokemon={setSelected} />}
             {page === 'trainer' && (
               <TrainerPage
                 key={route}

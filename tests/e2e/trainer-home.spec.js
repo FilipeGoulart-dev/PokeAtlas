@@ -67,3 +67,20 @@ test('com save importado, o cartão mostra insígnias, progresso e equipe', asyn
   await expect(page.locator('.trainer-team-slot')).toHaveCount(4);
   await expect(page.locator('.trainer-team-preview')).toContainText('Grovyle');
 });
+
+test('com save, a página inicial mostra progresso da jornada, selos e coleção enriquecidos', async ({ page }) => {
+  await page.goto('/#trainer/personalizar');
+  await page.setInputFiles('[aria-label="Arquivo save do jogo PUE"]', SAVE_FIXTURE);
+  await page.locator('.save-import').getByRole('button', { name: 'Importar e preencher o Diário' }).click();
+  await expect(page.locator('.save-import')).toContainText('Save importado');
+  await page.goto('/#trainer');
+  await expect(page.getByRole('heading', { name: 'Progresso da jornada' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Selos do save/ })).toBeVisible();
+  await expect(page.locator('.enrichment-seals li')).toHaveCount(22);
+  await expect(page.locator('.enrichment-seals li.is-unlocked').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Sua coleção' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Coleção por tipo' })).toBeVisible();
+  // O botão leva à ferramenta do cartão, que já baixa a imagem em PNG.
+  await page.getByRole('button', { name: /Baixar\/compartilhar a imagem do cartão/ }).click();
+  await expect(page.getByRole('button', { name: /Baixar como imagem \(PNG\)/ })).toBeVisible();
+});

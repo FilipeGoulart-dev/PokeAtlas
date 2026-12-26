@@ -185,7 +185,7 @@ export default function DittoPage({ onPokemon }) {
               <tr>
                 <th>Área</th>
                 <th>Nível</th>
-                <th>Peso</th>
+                <th>Chance</th>
                 <th>Horário</th>
               </tr>
             </thead>
@@ -194,7 +194,11 @@ export default function DittoPage({ onPokemon }) {
                 <tr key={`${zona.rotulo}-${zona.periodo}`}>
                   <td>{zona.rotulo}</td>
                   <td>{levelLabel(zona)}</td>
-                  <td>{zona.peso}</td>
+                  <td>
+                    {zona.chance != null
+                      ? `${zona.chance.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%`
+                      : '—'}
+                  </td>
                   <td>{PERIODO_LABEL[zona.periodo] || zona.periodo}</td>
                 </tr>
               ))}

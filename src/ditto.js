@@ -37,6 +37,13 @@ import dittoData from './data/pue-ditto.json' with { type: 'json' };
 //   encurralado ele para por 3,5 s e nunca foge para além de 14 m do mato
 //   da zona onde nasceu.
 
+/** Chance da mecânica do disfarce furtivo, em % por surgimento (0,4%). As
+ * zonas furtivas NÃO têm fatia de slot (a linha tem peso 0): cada linha de
+ * ZONAS_FURTIVAS traz chanceMecanicaPct com este valor e slotChance: null.
+ * As ZONAS_DIRETAS trazem pesoTipo 'peso-do-slot' e a chance real do slot
+ * do próprio Ditto (campo chance, de game-locations.json). */
+export const DITTO_DISGUISE_CHANCE_PCT = dittoData.mecanica.chanceFurtiva * 100;
+
 export const DITTO_DATA = dittoData;
 export const DITTO_VERSION = dittoData.versao;
 export const DITTO_MECANICA = dittoData.mecanica;

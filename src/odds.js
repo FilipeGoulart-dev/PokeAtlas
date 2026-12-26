@@ -80,7 +80,9 @@ export function rareWeightMultiplier(chain) {
  * Chance de cada registro dentro da faixa (zona + profundidade), já com o
  * bônus de corrente nos raros. `entries` são os registros da faixa no
  * formato da wiki ({ especie, raridade, chance_na_faixa_pct }), em que
- * chance_na_faixa_pct é o peso do registro (os pesos somam ~100).
+ * chance_na_faixa_pct já é a chance dentro da faixa em % (o peso do
+ * registro sobre o total da faixa; os valores somam ~100) — apesar do
+ * nome histórico do campo, não é um peso bruto.
  * Retorna [{ ...entry, pesoEfetivo, chanceNaFaixa }] na mesma ordem.
  */
 export function bandChances(entries, chain = 0) {

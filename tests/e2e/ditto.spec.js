@@ -18,6 +18,10 @@ test('guia do Ditto disfarçado: mecânica, 46 áreas furtivas, 5 diretas e 429 
   await expect(tables.nth(0).locator('tbody tr')).toHaveCount(46);
   await expect(tables.nth(1).locator('tbody tr')).toHaveCount(5);
   await expect(tables.nth(1)).toContainText('Caverna de Cerulean (1º andar)');
+  // Diretas mostram a chance real do slot; furtivas não têm coluna de chance.
+  await expect(tables.nth(1).locator('thead')).toContainText('Chance');
+  await expect(tables.nth(1)).toContainText('11,46%');
+  await expect(tables.nth(0).locator('thead')).not.toContainText('Chance');
   // Disfarces inéditos: grade completa e busca.
   await expect(page.getByText('Mostrando 429 de 429 disfarces')).toBeVisible();
   await expect(page.locator('.ditto-chips li')).toHaveCount(429);

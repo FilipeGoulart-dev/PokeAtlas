@@ -5,7 +5,7 @@ import { pinSummary } from '../mapPins.js';
 
 // Camadas do painel do pino: tudo que os dados da wiki registram neste
 // destino além dos encontros terrestres (que ficam na lista principal do
-// painel). Pesos são sempre peso dentro da faixa/tabela, nunca chance total.
+// painel). Os valores exibidos são a chance dentro da faixa/tabela, nunca a chance total por fisgada ou por minuto.
 const FAIXA_LABELS = { raso: 'raso', medio: 'médio', fundo: 'fundo' };
 const FAIXA_ORDER = { raso: 0, medio: 1, fundo: 2 };
 const HORARIO_LABELS = { any: 'sempre', day: 'dia', night: 'noite' };
@@ -64,8 +64,8 @@ export default function MapPinLayers({ entry, onPokemon }) {
           count={`${entry.fishing.reduce((sum, zone) => sum + zone.records.length, 0)} registros`}
         >
           <p className="map-pin-note">
-            Peso dentro da faixa (raso/médio/fundo) da zona. Old Rod alcança o raso, Good Rod até o
-            médio e Super Rod até o fundo.
+            Chance dentro da faixa (raso/médio/fundo) da zona. Old Rod alcança o raso, Good Rod até
+            o médio e Super Rod até o fundo.
           </p>
           {entry.fishing.map((zone) => (
             <details key={zone.zone} className="map-pin-zone">
@@ -84,7 +84,7 @@ export default function MapPinLayers({ entry, onPokemon }) {
                       key={`${dexId}-${faixa}-${index}`}
                       dexId={dexId}
                       badge={exclusive ? 'só pescando' : null}
-                      detail={`${FAIXA_LABELS[faixa] ?? faixa} · ${vara} ou melhor · Nv. ${min}–${max} · peso ${formatPct(chance)}`}
+                      detail={`${FAIXA_LABELS[faixa] ?? faixa} · ${vara} ou melhor · Nv. ${min}–${max} · chance ${formatPct(chance)}`}
                       onPokemon={onPokemon}
                     />
                   ))}
@@ -100,7 +100,7 @@ export default function MapPinLayers({ entry, onPokemon }) {
           title="Nadadores"
           count={`${entry.swimmers.reduce((sum, zone) => sum + zone.records.length, 0)} registros`}
         >
-          <p className="map-pin-note">Peso dentro da tabela de nadadores do local.</p>
+          <p className="map-pin-note">Chance dentro da tabela de nadadores do local.</p>
           {entry.swimmers.map((zone) => (
             <details key={zone.zone} className="map-pin-zone">
               <summary>
@@ -115,7 +115,7 @@ export default function MapPinLayers({ entry, onPokemon }) {
                       key={`${dexId}-${index}`}
                       dexId={dexId}
                       badge={exclusive ? 'só na água' : null}
-                      detail={`Nv. ${min}–${max} · peso ${formatPct(chance)} · ${HORARIO_LABELS[horario] ?? horario}`}
+                      detail={`Nv. ${min}–${max} · chance ${formatPct(chance)} · ${HORARIO_LABELS[horario] ?? horario}`}
                       onPokemon={onPokemon}
                     />
                   ))}
