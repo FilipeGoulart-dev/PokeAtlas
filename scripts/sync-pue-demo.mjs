@@ -179,6 +179,21 @@ for (const file of tables) {
   encounterTables.set(tableId, table);
   const name = encounterPlace(tableId);
   if (!name) throw new Error('Local sem tradução: ' + file);
+  // Chance real de encontro: peso do slot sobre o total da mesma tabela
+  // (mesmo arquivo e modo), no período do registro. Tabelas que escalam com a
+  // equipe (pue_scale) e linhas condicionadas ao clima não têm chance fixa:
+  // nesses registros a chance é omitida e a ficha continua mostrando o peso.
+  const poolSums = new Map();
+  if (!table.pue_scale) {
+    for (const entry of table.entries) {
+      if (entry.weather) continue;
+      const sums = poolSums.get(entry.mode) ?? { dia: 0, noite: 0 };
+      const entryWeight = entry.pue_weight ?? entry.weight;
+      if (entry.time === 'day' || entry.time === 'any') sums.dia += entryWeight;
+      if (entry.time === 'night' || entry.time === 'any') sums.noite += entryWeight;
+      poolSums.set(entry.mode, sums);
+    }
+  }
   for (const entry of table.entries) {
     const id = nationalId.get(normalize(entry.species)) ?? gameSpecies[entry.species]?.dex_no;
     const mode = modeLabels[entry.mode];
@@ -190,9 +205,19 @@ for (const file of tables) {
     }
     const [min, max] = entry.level_range;
     const conditions = [mode, method, weather].filter(Boolean);
+    const sums = poolSums.get(entry.mode);
+    const denominator = !sums || entry.weather ? 0 : entry.time === 'night' ? sums.noite : sums.dia;
+    // Linhas do Ditto furtivo têm peso 0: a chance delas é a mecânica do
+    // disfarce (0,4% por spawn), não a fatia do slot — sem chance aqui.
+    const chance = denominator > 0 && entry.pue_ditto !== 'furtivo'
+      ? Math.round(((entry.pue_weight ?? entry.weight) / denominator) * 10000) / 100
+      : null;
     species[id].encounters.push({
       location: name + ' (' + conditions.join('; ') + ')',
       min, max, weight: entry.pue_weight ?? entry.weight, period,
+      ...(chance != null ? { chance } : {}),
+      behaviour: entry.behaviour,
+      ...(entry.pue_tier ? { tier: entry.pue_tier } : {}),
       ...(entry.pue_ditto === 'furtivo' ? { disguised: true } : {}),
       ...(!nationalId.has(normalize(entry.species)) ? { form: entry.species } : {}),
       ...(table.pue_scale ? { scalesWithParty: true, ...(entry.pue_band ? { partyLevelRange: entry.pue_band } : {}) } : {}),
@@ -200,6 +225,45 @@ for (const file of tables) {
     encounterRecords++;
   }
 }
+// Pesca (data/pue_pesca.json): faixas raso/médio/fundo por zona, alcançadas
+// pela Vara Velha/Boa/Super Vara. A chance é o peso sobre o total da faixa.
+const rodLabels = { raso: 'Vara Velha', medio: 'Vara Boa', fundo: 'Super Vara' };
+const fishingTable = read(join(root, 'data', 'pue_pesca.json'));
+const fishingSpecies = {};
+let fishingRecords = 0;
+for (const [zoneId, zone] of Object.entries(fishingTable)) {
+  if (zoneId.startsWith('_')) continue;
+  const place = encounterPlace(zoneId);
+  if (!place) throw new Error('Zona de pesca sem tradução: ' + zoneId);
+  for (const band of ['raso', 'medio', 'fundo']) {
+    const entries = zone[band] ?? [];
+    const total = entries.reduce((sum, entry) => sum + entry.weight, 0);
+    for (const entry of entries) {
+      const id = nationalId.get(normalize(entry.species)) ?? gameSpecies[entry.species]?.dex_no;
+      if (!id || total <= 0) {
+        throw new Error('Pesca sem correspondência: ' + zoneId + ' ' + JSON.stringify(entry));
+      }
+      const [min, max] = entry.level_range;
+      (fishingSpecies[id] ??= []).push({
+        location: place + ' (Pesca; ' + rodLabels[band] + ')',
+        min, max,
+        chance: Math.round((entry.weight / total) * 10000) / 100,
+        period: 'sempre',
+        behaviour: entry.behaviour,
+        ...(entry.pue_tier ? { tier: entry.pue_tier } : {}),
+        fishing: true,
+        ...(!nationalId.has(normalize(entry.species)) ? { form: entry.species } : {}),
+      });
+      fishingRecords++;
+    }
+  }
+}
+const fishingLocations = {
+  source: { name: title + ' ' + version, format: 'json', fileName: 'pue-fishing-encounters.json', extractedAt },
+  coverage: { speciesWithFishing: Object.keys(fishingSpecies).length, fishingRecords },
+  species: fishingSpecies,
+};
+writeFileSync(new URL('pue-fishing-encounters.json', out), JSON.stringify(fishingLocations) + '\n');
 const locations = {
   source: { name: title + ' ' + version, format: 'json', fileName: 'game-locations.json', extractedAt },
   coverage: { catalogueSpecies: pokemon.length, speciesWithEncounters: Object.values(species).filter((entry) => entry.encounters.length).length, encounterRecords, encounterTables: tables.length },

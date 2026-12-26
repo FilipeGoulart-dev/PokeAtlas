@@ -5,13 +5,24 @@ import { encounterMapHref, mapEncounterMethod } from './kantoMap.js';
 import './captureMap.css';
 import staticEncounters from './data/pue-static-encounters.json' with { type: 'json' };
 import guideReference from './data/pue-guide-reference.json' with { type: 'json' };
+import fishingLocations from './data/pue-fishing-encounters.json' with { type: 'json' };
 import {
   encounterCeilingNote,
   encounterLevelLabel,
   filterWikiEncounters,
+  formatChance,
   formatSourceDate,
   periodLabels,
 } from './locations';
+
+const tierLabels = {
+  comum: 'Comum',
+  incomum: 'Incomum',
+  raro: 'Raro',
+  ultra_raro: 'Ultra raro',
+  lendario: 'Lendário',
+};
+const behaviourLabels = { passive: 'Passivo', flee: 'Tende a fugir', aggressive: 'Agressivo' };
 
 const FeebasFishing = lazy(() => import('./components/FeebasFishing.jsx'));
 
@@ -65,6 +76,15 @@ function EncounterRow({ encounter, pokemonId, onMapLink, onAddCaptureTarget, pla
             {encounter.form ? ' · ' + encounter.form : ''}
           </strong>
           {method && <small className="capture-method">{method}</small>}
+          {(tierLabels[encounter.tier] || behaviourLabels[encounter.behaviour]) && (
+            <small className="capture-traits">
+              {tierLabels[encounter.tier] && <span>{tierLabels[encounter.tier]}</span>}
+              {tierLabels[encounter.tier] && behaviourLabels[encounter.behaviour] && ' · '}
+              {behaviourLabels[encounter.behaviour] && (
+                <span>{behaviourLabels[encounter.behaviour]}</span>
+              )}
+            </small>
+          )}
           <MapEncounterLink
             href={encounterMapHref(pokemonId, encounter)}
             location={location}
@@ -77,6 +97,13 @@ function EncounterRow({ encounter, pokemonId, onMapLink, onAddCaptureTarget, pla
       <span className="wiki-level">{encounterLevelLabel(encounter)}</span>
       {encounter.disguised ? (
         <span className="wiki-chance">Disfarçado</span>
+      ) : encounter.chance != null ? (
+        <span
+          className="wiki-chance"
+          aria-label={`Chance de encontro: ${formatChance(encounter.chance)}`}
+        >
+          {formatChance(encounter.chance)}
+        </span>
       ) : (
         <span className="wiki-chance" aria-label={`Peso do slot: ${weight}`}>
           Peso {formatWeight(weight)}
@@ -97,16 +124,19 @@ export default function PokemonLocations({ p, onMapLink, onAddCaptureTarget, pla
   const [period, setPeriod] = useState('all');
   const entry = locations.species[p.id];
   const encounters = entry?.encounters || [];
-  const filtered = filterWikiEncounters(encounters, period);
+  const isFeebas = p.id === 349;
+  // A pesca entra na mesma lista da ficha (o Feebas mantém o painel próprio).
+  const fishing = isFeebas ? [] : fishingLocations.species[p.id] || [];
+  const allEncounters = [...encounters, ...fishing];
+  const filtered = filterWikiEncounters(allEncounters, period);
   const fixed = staticEncounters[p.id];
   const guideEncounter = guideReference.specialEncounters[p.id];
-  const isFeebas = p.id === 349;
-  const showNoWildRecords = encounters.length === 0 && !isFeebas && !(fixed && !fixed.scripted);
+  const showNoWildRecords = allEncounters.length === 0 && !isFeebas && !(fixed && !fixed.scripted);
   return (
     <section className="pokemon-locations" aria-label="Localizações do Pokémon">
       <div className="location-filter">
         <h3>Onde encontrar</h3>
-        {encounters.length > 0 && (
+        {allEncounters.length > 0 && (
           <select
             aria-label="Período do encontro"
             value={period}
@@ -153,14 +183,14 @@ export default function PokemonLocations({ p, onMapLink, onAddCaptureTarget, pla
           <p>Sem registro de encontro selvagem nas tabelas do projeto.</p>
           <small>Isso não exclui obtenção por evolução, presente ou evento.</small>
         </div>
-      ) : encounters.length === 0 ? null : (
+      ) : allEncounters.length === 0 ? null : (
         <>
           {filtered.length ? (
             <>
               <div className="wiki-table-heading" aria-hidden="true">
                 <span>Local</span>
                 <span>Nível</span>
-                <span>Peso</span>
+                <span>Chance</span>
                 <span>Horário</span>
               </div>
               <div className="wiki-encounter-list">
@@ -181,10 +211,12 @@ export default function PokemonLocations({ p, onMapLink, onAddCaptureTarget, pla
           )}
         </>
       )}
-      {(!isFeebas || encounters.length > 0) && (
+      {(!isFeebas || allEncounters.length > 0) && (
         <p className="fine-print">
-          O peso é o valor do slot na tabela de encontros, não uma porcentagem de chance. Os locais,
-          níveis, horários e condições vêm dos arquivos do PUE.
+          A chance é a parte do Pokémon no total da tabela de encontros daquele local e método,
+          calculada dos arquivos do PUE. Nas tabelas que escalam com o nível da equipe e nos
+          encontros que só aparecem com chuva, o jogo não define uma chance fixa — nesses casos,
+          mostramos o peso do slot.
         </p>
       )}
       {encounters.some(({ scalesWithParty }) => scalesWithParty) && (
@@ -193,7 +225,7 @@ export default function PokemonLocations({ p, onMapLink, onAddCaptureTarget, pla
           de 2. {encounterCeilingNote}
         </p>
       )}
-      {(!isFeebas || encounters.length > 0) && (
+      {(!isFeebas || allEncounters.length > 0) && (
         <footer className="wiki-location-footer">
           <span className="wiki-original-link" title={locations.source.name}>
             Dados do jogo · {formatSourceDate(locations.source.extractedAt)}

@@ -104,6 +104,7 @@ test('sync completo preserva os campos PT dos itens e os rótulos de release sem
   source('data/abilities', {});
   source('data/pue_habilidades', {});
   source('data/breeder_level', { egg_ivs: [], egg_inherit: {}, above_avg_min: 25 });
+  source('data/pue_pesca', {});
 
   run('2026-12-21');
   const catalogue = read('pba-game-catalogues');

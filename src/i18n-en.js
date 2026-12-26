@@ -4347,6 +4347,17 @@ export const EN_DICTIONARY = {
   'peso dentro da tabela de nadadores': 'weight in the swimmers table',
   'peso do slot:': 'slot weight:',
   'Peso do slot:': 'Slot weight:',
+  'Chance de encontro:': 'Encounter chance:',
+  Comum: 'Common',
+  Incomum: 'Uncommon',
+  Raro: 'Rare',
+  'Ultra raro': 'Ultra rare',
+  Lendário: 'Legendary',
+  Passivo: 'Passive',
+  Agressivo: 'Aggressive',
+  'Tende a fugir': 'Tends to flee',
+  'A chance é a parte do Pokémon no total da tabela de encontros daquele local e método, calculada dos arquivos do PUE. Nas tabelas que escalam com o nível da equipe e nos encontros que só aparecem com chuva, o jogo não define uma chance fixa — nesses casos, mostramos o peso do slot.':
+    'The chance is the Pokémon’s share of the total encounter table for that place and method, computed from the PUE files. In tables that scale with your party level and in encounters that only appear in the rain, the game defines no fixed chance — in those cases, we show the slot weight.',
   'Peso é o valor do slot de encontro, não uma porcentagem de chance.':
     'Weight is the encounter slot value, not a percentage chance.',
   'peso não informado': 'weight not provided',
