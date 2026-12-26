@@ -1038,9 +1038,11 @@ export default function WorldMap({
                                 ? e.method
                                 : e.disguised
                                   ? 'Disfarçado'
-                                  : Number.isFinite(e.weight)
-                                    ? `Peso ${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(e.weight)}`
-                                    : `${formatChance(e.chance)}${e.estimated ? ' estimada · Coop' : ''}`}
+                                  : Number.isFinite(e.chance)
+                                    ? `${formatChance(e.chance)}${e.estimated ? ' estimada · Coop' : ''}`
+                                    : Number.isFinite(e.weight)
+                                      ? `Peso ${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(e.weight)}`
+                                      : ''}
                             </b>
                             {!e.note && (
                               <span title={periodLabels[e.period]}>
@@ -1075,9 +1077,12 @@ export default function WorldMap({
                 </p>
               </div>
             )}
-            {records.some((record) => Number.isFinite(record.weight)) && (
+            {records.some(
+              (record) => !Number.isFinite(record.chance) && Number.isFinite(record.weight),
+            ) && (
               <p className="map-weight-note">
-                Peso é o valor do slot de encontro, não uma porcentagem de chance.
+                Nas linhas sem chance fixa (a tabela escala com o time ou depende do clima), Peso é
+                o valor do slot de encontro, não uma porcentagem de chance.
               </p>
             )}
             {records.some(({ scalesWithParty }) => scalesWithParty) && (

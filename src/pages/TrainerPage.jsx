@@ -27,6 +27,7 @@ import {
 } from '../components/SavePersonalPanel.jsx';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import TrainerHome, { TrainerHeroCard } from '../components/TrainerHome.jsx';
+import SaveEnrichment from '../components/SaveEnrichment.jsx';
 import { TRAINER_TOOLS, trainerHomeModel } from '../trainerHome.js';
 import { chapters } from '../data/guide';
 import { typeNames, typeColors, pad } from '../lib';
@@ -412,13 +413,16 @@ export default function TrainerPage({
         onCustomize={() => openTool('customize')}
       />
       {tab === 'home' ? (
-        <TrainerHome
-          model={homeModel}
-          manual={manualHome}
-          onSelectTab={openTool}
-          navigate={navigate}
-          onPokemon={onPokemon}
-        />
+        <>
+          <TrainerHome
+            model={homeModel}
+            manual={manualHome}
+            onSelectTab={openTool}
+            navigate={navigate}
+            onPokemon={onPokemon}
+          />
+          <SaveEnrichment saveResumo={saveResumo} onOpenCard={() => openTool('card')} />
+        </>
       ) : (
         <div className="trainer-tool-view">
           <nav className="trainer-back" aria-label="Navegação do Meu Treinador">

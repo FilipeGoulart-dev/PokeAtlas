@@ -313,7 +313,7 @@ test('map searches game-table encounters, filters time and opens capture details
   await expect(page.locator('.destination-panel h2')).toHaveText('Viridian Forest');
   await expect(page.locator('.map-encounter')).toHaveCount(3);
   await expect(page.locator('.map-encounter').filter({ hasText: 'Nv. 4–6' })).toContainText(
-    'Peso 0,3',
+    '0,3%',
   );
   await page.getByLabel('Horário dos encontros no mapa').selectOption('dia');
   await expect(page.locator('.map-encounter')).toHaveCount(3);

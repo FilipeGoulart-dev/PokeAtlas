@@ -276,7 +276,7 @@ test('PUE 1.0.11 mostra os pesos e marcos do Safári e os adversários do ginás
   });
   await expect(
     safari.getByRole('button', { name: /Ver captura de Tauros em.*manada/ }),
-  ).toContainText('Peso 10');
+  ).toContainText('10%');
 
   await page.goto('/#leaders');
   await page.getByRole('tab', { name: /^Adversários/ }).click();

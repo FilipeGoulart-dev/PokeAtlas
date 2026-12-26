@@ -355,12 +355,12 @@ function FishingTab() {
           detail="Supondo que nenhum peixe escape: a corrente sobe a cada fisgada vencida."
         />
         <ResultCard
-          label="Peso dentro da faixa"
+          label="Chance dentro da faixa"
           value={pct(target?.chanceNaFaixa)}
           detail={
             mult > 1
-              ? `Com corrente ${int(corrente)}, raros pesam ${mult.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}×. Sem corrente seria ${pct(bandChances(entries, 0).find((entry) => entry.especie === activeSpecies)?.chanceNaFaixa)}.`
-              : 'É o peso da espécie entre os Pokémon da faixa, antes de descontar o tesouro.'
+              ? `Com corrente ${int(corrente)}, raros têm chance ${mult.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}×. Sem corrente seria ${pct(bandChances(entries, 0).find((entry) => entry.especie === activeSpecies)?.chanceNaFaixa)}.`
+              : 'É a chance da espécie entre os Pokémon da faixa, antes de descontar o tesouro.'
           }
         />
         <ResultCard
@@ -435,7 +435,7 @@ function FishingTab() {
         o lançamento que chega ao sorteio (a sombra mordeu). Errar o tempo da fisgada ou perder o
         cabo de guerra não entra na conta — e, se o peixe fugir, a corrente zera. A corrente também
         zera ao trocar de zona e só existe na sessão. Se a faixa escolhida estiver vazia numa zona,
-        o jogo sorteia na faixa mais rasa seguinte. Pesos e zonas são os dados de pesca já
+        o jogo sorteia na faixa mais rasa seguinte. Chances e zonas são os dados de pesca já
         sincronizados na wiki (PUE {FISHING._meta.versao_jogo}, conferidos idênticos aos da{' '}
         {PUE_VERSION}: {FISHING._meta.contagens.registros} registros em{' '}
         {FISHING._meta.contagens.zonas} zonas).

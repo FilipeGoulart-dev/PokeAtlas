@@ -716,7 +716,7 @@ function stepText(step) {
 
 function baseRouteText(route) {
   if (route.kind === 'wild')
-    return `em ${route.location} · Peso ${formatWeight(route.weight)} · ${encounterLevelLabel(route)}`;
+    return `em ${route.location} · ${route.chance != null ? formatChance(route.chance) : `Peso ${formatWeight(route.weight)}`} · ${encounterLevelLabel(route)}`;
   if (route.kind === 'static') return `no encontro especial em ${route.place}`;
   if (route.kind === 'fishing')
     return `pescando em ${route.zone}${route.chancePct != null ? ` · ${formatChance(route.chancePct)} na faixa` : ''}`;
@@ -727,7 +727,7 @@ function baseRouteText(route) {
 function obtainText(route, targetName) {
   if (!route) return null;
   if (route.kind === 'wild')
-    return `Onde pegar: ${route.location} · Peso ${formatWeight(route.weight)} · ${periodLabels[route.period] || 'Qualquer horário'} · ${encounterLevelLabel(route)}`;
+    return `Onde pegar: ${route.location} · ${route.disguised ? 'Disfarçado' : route.chance != null ? formatChance(route.chance) : `Peso ${formatWeight(route.weight)}${route.scalesWithParty ? ' (a tabela escala com o time, sem chance fixa)' : ''}`} · ${periodLabels[route.period] || 'Qualquer horário'} · ${encounterLevelLabel(route)}`;
   if (route.kind === 'static')
     return `Encontro especial: ${route.place} · ${route.method}${route.level ? ` · Nv. ${route.level}` : ''}`;
   if (route.kind === 'fishing')
