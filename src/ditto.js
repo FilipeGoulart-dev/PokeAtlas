@@ -1,8 +1,9 @@
 import dittoData from './data/pue-ditto.json' with { type: 'json' };
 
-// Ditto disfarçado (#ditto): mecânica do PUE 1.0.11, minerada de
-// data/pue_ditto.json, das tabelas de data/encounters/*.json e do script
-// arena_advanced/ditto.gd (funções antes/escolher/depois/revelado).
+// Ditto disfarçado (#ditto): mecânica do PUE minerada na 1.0.11 e
+// revalidada na 1.0.15, de data/pue_ditto.json, das tabelas de
+// data/encounters/*.json e do script arena_advanced/ditto.gd (funções
+// antes/escolher/depois/revelado).
 //
 // O que a fonte diz:
 // - Todo Ditto selvagem nasce disfarçado de outra espécie e só vira Ditto na
@@ -26,6 +27,15 @@ import dittoData from './data/pue-ditto.json' with { type: 'json' };
 //   aparecem de outro jeito no jogo, sem lendários) e cão lendário 2%
 //   (só Entei, Raikou e Suicune; no máximo um vivo por vez; em vez de ficar
 //   na área de spawn, ele anda pelo mapa de zona em zona).
+// - 1.0.15 (revalidação de 25 dez 2026): os dados (pue_ditto.json, tabelas
+//   de encontros e as constantes 82/16/2, 0,4% e 5%) seguem idênticos; o
+//   script mudou só no cão lendário: o nível dele aparece como "??" na
+//   placa, na inspeção e na luta (nivel_oculto/nivel/texto_nivel) e ele
+//   ficou arisco (classe Andarilho.passo): percebe o treinador a 9,5 m
+//   (correndo ou montado) ou 5,5 m (andando), encara, grita e foge em
+//   arrancadas de 10 m/s; 4 arrancadas seguidas cansam (5,5 s parado),
+//   encurralado ele para por 3,5 s e nunca foge para além de 14 m do mato
+//   da zona onde nasceu.
 
 export const DITTO_DATA = dittoData;
 export const DITTO_VERSION = dittoData.versao;

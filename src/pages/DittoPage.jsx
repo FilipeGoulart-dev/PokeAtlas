@@ -14,8 +14,10 @@ import {
 } from '../ditto.js';
 import './DittoPage.css';
 
-// Guia curto do Ditto disfarçado (#ditto): mecânica da 1.0.11 minerada de
-// data/pue_ditto.json, das tabelas de encontros e de arena_advanced/ditto.gd.
+// Guia curto do Ditto disfarçado (#ditto): mecânica minerada na 1.0.11 e
+// revalidada na 1.0.15 (dados idênticos; cão lendário com nível oculto e
+// fuga novos na 1.0.15), de data/pue_ditto.json, das tabelas de encontros
+// e de arena_advanced/ditto.gd.
 // Os detalhes completos da análise estão no cabeçalho de src/ditto.js.
 
 export default function DittoPage({ onPokemon }) {
@@ -77,7 +79,8 @@ export default function DittoPage({ onPokemon }) {
             <EyeOff size={16} /> Sem pista — quase
           </h3>
           <p>
-            Nada no comportamento denuncia o disfarce. A única exceção:{' '}
+            Nada no comportamento denuncia o disfarce — a não ser o cão lendário, na última faixa
+            abaixo. A exceção visual:{' '}
             <strong>
               {Math.round(DITTO_MECANICA.shinyFalso * 100)}% dos disfarçados têm a cor de um shiny,
               mas sem o brilho
@@ -123,7 +126,13 @@ export default function DittoPage({ onPokemon }) {
           <p>
             {CAES.join(', ')} — os únicos lendários que viram disfarce. Só um pode estar vivo por
             vez, e em vez de ficar na área onde nasceu, ele <strong>anda pelo mapa inteiro</strong>,
-            de zona em zona.
+            de zona em zona. Ele se entrega em dois sinais: o nível aparece como{' '}
+            <strong>“??”</strong> na placa, na inspeção e na luta, e ele é <strong>arisco</strong> —
+            se você chega perto, ele encara, solta o grito e foge em arrancadas mais rápidas que a
+            sua corrida (chegar andando deixa você se aproximar mais do que vir correndo ou
+            montado). Depois de quatro arrancadas seguidas, ele cansa e para por alguns segundos: é
+            a hora de alcançar. Encurralado, sem ter para onde fugir, ele também para — e nunca se
+            afasta muito do mato da zona onde nasceu.
           </p>
         </article>
       </div>

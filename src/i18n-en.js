@@ -10797,7 +10797,7 @@ export const EN_DICTIONARY = {
   'Carregando grupos de ovo…': 'Loading egg groups…',
   // Ditto disfarçado (#ditto)
   'Ditto disfarçado': 'Disguised Ditto',
-  'CURIOSIDADE · PUE 1.0.11': 'CURIOSITY · PUE 1.0.11',
+  'CURIOSIDADE · PUE 1.0.15': 'CURIOSITY · PUE 1.0.15',
   'No Pokémon Ultimate Evolved,': 'In Pokémon Ultimate Evolved,',
   'todo Ditto selvagem nasce disfarçado': 'every wild Ditto is born in disguise',
   'de outra espécie — e só vira Ditto quando é':
@@ -10813,8 +10813,8 @@ export const EN_DICTIONARY = {
   'O disfarce vale para tudo que você enxerga: sprite, nome, tipos e golpes. A Pokédex também só registra o Ditto como visto quando o disfarce cai — antes disso, ela mostra a espécie do disfarce.':
     'The disguise covers everything you can see: sprite, name, types and moves. The Pokédex also only records Ditto as seen when the disguise drops — before that, it shows the disguise\u2019s species.',
   'Sem pista — quase': 'No tell — almost',
-  'Nada no comportamento denuncia o disfarce. A única exceção:':
-    'Nothing in its behaviour gives the disguise away. The only exception:',
+  'Nada no comportamento denuncia o disfarce — a não ser o cão lendário, na última faixa abaixo. A exceção visual:':
+    'Nothing in its behaviour gives the disguise away — except for the legendary beast, in the last band below. The visual exception:',
   '5% dos disfarçados têm a cor de um shiny, mas sem o brilho':
     '5% of disguised Dittos have a shiny\u2019s colours, but without the sparkle',
   'de shiny. Viu um “shiny” que não brilhou ao aparecer? Pode ser um Ditto. Um Ditto shiny de verdade, por outro lado, brilha normalmente — com a paleta shiny do disfarce.':
@@ -10834,7 +10834,13 @@ export const EN_DICTIONARY = {
   '— os únicos lendários que viram disfarce. Só um pode estar vivo por vez, e em vez de ficar na área onde nasceu, ele':
     '— the only legendaries that become disguises. Only one can be alive at a time, and instead of staying in the area where it spawned, it',
   'anda pelo mapa inteiro': 'roams the whole map',
-  ', de zona em zona.': ', from zone to zone.',
+  ', de zona em zona. Ele se entrega em dois sinais: o nível aparece como':
+    ', from zone to zone. It gives itself away through two tells: its level appears as',
+  'na placa, na inspeção e na luta, e ele é':
+    'on its nameplate, on inspection and in battle, and it is',
+  arisco: 'skittish',
+  '— se você chega perto, ele encara, solta o grito e foge em arrancadas mais rápidas que a sua corrida (chegar andando deixa você se aproximar mais do que vir correndo ou montado). Depois de quatro arrancadas seguidas, ele cansa e para por alguns segundos: é a hora de alcançar. Encurralado, sem ter para onde fugir, ele também para — e nunca se afasta muito do mato da zona onde nasceu.':
+    '— if you come close, it faces you, cries out and flees in dashes faster than your run (coming on foot lets you get closer than arriving running or mounted). After four dashes in a row, it gets tired and stops for a few seconds: that is the moment to reach it. Cornered, with nowhere to flee, it also stops — and it never strays far from the grass of the zone where it was born.',
   'Onde ele se esconde': 'Where it hides',
   'Nessas áreas, qualquer Pokémon selvagem de terra que aparece tem':
     'In these areas, every wild land Pokémon that appears has',

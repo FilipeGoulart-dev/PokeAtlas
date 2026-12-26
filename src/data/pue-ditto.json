@@ -1,6 +1,6 @@
 {
-  "versao": "1.0.11",
-  "fonte": "PUE 1.0.11 — data/pue_ditto.json, data/encounters/*.json e arena_advanced/ditto.gd",
+  "versao": "1.0.15",
+  "fonte": "PUE 1.0.15 — data/pue_ditto.json, data/encounters/*.json e arena_advanced/ditto.gd (mecânica minerada na 1.0.11; dados idênticos na 1.0.15 e comportamento do cão lendário novo na 1.0.15)",
   "mecanica": {
     "chanceFurtiva": 0.004,
     "faixaLocal": 82,
