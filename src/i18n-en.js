@@ -6189,6 +6189,7 @@ export const EN_DICTIONARY = {
   'Mapa interno': 'Inner map',
   'Dados do jogo · PUE 1.0.11': 'Game data · PUE 1.0.11',
   'Dados do jogo · PUE 1.0.14': 'Game data · PUE 1.0.14',
+  'Dados do jogo · PUE 1.0.15': 'Game data · PUE 1.0.15',
   'Sublocais e clareiras': 'Sub-areas and clearings',
   Treinadores: 'Trainers',
   Entradas: 'Entrances',

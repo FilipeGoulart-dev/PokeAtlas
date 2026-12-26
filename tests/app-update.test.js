@@ -81,7 +81,7 @@ test('a URL de conferência leva carimbo anti-cache e respeita a base', () => {
 });
 
 test('versão dos dados vigente é o maior selo do pue-release.json', () => {
-  assert.equal(dataVersionOf(release), '1.0.14');
+  assert.equal(dataVersionOf(release), '1.0.15');
   assert.equal(
     dataVersionOf({ movesItemsVersion: '1.0.9', leadersVersion: '1.0.14', currentVersion: '1.0.11' }),
     '1.0.14',
