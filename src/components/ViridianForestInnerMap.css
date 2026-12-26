@@ -184,15 +184,6 @@
 .vf-clearing-glow {
   fill: url(#vf-glow);
   mix-blend-mode: screen;
-  animation: vf-glow-pulse 6.5s ease-in-out infinite alternate;
-}
-@keyframes vf-glow-pulse {
-  from {
-    opacity: 0.55;
-  }
-  to {
-    opacity: 0.95;
-  }
 }
 .vf-clearing-pool {
   fill: #f2d98a;
@@ -222,52 +213,15 @@
   stroke-linecap: round;
   opacity: 0.55;
   filter: blur(1.6px);
-  animation: vf-smoke-rise 7s ease-in-out infinite alternate;
-}
-@keyframes vf-smoke-rise {
-  from {
-    opacity: 0.35;
-    transform: translateY(2px);
-  }
-  to {
-    opacity: 0.65;
-    transform: translateY(-3px);
-  }
 }
 .vf-firefly {
   fill: #ffe9a8;
   filter: drop-shadow(0 0 3px #f7cf72);
-  animation: vf-firefly-drift 7s ease-in-out infinite alternate;
-}
-@keyframes vf-firefly-drift {
-  from {
-    transform: translate(0, 0);
-    opacity: 0.35;
-  }
-  to {
-    transform: translate(var(--vf-dx, 8px), var(--vf-dy, -10px));
-    opacity: 1;
-  }
 }
 .vf-beams polygon {
   fill: url(#vf-beam);
   opacity: 0.16;
   mix-blend-mode: screen;
-  animation: vf-beam-breathe 11s ease-in-out infinite alternate;
-}
-.vf-beams polygon:nth-child(2) {
-  animation-delay: 3.5s;
-}
-.vf-beams polygon:nth-child(3) {
-  animation-delay: 7s;
-}
-@keyframes vf-beam-breathe {
-  from {
-    opacity: 0.09;
-  }
-  to {
-    opacity: 0.2;
-  }
 }
 .vf-vignette {
   fill: url(#vf-vignette);

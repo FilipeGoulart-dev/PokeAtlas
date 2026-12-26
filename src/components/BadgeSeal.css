@@ -103,24 +103,7 @@
   -webkit-mask-position: center;
   mask-position: center;
   mix-blend-mode: screen;
-  animation: badge-gem-sweep 5.2s ease-in-out infinite;
-  animation-delay: var(--badge-shine-delay);
 }
-
-@keyframes badge-gem-sweep {
-  0% {
-    background-position:
-      115% 0,
-      115% 0;
-  }
-  42%,
-  100% {
-    background-position:
-      -15% 0,
-      -15% 0;
-  }
-}
-
 /* Cintilações pontuais nas facetas: estrelinha de 4 pontas que acende e
    apaga, em dois pontos desencontrados da varredura e entre insígnias. */
 .badge-gem-spark {
@@ -132,7 +115,6 @@
   clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
   opacity: 0;
   transform: scale(0.35);
-  animation: badge-gem-sparkle 2.6s ease-in-out infinite;
 }
 
 .badge-gem-spark-a {
@@ -148,20 +130,6 @@
   height: 26%;
   animation-delay: calc(var(--badge-shine-delay) + 1.9s);
 }
-
-@keyframes badge-gem-sparkle {
-  0%,
-  72%,
-  100% {
-    opacity: 0;
-    transform: scale(0.35);
-  }
-  84% {
-    opacity: 0.9;
-    transform: scale(1);
-  }
-}
-
 /* Faltante: só o desenho, em contorno branco (sombra leve para o traço
    branco continuar legível também no tema claro). Sem brilho nenhum. */
 .trainer-badge:not(.won) svg {
