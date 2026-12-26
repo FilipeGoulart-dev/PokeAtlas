@@ -264,6 +264,145 @@ const fishingLocations = {
   species: fishingSpecies,
 };
 writeFileSync(new URL('pue-fishing-encounters.json', out), JSON.stringify(fishingLocations) + '\n');
+// ---------------------------------------------------------------------------
+// Locais de treinamento por tipo (pue-training-locations.json):
+// para cada tabela de encontros (arquivo + modo) e cada faixa de pesca
+// (zona + faixa da vara), e para cada um dos 18 tipos de ataque:
+//   score = Σ (fatia da espécie na tabela) × (melhor eficácia do tipo contra
+//           a espécie) × base_exp da espécie × nível médio da faixa dela,
+// com a fatia como fração (peso ÷ soma dos pesos da mesma tabela, todos os
+// horários — é a fatia nominal da tabela, distinta da chance por período da
+// ficha). Registros condicionados ao clima (weather) ficam fora das fatias:
+// sem chance fixa, como na regra da ficha. Tabelas pue_scale entram com a
+// fatia nominal dos pesos e a marca scaledWithParty: a composição real
+// varia com a faixa de nível da equipe (pue_band), então o score delas é
+// nominal, nunca uma chance. Pesca entra como local próprio por faixa:
+// a vara define a tabela, com pool e níveis disjointos dos encontros de
+// terra/água do mesmo lugar.
+// weakPct = % dos encontros com eficácia ≥ 2× do tipo escolhido (ataque);
+// dangerPct = % dos encontros cuja espécie tem algum tipo ≥ 2× contra o
+// tipo escolhido sozinho (defesa de tipo único).
+// ---------------------------------------------------------------------------
+const typeChartData = read(join(root, 'data', 'types.json'));
+const TYPE_IDS = Object.keys(typeChartData.colors ?? typeChartData.chart ?? {});
+const typeEff = (attack, defTypes) =>
+  defTypes.reduce((mult, def) => mult * (typeChartData.chart[attack]?.[def] ?? 1), 1);
+const round2 = (value) => Math.round(value * 100) / 100;
+function trainingByType(rows) {
+  const byType = {};
+  for (const type of TYPE_IDS) {
+    let score = 0;
+    let weakPct = 0;
+    let dangerPct = 0;
+    let avgLevel = 0;
+    const contributions = [];
+    for (const row of rows) {
+      const eff = typeEff(type, row.types);
+      const contribution = (row.sharePct / 100) * eff * row.baseExp * row.meanLevel;
+      score += contribution;
+      avgLevel += (row.sharePct / 100) * row.meanLevel;
+      if (eff >= 2) weakPct += row.sharePct;
+      if (row.types.some((wild) => (typeChartData.chart[wild]?.[type] ?? 1) >= 2))
+        dangerPct += row.sharePct;
+      contributions.push({ ...row, eff, contribution });
+    }
+    contributions.sort((a, b) => b.contribution - a.contribution || a.id - b.id);
+    byType[type] = {
+      score: round2(score),
+      weakPct: round2(weakPct),
+      dangerPct: round2(dangerPct),
+      avgLevel: round2(avgLevel),
+      topSpecies: contributions.slice(0, 3).map((row) => ({
+        id: row.id,
+        name: row.name,
+        sharePct: round2(row.sharePct),
+        effectiveness: row.eff,
+        baseExp: row.baseExp,
+        meanLevel: row.meanLevel,
+        contribution: round2(row.contribution),
+      })),
+    };
+  }
+  return byType;
+}
+function trainingRows(entries) {
+  const total = entries.reduce((sum, entry) => sum + (entry.pue_weight ?? entry.weight), 0);
+  if (total <= 0) return [];
+  return entries.flatMap((entry) => {
+    const data = gameSpecies[entry.species];
+    const id = nationalId.get(normalize(entry.species)) ?? data?.dex_no;
+    if (!id || !data?.types?.length || data.base_exp == null) return [];
+    return [{
+      id,
+      name: entry.species,
+      types: data.types,
+      baseExp: data.base_exp,
+      sharePct: ((entry.pue_weight ?? entry.weight) / total) * 100,
+      meanLevel: (entry.level_range[0] + entry.level_range[1]) / 2,
+    }];
+  });
+}
+const trainingLocationsList = [];
+for (const [tableId, table] of encounterTables) {
+  const byMode = new Map();
+  for (const entry of table.entries) {
+    if (entry.weather) continue;
+    if (!byMode.has(entry.mode)) byMode.set(entry.mode, []);
+    byMode.get(entry.mode).push(entry);
+  }
+  for (const [encounterMode, entries] of byMode) {
+    const rows = trainingRows(entries);
+    if (!rows.length) continue;
+    trainingLocationsList.push({
+      id: `${tableId}:${encounterMode}`,
+      name: encounterPlace(tableId),
+      tableId,
+      kind: 'wild',
+      mode: encounterMode,
+      scaledWithParty: Boolean(table.pue_scale),
+      species: [...new Set(rows.map((row) => row.id))].sort((a, b) => a - b),
+      byType: trainingByType(rows),
+    });
+  }
+}
+for (const [zoneId, zone] of Object.entries(fishingTable)) {
+  if (zoneId.startsWith('_')) continue;
+  for (const band of ['raso', 'medio', 'fundo']) {
+    const rows = trainingRows(zone[band] ?? []);
+    if (!rows.length) continue;
+    trainingLocationsList.push({
+      id: `pesca:${zoneId}:${band}`,
+      name: encounterPlace(zoneId),
+      tableId: zoneId,
+      kind: 'fishing',
+      band,
+      rod: rodLabels[band],
+      scaledWithParty: false,
+      species: [...new Set(rows.map((row) => row.id))].sort((a, b) => a - b),
+      byType: trainingByType(rows),
+    });
+  }
+}
+const trainingLocations = {
+  source: { name: title + ' ' + version, format: 'json', fileName: 'pue-training-locations.json', extractedAt },
+  method: {
+    score: 'Σ (fatia da espécie na tabela, como fração) × melhor eficácia do tipo de ataque contra a espécie × base_exp × nível médio da faixa',
+    share: 'peso do slot ÷ soma dos pesos da mesma tabela (mesmo arquivo + mesmo modo; pesca: mesma zona + mesma faixa), todos os horários — fatia nominal da tabela, não a chance por período da ficha',
+    excluded: 'registros condicionados ao clima (weather) ficam fora das fatias, sem chance fixa',
+    scaledWithParty: 'tabelas que escalam com o nível da equipe entram com a fatia nominal dos pesos e a marca scaledWithParty: true',
+    weakPct: '% dos encontros com eficácia de ataque do tipo escolhido ≥ 2× contra a espécie selvagem',
+    dangerPct: '% dos encontros cuja espécie tem algum tipo com eficácia ≥ 2× contra o tipo escolhido sozinho (defesa de tipo único; contra um Pokémon de tipo duplo o multiplicador pode ser maior)',
+  },
+  types: TYPE_IDS,
+  coverage: {
+    locations: trainingLocationsList.length,
+    wildLocations: trainingLocationsList.filter((entry) => entry.kind === 'wild').length,
+    fishingLocations: trainingLocationsList.filter((entry) => entry.kind === 'fishing').length,
+    scaledLocations: trainingLocationsList.filter((entry) => entry.scaledWithParty).length,
+  },
+  locations: trainingLocationsList,
+};
+writeFileSync(new URL('pue-training-locations.json', out), JSON.stringify(trainingLocations) + '\n');
 const locations = {
   source: { name: title + ' ' + version, format: 'json', fileName: 'game-locations.json', extractedAt },
   coverage: { catalogueSpecies: pokemon.length, speciesWithEncounters: Object.values(species).filter((entry) => entry.encounters.length).length, encounterRecords, encounterTables: tables.length },

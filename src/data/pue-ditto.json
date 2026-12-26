@@ -6,286 +6,379 @@
     "faixaLocal": 82,
     "faixaInedita": 16,
     "faixaCao": 2,
-    "shinyFalso": 0.05
+    "shinyFalso": 0.05,
+    "chanceFurtivaPct": 0.4
   },
   "zonasFurtivas": [
     {
       "rotulo": "Cidade de Celadon (Jardim de Erika)",
       "min": 20,
       "max": 32,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "New Bark Town (juncos)",
       "min": 30,
       "max": 33,
       "periodo": "sempre",
-      "escalaEquipe": true
+      "escalaEquipe": true,
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Floresta de Viridian (Bosque Antigo)",
       "min": 6,
       "max": 10,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Floresta de Viridian (Clareira dos Cervos)",
       "min": 6,
       "max": 9,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Floresta de Viridian (Gigante Caído)",
       "min": 8,
       "max": 10,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Cidade de Pewter (arvoredo e jardim de flores)",
       "min": 5,
       "max": 9,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Cidade de Pewter (Pedreira Antiga)",
       "min": 8,
       "max": 11,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Cidade de Pewter (Piso da Pedreira)",
       "min": 8,
       "max": 10,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 10",
       "min": 11,
       "max": 17,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 10 (rochedos)",
       "min": 12,
       "max": 17,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 11",
       "min": 11,
       "max": 20,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 12",
       "min": 23,
       "max": 28,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 15",
       "min": 25,
       "max": 32,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 16",
       "min": 18,
       "max": 25,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 17",
       "min": 22,
       "max": 38,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 18",
       "min": 24,
       "max": 37,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 21 (gramado)",
       "min": 20,
       "max": 32,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 23",
       "min": 32,
       "max": 44,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 24",
       "min": 8,
       "max": 20,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 25",
       "min": 9,
       "max": 20,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 25 (Promontório do Cabo)",
       "min": 13,
       "max": 19,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 25 (Campo dos Ventos)",
       "min": 13,
       "max": 15,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 26",
       "min": 30,
       "max": 33,
       "periodo": "sempre",
-      "escalaEquipe": true
+      "escalaEquipe": true,
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 3",
       "min": 5,
       "max": 8,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 3 (Prado da Lua)",
       "min": 8,
       "max": 11,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 3 (Trilha do Sopé)",
       "min": 7,
       "max": 11,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 3 (Campo do Sopé)",
       "min": 8,
       "max": 10,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 4",
       "min": 5,
       "max": 15,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 4 (Pequena Cratera)",
       "min": 10,
       "max": 13,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 4 (Vale Inferior)",
       "min": 10,
       "max": 13,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 4 (Campo do Vale)",
       "min": 10,
       "max": 12,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 5",
       "min": 10,
       "max": 16,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Bosques da Rota 5",
       "min": 10,
       "max": 13,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 5 (O Ninho)",
       "min": 12,
       "max": 14,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 5 (Pastagens da Creche Pokémon)",
       "min": 14,
       "max": 17,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 5 (Campo das Ovelhas)",
       "min": 14,
       "max": 17,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 6",
       "min": 10,
       "max": 20,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 6 (bosques)",
       "min": 12,
       "max": 16,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 7",
       "min": 17,
       "max": 22,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 8",
       "min": 15,
       "max": 24,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 8 (bosque)",
       "min": 16,
       "max": 20,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 9",
       "min": 11,
       "max": 17,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 9 (crista)",
       "min": 12,
       "max": 17,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Rota 9 (matagal)",
       "min": 12,
       "max": 17,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Cidade de Vermilion (orla)",
       "min": 12,
       "max": 18,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     },
     {
       "rotulo": "Cidade de Vermilion (bosque leste)",
       "min": 8,
       "max": 15,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chanceMecanicaPct": 0.4,
+      "slotChance": null
     }
   ],
   "zonasDiretas": [
@@ -294,38 +387,52 @@
       "min": 52,
       "max": 61,
       "peso": 11,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chance": 11.46,
+      "pesoTipo": "peso-do-slot"
     },
     {
       "rotulo": "Caverna de Cerulean (1º subsolo)",
       "min": 58,
       "max": 67,
       "peso": 25,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chance": 25.25,
+      "pesoTipo": "peso-do-slot"
     },
     {
       "rotulo": "Rota 13",
       "min": 25,
       "max": 27,
       "peso": 4,
-      "periodo": "sempre"
+      "periodo": "sempre",
+      "chance": 4,
+      "pesoTipo": "peso-do-slot"
     },
     {
       "rotulo": "Rota 14",
       "min": 25,
       "max": 28,
       "peso": 1,
-      "periodo": "dia"
+      "periodo": "dia",
+      "chance": 1,
+      "pesoTipo": "peso-do-slot"
     },
     {
       "rotulo": "Rota 14",
       "min": 25,
       "max": 28,
       "peso": 4,
-      "periodo": "noite"
+      "periodo": "noite",
+      "chance": 4,
+      "pesoTipo": "peso-do-slot"
     }
   ],
-  "caes": ["Entei", "Raikou", "Suicune"],
+  "caes": [
+    "Entei",
+    "Raikou",
+    "Suicune"
+  ],
   "ineditas": [
     "Abomasnow",
     "Absol",
@@ -756,5 +863,6 @@
     "Zoroark",
     "Zorua",
     "Zweilous"
-  ]
+  ],
+  "chanceNota": "zonasDiretas.chance = fatia do slot do próprio Ditto na tabela (peso ÷ soma dos pesos da mesma tabela/modo, de game-locations.json 1.0.15). zonasFurtivas NÃO têm fatia de slot: a linha do Ditto tem peso 0 e nunca é sorteada — a chance é a mecânica do disfarce, 0,4% por surgimento (chanceMecanicaPct), com slotChance: null explícito."
 }
