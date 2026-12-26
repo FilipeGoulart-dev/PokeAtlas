@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import './InnerMap.css';
 import locations from '../data/pba-locations.js';
+import { formatChance } from '../locations.js';
 import { TerrainSymbols, terrainPath } from './InnerMapTerrain.jsx';
 import { floorIdForTable } from './innerMapFloors.js';
 
@@ -56,7 +57,11 @@ export function EncounterList({ table, classPrefix = 'im' }) {
               </span>
               <span>{periodLabel[entry.time] ?? entry.time}</span>
               <span>
-                {entry.disguised ? 'Disfarçado · encontro especial' : 'peso ' + entry.weight}
+                {entry.disguised
+                  ? 'Disfarçado · encontro especial'
+                  : Number.isFinite(entry.chance)
+                    ? formatChance(entry.chance)
+                    : 'peso ' + entry.weight}
               </span>
               {entry.mode === 'swim' && <span>nadando</span>}
               {entry.method && <span>{entry.method}</span>}
@@ -75,8 +80,7 @@ export function EncounterList({ table, classPrefix = 'im' }) {
       {table.note ? <p className={`${classPrefix}-weight-note`}>{table.note}</p> : null}
       {table.entries.length > 0 ? (
         <p className={`${classPrefix}-weight-note`}>
-          {locations.source.name}. O peso é o valor do slot na tabela do jogo, dentro da faixa do
-          horário, sem equivalência direta a uma porcentagem.
+          {locations.source.name}{'. As porcentagens seguem a mesma tabela de encontros do mapa principal. O peso aparece quando não há chance fixa.'}
         </p>
       ) : null}
     </>

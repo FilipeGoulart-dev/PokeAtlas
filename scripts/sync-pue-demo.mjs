@@ -173,6 +173,7 @@ const directory = join(root, 'data', 'encounters');
 const tables = readdirSync(directory).filter((name) => name.endsWith('.json')).sort();
 let encounterRecords = 0;
 const encounterTables = new Map();
+const encounterChances = new WeakMap();
 for (const file of tables) {
   const tableId = file.slice(0, -5);
   const table = read(join(directory, file));
@@ -212,6 +213,7 @@ for (const file of tables) {
     const chance = denominator > 0 && entry.pue_ditto !== 'furtivo'
       ? Math.round(((entry.pue_weight ?? entry.weight) / denominator) * 10000) / 100
       : null;
+    if (chance != null) encounterChances.set(entry, chance);
     species[id].encounters.push({
       location: name + ' (' + conditions.join('; ') + ')',
       min, max, weight: entry.pue_weight ?? entry.weight, period,
@@ -429,6 +431,7 @@ function syncInnerEncounters() {
           min: entry.level_range[0],
           max: entry.level_range[1],
           weight: entry.pue_weight ?? entry.weight,
+          ...(encounterChances.has(entry) ? { chance: encounterChances.get(entry) } : {}),
           time: entry.time ?? 'any',
           behaviour: entry.behaviour ?? 'passive',
           ...(entry.mode === 'swim' ? { mode: 'swim' } : {}),
