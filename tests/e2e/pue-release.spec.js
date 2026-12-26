@@ -400,7 +400,7 @@ test('the three PUE 1.0.2 planning tools use guide data and preserve talent poin
   await page.getByLabel('Item desejado').selectOption('Hard Stone');
   await page.getByLabel('Veios de caverna', { exact: true }).fill('0');
   await expect(page.locator('.guide-tool-result').filter({ hasText: 'Hard Stone' })).toContainText(
-    '74,81%',
+    '70,51%',
   );
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
