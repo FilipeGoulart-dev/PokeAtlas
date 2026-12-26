@@ -213,8 +213,8 @@ export const EN_MAPS = {
     'Level cap for West Valley and the Depths: Lv. 40 with up to four badges. With five, six, seven, and eight badges, the caps are Lv. 45, 48, 52, and 55, respectively. After the Hall of Fame, the cap is Lv. 60.',
   'Floresta principal, a leste: grama alta e trilhas entre os portões sul e norte.':
     'Main forest, to the east: tall grass and trails between the south and north gates.',
-  '. O peso é o valor do slot na tabela do jogo, dentro da faixa do horário, sem equivalência direta a uma porcentagem.':
-    '. Weight is the slot value in the game’s encounter table for that time of day. It does not directly express a percentage.',
+  '. As porcentagens seguem a mesma tabela de encontros do mapa principal. O peso aparece quando não há chance fixa.':
+    '. Percentages use the same encounter table as the world map. Weight is shown when there is no fixed chance.',
   'Entrada a sudoeste do centro da Ilha de Cinnabar.':
     'The entrance is southwest of central Cinnabar Island.',
   'Encontros por câmara:': 'Encounters by chamber:',

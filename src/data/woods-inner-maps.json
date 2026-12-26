@@ -1288,6 +1288,7 @@
        "min": 6,
        "max": 9,
        "weight": 15.9,
+       "chance": 15.9,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -1300,6 +1301,7 @@
        "min": 6,
        "max": 9,
        "weight": 15.9,
+       "chance": 15.9,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -1312,6 +1314,7 @@
        "min": 6,
        "max": 9,
        "weight": 15.9,
+       "chance": 15.9,
        "time": "day",
        "behaviour": "passive"
       },
@@ -1320,6 +1323,7 @@
        "min": 6,
        "max": 8,
        "weight": 10,
+       "chance": 10,
        "time": "day",
        "behaviour": "passive"
       },
@@ -1328,6 +1332,7 @@
        "min": 6,
        "max": 9,
        "weight": 10,
+       "chance": 10,
        "time": "day",
        "behaviour": "passive"
       },
@@ -1336,6 +1341,7 @@
        "min": 7,
        "max": 9,
        "weight": 10,
+       "chance": 10,
        "time": "day",
        "behaviour": "passive"
       },
@@ -1344,6 +1350,7 @@
        "min": 9,
        "max": 10,
        "weight": 10,
+       "chance": 10,
        "time": "day",
        "behaviour": "passive"
       },
@@ -1352,6 +1359,7 @@
        "min": 7,
        "max": 9,
        "weight": 4,
+       "chance": 4,
        "time": "day",
        "behaviour": "passive"
       },
@@ -1360,6 +1368,7 @@
        "min": 8,
        "max": 10,
        "weight": 4,
+       "chance": 4,
        "time": "day",
        "behaviour": "passive"
       },
@@ -1368,6 +1377,7 @@
        "min": 9,
        "max": 10,
        "weight": 4,
+       "chance": 4,
        "time": "day",
        "behaviour": "passive"
       },
@@ -1376,6 +1386,7 @@
        "min": 7,
        "max": 9,
        "weight": 0.3,
+       "chance": 0.3,
        "time": "day",
        "behaviour": "passive"
       },
@@ -1384,6 +1395,7 @@
        "min": 6,
        "max": 9,
        "weight": 28.67,
+       "chance": 28.67,
        "time": "night",
        "behaviour": "passive"
       },
@@ -1392,6 +1404,7 @@
        "min": 7,
        "max": 9,
        "weight": 28.67,
+       "chance": 28.67,
        "time": "night",
        "behaviour": "aggressive"
       },
@@ -1400,6 +1413,7 @@
        "min": 6,
        "max": 9,
        "weight": 28.67,
+       "chance": 28.67,
        "time": "night",
        "behaviour": "aggressive",
        "herd": [
@@ -1412,6 +1426,7 @@
        "min": 6,
        "max": 9,
        "weight": 10,
+       "chance": 10,
        "time": "night",
        "behaviour": "passive"
       },
@@ -1420,6 +1435,7 @@
        "min": 9,
        "max": 10,
        "weight": 4,
+       "chance": 4,
        "time": "night",
        "behaviour": "passive"
       },
@@ -1445,6 +1461,7 @@
        "min": 6,
        "max": 8,
        "weight": 86,
+       "chance": 86,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -1457,6 +1474,7 @@
        "min": 7,
        "max": 9,
        "weight": 10,
+       "chance": 10,
        "time": "day",
        "behaviour": "aggressive",
        "herd": [
@@ -1469,6 +1487,7 @@
        "min": 6,
        "max": 9,
        "weight": 4,
+       "chance": 4,
        "time": "day",
        "behaviour": "passive",
        "herd": [
@@ -1481,6 +1500,7 @@
        "min": 7,
        "max": 9,
        "weight": 50,
+       "chance": 50,
        "time": "night",
        "behaviour": "aggressive",
        "herd": [
@@ -1493,6 +1513,7 @@
        "min": 6,
        "max": 8,
        "weight": 50,
+       "chance": 50,
        "time": "night",
        "behaviour": "aggressive",
        "herd": [
@@ -1522,6 +1543,7 @@
        "min": 8,
        "max": 10,
        "weight": 33,
+       "chance": 33,
        "time": "any",
        "behaviour": "passive"
       },
@@ -1530,6 +1552,7 @@
        "min": 8,
        "max": 10,
        "weight": 33,
+       "chance": 33,
        "time": "any",
        "behaviour": "passive"
       },
@@ -1538,6 +1561,7 @@
        "min": 9,
        "max": 10,
        "weight": 33,
+       "chance": 33,
        "time": "any",
        "behaviour": "passive"
       },
@@ -1546,6 +1570,7 @@
        "min": 10,
        "max": 10,
        "weight": 1,
+       "chance": 1,
        "time": "any",
        "behaviour": "passive"
       },
@@ -1570,6 +1595,7 @@
        "min": 2,
        "max": 4,
        "weight": 23.33,
+       "chance": 23.33,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -1579,6 +1605,7 @@
        "min": 2,
        "max": 4,
        "weight": 23.33,
+       "chance": 23.33,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -1588,6 +1615,7 @@
        "min": 3,
        "max": 4,
        "weight": 23.33,
+       "chance": 23.33,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -1597,6 +1625,7 @@
        "min": 3,
        "max": 6,
        "weight": 10,
+       "chance": 10,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -1606,6 +1635,7 @@
        "min": 3,
        "max": 6,
        "weight": 10,
+       "chance": 10,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"
@@ -1615,6 +1645,7 @@
        "min": 3,
        "max": 6,
        "weight": 10,
+       "chance": 10,
        "time": "any",
        "behaviour": "passive",
        "mode": "swim"

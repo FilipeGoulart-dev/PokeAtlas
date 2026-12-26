@@ -1513,6 +1513,7 @@
        "min": 15,
        "max": 17,
        "weight": 50,
+       "chance": 50,
        "time": "any",
        "behaviour": "passive"
       },
@@ -1521,6 +1522,7 @@
        "min": 13,
        "max": 19,
        "weight": 50,
+       "chance": 50,
        "time": "any",
        "behaviour": "passive"
       }
@@ -1536,6 +1538,7 @@
        "min": 15,
        "max": 17,
        "weight": 50,
+       "chance": 50,
        "time": "any",
        "behaviour": "passive"
       },
@@ -1544,6 +1547,7 @@
        "min": 13,
        "max": 19,
        "weight": 50,
+       "chance": 50,
        "time": "any",
        "behaviour": "passive"
       }
@@ -1559,6 +1563,7 @@
        "min": 15,
        "max": 17,
        "weight": 48,
+       "chance": 48,
        "time": "any",
        "behaviour": "passive"
       },
@@ -1567,6 +1572,7 @@
        "min": 13,
        "max": 19,
        "weight": 48,
+       "chance": 48,
        "time": "any",
        "behaviour": "passive"
       },
@@ -1575,6 +1581,7 @@
        "min": 25,
        "max": 26,
        "weight": 4,
+       "chance": 4,
        "time": "any",
        "behaviour": "passive"
       }
@@ -1597,6 +1604,7 @@
        "min": 15,
        "max": 19,
        "weight": 80,
+       "chance": 80,
        "time": "any",
        "behaviour": "passive"
       },
@@ -1605,6 +1613,7 @@
        "min": 25,
        "max": 28,
        "weight": 10,
+       "chance": 10,
        "time": "any",
        "behaviour": "passive"
       },
@@ -1613,6 +1622,7 @@
        "min": 17,
        "max": 19,
        "weight": 10,
+       "chance": 10,
        "time": "any",
        "behaviour": "passive"
       }
@@ -1968,6 +1978,7 @@
        "min": 26,
        "max": 28,
        "weight": 30,
+       "chance": 30,
        "time": "any",
        "behaviour": "aggressive"
       },
@@ -1976,6 +1987,7 @@
        "min": 15,
        "max": 19,
        "weight": 30,
+       "chance": 30,
        "time": "any",
        "behaviour": "aggressive"
       },
@@ -1984,6 +1996,7 @@
        "min": 14,
        "max": 17,
        "weight": 30,
+       "chance": 30,
        "time": "any",
        "behaviour": "aggressive"
       },
@@ -1992,6 +2005,7 @@
        "min": 14,
        "max": 17,
        "weight": 10,
+       "chance": 10,
        "time": "any",
        "behaviour": "passive"
       }
