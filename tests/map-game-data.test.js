@@ -153,8 +153,8 @@ test('PUE 1.0.3 indexa resgates e ovos de chefe pelo destino confirmado', () => 
   );
 });
 
-test('PUE 1.0.11 integra os pesos e as coordenadas do Vale da Grande Travessia', () => {
-  assert.equal(locations.source.name, 'Project Ultimate Evolved 1.0.11');
+test('PUE 1.0.15 integra os pesos e as coordenadas do Vale da Grande Travessia', () => {
+  assert.equal(locations.source.name, 'Project Ultimate Evolved 1.0.15');
   assert.equal(locations.coverage.encounterTables, 192);
   assert.equal(locations.coverage.encounterRecords, 1440);
   const safari = group('safari');
@@ -174,7 +174,7 @@ test('PUE 1.0.11 integra os pesos e as coordenadas do Vale da Grande Travessia',
   assert.equal(places.flatMap(({ landmarks }) => landmarks ?? []).length, 16);
 });
 
-test('PUE 1.0.11 desloca os encontros de Scyther e Pinsir para o Safári', () => {
+test('PUE 1.0.15 desloca os encontros de Scyther e Pinsir para o Safári', () => {
   for (const id of [123, 127]) {
     const encounters = locations.species[id].encounters;
     assert.ok(encounters.length);

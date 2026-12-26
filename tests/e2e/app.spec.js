@@ -27,7 +27,7 @@ test('search, details, captures and favorites persist', async ({ page }) => {
   await expect(page.locator('.wiki-encounter-list')).toContainText('Floresta de Viridian');
   await expect(page.getByLabel('Jogo e fonte dos encontros')).toHaveCount(0);
   await expect(page.locator('.wiki-encounter-list')).toContainText('Nv. 3–5');
-  await expect(page.locator('.wiki-encounter-list')).toContainText('Peso 10');
+  await expect(page.locator('.wiki-encounter-list')).toContainText('10%');
   await page.getByRole('tab', { name: 'Evoluções' }).click();
   await expect(page.locator('.evolution-line')).toContainText('Raichu');
   await page.keyboard.press('Escape');
@@ -150,13 +150,13 @@ test('game files are the only location source and period filtering still works',
   await page.getByRole('button', { name: 'Ver detalhes de Bulbasaur' }).click();
   await page.getByRole('tab', { name: 'Onde encontrar' }).click();
   await expect(page.getByLabel('Jogo e fonte dos encontros')).toHaveCount(0);
-  // Encontros atuais vêm das tabelas do PUE 1.0.11 (validadas contra o jogo):
-  // Bulbasaur aparece na Floresta de Viridian por peso de slot, sem %.
+  // Encontros atuais vêm das tabelas do PUE 1.0.15 (validadas contra o jogo):
+  // Bulbasaur aparece na Floresta de Viridian com a chance calculada da tabela.
   await expect(page.locator('.wiki-encounter')).toHaveCount(3);
   await expect(page.locator('.wiki-encounter').first()).toContainText(
     'Floresta de Viridian (Bosque Antigo)',
   );
-  await expect(page.locator('.wiki-encounter').first()).toContainText('Peso 0,3');
+  await expect(page.locator('.wiki-encounter').first()).toContainText('0,3%');
   await expect(page.locator('.wiki-encounter').first()).toContainText('Dia');
   await expect(page.locator('.pokemon-locations')).toContainText('Pokémon inicial');
   await expect(page.locator('.pokemon-locations')).toContainText('Dados do jogo');
@@ -187,7 +187,7 @@ test('species with few records show real data instead of missing-import placehol
   await expect(page.locator('.wiki-encounter')).toHaveCount(1);
   await expect(page.locator('.wiki-encounter')).toContainText('Rota 14 (bosque)');
   await expect(page.locator('.wiki-encounter')).toContainText('Nv. 28–30');
-  await expect(page.locator('.wiki-encounter')).toContainText('Peso 0,3');
+  await expect(page.locator('.wiki-encounter')).toContainText('0,3%');
   await expect(page.locator('.pokemon-locations')).not.toContainText('Obtenha por evolução');
   await page.getByRole('button', { name: 'Fechar janela' }).click();
   await page.getByRole('textbox', { name: 'Buscar Pokémon' }).fill('150');
@@ -222,21 +222,21 @@ test('all Caterpie records come from the game tables and retain the compact mobi
     page
       .locator('.wiki-encounter')
       .filter({ hasText: 'Floresta de Viridian (todos os modos de encontro)' }),
-  ).toContainText('Peso 23,85');
+  ).toContainText('23,85%');
   await expect(
     page.locator('.wiki-encounter').filter({ hasText: 'Floresta de Viridian (Bosque Oeste)' }),
-  ).toContainText('Peso 22,85');
+  ).toContainText('22,85%');
   await expect(
     page
       .locator('.wiki-encounter')
       .filter({ hasText: 'Floresta de Viridian (interior do enxame de Butterfree)' }),
-  ).toContainText('Peso 96');
+  ).toContainText('96%');
   expect(await page.locator('.modal').evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(
     true,
   );
 });
 
-test('location cards contain only location, level, weight and time', async ({ page }) => {
+test('location cards contain only location, level, chance and time', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('textbox', { name: 'Buscar Pokémon' }).fill('025');
   await page.getByRole('button', { name: 'Ver detalhes de Pikachu' }).click();
@@ -248,7 +248,7 @@ test('location cards contain only location, level, weight and time', async ({ pa
     'Usina de Energia (encontros visíveis)',
   );
   await expect(rows.first().locator('.wiki-level')).toHaveText('Nv. 17–22');
-  await expect(rows.first().locator('.wiki-chance')).toHaveText('Peso 10');
+  await expect(rows.first().locator('.wiki-chance')).toHaveText('10%');
   await expect(rows.first().locator('.wiki-period')).toHaveText('Qualquer horário');
   await expect(page.locator('.wiki-source-card, .wiki-consulted, .wiki-footnote')).toHaveCount(0);
   await expect(page.locator('.modal .source-note')).toHaveCount(0);
@@ -281,7 +281,7 @@ test('game tables supply previously missing locations without any external data 
   await expect(page.locator('.wiki-encounter')).toHaveCount(1);
   await expect(page.locator('.wiki-encounter')).toContainText('Zona Safari (norte)');
   await expect(page.locator('.wiki-level')).toHaveText('Nv. 38–40');
-  await expect(page.locator('.wiki-chance')).toHaveText('Peso 0,3');
+  await expect(page.locator('.wiki-chance')).toHaveText('0,3%');
   await expect(page.locator('.wiki-period')).toHaveText('Qualquer horário');
   await expect(page.locator('.wiki-pending, .wiki-scope-note')).toHaveCount(0);
   await page.getByRole('button', { name: 'Fechar janela' }).click();
@@ -328,7 +328,7 @@ test('map searches game-table encounters, filters time and opens capture details
     .click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.locator('.pokemon-locations')).toContainText('Floresta de Viridian');
-  await expect(page.locator('.pokemon-locations')).toContainText('Peso 0,3');
+  await expect(page.locator('.pokemon-locations')).toContainText('0,3%');
 });
 
 test('map retains source subareas and unpositioned locations with keyboard markers', async ({
