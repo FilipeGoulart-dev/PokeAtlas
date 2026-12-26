@@ -22,16 +22,29 @@
      off-white azulado (mais claros que o fundo, como o painel é mais claro
      que o fundo no tema escuro), barra lateral entre o fundo e o cartão e
      superfícies internas um degrau abaixo do fundo. */
-  --bg: #dde5ec;
-  --panel: #f0f4f7;
-  --text: #29333c;
-  --muted: #525f6b;
-  --line: #b7c6d2;
-  --orange: #e97850;
+  --bg: #E3EAF1;
+  --panel: #F7FAFC;
+  --surface-2: #EAF0F5;
+  --surface-raised: #FFFFFF;
+  --text: #1E2A33;
+  --muted: #4A5A68;
+  --line: #AFC0CF;
+  --orange: #C8502B;
+  --accent-text: #B24322;
+  --on-accent: #FFFFFF;
   --soft-orange: #fdf0e9;
-  --green: #426956;
-  --sidebar: #e9eff4;
-  --radius: 14px;
+  --green: #2F6650;
+  --success: #2F6650;
+  --sidebar: #EAF0F5;
+  --focus: #B24322;
+  --shadow: 0 1px 3px rgb(20 40 50 / .06);
+  --radius: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
 }
 * {
   box-sizing: border-box;
@@ -72,7 +85,7 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 [role='button']:focus-visible {
-  outline: 3px solid #e9966e;
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 button {
