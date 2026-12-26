@@ -750,3 +750,48 @@
   color: var(--text);
   background: var(--bg);
 }
+
+.catalogue-tm-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 14px;
+}
+
+.catalogue-tm-nav [aria-current='page'] {
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
+}
+
+.move-tutor {
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.move-tutor details {
+  width: 100%;
+  margin-top: auto;
+}
+
+.move-tutor summary {
+  padding-block: 8px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.move-tutor input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.move-tutor-species {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 0;
+  list-style: none;
+}

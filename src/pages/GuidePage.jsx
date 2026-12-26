@@ -538,11 +538,7 @@ export default function GuidePage(props) {
 
   function openJourneyTab(nextTab) {
     setTab(nextTab);
-    document
-      .querySelector(
-        '.journey-tabs [aria-label="' + journeyTabs.find(({ id }) => id === nextTab).label + '"]',
-      )
-      .focus();
+    document.querySelector(`.journey-tabs [data-tab-id="${nextTab}"]`)?.focus();
   }
 
   return (
