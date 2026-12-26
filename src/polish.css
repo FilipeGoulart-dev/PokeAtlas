@@ -712,18 +712,7 @@
     transparent 58%
   );
   transform: translateX(-120%);
-  animation: metal-sheen 4.6s ease-in-out infinite;
   pointer-events: none;
-}
-@keyframes metal-sheen {
-  0%,
-  55% {
-    transform: translateX(-120%);
-  }
-  85%,
-  100% {
-    transform: translateX(120%);
-  }
 }
 .trainer-card-metal .trainer-card-canvas {
   display: block;
@@ -1015,7 +1004,7 @@
   display: block;
   margin-top: 4px;
   font-family: 'DM Sans', sans-serif;
-  font-size: 7.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
   color: #8b938a;

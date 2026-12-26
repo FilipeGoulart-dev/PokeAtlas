@@ -96,7 +96,7 @@
   gap: 2px;
 }
 .pue-map-marker .pue-map-plaque small {
-  font-size: 6px;
+  font-size: 12px;
 }
 .pue-map-marker .pue-map-plaque strong {
   font-size: 9.5px;
@@ -356,7 +356,7 @@
   border-radius: 999px;
   background: var(--soft-orange, var(--bg));
   color: var(--text);
-  font-size: 8.5px;
+  font-size: 12px;
   font-style: normal;
   font-weight: 800;
   white-space: nowrap;

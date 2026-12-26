@@ -11,13 +11,13 @@
 }
 :root[data-theme='dark'] {
   --ink-soft: #b8c7c0;
-  --accent-strong: #f5b18e;
-  --good: #9fd8b0;
+  --accent-strong: #F0A37E;
+  --good: #8FD0A8;
   --good-soft: #20392c;
   --bad: #ffaa9a;
   --bad-soft: #43251f;
   --warn-soft: #3b3122;
-  --surface-2: #233430;
+  --surface-2: #263A34;
 }
 .sr-only {
   position: absolute;
@@ -47,7 +47,7 @@
   margin-top: 10px;
 }
 .nav-group-label {
-  font-size: 8.5px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   font-weight: 700;
   color: var(--ink-soft);
@@ -98,7 +98,7 @@
   margin-bottom: 12px;
 }
 .learnset-switch button span {
-  font-size: 9px;
+  font-size: 12px;
   opacity: 0.8;
 }
 .learnset-table-wrap,
@@ -112,7 +112,8 @@
 .learnset-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
   color: var(--text);
 }
 .learnset-table th,
@@ -123,10 +124,10 @@
   vertical-align: middle;
 }
 .learnset-table thead th {
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--muted);
   background: var(--surface-2);
 }
 .learnset-table td strong {
@@ -134,8 +135,8 @@
   font-weight: 600;
 }
 .learnset-table td small {
-  color: var(--ink-soft);
-  font-size: 10px;
+  color: var(--muted);
+  font-size: 12px;
 }
 .learnset-prefix {
   font-weight: 700;
@@ -165,7 +166,7 @@
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--surface-2);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 .build-headline small {
@@ -182,7 +183,7 @@
 .build-stats {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11px;
+  font-size: 12px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -195,7 +196,7 @@
   border-bottom: 1px solid var(--line);
 }
 .build-stats thead th {
-  font-size: 9px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--ink-soft);
@@ -233,7 +234,7 @@
 }
 .nature-up,
 .nature-down {
-  font-size: 9px;
+  font-size: 12px;
   margin-left: 5px;
 }
 .nature-up {
@@ -266,7 +267,7 @@
   border-radius: 999px;
   background: var(--line);
   color: var(--ink-soft);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
 }
 .segmented.suggested-moves-switch button.active span {
@@ -295,13 +296,13 @@
   font-size: 12px;
 }
 .suggested-moves small {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 .build-reasons {
   margin: 0;
   padding-left: 18px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--ink-soft);
   line-height: 1.6;
 }
@@ -319,7 +320,7 @@
 .nature-sim-field {
   display: grid;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink-soft);
 }
@@ -357,7 +358,7 @@
   margin-top: 12px;
   border-top: 1px solid var(--line);
   padding-top: 10px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .move-learners summary {
   cursor: pointer;
@@ -399,12 +400,12 @@
 }
 .move-learners li span {
   font-weight: 600;
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--text);
 }
 .move-learners li small {
   overflow-wrap: anywhere;
-  font-size: 9.5px;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 .move-learners p {
@@ -422,7 +423,7 @@
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--panel);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink-soft);
   cursor: pointer;
@@ -443,7 +444,7 @@
   padding: 9px 11px;
   border-radius: 9px;
   background: var(--soft-orange);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--accent-strong);
 }
@@ -455,7 +456,7 @@
   background: currentColor;
 }
 .map-caught-tag {
-  font-size: 8.5px;
+  font-size: 12px;
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 999px;
@@ -480,7 +481,7 @@
   border-radius: 999px;
   background: #d94b33;
   color: #fff;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   line-height: 1;
   vertical-align: middle;
@@ -500,7 +501,7 @@
   margin: 10px 0 4px;
 }
 .next-targets-card > p {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 .next-targets-card ul {
@@ -546,7 +547,7 @@
 }
 .next-targets-card li small {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--ink-soft);
   white-space: nowrap;
   overflow: hidden;
@@ -585,7 +586,7 @@
 .transfer-code label {
   display: grid;
   gap: 5px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 .transfer-code textarea {
@@ -609,7 +610,7 @@
   display: flex;
   gap: 6px;
   align-items: center;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--bad);
   background: var(--bad-soft);
   padding: 8px 10px;
@@ -645,7 +646,7 @@
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--panel);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink-soft);
 }
@@ -691,7 +692,7 @@
   image-rendering: pixelated;
 }
 .mini-sprites small {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--bad);
   font-weight: 600;
 }
@@ -780,12 +781,12 @@
 
 .team-slot-main .type-badge,
 .team-picker-grid .type-badge {
-  font-size: 9px;
+  font-size: 12px;
   padding-inline: 4px;
 }
 
 .team-slot-role {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--ink-soft);
   text-align: center;
   line-height: 1.3;
@@ -914,7 +915,7 @@
 }
 .team-save-details dt {
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: 12px;
 }
 .team-save-details dd {
   margin: 0;
@@ -1110,7 +1111,7 @@
 }
 
 .team-picker-grid strong {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text);
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -1118,7 +1119,7 @@
 
 .team-picker-grid small,
 .team-summary-cards small {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 
@@ -1201,7 +1202,7 @@
   border-radius: 7px;
   background: var(--panel);
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .team-defense-legend b,
@@ -1288,7 +1289,7 @@
   flex-wrap: wrap;
   gap: 14px;
   align-items: center;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--ink-soft);
   margin-bottom: 12px;
 }
@@ -1302,7 +1303,7 @@
 .type-matrix {
   border-collapse: collapse;
   width: 100%;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text);
 }
 .type-matrix th,
@@ -1313,7 +1314,7 @@
 }
 .type-matrix thead th {
   background: var(--surface-2);
-  font-size: 9px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-soft);
@@ -1402,7 +1403,7 @@
   border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--panel);
-  font-size: 10px;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 .trainer-picker button.active {
@@ -1446,7 +1447,7 @@
 }
 .matchup-enemy small {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--ink-soft);
   margin-bottom: 3px;
 }
@@ -1458,7 +1459,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1476,7 +1477,7 @@
   padding: 11px 13px;
   border-radius: 10px;
   background: var(--warn-soft);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text);
 }
 .beginner-tip-inline svg {
@@ -1500,7 +1501,7 @@
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--panel);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink-soft);
 }
@@ -1524,7 +1525,7 @@
   align-items: start;
 }
 .ev-stat {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   padding-top: 8px;
 }
@@ -1552,7 +1553,7 @@
 }
 .ev-spot-row strong {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
 }
 .ev-spot-row em {
   font-style: normal;
@@ -1562,7 +1563,7 @@
   display: flex;
   gap: 3px;
   align-items: center;
-  font-size: 9.5px;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 .teammate-suggestions h3 {
@@ -1610,7 +1611,7 @@
   font-size: 12.5px;
 }
 .suggestion-grid small {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 .suggestion-grid .secondary-button {
@@ -1625,7 +1626,7 @@
   justify-items: center;
 }
 .suggestion-actions .text-button {
-  font-size: 10px;
+  font-size: 12px;
   white-space: nowrap;
 }
 .suggestion-obtain {
@@ -1664,7 +1665,7 @@
 }
 .suggestion-detail-button {
   justify-self: start;
-  font-size: 10px;
+  font-size: 12px;
   padding: 0;
 }
 /* ---------- Ferramentas de batalha ---------- */
@@ -1681,7 +1682,7 @@
 .tool-select {
   display: grid;
   gap: 4px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1709,7 +1710,7 @@
   min-height: 40px;
 }
 .tool-controls .segmented button {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 .tool-controls .segmented button.active {
@@ -1734,7 +1735,7 @@
   display: grid;
   justify-items: center;
   gap: 6px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 .type-result-side img {
@@ -1792,7 +1793,7 @@
   align-items: center;
 }
 .profile-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 .profile-label.super {
@@ -1816,7 +1817,7 @@
   min-width: 30px;
   padding: 2px 4px;
   border-radius: 4px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   color: #1c2220;
 }
@@ -1852,13 +1853,14 @@
 .compare-heads small {
   display: block;
   margin-top: 4px;
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 .compare-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -1871,15 +1873,15 @@
 }
 .compare-table thead th {
   background: var(--surface-2);
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--ink-soft);
+  color: var(--muted);
 }
 .compare-table tbody th {
   text-align: center;
-  font-size: 11px;
-  color: var(--ink-soft);
+  font-size: 13.5px;
+  color: var(--muted);
   width: 130px;
 }
 .compare-table td {
@@ -2126,7 +2128,7 @@
     sans-serif;
 }
 .damage-result span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 .damage-result em {
@@ -2245,7 +2247,7 @@
   width: max-content;
 }
 .quiz-stage.is-right .quiz-reveal svg {
-  color: #2f7a4f;
+  color: var(--good);
 }
 .quiz-stage.is-wrong .quiz-reveal svg {
   color: #b23a2a;
@@ -2331,7 +2333,7 @@
   color: var(--text);
 }
 .quiz-side article span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 
@@ -2407,7 +2409,7 @@
   color: var(--text);
 }
 .achievement-grid small {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 .achievement-progress {
@@ -2420,7 +2422,7 @@
 }
 .achievement-progress em {
   font-style: normal;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
@@ -2449,7 +2451,7 @@
   color: var(--text);
 }
 .trainer-stat-cards span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 .trainer-section-title {
@@ -2481,7 +2483,7 @@
 }
 .type-progress em {
   font-style: normal;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-soft);
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -2533,7 +2535,8 @@
 .nuzlocke-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
 }
 .nuzlocke-table th,
 .nuzlocke-table td {
@@ -2544,18 +2547,18 @@
 }
 .nuzlocke-table thead th {
   background: var(--surface-2);
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--ink-soft);
+  color: var(--muted);
 }
 .nuzlocke-table tbody th strong {
   display: block;
   font-size: 12px;
 }
 .nuzlocke-table tbody th small {
-  font-size: 10px;
-  color: var(--ink-soft);
+  font-size: 12px;
+  color: var(--muted);
   font-weight: 400;
 }
 .nuzlocke-table select,
@@ -2589,7 +2592,7 @@
   display: inline-flex;
   gap: 4px;
   align-items: center;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--accent-strong);
   margin-top: 3px;
 }
@@ -2679,6 +2682,15 @@
 .guide-reference-table {
   width: 100%;
   border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.guide-reference-table thead th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: var(--surface-2);
 }
 
 .guide-reference-table caption {
