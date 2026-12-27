@@ -4,26 +4,31 @@
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #141e1d;
-  --panel: #1d2a27;
-  --text: #edf3ef;
-  --muted: #acbcb5;
-  --line: #3a5047;
-  --sidebar: #182420;
-  --orange: #f5b18e;
-  --soft-orange: #3b302a;
-  --green: #99c8ae;
-  --surface-raised: #263831;
-  --accent-text: #f5b18e;
-  --success-text: #add5b5;
-  --focus-ring: #ffc49e;
+  --bg: #14201E;
+  --panel: #1E2E2A;
+  --surface-2: #263A34;
+  --surface-raised: #263A34;
+  --text: #EEF5F1;
+  --muted: #B3C4BC;
+  --line: #3D554B;
+  --sidebar: #263A34;
+  --orange: #F0A37E;
+  --accent-text: #F0A37E;
+  --on-accent: #14201E;
+  --soft-orange: color-mix(in srgb, #F0A37E 16%, #1E2E2A);
+  --green: #8FD0A8;
+  --success: #8FD0A8;
+  --success-text: #8FD0A8;
+  --focus: #F0A37E;
+  --focus-ring: #F0A37E;
+  --shadow: 0 1px 3px rgb(0 0 0 / .3);
   color: var(--text);
   background: var(--bg);
-  scrollbar-color: #587267 var(--bg);
+  scrollbar-color: var(--line) var(--bg);
 }
 [data-theme='dark'] ::selection {
-  background: #a6ceb7;
-  color: #14251c;
+  background: var(--green);
+  color: var(--bg);
 }
 [data-theme='dark'] :is(button, a, input, select, summary, [role='button']):focus-visible {
   outline: 3px solid var(--focus-ring);
@@ -302,8 +307,8 @@
   background: #49342f;
 }
 [data-theme='dark'] .type-badge {
-  color: color-mix(in srgb, var(--type-color) 40%, #fff);
-  background: color-mix(in srgb, var(--type-color) 17%, var(--panel));
+  color: var(--text);
+  background: color-mix(in srgb, var(--type-color) 28%, var(--panel));
 }
 [data-theme='dark'] .detail-hero > .eyebrow {
   color: color-mix(in srgb, var(--poke-color) 35%, #fff);
@@ -379,7 +384,7 @@
   border-color: var(--accent-text);
 }
 [data-theme='dark'] .trainer-avatar-option.selected .trainer-avatar-tile {
-  background: #3b302a;
+  background: var(--soft-orange);
   box-shadow: inset 0 0 0 1px var(--accent-text);
 }
 [data-theme='dark'] .trainer-avatar-option.selected .trainer-avatar-tile > span {

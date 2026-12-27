@@ -163,15 +163,6 @@
   stroke: #eadcff;
 }
 .im-crystal {
-  animation: im-crystal-twinkle 5.5s ease-in-out infinite alternate;
-}
-@keyframes im-crystal-twinkle {
-  from {
-    opacity: 0.72;
-  }
-  to {
-    opacity: 1;
-  }
 }
 .im-rivet {
   fill: #c8d6da;
@@ -179,28 +170,10 @@
 }
 .im-glow {
   mix-blend-mode: screen;
-  animation: im-glow-pulse 6.5s ease-in-out infinite alternate;
-}
-@keyframes im-glow-pulse {
-  from {
-    opacity: 0.55;
-  }
-  to {
-    opacity: 0.95;
-  }
 }
 .im-spark {
   fill: #ffd75e;
   filter: drop-shadow(0 0 4px rgb(255 205 60 / 0.95));
-  animation: im-spark-flicker 3.8s ease-in-out infinite alternate;
-}
-@keyframes im-spark-flicker {
-  from {
-    opacity: 0.25;
-  }
-  to {
-    opacity: 1;
-  }
 }
 .im-habitat rect {
   fill: rgb(94 196 178 / 0.2);

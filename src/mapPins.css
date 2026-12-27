@@ -95,8 +95,12 @@
 .pue-map-marker .pue-plaque-label {
   gap: 2px;
 }
+/* Kicker cartográfico da plaquinha: micro-rótulo do mapa (fora do piso de
+   12px da casca). A 12px a plaquinha crescia e colidia com as vizinhas
+   (Pewter × Índigo, Cerulean × Rota 24); 9px mantém ganho sobre os 6,5px
+   originais sem sobrepor marcadores. */
 .pue-map-marker .pue-map-plaque small {
-  font-size: 6px;
+  font-size: 9px;
 }
 .pue-map-marker .pue-map-plaque strong {
   font-size: 9.5px;
@@ -166,7 +170,7 @@
    nenhuma peça cobrir a vizinha — R24 acima de Cerulean, R19 abaixo de
    Fuchsia e as rotas laterais afastadas das plaquinhas das cidades. */
 .pue-map-marker[data-place='rt_24'] {
-  transform: translate(calc(-50% + 7px), calc(-50% - 11px));
+  transform: translate(calc(-50% + 7px), calc(-50% - 20px));
 }
 .pue-map-marker[data-place='rt_19'] {
   transform: translate(-50%, calc(-50% + 11px));
@@ -214,7 +218,7 @@
   transform: translate(-50%, calc(-50% - 5px));
 }
 .pue-map-marker[data-place='indigo_plateau'] {
-  transform: translate(-50%, calc(-50% - 3px));
+  transform: translate(calc(-50% - 12px), calc(-50% - 14px));
 }
 .pue-map-marker[data-place='viridian_forest'] {
   transform: translate(-50%, calc(-50% - 4px));
@@ -356,7 +360,7 @@
   border-radius: 999px;
   background: var(--soft-orange, var(--bg));
   color: var(--text);
-  font-size: 8.5px;
+  font-size: 12px;
   font-style: normal;
   font-weight: 800;
   white-space: nowrap;

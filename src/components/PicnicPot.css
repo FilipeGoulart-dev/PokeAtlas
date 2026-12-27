@@ -145,31 +145,8 @@
 }
 
 .picnic-pot-zone.is-ready .picnic-steam {
-  animation: picnic-steam-rise 2.4s ease-in-out infinite;
+  opacity: 0.35;
 }
-
-.picnic-pot-zone.is-ready .picnic-steam.s2 {
-  animation-delay: 0.5s;
-}
-
-.picnic-pot-zone.is-ready .picnic-steam.s3 {
-  animation-delay: 1s;
-}
-
-@keyframes picnic-steam-rise {
-  0% {
-    transform: translateY(6px) scale(0.7);
-    opacity: 0;
-  }
-  35% {
-    opacity: 0.55;
-  }
-  100% {
-    transform: translateY(-16px) scale(1.25);
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .picnic-pot-zone.is-ready .picnic-steam {
     animation: none;

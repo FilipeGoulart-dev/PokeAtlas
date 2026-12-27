@@ -5,7 +5,7 @@
 /* ---------- Passe de treinador em metal semi-realista ----------
    Titânio renderizado no mesmo nível das insígnias-pedras: escovado fino,
    iridescência fria, faixa holográfica no topo, bordas chanfradas com
-   luz/sombra e faixa de luz varrendo o metal em loop com pausa. O cartão
+   luz/sombra e faixa de luz fixa sobre o metal (sem animação contínua, Direção A §3.5). O cartão
    fica parado, sem aura/raios/flutuação. Textos escuros gravados no metal
    claro, legíveis nos temas claro e escuro. */
 .trainer-hero-card {
@@ -63,7 +63,6 @@
     transparent 60%
   );
   transform: translateX(-120%);
-  animation: metal-sheen 5.6s ease-in-out infinite;
   pointer-events: none;
   z-index: 1;
 }

@@ -1,7 +1,7 @@
 .onboarding-shell {
   --onb-subtext: #4c5752;
   --onb-accent: #7a4f32;
-  --onb-card-soft: #f2f4ee;
+  --onb-card-soft: var(--surface-2);
   min-height: 100dvh;
   background: var(--bg);
   color: var(--text);
@@ -40,7 +40,7 @@
 .onboarding-brand small {
   display: block;
   font-family: 'DM Sans', sans-serif;
-  font-size: 8.5px;
+  font-size: 12px;
   letter-spacing: 1.4px;
   font-weight: 700;
   color: var(--onb-subtext);

@@ -353,7 +353,7 @@ function App() {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', dark ? '#141e1d' : '#dde5ec');
+      ?.setAttribute('content', dark ? '#14201E' : '#E3EAF1');
     document.documentElement.classList.toggle('still-pokemon', reduced);
   }, [dark, reduced]);
   useEffect(() => {

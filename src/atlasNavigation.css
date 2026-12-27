@@ -15,8 +15,8 @@
   overflow: hidden;
   border: 2px solid transparent;
   border-radius: 10px;
-  background: linear-gradient(153deg, #305e59, #182a35);
-  color: #fff;
+  background: var(--panel);
+  color: var(--text);
   text-align: left;
   cursor: pointer;
 }
@@ -25,7 +25,7 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(0deg, #12202cec, transparent 80%);
+  background: linear-gradient(0deg, var(--surface-2), transparent 80%);
   content: '';
 }
 
@@ -41,7 +41,7 @@
 }
 
 .atlas-feature-tabs button:is(:hover, [aria-selected='true']) {
-  border-color: #80d5bb;
+  border-color: var(--orange);
 }
 
 .atlas-feature-tabs button:focus-visible {
@@ -51,7 +51,7 @@
 
 .atlas-feature-tabs strong {
   font-size: 0.85rem;
-  text-shadow: 0 1px 4px #11212b;
+  text-shadow: 0 1px 4px var(--panel);
 }
 
 .hunt-location-links {

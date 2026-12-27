@@ -125,6 +125,7 @@
   color: var(--muted);
 }
 .odds-table {
+  font-variant-numeric: tabular-nums;
   width: 100%;
   border-collapse: collapse;
   border: 1px solid var(--line);

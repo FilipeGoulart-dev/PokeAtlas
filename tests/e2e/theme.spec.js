@@ -56,9 +56,9 @@ test('saved dark theme applies before the application starts, without a light ba
   await page.route('**/src/main.jsx', (route) => route.abort());
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(20, 30, 29)');
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(20, 32, 30)');
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#141e1d');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#14201E');
 });
 
 test('system preference is the initial theme, but explicit light choice persists', async ({
@@ -70,12 +70,12 @@ test('system preference is the initial theme, but explicit light choice persists
   await page.getByRole('button', { name: 'Ativar tema claro', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'light');
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#dde5ec');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#E3EAF1');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('.pokemon-card').first()).toHaveCSS(
     'background-color',
-    'rgb(240, 244, 247)',
+    'rgb(247, 250, 252)',
   );
 });
 
@@ -148,7 +148,7 @@ test('light palette keeps text readable across the Pokédex and map', async ({ p
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   // Fundo da página no azul nevoeiro e cartão em off-white azulado (não mais
   // branco puro nem quase branco).
-  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(221, 229, 236)');
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(227, 234, 241)');
   // Mede o texto corrido das superfícies novas (fundo, cartões, barra
   // lateral). Os acentos de design do tema claro (cores de tipo, laranja do
   // item ativo, valores em bronze) são pré-existentes e ficam fora desta
@@ -195,7 +195,7 @@ test('dark dialogs, encounters and mobile trainer editor use the same readable s
     '.wiki-period',
     '.location-filter select',
   ]);
-  await expect(page.locator('.modal-close')).toHaveCSS('background-color', 'rgb(38, 56, 49)');
+  await expect(page.locator('.modal-close')).toHaveCSS('background-color', 'rgb(38, 58, 52)');
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Preferências', exact: true }).click();
