@@ -1,0 +1,58 @@
+import { test, expect } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('pokeatlas-onboarded', 'true'));
+  await page.route('https://assets.pokestats.gg/**', (route) => route.abort());
+});
+
+test('página Profissões: guia rápido, 8 cartões e Mesa', async ({ page }) => {
+  await page.goto('/#profissoes');
+  await expect(page.getByRole('heading', { name: 'Profissões', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Guia rápido: como funciona' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'As 8 profissões' })).toBeVisible();
+  await expect(page.locator('.prof-card')).toHaveCount(8);
+  // Mesa: um item fabricável já vem selecionado e a lista plana aparece.
+  await expect(page.getByRole('heading', { name: 'Mesa de Profissões' })).toBeVisible();
+  await expect(page.locator('.prof-flat-row').first()).toBeVisible();
+  // Busca com autocomplete lista itens fabricáveis.
+  await page.getByLabel('Buscar item fabricável pelo nome').fill('a');
+  await expect(page.locator('.prof-suggestions li').first()).toBeVisible();
+  await page.locator('.prof-suggestions li button').first().click();
+  await expect(page.locator('.prof-flat-row').first()).toBeVisible();
+  // Calculadora de XP e textos de apoio.
+  await expect(page.getByRole('heading', { name: 'Calculadora de XP' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Encomendas diárias' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'O Fornecedor' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Duplas recomendadas' })).toBeVisible();
+  await expect(page.locator('.prof-duo-card')).toHaveCount(4);
+});
+
+test('Minhas profissões persiste no localStorage e marca as etapas', async ({ page }) => {
+  await page.goto('/#profissoes');
+  await page.locator('.prof-mine-slot select').first().selectOption({ index: 1 });
+  await page.locator('.prof-mine-slot input').first().fill('50');
+  await expect
+    .poll(() =>
+      page.evaluate(() => localStorage.getItem('pokeatlas-professions-mine')),
+    )
+    .toContain('"level":50');
+  await page.reload();
+  await expect(page.locator('.prof-mine-slot input').first()).toHaveValue('50');
+});
+
+test('nav lateral leva às Profissões', async ({ page }) => {
+  await page.goto('/#pokedex');
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
+  await page.getByRole('button', { name: /Profissões/ }).click();
+  await expect(page).toHaveURL(/#profissoes/);
+  await expect(page.getByRole('heading', { name: 'Profissões', exact: true })).toBeVisible();
+});
+
+test('busca global encontra a página de Profissões', async ({ page }) => {
+  await page.goto('/#pokedex');
+  await page.getByRole('button', { name: /Buscar no PokéAtlas/ }).click();
+  const input = page.getByRole('combobox', { name: /Buscar Pokémon, golpe/ });
+  await input.fill('mesa de profissões');
+  await page.getByRole('option', { name: /Profissões/ }).click();
+  await expect(page).toHaveURL(/#profissoes/);
+});

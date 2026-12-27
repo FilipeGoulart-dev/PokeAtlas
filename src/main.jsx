@@ -28,6 +28,7 @@ import {
   WifiOff,
   Target,
   Fish,
+  Hammer,
   Languages,
   Trophy,
 } from 'lucide-react';
@@ -122,6 +123,8 @@ const MountsPage = lazy(() => import('./pages/MountsPage.jsx'));
 // Ditto disfarçado: guia curto sob demanda, fora do pacote inicial.
 const DittoPage = lazy(() => import('./pages/DittoPage.jsx'));
 const TrainingLocationsPage = lazy(() => import('./pages/TrainingLocationsPage.jsx'));
+// Profissões e Mesa de Profissões: página sob demanda, fora do pacote inicial.
+const ProfessionsPage = lazy(() => import('./pages/ProfessionsPage.jsx'));
 
 const PAGES = [
   'pokedex',
@@ -145,6 +148,7 @@ const PAGES = [
   'montarias',
   'ditto',
   'treinamento',
+  'profissoes',
   'favorites',
 ];
 
@@ -436,6 +440,7 @@ function App() {
         ['agua', 'Pesca e nadadores', Fish, 129],
         ['montarias', 'Guia de Montarias', Compass, 150],
         ['treinamento', 'Locais de treinamento por tipo', Dumbbell, 100],
+        ['profissoes', 'Profissões', Hammer, 150],
         ['guide', 'Guia da jornada', Compass, 1],
       ],
     ],
@@ -486,6 +491,7 @@ function App() {
     montarias: 'Guia de Montarias',
     ditto: 'Ditto disfarçado',
     treinamento: 'Locais de treinamento por tipo',
+    profissoes: 'Profissões',
   }[navPage];
   const openLocations = (id) => {
     setDetailInitialTab('locations');
@@ -967,6 +973,7 @@ function App() {
             {page === 'montarias' && <MountsPage onPokemon={setSelected} />}
             {page === 'ditto' && <DittoPage onPokemon={setSelected} />}
             {page === 'treinamento' && <TrainingLocationsPage onPokemon={setSelected} />}
+            {page === 'profissoes' && <ProfessionsPage />}
             {page === 'trainer' && (
               <TrainerPage
                 key={route}

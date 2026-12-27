@@ -267,6 +267,12 @@ const toolEntries = [
     'treinamento treinar tipo locais xp nivel usina energia terra pedra mill hill galeford pesca vara',
   ],
   [
+    'profissoes',
+    'Profissões',
+    'As 8 profissões e a Mesa de Profissões: receitas, materiais, Fornecedor e XP',
+    'profissoes profissao mesa fabricar receita materiais mineracao botanica tecnico boticario artesao geneticista culinaria pesca fornecedor encomendas xp',
+  ],
+  [
     'trainer/diario',
     'Diário da jornada',
     'Registros da sua jornada',
