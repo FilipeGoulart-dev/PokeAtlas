@@ -37,16 +37,22 @@ const BALL_IDS = [
   'premier_ball',
   'net_ball',
   'nest_ball',
+  'dusk_ball',
+  'heavy_ball',
+  'quick_ball',
+  'repeat_ball',
 ];
 const INGREDIENT_IDS = ['bitter_herbs', 'honey', 'milk', 'rice', 'salt', 'spices'];
 const MUSHROOM_IDS = ['big_mushroom', 'tiny_mushroom'];
 const LIGHT_IDS = [...BERRY_IDS, ...BALL_IDS, ...INGREDIENT_IDS, ...MUSHROOM_IDS];
 
 // 1.1.0 (PR #133): itens que entraram SEM arte por decisão registrada na PR.
-// Cada id sai desta lista quando a arte dele entrar em PUE_ITEM_ART ou
-// PUE_ITEM_ART_CATALOGUE — o teste abaixo falha se um pendente já tiver arte.
+// As 4 bolas novas (dusk_ball, heavy_ball, quick_ball e repeat_ball) saíram
+// desta lista na emenda 1.1.0b da PR #133, com a arte aprovada pelo Filipe
+// em 27 dez 2026. Cada id sai desta lista quando a arte dele entrar em
+// PUE_ITEM_ART ou PUE_ITEM_ART_CATALOGUE: o teste abaixo falha se um
+// pendente já tiver arte.
 const PENDING_ART_IDS_110 = [
-  'heavy_ball', 'repeat_ball', 'dusk_ball', 'quick_ball',
   'copper_ore', 'iron_ore', 'silver_ore', 'gold_ore', 'meteor_shard', 'gem_dust',
   'apricorn', 'medicinal_herb', 'blue_apricorn', 'vigor_root', 'revival_herb',
   'black_apricorn', 'moon_flower', 'kelp', 'dna_sample', 'rare_dna',
@@ -75,15 +81,15 @@ test('light art map covers exactly the picnic/catalogue-light families', () => {
   }
 });
 
-test('catalogue art map completes the game catalogue: 231 with art + 38 pending art from 1.1.0 = 269 items', () => {
+test('catalogue art map completes the game catalogue: 235 with art + 34 pending art from 1.1.0 = 269 items', () => {
   assert.equal(Object.keys(PUE_ITEM_ART_CATALOGUE).length, 201);
   const light = new Set(Object.keys(PUE_ITEM_ART));
   for (const id of Object.keys(PUE_ITEM_ART_CATALOGUE)) {
     assert.ok(!light.has(id), `${id} não pode estar nos dois mapas`);
   }
   const covered = new Set([...light, ...Object.keys(PUE_ITEM_ART_CATALOGUE)]);
-  assert.equal(covered.size, 231);
-  assert.equal(PENDING_ART_IDS_110.length, 38);
+  assert.equal(covered.size, 235);
+  assert.equal(PENDING_ART_IDS_110.length, 34);
   for (const id of PENDING_ART_IDS_110) {
     assert.ok(!covered.has(id), `${id} está como pendente de arte mas já tem arte: retire de PENDING_ART_IDS_110`);
   }
@@ -108,7 +114,7 @@ test('each art entry is an embedded WebP data URL with transparency payload', ()
 
 test('itemImage resolves light-map art for berries, balls, ingredients and mushrooms', () => {
   const targets = gameCatalogues.items.filter((item) => LIGHT_IDS.includes(item.id));
-  assert.equal(targets.length, 30);
+  assert.equal(targets.length, 34);
   for (const item of targets) {
     const image = itemImage(item, []);
     assert.equal(image.kind, 'artwork', item.id);
