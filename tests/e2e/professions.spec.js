@@ -17,6 +17,8 @@ test('página Profissões: guia rápido, 8 cartões e Mesa', async ({ page }) =>
   // Busca com autocomplete lista itens fabricáveis.
   await page.getByLabel('Buscar item fabricável pelo nome').fill('a');
   await expect(page.locator('.prof-suggestions li').first()).toBeVisible();
+  // Subtítulo da sugestão: só o nível requerido, sem o nome da profissão.
+  await expect(page.locator('.prof-suggestions li small').first()).toHaveText(/^Nível \d+$/);
   await page.locator('.prof-suggestions li button').first().click();
   await expect(page.locator('.prof-flat-row').first()).toBeVisible();
   // Calculadora de XP e textos de apoio.
@@ -34,6 +36,28 @@ test('grade navegável filtra por profissão, seleciona item e busca vazia lista
   await expect(page.getByRole('heading', { name: 'Navegar pelos itens' })).toBeVisible();
   // Sem filtro, a grade mostra todas as 92 receitas.
   await expect(page.locator('.prof-browse-card')).toHaveCount(92);
+  // Subtítulo do cartão: só "Nível N" embaixo do nome do item,
+  // sem "Profissão · Nível" (a profissão fica nos chips/cores/selos).
+  const subtitles = await page.locator('.prof-browse-card small').allInnerTexts();
+  expect(subtitles).toHaveLength(92);
+  for (const text of subtitles) expect(text.trim()).toMatch(/^Nível \d+$/);
+  // Nenhum dos 92 cartões fica sem nome de item (as saídas finais, como as
+  // Pokébolas, não estão em MATERIALS e vêm de recipe.saiNome).
+  const browseNames = await page.locator('.prof-browse-name').allInnerTexts();
+  expect(browseNames).toHaveLength(92);
+  for (const name of browseNames) expect(name.trim().length).toBeGreaterThan(0);
+  const cardByName = (name) =>
+    page.locator('.prof-browse-card').filter({ has: page.getByText(name, { exact: true }) });
+  // Exemplos do Filipe, com a grafia PT exata dos dados (saiNome):
+  // poke_ball -> "Poké Bola", great_ball -> "Grande Bola", quick_ball -> "Quick Ball".
+  await expect(cardByName('Poké Bola').locator('small')).toHaveText('Nível 1');
+  await expect(cardByName('Grande Bola').locator('small')).toHaveText('Nível 8');
+  await expect(cardByName('Quick Ball').locator('small')).toHaveText('Nível 34');
+  await expect(cardByName('Liga Metálica').locator('small')).toHaveText('Nível 10');
+  await expect(cardByName('Extrato de Ervas').locator('small')).toHaveText('Nível 12');
+  await expect(cardByName('Gema Lapidada').locator('small')).toHaveText('Nível 16');
+  await expect(page.locator('.prof-browse-card small', { hasText: '·' })).toHaveCount(0);
+  await expect(page.locator('.prof-browse-card small', { hasText: 'Técnico' })).toHaveCount(0);
   // Chip de Culinária reduz a grade às 5 receitas dela.
   await page.locator('.prof-chip', { hasText: 'Culinária' }).click();
   await expect(page.locator('.prof-browse-card')).toHaveCount(5);

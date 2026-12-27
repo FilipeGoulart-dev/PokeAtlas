@@ -196,6 +196,7 @@ export default function ProfessionsPage() {
   const [lang] = useState(() => getStoredLang());
   const L = lang === 'en' ? 'en' : 'pt';
   const pick = (nome) => nome?.[L] ?? nome?.pt ?? '';
+  const outputName = (recipe) => MATERIALS[recipe.sai]?.nome ?? recipe.saiNome;
   const fmt = (value) => formatNumber(value, lang);
 
   const professionById = useMemo(
@@ -226,11 +227,8 @@ export default function ProfessionsPage() {
     // não sabe o nome do item; a lista tem max-height com rolagem.
     if (!needle) return RECIPES;
     return RECIPES.filter((recipe) => {
-      const material = MATERIALS[recipe.sai];
-      return (
-        normalize(material?.nome?.pt).includes(needle) ||
-        normalize(material?.nome?.en).includes(needle)
-      );
+      const nome = outputName(recipe);
+      return normalize(nome?.pt).includes(needle) || normalize(nome?.en).includes(needle);
     }).slice(0, 8);
   }, [query]);
 
@@ -313,7 +311,7 @@ export default function ProfessionsPage() {
 
   const selectRecipe = (recipe) => {
     setSelectedRecipeId(recipe.id);
-    setQuery(pick(MATERIALS[recipe.sai]?.nome));
+    setQuery(pick(outputName(recipe)));
     setShowSuggestions(false);
   };
 
@@ -438,17 +436,13 @@ export default function ProfessionsPage() {
           {showSuggestions && suggestions.length > 0 && (
             <ul className="prof-suggestions" id="prof-suggestions" role="listbox">
               {suggestions.map((recipe) => {
-                const material = MATERIALS[recipe.sai];
-                const profession = professionById.get(recipe.prof);
                 return (
                   <li key={recipe.id} role="option" aria-selected={recipe.id === selectedRecipeId}>
                     <button type="button" onClick={() => selectRecipe(recipe)}>
                       <ItemIcon id={recipe.sai} size={32} />
                       <span>
-                        <strong>{pick(material?.nome)}</strong>
-                        <small>
-                          {pick(profession?.nome)} · Nível {recipe.nivel}
-                        </small>
+                        <strong>{pick(outputName(recipe))}</strong>
+                        <small>{`Nível ${recipe.nivel}`}</small>
                       </span>
                     </button>
                   </li>
@@ -501,7 +495,6 @@ export default function ProfessionsPage() {
         </div>
         <div className="prof-browse-grid">
           {browseRecipes.map((recipe) => {
-            const material = MATERIALS[recipe.sai];
             const profession = professionById.get(recipe.prof);
             const isSelected = recipe.id === selectedRecipeId;
             return (
@@ -514,10 +507,8 @@ export default function ProfessionsPage() {
                 onClick={() => selectRecipeAndScroll(recipe)}
               >
                 <ItemIcon id={recipe.sai} size={44} />
-                <span className="prof-browse-name">{pick(material?.nome)}</span>
-                <small>
-                  {pick(profession?.nome)} · Nível {recipe.nivel}
-                </small>
+                <span className="prof-browse-name">{pick(outputName(recipe))}</span>
+                <small>{`Nível ${recipe.nivel}`}</small>
               </button>
             );
           })}
@@ -577,7 +568,7 @@ export default function ProfessionsPage() {
           <div className="prof-result-head">
             <ItemIcon id={selectedRecipe.sai} size={48} />
             <div>
-              <h3>{pick(MATERIALS[selectedRecipe.sai]?.nome)}</h3>
+              <h3>{pick(outputName(selectedRecipe))}</h3>
               <p>
                 {(() => {
                   const profession = professionById.get(selectedRecipe.prof);
@@ -711,7 +702,7 @@ export default function ProfessionsPage() {
           >
             {xpRecipes.map((recipe) => (
               <option key={recipe.id} value={recipe.id}>
-                {pick(MATERIALS[recipe.sai]?.nome)} · Nível {recipe.nivel}
+                {pick(outputName(recipe))} · Nível {recipe.nivel}
               </option>
             ))}
           </select>
