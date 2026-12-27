@@ -147,6 +147,12 @@ test('todas as missões têm título, NPC, local e resumo disponíveis no modo i
   }
 });
 
+test('rótulo de nível isolado (cartões da Mesa de Profissões) vira Level N', () => {
+  assert.equal(translateText('Nível 1', EN_DICTIONARY), 'Level 1');
+  assert.equal(translateText('Nível 8', EN_DICTIONARY), 'Level 8');
+  assert.equal(translateText('Nível 34', EN_DICTIONARY), 'Level 34');
+});
+
 test('o mapa traduz condições, contagens e rótulos compostos', () => {
   assert.equal(
     translateText('Fishing: 7 espécies em 1 zona (15 registros)', EN_DICTIONARY),

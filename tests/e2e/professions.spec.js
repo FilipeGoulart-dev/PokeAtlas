@@ -1,0 +1,106 @@
+import { test, expect } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('pokeatlas-onboarded', 'true'));
+  await page.route('https://assets.pokestats.gg/**', (route) => route.abort());
+});
+
+test('página Profissões: guia rápido, 8 cartões e Mesa', async ({ page }) => {
+  await page.goto('/#profissoes');
+  await expect(page.getByRole('heading', { name: 'Profissões', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Guia rápido: como funciona' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'As 8 profissões' })).toBeVisible();
+  await expect(page.locator('.prof-card')).toHaveCount(8);
+  // Mesa: um item fabricável já vem selecionado e a lista plana aparece.
+  await expect(page.getByRole('heading', { name: 'Mesa de Profissões' })).toBeVisible();
+  await expect(page.locator('.prof-flat-row').first()).toBeVisible();
+  // Busca com autocomplete lista itens fabricáveis.
+  await page.getByLabel('Buscar item fabricável pelo nome').fill('a');
+  await expect(page.locator('.prof-suggestions li').first()).toBeVisible();
+  // Subtítulo da sugestão: só o nível requerido, sem o nome da profissão.
+  await expect(page.locator('.prof-suggestions li small').first()).toHaveText(/^Nível \d+$/);
+  await page.locator('.prof-suggestions li button').first().click();
+  await expect(page.locator('.prof-flat-row').first()).toBeVisible();
+  // Calculadora de XP e textos de apoio.
+  await expect(page.getByRole('heading', { name: 'Calculadora de XP' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Encomendas diárias' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'O Fornecedor' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Duplas recomendadas' })).toBeVisible();
+  await expect(page.locator('.prof-duo-card')).toHaveCount(4);
+});
+
+test('grade navegável filtra por profissão, seleciona item e busca vazia lista tudo', async ({
+  page,
+}) => {
+  await page.goto('/#profissoes');
+  await expect(page.getByRole('heading', { name: 'Navegar pelos itens' })).toBeVisible();
+  // Sem filtro, a grade mostra todas as 92 receitas.
+  await expect(page.locator('.prof-browse-card')).toHaveCount(92);
+  // Subtítulo do cartão: só "Nível N" embaixo do nome do item,
+  // sem "Profissão · Nível" (a profissão fica nos chips/cores/selos).
+  const subtitles = await page.locator('.prof-browse-card small').allInnerTexts();
+  expect(subtitles).toHaveLength(92);
+  for (const text of subtitles) expect(text.trim()).toMatch(/^Nível \d+$/);
+  // Nenhum dos 92 cartões fica sem nome de item (as saídas finais, como as
+  // Pokébolas, não estão em MATERIALS e vêm de recipe.saiNome).
+  const browseNames = await page.locator('.prof-browse-name').allInnerTexts();
+  expect(browseNames).toHaveLength(92);
+  for (const name of browseNames) expect(name.trim().length).toBeGreaterThan(0);
+  const cardByName = (name) =>
+    page.locator('.prof-browse-card').filter({ has: page.getByText(name, { exact: true }) });
+  // Exemplos do Filipe, com a grafia PT exata dos dados (saiNome):
+  // poke_ball -> "Poké Bola", great_ball -> "Grande Bola", quick_ball -> "Quick Ball".
+  await expect(cardByName('Poké Bola').locator('small')).toHaveText('Nível 1');
+  await expect(cardByName('Grande Bola').locator('small')).toHaveText('Nível 8');
+  await expect(cardByName('Quick Ball').locator('small')).toHaveText('Nível 34');
+  await expect(cardByName('Liga Metálica').locator('small')).toHaveText('Nível 10');
+  await expect(cardByName('Extrato de Ervas').locator('small')).toHaveText('Nível 12');
+  await expect(cardByName('Gema Lapidada').locator('small')).toHaveText('Nível 16');
+  await expect(page.locator('.prof-browse-card small', { hasText: '·' })).toHaveCount(0);
+  await expect(page.locator('.prof-browse-card small', { hasText: 'Técnico' })).toHaveCount(0);
+  // Chip de Culinária reduz a grade às 5 receitas dela.
+  await page.locator('.prof-chip', { hasText: 'Culinária' }).click();
+  await expect(page.locator('.prof-browse-card')).toHaveCount(5);
+  // Clicar num cartão atualiza o cabeçalho do resultado para aquele item.
+  const firstCard = page.locator('.prof-browse-card').first();
+  const itemName = (await firstCard.locator('.prof-browse-name').innerText()).trim();
+  await firstCard.click();
+  await expect(page.locator('.prof-result-head h3')).toHaveText(itemName);
+  await expect(firstCard).toHaveClass(/is-selected/);
+  // Focar a busca com o campo vazio abre a lista com todas as receitas.
+  const search = page.getByLabel('Buscar item fabricável pelo nome');
+  await search.fill('');
+  await search.click();
+  await expect(page.locator('.prof-suggestions li').first()).toBeVisible();
+  await expect(page.locator('.prof-suggestions li')).toHaveCount(92);
+});
+
+test('Minhas profissões persiste no localStorage e marca as etapas', async ({ page }) => {
+  await page.goto('/#profissoes');
+  await page.locator('.prof-mine-slot select').first().selectOption({ index: 1 });
+  await page.locator('.prof-mine-slot input').first().fill('50');
+  await expect
+    .poll(() =>
+      page.evaluate(() => localStorage.getItem('pokeatlas-professions-mine')),
+    )
+    .toContain('"level":50');
+  await page.reload();
+  await expect(page.locator('.prof-mine-slot input').first()).toHaveValue('50');
+});
+
+test('nav lateral leva às Profissões', async ({ page }) => {
+  await page.goto('/#pokedex');
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
+  await page.getByRole('button', { name: /Profissões/ }).click();
+  await expect(page).toHaveURL(/#profissoes/);
+  await expect(page.getByRole('heading', { name: 'Profissões', exact: true })).toBeVisible();
+});
+
+test('busca global encontra a página de Profissões', async ({ page }) => {
+  await page.goto('/#pokedex');
+  await page.getByRole('button', { name: /Buscar no PokéAtlas/ }).click();
+  const input = page.getByRole('combobox', { name: /Buscar Pokémon, golpe/ });
+  await input.fill('mesa de profissões');
+  await page.getByRole('option', { name: /Profissões/ }).click();
+  await expect(page).toHaveURL(/#profissoes/);
+});

@@ -635,6 +635,16 @@ const PATTERNS = [
       `have a ${name} on your team. ${translateText(rest, dictionary)}`,
   ],
   [/^Abrir ficha de (.+) na Pokédex$/, (_, name) => `Open ${name}'s entry in the Pokédex`],
+  // Profissões (#profissoes): textos dinâmicos da Mesa e dos cartões.
+  [
+    /^(\d+) receitas · (\d+) materiais$/,
+    (_, recipes, materials) => `${recipes} recipes · ${materials} materials`,
+  ],
+  [/^Falta subir para o nível (\d+)$/, (_, level) => `Reach level ${level} first`],
+  [
+    /^≈ ([\d.,]+) fabricações · ([\d.,]+) XP no total$/,
+    (_, crafts, xp) => `≈ ${crafts} crafts · ${xp} XP in total`,
+  ],
   // Grupos de ovo (#breeding/grupos): textos dinâmicos.
   [
     /^Egg Groups — dados do PUE ([\d.]+) \(pue_creche\.json\), idênticos aos oficiais \(PokeAPI\)\.$/,
