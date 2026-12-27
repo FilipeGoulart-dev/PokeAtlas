@@ -40,9 +40,10 @@ test('PUE 1.0.3 shows scripted locations on the map, Pokédex and Guide', async 
   await search.fill('Riolu');
   await page.getByRole('button', { name: 'Abrir Rota 3', exact: true }).press('Enter');
   await expect(page.locator('.destination-panel')).toContainText('Grota do Rochedo');
+  await page.getByRole('button', { name: 'Encontros e pontos' }).click();
   await page
-    .getByRole('region', { name: 'Pokémon em Rota 3' })
-    .getByRole('button', { name: 'Ver captura de Riolu' })
+    .getByRole('complementary', { name: 'Detalhes do destino' })
+    .getByRole('button', { name: 'Ver captura de Riolu', exact: true })
     .click();
   await expect(page.getByRole('dialog')).toContainText('Aceite levá-lo', { ignoreCase: true });
   await page.keyboard.press('Escape');

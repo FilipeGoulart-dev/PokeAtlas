@@ -31,10 +31,11 @@ test('miniaturas de Kanto e das outras gerações usam a mesma fonte estática n
   }
   await page.goto('/#map-pba');
   await page.getByRole('button', { name: 'Abrir PALLET TOWN' }).click();
+  await page.getByRole('button', { name: 'Encontros e pontos' }).click();
   await expect(
     page
-      .getByRole('region', { name: 'Pokémon em Pallet Town' })
-      .getByRole('button', { name: 'Ver captura de Pidgey' })
+      .getByRole('complementary', { name: 'Detalhes do destino' })
+      .getByRole('button', { name: 'Ver captura de Pidgey', exact: true })
       .locator('img'),
   ).toHaveAttribute('src', `${root}pokemon/versions/generation-ix/scarlet-violet/16.webp`);
   await page.goto('/#guide');
