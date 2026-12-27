@@ -138,6 +138,17 @@ function translateEvoSteps(steps) {
     .join(' → ');
 }
 
+const PROFESSION_NAMES_EN = {
+  'Técnico': 'Technician',
+  'Boticário': 'Apothecary',
+  'Artesão': 'Artisan',
+  'Geneticista': 'Geneticist',
+  'Culinária': 'Cooking',
+  'Mineração': 'Mining',
+  'Botânica': 'Botany',
+  'Pesca': 'Fishing',
+};
+
 const PATTERNS = [
   [/^Abrir (.+)$/, (_, target, dictionary) => `Open ${translateText(target, dictionary)}`],
   [/^(\d+) lugares?$/, (_, places) => `${places} ${places === '1' ? 'place' : 'places'}`],
@@ -207,19 +218,33 @@ const PATTERNS = [
   ],
   [
     /^Fabricação: profissão (.+), nível (\d+)$/,
-    (_, profession, level) => {
-      const professions = {
-        'Técnico': 'Technician',
-        'Boticário': 'Apothecary',
-        'Artesão': 'Artisan',
-        'Geneticista': 'Geneticist',
-        'Culinária': 'Cooking',
-        'Mineração': 'Mining',
-        'Botânica': 'Botany',
-        'Pesca': 'Fishing',
-      };
-      return `Crafting: ${professions[profession] ?? profession} profession, level ${level}`;
-    },
+    (_, profession, level) =>
+      `Crafting: ${PROFESSION_NAMES_EN[profession] ?? profession} profession, level ${level}`,
+  ],
+  [
+    /^Coleta: profissão (.+), nível (\d+)$/,
+    (_, profession, level) =>
+      `Gathering: ${PROFESSION_NAMES_EN[profession] ?? profession} profession, level ${level}`,
+  ],
+  [
+    /^Coleta: bônus da (.+) a partir do nível (\d+) \(chance ao coletar\)$/,
+    (_, profession, level) =>
+      `Gathering: ${PROFESSION_NAMES_EN[profession] ?? profession} bonus from level ${level} (chance when gathering)`,
+  ],
+  [
+    /^Coleta: profissão (.+), em toda fisgada$/,
+    (_, profession) =>
+      `Gathering: ${PROFESSION_NAMES_EN[profession] ?? profession} profession, with every catch`,
+  ],
+  [
+    /^Coleta: profissão (.+), ao capturar ou soltar Pokémon$/,
+    (_, profession) =>
+      `Gathering: ${PROFESSION_NAMES_EN[profession] ?? profession} profession, when catching or releasing Pokémon`,
+  ],
+  [
+    /^Coleta: profissão (.+), de Pokémon Alfa; com sorte, de capturas fortes a partir do nível (\d+)$/,
+    (_, profession, level) =>
+      `Gathering: ${PROFESSION_NAMES_EN[profession] ?? profession} profession, from Alpha Pokémon; with luck, from strong catches from level ${level}`,
   ],
   [
     /^(.+ \((?:todos os modos de encontro|encontros visíveis|nado|água|grama alta)(?:; [^)]+)?\)) · ([\d.,]+%)$/,
