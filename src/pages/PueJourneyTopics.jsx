@@ -296,6 +296,13 @@ export function ExplorationTopics({ mealsPerDay }) {
           separadamente. Andarilhos aceitam desafios e podem oferecer revanches.
         </p>
         <p>
+          Na 1.1.0b, o Sweet Scent (Aroma) mudou: em vez de chamar selvagens por 60 segundos, ele
+          puxa direto para uma luta com um selvagem da área. Há 20% de chance de a luta ser uma
+          horda de 4 a 6 Pokémon da mesma espécie, mas a horda só sai de espécies comuns ou
+          incomuns; raras e ultra raras vêm sozinhas. No co-op, vale um Aroma por vez no mesmo
+          mapa, para a sala toda, e quem do grupo estiver perto entra na luta.
+        </p>
+        <p>
           Em campo aberto podem surgir brilhos no chão, árvores com um ponto de interrogação e
           surtos de selvagens. Em resgates, vença o grupo atacante ou trate o Pokémon ferido com um
           item adequado. Com amizade a partir de 50, é possível oferecer uma bola ao Pokémon amigo.
