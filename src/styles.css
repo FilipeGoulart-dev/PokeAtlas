@@ -5975,7 +5975,7 @@ input[type='checkbox'] {
   display: flex;
   align-items: center;
   border-radius: 20px;
-  background: #f4efe2e6;
+  background: color-mix(in srgb, var(--panel) 90%, transparent);
   pointer-events: auto;
 }
 .hero-carousel-controls button {
@@ -5986,31 +5986,31 @@ input[type='checkbox'] {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #6c6e5c;
+  color: var(--muted);
   transition:
     background-color 160ms ease,
     color 160ms ease;
 }
 .hero-carousel-controls button:hover {
-  background: #ddd6c5;
-  color: #35423b;
+  background: var(--surface-2);
+  color: var(--text);
 }
 .hero-carousel-controls button:focus-visible {
-  outline: 2px solid #35423b;
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 [data-theme='dark'] .hero-carousel-controls {
-  background: #253b30e6;
+  background: color-mix(in srgb, var(--panel) 90%, transparent);
 }
 [data-theme='dark'] .hero-carousel-controls button {
-  color: #c2cebd;
+  color: var(--muted);
 }
 [data-theme='dark'] .hero-carousel-controls button:hover {
-  background: #42584b;
-  color: #fff;
+  background: var(--surface-2);
+  color: var(--text);
 }
 [data-theme='dark'] .hero-carousel-controls button:focus-visible {
-  outline-color: #e8f1e7;
+  outline-color: var(--focus);
 }
 @media (max-width: 580px) {
   .hero-art {
