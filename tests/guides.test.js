@@ -180,6 +180,15 @@ test('item prices, unknown acquisition, special IDs and all technical machines r
     false,
   );
 });
+test('as 4 bolas novas da 1.1.0 têm fonte provada: fabricação do Técnico (profissões)', () => {
+  // data/pue_profissoes.json (PUE 1.1.0, revalidado na 1.1.0b): nenhuma das 4
+  // está em data/shops.json; as 4 são receitas do Técnico.
+  const byId = new Map(gameCatalogues.items.map((item) => [item.id, item]));
+  assert.deepEqual(byId.get('repeat_ball').guideObtain, ['Fabricação: profissão Técnico, nível 18']);
+  assert.deepEqual(byId.get('heavy_ball').guideObtain, ['Fabricação: profissão Técnico, nível 24']);
+  assert.deepEqual(byId.get('dusk_ball').guideObtain, ['Fabricação: profissão Técnico, nível 28']);
+  assert.deepEqual(byId.get('quick_ball').guideObtain, ['Fabricação: profissão Técnico, nível 34']);
+});
 test('move and item search work with English, Portuguese, accents, TM and combined filters', () => {
   assert.equal(filterMoves(moves.entries, { query: 'thunderbolt' })[0].name, 'Thunderbolt');
   assert.ok(filterMoves(moves.entries, { query: 'trovão', type: 'Electric' }).length >= 2);

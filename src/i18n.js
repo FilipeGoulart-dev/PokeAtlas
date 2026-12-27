@@ -206,6 +206,22 @@ const PATTERNS = [
       `Reward for “${translateText(quest, dictionary)}” (${translateText(area, dictionary)})`,
   ],
   [
+    /^Fabricação: profissão (.+), nível (\d+)$/,
+    (_, profession, level) => {
+      const professions = {
+        'Técnico': 'Technician',
+        'Boticário': 'Apothecary',
+        'Artesão': 'Artisan',
+        'Geneticista': 'Geneticist',
+        'Culinária': 'Cooking',
+        'Mineração': 'Mining',
+        'Botânica': 'Botany',
+        'Pesca': 'Fishing',
+      };
+      return `Crafting: ${professions[profession] ?? profession} profession, level ${level}`;
+    },
+  ],
+  [
     /^(.+ \((?:todos os modos de encontro|encontros visíveis|nado|água|grama alta)(?:; [^)]+)?\)) · ([\d.,]+%)$/,
     (_, location, percent, dictionary) => `${translateText(location, dictionary)} · ${percent}`,
   ],

@@ -12,6 +12,17 @@ import { EN_DICTIONARY } from '../src/i18n-en.js';
 import { EN_REQUESTS } from '../src/i18n-requests-en.js';
 import exploration from '../src/data/pue-exploration.json' with { type: 'json' };
 
+test('fonte de fabricação (profissões) traduz profissão e nível', () => {
+  assert.equal(
+    translateText('Fabricação: profissão Técnico, nível 28'),
+    'Crafting: Technician profession, level 28',
+  );
+  assert.equal(
+    translateText('Fabricação: profissão Geneticista, nível 45'),
+    'Crafting: Geneticist profession, level 45',
+  );
+});
+
 test('idioma padrão é PT-BR e só EN é aceito como alternativa', () => {
   assert.equal(normalizeLang(undefined), 'pt-BR');
   assert.equal(normalizeLang('pt-BR'), 'pt-BR');
