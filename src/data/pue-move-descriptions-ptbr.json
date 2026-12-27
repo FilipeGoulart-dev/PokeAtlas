@@ -136,7 +136,7 @@
   "dual_wingbeat": "Acerta o alvo com as asas. O alvo é atingido duas vezes seguidas.",
   "dynamic_punch": "Um soco com toda a força do usuário. Confunde o alvo se acertar.",
   "earth_power": "Faz o chão sob o alvo explodir em energia. Também pode reduzir sua Defesa Especial.",
-  "earthquake": "Um terremoto que atinge todos os Pokémon da batalha, exceto o usuário.",
+  "earthquake": "Um terremoto que atinge todos os Pokémon da batalha, exceto o usuário. Causa o dobro de dano a um oponente que esteja usando Dig.",
   "echoed_voice": "Ataca o alvo com uma voz que ecoa. Se o golpe for usado em sequência, o poder aumenta.",
   "electro_ball": "Arremessa uma esfera elétrica contra o alvo. Quanto mais rápido for o usuário, maior será o dano.",
   "electroweb": "Prende os Pokémon adversários numa rede elétrica. Também reduz a Velocidade deles.",

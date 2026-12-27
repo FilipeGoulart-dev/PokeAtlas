@@ -102,7 +102,7 @@ test('tabelas de encontro dos setores e do Vale, com natação e bandos', () => 
   const safari = data.zones.safari.tables;
   assert.deepEqual(
     Object.fromEntries(Object.entries(safari).map(([id, t]) => [id, t.entries.length])),
-    { safari_center: 21, safari_north: 32, safari_east: 22, safari_west: 18 },
+    { safari_center: 23, safari_north: 32, safari_east: 23, safari_west: 20 },
   );
   assert.ok(safari.safari_center.entries.some((e) => e.species === 'Dratini' && e.mode === 'swim'));
   assert.ok(safari.safari_west.entries.some((e) => e.species === 'Happiny'));

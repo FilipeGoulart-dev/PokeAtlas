@@ -12,6 +12,46 @@ import { EN_DICTIONARY } from '../src/i18n-en.js';
 import { EN_REQUESTS } from '../src/i18n-requests-en.js';
 import exploration from '../src/data/pue-exploration.json' with { type: 'json' };
 
+test('fonte de fabricação (profissões) traduz profissão e nível', () => {
+  assert.equal(
+    translateText('Fabricação: profissão Técnico, nível 28'),
+    'Crafting: Technician profession, level 28',
+  );
+  assert.equal(
+    translateText('Fabricação: profissão Geneticista, nível 45'),
+    'Crafting: Geneticist profession, level 45',
+  );
+});
+
+test('fonte de coleta (profissões) traduz profissão, nível e mecânicas especiais', () => {
+  assert.equal(
+    translateText('Coleta: profissão Mineração, nível 20'),
+    'Gathering: Mining profession, level 20',
+  );
+  assert.equal(
+    translateText('Coleta: bônus da Mineração a partir do nível 10 (chance ao coletar)'),
+    'Gathering: Mining bonus from level 10 (chance when gathering)',
+  );
+  assert.equal(
+    translateText('Coleta: profissão Pesca, em toda fisgada'),
+    'Gathering: Fishing profession, with every catch',
+  );
+  assert.equal(
+    translateText('Coleta: profissão Geneticista, ao capturar ou soltar Pokémon'),
+    'Gathering: Geneticist profession, when catching or releasing Pokémon',
+  );
+  assert.equal(
+    translateText(
+      'Coleta: profissão Geneticista, de Pokémon Alfa; com sorte, de capturas fortes a partir do nível 25',
+    ),
+    'Gathering: Geneticist profession, from Alpha Pokémon; with luck, from strong catches from level 25',
+  );
+  assert.equal(
+    translateText('Fabricação: profissão Culinária, nível 5'),
+    'Crafting: Cooking profession, level 5',
+  );
+});
+
 test('idioma padrão é PT-BR e só EN é aceito como alternativa', () => {
   assert.equal(normalizeLang(undefined), 'pt-BR');
   assert.equal(normalizeLang('pt-BR'), 'pt-BR');

@@ -153,10 +153,10 @@ test('PUE 1.0.3 indexa resgates e ovos de chefe pelo destino confirmado', () => 
   );
 });
 
-test('PUE 1.0.15 integra os pesos e as coordenadas do Vale da Grande Travessia', () => {
-  assert.equal(locations.source.name, 'Project Ultimate Evolved 1.0.15');
+test('PUE 1.1.0b integra os pesos e as coordenadas do Vale da Grande Travessia', () => {
+  assert.equal(locations.source.name, 'Project Ultimate Evolved 1.1.0b');
   assert.equal(locations.coverage.encounterTables, 192);
-  assert.equal(locations.coverage.encounterRecords, 1440);
+  assert.equal(locations.coverage.encounterRecords, 1445);
   const safari = group('safari');
   const valley = safari.records.filter(({ location }) =>
     location.includes('Vale da Grande Travessia'),

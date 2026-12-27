@@ -68,7 +68,7 @@ test('items use English headings, Portuguese subtitles, local artwork, price and
   await page.goto('/');
   await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('button', { name: 'Itens', exact: true }).click();
-  await expect(page.locator('.catalogue-results')).toContainText('231 itens encontrados');
+  await expect(page.locator('.catalogue-results')).toContainText('269 itens encontrados');
   await page.getByLabel('Buscar itens').fill('Antídoto');
   await expect(page.locator('.item-card')).toHaveCount(1);
   await expect(page.locator('.item-card h2')).toHaveText('Antidote');

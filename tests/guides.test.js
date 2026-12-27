@@ -90,9 +90,9 @@ test('all in-game move and item descriptions resolve to Portuguese and cover the
 
   assert.equal(gameCatalogues.moves.length, 608);
   assert.equal(gameCatalogues.items.find(({ id }) => id === 'tm48').effect.teach, 'skill_swap');
-  assert.equal(gameCatalogues.items.length, 231);
+  assert.equal(gameCatalogues.items.length, 269);
   assert.equal(Object.keys(gameMoveManualDescriptionsPt).length, 479);
-  assert.equal(Object.keys(gameItemDescriptionsPt).length, 121);
+  assert.equal(Object.keys(gameItemDescriptionsPt).length, 159);
   const manualMoveIds = gameMoveDescriptionPartsPt.flatMap((part) => Object.keys(part));
   assert.equal(new Set(manualMoveIds).size, manualMoveIds.length, 'sem IDs de golpes repetidos');
   for (const [index, [start, end]] of [
@@ -179,6 +179,63 @@ test('item prices, unknown acquisition, special IDs and all technical machines r
     items.entries.some((i) => i.name === 'Bitter Herbs'),
     false,
   );
+});
+test('as 4 bolas novas da 1.1.0 têm fonte provada: fabricação do Técnico (profissões)', () => {
+  // data/pue_profissoes.json (PUE 1.1.0, revalidado na 1.1.0b): nenhuma das 4
+  // está em data/shops.json; as 4 são receitas do Técnico.
+  const byId = new Map(gameCatalogues.items.map((item) => [item.id, item]));
+  assert.deepEqual(byId.get('repeat_ball').guideObtain, ['Fabricação: profissão Técnico, nível 18']);
+  assert.deepEqual(byId.get('heavy_ball').guideObtain, ['Fabricação: profissão Técnico, nível 24']);
+  assert.deepEqual(byId.get('dusk_ball').guideObtain, ['Fabricação: profissão Técnico, nível 28']);
+  assert.deepEqual(byId.get('quick_ball').guideObtain, ['Fabricação: profissão Técnico, nível 34']);
+});
+test('34 itens da 1.1.0b têm fonte provada: fabricação e coleta das profissões', () => {
+  // data/pue_profissoes.json (PUE 1.1.0b): receitas (fabricação) e nodos de
+  // coleta; mecânicas especiais em arena_advanced/profissoes.gd e prof_mundo.gd.
+  const byId = new Map(gameCatalogues.items.map((item) => [item.id, item]));
+  // Fabricação (18)
+  assert.deepEqual(byId.get('bento_atk').guideObtain, ['Fabricação: profissão Culinária, nível 5']);
+  assert.deepEqual(byId.get('bento_def').guideObtain, ['Fabricação: profissão Culinária, nível 8']);
+  assert.deepEqual(byId.get('bento_spe').guideObtain, ['Fabricação: profissão Culinária, nível 11']);
+  assert.deepEqual(byId.get('bento_spa').guideObtain, ['Fabricação: profissão Culinária, nível 14']);
+  assert.deepEqual(byId.get('bento_spd').guideObtain, ['Fabricação: profissão Culinária, nível 17']);
+  assert.deepEqual(byId.get('alloy_plate').guideObtain, ['Fabricação: profissão Técnico, nível 10']);
+  assert.deepEqual(byId.get('herbal_extract').guideObtain, ['Fabricação: profissão Boticário, nível 12']);
+  assert.deepEqual(byId.get('reinforced_pick').guideObtain, ['Fabricação: profissão Técnico, nível 14']);
+  assert.deepEqual(byId.get('reinforced_shears').guideObtain, ['Fabricação: profissão Técnico, nível 14']);
+  assert.deepEqual(byId.get('cut_gem').guideObtain, ['Fabricação: profissão Artesão, nível 16']);
+  assert.deepEqual(byId.get('capture_module').guideObtain, ['Fabricação: profissão Técnico, nível 20']);
+  assert.deepEqual(byId.get('capture_module_2').guideObtain, ['Fabricação: profissão Técnico, nível 30']);
+  assert.deepEqual(byId.get('silver_pick').guideObtain, ['Fabricação: profissão Técnico, nível 32']);
+  assert.deepEqual(byId.get('silver_shears').guideObtain, ['Fabricação: profissão Técnico, nível 32']);
+  assert.deepEqual(byId.get('capture_module_3').guideObtain, ['Fabricação: profissão Técnico, nível 44']);
+  assert.deepEqual(byId.get('incubator').guideObtain, ['Fabricação: profissão Geneticista, nível 5']);
+  assert.deepEqual(byId.get('nature_serum').guideObtain, ['Fabricação: profissão Geneticista, nível 34']);
+  assert.deepEqual(byId.get('gene_capsule').guideObtain, ['Fabricação: profissão Geneticista, nível 45']);
+  // Coleta (12)
+  assert.deepEqual(byId.get('copper_ore').guideObtain, ['Coleta: profissão Mineração, nível 1']);
+  assert.deepEqual(byId.get('iron_ore').guideObtain, ['Coleta: profissão Mineração, nível 10']);
+  assert.deepEqual(byId.get('silver_ore').guideObtain, ['Coleta: profissão Mineração, nível 20']);
+  assert.deepEqual(byId.get('gold_ore').guideObtain, ['Coleta: profissão Mineração, nível 30']);
+  assert.deepEqual(byId.get('meteor_shard').guideObtain, ['Coleta: profissão Mineração, nível 40']);
+  assert.deepEqual(byId.get('apricorn').guideObtain, ['Coleta: profissão Botânica, nível 1']);
+  assert.deepEqual(byId.get('medicinal_herb').guideObtain, ['Coleta: profissão Botânica, nível 1']);
+  assert.deepEqual(byId.get('blue_apricorn').guideObtain, ['Coleta: profissão Botânica, nível 12']);
+  assert.deepEqual(byId.get('vigor_root').guideObtain, ['Coleta: profissão Botânica, nível 16']);
+  assert.deepEqual(byId.get('revival_herb').guideObtain, ['Coleta: profissão Botânica, nível 25']);
+  assert.deepEqual(byId.get('black_apricorn').guideObtain, ['Coleta: profissão Botânica, nível 30']);
+  assert.deepEqual(byId.get('moon_flower').guideObtain, ['Coleta: profissão Botânica, nível 40']);
+  // Coleta especiais (4)
+  assert.deepEqual(byId.get('gem_dust').guideObtain, [
+    'Coleta: bônus da Mineração a partir do nível 10 (chance ao coletar)',
+  ]);
+  assert.deepEqual(byId.get('kelp').guideObtain, ['Coleta: profissão Pesca, em toda fisgada']);
+  assert.deepEqual(byId.get('dna_sample').guideObtain, [
+    'Coleta: profissão Geneticista, ao capturar ou soltar Pokémon',
+  ]);
+  assert.deepEqual(byId.get('rare_dna').guideObtain, [
+    'Coleta: profissão Geneticista, de Pokémon Alfa; com sorte, de capturas fortes a partir do nível 25',
+  ]);
 });
 test('move and item search work with English, Portuguese, accents, TM and combined filters', () => {
   assert.equal(filterMoves(moves.entries, { query: 'thunderbolt' })[0].name, 'Thunderbolt');

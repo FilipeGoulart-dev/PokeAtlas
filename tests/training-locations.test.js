@@ -10,7 +10,7 @@ import training from '../src/data/pue-training-locations.json' with { type: 'jso
 const byId = new Map(training.locations.map((entry) => [entry.id, entry]));
 
 test('fonte, tipos e cobertura do dataset de treinamento', () => {
-  assert.equal(training.source.name, 'Project Ultimate Evolved 1.0.15');
+  assert.equal(training.source.name, 'Project Ultimate Evolved 1.1.0b');
   assert.equal(training.types.length, 18);
   assert.equal(training.coverage.locations, training.locations.length);
   assert.equal(

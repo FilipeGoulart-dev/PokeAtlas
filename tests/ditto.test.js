@@ -12,16 +12,16 @@ import {
   searchIneditas,
 } from '../src/ditto.js';
 
-// Ditto disfarçado: dataset minerado do PUE 1.0.11 e revalidado no
-// 1.0.15 (data/pue_ditto.json, data/encounters/*.json e
+// Ditto disfarçado: dataset minerado do PUE 1.0.11 e revalidado na
+// 1.1.0b (data/pue_ditto.json, data/encounters/*.json e
 // arena_advanced/ditto.gd).
 
-test('dataset do Ditto: versão e contagens da fonte (1.0.11, revalidada na 1.0.15)', () => {
-  assert.equal(DITTO_DATA.versao, '1.0.15');
+test('dataset do Ditto: versão e contagens da fonte (1.0.11, revalidada na 1.1.0b)', () => {
+  assert.equal(DITTO_DATA.versao, '1.1.0b');
   assert.equal(ZONAS_FURTIVAS.length, 46);
   assert.equal(ZONAS_DIRETAS.length, 5);
-  assert.equal(INEDITAS.length, 429);
-  assert.equal(new Set(INEDITAS).size, 429, 'disfarce inédito duplicado');
+  assert.equal(INEDITAS.length, 424);
+  assert.equal(new Set(INEDITAS).size, 424, 'disfarce inédito duplicado');
   assert.deepEqual(CAES, ['Entei', 'Raikou', 'Suicune']);
   assert.equal(new Set(ZONAS_FURTIVAS.map((zona) => zona.rotulo)).size, 46);
 });
@@ -71,7 +71,7 @@ test('zonas diretas conferem com os encontros normais da ficha do Ditto', () => 
 });
 
 test('busca de inéditas é insensível a acento e caixa', () => {
-  assert.equal(searchIneditas('').length, 429);
+  assert.equal(searchIneditas('').length, 424);
   assert.deepEqual(searchIneditas('zoroark'), ['Zoroark']);
   assert.deepEqual(searchIneditas('MIMIKYU'), ['Mimikyu']);
   assert.equal(searchIneditas('espécie-que-não-existe').length, 0);

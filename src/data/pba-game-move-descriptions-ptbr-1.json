@@ -10,7 +10,7 @@
   "reversal": "Um ataque com toda a força que fica mais poderoso quanto menos HP o usuário tiver.",
   "heat_wave": "O usuário exala um sopro escaldante para atacar. O golpe também pode causar queimadura.",
   "helping_hand": "Aumenta o poder do golpe de um aliado durante a batalha.",
-  "magnitude": "Ataque que faz o chão tremer e atinge todos os Pokémon em pé. Sua força varia.",
+  "magnitude": "Ataque que faz o chão tremer e atinge todos os Pokémon em pé. Sua força varia. Causa o dobro de dano a um oponente que esteja usando Dig.",
   "metal_claw": "O adversário é atacado com garras de aço. O golpe também pode aumentar o Ataque do usuário.",
   "mud_slap": "O usuário joga lama no rosto do adversário para causar dano e reduzir sua Precisão.",
   "hidden_power": "Golpe singular cujo tipo e intensidade variam conforme o Pokémon que o usa.",
