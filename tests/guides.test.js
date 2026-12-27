@@ -90,7 +90,7 @@ test('all in-game move and item descriptions resolve to Portuguese and cover the
 
   assert.equal(gameCatalogues.moves.length, 608);
   assert.equal(gameCatalogues.items.find(({ id }) => id === 'tm48').effect.teach, 'skill_swap');
-  assert.equal(gameCatalogues.items.length, 231);
+  assert.equal(gameCatalogues.items.length, 269);
   assert.equal(Object.keys(gameMoveManualDescriptionsPt).length, 479);
   assert.equal(Object.keys(gameItemDescriptionsPt).length, 121);
   const manualMoveIds = gameMoveDescriptionPartsPt.flatMap((part) => Object.keys(part));
