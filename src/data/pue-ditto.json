@@ -1,6 +1,6 @@
 {
-  "versao": "1.0.15",
-  "fonte": "PUE 1.0.15 — data/pue_ditto.json, data/encounters/*.json e arena_advanced/ditto.gd (mecânica minerada na 1.0.11; dados idênticos na 1.0.15 e comportamento do cão lendário novo na 1.0.15)",
+  "versao": "1.1.0b",
+  "fonte": "PUE 1.1.0b — data/pue_ditto.json, data/encounters/*.json e arena_advanced/ditto.gd (mecânica minerada na 1.0.11; comportamento do cão lendário novo na 1.0.15; inéditas reduzidas na 1.1.0b com a liberação de Chimchar e Toxel no Safari)",
   "mecanica": {
     "chanceFurtiva": 0.004,
     "faixaLocal": 82,
@@ -496,7 +496,6 @@
     "Cherubi",
     "Chesnaught",
     "Chespin",
-    "Chimchar",
     "Chimecho",
     "Chingling",
     "Cinccino",
@@ -640,7 +639,6 @@
     "Impidimp",
     "Incineroar",
     "Indeedee",
-    "Infernape",
     "Inkay",
     "Inteleon",
     "Iron Bundle",
@@ -691,7 +689,6 @@
     "Minccino",
     "Minior",
     "Minun",
-    "Monferno",
     "Morelull",
     "Morgrem",
     "Morpeko",
@@ -826,9 +823,7 @@
     "Torracat",
     "Torterra",
     "Toxapex",
-    "Toxel",
     "Toxicroak",
-    "Toxtricity",
     "Trapinch",
     "Tropius",
     "Trubbish",
@@ -864,5 +859,5 @@
     "Zorua",
     "Zweilous"
   ],
-  "chanceNota": "zonasDiretas.chance = fatia do slot do próprio Ditto na tabela (peso ÷ soma dos pesos da mesma tabela/modo, de game-locations.json 1.0.15). zonasFurtivas NÃO têm fatia de slot: a linha do Ditto tem peso 0 e nunca é sorteada — a chance é a mecânica do disfarce, 0,4% por surgimento (chanceMecanicaPct), com slotChance: null explícito."
+  "chanceNota": "zonasDiretas.chance = fatia do slot do próprio Ditto na tabela (peso ÷ soma dos pesos da mesma tabela/modo, de game-locations.json 1.1.0b). zonasFurtivas NÃO têm fatia de slot: a linha do Ditto tem peso 0 e nunca é sorteada — a chance é a mecânica do disfarce, 0,4% por surgimento (chanceMecanicaPct), com slotChance: null explícito."
 }

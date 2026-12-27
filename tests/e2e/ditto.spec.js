@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
   await page.route('https://assets.pokestats.gg/**', (route) => route.abort());
 });
 
-test('guia do Ditto disfarçado: mecânica, 46 áreas furtivas, 5 diretas e 429 disfarces', async ({
+test('guia do Ditto disfarçado: mecânica, 46 áreas furtivas, 5 diretas e 424 disfarces', async ({
   page,
 }) => {
   await page.goto('/#ditto');
@@ -23,11 +23,11 @@ test('guia do Ditto disfarçado: mecânica, 46 áreas furtivas, 5 diretas e 429 
   await expect(tables.nth(1)).toContainText('11,46%');
   await expect(tables.nth(0).locator('thead')).not.toContainText('Chance');
   // Disfarces inéditos: grade completa e busca.
-  await expect(page.getByText('Mostrando 429 de 429 disfarces')).toBeVisible();
-  await expect(page.locator('.ditto-chips li')).toHaveCount(429);
+  await expect(page.getByText('Mostrando 424 de 424 disfarces')).toBeVisible();
+  await expect(page.locator('.ditto-chips li')).toHaveCount(424);
   await page.getByLabel('Buscar disfarce inédito pelo nome').fill('zoroark');
   await expect(page.locator('.ditto-chips li')).toHaveCount(1);
-  await expect(page.getByText('Mostrando 1 de 429 disfarces')).toBeVisible();
+  await expect(page.getByText('Mostrando 1 de 424 disfarces')).toBeVisible();
 });
 
 test('ficha do Ditto liga para o guia a partir da aba de locais', async ({ page }) => {
