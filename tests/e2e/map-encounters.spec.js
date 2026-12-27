@@ -335,3 +335,35 @@ test('selos ficam dentro da plaquinha e nenhum marcador cobre o vizinho', async 
   expect(report.floating).toBe(0);
   expect(report.overlaps).toEqual([]);
 });
+
+test('arte do atlas substitui o desenho e mantém pontos, áreas e links de andares', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#map/place/tower');
+  const details = page.getByRole('complementary', { name: 'Detalhes do destino' });
+  const tower = details.locator('.im-inner').first();
+  await tower.getByRole('button', { name: 'Ver o mapa do andar 3F', exact: true }).click();
+  await expect(tower.locator('.atlas-point-list')).toContainText('Escape Rope');
+  await expect(tower.locator('.im-map-wrap')).toHaveCount(0);
+  const entrance = tower.getByRole('button', { name: 'Ver no atlas', exact: true });
+  await entrance.click();
+  const local = page.locator('.atlas-local');
+  await expect(local.locator('img')).toHaveAttribute('src', /PokemonTower3F\.webp$/);
+  await local.getByRole('button', { name: 'Mapa-múndi', exact: true }).click();
+  await expect(local).toHaveCount(0);
+  await expect(entrance).toBeFocused();
+  await expect(tower.locator('.atlas-point-list')).toContainText('Escape Rope');
+
+  await page.goto('/#map/place/forest?alfa=viridian_forest_enxame');
+  const forest = details.locator('.vf-inner');
+  await expect(
+    forest.getByRole('button', { name: 'Ver o mapa da área Bosque Oeste' }),
+  ).toHaveAttribute('aria-pressed', 'true');
+  await expect(forest.getByRole('status')).toContainText('Clareira do Enxame');
+  await expect(forest.locator('.vf-map-wrap')).toHaveCount(0);
+  await expect(forest.locator('.atlas-point-list').first()).toBeVisible();
+  await forest.getByRole('button', { name: 'Ver no atlas', exact: true }).click();
+  await expect(page).toHaveURL(/atlas=viridian_forest&alfa=viridian_forest_enxame/);
+});

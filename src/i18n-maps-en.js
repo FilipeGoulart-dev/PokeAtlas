@@ -1,5 +1,10 @@
 // Localized names, descriptions and map markers.
 export const EN_MAPS = {
+  'Pontos do local': 'Points at this location',
+  'Pontos e encontros': 'Points and encounters',
+  'Ver no atlas': 'View in the atlas',
+  'Esquema das setas do piso': 'Floor arrow diagram',
+  'Escolher área:': 'Choose area:',
   'Filtrar pontos': 'Filter points',
   ' · Só na lista': ' · List only',
   'Itens e pontos de interesse': 'Items and points of interest',

@@ -15,6 +15,7 @@ import {
   Zap,
 } from 'lucide-react';
 import './InnerMap.css';
+import AtlasPointList from './AtlasPointList.jsx';
 import locations from '../data/pba-locations.js';
 import { formatChance } from '../locations.js';
 import { TerrainSymbols, terrainPath } from './InnerMapTerrain.jsx';
@@ -80,7 +81,10 @@ export function EncounterList({ table, classPrefix = 'im' }) {
       {table.note ? <p className={`${classPrefix}-weight-note`}>{table.note}</p> : null}
       {table.entries.length > 0 ? (
         <p className={`${classPrefix}-weight-note`}>
-          {locations.source.name}{'. As porcentagens seguem a mesma tabela de encontros do mapa principal. O peso aparece quando não há chance fixa.'}
+          {locations.source.name}
+          {
+            '. As porcentagens seguem a mesma tabela de encontros do mapa principal. O peso aparece quando não há chance fixa.'
+          }
         </p>
       ) : null}
     </>
@@ -782,7 +786,13 @@ function OutdoorArt({ zone, floor, showHabitat, habitatTable }) {
   );
 }
 
-export default function InnerMap({ zone, version, embedded = false, highlightTable = null }) {
+export default function InnerMap({
+  zone,
+  version,
+  embedded = false,
+  highlightTable = null,
+  atlasArt = null,
+}) {
   // Destaque vindo da Caça Alfa: se a tabela é desta zona, abre já no
   // andar/setor dela, com a área selecionada e a camada de habitat ligada.
   const highlighted = highlightTable && zone.tables[highlightTable] ? highlightTable : null;
@@ -832,6 +842,13 @@ export default function InnerMap({ zone, version, embedded = false, highlightTab
     if (spin) map.spin = spin;
     return map;
   }, [floor]);
+  const listOnly = Boolean(atlasArt);
+  const showRouteDiagram = counts.spin > 0;
+  const openArt = atlasArt?.(floor);
+  function choosePin(id) {
+    setSelectedId(id);
+    setAreaTable(null);
+  }
   const toggle = (id) =>
     setLayers((prev) => {
       const next = new Set(prev);
@@ -855,54 +872,8 @@ export default function InnerMap({ zone, version, embedded = false, highlightTab
     }
   };
 
-  return (
-    <section
-      ref={sectionRef}
-      className={`im-inner ${embedded ? 'im-embedded' : ''}`}
-      aria-label={`Mapa interno de ${zone.pt ?? zone.name}`}
-    >
-      {!embedded && (
-        <>
-          <div className="im-inner-heading">
-            <h4>
-              <MapPin size={15} aria-hidden="true" /> Mapa interno
-            </h4>
-            <span>Mapa · {version}</span>
-          </div>
-          <p className="im-inner-intro">{zone.intro}</p>
-        </>
-      )}
-      {highlighted && areaTable === highlighted && (
-        <p className="im-inner-note" role="status">
-          Área destacada da Caça Alfa:{' '}
-          {zone.tables[highlighted].areaPt ?? zone.tables[highlighted].area}
-        </p>
-      )}
-      {zone.floors.length > 1 && (
-        <div className="im-floors" role="group" aria-label={`Mapa do ${unit}`}>
-          <span>Mapa do {unit}:</span>
-          {zone.floors.map((entry) => (
-            <button
-              key={entry.id}
-              type="button"
-              aria-pressed={entry.id === floor.id}
-              aria-label={`Ver o mapa do ${unit} ${entry.pt ?? entry.label}`}
-              onClick={() => chooseFloor(entry.id)}
-            >
-              {entry.label}
-              <small>{entry.pins.length} pinos</small>
-            </button>
-          ))}
-        </div>
-      )}
-      <div className="im-layers" role="group" aria-label="Camadas do mapa interno">
-        {LAYERS.filter(({ id }) => id === 'habitat' || counts[id]).map(({ id, label, Icon }) => (
-          <button key={id} type="button" aria-pressed={layers.has(id)} onClick={() => toggle(id)}>
-            <Icon size={13} aria-hidden="true" /> {label}
-            {counts[id] ? <small>{counts[id]}</small> : null}
-          </button>
-        ))}
-      </div>
+  function renderDiagram() {
+    return (
       <div
         className={`im-map-wrap im-theme-${zone.theme ?? 'cave'}`}
         style={{ aspectRatio: `${floorWidth} / ${floorHeight}` }}
@@ -988,6 +959,89 @@ export default function InnerMap({ zone, version, embedded = false, highlightTab
             );
           })}
       </div>
+    );
+  }
+
+  return (
+    <section
+      ref={sectionRef}
+      className={`im-inner ${embedded ? 'im-embedded' : ''}`}
+      aria-label={`Mapa interno de ${zone.pt ?? zone.name}`}
+    >
+      {!embedded && (
+        <>
+          <div className="im-inner-heading">
+            <h4>
+              <MapPin size={15} aria-hidden="true" />{' '}
+              {listOnly ? 'Pontos e encontros' : 'Mapa interno'}
+            </h4>
+            <span>
+              {listOnly ? 'Dados do PUE' : 'Mapa'} · {version}
+            </span>
+          </div>
+          {listOnly && <strong className="im-inner-intro">{zone.pt ?? zone.name}</strong>}
+          {zone.intro && <p className="im-inner-intro">{zone.intro}</p>}
+        </>
+      )}
+      {highlighted && areaTable === highlighted && (
+        <p className="im-inner-note" role="status">
+          Área destacada da Caça Alfa:{' '}
+          {zone.tables[highlighted].areaPt ?? zone.tables[highlighted].area}
+        </p>
+      )}
+      {zone.floors.length > 1 && (
+        <div className="im-floors" role="group" aria-label={`Mapa do ${unit}`}>
+          <span>{listOnly ? 'Escolher área:' : `Mapa do ${unit}:`}</span>
+          {zone.floors.map((entry) => (
+            <button
+              key={entry.id}
+              type="button"
+              aria-pressed={entry.id === floor.id}
+              aria-label={`Ver o mapa do ${unit} ${entry.pt ?? entry.label}`}
+              onClick={() => chooseFloor(entry.id)}
+            >
+              {entry.label}
+              <small>{entry.pins.length} pinos</small>
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="im-layers" role="group" aria-label="Camadas do mapa interno">
+        {LAYERS.filter(({ id }) =>
+          listOnly ? counts[id] && id !== 'spin' : id === 'habitat' || counts[id],
+        ).map(({ id, label, Icon }) => (
+          <button key={id} type="button" aria-pressed={layers.has(id)} onClick={() => toggle(id)}>
+            <Icon size={13} aria-hidden="true" /> {label}
+            {counts[id] ? <small>{counts[id]}</small> : null}
+          </button>
+        ))}
+      </div>
+      {openArt && (
+        <button type="button" className="atlas-open-art" onClick={openArt}>
+          Ver no atlas
+        </button>
+      )}
+      {listOnly && (
+        <AtlasPointList
+          pins={floor.pins}
+          layers={layers}
+          selectedId={areaTable ? null : selected?.id}
+          onSelect={choosePin}
+          icons={pinIcon}
+        />
+      )}
+      {(!listOnly || showRouteDiagram) &&
+        (listOnly ? (
+          <details className="atlas-route-diagram">
+            <summary>Esquema das setas do piso</summary>
+            <button type="button" aria-pressed={layers.has('spin')} onClick={() => toggle('spin')}>
+              Setas do piso
+            </button>
+            {renderDiagram()}
+          </details>
+        ) : (
+          renderDiagram()
+        ))}
       {Object.keys(zone.tables).length > 0 && (
         <div
           className="im-areas"

@@ -178,3 +178,45 @@
 .atlas-world {
   scroll-margin-top: 78px;
 }
+.atlas-point-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0.15rem;
+  margin: 0.6rem 0;
+  max-height: 13.5rem;
+  overflow: auto;
+}
+.atlas-point-list button,
+.atlas-open-art,
+.atlas-route-diagram > button {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.6rem;
+  color: var(--text);
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+}
+.atlas-point-list button[aria-pressed='true'] {
+  border-color: var(--orange);
+  box-shadow: inset 0.16rem 0 var(--orange);
+}
+.atlas-point-list button svg {
+  flex-shrink: 0;
+}
+.atlas-open-art,
+.atlas-route-diagram > button {
+  width: fit-content;
+}
+.atlas-route-diagram summary {
+  cursor: pointer;
+}
+.atlas-route-diagram {
+  margin: 0.65rem 0;
+}
