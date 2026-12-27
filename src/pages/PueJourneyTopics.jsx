@@ -201,6 +201,12 @@ export function ExplorationTopics({ mealsPerDay }) {
           15%. Sem um Pokémon saudável no time, não há emboscada e as chances de cada item são um
           pouco maiores.
         </p>
+        <p>
+          Os achados raros dos veios são filtrados pelo nível da profissão Mineração. Sem a
+          profissão ou sem o nível necessário, o veio entrega apenas os achados comuns — o jogo
+          avisa que há algo mais fundo que só quem é Minerador consegue tirar. As chances
+          exibidas nas tabelas abaixo não mudam.
+        </p>
         <ul>
           <li>Pedreira Velha, ao norte de Pewter · 5 veios.</li>
           <li>Pouso dos Mineiros, na Rota 3 sul · 4 veios.</li>
