@@ -284,6 +284,101 @@
   color: var(--muted);
 }
 
+.prof-browse {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.prof-browse h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.prof-browse-note {
+  margin: 0 0 10px;
+  color: var(--muted);
+  max-width: 78ch;
+}
+
+.prof-browse-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.prof-chip {
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--prof-cor, var(--line));
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prof-chip:hover,
+.prof-chip:focus-visible {
+  border-color: var(--prof-cor, var(--accent-strong));
+  outline: 2px solid var(--prof-cor, var(--accent-strong));
+  outline-offset: 1px;
+}
+
+.prof-chip.is-active {
+  border-color: var(--prof-cor, var(--accent-strong));
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--prof-cor, var(--accent-strong));
+}
+
+.prof-browse-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.prof-browse-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--prof-cor, var(--line));
+  border-radius: var(--radius);
+  padding: 12px 10px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.prof-browse-card:hover,
+.prof-browse-card:focus-visible {
+  border-color: var(--prof-cor, var(--accent-strong));
+  outline: 2px solid var(--prof-cor, var(--accent-strong));
+  outline-offset: 1px;
+}
+
+.prof-browse-card.is-selected {
+  border-color: var(--prof-cor, var(--accent-strong));
+  box-shadow: inset 0 0 0 2px var(--prof-cor, var(--accent-strong));
+  background: var(--panel);
+}
+
+.prof-browse-name {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.prof-browse-card small {
+  color: var(--muted);
+}
+
 .prof-mine {
   background: var(--panel);
   border: 1px solid var(--line);

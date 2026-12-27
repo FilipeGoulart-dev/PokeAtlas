@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Award,
   Calculator,
@@ -222,7 +222,9 @@ export default function ProfessionsPage() {
   );
   const suggestions = useMemo(() => {
     const needle = normalize(query);
-    if (!needle) return [];
+    // Campo vazio (ao focar/clicar): lista todas as receitas, para quem
+    // não sabe o nome do item; a lista tem max-height com rolagem.
+    if (!needle) return RECIPES;
     return RECIPES.filter((recipe) => {
       const material = MATERIALS[recipe.sai];
       return (
@@ -231,6 +233,28 @@ export default function ProfessionsPage() {
       );
     }).slice(0, 8);
   }, [query]);
+
+  // ---- Grade navegável ----------------------------------------------------
+  const [browseFilter, setBrowseFilter] = useState('');
+  const resultRef = useRef(null);
+  const browseProfessions = useMemo(
+    () => PROFESSIONS.filter((profession) => RECIPES.some((recipe) => recipe.prof === profession.id)),
+    [],
+  );
+  const sortedRecipes = useMemo(() => {
+    const order = new Map(PROFESSIONS.map((profession, index) => [profession.id, index]));
+    return [...RECIPES].sort(
+      (a, b) =>
+        (order.get(a.prof) ?? 0) - (order.get(b.prof) ?? 0) || (a.nivel ?? 0) - (b.nivel ?? 0),
+    );
+  }, []);
+  const browseRecipes = useMemo(
+    () =>
+      browseFilter
+        ? sortedRecipes.filter((recipe) => recipe.prof === browseFilter)
+        : sortedRecipes,
+    [browseFilter, sortedRecipes],
+  );
   const flat = useMemo(
     () => (selectedRecipe ? flattenRequirements(selectedRecipe.id, qty) : []),
     [selectedRecipe, qty],
@@ -291,6 +315,15 @@ export default function ProfessionsPage() {
     setSelectedRecipeId(recipe.id);
     setQuery(pick(MATERIALS[recipe.sai]?.nome));
     setShowSuggestions(false);
+  };
+
+  const selectRecipeAndScroll = (recipe) => {
+    selectRecipe(recipe);
+    // Depois da seleção renderizar, leva o resultado à vista (sem quebrar
+    // se ele já estiver visível ou ainda não existir no DOM).
+    window.setTimeout(() => {
+      resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
   };
 
   const setMineSlot = (slot, patch) =>
@@ -439,6 +472,58 @@ export default function ProfessionsPage() {
         </label>
       </div>
 
+      <div className="prof-browse">
+        <h3>Navegar pelos itens</h3>
+        <p className="prof-browse-note">
+          Não sabe o nome? Toque em um item para ver os materiais.
+        </p>
+        <div className="prof-browse-chips">
+          <button
+            type="button"
+            className={`prof-chip${browseFilter === '' ? ' is-active' : ''}`}
+            aria-pressed={browseFilter === ''}
+            onClick={() => setBrowseFilter('')}
+          >
+            Todas
+          </button>
+          {browseProfessions.map((profession) => (
+            <button
+              key={profession.id}
+              type="button"
+              className={`prof-chip${browseFilter === profession.id ? ' is-active' : ''}`}
+              style={{ '--prof-cor': profession.cor }}
+              aria-pressed={browseFilter === profession.id}
+              onClick={() => setBrowseFilter(profession.id)}
+            >
+              {pick(profession.nome)}
+            </button>
+          ))}
+        </div>
+        <div className="prof-browse-grid">
+          {browseRecipes.map((recipe) => {
+            const material = MATERIALS[recipe.sai];
+            const profession = professionById.get(recipe.prof);
+            const isSelected = recipe.id === selectedRecipeId;
+            return (
+              <button
+                key={recipe.id}
+                type="button"
+                className={`prof-browse-card${isSelected ? ' is-selected' : ''}`}
+                style={{ '--prof-cor': profession?.cor }}
+                aria-pressed={isSelected}
+                onClick={() => selectRecipeAndScroll(recipe)}
+              >
+                <ItemIcon id={recipe.sai} size={44} />
+                <span className="prof-browse-name">{pick(material?.nome)}</span>
+                <small>
+                  {pick(profession?.nome)} · Nível {recipe.nivel}
+                </small>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <div className="prof-mine">
         <h3>
           <Users size={16} /> Minhas profissões
@@ -488,7 +573,7 @@ export default function ProfessionsPage() {
       </div>
 
       {selectedRecipe ? (
-        <div className="prof-result">
+        <div className="prof-result" ref={resultRef}>
           <div className="prof-result-head">
             <ItemIcon id={selectedRecipe.sai} size={48} />
             <div>

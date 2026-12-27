@@ -11226,6 +11226,8 @@ export const EN_DICTIONARY = {
   " · não ocupa vaga": " · takes no slot",
   "Escolha um item fabricável e a quantidade: a Mesa achata a receita inteira, somando os materiais de todas as etapas, inclusive os intermediários que você precisa fabricar antes.": "Pick a craftable item and the quantity: the Workbench flattens the whole recipe, adding up the materials from every step, including the intermediates you need to craft first.",
   "Item fabricável": "Craftable item",
+  "Navegar pelos itens": "Browse the items",
+  "Não sabe o nome? Toque em um item para ver os materiais.": "Don't know the name? Tap an item to see its materials.",
   "Buscar item fabricável pelo nome": "Search for a craftable item by name",
   "Buscar item fabricável…": "Search for a craftable item…",
   "Quantidade": "Quantity",

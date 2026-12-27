@@ -27,6 +27,30 @@ test('página Profissões: guia rápido, 8 cartões e Mesa', async ({ page }) =>
   await expect(page.locator('.prof-duo-card')).toHaveCount(4);
 });
 
+test('grade navegável filtra por profissão, seleciona item e busca vazia lista tudo', async ({
+  page,
+}) => {
+  await page.goto('/#profissoes');
+  await expect(page.getByRole('heading', { name: 'Navegar pelos itens' })).toBeVisible();
+  // Sem filtro, a grade mostra todas as 92 receitas.
+  await expect(page.locator('.prof-browse-card')).toHaveCount(92);
+  // Chip de Culinária reduz a grade às 5 receitas dela.
+  await page.locator('.prof-chip', { hasText: 'Culinária' }).click();
+  await expect(page.locator('.prof-browse-card')).toHaveCount(5);
+  // Clicar num cartão atualiza o cabeçalho do resultado para aquele item.
+  const firstCard = page.locator('.prof-browse-card').first();
+  const itemName = (await firstCard.locator('.prof-browse-name').innerText()).trim();
+  await firstCard.click();
+  await expect(page.locator('.prof-result-head h3')).toHaveText(itemName);
+  await expect(firstCard).toHaveClass(/is-selected/);
+  // Focar a busca com o campo vazio abre a lista com todas as receitas.
+  const search = page.getByLabel('Buscar item fabricável pelo nome');
+  await search.fill('');
+  await search.click();
+  await expect(page.locator('.prof-suggestions li').first()).toBeVisible();
+  await expect(page.locator('.prof-suggestions li')).toHaveCount(92);
+});
+
 test('Minhas profissões persiste no localStorage e marca as etapas', async ({ page }) => {
   await page.goto('/#profissoes');
   await page.locator('.prof-mine-slot select').first().selectOption({ index: 1 });
