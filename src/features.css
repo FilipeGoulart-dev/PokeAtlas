@@ -1234,7 +1234,8 @@
 
 .team-page .atlas-feature-tabs button {
   min-height: 60px;
-  background-color: #223644;
+  background-color: var(--surface-2);
+  color: var(--text);
 }
 
 @media (max-width: 650px) {
