@@ -1,0 +1,330 @@
+{
+  "world": [
+    2560,
+    1440
+  ],
+  "celadon_city": [
+    2944,
+    3057
+  ],
+  "cerulean_city": [
+    3200,
+    1771
+  ],
+  "cinnabar_island": [
+    1288,
+    937
+  ],
+  "fuchsia_city": [
+    3200,
+    1430
+  ],
+  "galeford_city": [
+    3200,
+    2234
+  ],
+  "indigo_plateau": [
+    1748,
+    1573
+  ],
+  "lavender_town": [
+    3128,
+    937
+  ],
+  "pallet_town": [
+    3200,
+    847
+  ],
+  "pewter_city": [
+    2392,
+    2421
+  ],
+  "saffron_city": [
+    3200,
+    2100
+  ],
+  "vermilion_city": [
+    2392,
+    1644
+  ],
+  "viridian_city": [
+    3200,
+    1623
+  ],
+  "route_1": [
+    3128,
+    1741
+  ],
+  "route_10": [
+    2392,
+    3057
+  ],
+  "route_11": [
+    3200,
+    679
+  ],
+  "route_12": [
+    824,
+    3200
+  ],
+  "route_13": [
+    3200,
+    987
+  ],
+  "route_14": [
+    1288,
+    2350
+  ],
+  "route_15": [
+    3128,
+    937
+  ],
+  "route_16": [
+    2392,
+    937
+  ],
+  "route_17": [
+    700,
+    3200
+  ],
+  "route_18": [
+    2944,
+    937
+  ],
+  "route_19": [
+    2254,
+    2350
+  ],
+  "route_2": [
+    3191,
+    3200
+  ],
+  "route_20": [
+    3200,
+    526
+  ],
+  "route_21": [
+    2783,
+    3200
+  ],
+  "route_22": [
+    2300,
+    1290
+  ],
+  "route_23": [
+    1573,
+    3200
+  ],
+  "route_24": [
+    1288,
+    1644
+  ],
+  "route_25": [
+    3200,
+    2054
+  ],
+  "route_26": [
+    3200,
+    895
+  ],
+  "route_3": [
+    3200,
+    955
+  ],
+  "route_4": [
+    3200,
+    1243
+  ],
+  "route_5": [
+    3200,
+    1395
+  ],
+  "route_6": [
+    1288,
+    1644
+  ],
+  "route_7": [
+    1288,
+    937
+  ],
+  "route_8": [
+    3200,
+    858
+  ],
+  "route_9": [
+    3200,
+    858
+  ],
+  "pallet_woods": [
+    1564,
+    937
+  ],
+  "safari_vale": [
+    3200,
+    1670
+  ],
+  "safari_zone": [
+    3200,
+    1229
+  ],
+  "viridian_forest": [
+    3082,
+    1997
+  ],
+  "viridian_old_woods": [
+    1288,
+    1856
+  ],
+  "CeruleanCave1F": [
+    1012,
+    596
+  ],
+  "CeruleanCave2F": [
+    1012,
+    596
+  ],
+  "CeruleanCaveB1F": [
+    1012,
+    596
+  ],
+  "CeruleanCaveDen": [
+    805,
+    707
+  ],
+  "DiglettsCave": [
+    1944,
+    1502
+  ],
+  "DiglettsCaveNorth": [
+    391,
+    357
+  ],
+  "DiglettsCaveSouth": [
+    391,
+    357
+  ],
+  "MtMoon1F": [
+    1178,
+    866
+  ],
+  "MtMoonB1F": [
+    1178,
+    866
+  ],
+  "MtMoonB2F": [
+    1178,
+    866
+  ],
+  "MtMoonGrove": [
+    575,
+    530
+  ],
+  "MtMoonOnixDen": [
+    598,
+    484
+  ],
+  "PokemonTower1F": [
+    681,
+    548
+  ],
+  "PokemonTower2F": [
+    681,
+    548
+  ],
+  "PokemonTower3F": [
+    681,
+    548
+  ],
+  "PokemonTower4F": [
+    681,
+    548
+  ],
+  "PokemonTower5F": [
+    681,
+    548
+  ],
+  "PokemonTower6F": [
+    681,
+    548
+  ],
+  "PokemonTower7F": [
+    681,
+    548
+  ],
+  "PowerPlant": [
+    1198,
+    866
+  ],
+  "RockTunnel1F": [
+    1178,
+    866
+  ],
+  "RockTunnelB1F": [
+    1861,
+    866
+  ],
+  "Seafoam1F": [
+    971,
+    612
+  ],
+  "SeafoamB1F": [
+    971,
+    596
+  ],
+  "SeafoamB2F": [
+    971,
+    612
+  ],
+  "SeafoamB3F": [
+    971,
+    612
+  ],
+  "SeafoamB4F": [
+    971,
+    612
+  ],
+  "SeafoamNest": [
+    722,
+    612
+  ],
+  "VictoryRoad1F": [
+    1178,
+    612
+  ],
+  "VictoryRoad2F": [
+    1240,
+    739
+  ],
+  "VictoryRoad3F": [
+    1260,
+    739
+  ],
+  "VolcanoEntry": [
+    888,
+    707
+  ],
+  "VolcanoGallery": [
+    971,
+    580
+  ],
+  "VolcanoLava": [
+    1012,
+    771
+  ],
+  "VolcanoMoltres": [
+    929,
+    643
+  ],
+  "VolcanoNook": [
+    474,
+    389
+  ],
+  "sea_cottage": [
+    1472,
+    1078
+  ],
+  "mill_hill": [
+    1104,
+    2280
+  ]
+}

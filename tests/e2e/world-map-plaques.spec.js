@@ -52,6 +52,8 @@ test('mapa no celular pode ser arrastado e revela destinos focados pelo teclado'
   await expect.poll(() => stage.evaluate((el) => getComputedStyle(el).transform)).not.toBe(initial);
   await page.getByRole('button', { name: 'Abrir LAVENDER TOWN' }).click();
   await expect(page.locator('.destination-panel h2')).toHaveText('Lavender Town');
+  await page.getByRole('button', { name: 'Mapa-múndi', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Abrir LAVENDER TOWN' })).toBeFocused();
   const pewter = page.getByRole('button', { name: 'Abrir PEWTER CITY' });
   await pewter.focus();
   await expect(pewter).toBeFocused();
@@ -69,6 +71,8 @@ test('mapa no celular pode ser arrastado e revela destinos focados pelo teclado'
     .toBe(true);
   await page.keyboard.press('Enter');
   await expect(page.locator('.destination-panel h2')).toHaveText('Pewter City');
+  await page.getByRole('button', { name: 'Mapa-múndi', exact: true }).click();
+  await expect(pewter).toBeFocused();
   await page.getByRole('button', { name: 'Ver mapa inteiro' }).click();
   await expect
     .poll(async () => {
@@ -125,4 +129,36 @@ test('mapa usa toda a largura e mantém detalhes e filtros acessíveis', async (
   await expect(details.locator('h2')).toHaveText('Rota 24');
   await page.getByLabel('Área de encontro no destino').selectOption('Águas da Rota 24 (nado)');
   await expect(details.locator('.map-encounter').first()).toContainText('Águas da Rota 24 (nado)');
+});
+
+test('rodinha aproxima o atlas e a arte local mostra itens das duas florestas', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => localStorage.setItem('pokeatlas-onboarded', 'true'));
+  await page.goto('/#map');
+  const world = page.locator('.atlas-world');
+  await world.scrollIntoViewIfNeeded();
+  const box = await world.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + Math.min(160, box.height / 2));
+  await page.mouse.wheel(0, -120);
+  const scale = (locator, property) =>
+    locator.evaluate((element, prop) => Number(element.style.getPropertyValue(prop)), property);
+  await expect.poll(() => scale(world.locator('.map-transform'), '--zoom')).toBeGreaterThan(1);
+  await world.locator('[data-place="viridian_forest"]').press('Enter');
+
+  const local = page.locator('.atlas-local');
+  await expect(local.locator('[data-poi="vf_pokeball"]')).toBeVisible();
+  await local.getByRole('button', { name: 'Bosque Antigo', exact: true }).click();
+  await expect(local.locator('[data-poi="ba_spell_tag"]')).toBeVisible();
+
+  const view = local.getByLabel('Mapa local com zoom');
+  await view.hover();
+  await page.mouse.wheel(0, -120);
+  await expect
+    .poll(() => scale(view.locator('.atlas-local-scene'), '--map-scale'))
+    .toBeGreaterThan(1);
+  await page.goBack();
+  await expect(local).toHaveCount(0);
+  await expect(world.locator('[data-place="viridian_forest"]')).toBeFocused();
 });

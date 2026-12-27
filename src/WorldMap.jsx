@@ -37,9 +37,10 @@ import dungeonInnerMapsA from './data/dungeon-inner-maps-a.json' with { type: 'j
 import dungeonInnerMapsB from './data/dungeon-inner-maps-b.json' with { type: 'json' };
 import routeInnerMaps from './data/route-inner-maps.json' with { type: 'json' };
 import cityInnerMaps from './data/city-inner-maps.json' with { type: 'json' };
+import viridianInnerMap from './data/viridian-forest-inner.json' with { type: 'json' };
+import woodsInnerMaps from './data/woods-inner-maps.json' with { type: 'json' };
 import closingInnerMaps from './data/closing-inner-maps.json' with { type: 'json' };
 import exploration from './data/pue-exploration.json' with { type: 'json' };
-import { BASE } from './assetPath.js';
 import PokemonSprite from './components/PokemonSprite.jsx';
 import Pokeball from './components/Pokeball.jsx';
 import locations from './data/pba-locations.js';
@@ -58,6 +59,9 @@ import {
 } from './locations.js';
 import { region, resolveMapEncounter } from './mapRegion.js';
 import './captureMap.css';
+import './atlasLocal.css';
+import { useMapScrollZoom } from './useMapScrollZoom.js';
+import AtlasLocalMap, { atlasMapImage, localAtlasMaps } from './AtlasLocalMap.jsx';
 import './mapPins.css';
 
 // Espaço mínimo do mapa para manter as placas legíveis e separadas em telas menores.
@@ -209,7 +213,24 @@ export default function WorldMap({
   const linkedPlace = groupsById.has(placeId) ? placeId : null;
   // Caça Alfa: #map/place/<destino>?alfa=<tabela> destaca a área do campo
   // de manada no mapa interno do destino (quando o dataset tem a área).
-  const alfaHighlightTable = new URLSearchParams(placeRoute.split('?')[1] ?? '').get('alfa');
+  const placeParams = new URLSearchParams(placeRoute.split('?')[1] ?? '');
+  const alfaHighlightTable = placeParams.get('alfa');
+  const initialMaps = linkedPlace
+    ? localAtlasMaps(
+        linkedPlace,
+        mapPlaces.find((place) => place.mapId === linkedPlace),
+      )
+    : [];
+  const [atlasView, setAtlasView] = useState(() => {
+    const id = placeParams.get('atlas');
+    if (!id || !initialMaps.some((map) => map.id === id)) return null;
+    return { destination: linkedPlace, id };
+  });
+  const [traveling, setTraveling] = useState(false);
+  const atlasHeadingRef = useRef(null);
+  const atlasTrip = useRef(null);
+  const atlasTimer = useRef(null);
+  const atlasOpening = useRef(false);
   const initialQuery = captureRoute.startsWith('map/search?')
     ? (new URLSearchParams(captureRoute.slice('map/search?'.length)).get('q') ?? '')
     : '';
@@ -242,6 +263,7 @@ export default function WorldMap({
   );
   const matchingDestinations = new Set(results.map(({ id }) => id));
   const town =
+    (atlasView && groupsById.get(atlasView.destination)) ||
     (matchingDestinations.has(selected) && groupsById.get(selected)) ||
     results[0] ||
     groupsById.get(selected);
@@ -291,21 +313,65 @@ export default function WorldMap({
   const townMissing = missing[town.id] || 0;
   const townPins = mapPins.destinations[town.id];
   const townPinSummary = pinSummary(townPins);
+  const atlasMaps = localAtlasMaps(town.id, point);
+  const atlasFloorId = atlasMaps.find(({ id }) => id === atlasView?.id)?.floorId;
+  const interiorZone =
+    caveInnerMaps.zones[town.id] ??
+    dungeonInnerMapsA.zones[town.id] ??
+    dungeonInnerMapsB.zones[town.id] ??
+    cityInnerMaps.zones[town.id];
+  const localAtlasZone = atlasFloorId
+    ? interiorZone
+    : atlasView?.id === 'viridian_old_woods'
+      ? woodsInnerMaps.zones['old-woods']
+      : atlasView?.id === 'pallet_woods'
+        ? null
+        : (safariInnerMaps.zones[atlasView?.id === 'safari_vale' ? 'safari-vale' : town.id] ??
+          cityInnerMaps.zones[town.id] ??
+          routeInnerMaps.zones[town.id]);
+  const atlasPins =
+    atlasView?.id === 'viridian_forest'
+      ? viridianInnerMap.pins.filter(({ zone }) => zone !== 'Bosque Antigo')
+      : (localAtlasZone?.floors
+          .filter(({ id }) => !atlasFloorId || id === atlasFloorId)
+          .flatMap(({ pins }) => pins ?? []) ?? []);
 
   function clampPan(x, y, scale = zoom) {
     const canvas = canvasRef.current;
     if (!canvas) return { x, y };
     const width = Math.max(canvas.clientWidth, MIN_MAP_WIDTH) * scale;
-    const height = (width * 941) / 1672;
+    const height = (width * 9) / 16;
     const maxX = Math.max(0, (width - canvas.clientWidth) / 2);
     const maxY = Math.max(0, (height - canvas.clientHeight) / 2);
     return { x: Math.max(-maxX, Math.min(maxX, x)), y: Math.max(-maxY, Math.min(maxY, y)) };
   }
 
+  const worldPinch = useMapScrollZoom(
+    canvasRef,
+    (factor, x, y) => {
+      const view = canvasRef.current.getBoundingClientRect();
+      const next = Math.max(Math.min(0.3, zoom), Math.min(2.2, zoom * factor));
+      const ratio = next / zoom;
+      const offsetX = x - view.left - view.width / 2;
+      const offsetY = y - view.top - view.height / 2;
+      setPan(
+        clampPan(offsetX - (offsetX - pan.x) * ratio, offsetY - (offsetY - pan.y) * ratio, next),
+      );
+      setZoom(next);
+    },
+    !atlasView && !traveling,
+  );
+
   function selectDestination(id, { preview = false, markerId = null } = {}) {
     if (dragMoved.current) {
       dragMoved.current = false;
       return;
+    }
+    if (atlasView || atlasOpening.current) {
+      clearTimeout(atlasTimer.current);
+      atlasOpening.current = false;
+      if (atlasView) window.history.replaceState(window.history.state, '', `#map/place/${id}`);
+      returnToWorld({ restoreFocus: false });
     }
     setSelected(id);
     setFocusedEncounter(null);
@@ -315,6 +381,121 @@ export default function WorldMap({
     setLimit(6);
     setSpeciesLimit(24);
   }
+  function atlasHref(destination, id) {
+    const params = new URLSearchParams({ atlas: id });
+    if (destination === linkedPlace && alfaHighlightTable) params.set('alfa', alfaHighlightTable);
+    return `#map/place/${destination}?${params}`;
+  }
+
+  function openAtlas(place, { requestedId, returnTo } = {}) {
+    if (dragMoved.current) return;
+    clearTimeout(atlasTimer.current);
+    const maps = localAtlasMaps(place.target, place);
+    if (!maps.length) {
+      selectDestination(place.target, { preview: true, markerId: place.id });
+      return;
+    }
+    if (!returnTo) selectDestination(place.target, { markerId: place.id });
+    atlasTrip.current = { zoom, pan, markerId: place.id, returnTo };
+    const canvas = canvasRef.current;
+    const stageWidth = Math.max(canvas.clientWidth, MIN_MAP_WIDTH);
+    const marker = markerPosition(place);
+    const scale = Math.max(zoom * 1.28, 1.45);
+    const id = requestedId ?? (place.id === 'entrance-diglett' ? maps.at(-1).id : maps[0].id);
+    const opening = () => {
+      atlasOpening.current = false;
+      window.history.pushState({ atlasLocal: true }, '', atlasHref(place.target, id));
+      setAtlasView({ destination: place.target, id });
+      setTraveling(false);
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      opening();
+      return;
+    }
+    setTraveling(true);
+    setZoom(scale);
+    setPan(
+      clampPan(
+        (0.5 - marker.x) * stageWidth * scale,
+        (((0.5 - marker.y) * stageWidth * 9) / 16) * scale,
+        scale,
+      ),
+    );
+    new Image().src = atlasMapImage(id);
+    atlasOpening.current = true;
+    atlasTimer.current = setTimeout(opening, 440);
+  }
+
+  function returnToWorld({ restoreFocus = true } = {}) {
+    const trip = atlasTrip.current;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setAtlasView(null);
+    setTraveling(Boolean(trip && !still));
+    setZoom(trip?.zoom ?? 1);
+    setPan(trip?.pan ?? { x: 0, y: 0 });
+    atlasTimer.current = setTimeout(
+      () => {
+        setTraveling(false);
+        if (!restoreFocus) return;
+        const marker = trip && canvasRef.current?.querySelector(`[data-place="${trip.markerId}"]`);
+        if (trip?.returnTo?.isConnected) {
+          trip.returnTo.scrollIntoView({ block: 'nearest' });
+          trip.returnTo.focus({ preventScroll: true });
+        } else {
+          (marker ?? activeMarkerRef.current)?.focus({ preventScroll: true });
+        }
+      },
+      trip && !still ? 460 : 0,
+    );
+  }
+
+  function closeAtlas() {
+    if (window.history.state?.atlasLocal) {
+      window.history.back();
+      return;
+    }
+    window.history.replaceState(null, '', '#map');
+    returnToWorld();
+  }
+
+  useEffect(() => {
+    function onBack() {
+      if (!window.history.state?.atlasLocal && atlasView) returnToWorld();
+    }
+    window.addEventListener('popstate', onBack);
+    return () => window.removeEventListener('popstate', onBack);
+  }, [atlasView]);
+
+  useEffect(() => {
+    if (atlasView) atlasHeadingRef.current?.focus({ preventScroll: true });
+  }, [atlasView]);
+  useEffect(() => () => clearTimeout(atlasTimer.current), []);
+
+  function selectAtlasVariant(id) {
+    window.history.replaceState(window.history.state, '', atlasHref(atlasView.destination, id));
+    setAtlasView({ ...atlasView, id });
+  }
+
+  function openFromDetails(id, event) {
+    if (!point || !atlasMaps.some((map) => map.id === id)) return;
+    canvasRef.current?.scrollIntoView({ block: 'start' });
+    if (atlasView?.destination === town.id) {
+      selectAtlasVariant(id);
+      atlasHeadingRef.current?.focus({ preventScroll: true });
+      return;
+    }
+    openAtlas({ ...point, target: town.id }, { requestedId: id, returnTo: event.currentTarget });
+  }
+
+  function artForFloor(zone, floor) {
+    if (zone.id === 'safari-vale') return (event) => openFromDetails('safari_vale', event);
+    if (zone.id !== town.id || floor.interior) return null;
+    const map =
+      atlasMaps.find(({ floorId }) => floorId === floor.id) ??
+      atlasMaps.find(({ floorId }) => !floorId);
+    return map ? (event) => openFromDetails(map.id, event) : null;
+  }
+
   function closePreview() {
     setPreviewOpen(false);
     activeMarkerRef.current?.focus({ preventScroll: true });
@@ -375,6 +556,10 @@ export default function WorldMap({
           ),
         );
       }
+      if (atlasView) {
+        canvasRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+        return;
+      }
       destinationRef.current?.focus({ preventScroll: true });
       destinationRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
     });
@@ -404,7 +589,7 @@ export default function WorldMap({
     const canvas = canvasRef.current;
     if (!canvas) return;
     const width = Math.max(canvas.clientWidth, MIN_MAP_WIDTH);
-    const height = (width * 941) / 1672;
+    const height = (width * 9) / 16;
     setZoom(Math.min(1, canvas.clientWidth / width, canvas.clientHeight / height));
     setPan({ x: 0, y: 0 });
   }
@@ -526,15 +711,22 @@ export default function WorldMap({
             </span>
           </div>
           <div
-            className={`map-canvas ${drag?.captured ? 'dragging' : ''}`}
+            className={`map-canvas atlas-world ${drag?.captured ? 'dragging' : ''} ${traveling ? 'atlas-travel' : ''} ${atlasView ? 'atlas-local-open' : ''}`}
             ref={canvasRef}
             onPointerDown={(e) => {
-              if (e.button !== 0 || e.target.closest('button')) return;
+              if (
+                atlasView ||
+                traveling ||
+                !e.isPrimary ||
+                e.button !== 0 ||
+                e.target.closest('button')
+              )
+                return;
               dragMoved.current = false;
               setDrag({ x: e.clientX, y: e.clientY, pan, captured: false });
             }}
             onPointerMove={(e) => {
-              if (!drag) return;
+              if (!drag || !e.isPrimary || worldPinch.current) return;
               const dx = e.clientX - drag.x;
               const dy = e.clientY - drag.y;
               if (!drag.captured && Math.hypot(dx, dy) > 4) {
@@ -559,11 +751,12 @@ export default function WorldMap({
           >
             <div
               className="map-transform"
+              inert={Boolean(atlasView)}
               style={{ '--zoom': zoom, '--pan-x': `${pan.x}px`, '--pan-y': `${pan.y}px` }}
             >
               <div className="pue-map-stage">
                 <img
-                  src={BASE + 'maps/pue_world_pokeatlas_3d.jpg'}
+                  src={atlasMapImage('world')}
                   alt="Mapa 3D de Kanto do Pokémon Ultimate Evolved"
                   draggable="false"
                 />
@@ -619,9 +812,7 @@ export default function WorldMap({
                       aria-pressed={active}
                       ref={active ? activeMarkerRef : undefined}
                       onFocus={revealFocusedMarker}
-                      onClick={() =>
-                        selectDestination(place.target, { preview: true, markerId: place.id })
-                      }
+                      onClick={() => openAtlas(place)}
                     >
                       {city ? (
                         <span className="pue-map-plaque">
@@ -736,10 +927,26 @@ export default function WorldMap({
                 </button>
               </section>
             )}
-            <span className="map-corner">
+            {atlasView && (
+              <AtlasLocalMap
+                key={atlasView.id}
+                maps={atlasMaps}
+                id={atlasView.id}
+                name={town.name}
+                headingRef={atlasHeadingRef}
+                onChange={selectAtlasVariant}
+                onClose={closeAtlas}
+                onDetails={() => {
+                  destinationRef.current?.focus({ preventScroll: true });
+                  destinationRef.current?.scrollIntoView({ block: 'start' });
+                }}
+                pins={[...new Map(atlasPins.map((pin) => [pin.id, pin])).values()]}
+              />
+            )}
+            <span className="map-corner" hidden={Boolean(atlasView)}>
               <span className="live-dot" /> KANTO · MAPA 3D · PUE
             </span>
-            <div className="map-zoom">
+            <div className="map-zoom" hidden={Boolean(atlasView)}>
               <button
                 aria-label="Aproximar mapa"
                 disabled={zoom >= 2.2}
@@ -1089,11 +1296,22 @@ export default function WorldMap({
               <p className="map-weight-note">{encounterCeilingNote}</p>
             )}
             <MapPinLayers entry={townPins} onPokemon={onPokemon} />
-            {town.id === 'forest' && <ViridianForestInnerMap highlightTable={alfaHighlightTable} />}
+            {town.id === 'forest' && (
+              <ViridianForestInnerMap
+                highlightTable={alfaHighlightTable}
+                atlasArt={(area) => (event) =>
+                  openFromDetails(
+                    area === 'bosque-antigo' ? 'viridian_old_woods' : 'viridian_forest',
+                    event,
+                  )
+                }
+              />
+            )}
             {caveInnerMaps.zones[town.id] && (
               <InnerMap
                 zone={caveInnerMaps.zones[town.id]}
                 version={caveInnerMaps.version}
+                atlasArt={(floor) => artForFloor(caveInnerMaps.zones[town.id], floor)}
                 highlightTable={alfaHighlightTable}
               />
             )}
@@ -1101,6 +1319,7 @@ export default function WorldMap({
               <InnerMap
                 zone={dungeonInnerMapsA.zones[town.id]}
                 version={dungeonInnerMapsA.version}
+                atlasArt={(floor) => artForFloor(dungeonInnerMapsA.zones[town.id], floor)}
                 highlightTable={alfaHighlightTable}
               />
             )}
@@ -1108,6 +1327,7 @@ export default function WorldMap({
               <InnerMap
                 zone={dungeonInnerMapsB.zones[town.id]}
                 version={dungeonInnerMapsB.version}
+                atlasArt={(floor) => artForFloor(dungeonInnerMapsB.zones[town.id], floor)}
                 highlightTable={alfaHighlightTable}
               />
             )}
@@ -1115,6 +1335,7 @@ export default function WorldMap({
               <InnerMap
                 zone={routeInnerMaps.zones[town.id]}
                 version={routeInnerMaps.version}
+                atlasArt={(floor) => artForFloor(routeInnerMaps.zones[town.id], floor)}
                 highlightTable={alfaHighlightTable}
               />
             )}
@@ -1122,6 +1343,7 @@ export default function WorldMap({
               <InnerMap
                 zone={cityInnerMaps.zones[town.id]}
                 version={cityInnerMaps.version}
+                atlasArt={(floor) => artForFloor(cityInnerMaps.zones[town.id], floor)}
                 highlightTable={alfaHighlightTable}
               />
             )}
@@ -1130,11 +1352,13 @@ export default function WorldMap({
                 <InnerMap
                   zone={safariInnerMaps.zones.safari}
                   version={safariInnerMaps.version}
+                  atlasArt={(floor) => artForFloor(safariInnerMaps.zones['safari'], floor)}
                   highlightTable={alfaHighlightTable}
                 />
                 <InnerMap
                   zone={safariInnerMaps.zones['safari-vale']}
                   version={safariInnerMaps.version}
+                  atlasArt={(floor) => artForFloor(safariInnerMaps.zones['safari-vale'], floor)}
                   highlightTable={alfaHighlightTable}
                 />
               </>
@@ -1143,6 +1367,7 @@ export default function WorldMap({
               <InnerMap
                 zone={closingInnerMaps.zones[town.id]}
                 version={closingInnerMaps.version}
+                atlasArt={(floor) => artForFloor(closingInnerMaps.zones[town.id], floor)}
                 highlightTable={alfaHighlightTable}
               />
             )}
