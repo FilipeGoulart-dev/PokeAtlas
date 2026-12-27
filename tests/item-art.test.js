@@ -42,6 +42,21 @@ const INGREDIENT_IDS = ['bitter_herbs', 'honey', 'milk', 'rice', 'salt', 'spices
 const MUSHROOM_IDS = ['big_mushroom', 'tiny_mushroom'];
 const LIGHT_IDS = [...BERRY_IDS, ...BALL_IDS, ...INGREDIENT_IDS, ...MUSHROOM_IDS];
 
+// 1.1.0 (PR #133): itens que entraram SEM arte por decisão registrada na PR.
+// Cada id sai desta lista quando a arte dele entrar em PUE_ITEM_ART ou
+// PUE_ITEM_ART_CATALOGUE — o teste abaixo falha se um pendente já tiver arte.
+const PENDING_ART_IDS_110 = [
+  'heavy_ball', 'repeat_ball', 'dusk_ball', 'quick_ball',
+  'copper_ore', 'iron_ore', 'silver_ore', 'gold_ore', 'meteor_shard', 'gem_dust',
+  'apricorn', 'medicinal_herb', 'blue_apricorn', 'vigor_root', 'revival_herb',
+  'black_apricorn', 'moon_flower', 'kelp', 'dna_sample', 'rare_dna',
+  'alloy_plate', 'herbal_extract', 'cut_gem',
+  'capture_module', 'capture_module_2', 'capture_module_3',
+  'reinforced_pick', 'silver_pick', 'reinforced_shears', 'silver_shears',
+  'incubator', 'nature_serum', 'gene_capsule',
+  'bento_atk', 'bento_def', 'bento_spa', 'bento_spd', 'bento_spe',
+];
+
 function assertWebpMap(map, label) {
   for (const [id, url] of Object.entries(map)) {
     assert.ok(url.startsWith('data:image/webp;base64,'), `${label}:${id}`);
@@ -60,15 +75,20 @@ test('light art map covers exactly the picnic/catalogue-light families', () => {
   }
 });
 
-test('catalogue art map completes the game catalogue: 201 + 30 = 231 items', () => {
+test('catalogue art map completes the game catalogue: 231 with art + 38 pending art from 1.1.0 = 269 items', () => {
   assert.equal(Object.keys(PUE_ITEM_ART_CATALOGUE).length, 201);
   const light = new Set(Object.keys(PUE_ITEM_ART));
   for (const id of Object.keys(PUE_ITEM_ART_CATALOGUE)) {
     assert.ok(!light.has(id), `${id} não pode estar nos dois mapas`);
   }
   const covered = new Set([...light, ...Object.keys(PUE_ITEM_ART_CATALOGUE)]);
+  assert.equal(covered.size, 231);
+  assert.equal(PENDING_ART_IDS_110.length, 38);
+  for (const id of PENDING_ART_IDS_110) {
+    assert.ok(!covered.has(id), `${id} está como pendente de arte mas já tem arte: retire de PENDING_ART_IDS_110`);
+  }
   assert.deepEqual(
-    [...covered].sort(),
+    [...covered, ...PENDING_ART_IDS_110].sort(),
     gameCatalogues.items.map((item) => item.id).sort(),
   );
 });
