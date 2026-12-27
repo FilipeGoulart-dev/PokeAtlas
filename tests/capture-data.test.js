@@ -7,9 +7,9 @@ import fishing from '../src/data/pue-fishing-encounters.json' with { type: 'json
 // encontro — peso do slot sobre o total da mesma tabela do jogo —, o
 // comportamento e o tier de raridade, e inclui as linhas de pesca por vara.
 
-test('fonte dos encontros e da pesca é o PUE 1.0.15', () => {
-  assert.equal(locations.source.name, 'Project Ultimate Evolved 1.0.15');
-  assert.equal(fishing.source.name, 'Project Ultimate Evolved 1.0.15');
+test('fonte dos encontros e da pesca é o PUE 1.1.0b', () => {
+  assert.equal(locations.source.name, 'Project Ultimate Evolved 1.1.0b');
+  assert.equal(fishing.source.name, 'Project Ultimate Evolved 1.1.0b');
   assert.equal(fishing.coverage.fishingRecords, 658);
   assert.equal(fishing.coverage.speciesWithFishing, 40);
 });
@@ -34,7 +34,7 @@ test('chance só existe onde a tabela define uma chance fixa', () => {
       }
     }
   }
-  assert.equal(withChance, 1277);
+  assert.equal(withChance, 1282);
   assert.equal(withoutChance, 163);
 });
 
