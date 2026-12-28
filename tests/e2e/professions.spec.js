@@ -65,7 +65,9 @@ test('grade navegável filtra por profissão, seleciona item e busca vazia lista
   const firstCard = page.locator('.prof-browse-card').first();
   const itemName = (await firstCard.locator('.prof-browse-name').innerText()).trim();
   await firstCard.click();
-  await expect(page.locator('.prof-result-head h3')).toHaveText(itemName);
+  // Com os dados reais da Coleta por área, o detalhe da área usa a mesma
+  // classe de cabeçalho; o da Mesa é o primeiro do DOM.
+  await expect(page.locator('.prof-result-head h3').first()).toHaveText(itemName);
   await expect(firstCard).toHaveClass(/is-selected/);
   // Focar a busca com o campo vazio abre a lista com todas as receitas.
   const search = page.getByLabel('Buscar item fabricável pelo nome');
