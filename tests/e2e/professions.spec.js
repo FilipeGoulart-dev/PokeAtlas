@@ -48,14 +48,22 @@ test('grade navegável filtra por profissão, seleciona item e busca vazia lista
   for (const name of browseNames) expect(name.trim().length).toBeGreaterThan(0);
   const cardByName = (name) =>
     page.locator('.prof-browse-card').filter({ has: page.getByText(name, { exact: true }) });
-  // Exemplos do Filipe, com a grafia PT exata dos dados (saiNome):
-  // poke_ball -> "Poké Bola", great_ball -> "Grande Bola", quick_ball -> "Quick Ball".
-  await expect(cardByName('Poké Bola').locator('small')).toHaveText('Nível 1');
-  await expect(cardByName('Grande Bola').locator('small')).toHaveText('Nível 8');
+  // Bolas de captura usam o nome em inglês também no PT (decisão do
+  // Filipe, 28 dez 2026): poke_ball -> "Poké Ball", great_ball ->
+  // "Great Ball", quick_ball -> "Quick Ball".
+  await expect(cardByName('Poké Ball').locator('small')).toHaveText('Nível 1');
+  await expect(cardByName('Great Ball').locator('small')).toHaveText('Nível 8');
   await expect(cardByName('Quick Ball').locator('small')).toHaveText('Nível 34');
   await expect(cardByName('Liga Metálica').locator('small')).toHaveText('Nível 10');
   await expect(cardByName('Extrato de Ervas').locator('small')).toHaveText('Nível 12');
   await expect(cardByName('Gema Lapidada').locator('small')).toHaveText('Nível 16');
+  // O nome PT antigo segue como apelido oculto da busca: digitar
+  // "Poké Bola" encontra a receita, exibida como "Poké Ball".
+  const aliasSearch = page.getByLabel('Buscar item fabricável pelo nome');
+  await aliasSearch.fill('Poké Bola');
+  await expect(page.locator('.prof-suggestions li strong').first()).toHaveText('Poké Ball');
+  await aliasSearch.fill('');
+  await aliasSearch.press('Escape');
   await expect(page.locator('.prof-browse-card small', { hasText: '·' })).toHaveCount(0);
   await expect(page.locator('.prof-browse-card small', { hasText: 'Técnico' })).toHaveCount(0);
   // Chip de Culinária reduz a grade às 5 receitas dela.
