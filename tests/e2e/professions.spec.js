@@ -73,7 +73,9 @@ test('grade navegável filtra por profissão, seleciona item e busca vazia lista
   const firstCard = page.locator('.prof-browse-card').first();
   const itemName = (await firstCard.locator('.prof-browse-name').innerText()).trim();
   await firstCard.click();
-  await expect(page.locator('.prof-result-head h3')).toHaveText(itemName);
+  // Com os dados reais da Coleta por área, o detalhe da área usa a mesma
+  // classe de cabeçalho; o da Mesa é o primeiro do DOM.
+  await expect(page.locator('.prof-result-head h3').first()).toHaveText(itemName);
   await expect(firstCard).toHaveClass(/is-selected/);
   // Focar a busca com o campo vazio abre a lista com todas as receitas.
   const search = page.getByLabel('Buscar item fabricável pelo nome');
@@ -94,6 +96,41 @@ test('Minhas profissões persiste no localStorage e marca as etapas', async ({ p
     .toContain('"level":50');
   await page.reload();
   await expect(page.locator('.prof-mine-slot input').first()).toHaveValue('50');
+});
+
+test('Coleta por área: título, texto honesto e grade clicável quando há dados', async ({
+  page,
+}) => {
+  await page.goto('/#profissoes');
+  await expect(page.getByRole('heading', { name: 'Coleta por área' })).toBeVisible({
+    timeout: 30000,
+  });
+  // Texto honesto: os materiais PODEM aparecer, sem promessa de presença, e a
+  // recarga é de 12 minutos jogados. Nada de travessão no texto da seção.
+  const sectionText = await page
+    .locator('.prof-page')
+    .innerText();
+  expect(sectionText).toContain('podem aparecer');
+  expect(sectionText).toContain('12 minutos jogados');
+  expect(sectionText).not.toContain('—');
+  const cards = page.locator('.coleta-card');
+  const count = await cards.count();
+  if (count > 0) {
+    // Com o dataset do back-end, clicar numa área abre o detalhe dela com os
+    // materiais possíveis, cada um com nome e nível.
+    await cards.first().click();
+    await expect(page.locator('.coleta-detail')).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Materiais que podem aparecer' }),
+    ).toBeVisible();
+    const firstRow = page.locator('.coleta-detail .prof-flat-row').first();
+    await expect(firstRow).toBeVisible();
+    await expect(firstRow.locator('.prof-flat-name strong')).not.toHaveText('');
+    await expect(firstRow).toContainText(/Nível \d+/);
+  } else {
+    // Sem o dataset ainda, a página avisa que a lista está sendo preparada.
+    await expect(page.getByText(/lista de áreas desta versão está sendo preparada/)).toBeVisible();
+  }
 });
 
 test('nav lateral leva às Profissões', async ({ page }) => {

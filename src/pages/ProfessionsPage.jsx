@@ -21,6 +21,7 @@ import {
   Users,
   Wrench,
 } from 'lucide-react';
+import ColetaAreasSection from './ColetaAreasSection.jsx';
 import { MATERIALS, PROFESSIONS, RECIPES } from '../data/pueProfessionsData.js';
 import {
   craftsNeeded,
@@ -677,6 +678,8 @@ export default function ProfessionsPage() {
       ) : (
         <p className="prof-empty">Nenhum item selecionado. Busque um item fabricável acima.</p>
       )}
+
+      <ColetaAreasSection />
 
       <h2 className="prof-h2">
         <Calculator size={19} /> Calculadora de XP

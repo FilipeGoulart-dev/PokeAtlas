@@ -1,0 +1,8285 @@
+{
+  "versaoJogo": "1.2.0",
+  "fonte": "data/pue_profissoes.json, data/encounters, data/maps, arena_advanced/eventos.gd, arena_advanced/prof_mundo.gd e arena_advanced/pk_areas.gd da extração do jogo",
+  "recargaMin": 12,
+  "vagasPorBioma": {
+    "caverna": 5,
+    "campo": 4,
+    "floresta": 4,
+    "agua": 3,
+    "fim": 4,
+    "cidade": 0
+  },
+  "areas": [
+    {
+      "id": "celadon_city",
+      "nome": {
+        "pt": "Cidade de Celadon",
+        "en": "Celadon City"
+      },
+      "tabela": "celadon_city",
+      "zona": "celadon_city",
+      "interior": false,
+      "nivelMedio": 24.77,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "celadon_garden",
+      "nome": {
+        "pt": "Cidade de Celadon (Jardim de Erika)",
+        "en": "Erika's Garden"
+      },
+      "tabela": "celadon_garden",
+      "zona": "celadon_city",
+      "interior": false,
+      "nivelMedio": 24.37,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "celadon_pond",
+      "nome": {
+        "pt": "Cidade de Celadon (lagoa)",
+        "en": "Celadon City pond"
+      },
+      "tabela": "celadon_pond",
+      "zona": "celadon_city",
+      "interior": false,
+      "nivelMedio": 19.5,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "cerulean_canal",
+      "nome": {
+        "pt": "Cidade de Cerulean (Canal dos Barcos)",
+        "en": "Cerulean City (Boat Canal)"
+      },
+      "tabela": "cerulean_canal",
+      "zona": "route_4",
+      "interior": false,
+      "nivelMedio": 12.64,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "cerulean_cave_1f",
+      "nome": {
+        "pt": "Caverna de Cerulean (1º andar)",
+        "en": "Cerulean Cave 1F"
+      },
+      "tabela": "cerulean_cave_1f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 52.27,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 8
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 1
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 5
+        },
+        {
+          "item": "meteor_shard",
+          "nodo": "meteor",
+          "profissao": "mineracao",
+          "nivel": 40,
+          "peso": 3
+        },
+        {
+          "item": "moon_flower",
+          "nodo": "moon",
+          "profissao": "botanica",
+          "nivel": 40,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "cerulean_cave_1f_water",
+      "nome": {
+        "pt": "Caverna de Cerulean (1º andar · águas)",
+        "en": "Cerulean Cave 1F - the water"
+      },
+      "tabela": "cerulean_cave_1f_water",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 42.7,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 8
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 1
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 5
+        },
+        {
+          "item": "meteor_shard",
+          "nodo": "meteor",
+          "profissao": "mineracao",
+          "nivel": 40,
+          "peso": 3
+        },
+        {
+          "item": "moon_flower",
+          "nodo": "moon",
+          "profissao": "botanica",
+          "nivel": 40,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "cerulean_cave_2f",
+      "nome": {
+        "pt": "Caverna de Cerulean (2º andar)",
+        "en": "Cerulean Cave 2F"
+      },
+      "tabela": "cerulean_cave_2f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 0,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": false,
+      "motivo": "sem_linhas_de_encontro",
+      "materiais": []
+    },
+    {
+      "id": "cerulean_cave_b1f",
+      "nome": {
+        "pt": "Caverna de Cerulean (1º subsolo)",
+        "en": "Cerulean Cave B1F"
+      },
+      "tabela": "cerulean_cave_b1f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 59.65,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 8
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 1
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 5
+        },
+        {
+          "item": "meteor_shard",
+          "nodo": "meteor",
+          "profissao": "mineracao",
+          "nivel": 40,
+          "peso": 3
+        },
+        {
+          "item": "moon_flower",
+          "nodo": "moon",
+          "profissao": "botanica",
+          "nivel": 40,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "cerulean_cave_b1f_water",
+      "nome": {
+        "pt": "Caverna de Cerulean (1º subsolo · águas)",
+        "en": "Cerulean Cave B1F - the water"
+      },
+      "tabela": "cerulean_cave_b1f_water",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 52.7,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 8
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 1
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 5
+        },
+        {
+          "item": "meteor_shard",
+          "nodo": "meteor",
+          "profissao": "mineracao",
+          "nivel": 40,
+          "peso": 3
+        },
+        {
+          "item": "moon_flower",
+          "nodo": "moon",
+          "profissao": "botanica",
+          "nivel": 40,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "cerulean_city",
+      "nome": {
+        "pt": "Cidade de Cerulean (gramados e jardins à beira-rio)",
+        "en": "Cerulean City (lawns and riverside gardens)"
+      },
+      "tabela": "cerulean_city",
+      "zona": "cerulean_city",
+      "interior": false,
+      "nivelMedio": 15.86,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "cerulean_grove",
+      "nome": {
+        "pt": "Cidade de Cerulean (Bosque do Leste)",
+        "en": "Cerulean City (the East Wood)"
+      },
+      "tabela": "cerulean_grove",
+      "zona": "cerulean_city",
+      "interior": false,
+      "nivelMedio": 14.35,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "cerulean_jardim_mares",
+      "nome": {
+        "pt": "Cidade de Cerulean (Jardim das Marés)",
+        "en": "Tide Garden"
+      },
+      "tabela": "cerulean_jardim_mares",
+      "zona": "cerulean_city",
+      "interior": false,
+      "nivelMedio": 12.99,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "cerulean_juncos",
+      "nome": {
+        "pt": "Cidade de Cerulean (Margem dos Juncos)",
+        "en": "Cerulean City (Reed Bank)"
+      },
+      "tabela": "cerulean_juncos",
+      "zona": "route_4",
+      "interior": false,
+      "nivelMedio": 13.09,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "cerulean_juncos_horda",
+      "nome": {
+        "pt": "Cidade de Cerulean (Margem dos Juncos · hordas)",
+        "en": "Reed Bank"
+      },
+      "tabela": "cerulean_juncos_horda",
+      "zona": "route_4",
+      "interior": false,
+      "nivelMedio": 13,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "cerulean_lake",
+      "nome": {
+        "pt": "Lago de Cerulean",
+        "en": "Cerulean Lake"
+      },
+      "tabela": "cerulean_lake",
+      "zona": "cerulean_city",
+      "interior": false,
+      "nivelMedio": 11.15,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "cinnabar_beach",
+      "nome": {
+        "pt": "Ilha de Cinnabar (praia)",
+        "en": "Cinnabar beach"
+      },
+      "tabela": "cinnabar_beach",
+      "zona": "cinnabar_island",
+      "interior": false,
+      "nivelMedio": 27.16,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 5
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "cinnabar_ring",
+      "nome": {
+        "pt": "Ilha de Cinnabar (arredores)",
+        "en": "Cinnabar town"
+      },
+      "tabela": "cinnabar_ring",
+      "zona": "cinnabar_island",
+      "interior": false,
+      "nivelMedio": 27,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 5
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "cinnabar_water",
+      "nome": {
+        "pt": "Ilha de Cinnabar (águas)",
+        "en": "Cinnabar sea"
+      },
+      "tabela": "cinnabar_water",
+      "zona": "cinnabar_island",
+      "interior": false,
+      "nivelMedio": 27.05,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 5
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "dc_paras",
+      "nome": {
+        "pt": "Caverna de Diglett (covil dos Paras)",
+        "en": "Diglett's Cave - mushroom pockets"
+      },
+      "tabela": "dc_paras",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 16.25,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "digletts_cave",
+      "nome": {
+        "pt": "Caverna de Diglett",
+        "en": "Diglett's Cave"
+      },
+      "tabela": "digletts_cave",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 19.4,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "fuchsia_water",
+      "nome": {
+        "pt": "Cidade de Fuchsia (águas)",
+        "en": "Fuchsia lake"
+      },
+      "tabela": "fuchsia_water",
+      "zona": "fuchsia_city",
+      "interior": false,
+      "nivelMedio": 21.83,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "galeford_gardens",
+      "nome": {
+        "pt": "New Bark Town (jardins)",
+        "en": "Galeford City gardens"
+      },
+      "tabela": "galeford_gardens",
+      "zona": "galeford_city",
+      "interior": false,
+      "nivelMedio": 31.5,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "galeford_hill",
+      "nome": {
+        "pt": "New Bark Town (colina)",
+        "en": "Mill Hill"
+      },
+      "tabela": "galeford_hill",
+      "zona": "galeford_city",
+      "interior": false,
+      "nivelMedio": 31.5,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "galeford_reeds",
+      "nome": {
+        "pt": "New Bark Town (juncos)",
+        "en": "Galeford reeds"
+      },
+      "tabela": "galeford_reeds",
+      "zona": "galeford_city",
+      "interior": false,
+      "nivelMedio": 31.5,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "galeford_river",
+      "nome": {
+        "pt": "New Bark Town (rio)",
+        "en": "Galeford river"
+      },
+      "tabela": "galeford_river",
+      "zona": "galeford_city",
+      "interior": false,
+      "nivelMedio": 31.5,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "indigo_plateau",
+      "nome": {
+        "pt": "Planalto Índigo",
+        "en": "INDIGO PLATEAU"
+      },
+      "tabela": null,
+      "zona": "indigo_plateau",
+      "interior": false,
+      "nivelMedio": null,
+      "bioma": null,
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "mapa_pulado",
+      "materiais": []
+    },
+    {
+      "id": "lavender_grove",
+      "nome": {
+        "pt": "Cidade de Lavender (bosque)",
+        "en": "Lavender old grove"
+      },
+      "tabela": "lavender_grove",
+      "zona": "lavender_town",
+      "interior": false,
+      "nivelMedio": 12.48,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "lavender_tower_yard",
+      "nome": {
+        "pt": "Torre Pokémon (pátio)",
+        "en": "Lavender tower yard"
+      },
+      "tabela": "lavender_tower_yard",
+      "zona": "lavender_town",
+      "interior": false,
+      "nivelMedio": 12.78,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "mt_moon_1f",
+      "nome": {
+        "pt": "Monte Lua (1º andar)",
+        "en": "Mt. Moon 1F"
+      },
+      "tabela": "mt_moon_1f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 8.15,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "mt_moon_b1f",
+      "nome": {
+        "pt": "Monte Lua (1º subsolo)",
+        "en": "Mt. Moon B1F"
+      },
+      "tabela": "mt_moon_b1f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 7.5,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "mt_moon_b2f",
+      "nome": {
+        "pt": "Monte Lua (2º subsolo)",
+        "en": "Mt. Moon B2F"
+      },
+      "tabela": "mt_moon_b2f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 10.1,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        }
+      ]
+    },
+    {
+      "id": "mt_moon_den",
+      "nome": {
+        "pt": "Monte Lua (Covil de Onix)",
+        "en": "Onix den"
+      },
+      "tabela": "mt_moon_den",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 11,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        }
+      ]
+    },
+    {
+      "id": "mt_moon_zubat",
+      "nome": {
+        "pt": "Monte Lua (abrigo dos Zubat)",
+        "en": "Mt. Moon (Zubat roosts)"
+      },
+      "tabela": "mt_moon_zubat",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 9,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "old_woods",
+      "nome": {
+        "pt": "Floresta de Viridian (Bosque Antigo)",
+        "en": "Old Woods"
+      },
+      "tabela": "old_woods",
+      "zona": "viridian_old_woods",
+      "interior": false,
+      "nivelMedio": 7.79,
+      "bioma": "floresta",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 8
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "old_woods_horda",
+      "nome": {
+        "pt": "Floresta de Viridian (Clareira dos Cervos)",
+        "en": "Deer Glade"
+      },
+      "tabela": "old_woods_horda",
+      "zona": "viridian_old_woods",
+      "interior": false,
+      "nivelMedio": 7.31,
+      "bioma": "floresta",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 8
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "old_woods_tronco",
+      "nome": {
+        "pt": "Floresta de Viridian (Gigante Caído)",
+        "en": "Fallen Giant"
+      },
+      "tabela": "old_woods_tronco",
+      "zona": "viridian_old_woods",
+      "interior": false,
+      "nivelMedio": 9.18,
+      "bioma": "floresta",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 8
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "pallet_grove",
+      "nome": {
+        "pt": "Vila Pallet (bosques)",
+        "en": "Pallet Town (groves)"
+      },
+      "tabela": "pallet_grove",
+      "zona": "pallet_town",
+      "interior": false,
+      "nivelMedio": 3.15,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "pallet_town",
+      "nome": {
+        "pt": "Vila Pallet",
+        "en": "Pallet Town"
+      },
+      "tabela": "pallet_town",
+      "zona": "pallet_town",
+      "interior": false,
+      "nivelMedio": 2.5,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "pallet_woods",
+      "nome": {
+        "pt": "Bosque de Pallet",
+        "en": "Pallet Woods"
+      },
+      "tabela": "pallet_woods",
+      "zona": "pallet_woods",
+      "interior": false,
+      "nivelMedio": 3.05,
+      "bioma": "floresta",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 8
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "pewter_city",
+      "nome": {
+        "pt": "Cidade de Pewter",
+        "en": "Pewter City"
+      },
+      "tabela": "pewter_city",
+      "zona": "pewter_city",
+      "interior": false,
+      "nivelMedio": 9,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "pewter_grove",
+      "nome": {
+        "pt": "Cidade de Pewter (arvoredo e jardim de flores)",
+        "en": "Pewter City (trees and flower garden)"
+      },
+      "tabela": "pewter_grove",
+      "zona": "pewter_city",
+      "interior": false,
+      "nivelMedio": 7.13,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "pewter_pedreira",
+      "nome": {
+        "pt": "Cidade de Pewter (Pedreira Antiga)",
+        "en": "Old Quarry"
+      },
+      "tabela": "pewter_pedreira",
+      "zona": "pewter_city",
+      "interior": false,
+      "nivelMedio": 9.55,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "pewter_pedreira_horda",
+      "nome": {
+        "pt": "Cidade de Pewter (Piso da Pedreira)",
+        "en": "Quarry Floor"
+      },
+      "tabela": "pewter_pedreira_horda",
+      "zona": "pewter_city",
+      "interior": false,
+      "nivelMedio": 9,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "pokemon_tower_3f",
+      "nome": {
+        "pt": "Torre Pokémon (3º andar)",
+        "en": "Pokémon Tower 3F"
+      },
+      "tabela": "pokemon_tower_3f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 16,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "pokemon_tower_4f",
+      "nome": {
+        "pt": "Torre Pokémon (4º andar)",
+        "en": "Pokémon Tower 4F"
+      },
+      "tabela": "pokemon_tower_4f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 16,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "pokemon_tower_5f",
+      "nome": {
+        "pt": "Torre Pokémon (5º andar)",
+        "en": "Pokémon Tower 5F"
+      },
+      "tabela": "pokemon_tower_5f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 16.38,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "pokemon_tower_6f",
+      "nome": {
+        "pt": "Torre Pokémon (6º andar)",
+        "en": "Pokémon Tower 6F"
+      },
+      "tabela": "pokemon_tower_6f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 0,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "pokemon_tower_7f",
+      "nome": {
+        "pt": "Torre Pokémon (7º andar)",
+        "en": "Pokémon Tower 7F"
+      },
+      "tabela": "pokemon_tower_7f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 18.05,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "power_plant",
+      "nome": {
+        "pt": "Usina de Energia",
+        "en": "Power Plant (interior)"
+      },
+      "tabela": "power_plant",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 21.58,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "power_plant_lot",
+      "nome": {
+        "pt": "Usina de Energia (pátio)",
+        "en": "Power Plant lot"
+      },
+      "tabela": "power_plant_lot",
+      "zona": "route_10",
+      "interior": false,
+      "nivelMedio": 16.22,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "pue_dive_deposito",
+      "nome": {
+        "pt": "Profundezas de Cerulean (Depósito da Rocket)",
+        "en": "Cerulean Depths - Rocket Depot"
+      },
+      "tabela": "pue_dive_deposito",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 31.5,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 8
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 1
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 5
+        }
+      ]
+    },
+    {
+      "id": "pue_dive_fossa",
+      "nome": {
+        "pt": "Profundezas de Cerulean (A Fossa)",
+        "en": "Cerulean Depths - The Trench"
+      },
+      "tabela": "pue_dive_fossa",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 31.69,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 8
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 1
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 5
+        }
+      ]
+    },
+    {
+      "id": "pue_dive_jardim",
+      "nome": {
+        "pt": "Profundezas de Cerulean (Jardim de Algas)",
+        "en": "Cerulean Depths - Kelp Garden"
+      },
+      "tabela": "pue_dive_jardim",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 31.5,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 8
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 1
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 5
+        }
+      ]
+    },
+    {
+      "id": "pue_dive_vale",
+      "nome": {
+        "pt": "Profundezas de Cerulean (Vale Rochoso)",
+        "en": "Cerulean Depths - Stone Valley"
+      },
+      "tabela": "pue_dive_vale",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 31.5,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 8
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 1
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 5
+        }
+      ]
+    },
+    {
+      "id": "rock_tunnel",
+      "nome": {
+        "pt": "Túnel de Pedra (1º andar)",
+        "en": "Rock Tunnel 1F"
+      },
+      "tabela": "rock_tunnel",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 15.76,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "rock_tunnel_b1f",
+      "nome": {
+        "pt": "Túnel de Pedra (1º subsolo)",
+        "en": "Rock Tunnel B1F"
+      },
+      "tabela": "rock_tunnel_b1f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 16.85,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "rock_tunnel_water",
+      "nome": {
+        "pt": "Túnel de Pedra (águas)",
+        "en": "Rock Tunnel - the underground lake"
+      },
+      "tabela": "rock_tunnel_water",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 17.4,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "route_1",
+      "nome": {
+        "pt": "Rota 1",
+        "en": "Route 1"
+      },
+      "tabela": "route_1",
+      "zona": "route_1",
+      "interior": false,
+      "nivelMedio": 3.14,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "route_1_east",
+      "nome": {
+        "pt": "Rota 1 (lado leste)",
+        "en": "Route 1 East"
+      },
+      "tabela": "route_1_east",
+      "zona": "route_1",
+      "interior": false,
+      "nivelMedio": 4.09,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "route_1_grove",
+      "nome": {
+        "pt": "Rota 1 (bosques)",
+        "en": "Route 1 (groves)"
+      },
+      "tabela": "route_1_grove",
+      "zona": "route_1",
+      "interior": false,
+      "nivelMedio": 3.35,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "route_1_gruta",
+      "nome": {
+        "pt": "Rota 1 (Clareira Secreta)",
+        "en": "Hidden Glade"
+      },
+      "tabela": "route_1_gruta",
+      "zona": "route_1",
+      "interior": false,
+      "nivelMedio": 5.33,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "route_1_horda",
+      "nome": {
+        "pt": "Rota 1 (Prado das Hordas)",
+        "en": "Horde Meadow"
+      },
+      "tabela": "route_1_horda",
+      "zona": "route_1",
+      "interior": false,
+      "nivelMedio": 4,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "route_10",
+      "nome": {
+        "pt": "Rota 10",
+        "en": "Route 10"
+      },
+      "tabela": "route_10",
+      "zona": "route_10",
+      "interior": false,
+      "nivelMedio": 14.52,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "route_10_crag",
+      "nome": {
+        "pt": "Rota 10 (rochedos)",
+        "en": "Route 10 crags"
+      },
+      "tabela": "route_10_crag",
+      "zona": "route_10",
+      "interior": false,
+      "nivelMedio": 15.18,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "route_10_water",
+      "nome": {
+        "pt": "Rota 10 (águas)",
+        "en": "Route 10 river"
+      },
+      "tabela": "route_10_water",
+      "zona": "route_10",
+      "interior": false,
+      "nivelMedio": 14.32,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "route_11",
+      "nome": {
+        "pt": "Rota 11",
+        "en": "Route 11"
+      },
+      "tabela": "route_11",
+      "zona": "route_11",
+      "interior": false,
+      "nivelMedio": 13.92,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        }
+      ]
+    },
+    {
+      "id": "route_11_water",
+      "nome": {
+        "pt": "Rota 11 (águas)",
+        "en": "Route 11 pond"
+      },
+      "tabela": "route_11_water",
+      "zona": "route_11",
+      "interior": false,
+      "nivelMedio": 11,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        }
+      ]
+    },
+    {
+      "id": "route_12",
+      "nome": {
+        "pt": "Rota 12",
+        "en": "Route 12"
+      },
+      "tabela": "route_12",
+      "zona": "route_12",
+      "interior": false,
+      "nivelMedio": 24.19,
+      "bioma": "agua",
+      "vagas": 3,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 4
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 1
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 6
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_12_grove",
+      "nome": {
+        "pt": "Rota 12 (bosque)",
+        "en": "Route 12 woods and shingle"
+      },
+      "tabela": "route_12_grove",
+      "zona": "route_12",
+      "interior": false,
+      "nivelMedio": 24.28,
+      "bioma": "agua",
+      "vagas": 3,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 4
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 1
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 6
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_12_water",
+      "nome": {
+        "pt": "Rota 12 (águas)",
+        "en": "Route 12 piers"
+      },
+      "tabela": "route_12_water",
+      "zona": "route_12",
+      "interior": false,
+      "nivelMedio": 22.62,
+      "bioma": "agua",
+      "vagas": 3,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 4
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 1
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 6
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_13",
+      "nome": {
+        "pt": "Rota 13",
+        "en": "Route 13"
+      },
+      "tabela": "route_13",
+      "zona": "route_13",
+      "interior": false,
+      "nivelMedio": 25.74,
+      "bioma": "agua",
+      "vagas": 3,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 4
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 1
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 6
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_13_grove",
+      "nome": {
+        "pt": "Rota 13 (bosque)",
+        "en": "Route 13 shore fields"
+      },
+      "tabela": "route_13_grove",
+      "zona": "route_13",
+      "interior": false,
+      "nivelMedio": 24.63,
+      "bioma": "agua",
+      "vagas": 3,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 4
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 1
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 6
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_13_water",
+      "nome": {
+        "pt": "Rota 13 (águas)",
+        "en": "Route 13 shore"
+      },
+      "tabela": "route_13_water",
+      "zona": "route_13",
+      "interior": false,
+      "nivelMedio": 23.28,
+      "bioma": "agua",
+      "vagas": 3,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 4
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 1
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 6
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_14",
+      "nome": {
+        "pt": "Rota 14",
+        "en": "Route 14"
+      },
+      "tabela": "route_14",
+      "zona": "route_14",
+      "interior": false,
+      "nivelMedio": 26.15,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 2
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 4
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_14_grove",
+      "nome": {
+        "pt": "Rota 14 (bosque)",
+        "en": "Route 14 road meadows"
+      },
+      "tabela": "route_14_grove",
+      "zona": "route_14",
+      "interior": false,
+      "nivelMedio": 25.15,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 2
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "route_14_water",
+      "nome": {
+        "pt": "Rota 14 (águas)",
+        "en": "Route 14 pond and shore"
+      },
+      "tabela": "route_14_water",
+      "zona": "route_14",
+      "interior": false,
+      "nivelMedio": 23.03,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 2
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "route_15",
+      "nome": {
+        "pt": "Rota 15",
+        "en": "Route 15"
+      },
+      "tabela": "route_15",
+      "zona": "route_15",
+      "interior": false,
+      "nivelMedio": 27.89,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 2
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 4
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_15_grove",
+      "nome": {
+        "pt": "Rota 15 (bosque)",
+        "en": "Route 15 road meadows"
+      },
+      "tabela": "route_15_grove",
+      "zona": "route_15",
+      "interior": false,
+      "nivelMedio": 25.47,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 2
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "route_16",
+      "nome": {
+        "pt": "Rota 16",
+        "en": "Route 16"
+      },
+      "tabela": "route_16",
+      "zona": "route_16",
+      "interior": false,
+      "nivelMedio": 21.26,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 2
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "route_16_grove",
+      "nome": {
+        "pt": "Rota 16 (bosque)",
+        "en": "Route 16 lawns"
+      },
+      "tabela": "route_16_grove",
+      "zona": "route_16",
+      "interior": false,
+      "nivelMedio": 20.99,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 2
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "route_16_water",
+      "nome": {
+        "pt": "Rota 16 (águas)",
+        "en": "Route 16 shore"
+      },
+      "tabela": "route_16_water",
+      "zona": "route_16",
+      "interior": false,
+      "nivelMedio": 18.78,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        }
+      ]
+    },
+    {
+      "id": "route_17",
+      "nome": {
+        "pt": "Rota 17",
+        "en": "Route 17"
+      },
+      "tabela": "route_17",
+      "zona": "route_17",
+      "interior": false,
+      "nivelMedio": 25.71,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 2
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "route_17_grove",
+      "nome": {
+        "pt": "Rota 17 (bosque)",
+        "en": "Route 17 lanes"
+      },
+      "tabela": "route_17_grove",
+      "zona": "route_17",
+      "interior": false,
+      "nivelMedio": 23.8,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 2
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "route_17_water",
+      "nome": {
+        "pt": "Rota 17 (águas)",
+        "en": "Route 17 shore"
+      },
+      "tabela": "route_17_water",
+      "zona": "route_17",
+      "interior": false,
+      "nivelMedio": 22.97,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 2
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "route_18",
+      "nome": {
+        "pt": "Rota 18",
+        "en": "Route 18"
+      },
+      "tabela": "route_18",
+      "zona": "route_18",
+      "interior": false,
+      "nivelMedio": 26.73,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 2
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 4
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_18_grove",
+      "nome": {
+        "pt": "Rota 18 (bosque)",
+        "en": "Route 18 shore lawns"
+      },
+      "tabela": "route_18_grove",
+      "zona": "route_18",
+      "interior": false,
+      "nivelMedio": 23.8,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 2
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "route_18_water",
+      "nome": {
+        "pt": "Rota 18 (águas)",
+        "en": "Route 18 shore"
+      },
+      "tabela": "route_18_water",
+      "zona": "route_18",
+      "interior": false,
+      "nivelMedio": 23.9,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 2
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "route_19_water",
+      "nome": {
+        "pt": "Rota 19 (águas)",
+        "en": "Route 19 sea"
+      },
+      "tabela": "route_19_water",
+      "zona": "route_19",
+      "interior": false,
+      "nivelMedio": 25.98,
+      "bioma": "agua",
+      "vagas": 3,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 4
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 1
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 6
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_2",
+      "nome": {
+        "pt": "Rota 2",
+        "en": "Route 2"
+      },
+      "tabela": "route_2",
+      "zona": "route_2",
+      "interior": false,
+      "nivelMedio": 3.6,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "route_2_grove",
+      "nome": {
+        "pt": "Rota 2 (bosques)",
+        "en": "Route 2 (groves)"
+      },
+      "tabela": "route_2_grove",
+      "zona": "route_2",
+      "interior": false,
+      "nivelMedio": 4.15,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "route_2_nascente",
+      "nome": {
+        "pt": "Rota 2 (Nascente Secreta)",
+        "en": "Hidden Spring"
+      },
+      "tabela": "route_2_nascente",
+      "zona": "route_2",
+      "interior": false,
+      "nivelMedio": 7,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "route_2_prado",
+      "nome": {
+        "pt": "Rota 2 (Prado do Riacho)",
+        "en": "Route 2 (Creek Meadow)"
+      },
+      "tabela": "route_2_prado",
+      "zona": "route_2",
+      "interior": false,
+      "nivelMedio": 6.12,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "route_2_prado_horda",
+      "nome": {
+        "pt": "Rota 2 (Rebanhos do Prado)",
+        "en": "Meadow Herds"
+      },
+      "tabela": "route_2_prado_horda",
+      "zona": "route_2",
+      "interior": false,
+      "nivelMedio": 6,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "route_2_riacho",
+      "nome": {
+        "pt": "Rota 2 (Riacho do Viajante)",
+        "en": "Traveler's Creek"
+      },
+      "tabela": "route_2_riacho",
+      "zona": "route_2",
+      "interior": false,
+      "nivelMedio": 5.83,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "route_20_grove",
+      "nome": {
+        "pt": "Rota 20 (bosque)",
+        "en": "Route 20 islands"
+      },
+      "tabela": "route_20_grove",
+      "zona": "route_20",
+      "interior": false,
+      "nivelMedio": 27.68,
+      "bioma": "agua",
+      "vagas": 3,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 4
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 1
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 6
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_20_water",
+      "nome": {
+        "pt": "Rota 20 (águas)",
+        "en": "Route 20 sea"
+      },
+      "tabela": "route_20_water",
+      "zona": "route_20",
+      "interior": false,
+      "nivelMedio": 30.22,
+      "bioma": "agua",
+      "vagas": 3,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 4
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 1
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 6
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_21_grass",
+      "nome": {
+        "pt": "Rota 21 (gramado)",
+        "en": "Route 21 shore lawn"
+      },
+      "tabela": "route_21_grass",
+      "zona": "route_21",
+      "interior": false,
+      "nivelMedio": 22.08,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 4
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 5
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_21_grove",
+      "nome": {
+        "pt": "Rota 21 (bosque)",
+        "en": "Route 21 islands"
+      },
+      "tabela": "route_21_grove",
+      "zona": "route_21",
+      "interior": false,
+      "nivelMedio": 29.48,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 5
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "route_21_water",
+      "nome": {
+        "pt": "Rota 21 (águas)",
+        "en": "Route 21 sea"
+      },
+      "tabela": "route_21_water",
+      "zona": "route_21",
+      "interior": false,
+      "nivelMedio": 28.98,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 5
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "route_22",
+      "nome": {
+        "pt": "Rota 22",
+        "en": "Route 22"
+      },
+      "tabela": "route_22",
+      "zona": "route_22",
+      "interior": false,
+      "nivelMedio": 3.77,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "route_22_grove",
+      "nome": {
+        "pt": "Rota 22 (bosque)",
+        "en": "Route 22 (grove)"
+      },
+      "tabela": "route_22_grove",
+      "zona": "route_22",
+      "interior": false,
+      "nivelMedio": 4.03,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "route_22_lake",
+      "nome": {
+        "pt": "Lago da Rota 22",
+        "en": "Route 22 lake"
+      },
+      "tabela": "route_22_lake",
+      "zona": "route_22",
+      "interior": false,
+      "nivelMedio": 6.9,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "route_23",
+      "nome": {
+        "pt": "Rota 23",
+        "en": "Route 23"
+      },
+      "tabela": "route_23",
+      "zona": "route_23",
+      "interior": false,
+      "nivelMedio": 37.22,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 5
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 4
+        },
+        {
+          "item": "meteor_shard",
+          "nodo": "meteor",
+          "profissao": "mineracao",
+          "nivel": 40,
+          "peso": 3
+        },
+        {
+          "item": "moon_flower",
+          "nodo": "moon",
+          "profissao": "botanica",
+          "nivel": 40,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_23_river",
+      "nome": {
+        "pt": "Rota 23 (rio)",
+        "en": "Route 23 river"
+      },
+      "tabela": "route_23_river",
+      "zona": "route_23",
+      "interior": false,
+      "nivelMedio": 34.24,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 5
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 4
+        },
+        {
+          "item": "moon_flower",
+          "nodo": "moon",
+          "profissao": "botanica",
+          "nivel": 40,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_24",
+      "nome": {
+        "pt": "Rota 24",
+        "en": "Route 24"
+      },
+      "tabela": "route_24",
+      "zona": "route_24",
+      "interior": false,
+      "nivelMedio": 12.64,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        }
+      ]
+    },
+    {
+      "id": "route_24_water",
+      "nome": {
+        "pt": "Águas da Rota 24",
+        "en": "route_24_water"
+      },
+      "tabela": "route_24_water",
+      "zona": "route_24",
+      "interior": false,
+      "nivelMedio": 12.33,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        }
+      ]
+    },
+    {
+      "id": "route_25",
+      "nome": {
+        "pt": "Rota 25",
+        "en": "Route 25"
+      },
+      "tabela": "route_25",
+      "zona": "route_25",
+      "interior": false,
+      "nivelMedio": 12.76,
+      "bioma": "agua",
+      "vagas": 3,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 4
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 1
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 6
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_25_cove",
+      "nome": {
+        "pt": "Enseada da Rota 25",
+        "en": "route_25_cove"
+      },
+      "tabela": "route_25_cove",
+      "zona": "route_25",
+      "interior": false,
+      "nivelMedio": 13,
+      "bioma": "agua",
+      "vagas": 3,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 4
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 1
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 6
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_25_enseada",
+      "nome": {
+        "pt": "Rota 25 (Enseada Secreta)",
+        "en": "Hidden Cove"
+      },
+      "tabela": "route_25_enseada",
+      "zona": "route_25",
+      "interior": false,
+      "nivelMedio": 14.54,
+      "bioma": "agua",
+      "vagas": 3,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 4
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 1
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 6
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_25_pocas",
+      "nome": {
+        "pt": "Rota 25 (Poças de Maré)",
+        "en": "Tide Pools"
+      },
+      "tabela": "route_25_pocas",
+      "zona": "route_25",
+      "interior": false,
+      "nivelMedio": 14,
+      "bioma": "agua",
+      "vagas": 3,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 4
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 1
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 6
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_25_promontorio",
+      "nome": {
+        "pt": "Rota 25 (Promontório do Cabo)",
+        "en": "Route 25 (Cape Headland)"
+      },
+      "tabela": "route_25_promontorio",
+      "zona": "route_25",
+      "interior": false,
+      "nivelMedio": 14.14,
+      "bioma": "agua",
+      "vagas": 3,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 4
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 1
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 6
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_25_promontorio_horda",
+      "nome": {
+        "pt": "Rota 25 (Campo dos Ventos)",
+        "en": "Wind Field"
+      },
+      "tabela": "route_25_promontorio_horda",
+      "zona": "route_25",
+      "interior": false,
+      "nivelMedio": 14,
+      "bioma": "agua",
+      "vagas": 3,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 4
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 1
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 6
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_25_water",
+      "nome": {
+        "pt": "Águas da Rota 25",
+        "en": "route_25_water"
+      },
+      "tabela": "route_25_water",
+      "zona": "route_25",
+      "interior": false,
+      "nivelMedio": 12.34,
+      "bioma": "agua",
+      "vagas": 3,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 4
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 1
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 6
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "route_26",
+      "nome": {
+        "pt": "Rota 26",
+        "en": "Route 26"
+      },
+      "tabela": "route_26",
+      "zona": "route_26",
+      "interior": false,
+      "nivelMedio": 31.5,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 8
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 1
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 5
+        }
+      ]
+    },
+    {
+      "id": "route_26_lake",
+      "nome": {
+        "pt": "Rota 26 (lago)",
+        "en": "Route 26 pond"
+      },
+      "tabela": "route_26_lake",
+      "zona": "route_26",
+      "interior": false,
+      "nivelMedio": 31.5,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 8
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 1
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 5
+        }
+      ]
+    },
+    {
+      "id": "route_3",
+      "nome": {
+        "pt": "Rota 3",
+        "en": "Route 3"
+      },
+      "tabela": "route_3",
+      "zona": "route_3",
+      "interior": false,
+      "nivelMedio": 6.87,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "route_3_entrance",
+      "nome": {
+        "pt": "Rota 3 (entrada do Monte Lua)",
+        "en": "Route 3 - Mt. Moon entrance"
+      },
+      "tabela": "route_3_entrance",
+      "zona": "route_3",
+      "interior": false,
+      "nivelMedio": 8.5,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "route_3_prado_lua",
+      "nome": {
+        "pt": "Rota 3 (Prado da Lua)",
+        "en": "Moon Meadow"
+      },
+      "tabela": "route_3_prado_lua",
+      "zona": "route_3",
+      "interior": false,
+      "nivelMedio": 9.23,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "route_3_rocks",
+      "nome": {
+        "pt": "Rota 3 (formações rochosas)",
+        "en": "Route 3 - rock formations"
+      },
+      "tabela": "route_3_rocks",
+      "zona": "route_3",
+      "interior": false,
+      "nivelMedio": 9.08,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "route_3_sope",
+      "nome": {
+        "pt": "Rota 3 (Trilha do Sopé)",
+        "en": "Route 3 (Foothill Trail)"
+      },
+      "tabela": "route_3_sope",
+      "zona": "route_3",
+      "interior": false,
+      "nivelMedio": 9.07,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "route_3_sope_horda",
+      "nome": {
+        "pt": "Rota 3 (Campo do Sopé)",
+        "en": "Foothill Field"
+      },
+      "tabela": "route_3_sope_horda",
+      "zona": "route_3",
+      "interior": false,
+      "nivelMedio": 9,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "route_4",
+      "nome": {
+        "pt": "Rota 4",
+        "en": "Route 4"
+      },
+      "tabela": "route_4",
+      "zona": "route_4",
+      "interior": false,
+      "nivelMedio": 9.67,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "route_4_cratera",
+      "nome": {
+        "pt": "Rota 4 (Pequena Cratera)",
+        "en": "Little Crater"
+      },
+      "tabela": "route_4_cratera",
+      "zona": "route_4",
+      "interior": false,
+      "nivelMedio": 11.28,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        }
+      ]
+    },
+    {
+      "id": "route_4_entrance",
+      "nome": {
+        "pt": "Rota 4 (entrada do Monte Lua)",
+        "en": "Route 4 - Mt. Moon entrance"
+      },
+      "tabela": "route_4_entrance",
+      "zona": "route_4",
+      "interior": false,
+      "nivelMedio": 10,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        }
+      ]
+    },
+    {
+      "id": "route_4_lagoa",
+      "nome": {
+        "pt": "Rota 4 (Lagoa do Vale)",
+        "en": "Valley Pond"
+      },
+      "tabela": "route_4_lagoa",
+      "zona": "route_4",
+      "interior": false,
+      "nivelMedio": 11,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        }
+      ]
+    },
+    {
+      "id": "route_4_rocks",
+      "nome": {
+        "pt": "Rota 4 (formações rochosas)",
+        "en": "Route 4 - rock formations"
+      },
+      "tabela": "route_4_rocks",
+      "zona": "route_4",
+      "interior": false,
+      "nivelMedio": 10.08,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        }
+      ]
+    },
+    {
+      "id": "route_4_vale",
+      "nome": {
+        "pt": "Rota 4 (Vale Inferior)",
+        "en": "Route 4 (Lower Valley)"
+      },
+      "tabela": "route_4_vale",
+      "zona": "route_4",
+      "interior": false,
+      "nivelMedio": 11.09,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        }
+      ]
+    },
+    {
+      "id": "route_4_vale_horda",
+      "nome": {
+        "pt": "Rota 4 (Campo do Vale)",
+        "en": "Valley Field"
+      },
+      "tabela": "route_4_vale_horda",
+      "zona": "route_4",
+      "interior": false,
+      "nivelMedio": 11,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        }
+      ]
+    },
+    {
+      "id": "route_4_water",
+      "nome": {
+        "pt": "Lagoa da Rota 4",
+        "en": "Route 4 pond"
+      },
+      "tabela": "route_4_water",
+      "zona": "route_4",
+      "interior": false,
+      "nivelMedio": 9.25,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "route_5",
+      "nome": {
+        "pt": "Rota 5",
+        "en": "Route 5"
+      },
+      "tabela": "route_5",
+      "zona": "route_5",
+      "interior": false,
+      "nivelMedio": 14,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        }
+      ]
+    },
+    {
+      "id": "route_5_grove",
+      "nome": {
+        "pt": "Bosques da Rota 5",
+        "en": "Route 5 groves"
+      },
+      "tabela": "route_5_grove",
+      "zona": "route_5",
+      "interior": false,
+      "nivelMedio": 11.12,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        }
+      ]
+    },
+    {
+      "id": "route_5_ninhal",
+      "nome": {
+        "pt": "Rota 5 (O Ninho)",
+        "en": "The Nest"
+      },
+      "tabela": "route_5_ninhal",
+      "zona": "route_5",
+      "interior": false,
+      "nivelMedio": 13,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        }
+      ]
+    },
+    {
+      "id": "route_5_pasto",
+      "nome": {
+        "pt": "Rota 5 (Pastagens da Creche Pokémon)",
+        "en": "Route 5 (Day Care Pastures)"
+      },
+      "tabela": "route_5_pasto",
+      "zona": "route_5",
+      "interior": false,
+      "nivelMedio": 15.14,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        }
+      ]
+    },
+    {
+      "id": "route_5_pasto_horda",
+      "nome": {
+        "pt": "Rota 5 (Campo das Ovelhas)",
+        "en": "Sheep Field"
+      },
+      "tabela": "route_5_pasto_horda",
+      "zona": "route_5",
+      "interior": false,
+      "nivelMedio": 15.05,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        }
+      ]
+    },
+    {
+      "id": "route_5_water",
+      "nome": {
+        "pt": "Canal e lagoa da Rota 5",
+        "en": "Route 5 canal and pond"
+      },
+      "tabela": "route_5_water",
+      "zona": "route_5",
+      "interior": false,
+      "nivelMedio": 13.17,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        }
+      ]
+    },
+    {
+      "id": "route_6",
+      "nome": {
+        "pt": "Rota 6",
+        "en": "Route 6"
+      },
+      "tabela": "route_6",
+      "zona": "route_6",
+      "interior": false,
+      "nivelMedio": 13.99,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        }
+      ]
+    },
+    {
+      "id": "route_6_bug",
+      "nome": {
+        "pt": "Rota 6 (bosques)",
+        "en": "Route 6 groves"
+      },
+      "tabela": "route_6_bug",
+      "zona": "route_6",
+      "interior": false,
+      "nivelMedio": 13.37,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        }
+      ]
+    },
+    {
+      "id": "route_6_water",
+      "nome": {
+        "pt": "Águas da Rota 6",
+        "en": "route_6_water"
+      },
+      "tabela": "route_6_water",
+      "zona": "route_6",
+      "interior": false,
+      "nivelMedio": 13.25,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        }
+      ]
+    },
+    {
+      "id": "route_7",
+      "nome": {
+        "pt": "Rota 7",
+        "en": "Route 7"
+      },
+      "tabela": "route_7",
+      "zona": "route_7",
+      "interior": false,
+      "nivelMedio": 19.68,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        }
+      ]
+    },
+    {
+      "id": "route_8",
+      "nome": {
+        "pt": "Rota 8",
+        "en": "Route 8"
+      },
+      "tabela": "route_8",
+      "zona": "route_8",
+      "interior": false,
+      "nivelMedio": 18.67,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        }
+      ]
+    },
+    {
+      "id": "route_8_grove",
+      "nome": {
+        "pt": "Rota 8 (bosque)",
+        "en": "Route 8 picnic grove"
+      },
+      "tabela": "route_8_grove",
+      "zona": "route_8",
+      "interior": false,
+      "nivelMedio": 17.97,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        }
+      ]
+    },
+    {
+      "id": "route_8_water",
+      "nome": {
+        "pt": "Rota 8 (águas)",
+        "en": "Route 8 mill pond"
+      },
+      "tabela": "route_8_water",
+      "zona": "route_8",
+      "interior": false,
+      "nivelMedio": 17.55,
+      "bioma": "campo",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 6
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 3
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 3
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 5
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 6
+        }
+      ]
+    },
+    {
+      "id": "route_9",
+      "nome": {
+        "pt": "Rota 9",
+        "en": "Route 9"
+      },
+      "tabela": "route_9",
+      "zona": "route_9",
+      "interior": false,
+      "nivelMedio": 14.75,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "route_9_ridge",
+      "nome": {
+        "pt": "Rota 9 (crista)",
+        "en": "Route 9 ridge"
+      },
+      "tabela": "route_9_ridge",
+      "zona": "route_9",
+      "interior": false,
+      "nivelMedio": 14.87,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "route_9_thicket",
+      "nome": {
+        "pt": "Rota 9 (matagal)",
+        "en": "Route 9 thicket"
+      },
+      "tabela": "route_9_thicket",
+      "zona": "route_9",
+      "interior": false,
+      "nivelMedio": 13.66,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "route_9_water",
+      "nome": {
+        "pt": "Rota 9 (águas)",
+        "en": "Route 9 orchard pond"
+      },
+      "tabela": "route_9_water",
+      "zona": "route_9",
+      "interior": false,
+      "nivelMedio": 10.5,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        }
+      ]
+    },
+    {
+      "id": "rt_cutting",
+      "nome": {
+        "pt": "Túnel de Pedra (Corte)",
+        "en": "Rock Tunnel - the Cutting"
+      },
+      "tabela": "rt_cutting",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 17.79,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "rt_hearth",
+      "nome": {
+        "pt": "Túnel de Pedra (Lareira)",
+        "en": "Rock Tunnel - the Hearth"
+      },
+      "tabela": "rt_hearth",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 14.67,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "rt_roost",
+      "nome": {
+        "pt": "Túnel de Pedra (Poleiro)",
+        "en": "Rock Tunnel - the Zubat ring"
+      },
+      "tabela": "rt_roost",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 16.17,
+      "bioma": "caverna",
+      "vagas": 5,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 10
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 10
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 1
+        }
+      ]
+    },
+    {
+      "id": "safari_center",
+      "nome": {
+        "pt": "Zona Safari (centro)",
+        "en": "Safari Zone Center"
+      },
+      "tabela": "safari_center",
+      "zona": "safari_zone",
+      "interior": false,
+      "nivelMedio": 25.34,
+      "bioma": null,
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "mapa_pulado",
+      "materiais": []
+    },
+    {
+      "id": "safari_east",
+      "nome": {
+        "pt": "Zona Safari (leste)",
+        "en": "Safari Zone East"
+      },
+      "tabela": "safari_east",
+      "zona": "safari_zone",
+      "interior": false,
+      "nivelMedio": 26.99,
+      "bioma": null,
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "mapa_pulado",
+      "materiais": []
+    },
+    {
+      "id": "safari_north",
+      "nome": {
+        "pt": "Zona Safari (norte)",
+        "en": "Safari Zone North"
+      },
+      "tabela": "safari_north",
+      "zona": "safari_zone",
+      "interior": false,
+      "nivelMedio": 28.73,
+      "bioma": null,
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "mapa_pulado",
+      "materiais": []
+    },
+    {
+      "id": "safari_vale_brejo",
+      "nome": {
+        "pt": "Zona Safari · Vale da Grande Travessia (Brejo Baixo)",
+        "en": "Safari Zone Low Marsh"
+      },
+      "tabela": "safari_vale_brejo",
+      "zona": "safari_vale",
+      "interior": false,
+      "nivelMedio": 26.09,
+      "bioma": null,
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "mapa_pulado",
+      "materiais": []
+    },
+    {
+      "id": "safari_vale_manada",
+      "nome": {
+        "pt": "Zona Safari · Vale da Grande Travessia (manada)",
+        "en": "Safari Zone Great Crossing (herd)"
+      },
+      "tabela": "safari_vale_manada",
+      "zona": "safari_vale",
+      "interior": false,
+      "nivelMedio": 27.1,
+      "bioma": null,
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "mapa_pulado",
+      "materiais": []
+    },
+    {
+      "id": "safari_vale_planicie",
+      "nome": {
+        "pt": "Zona Safari · Vale da Grande Travessia (planície)",
+        "en": "Safari Zone Great Crossing"
+      },
+      "tabela": "safari_vale_planicie",
+      "zona": "safari_vale",
+      "interior": false,
+      "nivelMedio": 28.09,
+      "bioma": null,
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "mapa_pulado",
+      "materiais": []
+    },
+    {
+      "id": "safari_west",
+      "nome": {
+        "pt": "Zona Safari (oeste)",
+        "en": "Safari Zone West"
+      },
+      "tabela": "safari_west",
+      "zona": "safari_zone",
+      "interior": false,
+      "nivelMedio": 26.86,
+      "bioma": null,
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "mapa_pulado",
+      "materiais": []
+    },
+    {
+      "id": "saffron_city",
+      "nome": {
+        "pt": "Cidade de Saffron",
+        "en": "Saffron City"
+      },
+      "tabela": "saffron_city",
+      "zona": "saffron_city",
+      "interior": false,
+      "nivelMedio": 19.34,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "seafoam_1f",
+      "nome": {
+        "pt": "Ilhas Seafoam (1º andar)",
+        "en": "Seafoam Islands 1F"
+      },
+      "tabela": "seafoam_1f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 27.73,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 5
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "seafoam_b1f",
+      "nome": {
+        "pt": "Ilhas Seafoam (1º subsolo)",
+        "en": "Seafoam Islands B1F"
+      },
+      "tabela": "seafoam_b1f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 29.64,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 5
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "seafoam_b2f",
+      "nome": {
+        "pt": "Ilhas Seafoam (2º subsolo)",
+        "en": "Seafoam Islands B2F"
+      },
+      "tabela": "seafoam_b2f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 30.68,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 5
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "seafoam_b3f",
+      "nome": {
+        "pt": "Ilhas Seafoam (3º subsolo)",
+        "en": "Seafoam Islands B3F"
+      },
+      "tabela": "seafoam_b3f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 31.59,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 5
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "seafoam_b3f_water",
+      "nome": {
+        "pt": "Ilhas Seafoam (3º subsolo · águas)",
+        "en": "Seafoam Islands B3F - the river"
+      },
+      "tabela": "seafoam_b3f_water",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 31.81,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 5
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "seafoam_b4f",
+      "nome": {
+        "pt": "Ilhas Seafoam (4º subsolo)",
+        "en": "Seafoam Islands B4F"
+      },
+      "tabela": "seafoam_b4f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 33.3,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 5
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "seafoam_b4f_water",
+      "nome": {
+        "pt": "Ilhas Seafoam (4º subsolo · águas)",
+        "en": "Seafoam Islands B4F - the lake"
+      },
+      "tabela": "seafoam_b4f_water",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 31.68,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 2
+        },
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 5
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 4
+        }
+      ]
+    },
+    {
+      "id": "vermilion_bay_water",
+      "nome": {
+        "pt": "Cidade de Vermilion (Baía Oeste)",
+        "en": "Vermilion west bay"
+      },
+      "tabela": "vermilion_bay_water",
+      "zona": "vermilion_city",
+      "interior": false,
+      "nivelMedio": 11.68,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "vermilion_harbor_water",
+      "nome": {
+        "pt": "Cidade de Vermilion (porto)",
+        "en": "Vermilion harbour"
+      },
+      "tabela": "vermilion_harbor_water",
+      "zona": "vermilion_city",
+      "interior": false,
+      "nivelMedio": 11.8,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "vermilion_shore",
+      "nome": {
+        "pt": "Cidade de Vermilion (orla)",
+        "en": "Vermilion shore"
+      },
+      "tabela": "vermilion_shore",
+      "zona": "vermilion_city",
+      "interior": false,
+      "nivelMedio": 14.71,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "vermilion_wood",
+      "nome": {
+        "pt": "Cidade de Vermilion (bosque leste)",
+        "en": "Vermilion east wood"
+      },
+      "tabela": "vermilion_wood",
+      "zona": "vermilion_city",
+      "interior": false,
+      "nivelMedio": 11.93,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "vf_beedrill_inner",
+      "nome": {
+        "pt": "Floresta de Viridian (interior do enxame de Beedrill)",
+        "en": "Viridian Forest - beedrill inner"
+      },
+      "tabela": "vf_beedrill_inner",
+      "zona": "viridian_forest",
+      "interior": false,
+      "nivelMedio": 4.16,
+      "bioma": "floresta",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 8
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "vf_beedrill_outer",
+      "nome": {
+        "pt": "Floresta de Viridian (exterior do enxame de Beedrill)",
+        "en": "Viridian Forest - beedrill outer"
+      },
+      "tabela": "vf_beedrill_outer",
+      "zona": "viridian_forest",
+      "interior": false,
+      "nivelMedio": 4.16,
+      "bioma": "floresta",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 8
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "vf_butterfree_inner",
+      "nome": {
+        "pt": "Floresta de Viridian (interior do enxame de Butterfree)",
+        "en": "Viridian Forest - butterfree inner"
+      },
+      "tabela": "vf_butterfree_inner",
+      "zona": "viridian_forest",
+      "interior": false,
+      "nivelMedio": 4.12,
+      "bioma": "floresta",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 8
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "vf_butterfree_outer",
+      "nome": {
+        "pt": "Floresta de Viridian (exterior do enxame de Butterfree)",
+        "en": "Viridian Forest - butterfree outer"
+      },
+      "tabela": "vf_butterfree_outer",
+      "zona": "viridian_forest",
+      "interior": false,
+      "nivelMedio": 4.12,
+      "bioma": "floresta",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 8
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "victory_road_1f",
+      "nome": {
+        "pt": "Estrada da Vitória (1º andar)",
+        "en": "Victory Road 1F"
+      },
+      "tabela": "victory_road_1f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 42.94,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 4
+        },
+        {
+          "item": "meteor_shard",
+          "nodo": "meteor",
+          "profissao": "mineracao",
+          "nivel": 40,
+          "peso": 3
+        },
+        {
+          "item": "moon_flower",
+          "nodo": "moon",
+          "profissao": "botanica",
+          "nivel": 40,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "victory_road_2f",
+      "nome": {
+        "pt": "Estrada da Vitória (2º andar)",
+        "en": "Victory Road 2F"
+      },
+      "tabela": "victory_road_2f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 43.65,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 4
+        },
+        {
+          "item": "meteor_shard",
+          "nodo": "meteor",
+          "profissao": "mineracao",
+          "nivel": 40,
+          "peso": 3
+        },
+        {
+          "item": "moon_flower",
+          "nodo": "moon",
+          "profissao": "botanica",
+          "nivel": 40,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "victory_road_3f",
+      "nome": {
+        "pt": "Estrada da Vitória (3º andar)",
+        "en": "Victory Road 3F"
+      },
+      "tabela": "victory_road_3f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 42.92,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 4
+        },
+        {
+          "item": "meteor_shard",
+          "nodo": "meteor",
+          "profissao": "mineracao",
+          "nivel": 40,
+          "peso": 3
+        },
+        {
+          "item": "moon_flower",
+          "nodo": "moon",
+          "profissao": "botanica",
+          "nivel": 40,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "viridian_city",
+      "nome": {
+        "pt": "Cidade de Viridian",
+        "en": "Viridian City"
+      },
+      "tabela": "viridian_city",
+      "zona": "viridian_city",
+      "interior": false,
+      "nivelMedio": 4.05,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "viridian_forest",
+      "nome": {
+        "pt": "Floresta de Viridian",
+        "en": "Viridian Forest"
+      },
+      "tabela": "viridian_forest",
+      "zona": "viridian_forest",
+      "interior": false,
+      "nivelMedio": 4.88,
+      "bioma": "floresta",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 8
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "viridian_forest_carvalho",
+      "nome": {
+        "pt": "Floresta de Viridian (Covil do Carvalho Antigo)",
+        "en": "Old Oak Den"
+      },
+      "tabela": "viridian_forest_carvalho",
+      "zona": "viridian_forest",
+      "interior": false,
+      "nivelMedio": 7.11,
+      "bioma": "floresta",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 8
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "viridian_forest_cogumelos",
+      "nome": {
+        "pt": "Floresta de Viridian (Anel dos Cogumelos)",
+        "en": "Mushroom Ring"
+      },
+      "tabela": "viridian_forest_cogumelos",
+      "zona": "viridian_forest",
+      "interior": false,
+      "nivelMedio": 6.19,
+      "bioma": "floresta",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 8
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "viridian_forest_enxame",
+      "nome": {
+        "pt": "Floresta de Viridian (Clareira do Enxame)",
+        "en": "Swarm Glade"
+      },
+      "tabela": "viridian_forest_enxame",
+      "zona": "viridian_forest",
+      "interior": false,
+      "nivelMedio": 5.55,
+      "bioma": "floresta",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 8
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "viridian_forest_west",
+      "nome": {
+        "pt": "Floresta de Viridian (Bosque Oeste)",
+        "en": "Viridian Forest (West Woods)"
+      },
+      "tabela": "viridian_forest_west",
+      "zona": "viridian_forest",
+      "interior": false,
+      "nivelMedio": 5.8,
+      "bioma": "floresta",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "apricorn",
+          "nodo": "apricorn",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 8
+        },
+        {
+          "item": "copper_ore",
+          "nodo": "copper",
+          "profissao": "mineracao",
+          "nivel": 1,
+          "peso": 1
+        },
+        {
+          "item": "medicinal_herb",
+          "nodo": "herb",
+          "profissao": "botanica",
+          "nivel": 1,
+          "peso": 7
+        }
+      ]
+    },
+    {
+      "id": "viridian_grove",
+      "nome": {
+        "pt": "Cidade de Viridian (parque do lago e bosque noroeste)",
+        "en": "Viridian City (pond-side park and the north-west grove)"
+      },
+      "tabela": "viridian_grove",
+      "zona": "viridian_city",
+      "interior": false,
+      "nivelMedio": 4.1,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "viridian_pond",
+      "nome": {
+        "pt": "Lago da Cidade de Viridian",
+        "en": "Viridian City pond"
+      },
+      "tabela": "viridian_pond",
+      "zona": "viridian_city",
+      "interior": false,
+      "nivelMedio": 4.5,
+      "bioma": "cidade",
+      "vagas": 0,
+      "coleta": false,
+      "motivo": "sem_vagas",
+      "materiais": []
+    },
+    {
+      "id": "volcano_1f",
+      "nome": {
+        "pt": "Vulcão de Cinnabar (1º andar)",
+        "en": "Cinnabar Volcano - 1F"
+      },
+      "tabela": "volcano_1f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 34.92,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "iron_ore",
+          "nodo": "iron",
+          "profissao": "mineracao",
+          "nivel": 10,
+          "peso": 5
+        },
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 4
+        },
+        {
+          "item": "moon_flower",
+          "nodo": "moon",
+          "profissao": "botanica",
+          "nivel": 40,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "volcano_2f",
+      "nome": {
+        "pt": "Vulcão de Cinnabar (2º andar)",
+        "en": "Cinnabar Volcano - 2F"
+      },
+      "tabela": "volcano_2f",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 39.8,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 4
+        },
+        {
+          "item": "meteor_shard",
+          "nodo": "meteor",
+          "profissao": "mineracao",
+          "nivel": 40,
+          "peso": 3
+        },
+        {
+          "item": "moon_flower",
+          "nodo": "moon",
+          "profissao": "botanica",
+          "nivel": 40,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "volcano_den",
+      "nome": {
+        "pt": "Vulcão de Cinnabar (covil)",
+        "en": "Cinnabar Volcano - the dens"
+      },
+      "tabela": "volcano_den",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 38.53,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 4
+        },
+        {
+          "item": "meteor_shard",
+          "nodo": "meteor",
+          "profissao": "mineracao",
+          "nivel": 40,
+          "peso": 3
+        },
+        {
+          "item": "moon_flower",
+          "nodo": "moon",
+          "profissao": "botanica",
+          "nivel": 40,
+          "peso": 3
+        }
+      ]
+    },
+    {
+      "id": "volcano_lava",
+      "nome": {
+        "pt": "Vulcão de Cinnabar (lava)",
+        "en": "Cinnabar Volcano - the lava chamber"
+      },
+      "tabela": "volcano_lava",
+      "zona": null,
+      "interior": true,
+      "nivelMedio": 43,
+      "bioma": "fim",
+      "vagas": 4,
+      "coleta": true,
+      "materiais": [
+        {
+          "item": "blue_apricorn",
+          "nodo": "blue_apricorn",
+          "profissao": "botanica",
+          "nivel": 12,
+          "peso": 2
+        },
+        {
+          "item": "vigor_root",
+          "nodo": "vigor",
+          "profissao": "botanica",
+          "nivel": 16,
+          "peso": 3
+        },
+        {
+          "item": "silver_ore",
+          "nodo": "silver",
+          "profissao": "mineracao",
+          "nivel": 20,
+          "peso": 5
+        },
+        {
+          "item": "revival_herb",
+          "nodo": "revival",
+          "profissao": "botanica",
+          "nivel": 25,
+          "peso": 3
+        },
+        {
+          "item": "black_apricorn",
+          "nodo": "black_apricorn",
+          "profissao": "botanica",
+          "nivel": 30,
+          "peso": 3
+        },
+        {
+          "item": "gold_ore",
+          "nodo": "gold",
+          "profissao": "mineracao",
+          "nivel": 30,
+          "peso": 4
+        },
+        {
+          "item": "meteor_shard",
+          "nodo": "meteor",
+          "profissao": "mineracao",
+          "nivel": 40,
+          "peso": 3
+        },
+        {
+          "item": "moon_flower",
+          "nodo": "moon",
+          "profissao": "botanica",
+          "nivel": 40,
+          "peso": 3
+        }
+      ]
+    }
+  ]
+}
