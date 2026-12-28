@@ -14,7 +14,7 @@ export const EN_MAPS = {
   'Mapa local com zoom': 'Zoomable local map',
   'Afastar mapa local': 'Zoom out on local map',
   'Aproximar mapa local': 'Zoom in on local map',
-  'Bosque de Pallet': 'Pallet Woods',
+  'Bosque de Pallet': 'Pallet Grove',
   'Ponte para a Vila do Riacho': 'Bridge to Creek Village',
   'Porta da Oficina dos Sinos': 'Bell Workshop entrance',
   'ESTRADA DA VITÓRIA': 'VICTORY ROAD',

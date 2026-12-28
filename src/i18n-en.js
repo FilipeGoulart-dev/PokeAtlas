@@ -1900,7 +1900,7 @@ export const EN_DICTIONARY = {
   'Encontre cidades, rotas e o seu próximo destino.':
     'Find cities, routes and your next destination.',
   'Encontre Kai no Bosque de Pallet e siga o eco de Red. Em Lavender, encontre Dário na casa de Mr. Fuji e receba a lista de bordo.':
-    "Meet Kai in Bosque de Pallet and follow Red's echo. In Lavender, meet Dário at Mr. Fuji's house and receive the ship's manifest.",
+    "Meet Kai in Pallet Grove and follow Red's echo. In Lavender, meet Dário at Mr. Fuji's house and receive the ship's manifest.",
   'ENCONTRE O SEU PRÓXIMO PARCEIRO': 'FIND YOUR NEXT PARTNER',
   'Encontre os remanescentes da Equipe Rocket. Eles dizem vender principalmente fósseis, mencionam um chefe nas profundezas e afirmam que o grupo prateado do lado leste não é aliado deles.':
     'Find the remnants of Team Rocket. They say they mainly sell fossils, mention a boss in the depths and claim the silver group on the east side is not their ally.',

@@ -232,4 +232,18 @@ export const EN_LOC = {
   'Pokémon selvagem: Paras pode segurar (5%) e Parasect pode segurar (20%)': 'Wild Pokémon: Paras may hold it (5%) and Parasect may hold it (20%)',
   'Pokémon selvagem: Seel e Dewgong podem segurar (50%)': 'Wild Pokémon: Seel and Dewgong may hold it (50%)',
   'Pokémon selvagem: Shellder e Cloyster podem segurar (5%)': 'Wild Pokémon: Shellder and Cloyster may hold it (5%)',
+  // Correção da auditoria de tradução (dez 2026): segmentos de mapas/localizações e textos de placa sem chave (padrões L484/L501/L508/L516/L473).
+  "Onde ficam o Dome Fossil e o Helix Fossil.": "Where the Dome Fossil and the Helix Fossil are.",
+  "Onde o Onix do túnel se concentra.": "Where the tunnel Onix gather.",
+  "Câmara do Capataz (Foreman), ampliação do PUE no B1F.": "Foreman's chamber (Foreman), a PUE expansion on B1F.",
+  "Pedreira que o Bruno (Elite Four) cavou a leste da câmara do Capataz; encontro pós-Liga.": "Quarry that Bruno (Elite Four) dug east of the Foreman's chamber; post-League encounter.",
+  ", item no chão": ", item on the ground",
+  ", acordando-o com a Poké Flute (volta 3 dias de jogo depois se você não capturar). Também evoluindo o Munchlax.": ", waking it up with the Poké Flute (it comes back 3 in-game days later if you do not catch it). Also by evolving Munchlax.",
+  "Laticínio dos Pastos": "Pasture Dairy",
+  "“NEW BARK TOWN — Onde o vento faz os moinhos girarem.”.": "“NEW BARK TOWN — Where the wind makes the windmills turn.”.",
+  "“PARADA DO QUEBRA-VENTO — Recupere o fôlego antes da subida para NEW BARK.”.": "“WINDBREAK STOP — Catch your breath before the climb to NEW BARK.”.",
+  "“POSTO DO VALE DO OESTE — Só passam TREINADORES com quatro INSÍGNIAS de GINÁSIO.”.": "“WEST VALLEY POST — Only TRAINERS with four GYM BADGES may pass.”.",
+  "“MORRO DOS MOINHOS — Cuidado com as pás!”.": "“WINDMILL HILL — Watch out for the blades!”.",
+  "“ESTRADA OESTE FECHADA — Deslizamento à frente. Obras em andamento.”.": "“WEST ROAD CLOSED — Landslide ahead. Roadworks in progress.”.",
+  "“FAZENDA DA BRISA — LEITE MOOMOO fresco e lã de MAREEP.”.": "“BREEZE FARM — Fresh MOOMOO MILK and MAREEP wool.”.",
 };

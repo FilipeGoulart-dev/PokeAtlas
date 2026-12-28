@@ -669,4 +669,6 @@ export const EN_UI = {
   "— Lavender, Celadon e o Safári ganharam áreas, pedidos e novos interiores; Starmie virou montaria aquática; o co-op ganhou lutas conjuntas contra selvagens comuns.": "— Lavender, Celadon and the Safari gained areas, requests and new interiors; Starmie became a water mount; co-op gained joint battles against common wild Pokémon.",
   "— você tem": "— you have",
   "↑↓ navegar · Enter abrir · Esc fechar": "↑↓ navigate · Enter open · Esc close",
+  // Correção da auditoria de tradução (dez 2026): atributo que faltava para as listas de IVs/EVs (padrões L415/L420).
+  "Evasão": "Evasion",
 };
