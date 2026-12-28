@@ -1,0 +1,545 @@
+{
+  "sourceSize": [
+    6144,
+    3106
+  ],
+  "bounds": [
+    -490.0,
+    -580.0,
+    840.0,
+    254
+  ],
+  "angleRadians": 0.8760580506,
+  "anchors": {
+    "pallet_town": {
+      "x": 0.3995696,
+      "y": 0.6829762,
+      "world": [
+        35.0,
+        0.0,
+        3.6
+      ],
+      "source": "maps/pallet_town.json:buildings/pt_cottage_west"
+    },
+    "viridian_city": {
+      "x": 0.3786227,
+      "y": 0.5328945,
+      "world": [
+        5.8,
+        0,
+        -134.0748
+      ],
+      "source": "maps/viridian_city.json:buildings/pokecenter"
+    },
+    "pewter_city": {
+      "x": 0.3685796,
+      "y": 0.2189597,
+      "world": [
+        -8.2,
+        1.0,
+        -421.224
+      ],
+      "source": "maps/pewter_city.json:buildings/pokecenter"
+    },
+    "cerulean_city": {
+      "x": 0.7066714,
+      "y": 0.2040606,
+      "world": [
+        463.1,
+        0.0,
+        -435.7248
+      ],
+      "source": "maps/cerulean_city.json:buildings/pokecenter"
+    },
+    "lavender_town": {
+      "x": 0.8965925,
+      "y": 0.3741198,
+      "world": [
+        727.85,
+        0.0,
+        -279.724
+      ],
+      "source": "maps/lavender_town.json:buildings/pokecenter"
+    },
+    "vermilion_city": {
+      "x": 0.7002511,
+      "y": 0.5725203,
+      "world": [
+        454.15,
+        0.0,
+        -97.7248
+      ],
+      "source": "maps/vermilion_city.json:buildings/pokecenter"
+    },
+    "celadon_city": {
+      "x": 0.6319943,
+      "y": 0.367578,
+      "world": [
+        359.0,
+        0.0,
+        -285.725
+      ],
+      "source": "maps/celadon_city.json:buildings/pokecenter"
+    },
+    "saffron_city": {
+      "x": 0.7187948,
+      "y": 0.4259745,
+      "world": [
+        480.0,
+        0.0,
+        -232.156
+      ],
+      "source": "maps/saffron_city.json:buildings/pokecenter"
+    },
+    "fuchsia_city": {
+      "x": 0.6357977,
+      "y": 0.775767,
+      "world": [
+        364.302,
+        0.0,
+        88.72
+      ],
+      "source": "maps/fuchsia_city.json:buildings/fc_office"
+    },
+    "cinnabar_island": {
+      "x": 0.4238522,
+      "y": 0.9322599,
+      "world": [
+        68.85,
+        0.0,
+        232.276
+      ],
+      "source": "maps/cinnabar_island.json:buildings/cn_center"
+    },
+    "indigo_plateau": {
+      "x": 0.2654232,
+      "y": 0.2178506,
+      "world": [
+        -152.0,
+        0.0,
+        -423.0748
+      ],
+      "source": "maps/indigo_plateau.json:buildings/pokecenter"
+    },
+    "victory_road": {
+      "x": 0.2740316,
+      "y": 0.2872636,
+      "world": [
+        -140,
+        0,
+        -359.4
+      ],
+      "source": "route-inner-maps:route-23/victory_road_1f"
+    },
+    "viridian_forest": {
+      "x": 0.3507891,
+      "y": 0.3487462,
+      "world": [
+        -33.0,
+        0,
+        -303.0
+      ],
+      "source": "world.json:viridian_forest/rect"
+    },
+    "mt_moon": {
+      "x": 0.553802,
+      "y": 0.1979829,
+      "world": [
+        250,
+        0,
+        -441.3
+      ],
+      "source": "route-inner-maps:route-3/mtmoon_west"
+    },
+    "rt_1": {
+      "x": 0.4081779,
+      "y": 0.620458,
+      "world": [
+        47.0,
+        0,
+        -53.75
+      ],
+      "source": "maps/route_1.json:paths/18"
+    },
+    "rt_2": {
+      "x": 0.3999283,
+      "y": 0.3596474,
+      "world": [
+        35.5,
+        0,
+        -293.0
+      ],
+      "source": "maps/route_2.json:paths/17"
+    },
+    "rt_3": {
+      "x": 0.4849354,
+      "y": 0.2152068,
+      "world": [
+        154.0,
+        0,
+        -425.5
+      ],
+      "source": "maps/route_3.json:paths/8"
+    },
+    "rt_4": {
+      "x": 0.6359397,
+      "y": 0.235483,
+      "world": [
+        364.5,
+        0,
+        -406.9
+      ],
+      "source": "maps/route_4.json:paths/16"
+    },
+    "rt_5": {
+      "x": 0.7435438,
+      "y": 0.2984918,
+      "world": [
+        514.5,
+        0,
+        -349.09999999999997
+      ],
+      "source": "maps/route_5.json:paths/16"
+    },
+    "rt_6": {
+      "x": 0.7187948,
+      "y": 0.5057231,
+      "world": [
+        480.0,
+        0,
+        -159.0
+      ],
+      "source": "maps/route_6.json:paths/2"
+    },
+    "rt_7": {
+      "x": 0.6707317,
+      "y": 0.3874454,
+      "world": [
+        413.0,
+        0,
+        -267.5
+      ],
+      "source": "maps/route_7.json:paths/3"
+    },
+    "rt_8": {
+      "x": 0.8353659,
+      "y": 0.3909882,
+      "world": [
+        642.5,
+        0,
+        -264.25
+      ],
+      "source": "maps/route_8.json:paths/7"
+    },
+    "rt_9": {
+      "x": 0.8253228,
+      "y": 0.2208209,
+      "world": [
+        628.5,
+        0,
+        -420.35
+      ],
+      "source": "maps/route_9.json:paths/6"
+    },
+    "rt_10": {
+      "x": 0.9049498,
+      "y": 0.2615368,
+      "world": [
+        739.5,
+        0,
+        -383.0
+      ],
+      "source": "maps/route_10.json:paths/9"
+    },
+    "rt_11": {
+      "x": 0.8199426,
+      "y": 0.6032886,
+      "world": [
+        621.0,
+        0,
+        -69.5
+      ],
+      "source": "maps/route_11.json:paths/7"
+    },
+    "rt_12": {
+      "x": 0.8949067,
+      "y": 0.597838,
+      "world": [
+        725.5,
+        0,
+        -74.5
+      ],
+      "source": "maps/route_12.json:paths/7"
+    },
+    "rt_13": {
+      "x": 0.8651363,
+      "y": 0.7324676,
+      "world": [
+        684.0,
+        0,
+        49.0
+      ],
+      "source": "maps/route_13.json:paths/2"
+    },
+    "rt_14": {
+      "x": 0.7969871,
+      "y": 0.773892,
+      "world": [
+        589.0,
+        0,
+        87.0
+      ],
+      "source": "maps/route_14.json:paths/7"
+    },
+    "rt_15": {
+      "x": 0.7374462,
+      "y": 0.8190229,
+      "world": [
+        506.0,
+        0,
+        128.4
+      ],
+      "source": "maps/route_15.json:paths/2"
+    },
+    "rt_16": {
+      "x": 0.5351506,
+      "y": 0.3885355,
+      "world": [
+        224.0,
+        0,
+        -266.5
+      ],
+      "source": "maps/route_16.json:paths/3"
+    },
+    "rt_17": {
+      "x": 0.501076,
+      "y": 0.5820313,
+      "world": [
+        176.5,
+        0,
+        -89.0
+      ],
+      "source": "maps/route_17.json:paths/9"
+    },
+    "rt_18": {
+      "x": 0.5439024,
+      "y": 0.7783615,
+      "world": [
+        236.2,
+        0,
+        91.1
+      ],
+      "source": "maps/route_18.json:paths/3"
+    },
+    "rt_19": {
+      "x": 0.6370158,
+      "y": 0.8343935,
+      "world": [
+        366.0,
+        0,
+        142.5
+      ],
+      "source": "maps/route_19.json:paths/0"
+    },
+    "rt_20": {
+      "x": 0.5229555,
+      "y": 0.9378639,
+      "world": [
+        207.0,
+        -0.5,
+        237.0
+      ],
+      "source": "maps/route_20.json:water/15"
+    },
+    "rt_21": {
+      "x": 0.3945481,
+      "y": 0.8086849,
+      "world": [
+        28.0,
+        -0.5,
+        118.5
+      ],
+      "source": "maps/route_21.json:water/9"
+    },
+    "rt_22": {
+      "x": 0.3161765,
+      "y": 0.5455124,
+      "world": [
+        -81.25,
+        0,
+        -122.5
+      ],
+      "source": "maps/route_22.json:paths/17"
+    },
+    "rt_23": {
+      "x": 0.2794118,
+      "y": 0.3961663,
+      "world": [
+        -132.5,
+        0,
+        -259.5
+      ],
+      "source": "maps/route_23.json:paths/6"
+    },
+    "rt_24": {
+      "x": 0.7173601,
+      "y": 0.1116456,
+      "world": [
+        478.0,
+        0,
+        -520.5
+      ],
+      "source": "maps/route_24.json:paths/1"
+    },
+    "rt_25": {
+      "x": 0.7905308,
+      "y": 0.096384,
+      "world": [
+        580.0,
+        0,
+        -534.5
+      ],
+      "source": "maps/route_25.json:paths/6"
+    },
+    "sea_cottage": {
+      "x": 0.8091822,
+      "y": 0.0888295,
+      "world": [
+        606,
+        0,
+        -541.43
+      ],
+      "source": "route-inner-maps:sea-cottage/sea_cottage"
+    },
+    "rock_tunnel": {
+      "x": 0.8938307,
+      "y": 0.2457301,
+      "world": [
+        724,
+        0,
+        -397.5
+      ],
+      "source": "route-inner-maps:route-10/rock_tunnel_north"
+    },
+    "safari_zone": {
+      "x": 0.6251793,
+      "y": 0.6768716,
+      "world": [
+        349.5,
+        0,
+        -2.0
+      ],
+      "source": "world.json:safari_zone/rect"
+    },
+    "seafoam_islands": {
+      "x": 0.5229555,
+      "y": 0.9320681,
+      "world": [
+        207,
+        0,
+        232.1
+      ],
+      "source": "route-inner-maps:route-20/seafoam_west"
+    },
+    "galeford_city": {
+      "x": 0.0724534,
+      "y": 0.5443351,
+      "world": [
+        -421.0,
+        0.0,
+        -123.58000000000001
+      ],
+      "source": "maps/galeford_city.json:buildings/gf_house_a3"
+    },
+    "rt_26": {
+      "x": 0.1940459,
+      "y": 0.5564136,
+      "world": [
+        -251.5,
+        0,
+        -112.5
+      ],
+      "source": "maps/route_26.json:paths/2"
+    },
+    "mill_hill": {
+      "x": 0.0308465,
+      "y": 0.5286156,
+      "world": [
+        -479,
+        0,
+        -138
+      ],
+      "source": "route-inner-maps:mill-hill/gf_mill_hill"
+    },
+    "route_5": {
+      "x": 0.7116212,
+      "y": 0.3060746,
+      "world": [
+        470,
+        0,
+        -342.144
+      ],
+      "source": "route-inner-maps:route-5/day_care"
+    },
+    "entrance-cerulean-cave": {
+      "x": 0.687231,
+      "y": 0.1929684,
+      "world": [
+        436,
+        0,
+        -445.9
+      ],
+      "source": "pue-world-map:entrance-cerulean-cave/entrance"
+    },
+    "entrance-power": {
+      "x": 0.9375897,
+      "y": 0.2397344,
+      "world": [
+        785,
+        0,
+        -403
+      ],
+      "source": "pue-world-map:entrance-power/entrance"
+    },
+    "entrance-tower": {
+      "x": 0.9087159,
+      "y": 0.3739279,
+      "world": [
+        744.75,
+        0,
+        -279.9
+      ],
+      "source": "pue-world-map:entrance-tower/entrance"
+    },
+    "entrance-diglett": {
+      "x": 0.7625538,
+      "y": 0.5916244,
+      "world": [
+        541,
+        0,
+        -80.2
+      ],
+      "source": "pue-world-map:entrance-diglett/entrance"
+    },
+    "entrance-diglett-north": {
+      "x": 0.4017217,
+      "y": 0.2716749,
+      "world": [
+        38,
+        0,
+        -373.7
+      ],
+      "source": "pue-world-map:entrance-diglett-north/entrance"
+    },
+    "entrance-volcano": {
+      "x": 0.4098996,
+      "y": 0.9374097,
+      "world": [
+        49.4,
+        0,
+        237
+      ],
+      "source": "pue-world-map:entrance-volcano/entrance"
+    }
+  }
+}

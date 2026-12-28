@@ -1,0 +1,192 @@
+.atlas-continental .map-transform {
+  aspect-ratio: var(--atlas-world-ratio, 2);
+}
+.atlas-map-compare {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 0.75rem;
+}
+.atlas-map-compare[aria-pressed='true'] {
+  border-color: var(--green);
+}
+.atlas-continental .pue-map-leaders line {
+  stroke-opacity: 0.66;
+}
+.atlas-continental .pue-map-leaders circle {
+  r: 2px;
+}
+.atlas-continental .pue-map-plaque strong {
+  font-size: 11px;
+}
+.atlas-continental .pue-route-pin {
+  min-height: 28px;
+  min-width: 28px;
+}
+.atlas-continental.atlas-travel .map-transform {
+  transition: transform 520ms cubic-bezier(0.2, 0.72, 0.24, 1);
+}
+.atlas-continental .atlas-local {
+  animation: continental-dissolve 260ms cubic-bezier(0.23, 0.65, 0.28, 1) both;
+}
+@keyframes continental-dissolve {
+  from {
+    opacity: 0;
+    transform: scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.atlas-continental.atlas-travel.atlas-gps-return .map-transform {
+  transition-duration: 400ms;
+}
+.atlas-gps-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, #def4de 1px, transparent 1px),
+    linear-gradient(to bottom, #def4de 1px, transparent 1px);
+  background-size: 44px 44px;
+  animation: atlas-gps-grid 520ms ease-out both;
+}
+.atlas-gps-anchor {
+  position: absolute;
+  z-index: 9;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  color: #e2fbe5;
+}
+.atlas-gps-pin,
+.atlas-gps-ring,
+.atlas-gps-name {
+  position: absolute;
+}
+.atlas-gps-pin {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  margin: -15px;
+  background: #204c3d;
+  border: 1px solid #d5f7ce;
+  border-radius: 50%;
+  animation: atlas-gps-pin 360ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+.atlas-gps-ring {
+  inset: -22px;
+  border: 1px solid #e4ffde;
+  border-radius: 50%;
+  animation: atlas-gps-ring 455ms ease-out both;
+}
+.atlas-gps-ring-secondary {
+  animation-delay: 76ms;
+}
+.atlas-gps-name {
+  left: 0;
+  bottom: 20px;
+  transform: translateX(-50%);
+  border-radius: 6px;
+  background: #1d4438;
+  color: #f0faed;
+  border: 1px solid #98caa8;
+  padding: 3px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: atlas-gps-name 240ms ease-out both;
+}
+.atlas-gps-source > span {
+  animation: atlas-gps-source 145ms ease-in both;
+}
+@keyframes atlas-gps-grid {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  32% {
+    opacity: 0.15;
+  }
+}
+@keyframes atlas-gps-pin {
+  from {
+    opacity: 0;
+    transform: scale(0.56);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes atlas-gps-ring {
+  from {
+    opacity: 0.85;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+@keyframes atlas-gps-name {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes atlas-gps-source {
+  to {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+}
+.map-zoom.atlas-world-controls {
+  position: static;
+  margin: 0.45rem 0 0 auto;
+  width: fit-content;
+  flex-direction: row;
+}
+.map-zoom.atlas-world-controls button {
+  min-width: 37px;
+  min-height: 36px;
+}
+@media (max-width: 600px) {
+  .map-zoom.atlas-world-controls button {
+    min-width: 43px;
+    min-height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-continental.atlas-travel .map-transform {
+    transition: none;
+  }
+  .atlas-continental .atlas-local {
+    animation: none;
+  }
+  .atlas-gps-anchor,
+  .atlas-gps-grid {
+    display: none;
+  }
+}
+.map-page .map-canvas.atlas-continental {
+  aspect-ratio: var(--atlas-world-ratio, 2);
+  background: #48664c;
+}
+
+.atlas-local-exit {
+  animation: none;
+  pointer-events: none;
+}
+.atlas-gps-approach .atlas-gps-source:focus-visible {
+  outline-color: transparent;
+}

@@ -86,6 +86,7 @@ export default function AtlasLocalMap({
   pins,
 }) {
   const [zoom, setZoom] = useState(1);
+  const [imageState, setImageState] = useState('loading');
   const viewport = useRef(null);
   const scene = useRef(null);
   const anchor = useRef(null);
@@ -157,7 +158,7 @@ export default function AtlasLocalMap({
         </div>
       )}
       <div
-        className="atlas-local-view"
+        className={`atlas-local-view ${imageState === 'ready' ? '' : 'atlas-local-waiting'}`}
         ref={viewport}
         tabIndex={0}
         aria-label="Mapa local com zoom"
@@ -187,38 +188,50 @@ export default function AtlasLocalMap({
           ref={scene}
           style={{ '--map-scale': zoom, '--map-ratio': width / height }}
         >
-          <img
-            src={atlasMapImage(id)}
-            width={width}
-            height={height}
-            alt={maps.find((map) => map.id === id)?.label ?? name}
-            draggable="false"
-          />
-          {markers
-            .filter(({ pin }) => category === 'all' || pin.category === category)
-            .map(({ pin, uv }) => {
-              const Icon = pin.category === 'item' ? Package : MapPin;
-              return (
-                <button
-                  key={pin.id}
-                  type="button"
-                  className={`atlas-local-pin ${isHiddenItemPin(pin) ? 'atlas-local-pin-item-hidden' : ''}`}
-                  data-poi={pin.id}
-                  style={{ left: `${uv[0] * 100}%`, top: `${uv[1] * 100}%` }}
-                  aria-label={pin.pt ?? pin.name}
-                  title={pin.pt ?? pin.name}
-                  aria-pressed={selectedPin?.id === pin.id}
-                  onClick={() => setSelectedPin(selectedPin?.id === pin.id ? null : pin)}
-                >
-                  <PinItemArt
-                    pin={pin}
-                    size={20}
-                    className="atlas-local-pin-art"
-                    fallback={<Icon size={15} aria-hidden="true" />}
-                  />
-                </button>
-              );
-            })}
+          {imageState !== 'failed' && (
+            <img
+              src={atlasMapImage(id)}
+              width={width}
+              height={height}
+              alt={maps.find((map) => map.id === id)?.label ?? name}
+              draggable="false"
+              onLoad={() => setImageState('ready')}
+              onError={() => setImageState('failed')}
+            />
+          )}
+          {imageState !== 'ready' && (
+            <p className="atlas-local-loading" role="status">
+              {imageState === 'failed'
+                ? 'Imagem indisponível. Consulte os encontros e pontos.'
+                : 'Carregando mapa local…'}
+            </p>
+          )}
+          {imageState === 'ready' &&
+            markers
+              .filter(({ pin }) => category === 'all' || pin.category === category)
+              .map(({ pin, uv }) => {
+                const Icon = pin.category === 'item' ? Package : MapPin;
+                return (
+                  <button
+                    key={pin.id}
+                    type="button"
+                    className={`atlas-local-pin ${isHiddenItemPin(pin) ? 'atlas-local-pin-item-hidden' : ''}`}
+                    data-poi={pin.id}
+                    style={{ left: `${uv[0] * 100}%`, top: `${uv[1] * 100}%` }}
+                    aria-label={pin.pt ?? pin.name}
+                    title={pin.pt ?? pin.name}
+                    aria-pressed={selectedPin?.id === pin.id}
+                    onClick={() => setSelectedPin(selectedPin?.id === pin.id ? null : pin)}
+                  >
+                    <PinItemArt
+                      pin={pin}
+                      size={20}
+                      className="atlas-local-pin-art"
+                      fallback={<Icon size={15} aria-hidden="true" />}
+                    />
+                  </button>
+                );
+              })}
         </div>
       </div>
       <div className="atlas-local-controls">

@@ -1,5 +1,8 @@
 // Localized names, descriptions and map markers.
 export const EN_MAPS = {
+  'Carregando mapa local…': 'Loading local map…',
+  'Imagem indisponível. Consulte os encontros e pontos.': 'Map image unavailable. See encounters and points of interest.',
+  'Mapa publicado': 'Published map',
   'Pontos do local': 'Points at this location',
   'Pontos e encontros': 'Points and encounters',
   'Ver no atlas': 'View in the atlas',
