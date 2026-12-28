@@ -99,6 +99,8 @@ const CORE_OVERRIDES = {
   de: 'of',
   'Wiki de Pokémon Ultimate Evolved': 'Pokémon Ultimate Evolved Wiki',
   'PokéAtlas · Wiki de Pokémon Ultimate Evolved': 'PokéAtlas · Pokémon Ultimate Evolved Wiki',
+  'Wiki comunitária de Pokémon Ultimate Evolved com Pokédex nacional, mapas de encontros, guia da jornada e ferramentas de batalha.':
+    'Community wiki for Pokémon Ultimate Evolved with a national Pokédex, encounter maps, a journey guide and battle tools.',
 };
 
 const TYPE_NAMES = {
@@ -150,7 +152,53 @@ const PROFESSION_NAMES_EN = {
 };
 
 const PATTERNS = [
-  [/^Abrir (.+)$/, (_, target, dictionary) => `Open ${translateText(target, dictionary)}`],
+  // Específicos ANTES dos genéricos ^Ver (.+)$ / ^Abrir (.+)$: os genéricos
+  // disparavam primeiro sobre as formas-fonte e geravam formas mistas
+  // ("View detalhes de…", "Open ficha de…"). Correção da frente de tradução.
+  [/^Ver detalhes de (.+)$/, (_, name) => `View details for ${name}`],
+  [/^Abrir ficha de (.+) na Pokédex$/, (_, name) => `Open ${name}'s entry in the Pokédex`],
+  [
+    /^Ver o mapa do área (.+)$/,
+    (_, area, dictionary) => `View the area map ${translateText(area, dictionary)}`,
+  ],
+  [
+    /^PUE História · (.+)$/,
+    (_, rest, dictionary) => `PUE Story · ${translateText(rest, dictionary)}`,
+  ],
+  [/^Opção (\d+): (.+)$/, (_, n, name) => `Option ${n}: ${name}`],
+  [
+    /^Pokédex nacional \(registro manual\): (\d+) de ([\d.,]+) \(([\d.,]+%)\)$/,
+    (_, count, total, pct) => `National Pokédex (manual record): ${count} of ${total} (${pct})`,
+  ],
+  [
+    /^Chance de pelo menos 1 shiny em ([\d.,]+) encontros$/,
+    (_, n) => `Chance of at least 1 shiny in ${n} encounters`,
+  ],
+  [
+    /^Mesmo depois de ([\d.,]+) encontros sem shiny, o próximo continua 1 em ([\d.,]+)\.$/,
+    (_, n, oneIn) => `Even after ${n} encounters without a shiny, the next one is still 1 in ${oneIn}.`,
+  ],
+  [
+    /^1 em ([\d.,]+) — vale para selvagens do mapa, nadadores e peixes\.$/,
+    (_, n) => `1 in ${n} — applies to wild Pokémon on the map, swimmers and fish.`,
+  ],
+  [/^([\d.,]+) encontros$/, (_, n) => `${n} encounters`],
+  [
+    /^São ([\d.,]+) s de regeneração até o limite\.$/,
+    (_, seconds) => `That is ${seconds} s of regeneration up to the limit.`,
+  ],
+  [/^· Velocidade de preparo \+([\d.,]+)%$/, (_, pct) => `· Cast speed +${pct}%`],
+  [/^· Chance de crítico ([\d.,]+)%$/, (_, pct) => `· Critical hit chance ${pct}%`],
+  [/^\/s até$/, () => '/s until'],
+  [/^Evolução: (true|false)$/, (_, value) => `Evolution: ${value}`],
+  [
+    /^\)\. Para comparar: andar a pé faz ([\d.,]+) m\/s e correr, ([\d.,]+) m\/s\.$/,
+    (_, walk, run) => `). For comparison: walking is ${walk} m/s and running is ${run} m/s.`,
+  ],
+  [
+    /^Compra: Loja de Celadon, (\d+)º andar$/,
+    (_, floor) => `Buy: Celadon Department Store, ${floor}F`,
+  ],
   [/^(\d+) lugares?$/, (_, places) => `${places} ${places === '1' ? 'place' : 'places'}`],
   [
     /^Segredos: (\d+) encontros? únicos?$/,
@@ -209,7 +257,7 @@ const PATTERNS = [
   [
     /^Compra: Loja de Celadon, (\d+)º andar \((.+)\)$/,
     (_, floor, section, dictionary) =>
-      `Purchase: Celadon Department Store, ${floor}F (${translateText(section, dictionary)})`,
+      `Buy: Celadon Department Store, ${floor}F (${translateText(section, dictionary)})`,
   ],
   [
     /^Recompensa da missão "(.+)" \((.+)\)$/,
@@ -260,7 +308,7 @@ const PATTERNS = [
   ],
   [/^Página atual: (.+)$/, (_, title) => `Current page: ${translateText(title)}`],
   [/^Personalizar treinador: (.+)$/, (_, name) => `Customize trainer: ${name}`],
-  [/^Meu treinador: (.+)$/, (_, name) => `My Trainer: ${name}`],
+  [/^Meu treinador: (.+)$/, (_, name, dictionary) => `My Trainer: ${translateText(name, dictionary)}`],
   [/^Avatar: (.+)$/, (_, name) => `Avatar: ${name}`],
   [/^Olá, (.+)!$/, (_, name) => `Hi, ${name}!`],
   [/^Nv\.?\s*(\d+)$/, (_, level) => `Lv. ${level}`],
@@ -437,6 +485,9 @@ const PATTERNS = [
   [/^Feito por fãs, para treinadores\.$/, () => 'Made by fans, for trainers.'],
   [/^Ver o mapa do andar (.+)$/, (_, floor) => `View the floor map ${translateText(floor)}`],
   [/^Ver o mapa da área (.+)$/, (_, area) => `View the area map ${translateText(area)}`],
+  // Genéricos por último entre os ^Ver/^Abrir: só alcançam o que os
+  // específicos acima não cobriram.
+  [/^Abrir (.+)$/, (_, target, dictionary) => `Open ${translateText(target, dictionary)}`],
   [/^Ver (.+)$/, (_, name) => `View ${translateText(name)}`],
   [/^(\S+) · tile X ([\d.]+) · Y ([\d.]+)$/, (_, floor, x, y) => `${floor} · tile X ${x} · Y ${y}`],
   [
@@ -478,7 +529,10 @@ const PATTERNS = [
       `${{ norte: 'North', sul: 'South', leste: 'East', oeste: 'West', nordeste: 'North-east', noroeste: 'North-west', sudeste: 'South-east', sudoeste: 'South-west', central: 'Central', 'do meio': 'Middle' }[dir]} ${kind === 'Salão' ? 'hall' : 'platform'}`,
   ],
   [/^Ilhas Seafoam (.+)$/, (_, rest) => `Seafoam Islands ${translateText(rest)}`],
-  [/^Estrada da Vitória (.+)$/, (_, rest) => `Victory Road ${rest}`],
+  [
+    /^Estrada da Vitória (.+)$/,
+    (_, rest, dictionary) => `Victory Road ${translateText(rest, dictionary)}`,
+  ],
   [/^Caverna de Cerulean (.+)$/, (_, rest) => `Cerulean Cave ${translateText(rest)}`],
   [/^\(água\)$/, () => '(water)'],
   [/^\(rio\)$/, () => '(river)'],
@@ -634,7 +688,7 @@ const PATTERNS = [
     (_, name, rest, dictionary) =>
       `have a ${name} on your team. ${translateText(rest, dictionary)}`,
   ],
-  [/^Abrir ficha de (.+) na Pokédex$/, (_, name) => `Open ${name}'s entry in the Pokédex`],
+  // (^Abrir ficha de (.+) na Pokédex$ está no bloco específico no topo.)
   // Profissões (#profissoes): textos dinâmicos da Mesa e dos cartões.
   [
     /^(\d+) receitas · (\d+) materiais$/,
@@ -754,6 +808,79 @@ const PATTERNS = [
     (_, ref, name) =>
       `Both tabs use the reference learnset (${ref}) because ${name} is not in the PUE 1.0.11 move dataset. They follow the chosen nature's profile (physical or special).`,
   ],
+  // Tradução completa (lote interface/dinâmico): formatos compostos que o
+  // dicionário exato não alcança.
+  [
+    /^(.+?) → (.+?): ×([\d.,]+)$/,
+    (_, attacker, defender, mult) => {
+      const a = TYPE_NAMES[attacker];
+      const d = TYPE_NAMES[defender];
+      return a && d ? `${a} → ${d}: ×${mult}` : undefined;
+    },
+  ],
+  [
+    /^· (.+)$/,
+    (_, place, dictionary) => {
+      const translated = translateText(place, dictionary);
+      return translated !== place ? `· ${translated}` : undefined;
+    },
+  ],
+  [
+    /^(.+ · (?:Encontros|Pesca|Nadadores|TMs|Segredos|Pedidos e treinadores)(?: · (?:Encontros|Pesca|Nadadores|TMs|Segredos|Pedidos e treinadores))*)$/,
+    (_, whole, dictionary) => {
+      const segments = whole.split(' · ');
+      const translated = segments.map((segment) => translateText(segment, dictionary));
+      return translated.some((segment, i) => segment !== segments[i])
+        ? translated.join(' · ')
+        : undefined;
+    },
+  ],
+  [
+    /^Compra: Poké Mart de (.+)$/,
+    (_, place, dictionary) => `Buy: Poké Mart in ${translateText(place, dictionary)}`,
+  ],
+  [
+    /^Compra: (.+?): (.+)$/,
+    (_, place, section, dictionary) =>
+      `Buy: ${translateText(place, dictionary)}: ${translateText(section, dictionary)}`,
+  ],
+  [
+    /^Compra: (.+)$/,
+    (_, place, dictionary) => `Buy: ${translateText(place, dictionary)}`,
+  ],
+  [/^Adicionar (.+) aos favoritos$/, (_, name) => `Add ${name} to favorites`],
+  [/^Adicionar (.+) à equipe$/, (_, name) => `Add ${name} to the team`],
+  [/^Adicionar Pokémon no espaço (\d+)$/, (_, slot) => `Add a Pokémon in slot ${slot}`],
+  [/^Detalhes de (.+)$/, (_, name) => `Details for ${name}`],
+  [/^Onde encontrar (.+)$/, (_, name) => `Where to find ${name}`],
+  [/^Sprite de (.+)$/, (_, name) => `Sprite of ${name}`],
+  [/^Golpe de (.+)$/, (_, name) => `${name}'s move`],
+  [
+    /^Retrato de confronto de (.+)$/,
+    (_, name, dictionary) => `Versus portrait of ${translateText(name, dictionary)}`,
+  ],
+  [/^Retrato de (.+)$/, (_, name, dictionary) => `Portrait of ${translateText(name, dictionary)}`],
+  [
+    /^Mostrando (\d+) de (\d+) locais para (.+)$/,
+    (_, shown, total, type, dictionary) =>
+      `Showing ${shown} of ${total} locations for ${translateText(type, dictionary)}`,
+  ],
+  [/^(\d+) registros de batalha$/, (_, count) => `${count} battle records`],
+  [/^Pedidos: (\d+)$/, (_, count) => `Requests: ${count}`],
+  [
+    /^Ajusta suas Poké Bolas: \+(\d+)% de chance de captura nos próximos (\d+) lançamentos\.$/,
+    (_, bonus, throws) =>
+      `Tunes your Poké Balls: +${bonus}% catch rate for your next ${throws} throws.`,
+  ],
+  [
+    /^1 em ([\d.,]+) — (.+)$/,
+    (_, n, rest, dictionary) => `1 in ${n} — ${translateText(rest, dictionary)}`,
+  ],
+  [
+    /^posição no mundo X ([\d.-]+) · Y ([\d.-]+)$/,
+    (_, x, y) => `world position X ${x} · Y ${y}`,
+  ],
+  [/^Caçador de [Ii]nsetos (.+)$/, (_, name) => `Bug Catcher ${name}`],
 ];
 
 export function translateText(text, dictionary = EN_DICTIONARY) {
@@ -820,6 +947,20 @@ export async function startEnglishTranslation(root = globalThis.document?.body) 
   const doc = root.ownerDocument ?? globalThis.document;
   if (doc?.documentElement) doc.documentElement.lang = 'en';
   if (doc?.title) doc.title = translateText(doc.title);
+  // O <title> também é corrigido pelo script inline de index.html; as meta
+  // tags de descrição (description/OG/Twitter) só são traduzidas aqui.
+  for (const selector of [
+    'meta[name="description"]',
+    'meta[property="og:description"]',
+    'meta[name="twitter:description"]',
+  ]) {
+    const meta = doc?.querySelector?.(selector);
+    const content = meta?.getAttribute?.('content');
+    if (content) {
+      const translated = translateText(content);
+      if (translated !== content) meta.setAttribute('content', translated);
+    }
+  }
   let applying = false;
   const apply = (target) => {
     if (applying) return;

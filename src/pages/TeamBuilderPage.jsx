@@ -50,6 +50,7 @@ import {
   trainerReadiness,
 } from '../teamBuilder.js';
 import { TEAM_SHARE_ERRORS, discordTeamText, readTeamShare, teamShareHref } from '../teamShare.js';
+import { getStoredLang } from '../i18n.js';
 import { evYield } from '../learnsets.js';
 import { hasPueLearnset, suggestionMoves } from '../pueLearnsets.js';
 import { obtainRoute } from '../pueObtain.js';
@@ -88,6 +89,22 @@ function MemberArt({ id, shiny = false, female = false }) {
 }
 const multiplierLabel = (m) =>
   m === 0 ? '0' : m === 0.25 ? '¼' : m === 0.5 ? '½' : m === 1 ? '' : `${m}`;
+
+// Rótulos EN dos papéis da build, só para o texto copiado para o Discord:
+// a área de transferência fica fora do alcance do observador de idioma.
+// Conferidos com o dicionário de i18n-en.js ('Imitador' não tem entrada lá).
+const ROLE_LABELS_EN = {
+  'fast-physical': 'Fast physical attacker',
+  'fast-special': 'Fast special attacker',
+  'fast-mixed': 'Fast mixed attacker',
+  'bulky-physical': 'Physical brute force',
+  'bulky-special': 'Special brute force',
+  'bulky-mixed': 'Bulky mixed attacker',
+  'wall-physical': 'Physical wall',
+  'wall-special': 'Special wall',
+  'wall-mixed': 'HP wall',
+  transform: 'Imitator',
+};
 
 function useMemberData(team, saveMembers) {
   return useMemo(
@@ -756,6 +773,7 @@ export default function TeamBuilderPage({
   route = 'team',
 }) {
   const [tab, setTab] = useState('assembly');
+  const [lang] = useState(() => getStoredLang());
   const [shareOpen, setShareOpen] = useState(false);
   const [copied, setCopied] = useState(null);
   const [dismissedShare, setDismissedShare] = useState(null);
@@ -874,15 +892,23 @@ export default function TeamBuilderPage({
       ...new Map(
         members.map(({ p, build }) => [
           p.id,
-          {
-            name: p.name,
-            typesLabel: p.types.map((type) => typeNames[type]).join('/'),
-            roleLabel: build.role.label,
-          },
+          lang === 'en'
+            ? {
+                name: p.name,
+                // Os ids de tipo já são os nomes oficiais em inglês.
+                typesLabel: p.types.join('/'),
+                roleLabel: ROLE_LABELS_EN[build.role.id] ?? build.role.label,
+              }
+            : {
+                name: p.name,
+                typesLabel: p.types.map((type) => typeNames[type]).join('/'),
+                roleLabel: build.role.label,
+              },
         ]),
       ).values(),
     ],
     shareUrl,
+    lang,
   );
 
   function openAnalysis(nextTab) {

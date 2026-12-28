@@ -62,6 +62,8 @@
       {
        "id": "pp-item-maxpotion-7-27",
        "category": "item",
+       "item": "max_potion",
+       "hidden": false,
        "name": "Max Potion",
        "pos": [
         7,
@@ -72,6 +74,8 @@
       {
        "id": "pp-item-tm17-40-22",
        "category": "item",
+       "item": "tm17",
+       "hidden": false,
        "name": "TM17 Protect",
        "pos": [
         40,
@@ -82,6 +86,8 @@
       {
        "id": "pp-item-tm25-46-37",
        "category": "item",
+       "item": "tm25",
+       "hidden": false,
        "name": "TM25 Thunder",
        "pos": [
         46,
@@ -92,6 +98,8 @@
       {
        "id": "pp-item-thunderstone-45-4",
        "category": "item",
+       "item": "thunder_stone",
+       "hidden": false,
        "name": "Thunder Stone",
        "pos": [
         45,
@@ -102,6 +110,8 @@
       {
        "id": "pp-item-elixir-26-22",
        "category": "item",
+       "item": "elixir",
+       "hidden": false,
        "name": "Elixir",
        "pos": [
         26,
@@ -112,6 +122,8 @@
       {
        "id": "pp-hidden-max_elixir-29-16",
        "category": "item",
+       "item": "max_elixir",
+       "hidden": true,
        "name": "Max Elixir",
        "pos": [
         29,
@@ -122,6 +134,8 @@
       {
        "id": "pp-hidden-thunder_stone-8-12",
        "category": "item",
+       "item": "thunder_stone",
+       "hidden": true,
        "name": "Thunder Stone",
        "pos": [
         8,
@@ -482,6 +496,8 @@
       {
        "id": "mm-item-paralyzeheal-2-22",
        "category": "item",
+       "item": "paralyze_heal",
+       "hidden": false,
        "name": "Paralyze Heal",
        "pos": [
         2,
@@ -492,6 +508,8 @@
       {
        "id": "mm-item-tm09-11-35",
        "category": "item",
+       "item": "tm09",
+       "hidden": false,
        "name": "TM09 Bullet Seed",
        "pos": [
         11,
@@ -502,6 +520,8 @@
       {
        "id": "mm-item-potion-26-32",
        "category": "item",
+       "item": "potion",
+       "hidden": false,
        "name": "Potion",
        "pos": [
         26,
@@ -512,6 +532,8 @@
       {
        "id": "mm-item-rarecandy-42-35",
        "category": "item",
+       "item": "rare_candy",
+       "hidden": false,
        "name": "Rare Candy",
        "pos": [
         42,
@@ -522,6 +544,8 @@
       {
        "id": "mm-item-escaperope-44-21",
        "category": "item",
+       "item": "escape_rope",
+       "hidden": false,
        "name": "Escape Rope",
        "pos": [
         44,
@@ -532,6 +556,8 @@
       {
        "id": "mm-item-moonstone-3-2",
        "category": "item",
+       "item": "moon_stone",
+       "hidden": false,
        "name": "Moon Stone",
        "pos": [
         3,
@@ -771,6 +797,8 @@
       {
        "id": "mm-hidden-tiny_mushroom-46-2",
        "category": "item",
+       "item": "tiny_mushroom",
+       "hidden": true,
        "name": "Tiny Mushroom",
        "pos": [
         46,
@@ -781,6 +809,8 @@
       {
        "id": "mm-hidden-tiny_mushroom-26-2",
        "category": "item",
+       "item": "tiny_mushroom",
+       "hidden": true,
        "name": "Tiny Mushroom",
        "pos": [
         26,
@@ -791,6 +821,8 @@
       {
        "id": "mm-hidden-tiny_mushroom-39-34",
        "category": "item",
+       "item": "tiny_mushroom",
+       "hidden": true,
        "name": "Tiny Mushroom",
        "pos": [
         39,
@@ -801,6 +833,8 @@
       {
        "id": "mm-hidden-big_mushroom-24-35",
        "category": "item",
+       "item": "big_mushroom",
+       "hidden": true,
        "name": "Big Mushroom",
        "pos": [
         24,
@@ -811,6 +845,8 @@
       {
        "id": "mm-hidden-big_mushroom-6-12",
        "category": "item",
+       "item": "big_mushroom",
+       "hidden": true,
        "name": "Big Mushroom",
        "pos": [
         6,
@@ -821,6 +857,8 @@
       {
        "id": "mm-hidden-big_mushroom-25-34",
        "category": "item",
+       "item": "big_mushroom",
+       "hidden": true,
        "name": "Big Mushroom",
        "pos": [
         25,
@@ -1011,6 +1049,8 @@
       {
        "id": "mm-item-starpiece-30-26",
        "category": "item",
+       "item": "star_piece",
+       "hidden": false,
        "name": "Star Piece",
        "pos": [
         30,
@@ -1021,6 +1061,8 @@
       {
        "id": "mm-item-tm46-35-5",
        "category": "item",
+       "item": "tm46",
+       "hidden": false,
        "name": "TM46 Thief",
        "pos": [
         35,
@@ -1031,6 +1073,8 @@
       {
        "id": "mm-item-revive-24-6",
        "category": "item",
+       "item": "revive",
+       "hidden": false,
        "name": "Revive",
        "pos": [
         24,
@@ -1041,6 +1085,8 @@
       {
        "id": "mm-item-antidote-3-11",
        "category": "item",
+       "item": "antidote",
+       "hidden": false,
        "name": "Antidote",
        "pos": [
         3,
@@ -1051,6 +1097,8 @@
       {
        "id": "mm-hidden-moon_stone-20-16",
        "category": "item",
+       "item": "moon_stone",
+       "hidden": true,
        "name": "Moon Stone",
        "pos": [
         20,
@@ -1061,6 +1109,8 @@
       {
        "id": "mm-hidden-ether-39-11",
        "category": "item",
+       "item": "ether",
+       "hidden": true,
        "name": "Ether",
        "pos": [
         39,
@@ -1500,6 +1550,8 @@
       {
        "id": "rt-item-repel-37-5",
        "category": "item",
+       "item": "repel",
+       "hidden": false,
        "name": "Repel",
        "pos": [
         37,
@@ -1510,6 +1562,8 @@
       {
        "id": "rt-item-pearl-33-22",
        "category": "item",
+       "item": "pearl",
+       "hidden": false,
        "name": "Pearl",
        "pos": [
         33,
@@ -1520,6 +1574,8 @@
       {
        "id": "rt-item-escaperope-22-22",
        "category": "item",
+       "item": "escape_rope",
+       "hidden": false,
        "name": "Escape Rope",
        "pos": [
         22,
@@ -1820,6 +1876,8 @@
       {
        "id": "rt-item-revive-2-37",
        "category": "item",
+       "item": "revive",
+       "hidden": false,
        "name": "Revive",
        "pos": [
         2,
@@ -1830,6 +1888,8 @@
       {
        "id": "rt-item-maxether-9-2",
        "category": "item",
+       "item": "max_ether",
+       "hidden": false,
        "name": "Max Ether",
        "pos": [
         9,

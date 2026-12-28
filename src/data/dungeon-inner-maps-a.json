@@ -146,6 +146,8 @@
       {
        "id": "rh-b1f-item-escaperope-5-16",
        "category": "item",
+       "item": "escape_rope",
+       "hidden": false,
        "name": "Escape Rope",
        "pos": [
         5,
@@ -156,6 +158,8 @@
       {
        "id": "rh-b1f-item-hyperpotion-1-22",
        "category": "item",
+       "item": "hyper_potion",
+       "hidden": false,
        "name": "Hyper Potion",
        "pos": [
         1,
@@ -166,6 +170,8 @@
       {
        "id": "rh-b1f-item-pp_up-16-17",
        "category": "item",
+       "item": "pp_up",
+       "hidden": true,
        "name": "PP Up",
        "pos": [
         16,
@@ -281,6 +287,8 @@
       {
        "id": "rh-b2f-item-xspeed-15-3",
        "category": "item",
+       "item": "x_speed",
+       "hidden": false,
        "name": "X Speed",
        "pos": [
         15,
@@ -291,6 +299,8 @@
       {
        "id": "rh-b2f-item-moonstone-2-5",
        "category": "item",
+       "item": "moon_stone",
+       "hidden": false,
        "name": "Moon Stone",
        "pos": [
         2,
@@ -301,6 +311,8 @@
       {
        "id": "rh-b2f-item-tm12-5-7",
        "category": "item",
+       "item": "tm12",
+       "hidden": false,
        "name": "TM12 Taunt",
        "pos": [
         5,
@@ -311,6 +323,8 @@
       {
        "id": "rh-b2f-item-superpotion-0-14",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         0,
@@ -426,6 +440,8 @@
       {
        "id": "rh-b3f-item-rarecandy-12-12",
        "category": "item",
+       "item": "rare_candy",
+       "hidden": false,
        "name": "Rare Candy",
        "pos": [
         12,
@@ -436,6 +452,8 @@
       {
        "id": "rh-b3f-item-tm21-19-14",
        "category": "item",
+       "item": "tm21",
+       "hidden": false,
        "name": "TM21 Body Slam",
        "pos": [
         19,
@@ -446,6 +464,8 @@
       {
        "id": "rh-b3f-item-blackglasses-14-24",
        "category": "item",
+       "item": "black_glasses",
+       "hidden": false,
        "name": "BlackGlasses",
        "pos": [
         14,
@@ -456,6 +476,8 @@
       {
        "id": "rh-b3f-item-nugget-1-3",
        "category": "item",
+       "item": "nugget",
+       "hidden": true,
        "name": "Nugget",
        "pos": [
         1,
@@ -532,6 +554,8 @@
       {
        "id": "silph-scope",
        "category": "item",
+       "item": "silph_scope",
+       "hidden": false,
        "name": "Silph Scope",
        "pos": [
         20,
@@ -553,6 +577,8 @@
       {
        "id": "lift-key",
        "category": "item",
+       "item": "lift_key",
+       "hidden": false,
        "name": "Lift Key",
        "pos": [
         3,
@@ -584,6 +610,8 @@
       {
        "id": "rh-b4f-item-tm49-1-6",
        "category": "item",
+       "item": "tm49",
+       "hidden": false,
        "name": "TM49 Swords Dance",
        "pos": [
         1,
@@ -594,6 +622,8 @@
       {
        "id": "rh-b4f-item-maxether-4-14",
        "category": "item",
+       "item": "max_ether",
+       "hidden": false,
        "name": "Max Ether",
        "pos": [
         4,
@@ -604,6 +634,8 @@
       {
        "id": "rh-b4f-item-calcium-6-23",
        "category": "item",
+       "item": "calcium",
+       "hidden": false,
        "name": "Calcium",
        "pos": [
         6,
@@ -614,6 +646,8 @@
       {
        "id": "rh-b4f-item-nest_ball-22-6",
        "category": "item",
+       "item": "nest_ball",
+       "hidden": true,
        "name": "Nest Ball",
        "pos": [
         22,
@@ -624,6 +658,8 @@
       {
        "id": "rh-b4f-item-net_ball-16-6",
        "category": "item",
+       "item": "net_ball",
+       "hidden": true,
        "name": "Net Ball",
        "pos": [
         16,
@@ -985,6 +1021,8 @@
       {
        "id": "pt-3f-item-escaperope-13-2",
        "category": "item",
+       "item": "escape_rope",
+       "hidden": false,
        "name": "Escape Rope",
        "pos": [
         13,
@@ -1096,6 +1134,8 @@
       {
        "id": "pt-4f-item-elixir-12-11",
        "category": "item",
+       "item": "elixir",
+       "hidden": false,
        "name": "Elixir",
        "pos": [
         12,
@@ -1106,6 +1146,8 @@
       {
        "id": "pt-4f-item-awakening-8-11",
        "category": "item",
+       "item": "awakening",
+       "hidden": false,
        "name": "Awakening",
        "pos": [
         8,
@@ -1116,6 +1158,8 @@
       {
        "id": "pt-4f-item-greatball-11-16",
        "category": "item",
+       "item": "great_ball",
+       "hidden": false,
        "name": "Great Ball",
        "pos": [
         11,
@@ -1247,6 +1291,8 @@
       {
        "id": "pt-5f-item-nugget-6-16",
        "category": "item",
+       "item": "nugget",
+       "hidden": false,
        "name": "Nugget",
        "pos": [
         6,
@@ -1257,6 +1303,8 @@
       {
        "id": "pt-5f-item-cleansetag-11-9",
        "category": "item",
+       "item": "cleanse_tag",
+       "hidden": false,
        "name": "Cleanse Tag",
        "pos": [
         11,
@@ -1267,6 +1315,8 @@
       {
        "id": "pt-5f-item-big_mushroom-7-3",
        "category": "item",
+       "item": "big_mushroom",
+       "hidden": true,
        "name": "Big Mushroom",
        "pos": [
         7,
@@ -1367,6 +1417,8 @@
       {
        "id": "pt-6f-item-rarecandy-5-15",
        "category": "item",
+       "item": "rare_candy",
+       "hidden": false,
        "name": "Rare Candy",
        "pos": [
         5,
@@ -1377,6 +1429,8 @@
       {
        "id": "pt-6f-item-xaccuracy-15-15",
        "category": "item",
+       "item": "x_accuracy",
+       "hidden": false,
        "name": "X Accuracy",
        "pos": [
         15,
@@ -1478,6 +1532,8 @@
       {
        "id": "pt-7f-item-soothe_bell-11-4",
        "category": "item",
+       "item": "soothe_bell",
+       "hidden": true,
        "name": "Soothe Bell",
        "pos": [
         11,

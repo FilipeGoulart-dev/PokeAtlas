@@ -8,11 +8,15 @@ import {
   sanitizeFeebasProgress,
 } from '../feebas.js';
 import { pokemonSprite, useSpriteFallback } from '../pokemonSprites.js';
+import { getStoredLang } from '../i18n.js';
 import './FeebasPage.css';
 
 const EXTERNAL_CALCULATOR = 'https://pokestats.gg/feebas-tile-calculator';
 
 export default function FeebasPage() {
+  // TEXTAREA é tag pulada pelo observador de idioma (nem o placeholder é
+  // traduzido): o texto da dica é escolhido aqui conforme o idioma.
+  const [lang] = useState(() => getStoredLang());
   const [gameId, setGameId] = useSaved('pokeatlas-feebas-game', 'emerald');
   const [saved, setSaved] = useSaved('pokeatlas-feebas-progress', {});
   const [checklist, setChecklist] = useState({});
@@ -226,7 +230,11 @@ export default function FeebasPage() {
                 value={progress.notes}
                 onChange={(e) => update({ notes: e.target.value })}
                 maxLength={500}
-                placeholder="Anote pontos, referências ou o caminho que já percorreu…"
+                placeholder={
+                  lang === 'en'
+                    ? 'Write down spots, landmarks or the path you have already covered…'
+                    : 'Anote pontos, referências ou o caminho que já percorreu…'
+                }
                 rows={3}
               />
             </label>

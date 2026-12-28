@@ -10,6 +10,7 @@ import { mapNodes } from './data/kanto-map.js';
 import gameCatalogues from './data/pba-game-catalogues.json' with { type: 'json' };
 import battles from './data/pue-battle-rosters.json' with { type: 'json' };
 import gymTeams from './data/pue-gym-teams.json' with { type: 'json' };
+import { ballEnglishName } from './ballNames.js';
 
 const pad = (id) => String(id).padStart(3, '0');
 const movePtNames = new Map(
@@ -52,7 +53,11 @@ const moveEntries = gameCatalogues.moves.map((move) => {
 
 const itemEntries = gameCatalogues.items.map((item) => {
   const taught = item.effect?.teach ? moveById.get(item.effect.teach) : null;
-  const portugueseName = item.guideNamePt || itemPtNames.get(normalizeGuideText(item.name)) || '';
+  // Bolas: nome EN nos dois idiomas (ballNames.js), como no catálogo;
+  // o subtítulo PT some (nome igual ao título) e sobra "Item". O nome
+  // PT antigo fica só nas keywords, como apelido oculto da busca.
+  const ptAlias = item.guideNamePt || itemPtNames.get(normalizeGuideText(item.name)) || '';
+  const portugueseName = ballEnglishName(item.id) || ptAlias;
   const tmNumber = item.id.match(/^tm(\d+)$/)?.[1];
   return {
     id: `item-${item.id}`,
@@ -66,6 +71,7 @@ const itemEntries = gameCatalogues.items.map((item) => {
     keywords: [
       item.name,
       portugueseName,
+      ptAlias,
       taught?.name,
       taught ? movePtNames.get(normalizeGuideText(taught.name)) : null,
       tmNumber ? `tm${tmNumber} tm ${tmNumber} maquina tecnica` : 'item',

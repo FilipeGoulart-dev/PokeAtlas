@@ -185,7 +185,7 @@
   transform: translate(-50%, calc(-50% - 2px));
 }
 .pue-map-marker[data-place='rt_4'] {
-  transform: translate(calc(-50% - 5px), -50%);
+  transform: translate(calc(-50% - 8px), -50%);
 }
 .pue-map-marker[data-place='rt_9'] {
   transform: translate(calc(-50% + 4px), -50%);

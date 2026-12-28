@@ -153,6 +153,8 @@ const ITEM_NAMES = {
 const itemPin = (item, origin) => ({
   id: item.uid,
   category: 'item',
+  item: item.item,
+  hidden: Boolean(item.hidden),
   name: ITEM_NAMES[item.item] ?? item.item,
   pos: rel(item.pos, origin),
   world: item.pos,

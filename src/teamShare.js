@@ -75,8 +75,12 @@ export const TEAM_SHARE_ERRORS = {
 /**
  * Texto pronto para colar no Discord: resumo da equipe + link.
  * `entries`: [{ name, typesLabel, roleLabel }] na ordem da equipe.
+ * O texto vai para a área de transferência, onde o observador de idioma
+ * não alcança: com `lang: 'en'`, o cabeçalho/rodapé saem em inglês e o
+ * chamador deve passar typesLabel/roleLabel já em inglês.
  */
-export function discordTeamText(entries, url) {
+export function discordTeamText(entries, url, lang = 'pt-BR') {
+  const en = lang === 'en';
   const lines = entries.map(
     (entry, i) =>
       `${i + 1}. **${entry.name}**${entry.typesLabel ? ` (${entry.typesLabel})` : ''}${
@@ -84,9 +88,9 @@ export function discordTeamText(entries, url) {
       }`,
   );
   return [
-    '🎒 **Minha equipe no PokéAtlas**',
+    en ? '🎒 **My team on PokéAtlas**' : '🎒 **Minha equipe no PokéAtlas**',
     ...lines,
     '',
-    `Abrir no Montador de Equipe: ${url}`,
+    en ? `Open in the Team Builder: ${url}` : `Abrir no Montador de Equipe: ${url}`,
   ].join('\n');
 }

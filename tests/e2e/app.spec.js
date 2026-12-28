@@ -61,9 +61,14 @@ test('map destinations and related guide', async ({ page, request }) => {
   await expect(
     page.getByRole('img', { name: 'Mapa 3D de Kanto do Pokémon Ultimate Evolved' }),
   ).toBeVisible();
+  // Desde o atlas interativo (PR #132), abrir um destino cobre o mapa-múndi
+  // com a vista local (que tem o próprio zoom, "Aproximar mapa local") e os
+  // controles do mapa-múndi ficam ocultos. O zoom do mapa-múndi é exercitado
+  // antes de abrir o destino, enquanto o controle está ativo.
+  await page.getByRole('button', { name: 'Aproximar mapa', exact: true }).click();
+  await expect(page.locator('.map-transform')).toHaveAttribute('style', /--zoom: 1\.15/);
   await page.getByRole('button', { name: 'Abrir CERULEAN CITY' }).click();
   await expect(page.locator('.destination-panel h2')).toHaveText('Cerulean City');
-  await page.getByRole('button', { name: 'Aproximar mapa' }).click();
   await page.getByRole('button', { name: 'Ver esta etapa do guia' }).click();
   await expect(page.locator('.chapter-content')).toContainText('O Gyarados do cabo');
   await page.getByRole('button', { name: 'Marcar etapa como concluída' }).click();

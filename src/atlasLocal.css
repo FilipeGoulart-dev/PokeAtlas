@@ -156,6 +156,55 @@
   padding: 0;
   border-radius: 50%;
 }
+/* Ícone do item no pino do atlas (a regra .atlas-local-scene img daria
+   width:100% à imagem; aqui o tamanho é fixo). */
+.atlas-local-scene .atlas-local-pin-art {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  pointer-events: none;
+}
+/* Item escondido: mesmo tratamento sutil dos mapas internos. Ícone do
+   item visível com opacidade reduzida, contorno tracejado do botão e
+   micro-ponto discreto no canto. */
+.atlas-local-pin-item-hidden {
+  border-style: dashed;
+}
+.atlas-local-pin-item-hidden .atlas-local-pin-art {
+  opacity: 0.55;
+}
+.atlas-local-pin-item-hidden::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.65;
+}
+.atlas-point-art {
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.atlas-local-index-art {
+  object-fit: contain;
+  vertical-align: -3px;
+  margin-right: 5px;
+}
+.atlas-point-hidden .atlas-point-art,
+.atlas-point-hidden .atlas-local-index-art {
+  opacity: 0.55;
+}
+.atlas-local-poi-art {
+  object-fit: contain;
+  vertical-align: -4px;
+  margin-right: 6px;
+}
+.atlas-local-poi-art-hidden {
+  opacity: 0.55;
+}
 .atlas-local-pin:hover,
 .atlas-local-pin:focus,
 .atlas-local-pin[aria-pressed='true'] {
