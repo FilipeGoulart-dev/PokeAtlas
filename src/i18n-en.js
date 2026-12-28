@@ -4995,6 +4995,11 @@ export const EN_DICTIONARY = {
   'Rota 119 · Hoenn': 'Route 119 · Hoenn',
   'Rota 12 · Fuchsia · Rota 19': 'Route 12 · Fuchsia · Route 19',
   'Rota 12, item no chão': 'Route 12, item on the ground',
+  'Presente do homem que perdeu no cassino, no restaurante de Celadon':
+    'Gift from the man who lost at the casino, at the Celadon restaurant',
+  'Rota 4, item no chão': 'Route 4, item on the ground',
+  'Rota 25, item no chão': 'Route 25, item on the ground',
+  'Rota 24, item no chão': 'Route 24, item on the ground',
   'Rota 24': 'Route 24',
   'Rota 26': 'Route 26',
   'Rota 3 Sul · Prado da Lua': 'Route 3 South · Prado da Lua',
