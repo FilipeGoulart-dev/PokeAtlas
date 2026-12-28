@@ -33,6 +33,7 @@ import { PROFESSION_ART } from '../data/professionArt.js';
 import { PROFESSION_ITEM_ART } from '../data/professionItemArt.js';
 import { PUE_ITEM_ART_CATALOGUE } from '../data/pueItemArtCatalogue.js';
 import { formatNumber, getStoredLang } from '../i18n.js';
+import { resolveBallOutputName } from '../ballNames.js';
 import './ProfessionsPage.css';
 
 // Profissões (#profissoes): guia das 8 profissões do PUE e a Mesa de
@@ -196,7 +197,11 @@ export default function ProfessionsPage() {
   const [lang] = useState(() => getStoredLang());
   const L = lang === 'en' ? 'en' : 'pt';
   const pick = (nome) => nome?.[L] ?? nome?.pt ?? '';
-  const outputName = (recipe) => MATERIALS[recipe.sai]?.nome ?? recipe.saiNome;
+  // Bolas de captura: nome em inglês nos dois idiomas (ballNames.js);
+  // os quatro pontos da Mesa (grade, sugestões, cabeçalho e select da
+  // calculadora) passam por aqui, então o override cobre todos.
+  const outputName = (recipe) =>
+    resolveBallOutputName(recipe.sai, MATERIALS[recipe.sai]?.nome ?? recipe.saiNome);
   const fmt = (value) => formatNumber(value, lang);
 
   const professionById = useMemo(
@@ -228,7 +233,15 @@ export default function ProfessionsPage() {
     if (!needle) return RECIPES;
     return RECIPES.filter((recipe) => {
       const nome = outputName(recipe);
-      return normalize(nome?.pt).includes(needle) || normalize(nome?.en).includes(needle);
+      // O nome PT antigo das bolas (saiNome.pt, ex.: "Poké Bola") segue
+      // como apelido oculto da busca: encontra a receita, mas o que se
+      // exibe é o nome em inglês resolvido por outputName.
+      return (
+        normalize(nome?.pt).includes(needle) ||
+        normalize(nome?.en).includes(needle) ||
+        normalize(recipe.saiNome?.pt).includes(needle) ||
+        normalize(recipe.saiNome?.en).includes(needle)
+      );
     }).slice(0, 8);
   }, [query]);
 

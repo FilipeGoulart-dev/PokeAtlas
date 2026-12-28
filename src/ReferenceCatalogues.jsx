@@ -46,6 +46,7 @@ import gameMoveDescriptionsPt3 from './data/pba-game-move-descriptions-ptbr-3.js
 import gameMoveDescriptionsPt4 from './data/pba-game-move-descriptions-ptbr-4.json' with { type: 'json' };
 import gameItemDescriptionsPt from './data/pba-game-item-descriptions-ptbr.json' with { type: 'json' };
 import PokemonSprite from './components/PokemonSprite.jsx';
+import { ballEnglishName } from './ballNames.js';
 import './catalogues.css';
 
 const categories = { Físico: Crosshair, Especial: Sparkles, Status: Shield };
@@ -122,7 +123,11 @@ const gameItems = gameCatalogues.items.map((item) => {
   const taught = item.effect?.teach ? moveByGameId.get(item.effect.teach) : null;
   return {
     ...item,
-    portugueseName: item.guideNamePt || gameItemNames.get(normalizeGuideText(item.name)) || '',
+    // Bolas de captura: a linha PT recebe o nome em inglês (ballNames.js),
+    // então o PT mostra "Poké Ball" etc.; no modo EN essa linha passa
+    // pelo observador de tradução e o visual segue idêntico ao de hoje.
+    portugueseName:
+      ballEnglishName(item.id) || item.guideNamePt || gameItemNames.get(normalizeGuideText(item.name)) || '',
     obtain: item.guideObtain?.join(' · '),
     description: item.description || '',
     descriptionPt: gameItemDescriptionPt(item, taught),
