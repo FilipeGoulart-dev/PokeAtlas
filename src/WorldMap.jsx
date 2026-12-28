@@ -603,24 +603,34 @@ export default function WorldMap({
   }, [previewOpen]);
   // Keep keyboard-focused markers visible inside the clipped, pannable viewport.
   function revealFocusedMarker(event) {
-    const marker = event.currentTarget.getBoundingClientRect();
-    const canvas = event.currentTarget.closest('.map-canvas').getBoundingClientRect();
+    const button = event.currentTarget;
+    const stage = button.offsetParent;
+    const canvas = canvasRef.current;
+    if (!stage || !canvas) return;
     const margin = 12;
-    const dx =
-      marker.left < canvas.left + margin
-        ? canvas.left + margin - marker.left
-        : marker.right > canvas.right - margin
-          ? canvas.right - margin - marker.right
-          : 0;
-    const dy =
-      marker.top < canvas.top + margin
-        ? canvas.top + margin - marker.top
-        : marker.bottom > canvas.bottom - margin
-          ? canvas.bottom - margin - marker.bottom
-          : 0;
-    if (dx || dy) {
-      setPan(({ x, y }) => clampPan(x + dx, y + dy));
-    }
+    const extent = [
+      {
+        view: canvas.clientWidth,
+        stage: stage.clientWidth,
+        anchor: parseFloat(button.style.left) / 100,
+        size: button.offsetWidth,
+      },
+      {
+        view: canvas.clientHeight,
+        stage: stage.clientHeight,
+        anchor: parseFloat(button.style.top) / 100,
+        size: button.offsetHeight,
+      },
+    ];
+    setPan((current) => {
+      const [x, y] = extent.map(({ view, stage: length, anchor, size }, index) => {
+        const panOffset = index === 0 ? current.x : current.y;
+        const center = view / 2 + (anchor - 0.5) * length * zoom + panOffset;
+        const half = (size * zoom) / 2;
+        return panOffset + Math.max(margin + half, Math.min(view - margin - half, center)) - center;
+      });
+      return clampPan(x, y);
+    });
   }
   useEffect(() => {
     if (results.length && !results.some((t) => t.id === selected)) selectDestination(results[0].id);

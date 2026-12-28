@@ -180,6 +180,7 @@
 }
 .map-page .map-canvas.atlas-continental {
   aspect-ratio: var(--atlas-world-ratio, 2);
+  overflow: clip;
   background: #48664c;
 }
 

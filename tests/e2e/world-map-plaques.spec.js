@@ -53,7 +53,10 @@ test('mapa no celular pode ser arrastado e revela destinos focados pelo teclado'
   await page.mouse.move(rect.x + rect.width * 0.3, rect.y + rect.height * 0.65, { steps: 6 });
   await page.mouse.up();
   await expect.poll(() => stage.evaluate((el) => getComputedStyle(el).transform)).not.toBe(initial);
-  await page.getByRole('button', { name: 'Abrir LAVENDER TOWN' }).click();
+  const lavender = page.getByRole('button', { name: 'Abrir LAVENDER TOWN' });
+  await lavender.focus();
+  await expect(lavender).toBeInViewport();
+  await lavender.click();
   await expect(page.locator('.destination-panel h2')).toHaveText('Lavender Town');
   await page.getByRole('button', { name: 'Mapa-múndi', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Abrir LAVENDER TOWN' })).toBeFocused();
