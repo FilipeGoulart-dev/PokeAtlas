@@ -47,7 +47,7 @@ test('contagens fecham com as fontes, sem perder registro', () => {
     registrosPesca: 658,
     locaisNadadores: 46,
     registrosNadadores: 254,
-    obtencoesTm: 54,
+    obtencoesTm: 57,
     tmsSemObtencao: 1,
     segredos: 6,
     pedidos: 38,

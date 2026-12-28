@@ -49,5 +49,5 @@ test('página de Naturezas no Guia: tabela das 25 e regras do PUE', async ({ pag
   await expect(section.getByRole('table')).toContainText('Quirky');
   await expect(section).toContainText('Nature Mints');
   await expect(section).toContainText('Synchronize');
-  await expect(section).toContainText('1.0.11');
+  await expect(section).toContainText('1.2.0');
 });
