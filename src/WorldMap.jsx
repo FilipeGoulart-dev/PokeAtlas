@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   MapPin,
   Plus,
@@ -60,12 +60,16 @@ import {
 import { region, resolveMapEncounter } from './mapRegion.js';
 import './captureMap.css';
 import './atlasLocal.css';
+import './continuousMap.css';
+import { continuousAspect, continuousAnchors, layoutContinentalLabels } from './continuousMap.js';
 import { useMapScrollZoom } from './useMapScrollZoom.js';
 import AtlasLocalMap, { atlasMapImage, localAtlasMaps } from './AtlasLocalMap.jsx';
 import './mapPins.css';
 
 // Espaço mínimo do mapa para manter as placas legíveis e separadas em telas menores.
 const MIN_MAP_WIDTH = 1000;
+const GPS_APPROACH_MS = 520;
+const GPS_RETURN_MS = 400;
 const coordinateFormat = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 });
 const formatWorldPosition = ([x, z]) =>
   'X ' + coordinateFormat.format(x) + ' · Z ' + coordinateFormat.format(z);
@@ -230,7 +234,8 @@ export default function WorldMap({
   const atlasHeadingRef = useRef(null);
   const atlasTrip = useRef(null);
   const atlasTimer = useRef(null);
-  const atlasOpening = useRef(false);
+  const atlasOpening = useRef(null);
+  const [gpsCue, setGpsCue] = useState(null);
   const initialQuery = captureRoute.startsWith('map/search?')
     ? (new URLSearchParams(captureRoute.slice('map/search?'.length)).get('q') ?? '')
     : '';
@@ -240,10 +245,26 @@ export default function WorldMap({
   );
   const [selectedMarker, setSelectedMarker] = useState(null);
   const [zoom, setZoom] = useState(1);
+  const [continental, setContinental] = useState(true);
+  const worldRatio = continental ? continuousAspect : 16 / 9;
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [drag, setDrag] = useState(null);
   const dragMoved = useRef(false);
   const canvasRef = useRef(null);
+  const [stageWidth, setStageWidth] = useState(MIN_MAP_WIDTH);
+  const continentalLabels = useMemo(
+    () => layoutContinentalLabels(mapPlaces, stageWidth),
+    [stageWidth],
+  );
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+    const observer = new ResizeObserver(() =>
+      setStageWidth(Math.max(canvas.clientWidth, MIN_MAP_WIDTH)),
+    );
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, []);
   const destinationRef = useRef(null);
   const activeMarkerRef = useRef(null);
   const [query, setQuery] = useState(initialQuery);
@@ -267,7 +288,10 @@ export default function WorldMap({
     (matchingDestinations.has(selected) && groupsById.get(selected)) ||
     results[0] ||
     groupsById.get(selected);
-  const visiblePlaces = mapPlaces.flatMap((place) => {
+  const visiblePlaces = mapPlaces.flatMap((entry) => {
+    const position = continental && continentalLabels.get(entry.id);
+    if (continental && !position) return [];
+    const place = continental ? { ...entry, ...position } : entry;
     const matchingNearby =
       place.nearby?.filter(
         (id) => !destinationsWithMarkers.has(id) && matchingDestinations.has(id),
@@ -340,7 +364,7 @@ export default function WorldMap({
     const canvas = canvasRef.current;
     if (!canvas) return { x, y };
     const width = Math.max(canvas.clientWidth, MIN_MAP_WIDTH) * scale;
-    const height = (width * 9) / 16;
+    const height = width / worldRatio;
     const maxX = Math.max(0, (width - canvas.clientWidth) / 2);
     const maxY = Math.max(0, (height - canvas.clientHeight) / 2);
     return { x: Math.max(-maxX, Math.min(maxX, x)), y: Math.max(-maxY, Math.min(maxY, y)) };
@@ -369,7 +393,7 @@ export default function WorldMap({
     }
     if (atlasView || atlasOpening.current) {
       clearTimeout(atlasTimer.current);
-      atlasOpening.current = false;
+      atlasOpening.current = null;
       if (atlasView) window.history.replaceState(window.history.state, '', `#map/place/${id}`);
       returnToWorld({ restoreFocus: false });
     }
@@ -390,20 +414,35 @@ export default function WorldMap({
   function openAtlas(place, { requestedId, returnTo } = {}) {
     if (dragMoved.current) return;
     clearTimeout(atlasTimer.current);
+    const interruptedTrip = traveling ? atlasTrip.current : null;
+    atlasOpening.current = null;
     const maps = localAtlasMaps(place.target, place);
     if (!maps.length) {
+      if (traveling) returnToWorld({ restoreFocus: false });
       selectDestination(place.target, { preview: true, markerId: place.id });
       return;
     }
     if (!returnTo) selectDestination(place.target, { markerId: place.id });
-    atlasTrip.current = { zoom, pan, markerId: place.id, returnTo };
+    const baseZoom = interruptedTrip?.zoom ?? zoom;
+    atlasTrip.current = {
+      zoom: baseZoom,
+      pan: interruptedTrip?.pan ?? pan,
+      markerId: place.id,
+      returnTo,
+    };
     const canvas = canvasRef.current;
     const stageWidth = Math.max(canvas.clientWidth, MIN_MAP_WIDTH);
-    const marker = markerPosition(place);
-    const scale = Math.max(zoom * 1.28, 1.45);
+    const anchor = continuousAnchors[place.id];
+    const marker = continental ? (anchor ?? { x: 0.5, y: 0.5 }) : markerPosition(place);
+    const scale = Math.max(baseZoom * (continental ? 1.52 : 1.28), 1.45);
     const id = requestedId ?? (place.id === 'entrance-diglett' ? maps.at(-1).id : maps[0].id);
+    const request = { approached: false, imageSettled: false };
+    atlasOpening.current = request;
     const opening = () => {
-      atlasOpening.current = false;
+      if (atlasOpening.current !== request) return;
+      clearTimeout(atlasTimer.current);
+      atlasOpening.current = null;
+      setGpsCue(null);
       window.history.pushState({ atlasLocal: true }, '', atlasHref(place.target, id));
       setAtlasView({ destination: place.target, id });
       setTraveling(false);
@@ -412,23 +451,60 @@ export default function WorldMap({
       opening();
       return;
     }
+    const image = new Image();
+    image.src = atlasMapImage(id);
+    if (continental) {
+      const imageSettled = () => {
+        request.imageSettled = true;
+        if (request.approached) opening();
+      };
+      image.decode().then(imageSettled, imageSettled);
+      if (anchor) setGpsCue({ anchor, markerId: place.id, name: place.display ?? place.name });
+    }
     setTraveling(true);
     setZoom(scale);
-    setPan(
-      clampPan(
-        (0.5 - marker.x) * stageWidth * scale,
-        (((0.5 - marker.y) * stageWidth * 9) / 16) * scale,
-        scale,
-      ),
+    const x = (0.5 - marker.x) * stageWidth * scale;
+    const y = ((0.5 - marker.y) * stageWidth * scale) / worldRatio;
+    setPan(continental ? { x, y } : clampPan(x, y, scale));
+    atlasTimer.current = setTimeout(
+      () => {
+        request.approached = true;
+        if (!continental || request.imageSettled) opening();
+        else atlasTimer.current = setTimeout(opening, 135);
+      },
+      continental ? GPS_APPROACH_MS : 440,
     );
-    new Image().src = atlasMapImage(id);
-    atlasOpening.current = true;
-    atlasTimer.current = setTimeout(opening, 440);
   }
 
   function returnToWorld({ restoreFocus = true } = {}) {
+    clearTimeout(atlasTimer.current);
+    atlasOpening.current = null;
+    setGpsCue(null);
     const trip = atlasTrip.current;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const overlay =
+      continental &&
+      restoreFocus &&
+      trip &&
+      !still &&
+      canvasRef.current?.querySelector('.atlas-local');
+    if (overlay) {
+      const snapshot = overlay.cloneNode(true);
+      snapshot.className = 'atlas-local-exit';
+      snapshot.setAttribute('aria-hidden', 'true');
+      snapshot.removeAttribute('aria-labelledby');
+      snapshot.inert = true;
+      snapshot.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
+      overlay.parentElement.append(snapshot);
+      const scrolled = overlay.querySelector('.atlas-local-view');
+      snapshot.querySelector('.atlas-local-view').scrollTo(scrolled.scrollLeft, scrolled.scrollTop);
+      snapshot
+        .animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' })
+        .finished.then(
+          () => snapshot.remove(),
+          () => snapshot.remove(),
+        );
+    }
     setAtlasView(null);
     setTraveling(Boolean(trip && !still));
     setZoom(trip?.zoom ?? 1);
@@ -445,7 +521,7 @@ export default function WorldMap({
           (marker ?? activeMarkerRef.current)?.focus({ preventScroll: true });
         }
       },
-      trip && !still ? 460 : 0,
+      trip && !still ? (continental ? GPS_RETURN_MS : 460) : 0,
     );
   }
 
@@ -460,16 +536,32 @@ export default function WorldMap({
 
   useEffect(() => {
     function onBack() {
-      if (!window.history.state?.atlasLocal && atlasView) returnToWorld();
+      if (!window.history.state?.atlasLocal && (atlasView || atlasOpening.current)) returnToWorld();
+    }
+    function onEscape(event) {
+      if (event.key === 'Escape' && atlasOpening.current) {
+        event.preventDefault();
+        returnToWorld();
+      }
     }
     window.addEventListener('popstate', onBack);
-    return () => window.removeEventListener('popstate', onBack);
-  }, [atlasView]);
+    window.addEventListener('keydown', onEscape);
+    return () => {
+      window.removeEventListener('popstate', onBack);
+      window.removeEventListener('keydown', onEscape);
+    };
+  }, [atlasView, continental]);
 
   useEffect(() => {
     if (atlasView) atlasHeadingRef.current?.focus({ preventScroll: true });
   }, [atlasView]);
-  useEffect(() => () => clearTimeout(atlasTimer.current), []);
+  useEffect(
+    () => () => {
+      clearTimeout(atlasTimer.current);
+      atlasOpening.current = null;
+    },
+    [],
+  );
 
   function selectAtlasVariant(id) {
     window.history.replaceState(window.history.state, '', atlasHref(atlasView.destination, id));
@@ -511,24 +603,34 @@ export default function WorldMap({
   }, [previewOpen]);
   // Keep keyboard-focused markers visible inside the clipped, pannable viewport.
   function revealFocusedMarker(event) {
-    const marker = event.currentTarget.getBoundingClientRect();
-    const canvas = event.currentTarget.closest('.map-canvas').getBoundingClientRect();
+    const button = event.currentTarget;
+    const stage = button.offsetParent;
+    const canvas = canvasRef.current;
+    if (!stage || !canvas) return;
     const margin = 12;
-    const dx =
-      marker.left < canvas.left + margin
-        ? canvas.left + margin - marker.left
-        : marker.right > canvas.right - margin
-          ? canvas.right - margin - marker.right
-          : 0;
-    const dy =
-      marker.top < canvas.top + margin
-        ? canvas.top + margin - marker.top
-        : marker.bottom > canvas.bottom - margin
-          ? canvas.bottom - margin - marker.bottom
-          : 0;
-    if (dx || dy) {
-      setPan(({ x, y }) => clampPan(x + dx, y + dy));
-    }
+    const extent = [
+      {
+        view: canvas.clientWidth,
+        stage: stage.clientWidth,
+        anchor: parseFloat(button.style.left) / 100,
+        size: button.offsetWidth,
+      },
+      {
+        view: canvas.clientHeight,
+        stage: stage.clientHeight,
+        anchor: parseFloat(button.style.top) / 100,
+        size: button.offsetHeight,
+      },
+    ];
+    setPan((current) => {
+      const [x, y] = extent.map(({ view, stage: length, anchor, size }, index) => {
+        const panOffset = index === 0 ? current.x : current.y;
+        const center = view / 2 + (anchor - 0.5) * length * zoom + panOffset;
+        const half = (size * zoom) / 2;
+        return panOffset + Math.max(margin + half, Math.min(view - margin - half, center)) - center;
+      });
+      return clampPan(x, y);
+    });
   }
   useEffect(() => {
     if (results.length && !results.some((t) => t.id === selected)) selectDestination(results[0].id);
@@ -538,11 +640,13 @@ export default function WorldMap({
     setSpeciesLimit(24);
   }, [query, period, area, method, missingOnly]);
   useEffect(() => {
-    const keepMapInBounds = () => setPan(({ x, y }) => clampPan(x, y));
+    const keepMapInBounds = () => {
+      if (!traveling) setPan(({ x, y }) => clampPan(x, y));
+    };
     keepMapInBounds();
     window.addEventListener('resize', keepMapInBounds);
     return () => window.removeEventListener('resize', keepMapInBounds);
-  }, [zoom]);
+  }, [zoom, worldRatio, traveling]);
   useEffect(() => {
     if (!initialEncounter && !linkedPlace) return;
     const frame = requestAnimationFrame(() => {
@@ -589,10 +693,38 @@ export default function WorldMap({
     const canvas = canvasRef.current;
     if (!canvas) return;
     const width = Math.max(canvas.clientWidth, MIN_MAP_WIDTH);
-    const height = (width * 9) / 16;
+    const height = width / worldRatio;
     setZoom(Math.min(1, canvas.clientWidth / width, canvas.clientHeight / height));
     setPan({ x: 0, y: 0 });
   }
+
+  const worldControls = (
+    <div
+      className={`map-zoom ${continental ? 'atlas-world-controls' : ''}`}
+      hidden={Boolean(atlasView)}
+    >
+      <button
+        aria-label="Aproximar mapa"
+        disabled={zoom >= 2.2}
+        onClick={() => setZoom((z) => Math.min(2.2, +(z + 0.15).toFixed(2)))}
+      >
+        <Plus size={17} />
+      </button>
+      <button
+        aria-label="Afastar mapa"
+        disabled={zoom <= 0.3}
+        onClick={() => setZoom((z) => Math.max(0.3, +(z - 0.15).toFixed(2)))}
+      >
+        <Minus size={17} />
+      </button>
+      <button aria-label="Ver mapa inteiro" title="Ver mapa inteiro" onClick={fitView}>
+        <Maximize2 size={15} />
+      </button>
+      <button aria-label="Restaurar visão" onClick={resetView}>
+        <RotateCcw size={15} />
+      </button>
+    </div>
+  );
 
   return (
     <section className="map-page">
@@ -709,10 +841,23 @@ export default function WorldMap({
             <span className="map-drag-hint">
               <Layers size={14} /> Mapa 3D de Kanto · arraste para explorar os destinos
             </span>
+            <button
+              type="button"
+              className="atlas-map-compare"
+              aria-pressed={!continental}
+              onClick={() => {
+                if (atlasOpening.current) returnToWorld({ restoreFocus: false });
+                setContinental(!continental);
+                resetView();
+              }}
+            >
+              Mapa publicado
+            </button>
           </div>
           <div
-            className={`map-canvas atlas-world ${drag?.captured ? 'dragging' : ''} ${traveling ? 'atlas-travel' : ''} ${atlasView ? 'atlas-local-open' : ''}`}
+            className={`map-canvas atlas-world ${continental ? 'atlas-continental' : ''} ${gpsCue ? 'atlas-gps-approach' : 'atlas-gps-return'} ${drag?.captured ? 'dragging' : ''} ${traveling ? 'atlas-travel' : ''} ${atlasView ? 'atlas-local-open' : ''}`}
             ref={canvasRef}
+            style={{ '--atlas-world-ratio': worldRatio }}
             onPointerDown={(e) => {
               if (
                 atlasView ||
@@ -752,14 +897,21 @@ export default function WorldMap({
             <div
               className="map-transform"
               inert={Boolean(atlasView)}
-              style={{ '--zoom': zoom, '--pan-x': `${pan.x}px`, '--pan-y': `${pan.y}px` }}
+              style={{
+                '--zoom': zoom,
+                '--pan-x': `${pan.x}px`,
+                '--pan-y': `${pan.y}px`,
+              }}
             >
               <div className="pue-map-stage">
                 <img
-                  src={atlasMapImage('world')}
+                  src={atlasMapImage(continental ? 'world-continuous' : 'world')}
                   alt="Mapa 3D de Kanto do Pokémon Ultimate Evolved"
                   draggable="false"
                 />
+                {gpsCue && (
+                  <div key={gpsCue.markerId} className="atlas-gps-grid" aria-hidden="true" />
+                )}
                 <svg
                   className="pue-map-leaders"
                   viewBox="0 0 1000 1000"
@@ -767,7 +919,12 @@ export default function WorldMap({
                   aria-hidden="true"
                 >
                   {visiblePlaces
-                    .filter((place) => place.marker)
+                    .filter(
+                      (place) =>
+                        place.marker &&
+                        (!continental ||
+                          Math.hypot(place.x - place.marker.x, place.y - place.marker.y) > 0.001),
+                    )
                     .map((place) => (
                       <g key={place.id}>
                         <line
@@ -780,6 +937,21 @@ export default function WorldMap({
                       </g>
                     ))}
                 </svg>
+                {gpsCue && (
+                  <div
+                    key={gpsCue.markerId}
+                    className="atlas-gps-anchor"
+                    aria-hidden="true"
+                    style={{ left: `${gpsCue.anchor.x * 100}%`, top: `${gpsCue.anchor.y * 100}%` }}
+                  >
+                    <span className="atlas-gps-ring" />
+                    <span className="atlas-gps-ring atlas-gps-ring-secondary" />
+                    <span className="atlas-gps-pin">
+                      <MapPin size={19} />
+                    </span>
+                    <span className="atlas-gps-name">{gpsCue.name}</span>
+                  </div>
+                )}
                 {visiblePlaces.map((place) => {
                   const city = place.kind === 'city' || place.kind === 'town';
                   const route = place.kind === 'route';
@@ -801,7 +973,7 @@ export default function WorldMap({
                       key={place.id}
                       type="button"
                       data-place={place.id}
-                      className={`pue-map-marker ${city ? 'city' : route ? 'route' : 'poi'} ${active ? 'selected' : ''} ${filteredOut ? 'pin-filtered-out' : ''}`}
+                      className={`pue-map-marker ${city ? 'city' : route ? 'route' : 'poi'} ${active ? 'selected' : ''} ${filteredOut ? 'pin-filtered-out' : ''} ${gpsCue?.markerId === place.id ? 'atlas-gps-source' : ''}`}
                       style={{ left: `${marker.x * 100}%`, top: `${marker.y * 100}%` }}
                       title={
                         types.length
@@ -946,29 +1118,9 @@ export default function WorldMap({
             <span className="map-corner" hidden={Boolean(atlasView)}>
               <span className="live-dot" /> KANTO · MAPA 3D · PUE
             </span>
-            <div className="map-zoom" hidden={Boolean(atlasView)}>
-              <button
-                aria-label="Aproximar mapa"
-                disabled={zoom >= 2.2}
-                onClick={() => setZoom((z) => Math.min(2.2, +(z + 0.15).toFixed(2)))}
-              >
-                <Plus size={17} />
-              </button>
-              <button
-                aria-label="Afastar mapa"
-                disabled={zoom <= 0.3}
-                onClick={() => setZoom((z) => Math.max(0.3, +(z - 0.15).toFixed(2)))}
-              >
-                <Minus size={17} />
-              </button>
-              <button aria-label="Ver mapa inteiro" title="Ver mapa inteiro" onClick={fitView}>
-                <Maximize2 size={15} />
-              </button>
-              <button aria-label="Restaurar visão" onClick={resetView}>
-                <RotateCcw size={15} />
-              </button>
-            </div>
+            {!continental && worldControls}
           </div>
+          {continental && !atlasView && worldControls}
           <div className="map-legend">
             <span>
               <i className="legend-city" /> Cidades

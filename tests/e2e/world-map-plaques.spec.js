@@ -29,7 +29,10 @@ for (const width of [1440, 1024, 768, 390]) {
     await expect(page.locator('.pue-map-marker.city .pue-plaque-emblem svg')).toHaveCount(
       await page.locator('.pue-map-marker.city').count(),
     );
-    await expect(page.locator('.pue-map-leaders line')).toHaveCount(10);
+    const leaders = page.locator('.pue-map-leaders line');
+    await expect(leaders.first()).toBeAttached();
+    await page.getByRole('button', { name: 'Mapa publicado', exact: true }).click();
+    await expect(leaders).toHaveCount(10);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   });
 }
@@ -50,7 +53,10 @@ test('mapa no celular pode ser arrastado e revela destinos focados pelo teclado'
   await page.mouse.move(rect.x + rect.width * 0.3, rect.y + rect.height * 0.65, { steps: 6 });
   await page.mouse.up();
   await expect.poll(() => stage.evaluate((el) => getComputedStyle(el).transform)).not.toBe(initial);
-  await page.getByRole('button', { name: 'Abrir LAVENDER TOWN' }).click();
+  const lavender = page.getByRole('button', { name: 'Abrir LAVENDER TOWN' });
+  await lavender.focus();
+  await expect(lavender).toBeInViewport();
+  await lavender.click();
   await expect(page.locator('.destination-panel h2')).toHaveText('Lavender Town');
   await page.getByRole('button', { name: 'Mapa-múndi', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Abrir LAVENDER TOWN' })).toBeFocused();
@@ -161,4 +167,31 @@ test('rodinha aproxima o atlas e a arte local mostra itens das duas florestas', 
   await page.goBack();
   await expect(local).toHaveCount(0);
   await expect(world.locator('[data-place="viridian_forest"]')).toBeFocused();
+});
+
+test('a aproximação GPS aceita cancelamento e abre só o último destino selecionado', async ({
+  page,
+}) => {
+  await page.addInitScript(() => localStorage.setItem('pokeatlas-onboarded', 'true'));
+  await page.goto('/#map');
+  const world = page.locator('.atlas-world');
+  const pallet = world.locator('[data-place="pallet_town"]');
+  const route = world.locator('[data-place="rt_24"]');
+  const cue = world.locator('.atlas-gps-anchor');
+  const local = world.locator('.atlas-local');
+
+  await pallet.press('Enter');
+  await expect(cue.locator('.atlas-gps-ring')).toHaveCount(2);
+  await page.keyboard.press('Escape');
+  await expect(cue).toHaveCount(0);
+  await expect(pallet).toBeFocused();
+  await expect(page).toHaveURL(/#map$/);
+
+  await pallet.press('Enter');
+  await route.press('Enter');
+  await expect(local.locator('.atlas-local-scene > img')).toHaveAttribute('src', /route_24\.webp$/);
+  await expect(local.locator('[data-poi="r24_tm45"]')).toBeVisible();
+  await page.goBack();
+  await expect(local).toHaveCount(0);
+  await expect(route).toBeFocused();
 });
