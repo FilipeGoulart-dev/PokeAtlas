@@ -12,7 +12,7 @@ test('selecionar uma cidade revela Pokémon e conserva os dados detalhados de en
   await page.goto('/#map-pba');
   await page.getByRole('button', { name: 'Abrir PALLET TOWN' }).click();
   const localMap = page.getByRole('region', { name: 'Pallet Town', exact: true });
-  await expect(localMap.locator('img')).toHaveAttribute('src', /pallet_town\.webp$/);
+  await expect(localMap.locator('.atlas-local-scene > img')).toHaveAttribute('src', /pallet_town\.webp$/);
   await localMap.getByRole('button', { name: 'Encontros e pontos' }).click();
   const details = page.getByRole('complementary', { name: 'Detalhes do destino' });
   await expect(details).toBeInViewport();
@@ -41,15 +41,15 @@ test('cidade, floresta e rota exibem encontros próprios; filtros e local sem da
   await page.goto('/#map-pba');
   await page.getByRole('button', { name: 'Abrir PEWTER CITY' }).click();
   const details = page.getByRole('complementary', { name: 'Detalhes do destino' });
-  await expect(page.locator('.atlas-local img')).toHaveAttribute('src', /pewter_city\.webp$/);
+  await expect(page.locator('.atlas-local-scene > img')).toHaveAttribute('src', /pewter_city\.webp$/);
   await expect(details).toContainText('Caterpie');
   await page.getByRole('button', { name: 'Mapa-múndi', exact: true }).click();
   await page.getByRole('button', { name: 'Abrir Floresta de Viridian' }).click();
-  await expect(page.locator('.atlas-local img')).toHaveAttribute('src', /viridian_forest\.webp$/);
+  await expect(page.locator('.atlas-local-scene > img')).toHaveAttribute('src', /viridian_forest\.webp$/);
   await expect(details).toContainText('Bulbasaur');
   await page.getByRole('button', { name: 'Mapa-múndi', exact: true }).click();
   await page.getByRole('button', { name: 'Abrir Rota 24' }).click();
-  await expect(page.locator('.atlas-local img')).toHaveAttribute('src', /route_24\.webp$/);
+  await expect(page.locator('.atlas-local-scene > img')).toHaveAttribute('src', /route_24\.webp$/);
   await page.getByRole('button', { name: 'Encontros e pontos' }).click();
   await expect(details).toContainText('Squirtle');
   await page.getByLabel('Área de encontro no destino').selectOption('Águas da Rota 24 (nado)');
@@ -59,7 +59,7 @@ test('cidade, floresta e rota exibem encontros próprios; filtros e local sem da
   await page.getByLabel('Horário dos encontros no mapa').selectOption('all');
   await page.getByRole('button', { name: 'Mapa-múndi', exact: true }).click();
   await page.getByRole('button', { name: 'Abrir SAFFRON CITY' }).click();
-  await expect(page.locator('.atlas-local img')).toHaveAttribute('src', /saffron_city\.webp$/);
+  await expect(page.locator('.atlas-local-scene > img')).toHaveAttribute('src', /saffron_city\.webp$/);
   await expect(page.locator('.map-selected-destination')).toContainText('9 espécies registradas');
   await page.getByRole('button', { name: 'Mapa-múndi', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Abrir NEW BARK TOWN' })).toBeEnabled();
@@ -72,7 +72,7 @@ test('Casa do Mar e Mill Hill abrem detalhes com os dados da 1.0', async ({ page
   await expect(page.locator('.pue-map-marker:disabled')).toHaveCount(0);
   await expect(page.locator('.region-totals')).toContainText('26 rotas');
   await page.getByRole('button', { name: 'Abrir Casa do Mar', exact: true }).press('Enter');
-  await expect(page.locator('.atlas-local img')).toHaveAttribute('src', /sea_cottage\.webp$/);
+  await expect(page.locator('.atlas-local-scene > img')).toHaveAttribute('src', /sea_cottage\.webp$/);
   await page.getByRole('button', { name: 'Encontros e pontos' }).click();
   const details = page.getByRole('complementary', { name: 'Detalhes do destino' });
   await expect(details).toContainText('Casa de Bill no Cabo da Rota 25.');
@@ -80,7 +80,7 @@ test('Casa do Mar e Mill Hill abrem detalhes com os dados da 1.0', async ({ page
 
   await page.getByRole('button', { name: 'Mapa-múndi', exact: true }).click();
   await page.getByRole('button', { name: 'Abrir Mill Hill', exact: true }).press('Enter');
-  await expect(page.locator('.atlas-local img')).toHaveAttribute('src', /mill_hill\.webp$/);
+  await expect(page.locator('.atlas-local-scene > img')).toHaveAttribute('src', /mill_hill\.webp$/);
   await expect(details.locator('.map-encounter').first()).toContainText('New Bark Town (colina)');
 });
 
@@ -121,7 +121,7 @@ test('as entradas têm plaquinhas próprias e mantêm o vínculo com os locais d
     const plaque = page.getByRole('button', { name: 'Abrir ' + label, exact: true });
     await expect(plaque.locator('.pue-entry-plaque')).toHaveText(label);
     await plaque.press('Enter');
-    await expect(page.locator('.atlas-local img')).toBeVisible();
+    await expect(page.locator('.atlas-local-scene > img')).toBeVisible();
     await expect(details.locator('h2')).toHaveText(heading);
     await page.getByRole('button', { name: 'Mapa-múndi', exact: true }).click();
   }
@@ -147,7 +147,7 @@ test('as entradas da Caverna de Diglett abrem a mesma lista de encontros', async
   await north.press('Enter');
   await expect(north).toHaveAttribute('aria-pressed', 'true');
   await expect(south).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.locator('.atlas-local img')).toHaveAttribute('src', /DiglettsCaveNorth\.webp$/);
+  await expect(page.locator('.atlas-local-scene > img')).toHaveAttribute('src', /DiglettsCaveNorth\.webp$/);
   await expect(details).toContainText('Entrada norte');
   const records = details.locator('.map-encounter');
   await expect(records).toHaveCount(6);
@@ -157,7 +157,7 @@ test('as entradas da Caverna de Diglett abrem a mesma lista de encontros', async
   await south.press('Enter');
   await expect(south).toHaveAttribute('aria-pressed', 'true');
   await expect(north).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.locator('.atlas-local img')).toHaveAttribute('src', /DiglettsCaveSouth\.webp$/);
+  await expect(page.locator('.atlas-local-scene > img')).toHaveAttribute('src', /DiglettsCaveSouth\.webp$/);
   await expect(details).toContainText('Entrada sul');
   await expect(records).toHaveText(northRecords);
   await expect(details.getByRole('button', { name: 'Rota 2', exact: true })).toBeVisible();
@@ -171,7 +171,7 @@ test('prévia da lista funciona no celular e pode ser fechada', async ({ page })
   await city.focus();
   await page.keyboard.press('Enter');
   const localMap = page.getByRole('region', { name: 'Cerulean City', exact: true });
-  await expect(localMap.locator('img')).toHaveAttribute('src', /cerulean_city\.webp$/);
+  await expect(localMap.locator('.atlas-local-scene > img')).toHaveAttribute('src', /cerulean_city\.webp$/);
   await localMap.getByRole('button', { name: 'Mapa-múndi', exact: true }).click();
   await expect(localMap).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
@@ -269,7 +269,7 @@ test('pinos juntam pesca, nadadores, TMs, pedidos e treinadores no painel do lug
   await page.getByRole('button', { name: 'Abrir CERULEAN CITY' }).focus();
   await page.keyboard.press('Enter');
   const localMap = page.getByRole('region', { name: 'Cerulean City', exact: true });
-  await expect(localMap.locator('img')).toHaveAttribute('src', /cerulean_city\.webp$/);
+  await expect(localMap.locator('.atlas-local-scene > img')).toHaveAttribute('src', /cerulean_city\.webp$/);
   await expect(localMap.getByRole('heading')).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(localMap).toHaveCount(0);
@@ -350,7 +350,7 @@ test('arte do atlas substitui o desenho e mantém pontos, áreas e links de anda
   const entrance = tower.getByRole('button', { name: 'Ver no atlas', exact: true });
   await entrance.click();
   const local = page.locator('.atlas-local');
-  await expect(local.locator('img')).toHaveAttribute('src', /PokemonTower3F\.webp$/);
+  await expect(local.locator('.atlas-local-scene > img')).toHaveAttribute('src', /PokemonTower3F\.webp$/);
   await local.getByRole('button', { name: 'Mapa-múndi', exact: true }).click();
   await expect(local).toHaveCount(0);
   await expect(entrance).toBeFocused();
