@@ -413,13 +413,15 @@ const PATTERNS = [
   [/^(\d+) passos$/, (_, steps) => `${steps} steps`],
   [
     /^IVs ausentes no resumo \((.+)\): o simulador assume 31 nesses atributos\.$/,
-    (_, stats) =>
-      `IVs missing from the summary (${stats}): the simulator assumes 31 for these stats.`,
+    // A lista é um vocabulário fechado de atributos: traduz item a item,
+    // repassando o dicionário (sem ele, a recursão usava o dicionário vazio).
+    (_, stats, dictionary) =>
+      `IVs missing from the summary (${stats.split(', ').map((stat) => translateText(stat, dictionary)).join(', ')}): the simulator assumes 31 for these stats.`,
   ],
   [
     /^EVs ausentes no resumo \((.+)\): o simulador assume 0 nesses atributos\.$/,
-    (_, stats) =>
-      `EVs missing from the summary (${stats}): the simulator assumes 0 for these stats.`,
+    (_, stats, dictionary) =>
+      `EVs missing from the summary (${stats.split(', ').map((stat) => translateText(stat, dictionary)).join(', ')}): the simulator assumes 0 for these stats.`,
   ],
   [
     /^Natureza "(.+)" fora da lista do simulador\.$/,
@@ -455,8 +457,10 @@ const PATTERNS = [
   [/^(\d+) insígnias de Kanto$/, (_, n) => `${n} Kanto badges`],
   [
     /^(.*)Insígnia (Rocha|Cascata|Trovão|Arco-íris|Alma|Pântano|Vulcão|Terra)$/,
-    (_, prefix, badge) =>
-      `${prefix}${{ Rocha: 'Boulder', Cascata: 'Cascade', Trovão: 'Thunder', 'Arco-íris': 'Rainbow', Alma: 'Soul', Pântano: 'Marsh', Vulcão: 'Volcano', Terra: 'Earth' }[badge]} Badge`,
+    // O prefixo é texto descritivo antes do nome da insígnia: passa por
+    // translateText com o dicionário (nomes próprios sem chave voltam iguais).
+    (_, prefix, badge, dictionary) =>
+      `${translateText(prefix, dictionary)}${{ Rocha: 'Boulder', Cascata: 'Cascade', Trovão: 'Thunder', 'Arco-íris': 'Rainbow', Alma: 'Soul', Pântano: 'Marsh', Vulcão: 'Volcano', Terra: 'Earth' }[badge]} Badge`,
   ],
   [/^Águas da Rota (\d+)$/, (_, route) => `Route ${route} Waters`],
   [
@@ -481,7 +485,7 @@ const PATTERNS = [
       return translatedPlace !== place ? `${translatedPlace} (${area})` : undefined;
     },
   ],
-  [/^Rota (\d+)(.*)$/, (_, n, rest) => `Route ${n}${translateText(rest)}`],
+  [/^Rota (\d+)(.*)$/, (_, n, rest, dictionary) => `Route ${n}${translateText(rest, dictionary)}`],
   [/^Feito por fãs, para treinadores\.$/, () => 'Made by fans, for trainers.'],
   [/^Ver o mapa do andar (.+)$/, (_, floor) => `View the floor map ${translateText(floor)}`],
   [/^Ver o mapa da área (.+)$/, (_, area) => `View the area map ${translateText(area)}`],
@@ -499,13 +503,20 @@ const PATTERNS = [
   [/^Equipe: (.+)\.$/, (_, party) => `Team: ${party.replace(/ nv\. /g, ' Lv. ')}.`],
   [
     /^(.+) Equipe: (.+)\.$/,
-    (_, prefix, party) => `${translateText(prefix)} Team: ${party.replace(/ nv\. /g, ' Lv. ')}.`,
+    // O cabeçalho em prosa é delegado a translateText COM o dicionário do
+    // chamador; sem repassá-lo, a recursão caía no dicionário interno vazio
+    // fora do runtime do navegador e o cabeçalho saía em PT.
+    (_, prefix, party, dictionary) =>
+      `${translateText(prefix, dictionary)} Team: ${party.replace(/ nv\. /g, ' Lv. ')}.`,
   ],
   [/^Passagem para (.+)$/, (_, dest) => `Passage to ${translateText(dest)}`],
-  // Mapas internos das rotas (lote 5): placas citam o texto real em
-  // inglês dos dados do jogo; só o rótulo traduz.
-  [/^Placa: (.+)$/, (_, text) => `Sign: ${text}`],
-  [/^Texto da placa: (.+)$/, (_, text) => `Sign text: ${text}`],
+  // Mapas internos das rotas (lote 5): o pressuposto antigo (placas sempre
+  // em EN nos dados) é falso para os mapas internos atuais, cujas placas
+  // estão em PT. O texto capturado agora passa por translateText com o
+  // dicionário: placas já em EN não casam chave nem padrão PT e voltam
+  // intactas; placas em PT ganham tradução pelas chaves de i18n-loc-en.js.
+  [/^Placa: (.+)$/, (_, text, dictionary) => `Sign: ${translateText(text, dictionary)}`],
+  [/^Texto da placa: (.+)$/, (_, text, dictionary) => `Sign text: ${translateText(text, dictionary)}`],
   [/^(.+) \(estático\)$/, (_, species) => `${species} (static)`],
   [
     /^(Escada\/passagem entre andares|Saída da masmorra) \(tile de warp dos dados do jogo\)\.( Ocupa (\d+) tiles: (.+)\.)?$/,
@@ -514,8 +525,8 @@ const PATTERNS = [
   ],
   [
     /^Subzona dos dados do jogo \(([^)]+)\)\.(?: Ponto de referência: ([^.]+)\.)?(?: (.+))?$/,
-    (_, id, poi, rest) =>
-      `Sub-area from the game data (${id}).${poi ? ` Landmark: ${translateText(poi)}.` : ''}${rest ? ` ${translateText(rest)}` : ''}`,
+    (_, id, poi, rest, dictionary) =>
+      `Sub-area from the game data (${id}).${poi ? ` Landmark: ${translateText(poi, dictionary)}.` : ''}${rest ? ` ${translateText(rest, dictionary)}` : ''}`,
   ],
   [/^Médium (.+)$/, (_, name) => `Channeler ${name}`],
   [/^Torre Pokémon (\dF)$/, (_, floor) => `Pokémon Tower ${floor}`],
@@ -528,7 +539,7 @@ const PATTERNS = [
     (_, kind, dir) =>
       `${{ norte: 'North', sul: 'South', leste: 'East', oeste: 'West', nordeste: 'North-east', noroeste: 'North-west', sudeste: 'South-east', sudoeste: 'South-west', central: 'Central', 'do meio': 'Middle' }[dir]} ${kind === 'Salão' ? 'hall' : 'platform'}`,
   ],
-  [/^Ilhas Seafoam (.+)$/, (_, rest) => `Seafoam Islands ${translateText(rest)}`],
+  [/^Ilhas Seafoam (.+)$/, (_, rest, dictionary) => `Seafoam Islands ${translateText(rest, dictionary)}`],
   [
     /^Estrada da Vitória (.+)$/,
     (_, rest, dictionary) => `Victory Road ${translateText(rest, dictionary)}`,
@@ -767,7 +778,13 @@ const PATTERNS = [
     (_, role) =>
       `The team leans special; this one is a ${translateText(role[0].toUpperCase() + role.slice(1))}.`,
   ],
-  [/^Cobre (.+?) com (.+)\.$/, (_, type, move) => `Covers ${translateText(type)} with ${move}.`],
+  [
+    /^Cobre (.+?) com (.+)\.$/,
+    // Os dois grupos são prosa: ambos passam por translateText com o
+    // dicionário (antes o 2º grupo saía cru e o 1º sem dicionário).
+    (_, type, move, dictionary) =>
+      `Covers ${translateText(type, dictionary)} with ${translateText(move, dictionary)}.`,
+  ],
   [
     /^Eleva (.+?) do time: média atual de (\d+), ele tem (\d+)\.$/,
     (_, label, avg, value) =>

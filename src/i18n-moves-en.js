@@ -589,4 +589,8 @@ export const EN_MOVES_ITEMS = {
   'Seleção de 78 itens da primeira geração, a partir do Markdown fornecido de [pbawiki.server.tec.br](https://pbawiki.server.tec.br/pt/itens) (extraída em 04/12/2026). Descrições e valores de Battle Advanced preservados nas linhas mantidas.': 'A selection of 78 first-generation items, from the Markdown provided by [pbawiki.server.tec.br](https://pbawiki.server.tec.br/pt/itens) (extracted on 04/12/2026). Battle Advanced descriptions and values preserved in the kept rows.',
   'Seleção de 78 itens da primeira geração, a partir do Markdown fornecido de pbawiki.server.tec.br (extraída em 04/12/2026). Descrições e valores de Battle Advanced preservados nas linhas mantidas.': 'A selection of 78 first-generation items, from the Markdown provided by pbawiki.server.tec.br (extracted on 04/12/2026). Battle Advanced descriptions and values preserved in the kept rows.',
   'Valiosos (1 itens)': 'Valuables (1 item)',
+  // Correção da auditoria de tradução (dez 2026): descrição do Feather Dance (padrão L770) e seus segmentos delegados.
+  "Cobre o alvo com uma grande quantidade de penugem para reduzir muito seu Ataque.": "Covers the target with a large amount of down to greatly lower its Attack.",
+  "o alvo": "the target",
+  "uma grande quantidade de penugem para reduzir muito seu Ataque": "a large amount of down to greatly lower its Attack",
 };
