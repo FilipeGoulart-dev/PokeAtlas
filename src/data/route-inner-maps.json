@@ -2226,6 +2226,8 @@
       {
        "id": "r1_potion_grass",
        "category": "item",
+       "item": "potion",
+       "hidden": false,
        "name": "Potion",
        "pos": [
         9,
@@ -2240,6 +2242,8 @@
       {
        "id": "r1_antidote",
        "category": "item",
+       "item": "antidote",
+       "hidden": false,
        "name": "Antidote",
        "pos": [
         17,
@@ -2254,6 +2258,8 @@
       {
        "id": "r1_oran_berry",
        "category": "item",
+       "item": "oran_berry",
+       "hidden": false,
        "name": "Oran Berry ×2",
        "pos": [
         52,
@@ -2268,6 +2274,8 @@
       {
        "id": "r1_rare_candy",
        "category": "item",
+       "item": "rare_candy",
+       "hidden": false,
        "name": "Rare Candy",
        "pos": [
         16.9,
@@ -2282,6 +2290,8 @@
       {
        "id": "r1_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         42,
@@ -2296,6 +2306,8 @@
       {
        "id": "r1_hidden_pecha",
        "category": "item",
+       "item": "pecha_berry",
+       "hidden": true,
        "name": "Pecha Berry",
        "pos": [
         38.5,
@@ -2310,6 +2322,8 @@
       {
        "id": "r1_hidden_potion",
        "category": "item",
+       "item": "potion",
+       "hidden": true,
        "name": "Potion",
        "pos": [
         19,
@@ -2324,6 +2338,8 @@
       {
        "id": "r1_hidden_repel",
        "category": "item",
+       "item": "repel",
+       "hidden": true,
        "name": "Repel",
        "pos": [
         6,
@@ -3468,6 +3484,8 @@
       {
        "id": "r1l_ether",
        "category": "item",
+       "item": "ether",
+       "hidden": true,
        "name": "Ether",
        "pos": [
         6.4,
@@ -3482,6 +3500,8 @@
       {
        "id": "r1l_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": false,
        "name": "Great Ball ×2",
        "pos": [
         56.6,
@@ -3496,6 +3516,8 @@
       {
        "id": "r1l_potion",
        "category": "item",
+       "item": "potion",
+       "hidden": false,
        "name": "Potion",
        "pos": [
         55.6,
@@ -3510,6 +3532,8 @@
       {
        "id": "r1l_antidote",
        "category": "item",
+       "item": "antidote",
+       "hidden": false,
        "name": "Antidote",
        "pos": [
         5.6,
@@ -3524,6 +3548,8 @@
       {
        "id": "r1l_repel",
        "category": "item",
+       "item": "repel",
+       "hidden": true,
        "name": "Repel",
        "pos": [
         19.4,
@@ -3538,6 +3564,8 @@
       {
        "id": "r1l_oran",
        "category": "item",
+       "item": "oran_berry",
+       "hidden": true,
        "name": "Oran Berry ×2",
        "pos": [
         33.4,
@@ -5914,6 +5942,8 @@
       {
        "id": "r2_antidote",
        "category": "item",
+       "item": "antidote",
+       "hidden": true,
        "name": "Antidote",
        "pos": [
         3.5,
@@ -5928,6 +5958,8 @@
       {
        "id": "r2_potion_hidden",
        "category": "item",
+       "item": "potion",
+       "hidden": true,
        "name": "Potion",
        "pos": [
         55.5,
@@ -5942,6 +5974,8 @@
       {
        "id": "r2_potion_west",
        "category": "item",
+       "item": "potion",
+       "hidden": false,
        "name": "Potion",
        "pos": [
         4.5,
@@ -6746,6 +6780,8 @@
       {
        "id": "r2o_pearl",
        "category": "item",
+       "item": "pearl",
+       "hidden": false,
        "name": "Pearl",
        "pos": [
         7.4,
@@ -6760,6 +6796,8 @@
       {
        "id": "r2o_potion",
        "category": "item",
+       "item": "potion",
+       "hidden": false,
        "name": "Potion",
        "pos": [
         31.4,
@@ -6774,6 +6812,8 @@
       {
        "id": "r2o_repel",
        "category": "item",
+       "item": "repel",
+       "hidden": false,
        "name": "Repel",
        "pos": [
         3,
@@ -6788,6 +6828,8 @@
       {
        "id": "r2o_poke_ball",
        "category": "item",
+       "item": "poke_ball",
+       "hidden": true,
        "name": "Poké Ball ×2",
        "pos": [
         48.2,
@@ -6802,6 +6844,8 @@
       {
        "id": "r2o_tiny_mushroom",
        "category": "item",
+       "item": "tiny_mushroom",
+       "hidden": true,
        "name": "Tiny Mushroom",
        "pos": [
         19.8,
@@ -7528,6 +7572,8 @@
       {
        "id": "r2_ether",
        "category": "item",
+       "item": "ether",
+       "hidden": false,
        "name": "Ether",
        "pos": [
         12.5,
@@ -7542,6 +7588,8 @@
       {
        "id": "r2_paralyze_heal",
        "category": "item",
+       "item": "paralyze_heal",
+       "hidden": false,
        "name": "Paralyze Heal",
        "pos": [
         3,
@@ -8345,6 +8393,8 @@
       {
        "id": "r2n_pokeball",
        "category": "item",
+       "item": "poke_ball",
+       "hidden": true,
        "name": "Poké Ball",
        "pos": [
         3.5,
@@ -8359,6 +8409,8 @@
       {
        "id": "r2n_potion",
        "category": "item",
+       "item": "potion",
+       "hidden": false,
        "name": "Potion",
        "pos": [
         5.5,
@@ -8373,6 +8425,8 @@
       {
        "id": "r2n_antidote",
        "category": "item",
+       "item": "antidote",
+       "hidden": false,
        "name": "Antidote",
        "pos": [
         3,
@@ -10392,6 +10446,8 @@
       {
        "id": "r3_hidden_oran",
        "category": "item",
+       "item": "oran_berry",
+       "hidden": true,
        "name": "Oran Berry",
        "pos": [
         62,
@@ -10406,6 +10462,8 @@
       {
        "id": "r3_potion",
        "category": "item",
+       "item": "potion",
+       "hidden": false,
        "name": "Potion",
        "pos": [
         14.6,
@@ -10420,6 +10478,8 @@
       {
        "id": "r3_antidote",
        "category": "item",
+       "item": "antidote",
+       "hidden": false,
        "name": "Antidote",
        "pos": [
         74,
@@ -10434,6 +10494,8 @@
       {
        "id": "r3_repel",
        "category": "item",
+       "item": "repel",
+       "hidden": true,
        "name": "Repel",
        "pos": [
         105,
@@ -11865,6 +11927,8 @@
       {
        "id": "r3_poke_ball",
        "category": "item",
+       "item": "poke_ball",
+       "hidden": false,
        "name": "Poké Ball",
        "pos": [
         25,
@@ -11879,6 +11943,8 @@
       {
        "id": "r3_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         2,
@@ -11893,6 +11959,8 @@
       {
        "id": "r3_hidden_pecha",
        "category": "item",
+       "item": "pecha_berry",
+       "hidden": true,
        "name": "Pecha Berry",
        "pos": [
         94,
@@ -11907,6 +11975,8 @@
       {
        "id": "r3_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": false,
        "name": "Great Ball",
        "pos": [
         78.4,
@@ -11921,6 +11991,8 @@
       {
        "id": "r3_hidden_repel",
        "category": "item",
+       "item": "repel",
+       "hidden": true,
        "name": "Repel",
        "pos": [
         2,
@@ -11935,6 +12007,8 @@
       {
        "id": "r3_guard_spec",
        "category": "item",
+       "item": "guard_spec",
+       "hidden": false,
        "name": "Guard Spec.",
        "pos": [
         89,
@@ -11949,6 +12023,8 @@
       {
        "id": "r4_hidden_persim",
        "category": "item",
+       "item": "persim_berry",
+       "hidden": true,
        "name": "Persim Berry",
        "pos": [
         62,
@@ -12501,6 +12577,8 @@
       {
        "id": "r3s_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         62,
@@ -12515,6 +12593,8 @@
       {
        "id": "r3s_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": true,
        "name": "Great Ball",
        "pos": [
         6.6,
@@ -12529,6 +12609,8 @@
       {
        "id": "r3s_repel",
        "category": "item",
+       "item": "repel",
+       "hidden": true,
        "name": "Repel",
        "pos": [
         86,
@@ -13163,6 +13245,8 @@
       {
        "id": "r3s_star_piece",
        "category": "item",
+       "item": "star_piece",
+       "hidden": true,
        "name": "Star Piece",
        "pos": [
         77.4,
@@ -13177,6 +13261,8 @@
       {
        "id": "r3s_escape_rope",
        "category": "item",
+       "item": "escape_rope",
+       "hidden": false,
        "name": "Escape Rope",
        "pos": [
         30.4,
@@ -14519,6 +14605,8 @@
       {
        "id": "r4_hidden_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": true,
        "name": "Great Ball",
        "pos": [
         33.5,
@@ -14533,6 +14621,8 @@
       {
        "id": "r4_potion",
        "category": "item",
+       "item": "potion",
+       "hidden": false,
        "name": "Potion",
        "pos": [
         61,
@@ -14547,6 +14637,8 @@
       {
        "id": "r4_hidden_antidote",
        "category": "item",
+       "item": "antidote",
+       "hidden": true,
        "name": "Antidote",
        "pos": [
         13,
@@ -15579,6 +15671,8 @@
       {
        "id": "r4_tm05",
        "category": "item",
+       "item": "tm05_roar",
+       "hidden": false,
        "name": "TM05 Roar",
        "pos": [
         3.5,
@@ -15593,6 +15687,8 @@
       {
        "id": "r4_hidden_razz",
        "category": "item",
+       "item": "razz_berry",
+       "hidden": true,
        "name": "Razz Berry",
        "pos": [
         3,
@@ -15607,6 +15703,8 @@
       {
        "id": "r4_repel",
        "category": "item",
+       "item": "repel",
+       "hidden": false,
        "name": "Repel",
        "pos": [
         41,
@@ -15621,6 +15719,8 @@
       {
        "id": "r4_ether",
        "category": "item",
+       "item": "ether",
+       "hidden": false,
        "name": "Ether",
        "pos": [
         56,
@@ -15635,6 +15735,8 @@
       {
        "id": "r4_hidden_poke_ball",
        "category": "item",
+       "item": "poke_ball",
+       "hidden": true,
        "name": "Poké Ball",
        "pos": [
         81.9,
@@ -15649,6 +15751,8 @@
       {
        "id": "r4_hidden_oran",
        "category": "item",
+       "item": "oran_berry",
+       "hidden": true,
        "name": "Oran Berry",
        "pos": [
         50.6,
@@ -16321,6 +16425,8 @@
       {
        "id": "r4s_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         4.6,
@@ -16335,6 +16441,8 @@
       {
        "id": "r4s_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": false,
        "name": "Great Ball",
        "pos": [
         36.4,
@@ -16349,6 +16457,8 @@
       {
        "id": "r4s_ether",
        "category": "item",
+       "item": "ether",
+       "hidden": true,
        "name": "Ether",
        "pos": [
         49.6,
@@ -16742,6 +16852,8 @@
       {
        "id": "r4s_stardust",
        "category": "item",
+       "item": "stardust",
+       "hidden": false,
        "name": "Stardust ×2",
        "pos": [
         18,
@@ -16756,6 +16868,8 @@
       {
        "id": "r4s_star_piece",
        "category": "item",
+       "item": "star_piece",
+       "hidden": true,
        "name": "Star Piece",
        "pos": [
         26.6,
@@ -16770,6 +16884,8 @@
       {
        "id": "r4s_revive",
        "category": "item",
+       "item": "revive",
+       "hidden": true,
        "name": "Revive",
        "pos": [
         7.6,
@@ -18121,6 +18237,8 @@
       {
        "id": "r5_potion",
        "category": "item",
+       "item": "potion",
+       "hidden": false,
        "name": "Potion",
        "pos": [
         38.8,
@@ -18135,6 +18253,8 @@
       {
        "id": "r5_awakening",
        "category": "item",
+       "item": "awakening",
+       "hidden": false,
        "name": "Awakening",
        "pos": [
         16.6,
@@ -18149,6 +18269,8 @@
       {
        "id": "r5_oran_berry",
        "category": "item",
+       "item": "oran_berry",
+       "hidden": true,
        "name": "Oran Berry",
        "pos": [
         30,
@@ -18163,6 +18285,8 @@
       {
        "id": "r5_antidote",
        "category": "item",
+       "item": "antidote",
+       "hidden": false,
        "name": "Antidote",
        "pos": [
         79,
@@ -18177,6 +18301,8 @@
       {
        "id": "r5_paralyze_heal",
        "category": "item",
+       "item": "paralyze_heal",
+       "hidden": true,
        "name": "Paralyze Heal",
        "pos": [
         92.4,
@@ -18191,6 +18317,8 @@
       {
        "id": "r5_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         89.6,
@@ -18205,6 +18333,8 @@
       {
        "id": "r5_burn_heal",
        "category": "item",
+       "item": "burn_heal",
+       "hidden": true,
        "name": "Burn Heal",
        "pos": [
         56.6,
@@ -18219,6 +18349,8 @@
       {
        "id": "r5_repel",
        "category": "item",
+       "item": "repel",
+       "hidden": false,
        "name": "Repel",
        "pos": [
         14.4,
@@ -18233,6 +18365,8 @@
       {
        "id": "r5_hidden_nugget",
        "category": "item",
+       "item": "nugget",
+       "hidden": true,
        "name": "Nugget",
        "pos": [
         87.8,
@@ -18247,6 +18381,8 @@
       {
        "id": "r5_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": false,
        "name": "Great Ball",
        "pos": [
         93,
@@ -19508,6 +19644,8 @@
       {
        "id": "r5_escape_rope",
        "category": "item",
+       "item": "escape_rope",
+       "hidden": true,
        "name": "Escape Rope",
        "pos": [
         76.2,
@@ -19522,6 +19660,8 @@
       {
        "id": "r5_elixir",
        "category": "item",
+       "item": "elixir",
+       "hidden": true,
        "name": "Elixir",
        "pos": [
         92.6,
@@ -19536,6 +19676,8 @@
       {
        "id": "r5_ether",
        "category": "item",
+       "item": "ether",
+       "hidden": true,
        "name": "Ether",
        "pos": [
         32,
@@ -19550,6 +19692,8 @@
       {
        "id": "r5_pecha_berry",
        "category": "item",
+       "item": "pecha_berry",
+       "hidden": true,
        "name": "Pecha Berry",
        "pos": [
         19,
@@ -20428,6 +20572,8 @@
       {
        "id": "r5l_soothe",
        "category": "item",
+       "item": "everstone",
+       "hidden": true,
        "name": "Everstone",
        "pos": [
         54.6,
@@ -20442,6 +20588,8 @@
       {
        "id": "r5l_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         55.6,
@@ -20456,6 +20604,8 @@
       {
        "id": "r5l_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": false,
        "name": "Great Ball",
        "pos": [
         4.4,
@@ -20470,6 +20620,8 @@
       {
        "id": "r5l_ether",
        "category": "item",
+       "item": "ether",
+       "hidden": true,
        "name": "Ether",
        "pos": [
         30,
@@ -20484,6 +20636,8 @@
       {
        "id": "r5l_honey",
        "category": "item",
+       "item": "honey",
+       "hidden": true,
        "name": "Honey",
        "pos": [
         52.6,
@@ -21921,6 +22075,8 @@
       {
        "id": "r6_sitrus_berry",
        "category": "item",
+       "item": "sitrus_berry",
+       "hidden": true,
        "name": "Sitrus Berry",
        "pos": [
         10,
@@ -21935,6 +22091,8 @@
       {
        "id": "r6_rare_candy",
        "category": "item",
+       "item": "rare_candy",
+       "hidden": true,
        "name": "Rare Candy",
        "pos": [
         38,
@@ -21949,6 +22107,8 @@
       {
        "id": "r6_potion",
        "category": "item",
+       "item": "potion",
+       "hidden": false,
        "name": "Potion",
        "pos": [
         43.8,
@@ -22642,6 +22802,8 @@
       {
        "id": "r6_oran_berry",
        "category": "item",
+       "item": "oran_berry",
+       "hidden": true,
        "name": "Oran Berry",
        "pos": [
         5.4,
@@ -22656,6 +22818,8 @@
       {
        "id": "r6_paralyze_heal",
        "category": "item",
+       "item": "paralyze_heal",
+       "hidden": false,
        "name": "Paralyze Heal",
        "pos": [
         45.4,
@@ -22670,6 +22834,8 @@
       {
        "id": "r6_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": true,
        "name": "Great Ball",
        "pos": [
         2.4,
@@ -23664,6 +23830,8 @@
       {
        "id": "r7_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         4,
@@ -23678,6 +23846,8 @@
       {
        "id": "r7_oran_berry",
        "category": "item",
+       "item": "oran_berry",
+       "hidden": true,
        "name": "Oran Berry",
        "pos": [
         44.6,
@@ -23692,6 +23862,8 @@
       {
        "id": "r7_antidote",
        "category": "item",
+       "item": "antidote",
+       "hidden": true,
        "name": "Antidote",
        "pos": [
         20.6,
@@ -24976,6 +25148,8 @@
       {
        "id": "r8_lum_berry",
        "category": "item",
+       "item": "lum_berry",
+       "hidden": true,
        "name": "Lum Berry",
        "pos": [
         71.8,
@@ -24990,6 +25164,8 @@
       {
        "id": "r8_leppa_berry",
        "category": "item",
+       "item": "leppa_berry",
+       "hidden": true,
        "name": "Leppa Berry",
        "pos": [
         62.4,
@@ -25004,6 +25180,8 @@
       {
        "id": "r8_escape_rope",
        "category": "item",
+       "item": "escape_rope",
+       "hidden": true,
        "name": "Escape Rope",
        "pos": [
         3.8,
@@ -25018,6 +25196,8 @@
       {
        "id": "r8_antidote",
        "category": "item",
+       "item": "antidote",
+       "hidden": false,
        "name": "Antidote",
        "pos": [
         10.6,
@@ -25032,6 +25212,8 @@
       {
        "id": "r8_repel",
        "category": "item",
+       "item": "repel",
+       "hidden": false,
        "name": "Repel",
        "pos": [
         6,
@@ -25944,6 +26126,8 @@
       {
        "id": "r8_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": false,
        "name": "Great Ball",
        "pos": [
         66.8,
@@ -25958,6 +26142,8 @@
       {
        "id": "r8_ether",
        "category": "item",
+       "item": "ether",
+       "hidden": true,
        "name": "Ether",
        "pos": [
         69,
@@ -25972,6 +26158,8 @@
       {
        "id": "r8_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         38.6,
@@ -25986,6 +26174,8 @@
       {
        "id": "r8_rawst_berry",
        "category": "item",
+       "item": "rawst_berry",
+       "hidden": true,
        "name": "Rawst Berry",
        "pos": [
         33.6,
@@ -27181,6 +27371,8 @@
       {
        "id": "r9_tm40_aerial_ace",
        "category": "item",
+       "item": "tm40",
+       "hidden": false,
        "name": "TM40 Aerial Ace",
        "pos": [
         9.6,
@@ -27195,6 +27387,8 @@
       {
        "id": "r9_ether",
        "category": "item",
+       "item": "ether",
+       "hidden": true,
        "name": "Ether",
        "pos": [
         18.2,
@@ -27209,6 +27403,8 @@
       {
        "id": "r9_oran_berry",
        "category": "item",
+       "item": "oran_berry",
+       "hidden": true,
        "name": "Oran Berry",
        "pos": [
         26.8,
@@ -27223,6 +27419,8 @@
       {
        "id": "r9_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         60,
@@ -28282,6 +28480,8 @@
       {
        "id": "r9_chesto_berry",
        "category": "item",
+       "item": "chesto_berry",
+       "hidden": true,
        "name": "Chesto Berry",
        "pos": [
         4.8,
@@ -28296,6 +28496,8 @@
       {
        "id": "r9_escape_rope",
        "category": "item",
+       "item": "escape_rope",
+       "hidden": true,
        "name": "Escape Rope",
        "pos": [
         19.8,
@@ -28310,6 +28512,8 @@
       {
        "id": "r9_rare_candy",
        "category": "item",
+       "item": "rare_candy",
+       "hidden": true,
        "name": "Rare Candy",
        "pos": [
         43,
@@ -28324,6 +28528,8 @@
       {
        "id": "r9_burn_heal",
        "category": "item",
+       "item": "burn_heal",
+       "hidden": false,
        "name": "Burn Heal",
        "pos": [
         27,
@@ -30296,6 +30502,8 @@
       {
        "id": "r10_antidote",
        "category": "item",
+       "item": "antidote",
+       "hidden": false,
        "name": "Antidote",
        "pos": [
         6,
@@ -30310,6 +30518,8 @@
       {
        "id": "r10_potion",
        "category": "item",
+       "item": "potion",
+       "hidden": false,
        "name": "Potion",
        "pos": [
         38.4,
@@ -30324,6 +30534,8 @@
       {
        "id": "r10_cheri",
        "category": "item",
+       "item": "cheri_berry",
+       "hidden": true,
        "name": "Cheri Berry",
        "pos": [
         4.8,
@@ -30338,6 +30550,8 @@
       {
        "id": "r10_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": true,
        "name": "Super Potion",
        "pos": [
         41.6,
@@ -30352,6 +30566,8 @@
       {
        "id": "r10_repel",
        "category": "item",
+       "item": "repel",
+       "hidden": false,
        "name": "Repel",
        "pos": [
         51.4,
@@ -30366,6 +30582,8 @@
       {
        "id": "r10_max_ether",
        "category": "item",
+       "item": "max_ether",
+       "hidden": true,
        "name": "Max Ether",
        "pos": [
         48.6,
@@ -33089,6 +33307,8 @@
       {
        "id": "r10_persim",
        "category": "item",
+       "item": "persim_berry",
+       "hidden": true,
        "name": "Persim Berry",
        "pos": [
         36.4,
@@ -33103,6 +33323,8 @@
       {
        "id": "r10_nanab",
        "category": "item",
+       "item": "nanab_berry",
+       "hidden": true,
        "name": "Nanab Berry",
        "pos": [
         54,
@@ -33117,6 +33339,8 @@
       {
        "id": "r10_antidote2",
        "category": "item",
+       "item": "antidote",
+       "hidden": false,
        "name": "Antidote",
        "pos": [
         40.4,
@@ -33131,6 +33355,8 @@
       {
        "id": "r10_potion2",
        "category": "item",
+       "item": "potion",
+       "hidden": true,
        "name": "Potion",
        "pos": [
         4.6,
@@ -34780,6 +35006,8 @@
       {
        "id": "r11_oran_berry",
        "category": "item",
+       "item": "oran_berry",
+       "hidden": true,
        "name": "Oran Berry",
        "pos": [
         2.6,
@@ -34794,6 +35022,8 @@
       {
        "id": "r11_awakening",
        "category": "item",
+       "item": "awakening",
+       "hidden": false,
        "name": "Awakening",
        "pos": [
         27,
@@ -34808,6 +35038,8 @@
       {
        "id": "r11_x_defense",
        "category": "item",
+       "item": "x_defense",
+       "hidden": false,
        "name": "X Defense",
        "pos": [
         85,
@@ -34822,6 +35054,8 @@
       {
        "id": "r11_repel",
        "category": "item",
+       "item": "repel",
+       "hidden": true,
        "name": "Repel",
        "pos": [
         25.4,
@@ -34836,6 +35070,8 @@
       {
        "id": "r11_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": true,
        "name": "Super Potion",
        "pos": [
         75.4,
@@ -34850,6 +35086,8 @@
       {
        "id": "r11_pecha_berry",
        "category": "item",
+       "item": "pecha_berry",
+       "hidden": true,
        "name": "Pecha Berry",
        "pos": [
         91,
@@ -36316,6 +36554,8 @@
       {
        "id": "r11_escape_rope",
        "category": "item",
+       "item": "escape_rope",
+       "hidden": true,
        "name": "Escape Rope",
        "pos": [
         25,
@@ -36330,6 +36570,8 @@
       {
        "id": "r11_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": false,
        "name": "Great Ball",
        "pos": [
         35,
@@ -36344,6 +36586,8 @@
       {
        "id": "r11_ether",
        "category": "item",
+       "item": "ether",
+       "hidden": true,
        "name": "Ether",
        "pos": [
         46.6,
@@ -37986,6 +38230,8 @@
       {
        "id": "r12_oran",
        "category": "item",
+       "item": "oran_berry",
+       "hidden": true,
        "name": "Oran Berry",
        "pos": [
         43.6,
@@ -38000,6 +38246,8 @@
       {
        "id": "r12_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": true,
        "name": "Great Ball",
        "pos": [
         7.5,
@@ -39327,6 +39575,8 @@
       {
        "id": "r12_stardust",
        "category": "item",
+       "item": "stardust",
+       "hidden": true,
        "name": "Stardust",
        "pos": [
         3.6,
@@ -39341,6 +39591,8 @@
       {
        "id": "r12_cheri",
        "category": "item",
+       "item": "cheri_berry",
+       "hidden": true,
        "name": "Cheri Berry",
        "pos": [
         13.8,
@@ -39355,6 +39607,8 @@
       {
        "id": "r12_super_repel",
        "category": "item",
+       "item": "super_repel",
+       "hidden": false,
        "name": "Super Repel",
        "pos": [
         3.6,
@@ -39369,6 +39623,8 @@
       {
        "id": "r12_tm48",
        "category": "item",
+       "item": "tm48",
+       "hidden": false,
        "name": "TM48 Skill Swap",
        "pos": [
         36,
@@ -39383,6 +39639,8 @@
       {
        "id": "r12_hyper_potion",
        "category": "item",
+       "item": "hyper_potion",
+       "hidden": true,
        "name": "Hyper Potion",
        "pos": [
         36,
@@ -39397,6 +39655,8 @@
       {
        "id": "r12_leftovers",
        "category": "item",
+       "item": "leftovers",
+       "hidden": true,
        "name": "Leftovers",
        "pos": [
         28,
@@ -39411,6 +39671,8 @@
       {
        "id": "r12_pearl",
        "category": "item",
+       "item": "pearl",
+       "hidden": false,
        "name": "Pearl",
        "pos": [
         40,
@@ -40825,6 +41087,8 @@
       {
        "id": "r12_iron",
        "category": "item",
+       "item": "iron",
+       "hidden": false,
        "name": "Iron",
        "pos": [
         18,
@@ -40839,6 +41103,8 @@
       {
        "id": "r12_rare_candy",
        "category": "item",
+       "item": "rare_candy",
+       "hidden": true,
        "name": "Rare Candy",
        "pos": [
         18,
@@ -42191,6 +42457,8 @@
       {
        "id": "r13_pp_up",
        "category": "item",
+       "item": "pp_up",
+       "hidden": true,
        "name": "PP Up",
        "pos": [
         46,
@@ -42205,6 +42473,8 @@
       {
        "id": "r13_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         6,
@@ -42219,6 +42489,8 @@
       {
        "id": "r13_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": true,
        "name": "Great Ball",
        "pos": [
         22.3,
@@ -43039,6 +43311,8 @@
       {
        "id": "r13_oran",
        "category": "item",
+       "item": "oran_berry",
+       "hidden": true,
        "name": "Oran Berry",
        "pos": [
         46.6,
@@ -43053,6 +43327,8 @@
       {
        "id": "r13_pecha",
        "category": "item",
+       "item": "pecha_berry",
+       "hidden": true,
        "name": "Pecha Berry",
        "pos": [
         17,
@@ -43067,6 +43343,8 @@
       {
        "id": "r13_antidote",
        "category": "item",
+       "item": "antidote",
+       "hidden": false,
        "name": "Antidote",
        "pos": [
         17,
@@ -45239,6 +45517,8 @@
       {
        "id": "r14_zinc",
        "category": "item",
+       "item": "zinc",
+       "hidden": true,
        "name": "Zinc",
        "pos": [
         19,
@@ -45253,6 +45533,8 @@
       {
        "id": "r14_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": false,
        "name": "Great Ball",
        "pos": [
         14.4,
@@ -45267,6 +45549,8 @@
       {
        "id": "r14_oran",
        "category": "item",
+       "item": "oran_berry",
+       "hidden": true,
        "name": "Oran Berry",
        "pos": [
         14.2,
@@ -45281,6 +45565,8 @@
       {
        "id": "r14_pecha",
        "category": "item",
+       "item": "pecha_berry",
+       "hidden": true,
        "name": "Pecha Berry",
        "pos": [
         46.2,
@@ -45295,6 +45581,8 @@
       {
        "id": "r14_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         14.4,
@@ -45309,6 +45597,8 @@
       {
        "id": "r14_antidote",
        "category": "item",
+       "item": "antidote",
+       "hidden": false,
        "name": "Antidote",
        "pos": [
         14.2,
@@ -46601,6 +46891,8 @@
       {
        "id": "r14_pinap",
        "category": "item",
+       "item": "pinap_berry",
+       "hidden": true,
        "name": "Pinap Berry",
        "pos": [
         39.8,
@@ -47980,6 +48272,8 @@
       {
        "id": "r15_tm18",
        "category": "item",
+       "item": "tm18",
+       "hidden": false,
        "name": "TM18 Rain Dance",
        "pos": [
         22,
@@ -47994,6 +48288,8 @@
       {
        "id": "r15_hyper_potion",
        "category": "item",
+       "item": "hyper_potion",
+       "hidden": true,
        "name": "Hyper Potion",
        "pos": [
         38.6,
@@ -48859,6 +49155,8 @@
       {
        "id": "r15_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": false,
        "name": "Great Ball",
        "pos": [
         62.6,
@@ -48873,6 +49171,8 @@
       {
        "id": "r15_pecha",
        "category": "item",
+       "item": "pecha_berry",
+       "hidden": true,
        "name": "Pecha Berry",
        "pos": [
         5.6,
@@ -48887,6 +49187,8 @@
       {
        "id": "r15_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         62.8,
@@ -50016,6 +50318,8 @@
       {
        "id": "r16_ether",
        "category": "item",
+       "item": "ether",
+       "hidden": true,
        "name": "Ether",
        "pos": [
         7.4,
@@ -50030,6 +50334,8 @@
       {
        "id": "r16_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": true,
        "name": "Great Ball",
        "pos": [
         28.6,
@@ -51057,6 +51363,8 @@
       {
        "id": "r16_leftovers",
        "category": "item",
+       "item": "leftovers",
+       "hidden": true,
        "name": "Leftovers",
        "pos": [
         18,
@@ -51071,6 +51379,8 @@
       {
        "id": "r16_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         38.6,
@@ -51952,6 +52262,8 @@
       {
        "id": "r17_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": true,
        "name": "Great Ball",
        "pos": [
         42.8,
@@ -51966,6 +52278,8 @@
       {
        "id": "r17_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         13,
@@ -52396,6 +52710,8 @@
       {
        "id": "r17_full_restore",
        "category": "item",
+       "item": "full_restore",
+       "hidden": true,
        "name": "Full Restore",
        "pos": [
         21,
@@ -52410,6 +52726,8 @@
       {
        "id": "r17_pp_up",
        "category": "item",
+       "item": "pp_up",
+       "hidden": true,
        "name": "PP Up",
        "pos": [
         9,
@@ -52764,6 +53082,8 @@
       {
        "id": "r17_rare_candy",
        "category": "item",
+       "item": "rare_candy",
+       "hidden": true,
        "name": "Rare Candy",
        "pos": [
         37,
@@ -53155,6 +53475,8 @@
       {
        "id": "r17_max_revive",
        "category": "item",
+       "item": "max_revive",
+       "hidden": true,
        "name": "Max Revive",
        "pos": [
         9,
@@ -53169,6 +53491,8 @@
       {
        "id": "r17_max_elixir",
        "category": "item",
+       "item": "max_elixir",
+       "hidden": true,
        "name": "Max Elixir",
        "pos": [
         29,
@@ -53915,6 +54239,8 @@
       {
        "id": "r18_ether",
        "category": "item",
+       "item": "ether",
+       "hidden": true,
        "name": "Ether",
        "pos": [
         18.6,
@@ -55052,6 +55378,8 @@
       {
        "id": "r18_hyper_potion",
        "category": "item",
+       "item": "hyper_potion",
+       "hidden": false,
        "name": "Hyper Potion",
        "pos": [
         18.4,
@@ -55066,6 +55394,8 @@
       {
        "id": "r18_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": true,
        "name": "Great Ball",
        "pos": [
         37.2,
@@ -56083,6 +56413,8 @@
       {
        "id": "r19_max_elixir",
        "category": "item",
+       "item": "max_elixir",
+       "hidden": true,
        "name": "Max Elixir",
        "pos": [
         6.9,
@@ -58958,6 +59290,8 @@
       {
        "id": "r20_stardust",
        "category": "item",
+       "item": "stardust",
+       "hidden": true,
        "name": "Stardust",
        "pos": [
         47,
@@ -60073,6 +60407,8 @@
       {
        "id": "r20_pearl",
        "category": "item",
+       "item": "pearl",
+       "hidden": true,
        "name": "Pearl",
        "pos": [
         9.6,
@@ -64584,6 +64920,8 @@
       {
        "id": "r21_pearl",
        "category": "item",
+       "item": "pearl",
+       "hidden": true,
        "name": "Pearl",
        "pos": [
         46,
@@ -67963,6 +68301,8 @@
       {
        "id": "r22_lakeside_potion",
        "category": "item",
+       "item": "potion",
+       "hidden": true,
        "name": "Potion",
        "pos": [
         35,
@@ -67977,6 +68317,8 @@
       {
        "id": "r22_hill_potion",
        "category": "item",
+       "item": "potion",
+       "hidden": true,
        "name": "Potion",
        "pos": [
         22.2,
@@ -67991,6 +68333,8 @@
       {
        "id": "r22_checkpoint_poke_ball",
        "category": "item",
+       "item": "poke_ball",
+       "hidden": false,
        "name": "Poké Ball",
        "pos": [
         11.5,
@@ -69208,6 +69552,8 @@
       {
        "id": "r22_ridge_poke_ball",
        "category": "item",
+       "item": "poke_ball",
+       "hidden": true,
        "name": "Poké Ball",
        "pos": [
         18,
@@ -69907,6 +70253,8 @@
       {
        "id": "r23_sitrus_berry",
        "category": "item",
+       "item": "sitrus_berry",
+       "hidden": true,
        "name": "Sitrus Berry",
        "pos": [
         18.5,
@@ -69921,6 +70269,8 @@
       {
        "id": "r23_max_elixir",
        "category": "item",
+       "item": "max_elixir",
+       "hidden": true,
        "name": "Max Elixir",
        "pos": [
         56,
@@ -70501,6 +70851,8 @@
       {
        "id": "r23_ultra_ball",
        "category": "item",
+       "item": "ultra_ball",
+       "hidden": true,
        "name": "Ultra Ball",
        "pos": [
         28,
@@ -70515,6 +70867,8 @@
       {
        "id": "r23_full_restore",
        "category": "item",
+       "item": "full_restore",
+       "hidden": true,
        "name": "Full Restore",
        "pos": [
         42,
@@ -70529,6 +70883,8 @@
       {
        "id": "r23_lum_berry",
        "category": "item",
+       "item": "lum_berry",
+       "hidden": true,
        "name": "Lum Berry",
        "pos": [
         10.5,
@@ -71129,6 +71485,8 @@
       {
        "id": "r23_aspear_berry",
        "category": "item",
+       "item": "aspear_berry",
+       "hidden": true,
        "name": "Aspear Berry",
        "pos": [
         9.4,
@@ -71566,6 +71924,8 @@
       {
        "id": "r23_leppa_berry",
        "category": "item",
+       "item": "leppa_berry",
+       "hidden": true,
        "name": "Leppa Berry",
        "pos": [
         9.4,
@@ -71580,6 +71940,8 @@
       {
        "id": "r23_max_ether",
        "category": "item",
+       "item": "max_ether",
+       "hidden": true,
        "name": "Max Ether",
        "pos": [
         55,
@@ -72248,6 +72610,8 @@
       {
        "id": "r24_tm45",
        "category": "item",
+       "item": "tm45",
+       "hidden": false,
        "name": "TM45 Attract",
        "pos": [
         6,
@@ -72262,6 +72626,8 @@
       {
        "id": "r24_hidden_pecha",
        "category": "item",
+       "item": "pecha_berry",
+       "hidden": true,
        "name": "Pecha Berry",
        "pos": [
         39.6,
@@ -72276,6 +72642,8 @@
       {
        "id": "r24_hidden_repel",
        "category": "item",
+       "item": "repel",
+       "hidden": true,
        "name": "Repel",
        "pos": [
         45.6,
@@ -72290,6 +72658,8 @@
       {
        "id": "r24_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         6.6,
@@ -72304,6 +72674,8 @@
       {
        "id": "r24_hidden_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": true,
        "name": "Great Ball",
        "pos": [
         8,
@@ -73361,6 +73733,8 @@
       {
        "id": "r25_hidden_elixir",
        "category": "item",
+       "item": "elixir",
+       "hidden": true,
        "name": "Elixir",
        "pos": [
         29,
@@ -73375,6 +73749,8 @@
       {
        "id": "r25_tm43",
        "category": "item",
+       "item": "tm43",
+       "hidden": false,
        "name": "TM43 X-Scissor",
        "pos": [
         48,
@@ -73389,6 +73765,8 @@
       {
        "id": "r25_hidden_oran",
        "category": "item",
+       "item": "oran_berry",
+       "hidden": true,
        "name": "Oran Berry",
        "pos": [
         66,
@@ -73976,6 +74354,8 @@
       {
        "id": "r25_hidden_bluk",
        "category": "item",
+       "item": "bluk_berry",
+       "hidden": true,
        "name": "Bluk Berry",
        "pos": [
         9,
@@ -73990,6 +74370,8 @@
       {
        "id": "r25_hidden_ether",
        "category": "item",
+       "item": "ether",
+       "hidden": true,
        "name": "Ether",
        "pos": [
         45,
@@ -74466,6 +74848,8 @@
       {
        "id": "r25n_mystic",
        "category": "item",
+       "item": "pearl",
+       "hidden": true,
        "name": "Pearl",
        "pos": [
         3.4,
@@ -74480,6 +74864,8 @@
       {
        "id": "r25n_big_pearl",
        "category": "item",
+       "item": "big_pearl",
+       "hidden": true,
        "name": "Big Pearl",
        "pos": [
         14.6,
@@ -74494,6 +74880,8 @@
       {
        "id": "r25n_ether",
        "category": "item",
+       "item": "ether",
+       "hidden": true,
        "name": "Ether",
        "pos": [
         42,
@@ -74508,6 +74896,8 @@
       {
        "id": "r25n_stardust",
        "category": "item",
+       "item": "stardust",
+       "hidden": true,
        "name": "Stardust",
        "pos": [
         32.4,
@@ -74812,6 +75202,8 @@
       {
        "id": "r25n_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         44.6,
@@ -74826,6 +75218,8 @@
       {
        "id": "r25n_net_ball",
        "category": "item",
+       "item": "net_ball",
+       "hidden": false,
        "name": "Net Ball ×2",
        "pos": [
         18.6,
@@ -75873,6 +76267,8 @@
       {
        "id": "r25_hidden_ether",
        "category": "item",
+       "item": "ether",
+       "hidden": true,
        "name": "Ether",
        "pos": [
         28,
@@ -76467,6 +76863,8 @@
       {
        "id": "pue_r26_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": false,
        "name": "Great Ball ×3",
        "pos": [
         56,
@@ -76481,6 +76879,8 @@
       {
        "id": "pue_r26_revive",
        "category": "item",
+       "item": "revive",
+       "hidden": true,
        "name": "Revive",
        "pos": [
         10,
@@ -77010,6 +77410,8 @@
       {
        "id": "pue_r26_ether",
        "category": "item",
+       "item": "ether",
+       "hidden": true,
        "name": "Ether",
        "pos": [
         21,
@@ -77024,6 +77426,8 @@
       {
        "id": "pue_r26_sharp_beak",
        "category": "item",
+       "item": "sharp_beak",
+       "hidden": false,
        "name": "Sharp Beak",
        "pos": [
         56,
@@ -77038,6 +77442,8 @@
       {
        "id": "pue_r26_rare_candy",
        "category": "item",
+       "item": "rare_candy",
+       "hidden": true,
        "name": "Rare Candy",
        "pos": [
         72,
@@ -78284,6 +78690,8 @@
       {
        "id": "pue_r26_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         14,
@@ -78928,6 +79336,8 @@
       {
        "id": "pue_gf_hidden_nugget",
        "category": "item",
+       "item": "nugget",
+       "hidden": true,
        "name": "Nugget",
        "pos": [
         24,
@@ -78942,6 +79352,8 @@
       {
        "id": "pue_gf_hill_soothe_bell",
        "category": "item",
+       "item": "soothe_bell",
+       "hidden": false,
        "name": "Soothe Bell",
        "pos": [
         4,
@@ -79448,6 +79860,8 @@
       {
        "id": "pue_gf_hidden_max_repel",
        "category": "item",
+       "item": "max_repel",
+       "hidden": true,
        "name": "Max Repel",
        "pos": [
         4,

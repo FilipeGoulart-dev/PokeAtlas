@@ -214,6 +214,16 @@ const warpPins = (events, floorId) =>
         : 'Escada/passagem entre andares (tile de warp dos dados do jogo).',
   }));
 
+// Chave do script de evento / ITEM_* -> id do item no catálogo (snake_case),
+// que é a chave da arte em src/data/pueItemArt*.js.
+const itemIdOf = (key) =>
+  key.includes('_')
+    ? key.toLowerCase()
+    : key
+        .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+        .replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2')
+        .toLowerCase();
+
 const itemPins = (events, floorId, prefix) => {
   const pins = [];
   for (const obj of events[floorId].objects) {
@@ -224,6 +234,8 @@ const itemPins = (events, floorId, prefix) => {
       pins.push({
         id: `${prefix}-item-${match[1].toLowerCase()}-${obj.x}-${obj.y}`,
         category: 'item',
+        item: itemIdOf(match[1]),
+        hidden: false,
         name,
         pos: [obj.x, obj.y],
         detail: 'Item visível no chão.',
@@ -238,6 +250,8 @@ const itemPins = (events, floorId, prefix) => {
       pins.push({
         id: `${prefix}-hidden-${key.toLowerCase()}-${bg.x}-${bg.y}`,
         category: 'item',
+        item: itemIdOf(key),
+        hidden: true,
         name,
         pos: [bg.x, bg.y],
         detail: 'Item escondido.',

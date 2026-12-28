@@ -1095,6 +1095,8 @@
       {
        "id": "ba_spell_tag",
        "category": "item",
+       "item": "spell_tag",
+       "hidden": false,
        "name": "Spell Tag",
        "pos": [
         32.6,
@@ -1109,6 +1111,8 @@
       {
        "id": "ba_super_potion",
        "category": "item",
+       "item": "super_potion",
+       "hidden": false,
        "name": "Super Potion",
        "pos": [
         3.4,
@@ -1123,6 +1127,8 @@
       {
        "id": "ba_antidote",
        "category": "item",
+       "item": "antidote",
+       "hidden": false,
        "name": "Antidote",
        "pos": [
         5.6,
@@ -1137,6 +1143,8 @@
       {
        "id": "ba_great_ball",
        "category": "item",
+       "item": "great_ball",
+       "hidden": true,
        "name": "Great Ball",
        "pos": [
         23.4,
@@ -1151,6 +1159,8 @@
       {
        "id": "ba_ether",
        "category": "item",
+       "item": "ether",
+       "hidden": true,
        "name": "Ether",
        "pos": [
         41,
