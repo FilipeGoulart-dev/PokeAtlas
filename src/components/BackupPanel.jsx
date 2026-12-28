@@ -16,6 +16,7 @@ import {
   encodeTransferCode,
   parseBackup,
 } from '../backup.js';
+import { getStoredLang } from '../i18n.js';
 
 /**
  * Backup do progresso do PokéAtlas (exportar/importar arquivo ou código de
@@ -24,6 +25,9 @@ import {
  */
 export default function BackupPanel({ flash }) {
   const fileInput = useRef(null);
+  // TEXTAREA é tag pulada pelo observador de idioma (nem o placeholder é
+  // traduzido): o texto da dica é escolhido aqui conforme o idioma.
+  const [lang] = useState(() => getStoredLang());
   const [pending, setPending] = useState(null);
   const [error, setError] = useState('');
   const [code, setCode] = useState('');
@@ -123,7 +127,11 @@ export default function BackupPanel({ flash }) {
               value={code}
               onChange={(e) => setCode(e.target.value)}
               rows={3}
-              placeholder="Cole aqui um código que começa com PKA1."
+              placeholder={
+                lang === 'en'
+                  ? 'Paste a code starting with PKA1 here.'
+                  : 'Cole aqui um código que começa com PKA1.'
+              }
               spellCheck={false}
             />
           </label>
