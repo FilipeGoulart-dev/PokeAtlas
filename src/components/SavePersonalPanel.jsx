@@ -40,6 +40,7 @@ import {
   trainerCardData,
 } from '../savePersonal.js';
 import { sameTalentRanks } from '../saveTools.js';
+import { convertPtNumbers, getStoredLang } from '../i18n.js';
 import './SavePersonalPanel.css';
 
 // Áreas pessoais do save importado. IVs/EVs e vontade/aversão (só a já
@@ -1014,7 +1015,16 @@ function drawPressedMark(context, width) {
   context.textAlign = 'left';
 }
 
-async function drawTrainerCard(canvas, card, { withSprites = true } = {}) {
+async function drawTrainerCard(canvas, card, { withSprites = true, lang = 'pt-BR' } = {}) {
+  // O canvas exportado (PNG) fica fora do alcance do observador de idioma:
+  // com lang 'en', os textos gravados na imagem saem em inglês.
+  const en = lang === 'en';
+  const pct = en
+    ? (value) =>
+        value == null
+          ? 'to be provided'
+          : `${Number(value).toLocaleString('en-US', { maximumFractionDigits: 1 })}%`
+    : formatPct;
   const context = canvas.getContext('2d');
   const width = canvas.width;
   const height = canvas.height;
@@ -1112,26 +1122,32 @@ async function drawTrainerCard(canvas, card, { withSprites = true } = {}) {
   };
   context.fillStyle = '#8a5f06';
   context.font = 'bold 30px system-ui, sans-serif';
-  engraved('PokéAtlas · Cartão do treinador', 36, 54, width - 340);
+  engraved(en ? 'PokéAtlas · Trainer Card' : 'PokéAtlas · Cartão do treinador', 36, 54, width - 340);
   context.fillStyle = '#1d2432';
   context.font = 'bold 54px system-ui, sans-serif';
   engraved(card.nome, 36, 124, width - 72);
   context.font = '22px system-ui, sans-serif';
   context.fillStyle = '#3d4659';
   engraved(
-    `Rival ${card.rival ?? 'a informar'} · Inicial ${card.inicial ?? 'a informar'} · ${card.tempo} de jogo`,
+    en
+      ? `Rival ${card.rival ?? 'to be provided'} · Starter ${card.inicial ?? 'to be provided'} · ${card.tempo} of gameplay`
+      : `Rival ${card.rival ?? 'a informar'} · Inicial ${card.inicial ?? 'a informar'} · ${card.tempo} de jogo`,
     36,
     164,
     width - 72,
   );
   engraved(
-    `Insígnias ${card.insigniasTotal}/${card.insignias.length} · Pokédex ${card.dexCapturados} capturados (${formatPct(card.dexPercent)} da base de ${card.dexBase}) · ${card.dexVistos} vistos`,
+    en
+      ? `Badges ${card.insigniasTotal}/${card.insignias.length} · Pokédex ${card.dexCapturados} caught (${pct(card.dexPercent)} of the ${card.dexBase} base) · ${card.dexVistos} seen`
+      : `Insígnias ${card.insigniasTotal}/${card.insignias.length} · Pokédex ${card.dexCapturados} capturados (${formatPct(card.dexPercent)} da base de ${card.dexBase}) · ${card.dexVistos} vistos`,
     36,
     200,
     width - 72,
   );
   engraved(
-    `Pedidos ${card.pedidos.concluidos}/${card.pedidos.total} · Shinies ${card.shinies} · Salvo em ${card.localizacao ?? 'a informar'} · ${card.dinheiro}`,
+    en
+      ? `Requests ${card.pedidos.concluidos}/${card.pedidos.total} · Shinies ${card.shinies} · Saved on ${card.localizacao ?? 'to be provided'} · ${convertPtNumbers(card.dinheiro)}`
+      : `Pedidos ${card.pedidos.concluidos}/${card.pedidos.total} · Shinies ${card.shinies} · Salvo em ${card.localizacao ?? 'a informar'} · ${card.dinheiro}`,
     36,
     236,
     width - 72,
@@ -1158,7 +1174,7 @@ async function drawTrainerCard(canvas, card, { withSprites = true } = {}) {
   });
   context.fillStyle = '#1d2432';
   context.font = 'bold 24px system-ui, sans-serif';
-  context.fillText('Equipe', 36, 352);
+  context.fillText(en ? 'Team' : 'Equipe', 36, 352);
   const team = card.equipe.slice(0, 6);
   const slotWidth = (width - 72) / Math.max(1, team.length);
   for (const [index, mon] of team.entries()) {
@@ -1172,25 +1188,26 @@ async function drawTrainerCard(canvas, card, { withSprites = true } = {}) {
     context.fillText(`${mon.species}${mon.shiny ? ' ✨' : ''}`, x, 458, slotWidth - 8);
     context.fillStyle = '#3d4659';
     context.font = '17px system-ui, sans-serif';
-    context.fillText(`Nv. ${mon.level}`, x, 482);
+    context.fillText(en ? `Lv. ${mon.level}` : `Nv. ${mon.level}`, x, 482);
   }
   if (!team.length) {
     context.fillStyle = '#3d4659';
     context.font = '20px system-ui, sans-serif';
-    context.fillText('Equipe a informar', 36, 388);
+    context.fillText(en ? 'Team to be announced' : 'Equipe a informar', 36, 388);
   }
 }
 
 export function TrainerCard({ saveResumo = null, navigate }) {
   const card = useMemo(() => trainerCardData(saveResumo), [saveResumo]);
   const canvasRef = useRef(null);
+  const [lang] = useState(() => getStoredLang());
   const [message, setMessage] = useState('');
   const [showText, setShowText] = useState(false);
   useEffect(() => {
-    if (card && canvasRef.current) drawTrainerCard(canvasRef.current, card);
-  }, [card]);
+    if (card && canvasRef.current) drawTrainerCard(canvasRef.current, card, { lang });
+  }, [card, lang]);
   if (!saveResumo || !card) return <NoSave navigate={navigate} />;
-  const text = discordCardText(saveResumo);
+  const text = discordCardText(saveResumo, lang);
 
   async function download() {
     const canvas = canvasRef.current;
@@ -1203,7 +1220,7 @@ export function TrainerCard({ saveResumo = null, navigate }) {
       setMessage('Imagem baixada. Nada foi publicado automaticamente.');
     } catch {
       // Sprite remoto sem CORS pode travar a exportação: redesenha sem sprites.
-      await drawTrainerCard(canvas, card, { withSprites: false });
+      await drawTrainerCard(canvas, card, { withSprites: false, lang });
       const link = document.createElement('a');
       link.download = 'cartao-treinador.png';
       link.href = canvas.toDataURL('image/png');
@@ -1211,7 +1228,7 @@ export function TrainerCard({ saveResumo = null, navigate }) {
       setMessage(
         'Imagem baixada sem sprites (o navegador bloqueou a exportação com imagens externas).',
       );
-      drawTrainerCard(canvas, card);
+      drawTrainerCard(canvas, card, { lang });
     }
   }
 
@@ -1269,7 +1286,9 @@ export function TrainerCard({ saveResumo = null, navigate }) {
         {showText && (
           <textarea
             className="trainer-card-text"
-            aria-label="Texto do cartão para o Discord"
+            aria-label={
+              lang === 'en' ? 'Card text for Discord' : 'Texto do cartão para o Discord'
+            }
             readOnly
             rows={6}
             value={text}

@@ -557,10 +557,33 @@ export function trainerCardData(resumo) {
 const formatPercent = (value) =>
   value == null ? 'a informar' : `${value.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`;
 
-/** Texto formatado para colar no Discord. Nada é publicado automaticamente. */
-export function discordCardText(resumo) {
+const formatPercentEn = (value) =>
+  value == null
+    ? 'to be provided'
+    : `${value.toLocaleString('en-US', { maximumFractionDigits: 1 })}%`;
+
+/**
+ * Texto formatado para colar no Discord. Nada é publicado automaticamente.
+ * O texto vai para a área de transferência, onde o observador de idioma
+ * não alcança: com `lang: 'en'`, sai em inglês.
+ */
+export function discordCardText(resumo, lang = 'pt-BR') {
   const card = trainerCardData(resumo);
   if (!card) return '';
+  if (lang === 'en') {
+    const lines = [
+      `**${card.nome}** in Project Ultimate Evolved — ${card.tempo} of gameplay`,
+      `🏅 Badges: ${card.insigniasTotal}/${card.insignias.length} · 📖 Pokédex: ${card.dexCapturados} caught (${formatPercentEn(card.dexPercent)} of the ${card.dexBase} base in PUE ${card.dexVersao}) · ${card.dexVistos} seen`,
+      `⚔️ Team: ${card.equipe.map((mon) => `${mon.species} Lv.${mon.level}${mon.shiny ? ' ✨' : ''}`).join(', ') || 'to be provided'}`,
+      `🧭 Requests: ${card.pedidos.concluidos}/${card.pedidos.total} · ✨ Shinies: ${card.shinies} · 📍 Saved on ${card.localizacao ?? 'to be provided'}`,
+    ];
+    if (card.rival || card.inicial)
+      lines.push(
+        `Rival: ${card.rival ?? 'to be provided'} · Starter: ${card.inicial ?? 'to be provided'}`,
+      );
+    lines.push('Card generated on PokéAtlas from my save (local read).');
+    return lines.join('\n');
+  }
   const lines = [
     `**${card.nome}** no Project Ultimate Evolved — ${card.tempo} de jogo`,
     `🏅 Insígnias: ${card.insigniasTotal}/${card.insignias.length} · 📖 Pokédex: ${card.dexCapturados} capturados (${formatPercent(card.dexPercent)} da base de ${card.dexBase} do PUE ${card.dexVersao}) · ${card.dexVistos} vistos`,

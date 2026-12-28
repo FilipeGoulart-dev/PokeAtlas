@@ -83,7 +83,7 @@ export const EN_MAPS = {
     'Gift from Mr. Psychic at his house in Saffron',
   'Mt. Moon, na toca do Onix (item escondido, sem bola visível)':
     'Mt. Moon, in Onix’s den (hidden item with no visible Poké Ball)',
-  'Compra: Platô Indigo: TMs': 'Purchase: Indigo Plateau TM shop',
+  'Compra: Platô Indigo: TMs': 'Buy: Indigo Plateau TM shop',
   'Vulcão de Cinnabar · câmara de Moltres': 'Cinnabar Volcano · Moltres’s chamber',
   'Floresta de Viridian · Clareira dos Risos': 'Viridian Forest · Laughter Glade',
   'Siga as pistas da Pousada até a Roda dos Cogumelos, conclua as três rodadas de esconde-esconde e aceite levar Ralts.':
