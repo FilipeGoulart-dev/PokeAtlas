@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import './InnerMap.css';
 import AtlasPointList from './AtlasPointList.jsx';
+import PinItemArt, { isHiddenItemPin } from './PinItemArt.jsx';
 import locations from '../data/pba-locations.js';
 import { formatChance } from '../locations.js';
 import { TerrainSymbols, terrainPath } from './InnerMapTerrain.jsx';
@@ -929,7 +930,7 @@ export default function InnerMap({
               <button
                 key={pin.id}
                 type="button"
-                className={`im-pin im-pin-${pin.category} ${active ? 'active' : ''}`}
+                className={`im-pin im-pin-${pin.category} ${active ? 'active' : ''} ${isHiddenItemPin(pin) ? 'im-pin-item-hidden' : ''}`}
                 style={{
                   left: `${((pin.pos[0] + (floor.art ? 0 : 0.5)) / floorWidth) * 100}%`,
                   top: `${((pin.pos[1] + (floor.art ? 0 : 0.5)) / floorHeight) * 100}%`,
@@ -947,7 +948,12 @@ export default function InnerMap({
                   setAreaTable(null);
                 }}
               >
-                <Icon size={12} aria-hidden="true" />
+                <PinItemArt
+                  pin={pin}
+                  size={18}
+                  className="im-pin-art"
+                  fallback={<Icon size={12} aria-hidden="true" />}
+                />
                 {pin.label && (
                   <span
                     className={`im-pin-label ${pin.pos[0] > floorWidth * 0.55 ? 'im-pin-label-left' : ''} ${pin.pos[1] < floorHeight * 0.16 ? 'im-pin-label-below' : ''}`}
@@ -1063,6 +1069,13 @@ export default function InnerMap({
       )}
       <article className="im-detail" aria-live="polite">
         <strong>
+          {!areaTable && selected ? (
+            <PinItemArt
+              pin={selected}
+              size={18}
+              className={`im-detail-art ${selected.hidden ? 'im-detail-art-hidden' : ''}`}
+            />
+          ) : null}
           {areaTable && table ? (table.areaPt ?? table.area) : selected?.name}
           {!areaTable && selected?.pt ? <small> · {selected.pt}</small> : null}
         </strong>

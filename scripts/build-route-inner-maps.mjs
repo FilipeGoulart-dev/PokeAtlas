@@ -47,7 +47,7 @@
 // no desenho com retângulo aproximado ao redor da posição real — o pino
 // fica na coordenada dos arquivos. NPCs novos sem falas nesses arquivos
 // entram só com nome/posição e o pedido quando existe.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dataDir = process.env.PUE_DATA_DIR;
@@ -249,6 +249,8 @@ const ITEM_NAMES = {
 const itemPin = (item, origin) => ({
   id: item.uid,
   category: 'item',
+  item: item.item,
+  hidden: Boolean(item.hidden),
   name: `${ITEM_NAMES[item.item] ?? item.item}${item.count > 1 ? ` ×${item.count}` : ''}`,
   pos: rel(item.pos, origin),
   world: item.pos,
@@ -450,8 +452,32 @@ try {
 } catch {
   // Sem dataset publicado: gera todas as zonas dos arquivos.
 }
+// Índice uid -> item de TODOS os arquivos data/maps/*.json, para enriquecer
+// os pinos de item das zonas preservadas (que não passam por itemPin) com
+// item/hidden sem alterar o conteúdo curado já publicado.
+const itemByUid = {};
+for (const file of readdirSync(join(dataDir, 'maps'))) {
+  if (!file.endsWith('.json')) continue;
+  const mapData = read(`maps/${file}`);
+  for (const entry of mapData.items ?? []) itemByUid[entry.uid] = entry;
+}
+const enrichItemPins = (node) => {
+  if (Array.isArray(node)) {
+    node.forEach(enrichItemPins);
+  } else if (node && typeof node === 'object') {
+    if (node.category === 'item' && node.item === undefined) {
+      const source = itemByUid[node.id];
+      if (source) {
+        node.item = source.item;
+        node.hidden = Boolean(source.hidden);
+      }
+    }
+    Object.values(node).forEach(enrichItemPins);
+  }
+  return node;
+};
 const preservedZone = (id) =>
-  process.env.PUE_REGEN_ALL ? undefined : publishedZones[id];
+  process.env.PUE_REGEN_ALL ? undefined : enrichItemPins(publishedZones[id]);
 
 // ---------- Rota 1 ----------
 const route1 = preservedZone('route-1') ?? zone('route_1', {

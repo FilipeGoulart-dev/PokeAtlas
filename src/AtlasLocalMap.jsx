@@ -4,6 +4,7 @@ import { BASE } from './assetPath.js';
 import sizes from './data/atlas-map-sizes.json';
 import projectedPins from './data/atlas-projected-pins.json';
 import { useMapScrollZoom } from './useMapScrollZoom.js';
+import PinItemArt, { isHiddenItemPin } from './components/PinItemArt.jsx';
 
 const variants = {
   forest: [
@@ -201,7 +202,7 @@ export default function AtlasLocalMap({
                 <button
                   key={pin.id}
                   type="button"
-                  className="atlas-local-pin"
+                  className={`atlas-local-pin ${isHiddenItemPin(pin) ? 'atlas-local-pin-item-hidden' : ''}`}
                   data-poi={pin.id}
                   style={{ left: `${uv[0] * 100}%`, top: `${uv[1] * 100}%` }}
                   aria-label={pin.pt ?? pin.name}
@@ -209,7 +210,12 @@ export default function AtlasLocalMap({
                   aria-pressed={selectedPin?.id === pin.id}
                   onClick={() => setSelectedPin(selectedPin?.id === pin.id ? null : pin)}
                 >
-                  <Icon size={15} aria-hidden="true" />
+                  <PinItemArt
+                    pin={pin}
+                    size={20}
+                    className="atlas-local-pin-art"
+                    fallback={<Icon size={15} aria-hidden="true" />}
+                  />
                 </button>
               );
             })}
@@ -265,9 +271,11 @@ export default function AtlasLocalMap({
               <li key={pin.id}>
                 <button
                   type="button"
+                  className={isHiddenItemPin(pin) ? 'atlas-point-hidden' : undefined}
                   onClick={() => setSelectedPin(pin)}
                   aria-pressed={selectedPin === pin}
                 >
+                  <PinItemArt pin={pin} size={16} className="atlas-local-index-art" />
                   {pin.pt ?? pin.name}
                   {!mappedIds.has(pin.id) && <small> · Só na lista</small>}
                 </button>
@@ -278,7 +286,14 @@ export default function AtlasLocalMap({
       )}
       {selectedPin && (
         <div className="atlas-local-poi" role="status">
-          <strong>{selectedPin.pt ?? selectedPin.name}</strong>
+          <strong>
+            <PinItemArt
+              pin={selectedPin}
+              size={18}
+              className={`atlas-local-poi-art ${selectedPin.hidden ? 'atlas-local-poi-art-hidden' : ''}`}
+            />
+            {selectedPin.pt ?? selectedPin.name}
+          </strong>
           <p>{selectedPin.detail}</p>
         </div>
       )}

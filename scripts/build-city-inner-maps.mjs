@@ -239,6 +239,8 @@ const itemPins = (map, origin) =>
   map.items.map((item) => ({
     id: item.uid,
     category: 'item',
+    item: item.item,
+    hidden: Boolean(item.hidden),
     name: `${ITEM_NAMES[item.item] ?? item.item}${item.count > 1 ? ` ×${item.count}` : ''}`,
     pos: rel(item.pos, origin),
     world: item.pos,

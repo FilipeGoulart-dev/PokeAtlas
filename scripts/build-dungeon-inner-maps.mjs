@@ -172,9 +172,21 @@ function warpPins(warps, destNames, prefix) {
   });
 }
 
+// Chave do script de evento / ITEM_* -> id do item no catálogo (snake_case),
+// que é a chave da arte em src/data/pueItemArt*.js.
+const itemIdOf = (key) =>
+  key.includes('_')
+    ? key.toLowerCase()
+    : key
+        .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+        .replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2')
+        .toLowerCase();
+
 const itemPin = (prefix, key, pos, hidden = false) => ({
   id: `${prefix}-item-${key.toLowerCase()}-${pos[0]}-${pos[1]}`,
   category: 'item',
+  item: itemIdOf(key),
+  hidden,
   name: itemName(key),
   pos,
   detail: hidden ? 'Item escondido.' : 'Item visível no chão.',
@@ -283,6 +295,8 @@ function rocketHideout() {
         pins.push({
           id: 'silph-scope',
           category: 'item',
+          item: 'silph_scope',
+          hidden: false,
           name: 'Silph Scope',
           pos: [x, y],
           label: true,
@@ -293,6 +307,8 @@ function rocketHideout() {
         pins.push({
           id: 'lift-key',
           category: 'item',
+          item: 'lift_key',
+          hidden: false,
           name: 'Lift Key',
           pos: [x, y],
           label: true,

@@ -108,6 +108,8 @@
       {
        "id": "vr-1f-item-rarecandy-12-3",
        "category": "item",
+       "item": "rare_candy",
+       "hidden": false,
        "name": "Rare Candy",
        "pos": [
         12,
@@ -118,6 +120,8 @@
       {
        "id": "vr-1f-item-tm02-14-1",
        "category": "item",
+       "item": "tm02",
+       "hidden": false,
        "name": "TM02 Dragon Claw",
        "pos": [
         14,
@@ -158,6 +162,8 @@
       {
        "id": "vr-1f-item-ultra_ball-12-12",
        "category": "item",
+       "item": "ultra_ball",
+       "hidden": true,
        "name": "Ultra Ball",
        "pos": [
         12,
@@ -168,6 +174,8 @@
       {
        "id": "vr-1f-item-full_restore-16-1",
        "category": "item",
+       "item": "full_restore",
+       "hidden": true,
        "name": "Full Restore",
        "pos": [
         16,
@@ -383,6 +391,8 @@
       {
        "id": "vr-2f-item-guardspec-17-6",
        "category": "item",
+       "item": "guard_spec",
+       "hidden": false,
        "name": "Guard Spec.",
        "pos": [
         17,
@@ -393,6 +403,8 @@
       {
        "id": "vr-2f-item-tm07-40-7",
        "category": "item",
+       "item": "tm07",
+       "hidden": false,
        "name": "TM07 Hail",
        "pos": [
         40,
@@ -403,6 +415,8 @@
       {
        "id": "vr-2f-item-fullheal-25-13",
        "category": "item",
+       "item": "full_heal",
+       "hidden": false,
        "name": "Full Heal",
        "pos": [
         25,
@@ -413,6 +427,8 @@
       {
        "id": "vr-2f-item-tm37-14-13",
        "category": "item",
+       "item": "tm37",
+       "hidden": false,
        "name": "TM37 Sandstorm",
        "pos": [
         14,
@@ -628,6 +644,8 @@
       {
        "id": "vr-3f-item-maxrevive-38-7",
        "category": "item",
+       "item": "max_revive",
+       "hidden": false,
        "name": "Max Revive",
        "pos": [
         38,
@@ -638,6 +656,8 @@
       {
        "id": "vr-3f-item-tm50-12-9",
        "category": "item",
+       "item": "tm50",
+       "hidden": false,
        "name": "TM50 Overheat",
        "pos": [
         12,
@@ -1347,6 +1367,8 @@
       {
        "id": "cc-1f-item-nugget-7-3",
        "category": "item",
+       "item": "nugget",
+       "hidden": false,
        "name": "Nugget",
        "pos": [
         7,
@@ -1357,6 +1379,8 @@
       {
        "id": "cc-1f-item-fullrestore-11-16",
        "category": "item",
+       "item": "full_restore",
+       "hidden": false,
        "name": "Full Restore",
        "pos": [
         11,
@@ -1367,6 +1391,8 @@
       {
        "id": "cc-1f-item-maxelixir-25-5",
        "category": "item",
+       "item": "max_elixir",
+       "hidden": false,
        "name": "Max Elixir",
        "pos": [
         25,
@@ -1437,6 +1463,8 @@
       {
        "id": "cc-1f-item-ultra_ball-12-2",
        "category": "item",
+       "item": "ultra_ball",
+       "hidden": true,
        "name": "Ultra Ball",
        "pos": [
         12,
@@ -1539,6 +1567,8 @@
       {
        "id": "cc-2f-item-ppup-9-18",
        "category": "item",
+       "item": "pp_up",
+       "hidden": false,
        "name": "PP Up",
        "pos": [
         9,
@@ -1549,6 +1579,8 @@
       {
        "id": "cc-2f-item-ultraball-29-16",
        "category": "item",
+       "item": "ultra_ball",
+       "hidden": false,
        "name": "Ultra Ball",
        "pos": [
         29,
@@ -1559,6 +1591,8 @@
       {
        "id": "cc-2f-item-fullrestore-33-12",
        "category": "item",
+       "item": "full_restore",
+       "hidden": false,
        "name": "Full Restore",
        "pos": [
         33,
@@ -1806,6 +1840,8 @@
       {
        "id": "cc-b1f-item-ultraball-31-9",
        "category": "item",
+       "item": "ultra_ball",
+       "hidden": false,
        "name": "Ultra Ball",
        "pos": [
         31,
@@ -1816,6 +1852,8 @@
       {
        "id": "cc-b1f-item-maxrevive-32-2",
        "category": "item",
+       "item": "max_revive",
+       "hidden": false,
        "name": "Max Revive",
        "pos": [
         32,
@@ -2337,6 +2375,8 @@
       {
        "id": "sf-1f-item-iceheal-11-8",
        "category": "item",
+       "item": "ice_heal",
+       "hidden": false,
        "name": "Ice Heal",
        "pos": [
         11,
@@ -2584,6 +2624,8 @@
       {
        "id": "sf-b1f-item-waterstone-19-18",
        "category": "item",
+       "item": "water_stone",
+       "hidden": false,
        "name": "Water Stone",
        "pos": [
         19,
@@ -2594,6 +2636,8 @@
       {
        "id": "sf-b1f-item-revive-24-14",
        "category": "item",
+       "item": "revive",
+       "hidden": false,
        "name": "Revive",
        "pos": [
         24,
@@ -2863,6 +2907,8 @@
       {
        "id": "sf-b2f-item-bigpearl-18-15",
        "category": "item",
+       "item": "big_pearl",
+       "hidden": false,
        "name": "Big Pearl",
        "pos": [
         18,
@@ -3122,6 +3168,8 @@
       {
        "id": "sf-b3f-item-nugget-5-12",
        "category": "item",
+       "item": "nugget",
+       "hidden": true,
        "name": "Nugget",
        "pos": [
         5,
@@ -3292,6 +3340,8 @@
       {
        "id": "sf-b4f-item-ultraball-22-19",
        "category": "item",
+       "item": "ultra_ball",
+       "hidden": false,
        "name": "Ultra Ball",
        "pos": [
         22,
@@ -3302,6 +3352,8 @@
       {
        "id": "sf-b4f-item-water_stone-13-8",
        "category": "item",
+       "item": "water_stone",
+       "hidden": true,
        "name": "Water Stone",
        "pos": [
         13,
