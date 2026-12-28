@@ -517,6 +517,76 @@
   color: var(--accent-strong);
 }
 
+/* Coleta por área: grade clicável de áreas e detalhe da área selecionada. */
+.coleta-controls {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.coleta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.coleta-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.coleta-card:hover,
+.coleta-card:focus-visible {
+  border-color: var(--accent-strong);
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 1px;
+}
+
+.coleta-card.is-selected {
+  border-color: var(--accent-strong);
+  box-shadow: inset 0 0 0 2px var(--accent-strong);
+  background: var(--surface-2);
+}
+
+.coleta-card.is-off {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.coleta-card-name {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.coleta-card small {
+  color: var(--muted);
+}
+
+.coleta-detail {
+  margin-top: 2px;
+}
+
+.coleta-detail-title {
+  margin: 14px 0 0;
+  font-size: 15px;
+}
+
+.coleta-sub {
+  margin: 6px 0 0;
+  font-size: 16px;
+}
+
 @media (max-width: 560px) {
   .prof-result-head {
     align-items: flex-start;

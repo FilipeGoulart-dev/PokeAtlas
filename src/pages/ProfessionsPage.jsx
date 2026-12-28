@@ -33,6 +33,7 @@ import { PROFESSION_ART } from '../data/professionArt.js';
 import { PROFESSION_ITEM_ART } from '../data/professionItemArt.js';
 import { PUE_ITEM_ART_CATALOGUE } from '../data/pueItemArtCatalogue.js';
 import { formatNumber, getStoredLang } from '../i18n.js';
+import ColetaAreasSection from './ColetaAreasSection.jsx';
 import './ProfessionsPage.css';
 
 // Profissões (#profissoes): guia das 8 profissões do PUE e a Mesa de
@@ -664,6 +665,8 @@ export default function ProfessionsPage() {
       ) : (
         <p className="prof-empty">Nenhum item selecionado. Busque um item fabricável acima.</p>
       )}
+
+      <ColetaAreasSection />
 
       <h2 className="prof-h2">
         <Calculator size={19} /> Calculadora de XP

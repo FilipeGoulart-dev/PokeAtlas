@@ -88,6 +88,41 @@ test('Minhas profissões persiste no localStorage e marca as etapas', async ({ p
   await expect(page.locator('.prof-mine-slot input').first()).toHaveValue('50');
 });
 
+test('Coleta por área: título, texto honesto e grade clicável quando há dados', async ({
+  page,
+}) => {
+  await page.goto('/#profissoes');
+  await expect(page.getByRole('heading', { name: 'Coleta por área' })).toBeVisible({
+    timeout: 30000,
+  });
+  // Texto honesto: os materiais PODEM aparecer, sem promessa de presença, e a
+  // recarga é de 12 minutos jogados. Nada de travessão no texto da seção.
+  const sectionText = await page
+    .locator('.prof-page')
+    .innerText();
+  expect(sectionText).toContain('podem aparecer');
+  expect(sectionText).toContain('12 minutos jogados');
+  expect(sectionText).not.toContain('—');
+  const cards = page.locator('.coleta-card');
+  const count = await cards.count();
+  if (count > 0) {
+    // Com o dataset do back-end, clicar numa área abre o detalhe dela com os
+    // materiais possíveis, cada um com nome e nível.
+    await cards.first().click();
+    await expect(page.locator('.coleta-detail')).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Materiais que podem aparecer' }),
+    ).toBeVisible();
+    const firstRow = page.locator('.coleta-detail .prof-flat-row').first();
+    await expect(firstRow).toBeVisible();
+    await expect(firstRow.locator('.prof-flat-name strong')).not.toHaveText('');
+    await expect(firstRow).toContainText(/Nível \d+/);
+  } else {
+    // Sem o dataset ainda, a página avisa que a lista está sendo preparada.
+    await expect(page.getByText(/lista de áreas desta versão está sendo preparada/)).toBeVisible();
+  }
+});
+
 test('nav lateral leva às Profissões', async ({ page }) => {
   await page.goto('/#pokedex');
   await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
