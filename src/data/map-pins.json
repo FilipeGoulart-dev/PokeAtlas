@@ -15,7 +15,7 @@
    "registrosPesca": 658,
    "locaisNadadores": 46,
    "registrosNadadores": 254,
-   "obtencoesTm": 54,
+   "obtencoesTm": 57,
    "tmsSemObtencao": 1,
    "segredos": 6,
    "pedidos": 38,
@@ -1275,7 +1275,13 @@
      ]
     }
    ],
-   "tms": [],
+   "tms": [
+    {
+     "id": "tm05_roar",
+     "name": "TM05 Roar",
+     "obtain": "Rota 4, item no chão"
+    }
+   ],
    "secrets": [],
    "requests": [
     {
@@ -2054,7 +2060,13 @@
      ]
     }
    ],
-   "tms": [],
+   "tms": [
+    {
+     "id": "tm45",
+     "name": "TM45 Attract",
+     "obtain": "Rota 24, item no chão"
+    }
+   ],
    "secrets": [],
    "requests": [],
    "trainers": []
@@ -2878,7 +2890,13 @@
      ]
     }
    ],
-   "tms": [],
+   "tms": [
+    {
+     "id": "tm43",
+     "name": "TM43 X-Scissor",
+     "obtain": "Rota 25, item no chão"
+    }
+   ],
    "secrets": [],
    "requests": [
     {
