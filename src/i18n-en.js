@@ -1,5 +1,9 @@
 import { EN_MAPS } from './i18n-maps-en.js';
 import { EN_REQUESTS } from './i18n-requests-en.js';
+import { EN_DEX } from './i18n-dex-en.js';
+import { EN_LOC } from './i18n-loc-en.js';
+import { EN_MOVES_ITEMS } from './i18n-moves-en.js';
+import { EN_UI } from './i18n-ui-en.js';
 // Dicionário PT-BR → EN da interface do PokéAtlas.
 // Gerado a partir das strings exibidas pela wiki (interface, ferramentas e
 // guia), incluindo nomes/descrições EN de golpes e itens dos datasets.
@@ -8,6 +12,15 @@ import { EN_REQUESTS } from './i18n-requests-en.js';
 export const EN_DICTIONARY = {
   ...EN_MAPS,
   ...EN_REQUESTS,
+  ...EN_DEX,
+  ...EN_LOC,
+  ...EN_MOVES_ITEMS,
+  ...EN_UI,
+  // Correções da frente de tradução (formas-fonte que só aparecem compostas
+  // ou fragmentadas na renderização):
+  'ESTRADA DA': 'ROAD',
+  'itens de luta': 'battle items',
+  Pokébolas: 'Poké Balls',
   "Novidades desde a 1.0.2 até a 1.0.11": "What changed from 1.0.2 to 1.0.11",
   "insígnias. Nessas áreas, o nível selvagem vai de até três níveis abaixo do Pokémon mais forte da sua equipe ao nível dele, com piso no nível 2 e teto conforme o progresso.": "badges. In these areas, wild Pokémon range from up to three levels below your strongest party member to the same level. The minimum is level 2, and the cap depends on your progress.",
   "São até": "You can prepare up to",
@@ -1569,14 +1582,14 @@ export const EN_DICTIONARY = {
   'Corte Aéreo': 'Air Cutter',
   'Cortina de Fumaça': 'Smokescreen',
   'Cozinha de Campo 1': 'Field Kitchen 1',
-  'Cozinha de Campo 2': 'Cozinha de Campo 2',
+  'Cozinha de Campo 2': "Field Kitchen 2",
   'Cozinha de Campo 3': 'Field Kitchen 3',
   Creche: 'Daycare',
   'Creche · registro manual': 'Day Care · manual record',
   'CRECHE DA ROTA 5': 'ROUTE 5 DAY CARE',
   'Creche e Talentos': 'Daycare and Talents',
   'creche ocupada': 'Day Care occupied',
-  'creche vazia': 'empty Day Care',
+  'creche vazia': "Day Care empty",
   'Creche vazia no resumo importado.': 'Empty Day Care in the imported summary.',
   'Creche, ovos e herança': 'Day Care, eggs and inheritance',
   'Cria uma névoa escura que elimina todas as mudanças de atributos dos Pokémon em batalha.':
@@ -4294,7 +4307,7 @@ export const EN_DICTIONARY = {
   'Página atual:': 'Current page:',
   'Página da Pokédex de Red': "Red's Pokédex page",
   Paleontólogo: 'Paleontologist',
-  'Pallet · Bosque de Pallet · Lavender': 'Pallet · Bosque de Pallet · Lavender',
+  'Pallet · Bosque de Pallet · Lavender': "Pallet · Pallet Grove · Lavender",
   'Pallet Town · Laboratório de Oak': "Pallet Town · Oak's Lab",
   'Pancada Corporal': 'Body Slam',
   'Pano Ceifador': 'Reaper Cloth',
@@ -4982,6 +4995,11 @@ export const EN_DICTIONARY = {
   'Rota 119 · Hoenn': 'Route 119 · Hoenn',
   'Rota 12 · Fuchsia · Rota 19': 'Route 12 · Fuchsia · Route 19',
   'Rota 12, item no chão': 'Route 12, item on the ground',
+  'Presente do homem que perdeu no cassino, no restaurante de Celadon':
+    'Gift from the man who lost at the casino, at the Celadon restaurant',
+  'Rota 4, item no chão': 'Route 4, item on the ground',
+  'Rota 25, item no chão': 'Route 25, item on the ground',
+  'Rota 24, item no chão': 'Route 24, item on the ground',
   'Rota 24': 'Route 24',
   'Rota 26': 'Route 26',
   'Rota 3 Sul · Prado da Lua': 'Route 3 South · Prado da Lua',
@@ -6508,7 +6526,7 @@ export const EN_DICTIONARY = {
   'Galeria oeste': 'West gallery',
   Sul: 'South',
   'Câmara do Capataz': "Foreman's chamber",
-  'Pedreira do Bruno': "Bruno's quarry",
+  'Pedreira do Bruno': "Bruno's Quarry",
   'A usina abandonada por dentro, desenhada da grade de tiles do jogo: o Zapdos na sala oeste, itens, Electrode disfarçados de Pokébola e as saídas para a Rota 10. Toque num pino para ver o que há ali.':
     'The abandoned plant from inside, drawn from the game tile grid: Zapdos in the west room, items, Electrode disguised as Poké Balls and the exits to Route 10. Tap a pin to see what is there.',
   'A Power Plant não tem subzonas nomeadas nos dados do jogo, então não há camada de sublocais aqui. A tabela do pátio é da área externa cercada, fora deste desenho.':
@@ -7138,7 +7156,7 @@ export const EN_DICTIONARY = {
   'Creche Pokémon': 'Pokémon Day Care',
   'Creche Pokémon a oeste da estrada: para deixar um Pokémon, fale com a velhinha lá dentro. Os hóspedes ficam no cercado a oeste, junto ao canal e à lagoa.':
     'Pokémon Day Care west of the road: to leave a Pokémon, talk to the old lady inside. The boarders stay in the yard to the west, by the canal and the pond.',
-  'Casa do Caminho Subterrâneo': 'Underground Path cottage',
+  'Casa do Caminho Subterrâneo': "Underground Path house",
   'Casa do Caminho Subterrâneo, no ramal leste da estrada: o túnel passa por baixo de Saffron City até Vermilion City.':
     'Underground Path cottage, on the road’s east branch: the tunnel runs under Saffron City to Vermilion City.',
   'Persian da Purring Glade': 'Purring Glade Persian',
@@ -7378,7 +7396,7 @@ export const EN_DICTIONARY = {
   'Vila Pallet': 'Pallet Town',
   bosques: 'groves',
   'campo do Professor Carvalho': "Professor Oak's field",
-  'Bosque de Pallet': 'Pallet Woods',
+  'Bosque de Pallet': "Pallet Grove",
   clareiras: 'clearings',
   'gramados da cidade': 'city lawns',
   'Piso da Pedreira': 'Quarry Floor',
@@ -10871,9 +10889,9 @@ export const EN_DICTIONARY = {
   'Pode gerar ovo na Creche.': 'Can produce an egg at the Daycare.',
   'Não gera ovo na Creche.': 'Cannot produce an egg at the Daycare.',
   'lendário ou mítico não gera ovo na Creche':
-    'legendary or mythical Pokémon do not produce eggs at the Daycare',
+    "legendary or mythical Pokémon don't produce an egg at the Day Care",
   'bebê não gera ovo; ele precisa evoluir primeiro':
-    'babies do not produce eggs; it must evolve first',
+    "a baby Pokémon cannot produce an egg; it needs to evolve first",
   'grupo “Não põe ovos”': '“No Eggs” group',
   'Cruza com os grupos:': 'Breeds with the groups:',
   'todos os grupos de quem pode gerar ovo (Ditto é o curinga).':
@@ -11189,7 +11207,7 @@ export const EN_DICTIONARY = {
   'Progresso da jornada': 'Journey progress',
   'Pokédex — capturados': 'Pokédex — caught',
   'Pokédex — vistos': 'Pokédex — seen',
-  'Pedidos concluídos': 'Requests completed',
+  'Pedidos concluídos': "Completed requests",
   'Selos do save': 'Save seals',
   conquistados: 'earned',
   Conquistado: 'Earned',
