@@ -21,6 +21,7 @@ import {
   Users,
   Wrench,
 } from 'lucide-react';
+import ColetaAreasSection from './ColetaAreasSection.jsx';
 import { MATERIALS, PROFESSIONS, RECIPES } from '../data/pueProfessionsData.js';
 import {
   craftsNeeded,
@@ -33,7 +34,6 @@ import { PROFESSION_ART } from '../data/professionArt.js';
 import { PROFESSION_ITEM_ART } from '../data/professionItemArt.js';
 import { PUE_ITEM_ART_CATALOGUE } from '../data/pueItemArtCatalogue.js';
 import { formatNumber, getStoredLang } from '../i18n.js';
-import ColetaAreasSection from './ColetaAreasSection.jsx';
 import { resolveBallOutputName } from '../ballNames.js';
 import './ProfessionsPage.css';
 
