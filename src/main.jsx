@@ -64,7 +64,6 @@ import { MAX_TEAM } from './teamBuilder.js';
 import { FISHING_EXCLUSIVE_IDS } from './fishingExclusive.js';
 import { saveStatusSets } from './saveStatusSets.js';
 import Pokeball from './components/Pokeball.jsx';
-import { localSprite, pokemonSprite } from './pokemonSprites.js';
 import Modal from './components/Modal.jsx';
 import PokemonDetail from './components/PokemonDetail.jsx';
 import SettingsModal from './components/SettingsModal.jsx';
@@ -434,39 +433,39 @@ function App() {
     [
       'EXPLORAR',
       [
-        ['pokedex', 'Pokédex', BookOpen, 25],
-        ['map', 'Mapa de encontros', Map, 16],
-        ['roteiro', 'Roteiro de captura', Target, 133],
-        ['agua', 'Pesca e nadadores', Fish, 129],
-        ['montarias', 'Guia de Montarias', Compass, 150],
-        ['treinamento', 'Locais de treinamento por tipo', Dumbbell, 100],
-        ['profissoes', 'Profissões', Hammer, 150],
-        ['guide', 'Guia da jornada', Compass, 1],
+        ['pokedex', 'Pokédex', BookOpen],
+        ['map', 'Mapa de encontros', Map],
+        ['roteiro', 'Roteiro de captura', Target],
+        ['agua', 'Pesca e nadadores', Fish],
+        ['montarias', 'Guia de Montarias', Compass],
+        ['treinamento', 'Locais de treinamento por tipo', Dumbbell],
+        ['profissoes', 'Profissões', Hammer],
+        ['guide', 'Guia da jornada', Compass],
       ],
     ],
     [
       'BATALHA',
       [
-        ['leaders', 'Líderes e adversários', Shield, 95],
-        ['team', 'Montador de equipe', Users, 6],
-        ['tools', 'Ferramentas de batalha', Calculator, 150],
+        ['leaders', 'Líderes e adversários', Shield],
+        ['team', 'Montador de equipe', Users],
+        ['tools', 'Ferramentas de batalha', Calculator],
       ],
     ],
     [
       'REFERÊNCIA',
       [
-        ['moves', 'Golpes', Swords, 68],
-        ['items', 'Itens', Backpack, 52],
-        ['breeding', 'PokeCriação', Egg, 113],
+        ['moves', 'Golpes', Swords],
+        ['items', 'Itens', Backpack],
+        ['breeding', 'PokeCriação', Egg],
       ],
     ],
     [
       'VOCÊ',
       [
-        ['quiz', 'Quem é esse Pokémon?', HelpCircle, 132],
-        ['trainer', 'Meu treinador', Award, 26],
-        ['pos-liga', 'Depois da Liga', Trophy, 150],
-        ['favorites', 'Meus favoritos', Heart, 39],
+        ['quiz', 'Quem é esse Pokémon?', HelpCircle],
+        ['trainer', 'Meu treinador', Award],
+        ['pos-liga', 'Depois da Liga', Trophy],
+        ['favorites', 'Meus favoritos', Heart],
       ],
     ],
   ];
@@ -564,7 +563,7 @@ function App() {
           {navGroups.map(([group, items]) => (
             <div className="nav-group" key={group} role="group" aria-label={group}>
               <span className="nav-group-label">{group}</span>
-              {items.map(([id, label, Icon, spriteId]) => (
+              {items.map(([id, label, Icon]) => (
                 <button
                   key={id}
                   className={navPage === id ? 'nav-link nav-card active' : 'nav-link nav-card'}
@@ -573,19 +572,6 @@ function App() {
                 >
                   <Icon size={19} />
                   <span className="nav-card-label">{label}</span>
-                  {spriteId && (
-                    <span className="nav-card-sprite" aria-hidden="true">
-                      {/* PNG local quando existe: menu não depende do CDN. */}
-                      <img
-                        src={localSprite(spriteId) ?? pokemonSprite(spriteId, true)}
-                        alt=""
-                        loading="lazy"
-                        onError={(event) => {
-                          event.currentTarget.style.display = 'none';
-                        }}
-                      />
-                    </span>
-                  )}
                   {id === 'pokedex' ? (
                     <span className="nav-count">{pokemon.length}</span>
                   ) : id === 'favorites' && favorites.length > 0 ? (

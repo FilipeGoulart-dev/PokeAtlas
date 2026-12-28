@@ -24,6 +24,24 @@ test('os atalhos do guia e da ficha preservam os destinos e a espécie', async (
   await expect(page.locator('.daycare-egg')).toContainText('Pichu');
 });
 
+test('os itens do menu lateral mostram só ícone temático e texto, sem imagem de Pokémon', async ({
+  page,
+}) => {
+  await page.goto('/#pokedex');
+  await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
+  const nav = page.locator('#atlas-sidebar nav');
+  await expect(nav.getByRole('button', { name: /Pokédex/ })).toBeVisible();
+  // Nenhum item do menu carrega imagem de Pokémon.
+  await expect(nav.locator('.nav-link img')).toHaveCount(0);
+  // Cada item mantém o ícone temático (SVG) ao lado do texto.
+  const links = nav.locator('.nav-link');
+  const total = await links.count();
+  expect(total).toBeGreaterThan(0);
+  for (let i = 0; i < total; i += 1) {
+    await expect(links.nth(i).locator('svg').first()).toBeAttached();
+  }
+});
+
 test('o elenco do líder vai ao simulador e mantém a seleção entre as abas', async ({ page }) => {
   await page.goto('/#leaders');
   await page.getByRole('link', { name: 'Simular contra Brock' }).click();

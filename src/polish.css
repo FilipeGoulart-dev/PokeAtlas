@@ -721,7 +721,7 @@
   border-radius: 10px;
 }
 
-/* ---------- Menu lateral em cartões com imagens ---------- */
+/* ---------- Menu lateral em cartões ---------- */
 .sidebar .nav-link.nav-card {
   position: relative;
   overflow: hidden;
@@ -739,33 +739,14 @@
     background 0.16s ease;
 }
 .sidebar .nav-link.nav-card > svg,
-.sidebar .nav-link.nav-card > span:not(.nav-count):not(.nav-card-sprite),
+.sidebar .nav-link.nav-card > span:not(.nav-count),
 .sidebar .nav-link.nav-card .nav-count {
   position: relative;
   z-index: 2;
 }
-.nav-card-sprite {
-  position: static;
-  z-index: 1;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  margin-left: auto;
-  pointer-events: none;
-  opacity: 0.92;
-  filter: saturate(1.05);
-}
-.nav-card-sprite img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
 .sidebar .nav-link.nav-card:hover {
   border-color: color-mix(in srgb, var(--orange) 55%, var(--line));
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
-}
-.sidebar .nav-link.nav-card:hover .nav-card-sprite {
-  opacity: 1;
 }
 .sidebar .nav-link.nav-card.active {
   border-color: color-mix(in srgb, var(--orange) 70%, var(--line));
@@ -773,9 +754,6 @@
   box-shadow:
     inset 3px 0 0 var(--orange),
     0 6px 16px rgb(0 0 0 / 0.08);
-}
-.sidebar .nav-link.nav-card.active .nav-card-sprite {
-  opacity: 0.9;
 }
 .sidebar .nav-link.nav-card:focus-visible {
   outline: 3px solid var(--orange);
@@ -946,7 +924,6 @@
   .save-shiny-rows li,
   .talent-planner-row,
   .sidebar .nav-link.nav-card,
-  .nav-card-sprite,
   .achievement-grid li,
   .nuzlocke-filter {
     transition: none;
