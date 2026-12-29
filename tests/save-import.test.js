@@ -266,3 +266,17 @@ test('resumo guarda relógio do jogo e zonas visitadas para a Caça Alfa, com id
   assert.equal(restoredLegacy.relogio_jogo_minutos, null);
   assert.deepEqual(restoredLegacy.zonas_visitadas, []);
 });
+
+test('save summary tolerates absent and invalid timestamps without losing the trainer', () => {
+  for (const saved_at of [undefined, null, '', '  ', 'invalid', false, 1e20, -1e20]) {
+    const summary = extractSaveSummary({ saved_at, state: { player_name: 'Synthetic' } });
+    assert.equal(summary.save_gravado_em, null);
+    assert.equal(summary.treinador.nome, 'Synthetic');
+  }
+  for (const saved_at of [1767225600, '1767225600']) {
+    assert.equal(
+      extractSaveSummary({ saved_at, state: {} }).save_gravado_em,
+      '2026-01-01T00:00:00.000Z',
+    );
+  }
+});

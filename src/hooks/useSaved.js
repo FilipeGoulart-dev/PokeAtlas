@@ -1,3 +1,4 @@
+import { getAtlasStorage } from '../atlasStorage.js';
 import { useEffect, useState } from 'react';
 
 // Estado persistido no localStorage com validação de tipo do valor salvo.
@@ -5,7 +6,7 @@ import { useEffect, useState } from 'react';
 export function useSaved(key, initial, sanitize) {
   const [value, setValue] = useState(() => {
     try {
-      const v = JSON.parse(localStorage.getItem(key));
+      const v = JSON.parse(getAtlasStorage().getItem(key));
       if (sanitize) return sanitize(v);
       return Array.isArray(initial)
         ? Array.isArray(v)
@@ -20,7 +21,7 @@ export function useSaved(key, initial, sanitize) {
   });
   useEffect(() => {
     try {
-      localStorage.setItem(key, JSON.stringify(value));
+      getAtlasStorage().setItem(key, JSON.stringify(value));
     } catch {}
   }, [key, value]);
   return [value, setValue];

@@ -1,3 +1,4 @@
+import { getAtlasStorage } from './atlasStorage.js';
 import { useEffect, useMemo, useState } from 'react';
 import {
   ChevronLeft,
@@ -30,7 +31,7 @@ export const heroPokemon = [
 const STORAGE_KEY = 'pokeatlas-hero-pokemon';
 const loadSelection = () => {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    const saved = JSON.parse(getAtlasStorage().getItem(STORAGE_KEY));
     if (Array.isArray(saved)) {
       const valid = saved
         .filter((id) => heroPokemon.some((pokemon) => pokemon.id === id))

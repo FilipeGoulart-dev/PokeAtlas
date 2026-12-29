@@ -1,7 +1,18 @@
 import React, { useState } from 'react';
+import { isAtlasPreview } from '../atlasStorage.js';
 import { RefreshCw } from 'lucide-react';
 import { checkForAppUpdate, dataVersionOf } from '../appUpdate.js';
 import release from '../data/pue-release.json' with { type: 'json' };
+
+async function checkProductionWorker() {
+  if (isAtlasPreview) return;
+  try {
+    const registration = await navigator.serviceWorker?.getRegistration?.();
+    await registration?.update?.();
+  } catch {
+    // A comparação por fetch funciona mesmo sem atualizar o service worker.
+  }
+}
 
 // Botão "Buscar atualizações" do menu lateral, logo abaixo de "Sobre o
 // projeto" — pedido do Filipe para o visitante atualizar o próprio site:
@@ -19,12 +30,7 @@ export default function UpdateCheckButton() {
     // Dá ao service worker a chance de assumir a versão nova antes do
     // reload; o reload usa uma URL com carimbo para não reaproveitar o
     // index guardado em cache.
-    try {
-      const registration = await navigator.serviceWorker?.getRegistration?.();
-      await registration?.update?.();
-    } catch {
-      // Sem service worker (preview/dev), o reload carimbado basta.
-    }
+    await checkProductionWorker();
     const url = new URL(import.meta.env.BASE_URL, window.location.origin);
     url.searchParams.set('atualizado', String(Date.now()));
     url.hash = window.location.hash;
@@ -41,12 +47,7 @@ export default function UpdateCheckButton() {
     // Antes de comparar, pede ao service worker que procure versão
     // nova: se houver, ele baixa o precache novo e o aviso de nova
     // versão (PwaPrompts) também aparece.
-    try {
-      const registration = await navigator.serviceWorker?.getRegistration?.();
-      await registration?.update?.();
-    } catch {
-      // Sem service worker, a comparação por fetch segue sozinha.
-    }
+    await checkProductionWorker();
     const result = await checkForAppUpdate({
       fetchFn: (url, options) => window.fetch(url, options),
       doc: document,

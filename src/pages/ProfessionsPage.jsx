@@ -1,3 +1,4 @@
+import { getAtlasStorage } from '../atlasStorage.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Award,
@@ -179,7 +180,7 @@ function ItemIcon({ id, size = 40 }) {
 
 function loadMine() {
   try {
-    const raw = globalThis.localStorage?.getItem(MINE_KEY);
+    const raw = getAtlasStorage()?.getItem(MINE_KEY);
     const parsed = raw ? JSON.parse(raw) : null;
     if (parsed && typeof parsed === 'object') {
       const slot = (value) => ({
@@ -279,7 +280,7 @@ export default function ProfessionsPage() {
   const [mine, setMine] = useState(loadMine);
   useEffect(() => {
     try {
-      globalThis.localStorage?.setItem(MINE_KEY, JSON.stringify(mine));
+      getAtlasStorage()?.setItem(MINE_KEY, JSON.stringify(mine));
     } catch {
       // Sem armazenamento: o filtro vale só para a sessão.
     }

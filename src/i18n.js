@@ -1,3 +1,4 @@
+import { getAtlasStorage } from './atlasStorage.js';
 // Internacionalização do PokéAtlas (PT-BR padrão, EN opcional).
 //
 // Arquitetura: o português continua sendo a língua-fonte da interface e dos
@@ -23,7 +24,7 @@ export function normalizeLang(value) {
 
 export function getStoredLang(storage) {
   try {
-    const store = storage ?? globalThis.localStorage;
+    const store = storage ?? getAtlasStorage();
     return normalizeLang(store?.getItem(LANG_KEY));
   } catch {
     return 'pt-BR';
@@ -32,7 +33,7 @@ export function getStoredLang(storage) {
 
 export function setStoredLang(lang, storage) {
   try {
-    const store = storage ?? globalThis.localStorage;
+    const store = storage ?? getAtlasStorage();
     store?.setItem(LANG_KEY, normalizeLang(lang));
   } catch {
     // Sem armazenamento (modo privado etc.) o idioma vale só para a sessão.

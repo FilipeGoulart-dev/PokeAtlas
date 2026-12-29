@@ -1,3 +1,4 @@
+import { getAtlasStorage } from './atlasStorage.js';
 import { sanitizePokemonIds } from './pokedex.js';
 import { sanitizeTeam } from './teamBuilder.js';
 
@@ -26,7 +27,7 @@ function storageKeys(storage) {
 }
 
 /** Monta o objeto de backup com todas as chaves `pokeatlas-*`. */
-export function createBackup(storage = globalThis.localStorage, now = new Date()) {
+export function createBackup(storage = getAtlasStorage(), now = new Date()) {
   const data = {};
   for (const key of storageKeys(storage)) {
     const raw = storage.getItem(key);
@@ -90,12 +91,57 @@ export function parseBackup(input) {
   };
 }
 
+export class BackupRestoreError extends Error {
+  constructor(cause, recovered) {
+    super('Não foi possível restaurar o backup.', { cause });
+    this.recovered = recovered;
+  }
+}
+
 /** Substitui o progresso salvo pelo conteúdo do backup. */
-export function applyBackup(backup, storage = globalThis.localStorage) {
+export function applyBackup(backup, storage) {
   const clean = parseBackup(backup);
-  for (const key of storageKeys(storage)) storage.removeItem(key);
-  for (const [key, value] of Object.entries(clean.data))
-    storage.setItem(key, JSON.stringify(value));
+  const entries = Object.entries(clean.data).map(([key, value]) => {
+    const raw = JSON.stringify(value);
+    if (raw === undefined) throw new Error('Formato de backup inválido.');
+    return [key, raw];
+  });
+
+  const original = new Map();
+  const removed = new Set();
+  const written = new Set();
+  try {
+    storage ??= getAtlasStorage();
+    for (const key of storageKeys(storage)) original.set(key, storage.getItem(key));
+    for (const key of original.keys()) {
+      storage.removeItem(key);
+      removed.add(key);
+    }
+    for (const [key, raw] of entries) {
+      storage.setItem(key, raw);
+      written.add(key);
+    }
+  } catch (cause) {
+    let recovered = true;
+    // Libera o espaço ocupado pela nova gravação antes de repor os valores brutos.
+    for (const key of written) {
+      try {
+        storage.removeItem(key);
+      } catch {
+        if (!removed.has(key)) recovered = false;
+      }
+    }
+    for (const key of removed) {
+      const raw = original.get(key);
+      if (raw === null) continue;
+      try {
+        storage.setItem(key, raw);
+      } catch {
+        recovered = false;
+      }
+    }
+    throw new BackupRestoreError(cause, recovered);
+  }
   return clean;
 }
 

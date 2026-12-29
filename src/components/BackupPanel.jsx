@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import {
   applyBackup,
+  BackupRestoreError,
   backupFileName,
   createBackup,
   decodeTransferCode,
@@ -76,7 +77,18 @@ export default function BackupPanel({ flash }) {
   }
 
   function confirmImport() {
-    applyBackup(pending);
+    setError('');
+    try {
+      applyBackup(pending);
+    } catch (cause) {
+      const recovered = cause instanceof BackupRestoreError && cause.recovered;
+      setError(
+        recovered
+          ? 'Não foi possível restaurar o backup. O progresso anterior foi preservado.'
+          : 'Não foi possível restaurar o backup. Confira o progresso salvo antes de tentar de novo.',
+      );
+      return;
+    }
     flash('Progresso restaurado! Recarregando…');
     setTimeout(() => window.location.reload(), 400);
   }

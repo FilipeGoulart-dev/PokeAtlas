@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="pokeatlas-base" content="%BASE_URL%" />
     <meta name="theme-color" content="#E3EAF1" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -26,14 +27,16 @@
     <script>
       // Apply the saved theme before the application or styles load (no light flash).
       (() => {
+        const base = document.querySelector('meta[name="pokeatlas-base"]').content;
+        const prefix = base === '/' || base === '/PokeAtlas/' ? '' : 'atlas-preview:' + base + ':';
         let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         try {
-          const saved = JSON.parse(localStorage.getItem('pokeatlas-dark'));
+          const saved = JSON.parse(localStorage.getItem(prefix + 'pokeatlas-dark'));
           if (typeof saved === 'boolean') dark = saved;
         } catch {}
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         try {
-          if (localStorage.getItem('pokeatlas-lang') === 'en') {
+          if (localStorage.getItem(prefix + 'pokeatlas-lang') === 'en') {
             document.documentElement.lang = 'en';
             document.title = 'PokéAtlas · Pokémon Ultimate Evolved Wiki';
           }
