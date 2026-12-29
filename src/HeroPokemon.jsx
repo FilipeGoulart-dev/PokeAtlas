@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { pad } from './lib.js';
 import { spriteCandidates, advanceSprite } from './pokemonSprites.js';
-import { pokemon as nationalPokemon } from './pokedex.js';
+import { pokemonById, sanitizePokemonIds } from './pokedex.js';
 
 // Lista inicial; a pessoa pode montar sua própria rotação com qualquer seleção daqui.
 export const heroPokemon = [
@@ -31,13 +31,11 @@ export const heroPokemon = [
 const STORAGE_KEY = 'pokeatlas-hero-pokemon';
 const loadSelection = () => {
   try {
-    const saved = JSON.parse(getAtlasStorage().getItem(STORAGE_KEY));
-    if (Array.isArray(saved)) {
-      const valid = saved
-        .filter((id) => heroPokemon.some((pokemon) => pokemon.id === id))
-        .slice(0, 6);
-      if (valid.length) return valid;
-    }
+    const valid = sanitizePokemonIds(JSON.parse(getAtlasStorage().getItem(STORAGE_KEY))).slice(
+      0,
+      6,
+    );
+    if (valid.length) return valid;
   } catch {
     /* Preferências inválidas usam a seleção padrão. */
   }
@@ -56,7 +54,7 @@ export default function HeroPokemon({ reduced, suspended }) {
       selectedIds
         .map((id) => {
           const featured = heroPokemon.find((entry) => entry.id === id);
-          const species = nationalPokemon.find((entry) => entry.id === id);
+          const species = pokemonById[id];
           return (
             featured ||
             (species ? { ...species, caption: 'Pokémon em destaque.', icon: Sparkles } : null)
@@ -67,9 +65,9 @@ export default function HeroPokemon({ reduced, suspended }) {
   );
   useEffect(() => {
     const syncSelection = (event) => {
-      const ids = event.detail;
-      if (Array.isArray(ids) && ids.length) {
-        setSelectedIds(ids.slice(0, 6));
+      const ids = sanitizePokemonIds(event.detail).slice(0, 6);
+      if (ids.length) {
+        setSelectedIds(ids);
         setIndex(0);
       }
     };

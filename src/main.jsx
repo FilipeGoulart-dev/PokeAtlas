@@ -340,18 +340,29 @@ function App() {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     menuCloseRef.current?.focus();
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setMenuOpen(false);
-        menuButtonRef.current?.focus();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', onKeyDown);
+      // Um diálogo aberto pelo menu assume o foco e o bloqueio de rolagem.
+      if (!document.activeElement?.closest('.modal')) menuButtonRef.current?.focus();
     };
   }, [menuOpen]);
+
+  function handleMenuKeys(event) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setMenuOpen(false);
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const controls = Array.from(
+      event.currentTarget.querySelectorAll('button:not(:disabled), a[href]'),
+    ).filter((control) => control.tabIndex >= 0 && control.getClientRects().length);
+    const edge = event.shiftKey ? controls[0] : controls.at(-1);
+    if (document.activeElement === edge) {
+      event.preventDefault();
+      (event.shiftKey ? controls.at(-1) : controls[0])?.focus();
+    }
+  }
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     document
@@ -525,8 +536,12 @@ function App() {
       <aside
         id="atlas-sidebar"
         className={`sidebar ${menuOpen ? 'menu-open' : ''}`}
+        role="dialog"
+        aria-label="Menu principal"
+        aria-modal={menuOpen || undefined}
         aria-hidden={!menuOpen}
         inert={!menuOpen}
+        onKeyDown={handleMenuKeys}
       >
         <div className="sidebar-heading">
           <a
@@ -550,10 +565,7 @@ function App() {
             type="button"
             className="icon-button sidebar-close"
             aria-label="Fechar menu"
-            onClick={() => {
-              setMenuOpen(false);
-              menuButtonRef.current?.focus();
-            }}
+            onClick={() => setMenuOpen(false)}
           >
             <X size={21} />
           </button>
@@ -646,14 +658,12 @@ function App() {
         <button
           type="button"
           className="menu-scrim"
-          aria-label="Fechar menu"
-          onClick={() => {
-            setMenuOpen(false);
-            menuButtonRef.current?.focus();
-          }}
+          aria-hidden="true"
+          tabIndex={-1}
+          onClick={() => setMenuOpen(false)}
         />
       )}
-      <div className="app-body">
+      <div className="app-body" inert={menuOpen}>
         <header className="topbar">
           <div className="topbar-leading">
             <button
@@ -1124,16 +1134,18 @@ function App() {
         />
       )}
       {about && <AboutModal onClose={() => setAbout(false)} />}
-      <PwaPrompts />
-      {toast && (
-        <div className="toast" role="status">
-          <CheckCircle2 size={19} />
-          {toast}
-          <button aria-label="Fechar aviso" onClick={() => setToast('')}>
-            <X size={15} />
-          </button>
-        </div>
-      )}
+      <div inert={menuOpen}>
+        <PwaPrompts />
+        {toast && (
+          <div className="toast" role="status">
+            <CheckCircle2 size={19} />
+            {toast}
+            <button aria-label="Fechar aviso" onClick={() => setToast('')}>
+              <X size={15} />
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

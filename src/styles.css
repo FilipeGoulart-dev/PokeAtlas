@@ -465,7 +465,6 @@ img {
   padding: 30px 38px 0;
 }
 .hero {
-  height: 313px;
   min-height: 313px;
   position: relative;
   isolation: isolate;
@@ -548,6 +547,7 @@ img {
 }
 .hero-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 13px;
   margin-top: 21px;
@@ -2137,10 +2137,12 @@ option {
 }
 .map-legend {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   margin-top: 14px;
-  font-size: 8px;
-  color: #9aa88f;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
 }
 .map-legend span {
   display: flex;
@@ -3100,7 +3102,7 @@ input[type='checkbox'] {
 }
 @media (min-width: 1450px) {
   .hero {
-    height: 345px;
+    min-height: 345px;
   }
   .hero-copy {
     padding: 35px 40px;
@@ -3275,7 +3277,6 @@ input[type='checkbox'] {
   }
   .hero {
     grid-template-columns: 1.3fr 1fr;
-    height: 304px;
     min-height: 304px;
   }
   .hero-art > img {
@@ -3825,7 +3826,6 @@ input[type='checkbox'] {
     padding: 20px 20px 0;
   }
   .hero {
-    height: auto;
     min-height: 0;
     grid-template-columns: 1fr;
   }
@@ -4163,7 +4163,6 @@ input[type='checkbox'] {
     padding: 0 17px;
   }
   .hero {
-    height: 371px;
     min-height: 371px;
     display: block;
   }
@@ -4615,8 +4614,7 @@ input[type='checkbox'] {
     padding: 7px;
   }
   .map-legend {
-    gap: 17px;
-    font-size: 7px;
+    gap: 8px 12px;
     margin-top: 12px;
   }
   .map-disclaimer {
@@ -5364,10 +5362,6 @@ input[type='checkbox'] {
 .map-drag-hint {
   color: var(--muted);
   font-size: 10px;
-}
-.map-legend {
-  flex-wrap: wrap;
-  gap: 12px;
 }
 .map-legend .legend-route-number {
   border-radius: 4px;
