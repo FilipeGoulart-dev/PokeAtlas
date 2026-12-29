@@ -115,3 +115,22 @@ test('legenda do mapa tem fonte legível e fica contida no mobile', async ({ pag
     }
   }
 });
+
+test('Preferências e Sobre assumem o foco e liberam a rolagem ao fechar', async ({ page }) => {
+  await page.goto('/#map');
+  const toggle = page.getByRole('button', { name: 'Abrir menu' });
+  const drawer = page.getByRole('dialog', { name: 'Menu principal' });
+  for (const action of ['Preferências', 'Sobre o projeto']) {
+    await toggle.click();
+    await drawer.getByRole('button', { name: action }).click();
+    const modal = page
+      .getByRole('dialog')
+      .filter({ has: page.getByRole('button', { name: 'Fechar janela' }) });
+    await expect(modal).toBeFocused();
+    await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
+    await page.keyboard.press('Escape');
+    await expect(modal).toHaveCount(0);
+    await expect(toggle).toBeFocused();
+    await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
+  }
+});
