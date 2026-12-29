@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="pokeatlas-base" content="/PokeAtlas/" />
     <meta name="theme-color" content="#E3EAF1" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -26,14 +27,16 @@
     <script>
       // Apply the saved theme before the application or styles load (no light flash).
       (() => {
+        const base = document.querySelector('meta[name="pokeatlas-base"]').content;
+        const prefix = base === '/' || base === '/PokeAtlas/' ? '' : 'atlas-preview:' + base + ':';
         let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         try {
-          const saved = JSON.parse(localStorage.getItem('pokeatlas-dark'));
+          const saved = JSON.parse(localStorage.getItem(prefix + 'pokeatlas-dark'));
           if (typeof saved === 'boolean') dark = saved;
         } catch {}
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         try {
-          if (localStorage.getItem('pokeatlas-lang') === 'en') {
+          if (localStorage.getItem(prefix + 'pokeatlas-lang') === 'en') {
             document.documentElement.lang = 'en';
             document.title = 'PokéAtlas · Pokémon Ultimate Evolved Wiki';
           }
@@ -44,10 +47,10 @@
     <title>PokéAtlas · Wiki de Pokémon Ultimate Evolved</title>
     <link rel="icon" type="image/svg+xml" href="/PokeAtlas/favicon.svg" />
     <link rel="apple-touch-icon" href="/PokeAtlas/icons/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/PokeAtlas/assets/index-CJWPFGwz.js"></script>
+    <script type="module" crossorigin src="/PokeAtlas/assets/index-CDa39g_9.js"></script>
     <link rel="modulepreload" crossorigin href="/PokeAtlas/assets/vendor-Dq3_EpIa.js">
     <link rel="modulepreload" crossorigin href="/PokeAtlas/assets/pokedex-data-BgqGGZtU.js">
-    <link rel="stylesheet" crossorigin href="/PokeAtlas/assets/index-DTx5FK3J.css">
+    <link rel="stylesheet" crossorigin href="/PokeAtlas/assets/index-DazD-8dO.css">
   <link rel="manifest" href="/PokeAtlas/manifest.webmanifest"></head>
   <body>
     <div id="root"></div>
