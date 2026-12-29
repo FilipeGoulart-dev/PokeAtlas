@@ -971,7 +971,7 @@ function App() {
             {page === 'montarias' && <MountsPage onPokemon={setSelected} />}
             {page === 'ditto' && <DittoPage onPokemon={setSelected} />}
             {page === 'treinamento' && <TrainingLocationsPage onPokemon={setSelected} />}
-            {page === 'profissoes' && <ProfessionsPage />}
+            {page === 'profissoes' && <ProfessionsPage section={route.split(/[/?]/)[1]} />}
             {page === 'trainer' && (
               <TrainerPage
                 key={route}

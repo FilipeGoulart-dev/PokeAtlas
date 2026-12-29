@@ -869,4 +869,8 @@ export const EN_UI = {
     'Could not restore the backup. Your previous progress was preserved.',
   'Não foi possível restaurar o backup. Confira o progresso salvo antes de tentar de novo.':
     'Could not restore the backup. Check your saved progress before trying again.',
+  'Seções de Profissões': 'Professions sections',
+  'Coleta por área': 'Gathering by area',
+  'Imagem do mapa indisponível. Selecione um destino na lista.':
+    'Map image unavailable. Select a destination from the list.',
 };

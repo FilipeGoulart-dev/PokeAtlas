@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { MATERIALS, RECIPES } from '../../src/data/pueProfessionsData.js';
+import { externalById, flattenRequirements } from '../../src/professions.js';
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('pokeatlas-onboarded', 'true'));
@@ -90,9 +92,7 @@ test('Minhas profissões persiste no localStorage e marca as etapas', async ({ p
   await page.locator('.prof-mine-slot select').first().selectOption({ index: 1 });
   await page.locator('.prof-mine-slot input').first().fill('50');
   await expect
-    .poll(() =>
-      page.evaluate(() => localStorage.getItem('pokeatlas-professions-mine')),
-    )
+    .poll(() => page.evaluate(() => localStorage.getItem('pokeatlas-professions-mine')))
     .toContain('"level":50');
   await page.reload();
   await expect(page.locator('.prof-mine-slot input').first()).toHaveValue('50');
@@ -107,9 +107,7 @@ test('Coleta por área: título, texto honesto e grade clicável quando há dado
   });
   // Texto honesto: os materiais PODEM aparecer, sem promessa de presença, e a
   // recarga é de 12 minutos jogados. Nada de travessão no texto da seção.
-  const sectionText = await page
-    .locator('.prof-page')
-    .innerText();
+  const sectionText = await page.locator('.prof-page').innerText();
   expect(sectionText).toContain('podem aparecer');
   expect(sectionText).toContain('12 minutos jogados');
   expect(sectionText).not.toContain('—');
@@ -120,9 +118,7 @@ test('Coleta por área: título, texto honesto e grade clicável quando há dado
     // materiais possíveis, cada um com nome e nível.
     await cards.first().click();
     await expect(page.locator('.coleta-detail')).toBeVisible();
-    await expect(
-      page.getByRole('heading', { name: 'Materiais que podem aparecer' }),
-    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Materiais que podem aparecer' })).toBeVisible();
     const firstRow = page.locator('.coleta-detail .prof-flat-row').first();
     await expect(firstRow).toBeVisible();
     await expect(firstRow.locator('.prof-flat-name strong')).not.toHaveText('');
@@ -148,4 +144,64 @@ test('busca global encontra a página de Profissões', async ({ page }) => {
   await input.fill('mesa de profissões');
   await page.getByRole('option', { name: /Profissões/ }).click();
   await expect(page).toHaveURL(/#profissoes/);
+});
+test('as 19 receitas com ingredientes externos exibem nomes e quantidades em PT e EN', async ({
+  page,
+}) => {
+  const recipes = RECIPES.map((recipe) => ({
+    recipe,
+    rows: flattenRequirements(recipe.id, 1),
+  })).filter(({ rows }) => rows.some((row) => row.kind === 'external'));
+  expect(recipes).toHaveLength(19);
+  for (const lang of ['pt', 'en']) {
+    await page.goto('/#profissoes/mesa');
+    await page.evaluate((lang) => localStorage.setItem('pokeatlas-lang', lang), lang);
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', lang === 'en' ? 'en' : 'pt-BR');
+    const recipeTitle = page.locator('.prof-result-head h3').first();
+    const rows = page.locator('.prof-page .prof-flat-list').first().locator('.prof-flat-row');
+    for (const { recipe, rows: requirements } of recipes) {
+      const name = (MATERIALS[recipe.sai]?.nome ?? recipe.saiNome)[lang];
+      await page.locator('.prof-browse-name').getByText(name, { exact: true }).click();
+      await expect(recipeTitle).toHaveText(name);
+      for (const item of requirements.filter(
+        (row) => row.kind === 'external' || recipe.sai === 'bento_atk',
+      )) {
+        const expected = (MATERIALS[item.materialId] ?? externalById[item.materialId]).nome[lang];
+        const row = rows.filter({ has: page.getByText(expected, { exact: true }) });
+        await expect(row.locator('.prof-flat-name strong')).toHaveText(expected);
+        await expect(row.locator('.prof-flat-qty')).toHaveText('×' + item.qty);
+      }
+    }
+  }
+});
+
+test('atalhos de profissões preservam a rota e focalizam as seções em PT/EN', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const lang of ['pt', 'en']) {
+    await page.setViewportSize(
+      lang === 'pt' ? { width: 1366, height: 768 } : { width: 390, height: 844 },
+    );
+    await page.goto('/#profissoes');
+    await page.evaluate((lang) => localStorage.setItem('pokeatlas-lang', lang), lang);
+    await page.reload();
+    const links = page.locator('.prof-shortcuts a');
+    const names =
+      lang === 'pt'
+        ? ['Mesa de Profissões', 'Minhas profissões', 'Coleta por área', 'Como funciona']
+        : ['Professions Workbench', 'My professions', 'Gathering by area', 'How it works'];
+    await expect(links).toHaveText(names);
+    for (const [index, section] of ['mesa', 'minhas', 'coleta', 'guia'].entries()) {
+      await links.nth(index).focus();
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(new RegExp('#profissoes/' + section + '$'));
+      await expect(page.locator('[id="profissoes/' + section + '"]')).toBeFocused();
+    }
+    const columns = await page
+      .locator('.prof-guide-grid')
+      .evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    expect(columns).toBe(lang === 'pt' ? 3 : 1);
+    await page.reload();
+    await expect(page.locator('[id="profissoes/guia"]')).toBeFocused();
+  }
 });

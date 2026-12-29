@@ -246,6 +246,15 @@ export default function WorldMap({
   const [selectedMarker, setSelectedMarker] = useState(null);
   const [zoom, setZoom] = useState(1);
   const [continental, setContinental] = useState(true);
+  const worldImage = atlasMapImage(continental ? 'world-continuous' : 'world');
+  const [failedWorldImage, setFailedWorldImage] = useState(null);
+  const worldImageFailed = failedWorldImage === worldImage;
+  useEffect(() => {
+    if (!worldImageFailed) return undefined;
+    const retry = () => setFailedWorldImage(null);
+    window.addEventListener('online', retry);
+    return () => window.removeEventListener('online', retry);
+  }, [worldImageFailed]);
   const worldRatio = continental ? continuousAspect : 16 / 9;
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [drag, setDrag] = useState(null);
@@ -904,11 +913,14 @@ export default function WorldMap({
               }}
             >
               <div className="pue-map-stage">
-                <img
-                  src={atlasMapImage(continental ? 'world-continuous' : 'world')}
-                  alt="Mapa 3D de Kanto do Pokémon Ultimate Evolved"
-                  draggable="false"
-                />
+                {!worldImageFailed && (
+                  <img
+                    src={worldImage}
+                    alt="Mapa 3D de Kanto do Pokémon Ultimate Evolved"
+                    draggable="false"
+                    onError={() => setFailedWorldImage(worldImage)}
+                  />
+                )}
                 {gpsCue && (
                   <div key={gpsCue.markerId} className="atlas-gps-grid" aria-hidden="true" />
                 )}
@@ -1120,6 +1132,11 @@ export default function WorldMap({
             </span>
             {!continental && worldControls}
           </div>
+          {worldImageFailed && !atlasView && (
+            <p className="map-drag-hint" role="status">
+              Imagem do mapa indisponível. Selecione um destino na lista.
+            </p>
+          )}
           {continental && !atlasView && worldControls}
           <div className="map-legend">
             <span>

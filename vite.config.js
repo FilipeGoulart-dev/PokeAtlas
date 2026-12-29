@@ -102,6 +102,19 @@ export default defineConfig(({ command, isPreview }) => ({
         navigateFallbackDenylist: [/^\/PokeAtlas\/preview(?:\/|$|\?)/],
         runtimeCaching: [
           {
+            // Mapas do atlas já visitados, sem baixar o lote completo na instalação.
+            // A arte pode mudar na mesma URL; quando online, atualiza em segundo plano.
+            urlPattern: ({ url }) =>
+              url.origin === self.location.origin &&
+              /^\/PokeAtlas\/maps\/hibrido\/[^/]+\.webp$/i.test(url.pathname),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'pokeatlas-atlas-webp-v1',
+              expiration: { maxEntries: 32, maxAgeSeconds: 30 * 24 * 60 * 60 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
             // Retratos de treinadores/adversários da produção: cache sob
             // demanda (são dezenas de MB no total, não cabem no precache).
             urlPattern: ({ url }) =>
