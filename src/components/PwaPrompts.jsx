@@ -1,3 +1,4 @@
+import { getAtlasStorage, isAtlasPreview } from '../atlasStorage.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { Download, RefreshCw, WifiOff, X } from 'lucide-react';
 import {
@@ -19,7 +20,7 @@ export default function PwaPrompts() {
   const [installPrompt, setInstallPrompt] = useState(null);
   const [dismissedAt, setDismissedAt] = useState(() => {
     try {
-      return parseDismissedAt(localStorage.getItem(INSTALL_DISMISSED_KEY));
+      return parseDismissedAt(getAtlasStorage().getItem(INSTALL_DISMISSED_KEY));
     } catch {
       return null;
     }
@@ -29,6 +30,7 @@ export default function PwaPrompts() {
   const offlineTimer = useRef(null);
 
   useEffect(() => {
+    if (isAtlasPreview) return;
     const onBeforeInstall = (event) => {
       // Segura o prompt do navegador para oferecer no nosso botão, no
       // nosso tempo — sem o banner automático interrompendo a leitura.
@@ -69,7 +71,7 @@ export default function PwaPrompts() {
     const now = Date.now();
     setDismissedAt(now);
     try {
-      localStorage.setItem(INSTALL_DISMISSED_KEY, String(now));
+      getAtlasStorage().setItem(INSTALL_DISMISSED_KEY, String(now));
     } catch {
       // Sem localStorage o convite volta na próxima visita; nada quebra.
     }

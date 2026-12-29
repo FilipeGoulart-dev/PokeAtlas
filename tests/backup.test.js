@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   applyBackup,
+  BackupRestoreError,
   backupFileName,
   createBackup,
   decodeTransferCode,
@@ -9,6 +10,8 @@ import {
   encodeTransferCode,
   parseBackup,
 } from '../src/backup.js';
+
+import { createAtlasStorage } from '../src/atlasStorage.js';
 
 function fakeStorage(initial = {}) {
   const map = new Map(Object.entries(initial));
@@ -110,4 +113,77 @@ test('backup mantém capturas, favoritos e equipe de todas as gerações, sem ID
     'pokeatlas-team': [1025, 152, 1, 700, 445, 25],
     'pokeatlas-progress': [2, 10],
   });
+});
+
+test('preview exports and replaces only its own progress on a shared origin', () => {
+  const origin = sample();
+  const preview = createAtlasStorage(origin, 'atlas-preview:/PokeAtlas/preview/pr-1/:');
+  const otherPreview = createAtlasStorage(origin, 'atlas-preview:/PokeAtlas/preview/pr-2/:');
+  const production = origin.dump();
+  otherPreview.setItem('pokeatlas-caught', '[9]');
+  assert.equal(preview.getItem('pokeatlas-caught'), null);
+  preview.setItem('pokeatlas-favorites', '[6]');
+  assert.deepEqual(createBackup(preview).data, { 'pokeatlas-favorites': [6] });
+  applyBackup({ app: 'PokeAtlas', format: 1, data: { 'pokeatlas-caught': [25] } }, preview);
+  assert.deepEqual(createBackup(preview).data, { 'pokeatlas-caught': [25] });
+  assert.equal(otherPreview.getItem('pokeatlas-caught'), '[9]');
+  for (const [key, value] of Object.entries(production)) assert.equal(origin.getItem(key), value);
+});
+
+test('restore reverts a write failure using the original raw values', () => {
+  const target = fakeStorage({
+    'pokeatlas-caught': ' [1] ',
+    'pokeatlas-dark': 'legacy',
+    unrelated: '42',
+  });
+  const original = target.dump();
+  const backup = {
+    app: 'PokeAtlas',
+    format: 1,
+    data: {
+      'pokeatlas-favorites': [25],
+      'pokeatlas-trainer-name': 'Teste',
+    },
+  };
+  const setItem = target.setItem;
+  target.setItem = (key, value) => {
+    if (key === 'pokeatlas-trainer-name') throw new Error('quota');
+    setItem(key, value);
+  };
+  assert.throws(
+    () => applyBackup(backup, target),
+    (error) => error instanceof BackupRestoreError && error.recovered === true,
+  );
+  assert.deepEqual(target.dump(), original);
+
+  target.setItem = () => {
+    throw new Error('storage unavailable');
+  };
+  assert.throws(
+    () => applyBackup(backup, target),
+    (error) => error instanceof BackupRestoreError && error.recovered === false,
+  );
+  assert.deepEqual(target.dump(), { unrelated: '42' });
+});
+
+test('invalid or unserializable backups leave storage untouched', () => {
+  const target = sample();
+  const original = target.dump();
+  assert.throws(() => applyBackup('{bad', target));
+  const circular = {};
+  circular.self = circular;
+  assert.throws(() =>
+    applyBackup(
+      {
+        app: 'PokeAtlas',
+        format: 1,
+        data: {
+          'pokeatlas-caught': [25],
+          'pokeatlas-test': circular,
+        },
+      },
+      target,
+    ),
+  );
+  assert.deepEqual(target.dump(), original);
 });

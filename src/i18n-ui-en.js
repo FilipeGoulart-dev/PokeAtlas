@@ -865,4 +865,8 @@ export const EN_UI = {
   "congelamento": "freeze",
   "paralisia": "paralysis",
   "envenenamento": "poison",
+  'Não foi possível restaurar o backup. O progresso anterior foi preservado.':
+    'Could not restore the backup. Your previous progress was preserved.',
+  'Não foi possível restaurar o backup. Confira o progresso salvo antes de tentar de novo.':
+    'Could not restore the backup. Check your saved progress before trying again.',
 };

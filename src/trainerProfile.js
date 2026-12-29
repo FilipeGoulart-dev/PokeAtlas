@@ -1,3 +1,4 @@
+import { getAtlasStorage } from './atlasStorage.js';
 import { BASE } from './assetPath.js';
 import portraits from './data/pue-versus-portraits.json' with { type: 'json' };
 export const TRAINER_NAME_LIMIT = 24;
@@ -124,7 +125,7 @@ export function trainerAvatarPath(avatar) {
 
 export const ONBOARDING_STORAGE_KEY = 'pokeatlas-onboarded';
 
-export function hasCompletedOnboarding(storage = globalThis.localStorage) {
+export function hasCompletedOnboarding(storage = getAtlasStorage()) {
   try {
     const raw = storage?.getItem(ONBOARDING_STORAGE_KEY);
     if (!raw) return false;
@@ -134,7 +135,7 @@ export function hasCompletedOnboarding(storage = globalThis.localStorage) {
   }
 }
 
-export function markOnboardingCompleted(storage = globalThis.localStorage) {
+export function markOnboardingCompleted(storage = getAtlasStorage()) {
   try {
     storage?.setItem(ONBOARDING_STORAGE_KEY, 'true');
   } catch {}

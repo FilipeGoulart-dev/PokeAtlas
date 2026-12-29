@@ -1,3 +1,4 @@
+import { getAtlasStorage } from './atlasStorage.js';
 import { sanitizeTeam } from './teamBuilder.js';
 import { mapSpeciesNames } from './saveImport.js';
 import talents from './data/pue-talents.json' with { type: 'json' };
@@ -21,7 +22,7 @@ const sources = new Set(['auto', 'save', 'manual']);
 
 export function readStored(storage, key) {
   try {
-    return JSON.parse((storage ?? globalThis.localStorage)?.getItem(key) ?? 'null');
+    return JSON.parse((storage ?? getAtlasStorage())?.getItem(key) ?? 'null');
   } catch {
     return null;
   }

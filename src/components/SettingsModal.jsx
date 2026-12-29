@@ -1,3 +1,4 @@
+import { getAtlasStorage } from '../atlasStorage.js';
 import { useState } from 'react';
 import { ArrowUpRight, Moon, VolumeX, Sparkles, RotateCcw } from 'lucide-react';
 import Modal from './Modal.jsx';
@@ -22,7 +23,7 @@ export default function SettingsModal({
   const [heroQuery, setHeroQuery] = useState('');
   const [heroIds, setHeroIds] = useState(() => {
     try {
-      const ids = JSON.parse(localStorage.getItem('pokeatlas-hero-pokemon'));
+      const ids = JSON.parse(getAtlasStorage().getItem('pokeatlas-hero-pokemon'));
       return Array.isArray(ids) && ids.length ? ids.slice(0, 6) : [6, 9, 3, 94, 149, 144];
     } catch {
       return [6, 9, 3, 94, 149, 144];
@@ -35,7 +36,7 @@ export default function SettingsModal({
       if (current.includes(id)) next = current.filter((item) => item !== id);
       else if (current.length < 6) next = [...current, id];
       else return current;
-      localStorage.setItem('pokeatlas-hero-pokemon', JSON.stringify(next));
+      getAtlasStorage().setItem('pokeatlas-hero-pokemon', JSON.stringify(next));
       window.dispatchEvent(new CustomEvent('pokeatlas-hero-selection', { detail: next }));
       return next;
     });

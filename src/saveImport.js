@@ -270,9 +270,11 @@ export function extractSaveSummary(save, now = new Date()) {
     .filter((key) => Number(flags[key]) >= 2)
     .map((key) => key.slice(3))
     .sort();
-  const savedAt = Number.isFinite(Number(save.saved_at))
-    ? new Date(Number(save.saved_at) * 1000).toISOString()
-    : null;
+  const timestamp = save.saved_at;
+  const hasTimestamp =
+    typeof timestamp === 'number' || (typeof timestamp === 'string' && timestamp.trim() !== '');
+  const savedDate = new Date(hasTimestamp ? Number(timestamp) * 1000 : NaN);
+  const savedAt = Number.isFinite(savedDate.getTime()) ? savedDate.toISOString() : null;
   return {
     versao_resumo: RESUMO_VERSION,
     importado_em: now.toISOString(),
