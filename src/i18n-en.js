@@ -586,7 +586,7 @@ export const EN_DICTIONARY = {
   'A encomenda e a Pokédex': 'The parcel and the Pokédex',
   'A energia dos céus.': 'The energy of the skies.',
   'A entrada custa ₽500 e dá direito a 30 Safari Balls e 500 passos. O Vale da Grande Travessia compartilha o limite da sessão. Não há combate de golpes no Safári.':
-    'Entry costs ₽500 and includes 30 Safari Balls and 500 steps. The Great Crossing Valley shares the session limit. There is no move-based battle in the Safari.',
+    'Entry costs ₽500 and includes 30 Safari Balls and 500 steps. The Safari Vale shares the session limit. There is no move-based battle in the Safari.',
   'à equipe': 'to the team',
   'A equipe de Erika é do tipo Planta; ataques de Fogo, Gelo, Voador ou Veneno oferecem cobertura.':
     "Erika's team is Grass-type; Fire, Ice, Flying or Poison attacks offer coverage.",
@@ -1018,7 +1018,7 @@ export const EN_DICTIONARY = {
   'até a': 'up to the',
   'Até Good Rod (raso + médio)': 'Up to Good Rod (shallow + medium)',
   'Até Super Rod (tudo)': 'Up to Super Rod (everything)',
-  'Ateliê das Pérolas, Cerulean': 'Ateliê das Pérolas, Cerulean',
+  'Ateliê das Pérolas, Cerulean': "Pearl Atelier, Cerulean",
   'Atinge até mesmo um alvo que esteja usando golpes como Protect ou Detect e desfaz os efeitos deles.':
     'This attack can hit a target using a move such as Protect or Detect. This also lifts the effects of those moves.',
   'Atinge o alvo com asas grandes e imponentes bem abertas.':
@@ -1300,11 +1300,11 @@ export const EN_DICTIONARY = {
     'Card generated in PokéAtlas from my save (local read).',
   Cartógrafo: 'Cartographer',
   Carvão: 'Charcoal',
-  'Casa da Horta, Pallet': 'Casa da Horta, Pallet',
-  'Casa das Marés, Cerulean': 'Casa das Marés, Cerulean',
+  'Casa da Horta, Pallet': "Garden House, Pallet",
+  'Casa das Marés, Cerulean': "Tide House, Cerulean",
   'Casa de Bill no Cabo da Rota 25.': "Bill's House at the Route 25 Cape.",
   'Casa de Mr. Fuji': "Mr. Fuji's House",
-  'Casa do Canteiro, Pewter': 'Casa do Canteiro, Pewter',
+  'Casa do Canteiro, Pewter': "Flowerbed House, Pewter",
   'Casa do Pescador, Viridian': "Fisherman's House, Viridian",
   'Casa do Sítio, Rota 1 leste': 'Farmhouse, east Route 1',
   'Casal com Ditto.': 'Pair with Ditto.',
@@ -1412,7 +1412,7 @@ export const EN_DICTIONARY = {
   'Clique nas plaquinhas ou use a lista para consultar os encontros. As posições nas ilustrações fora de Kanto são aproximadas e não representam coordenadas oficiais.':
     "Click the signs or use the list to check encounters. Positions in the illustrations outside Kanto are approximate and don't represent official coordinates.",
   'Cloud Nine': 'Cloud Nine',
-  'Clube de Remo, Cerulean': 'Clube de Remo, Cerulean',
+  'Clube de Remo, Cerulean': "Rowing Club, Cerulean",
   'Coberto de lama': 'Covered in mud',
   'Cobertura nova: super efetivo contra': 'New coverage: super effective against',
   'Cobertura ofensiva': 'Offensive coverage',
@@ -1905,7 +1905,7 @@ export const EN_DICTIONARY = {
   'Encontre os remanescentes da Equipe Rocket. Eles dizem vender principalmente fósseis, mencionam um chefe nas profundezas e afirmam que o grupo prateado do lado leste não é aliado deles.':
     'Find the remnants of Team Rocket. They say they mainly sell fossils, mention a boss in the depths and claim the silver group on the east side is not their ally.',
   'Encontre os três objetos em sequência e siga os brilhos rosa. O último objeto, na Roda dos Cogumelos, leva você à Clareira dos Risos.':
-    'Find the three objects in sequence and follow the pink sparkles. The last object, at the Roda dos Cogumelos, takes you to the Clareira dos Risos.',
+    "Find the three objects in sequence and follow the pink sparkles. The last object, at the Mushroom Ring, takes you to the Giggle Glade.",
   'Encontre seu caminho': 'Find your way',
   'Encontro com': 'Encounter with',
   'Encontro com Articuno': 'Encounter with Articuno',
@@ -2245,7 +2245,7 @@ export const EN_DICTIONARY = {
   'Flauta de vidro amarelo que cura a confusão de um Pokémon. Não é consumida ao ser usada.':
     'A yellow glass flute that snaps a Pokémon out of confusion. It is never used up.',
   'Floresta de Viridian': 'Viridian Forest',
-  'Floresta de Viridian · Bosque Oeste': 'Viridian Forest · Bosque Oeste',
+  'Floresta de Viridian · Bosque Oeste': "Viridian Forest · West Woods",
   'Focar Energia': 'Focus Energy',
   'Foco Interno': 'Inner Focus',
   'Fogo e Voador facilitam a luta. Leve Antidotes e Awakening para os golpes de status. Um Pidgeotto ou Growlithe/Vulpix treinado funciona bem.':
@@ -2957,7 +2957,7 @@ export const EN_DICTIONARY = {
   'Na Rota 12, use a flauta para despertar Snorlax e liberar a passagem. Continue até Fuchsia.':
     'On Route 12, use the flute to wake Snorlax and clear the way. Continue to Fuchsia.',
   'Na Rota 3 Sul, passe pelo Prado da Lua e procure a fresta atrás do rochedo. Dona Zuza e Chefe Ramiro dão pistas sobre a grota.':
-    'On Route 3 South, pass through Prado da Lua and look for the crack behind the boulder. Dona Zuza and Chefe Ramiro give clues about the grotto.',
+    "On Route 3 South, pass through Moon Meadow and look for the crack behind the boulder. Dona Zuza and Chief Ramiro give clues about the grotto.",
   'na tabela': 'in the chart',
   'na tabela, de dia': 'in the table, during the day',
   'na tabela, de noite': 'in the table, at night',
@@ -4612,7 +4612,7 @@ export const EN_DICTIONARY = {
   'Pouco efetivo ×½': 'Not very effective ×½',
   'Pousada da floresta': 'Forest Inn',
   'Pousado por Smack Down ou Thousand Arrows': 'Grounded by Smack Down or Thousand Arrows',
-  'Pouso dos Mineiros, na Rota 3 sul · 4 veios.': 'Pouso dos Mineiros, on south Route 3 · 4 veins.',
+  'Pouso dos Mineiros, na Rota 3 sul · 4 veios.': "Miners' Rest, on Route 3 south · 4 veins.",
   'PP atual': 'Current PP',
   'PP base': 'Base PP',
   'PP e fôlego': 'PP and stamina',
@@ -5002,7 +5002,7 @@ export const EN_DICTIONARY = {
   'Rota 24, item no chão': 'Route 24, item on the ground',
   'Rota 24': 'Route 24',
   'Rota 26': 'Route 26',
-  'Rota 3 Sul · Prado da Lua': 'Route 3 South · Prado da Lua',
+  'Rota 3 Sul · Prado da Lua': "Route 3 South · Moon Meadow",
   'Rota de Kanto': 'Kanto Route',
   Rotas: 'Routes',
   'Rotas 22 e 23 · Estrada da Vitória · Planalto Índigo':
@@ -5200,7 +5200,7 @@ export const EN_DICTIONARY = {
   'Sino Reconfortante': 'Soothe Bell',
   'Sitiante Jurema': 'Sitiante Jurema',
   'Sítio dos Fósseis, na Rota 4 sul · 4 veios.':
-    'Sítio dos Fósseis, on southern Route 4 · 4 veins.',
+    "Fossil Site, on Route 4 south · 4 veins.",
   Situação: 'Status',
   'Situação do encontro em': 'Encounter status in',
   'Smokescreen e luta no co-op': 'Smokescreen and co-op battles',
@@ -5809,7 +5809,7 @@ export const EN_DICTIONARY = {
   'Uma flauta de vidro amarelo que tira um Pokémon da confusão. Pode ser usada quantas vezes quiser.':
     'A yellow glass flute that snaps a Pokémon out of confusion. It is never used up.',
   'Uma força misteriosa protege o usuário e seus aliados contra golpes de status, mas não impede ataques que causam dano.':
-    'The user protects itself and its allies from status moves with a mysterious power. This does not stop moves that do damage.',
+    "A mysterious force protects the user and its allies against status moves, but does not stop damaging attacks.",
   'Uma Fruta azeda e seca. Pode ser moída em pó.':
     'A Berry that is tart and dry. It can be ground into powder.',
   'Uma fruta doce que acalma um Pokémon agitado.': 'A sweet berry that calms a restless Pokémon.',
@@ -6104,7 +6104,7 @@ export const EN_DICTIONARY = {
   'Vale em qualquer campo de horda: 17 manadas passam de 50%, 25 chegam a 64% e 57 passam de 90%.':
     'This holds in any horde field: 17 herds pass 50%, 25 reach 64%, and 57 pass 90%.',
   'Vá à Pousada no Bosque Oeste. Bia perdeu a lata de biscoitos, o Juiz Nilo perdeu o apito e Otto perdeu o boné.':
-    'Go to the Pousada in Bosque Oeste. Bia lost the cookie tin, Judge Nilo lost his whistle and Otto lost his cap.',
+    "Go to the Inn in West Woods. Bia lost the cookie tin, Judge Nilo lost his whistle and Otto lost his cap.",
   'Vá até a Rota 119': 'Go to Route 119',
   'Vale-bicicleta': 'Bike Voucher',
   'Valores inválidos em': 'Invalid values in',
@@ -6353,7 +6353,7 @@ export const EN_DICTIONARY = {
   'Ilhas de Lama': 'Mud Islands',
   'Canais de Pedra': 'Stone Channels',
   'Placa do túnel': 'Tunnel sign',
-  'Túnel p/ o Vale': 'Tunnel to the Vale',
+  'Túnel p/ o Vale': "Tunnel to the Valley",
   Construções: 'Buildings',
   Placas: 'Signs',
   nadando: 'swimming',
@@ -6374,7 +6374,7 @@ export const EN_DICTIONARY = {
   'Setor Leste (East)': 'East sector',
   'Setor Oeste (West)': 'West sector',
   'Faixa de entrada': 'Entrance strip',
-  'Vale inteiro': 'Whole vale',
+  'Vale inteiro': "Whole valley",
   'Planície da Grande Travessia': 'Plain of the Great Crossing',
   'Brejo baixo (e lagoa)': 'Low marsh (and lagoon)',
   'Manada do leito seco': 'Dry-bed herd',
@@ -6385,7 +6385,7 @@ export const EN_DICTIONARY = {
   'As alavancas/iscas dos Canais de Pedra e os interiores das Rest Houses não têm posição nos dados do mapa — aparecem só no texto das placas, sem pino inventado. Entradas marcadas “nadando” são dos lagos de cada setor.':
     'The Stone Channels levers/baits and the Rest House interiors have no position in the map data — they appear only in the sign text, with no invented pin. Entries marked “swimming” are from each sector’s ponds.',
   'O Vale da Grande Travessia inteiro, desenhado da geometria do jogo: Estação de Pesquisa e Pesquisadora Lina ao sul, Mirante Alto a leste, o leito seco da manada ao norte e o brejo a oeste, com a lagoa do Dragonair. Os botões de encontro destacam no desenho as zonas de spawn da planície, do brejo e da manada.':
-    'The whole Great Crossing Valley, drawn from the game geometry: Research Station and Researcher Lina to the south, High Lookout to the east, the herd’s dry bed to the north and the marsh to the west, with the Dragonair lagoon. The encounter buttons highlight the plain, marsh and herd spawn zones on the drawing.',
+    'The whole Safari Vale, drawn from the game geometry: Research Station and Researcher Lina to the south, High Lookout to the east, the herd’s dry bed to the north and the marsh to the west, with the Dragonair lagoon. The encounter buttons highlight the plain, marsh and herd spawn zones on the drawing.',
   'A manada cruza o leito seco do norte em bandos (Doduo, Tauros e Rhyhorn, com o tamanho do bando na tabela). Entradas marcadas “nadando” são das águas do brejo e da lagoa.':
     'The herd crosses the northern dry bed in packs (Doduo, Tauros and Rhyhorn, with pack size in the table). Entries marked “swimming” are from the marsh waters and the lagoon.',
   'Casa de descanso do setor Central. O interior não tem posição detalhada nos dados do mapa — só a construção e a placa ao lado.':
@@ -6393,7 +6393,7 @@ export const EN_DICTIONARY = {
   'Casa de descanso do setor Leste. O interior não tem posição detalhada nos dados do mapa — só a construção e a placa ao lado.':
     'Rest house of the East sector. The interior has no detailed position in the map data — only the building and the sign beside it.',
   'Casa de descanso do setor Norte (o Abrigo Norte do túnel para o Vale). O interior não tem posição detalhada nos dados do mapa — só a construção e a placa ao lado.':
-    'Rest house of the North sector (the North Shelter of the tunnel to the Vale). The interior has no detailed position in the map data — only the building and the sign beside it.',
+    "Rest house of the North sector (the North Shelter of the tunnel to the Valley). The interior has no detailed position in the map data, only the building and the slab.",
   'Casa de descanso do setor Oeste. O interior não tem posição detalhada nos dados do mapa — só a construção e a placa ao lado.':
     'Rest house of the West sector. The interior has no detailed position in the map data — only the building and the sign beside it.',
   'A Casa Secreta, objetivo da campanha de exploração da Zona Safari: encontrar rende um prêmio. Fica no extremo oeste, além dos Canais de Pedra.':
@@ -6405,7 +6405,7 @@ export const EN_DICTIONARY = {
   'Placa: Area 2': 'Sign: Area 2',
   'Placa: Area 3': 'Sign: Area 3',
   'Placa: aviso de procura': 'Sign: request notice',
-  'Placa: túnel para o Vale': 'Sign: tunnel to the Vale',
+  'Placa: túnel para o Vale': "Sign: tunnel to the Valley",
   'Placa: Ilhas de Lama': 'Sign: Mud Islands',
   'Placa: Canais de Pedra': 'Sign: Stone Channels',
   '“REST HOUSE” — casa de descanso.': '“REST HOUSE” — rest house.',
@@ -6448,13 +6448,13 @@ export const EN_DICTIONARY = {
     'Post-League encounter (requires being Champion) on the north shore of the Center sector pond, with a marked arena in the data. Party: Gyarados lv. 71, Dragonair lv. 69, Dragonair lv. 69, Aerodactyl lv. 73, Dragonite lv. 75.',
   'Corredor de entrada entre os setores Oeste e Central, delimitado como região própria nos dados do jogo. Não tem itens, placas nem tabela própria — os encontros daqui são os do setor Central.':
     'Entrance corridor between the West and Center sectors, delimited as its own region in the game data. It has no items, signs or table of its own — encounters here are the Center sector’s.',
-  'Túnel para o Vale da Grande Travessia': 'Tunnel to the Great Crossing Valley',
+  'Túnel para o Vale da Grande Travessia': 'Tunnel to the Safari Vale',
   'Boca do túnel no extremo norte, ao lado da Rest House: leva ao Vale da Grande Travessia, onde o jogo do Safári continua.':
-    'Tunnel mouth in the far north, beside the Rest House: it leads to the Great Crossing Valley, where the Safari Game continues.',
+    'Tunnel mouth in the far north, beside the Rest House: it leads to the Safari Vale, where the Safari Game continues.',
   'Item escondido no chão.': 'Hidden item on the ground.',
   'Túnel (volta ao Abrigo Norte)': 'Tunnel (back to the North Shelter)',
   'Chegada pelo túnel, no sudeste do Vale: volta para a Rest House do setor Norte da Zona Safari.':
-    'Arrival through the tunnel, in the south-east of the Vale: back to the North sector Rest House of the Safari Zone.',
+    "Arrival through the tunnel, in the south-east of the Valley: back to the Rest House of the Safari Zone North sector.",
   'Lagoa do norte': 'Northern lagoon',
   'Estação de Pesquisa': 'Research Station',
   'Mirante Alto': 'High Lookout',
@@ -6462,16 +6462,16 @@ export const EN_DICTIONARY = {
   'Chegada nomeada na lagoa do norte, onde o Dragonair nada (tabela do brejo).':
     'Named arrival at the northern lagoon, where Dragonair swims (marsh table).',
   'Chegada nomeada na Estação de Pesquisa, no sul do Vale, onde fica a Pesquisadora Lina.':
-    'Named arrival at the Research Station, in the south of the Vale, where Researcher Lina is.',
+    "Named arrival at the Research Station, in the south of the Valley, where Researcher Lina is.",
   'Chegada nomeada no Mirante Alto, o platô elevado do leste do Vale.':
-    'Named arrival at the High Lookout, the raised plateau in the east of the Vale.',
+    "Named arrival at the High Lookout, the raised plateau in the east of the Valley.",
   'Chegada nomeada no meio da planície, perto da placa da manada.':
     'Named arrival in the middle of the plain, near the herd sign.',
   'Chegada nomeada junto ao curso de água do brejo, no oeste do Vale.':
-    'Named arrival by the marsh watercourse, in the west of the Vale.',
+    "Named arrival by the marsh watercourse, in the west of the Valley.",
   'Pesquisadora Lina': 'Researcher Lina',
   'Pesquisadora da Estação de Pesquisa, no sul do Vale (nome bilíngue nos dados: Researcher Lina / Pesquisadora Lina).':
-    'Researcher at the Research Station, in the south of the Vale (bilingual name in the data: Researcher Lina / Pesquisadora Lina).',
+    "Researcher of the Research Station, in the south of the Valley (bilingual name in the data: Researcher Lina / Pesquisadora Lina).",
   'Placa: VALE DA GRANDE TRAVESSIA': 'Sign: GREAT CROSSING VALLEY',
   'Placa: Atalho para a ESTAÇÃO DE PESQUISA.': 'Sign: Shortcut to the RESEARCH STATION.',
   'Placa: LEITO ANTIGO': 'Sign: OLD RIVERBED',
@@ -6888,7 +6888,7 @@ export const EN_DICTIONARY = {
   'Operário das obras do túnel: o túnel para a Caverna de Diglett está pela metade e o lado leste inteiro está interditado.':
     'Tunnel-works worker: the Diglett’s Cave tunnel is still half dug and the whole east side is off limits.',
   'Operário das obras: dois metros de argila, depois mais argila — e um Geodude ou outro. Os Machop cavam, eles gritam.':
-    'Works worker: two metres of clay, then more clay — and a Geodude or two. The Machop do the digging, they do the shouting.',
+    "Construction worker: two metres of clay, then more clay, and a Geodude or another. The Machop dig, they shout.",
   'Pescador Noel, na beira do Riacho do Viajante. Pedido “O que nada no riacho”: capture 2 Pokémon do riacho (Poliwag, Magikarp, Goldeen, Psyduck ou Wooper) — recompensa de Net Ball ×4 e Dragon Scale.':
     'Angler Noel, on the bank of Traveler’s Creek. Request “What swims in the creek”: catch 2 creek Pokémon (Poliwag, Magikarp, Goldeen, Psyduck or Wooper) — reward of Net Ball ×4 and a Dragon Scale.',
   'Pidgeotto do Frond Roost': 'Frond Roost Pidgeotto',
@@ -7149,7 +7149,7 @@ export const EN_DICTIONARY = {
     'Pond at the end of the canal running down from Cerulean (swimming zone centre): good fishing at both ends, as the canal fisher says.',
   Pomar: 'Orchard',
   'Pomar a leste da estrada (posição do zelador): pegue o que cair no chão — os Meowth sempre pegam.':
-    'Orchard east of the road (keeper’s position): help yourself to what falls — the Meowth always do.',
+    "Orchard east of the road (caretaker position): pick up what falls on the ground, the Meowth always pick it up.",
   'Portão sul de Saffron City': 'Saffron City south gate',
   'Guarita do portão sul de Saffron City, no fim da estrada: fica fechada enquanto a Equipe Rocket ocupa a cidade.':
     'Gatehouse of the Saffron City south gate, at the end of the road: it stays shut while Team Rocket holds the city.',
@@ -7177,7 +7177,7 @@ export const EN_DICTIONARY = {
   'Montanhista na estrada, perto do portão: algo grande ronda o bosque atrás da casa do Caminho Subterrâneo — dá para ouvir o ronrono depois dos arbustos (o Persian da Clareira do Ronrono).':
     'Hiker on the road, near the gate: something big prowls in the wood behind the Underground Path cottage — you can hear it purring past the bushes (the Purring Glade Persian).',
   'Zelador do pomar: pegue o que cair no chão — os Meowth sempre pegam.':
-    'Orchard keeper: help yourself to what falls — the Meowth always do.',
+    "Orchard caretaker: pick up what falls on the ground, the Meowth always pick it up.",
   'Cuidador da Creche: eles passeiam com os hóspedes ao longo do canal duas vezes por dia.':
     'Day Care caretaker: they walk the boarders along the canal twice a day.',
   'Cuidadora na porta da Creche: para deixar um Pokémon, fale com a velhinha lá dentro.':
@@ -7410,7 +7410,7 @@ export const EN_DICTIONARY = {
   'Rebanhos do Prado': 'Meadow Herds',
   'Vale Inferior': 'Lower Valley',
   'Pastagens da Creche Pokémon': 'Pokémon Day Care Pastures',
-  'Zona Safari · Vale da Grande Travessia': 'Safari Zone · Great Crossing Valley',
+  'Zona Safari · Vale da Grande Travessia': 'Safari Zone · Safari Vale',
   manada: 'herd',
   planície: 'plain',
   'Rota 14 de dia': 'Route 14 by day',
@@ -11304,4 +11304,21 @@ export const EN_DICTIONARY = {
   "Resumo da troca: primeira troca grátis; depois, ₽10.000 e 6 horas de espera, com o XP da profissão antiga guardado.": "Switch summary: the first switch is free; after that, ₽10,000 and a 6-hour wait, with the old profession's XP kept.",
   "As 8 profissões e a Mesa de Profissões: receitas, materiais, Fornecedor e XP": "The 8 professions and the Professions Workbench: recipes, materials, the Supplier and XP",
 
+  "Macho": "Male",
+  "Favoritar": "Favorite",
+  "Favorito": "Favorite",
+  "Alcance": "Range",
+  "destaque": "featured",
+  "etapas": "stages",
+  "etapa": "stage",
+  "Roteiro": "Route",
+  "alvo": "target",
+  "alvos": "targets",
+  "capturados": "caught",
+  "Meus capturados": "My caught Pokémon",
+  "comum": "common",
+  "incomum": "uncommon",
+  "raro": "rare",
+  "raso": "shallow",
+  "passivo": "passive",
 };

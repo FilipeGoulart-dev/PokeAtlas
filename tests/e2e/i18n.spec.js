@@ -62,3 +62,46 @@ test('EN traduz missões, condições e contagens no mapa', async ({ page }) => 
   await expect(page.getByText(/Fishing: \d+ species across/)).toBeVisible();
   await expect(page.getByText(/\d+ espécies em \d+ zona/)).toHaveCount(0);
 });
+
+test('EN traduz habilidades, atlas, ovos e odds sem alterar o nome do treinador', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    if (localStorage.getItem('i18n-regression-ready')) return;
+    localStorage.setItem('i18n-regression-ready', 'true');
+    localStorage.setItem('pokeatlas-lang', 'en');
+    localStorage.setItem('pokeatlas-trainer-name', JSON.stringify('Favorito'));
+  });
+  await page.goto('/#pokedex');
+  await page.getByRole('textbox', { name: 'Search Pokémon' }).fill('Rotom');
+  await page.locator('.card-open').first().click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByText('Levitate', { exact: true }).first()).toBeVisible();
+  await dialog.locator('details.battle-move-details > summary').click();
+  await expect(dialog.getByText(/Ground moves do not hit it/).first()).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+
+  await page.goto('/#map/place/forest?atlas=viridian_forest');
+  const local = page.locator('.atlas-local');
+  await expect(local.getByRole('button', { name: 'World map', exact: true })).toBeVisible();
+  await expect(local.getByText('Items and points of interest', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'View the area map West Woods' })).toBeAttached();
+
+  await page.goto('/#breeding/ovos');
+  await expect(page.getByRole('heading', { name: 'PokeBreeding.', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Pair result', exact: true })).toBeVisible();
+
+  await page.goto('/#odds');
+  await page.getByRole('tab', { name: 'Fishing', exact: true }).click();
+  await expect(page.getByText(/At least 1 shiny in .* bites/i).first()).toBeVisible();
+
+  await page.goto('/#trainer');
+  await expect(page.getByRole('heading', { name: 'Favorito', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'PT', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await expect(page.getByRole('heading', { name: 'Favorito', exact: true })).toBeVisible();
+  expect(
+    await page.evaluate(() => JSON.parse(localStorage.getItem('pokeatlas-trainer-name'))),
+  ).toBe('Favorito');
+});

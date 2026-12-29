@@ -743,7 +743,9 @@ function App() {
                 />
               </span>
               <span className="profile-text">
-                <strong>Olá, {profile.name}!</strong>
+                <strong>
+                  Olá, <span translate="no">{profile.name}</span>!
+                </strong>
                 <small>
                   Meu treinador <ChevronDown size={10} />
                 </small>

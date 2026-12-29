@@ -288,7 +288,9 @@ function DefenseMatrix({ members, analysis }) {
               {members.map(({ p, save }, index) => (
                 <th scope="col" key={`${p.id}-${index}`}>
                   <PokemonSprite id={p.id} shiny={save?.shiny} female={save?.gender === 'female'} />
-                  <span className="team-matrix-name">{save?.nickname || p.name}</span>
+                  <span className="team-matrix-name" translate="no">
+                    {save?.nickname || p.name}
+                  </span>
                 </th>
               ))}
               <th scope="col">Fracos</th>
@@ -600,7 +602,7 @@ function SaveTeamDetails({ member }) {
       </h4>
       {member.nickname && (
         <p>
-          <strong>{member.nickname}</strong> · {member.species}
+          <strong translate="no">{member.nickname}</strong> · {member.species}
         </p>
       )}
       <dl>
@@ -1089,7 +1091,7 @@ export default function TeamBuilderPage({
                 aria-label={`Ver build de ${p.name}${suffix}`}
               >
                 <MemberArt id={p.id} shiny={save?.shiny} female={save?.gender === 'female'} />
-                <strong>{save?.nickname || p.name}</strong>
+                <strong translate="no">{save?.nickname || p.name}</strong>
                 {save?.nickname && <small className="team-slot-role">{p.name}</small>}
                 <span className="type-row">
                   {p.types.map((t) => (
@@ -1477,7 +1479,7 @@ export default function TeamBuilderPage({
                             shiny={save?.shiny}
                             female={save?.gender === 'female'}
                           />
-                          {save?.nickname || p.name}
+                          <span translate="no">{save?.nickname || p.name}</span>
                         </button>
                       ))}
                     </div>

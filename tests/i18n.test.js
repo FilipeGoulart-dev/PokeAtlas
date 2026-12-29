@@ -167,3 +167,35 @@ test('o mapa traduz condições, contagens e rótulos compostos', () => {
     'Encounters · Swimming Pokémon · Requests and trainers',
   );
 });
+
+test('compostos preservam prioridade, odds decimais e nomes de jogador', () => {
+  const en = (text) => translateText(text, EN_DICTIONARY);
+  assert.equal(
+    en('Onde pegar: Floresta de Viridian · Peso 12 · Dia · Nv. 4–6'),
+    'Where to get it: Viridian Forest · Weight 12 · Day · Lv. 4–6',
+  );
+  assert.equal(
+    en('Onde pegar: Pikachu · Floresta de Viridian · Dia'),
+    'Where to get it: Pikachu · Viridian Forest · Day',
+  );
+  assert.equal(
+    en('1 em 2,5 por fisgada sorteada, já descontados os 7% de tesouro.'),
+    '1 in 2.5 per bite, excluding the 7% treasure chance.',
+  );
+  assert.equal(
+    en('100% Bola Mestre (Bola Mestre reverte para Pokébola).'),
+    '100% Master Ball (Master Ball reverts to Poké Ball).',
+  );
+  assert.equal(
+    en('50% Absorve-Fogo · 50% Devora-Terra (sorteada entre as habilidades naturais).'),
+    '50% Flash Fire · 50% Earth Eater (drawn from the natural Abilities).',
+  );
+  assert.equal(en('Ver o mapa da área Bosque Oeste'), 'View the area map West Woods');
+  assert.equal(
+    en('Buscar Pokémon que aprende Campo Gramado'),
+    'Search Pokémon that learn Grassy Terrain',
+  );
+  assert.equal(en('Meu treinador: Favorito'), 'My Trainer: Favorito');
+  assert.equal(en('Safari Vale'), 'Safari Vale');
+  assert.equal(en('constructor'), 'constructor');
+});
