@@ -323,7 +323,7 @@ export default function SaveImportPanel({ resumo, onImport, flash }) {
                       <span className="save-resumo-team-empty" aria-hidden="true" />
                     )}
                     <span>
-                      <strong>{mon.nickname || mon.species}</strong>
+                      <strong translate="no">{mon.nickname || mon.species}</strong>
                       <small>
                         nv {mon.level ?? 'a informar'}
                         {mon.shiny ? ' · shiny' : ''}

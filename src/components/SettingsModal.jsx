@@ -49,7 +49,7 @@ export default function SettingsModal({
       <button className="settings-profile-button" onClick={onEditProfile}>
         <img src={trainerAvatarPath(profile.avatar)} alt="" />
         <span>
-          <strong>{profile.name}</strong>
+          <strong translate="no">{profile.name}</strong>
           <small>Personalizar nome e avatar</small>
         </span>
         <ArrowUpRight size={17} />

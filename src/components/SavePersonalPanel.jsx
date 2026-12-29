@@ -100,7 +100,9 @@ function MemberCard({ member, origem, onPokemon, action }) {
         )}
         <div>
           <strong>
-            {member.nickname ? `${member.nickname} (${member.species})` : member.species}
+            <span translate="no">
+              {member.nickname ? `${member.nickname} (${member.species})` : member.species}
+            </span>
             {member.shiny ? ' ✨' : ''}
             {member.alfa ? ' · ALFA' : ''}
           </strong>

@@ -141,14 +141,14 @@ function translateEvoSteps(steps) {
 }
 
 const PROFESSION_NAMES_EN = {
-  'Técnico': 'Technician',
-  'Boticário': 'Apothecary',
-  'Artesão': 'Artisan',
-  'Geneticista': 'Geneticist',
-  'Culinária': 'Cooking',
-  'Mineração': 'Mining',
-  'Botânica': 'Botany',
-  'Pesca': 'Fishing',
+  Técnico: 'Technician',
+  Boticário: 'Apothecary',
+  Artesão: 'Artisan',
+  Geneticista: 'Geneticist',
+  Culinária: 'Cooking',
+  Mineração: 'Mining',
+  Botânica: 'Botany',
+  Pesca: 'Fishing',
 };
 
 const PATTERNS = [
@@ -176,7 +176,8 @@ const PATTERNS = [
   ],
   [
     /^Mesmo depois de ([\d.,]+) encontros sem shiny, o próximo continua 1 em ([\d.,]+)\.$/,
-    (_, n, oneIn) => `Even after ${n} encounters without a shiny, the next one is still 1 in ${oneIn}.`,
+    (_, n, oneIn) =>
+      `Even after ${n} encounters without a shiny, the next one is still 1 in ${oneIn}.`,
   ],
   [
     /^1 em ([\d.,]+) — vale para selvagens do mapa, nadadores e peixes\.$/,
@@ -308,13 +309,13 @@ const PATTERNS = [
   ],
   [/^Página atual: (.+)$/, (_, title) => `Current page: ${translateText(title)}`],
   [/^Personalizar treinador: (.+)$/, (_, name) => `Customize trainer: ${name}`],
-  [/^Meu treinador: (.+)$/, (_, name, dictionary) => `My Trainer: ${translateText(name, dictionary)}`],
+  [/^Meu treinador: (.+)$/, (_, name) => `My Trainer: ${name}`],
   [/^Avatar: (.+)$/, (_, name) => `Avatar: ${name}`],
   [/^Olá, (.+)!$/, (_, name) => `Hi, ${name}!`],
   [/^Nv\.?\s*(\d+)$/, (_, level) => `Lv. ${level}`],
   [/^Nv\. (\d+)–(\d+)$/, (_, min, max) => `Lv. ${min}–${max}`],
   [/^\(1 em ([\d.]+)\)$/, (_, n) => `(1 in ${n})`],
-  [/^1 em ([\d.]+)$/, (_, n) => `1 in ${n}`],
+  [/^1 em ([\d.,]+)$/, (_, n) => `1 in ${n}`],
   [/^Nível (\d+)$/, (_, level) => `Level ${level}`],
   [/^(\d+) minutos$/, (_, n) => `${n} minutes`],
   [
@@ -416,12 +417,18 @@ const PATTERNS = [
     // A lista é um vocabulário fechado de atributos: traduz item a item,
     // repassando o dicionário (sem ele, a recursão usava o dicionário vazio).
     (_, stats, dictionary) =>
-      `IVs missing from the summary (${stats.split(', ').map((stat) => translateText(stat, dictionary)).join(', ')}): the simulator assumes 31 for these stats.`,
+      `IVs missing from the summary (${stats
+        .split(', ')
+        .map((stat) => translateText(stat, dictionary))
+        .join(', ')}): the simulator assumes 31 for these stats.`,
   ],
   [
     /^EVs ausentes no resumo \((.+)\): o simulador assume 0 nesses atributos\.$/,
     (_, stats, dictionary) =>
-      `EVs missing from the summary (${stats.split(', ').map((stat) => translateText(stat, dictionary)).join(', ')}): the simulator assumes 0 for these stats.`,
+      `EVs missing from the summary (${stats
+        .split(', ')
+        .map((stat) => translateText(stat, dictionary))
+        .join(', ')}): the simulator assumes 0 for these stats.`,
   ],
   [
     /^Natureza "(.+)" fora da lista do simulador\.$/,
@@ -485,14 +492,28 @@ const PATTERNS = [
       return translatedPlace !== place ? `${translatedPlace} (${area})` : undefined;
     },
   ],
+  [/^Rota (\d+), item no chão$/, (_, n) => `Route ${n}, item on the ground`],
   [/^Rota (\d+)(.*)$/, (_, n, rest, dictionary) => `Route ${n}${translateText(rest, dictionary)}`],
   [/^Feito por fãs, para treinadores\.$/, () => 'Made by fans, for trainers.'],
-  [/^Ver o mapa do andar (.+)$/, (_, floor) => `View the floor map ${translateText(floor)}`],
-  [/^Ver o mapa da área (.+)$/, (_, area) => `View the area map ${translateText(area)}`],
+  [
+    /^Ver o mapa do andar (.+)$/,
+    (_, floor, dictionary) => `View the floor map ${translateText(floor, dictionary)}`,
+  ],
   // Genéricos por último entre os ^Ver/^Abrir: só alcançam o que os
   // específicos acima não cobriram.
+  [/^Abrir no Montador de Equipe: (.+)$/, (_, name) => `Open in Team Builder: ${name}`],
+  [/^Ver o mapa da área (.+)$/, (_, area, d) => `View the area map ${translateText(area, d)}`],
+  [
+    /^Ver o mapa do (interior|setor) (.+)$/,
+    (_, unit, label, d) =>
+      `View the ${unit === 'setor' ? 'sector' : 'interior'} map ${translateText(label, d)}`,
+  ],
+  [
+    /^Buscar Pokémon que aprende (.+)$/,
+    (_, move, d) => `Search Pokémon that learn ${translateText(move, d)}`,
+  ],
   [/^Abrir (.+)$/, (_, target, dictionary) => `Open ${translateText(target, dictionary)}`],
-  [/^Ver (.+)$/, (_, name) => `View ${translateText(name)}`],
+  [/^Ver (.+)$/, (_, name, dictionary) => `View ${translateText(name, dictionary)}`],
   [/^(\S+) · tile X ([\d.]+) · Y ([\d.]+)$/, (_, floor, x, y) => `${floor} · tile X ${x} · Y ${y}`],
   [
     /^(.+) · posição no mundo X ([\d.-]+) · Y ([\d.-]+)$/,
@@ -516,7 +537,10 @@ const PATTERNS = [
   // dicionário: placas já em EN não casam chave nem padrão PT e voltam
   // intactas; placas em PT ganham tradução pelas chaves de i18n-loc-en.js.
   [/^Placa: (.+)$/, (_, text, dictionary) => `Sign: ${translateText(text, dictionary)}`],
-  [/^Texto da placa: (.+)$/, (_, text, dictionary) => `Sign text: ${translateText(text, dictionary)}`],
+  [
+    /^Texto da placa: (.+)$/,
+    (_, text, dictionary) => `Sign text: ${translateText(text, dictionary)}`,
+  ],
   [/^(.+) \(estático\)$/, (_, species) => `${species} (static)`],
   [
     /^(Escada\/passagem entre andares|Saída da masmorra) \(tile de warp dos dados do jogo\)\.( Ocupa (\d+) tiles: (.+)\.)?$/,
@@ -539,7 +563,10 @@ const PATTERNS = [
     (_, kind, dir) =>
       `${{ norte: 'North', sul: 'South', leste: 'East', oeste: 'West', nordeste: 'North-east', noroeste: 'North-west', sudeste: 'South-east', sudoeste: 'South-west', central: 'Central', 'do meio': 'Middle' }[dir]} ${kind === 'Salão' ? 'hall' : 'platform'}`,
   ],
-  [/^Ilhas Seafoam (.+)$/, (_, rest, dictionary) => `Seafoam Islands ${translateText(rest, dictionary)}`],
+  [
+    /^Ilhas Seafoam (.+)$/,
+    (_, rest, dictionary) => `Seafoam Islands ${translateText(rest, dictionary)}`,
+  ],
   [
     /^Estrada da Vitória (.+)$/,
     (_, rest, dictionary) => `Victory Road ${translateText(rest, dictionary)}`,
@@ -792,38 +819,125 @@ const PATTERNS = [
   ],
   [
     /^Onde pegar: capture (.+?) em (.+) · Peso ([\d.,]+) · (.+?) e evolua: (.+)$/,
-    (_, base, location, weight, level, steps) =>
-      `Where to get it: catch ${base} at ${location} · Weight ${weight} · ${translateText(level)} and evolve: ${translateEvoSteps(steps)}`,
+    (_, base, location, weight, level, steps, d) =>
+      `Where to get it: catch ${base} at ${translateText(location, d)} · Weight ${weight} · ${translateText(level, d)} and evolve: ${translateEvoSteps(steps)}`,
   ],
   [
     /^Onde pegar: capture (.+?) no encontro especial em (.+?) e evolua: (.+)$/,
-    (_, base, place, steps) =>
-      `Where to get it: get ${base} at the special encounter in ${place} and evolve: ${translateEvoSteps(steps)}`,
+    (_, base, place, steps, d) =>
+      `Where to get it: get ${base} at the special encounter in ${translateText(place, d)} and evolve: ${translateEvoSteps(steps)}`,
   ],
   [
     /^Onde pegar: capture (.+?) pescando em (.+?) · ([\d.,]+)% na faixa e evolua: (.+)$/,
-    (_, base, zone, pct, steps) =>
-      `Where to get it: fish ${base} at ${zone} · ${pct}% in the band and evolve: ${translateEvoSteps(steps)}`,
+    (_, base, zone, pct, steps, d) =>
+      `Where to get it: fish ${base} at ${translateText(zone, d)} · ${pct}% in the band and evolve: ${translateEvoSteps(steps)}`,
   ],
   [
     /^Onde pegar: (.+) · Peso ([\d.,]+) · (.+) · (.+)$/,
-    (_, location, weight, period, level) =>
-      `Where to get it: ${location} · Weight ${weight} · ${translateText(period)} · ${translateText(level)}`,
+    (_, location, weight, period, level, d) =>
+      `Where to get it: ${translateText(location, d)} · Weight ${weight} · ${translateText(period, d)} · ${translateText(level, d)}`,
   ],
   [
     /^Encontro especial: (.+) · (.+?)(?: · Nv\. (\d+))?$/,
-    (_, place, method, level) =>
-      `Special encounter: ${place} · ${translateText(method)}${level ? ` · Lv. ${level}` : ''}`,
+    (_, place, method, level, d) =>
+      `Special encounter: ${translateText(place, d)} · ${translateText(method, d)}${level ? ` · Lv. ${level}` : ''}`,
   ],
   [
     /^Pesca: (.+?)(?: · ([\d.,]+)% na faixa)?(?: · (.+?))?(?: · Nv\. (\d+)–(\d+))?$/,
-    (_, zone, pct, rod, min, max) =>
-      `Fishing: ${zone}${pct ? ` · ${pct}% in the band` : ''}${rod ? ` · ${rod}` : ''}${min ? ` · Lv. ${min}–${max}` : ''}`,
+    (_, zone, pct, rod, min, max, d) =>
+      `Fishing: ${translateText(zone, d)}${pct ? ` · ${pct}% in the band` : ''}${rod ? ` · ${translateText(rod, d)}` : ''}${min ? ` · Lv. ${min}–${max}` : ''}`,
   ],
   [
     /^As duas abas usam o learnset de referência \((.+?)\), porque (.+?) não está no dataset de golpes do PUE 1\.0\.11\. Elas acompanham o perfil da natureza escolhida \(físico ou especial\)\.$/,
     (_, ref, name) =>
       `Both tabs use the reference learnset (${ref}) because ${name} is not in the PUE 1.0.11 move dataset. They follow the chosen nature's profile (physical or special).`,
+  ],
+  [
+    /^100% (.+) \((Bola Mestre não é herdável|Bola Mestre reverte para Pokébola|herdada do parceiro não-Ditto)\)\.$/,
+    (_, ball, reason, d) => {
+      const notes = {
+        'Bola Mestre não é herdável': 'Master Ball cannot be inherited',
+        'Bola Mestre reverte para Pokébola': 'Master Ball reverts to Poké Ball',
+        'herdada do parceiro não-Ditto': 'inherited from the non-Ditto partner',
+      };
+      return `100% ${translateText(ball, d)} (${notes[reason]}).`;
+    },
+  ],
+  [
+    /^100% (.+\b(?:Bola|Ball)|Pokébola|Bola .+)\.$/,
+    (_, ball, d) => {
+      const translated = translateText(ball, d);
+      return translated !== ball ? `100% ${translated}.` : undefined;
+    },
+  ],
+  [
+    /^50% (.+) · 50% (.+) \(sorteada entre as habilidades naturais\)\.$/,
+    (_, a, b, d) =>
+      `50% ${translateText(a, d)} · 50% ${translateText(b, d)} (drawn from the natural Abilities).`,
+  ],
+  [
+    /^80% (.+) \(habilidade de (.+)\) · 20% (.+)\.$/,
+    (_, a, species, b, d) =>
+      `80% ${translateText(a, d)} (${species}'s Ability) · 20% ${translateText(b, d)}.`,
+  ],
+  [
+    /^80% habilidade da mãe · 20% outra habilidade regular \((.+)\)\.$/,
+    (_, options, d) =>
+      `80% mother's Ability · 20% another regular Ability (${options
+        .split(' / ')
+        .map((value) => translateText(value, d))
+        .join(' / ')}).`,
+  ],
+  [
+    /^100% (.+) \((a única habilidade natural da espécie|herdada da mãe|herdada da fêmea|pais da mesma espécie)\)\.$/,
+    (_, ability, note, d) => {
+      const notes = {
+        'a única habilidade natural da espécie': "the species' only natural Ability",
+        'herdada da mãe': 'inherited from the mother',
+        'herdada da fêmea': 'inherited from the female',
+        'pais da mesma espécie': 'both parents of the same species',
+      };
+      return `100% ${translateText(ability, d)} (${notes[note]}).`;
+    },
+  ],
+  [
+    /^(.+) por fisgada sorteada, já descontados os ([\d.,]+%) de tesouro\.$/,
+    (_, odds, treasure, d) =>
+      `${translateText(odds, d)} per bite, excluding the ${treasure} treasure chance.`,
+  ],
+  [
+    /^Pelo menos 1 (.+) em ([\d.,]+) fisgadas$/,
+    (_, species, n) => `At least 1 ${species} in ${n} bites`,
+  ],
+  [/^(.+) por fisgada$/, (_, label, d) => `${translateText(label, d)} per bite`],
+  [
+    /^(.+) por bola, com HP em (\d+)% e nível (\d+)\.$/,
+    (_, odds, hp, level, d) =>
+      `${translateText(odds, d)} per ball at ${hp}% HP and level ${level}.`,
+  ],
+  [/^Cura: (.+)$/, (_, value, d) => `Cures: ${translateText(value, d)}`],
+  [/^Ensina: (.+)$/, (_, value, d) => `Teaches: ${translateText(value, d)}`],
+  [/^Horário: (.+)$/, (_, value, d) => `Time: ${translateText(value, d)}`],
+  [/^Pokémon em (.+)$/, (_, value, d) => `Pokémon in ${translateText(value, d)}`],
+  [
+    /^Encontros por (.+?)(:)?$/,
+    (_, value, colon, d) => `Encounters by ${translateText(value, d)}${colon ?? ''}`,
+  ],
+  [
+    /^Mapa do (.+?)(:)?$/,
+    (_, value, colon, d) => `Map of ${translateText(value, d)}${colon ?? ''}`,
+  ],
+  [
+    /^(\d+) de (\d+) (capturados|alvos|etapas)$/,
+    (_, a, b, kind, d) => `${a} of ${b} ${translateText(kind, d)}`,
+  ],
+  [
+    /^Onde pegar: (.+)$/,
+    (_, detail, d) =>
+      `Where to get it: ${detail
+        .split(' · ')
+        .map((part) => translateText(part, d))
+        .join(' · ')}`,
   ],
   // Tradução completa (lote interface/dinâmico): formatos compostos que o
   // dicionário exato não alcança.
@@ -861,10 +975,7 @@ const PATTERNS = [
     (_, place, section, dictionary) =>
       `Buy: ${translateText(place, dictionary)}: ${translateText(section, dictionary)}`,
   ],
-  [
-    /^Compra: (.+)$/,
-    (_, place, dictionary) => `Buy: ${translateText(place, dictionary)}`,
-  ],
+  [/^Compra: (.+)$/, (_, place, dictionary) => `Buy: ${translateText(place, dictionary)}`],
   [/^Adicionar (.+) aos favoritos$/, (_, name) => `Add ${name} to favorites`],
   [/^Adicionar (.+) à equipe$/, (_, name) => `Add ${name} to the team`],
   [/^Adicionar Pokémon no espaço (\d+)$/, (_, slot) => `Add a Pokémon in slot ${slot}`],
@@ -893,10 +1004,7 @@ const PATTERNS = [
     /^1 em ([\d.,]+) — (.+)$/,
     (_, n, rest, dictionary) => `1 in ${n} — ${translateText(rest, dictionary)}`,
   ],
-  [
-    /^posição no mundo X ([\d.-]+) · Y ([\d.-]+)$/,
-    (_, x, y) => `world position X ${x} · Y ${y}`,
-  ],
+  [/^posição no mundo X ([\d.-]+) · Y ([\d.-]+)$/, (_, x, y) => `world position X ${x} · Y ${y}`],
   [/^Caçador de [Ii]nsetos (.+)$/, (_, name) => `Bug Catcher ${name}`],
 ];
 
@@ -905,7 +1013,9 @@ export function translateText(text, dictionary = EN_DICTIONARY) {
   const leading = text.match(/^\s*/)[0];
   const trailing = text.match(/\s*$/)[0];
   const core = text.trim().replace(/\s+/g, ' ');
-  const exact = CORE_OVERRIDES[core] ?? dictionary[core] ?? TYPE_NAMES[core];
+  const exact = [CORE_OVERRIDES, dictionary, TYPE_NAMES].find((entries) =>
+    Object.hasOwn(entries, core),
+  )?.[core];
   if (exact) return `${leading}${exact}${trailing}`;
   for (const [pattern, replace] of PATTERNS) {
     const match = core.match(pattern);
@@ -919,40 +1029,48 @@ export function translateText(text, dictionary = EN_DICTIONARY) {
 const TRANSLATABLE_ATTRIBUTES = ['placeholder', 'title', 'aria-label', 'alt'];
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'CODE', 'PRE']);
 
-function translateNode(root, dictionary) {
-  if (!root) return;
-  const doc = root.ownerDocument ?? globalThis.document;
-  if (!doc) return;
-  const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
-  const textNodes = [];
-  const elements = root.nodeType === 1 && !SKIP_TAGS.has(root.tagName) ? [root] : [];
-  let node = walker.nextNode();
-  while (node) {
+function translateNode(root, translate) {
+  if (
+    !root ||
+    root.nodeType !== 1 ||
+    root.closest('[translate="no"]') ||
+    (SKIP_TAGS.has(root.tagName) && !root.hasAttribute('data-i18n-text'))
+  )
+    return;
+  const walker = root.ownerDocument.createTreeWalker(
+    root,
+    NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT,
+    (node) =>
+      node.nodeType === 1 &&
+      (node.getAttribute('translate') === 'no' ||
+        (SKIP_TAGS.has(node.tagName) && !node.hasAttribute('data-i18n-text')))
+        ? NodeFilter.FILTER_REJECT
+        : NodeFilter.FILTER_ACCEPT,
+  );
+  let node = root;
+  do {
     if (node.nodeType === 3) {
-      if (
-        !SKIP_TAGS.has(node.parentElement?.tagName) ||
-        node.parentElement?.hasAttribute('data-i18n-text')
-      ) {
-        textNodes.push(node);
-      }
-    } else if (node.nodeType === 1 && !SKIP_TAGS.has(node.tagName)) {
-      elements.push(node);
+      translateTextNode(node, translate);
+    } else if (!SKIP_TAGS.has(node.tagName)) {
+      for (const attribute of TRANSLATABLE_ATTRIBUTES)
+        translateAttribute(node, attribute, translate);
     }
     node = walker.nextNode();
-  }
-  for (const textNode of textNodes) {
-    const translated = translateText(textNode.nodeValue, dictionary);
-    if (translated !== textNode.nodeValue) textNode.nodeValue = translated;
-  }
-  for (const element of elements) {
-    for (const attribute of TRANSLATABLE_ATTRIBUTES) {
-      const value = element.getAttribute?.(attribute);
-      if (value) {
-        const translated = translateText(value, dictionary);
-        if (translated !== value) element.setAttribute(attribute, translated);
-      }
-    }
-  }
+  } while (node);
+}
+
+function translateTextNode(node, translate) {
+  const value = node.nodeValue;
+  if (!value?.trim()) return;
+  const translated = translate(value);
+  if (translated !== value) node.nodeValue = translated;
+}
+
+function translateAttribute(element, attribute, translate) {
+  const value = element.getAttribute(attribute);
+  if (!value) return;
+  const translated = translate(value);
+  if (translated !== value) element.setAttribute(attribute, translated);
 }
 
 // Ativa a tradução EN no documento. Retorna função para desligar o observador.
@@ -978,33 +1096,79 @@ export async function startEnglishTranslation(root = globalThis.document?.body) 
       if (translated !== content) meta.setAttribute('content', translated);
     }
   }
-  let applying = false;
-  const apply = (target) => {
-    if (applying) return;
-    applying = true;
-    observer.disconnect();
-    try {
-      translateNode(target, EN_DICTIONARY);
-    } finally {
-      applying = false;
-      observer.observe(root, {
-        childList: true,
-        subtree: true,
-        characterData: true,
-        attributes: true,
-        attributeFilter: TRANSLATABLE_ATTRIBUTES,
-      });
-    }
+  // Bounded to one language session. Repeated labels and misses are common
+  // on map pins, Pokédex cards and tables.
+  const cache = new Map();
+  const translate = (value) => {
+    if (cache.has(value)) return cache.get(value);
+    const result = translateText(value, EN_DICTIONARY);
+    if (cache.size >= 4096) cache.delete(cache.keys().next().value);
+    cache.set(value, result);
+    return result;
+  };
+  const options = {
+    childList: true,
+    subtree: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: TRANSLATABLE_ATTRIBUTES,
   };
   const observer = new MutationObserver((mutations) => {
-    for (const mutation of mutations) {
-      if (mutation.type === 'characterData') apply(mutation.target.parentNode ?? root);
-      else if (mutation.type === 'attributes') apply(mutation.target);
-      else
-        for (const added of mutation.addedNodes)
-          apply(added.nodeType === 3 ? (added.parentNode ?? root) : added);
+    observer.disconnect();
+    try {
+      const elements = new Set();
+      const text = new Set();
+      const attributes = new Map();
+      for (const mutation of mutations) {
+        if (mutation.type === 'characterData') text.add(mutation.target);
+        else if (mutation.type === 'attributes') {
+          if (!attributes.has(mutation.target)) attributes.set(mutation.target, new Set());
+          attributes.get(mutation.target).add(mutation.attributeName);
+        } else {
+          for (const node of mutation.addedNodes) {
+            if (node.nodeType === 1) elements.add(node);
+            else if (node.nodeType === 3) text.add(node);
+          }
+        }
+      }
+      function coveredByAddedElement(node) {
+        for (let parent = node; parent && parent !== root; parent = parent.parentElement) {
+          if (elements.has(parent)) return true;
+        }
+        return false;
+      }
+      for (const element of elements) {
+        if (root.contains(element) && !coveredByAddedElement(element.parentElement)) {
+          translateNode(element, translate);
+        }
+      }
+      for (const node of text) {
+        const parent = node.parentElement;
+        if (
+          !parent ||
+          !root.contains(node) ||
+          coveredByAddedElement(parent) ||
+          parent.closest('[translate="no"]') ||
+          (SKIP_TAGS.has(parent.tagName) && !parent.hasAttribute('data-i18n-text'))
+        )
+          continue;
+        translateTextNode(node, translate);
+      }
+      for (const [element, names] of attributes) {
+        if (
+          !root.contains(element) ||
+          coveredByAddedElement(element) ||
+          element.closest('[translate="no"]') ||
+          SKIP_TAGS.has(element.tagName)
+        )
+          continue;
+        for (const name of names) translateAttribute(element, name, translate);
+      }
+    } finally {
+      observer.observe(root, options);
     }
   });
-  apply(root);
+  translateNode(root, translate);
+  observer.observe(root, options);
   return () => observer.disconnect();
 }

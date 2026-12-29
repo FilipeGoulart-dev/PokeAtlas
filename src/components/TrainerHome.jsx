@@ -53,7 +53,7 @@ export function TrainerHeroCard({ profile, model, manualLine, onCustomize }) {
         <img src={trainerAvatarPath(profile.avatar)} alt={`Avatar: ${profile.avatar.name}`} />
         <div className="trainer-hero-info">
           <div className="eyebrow">PASSE DE TREINADOR</div>
-          <h1>{model ? model.nome : profile.name}</h1>
+          <h1 translate="no">{model ? model.nome : profile.name}</h1>
           {model ? (
             <ul className="trainer-hero-chips">
               <li>
@@ -189,7 +189,7 @@ function TeamPreview({ equipe, onOpenTeam, onPokemon }) {
                 </span>
               )}
               <strong>
-                {mon.nickname || mon.species}
+                <span translate="no">{mon.nickname || mon.species}</span>
                 {mon.shiny && <Sparkles size={12} aria-hidden="true" />}
               </strong>
               <small>

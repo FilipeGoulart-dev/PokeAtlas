@@ -246,4 +246,6 @@ export const EN_LOC = {
   "“MORRO DOS MOINHOS — Cuidado com as pás!”.": "“WINDMILL HILL — Watch out for the blades!”.",
   "“ESTRADA OESTE FECHADA — Deslizamento à frente. Obras em andamento.”.": "“WEST ROAD CLOSED — Landslide ahead. Roadworks in progress.”.",
   "“FAZENDA DA BRISA — LEITE MOOMOO fresco e lã de MAREEP.”.": "“BREEZE FARM — Fresh MOOMOO MILK and MAREEP wool.”.",
+  "Pewter · Museu de Pewter, 1º andar": "Pewter · Pewter Museum, 1st floor",
+  "Cinnabar · Laboratório de Cinnabar": "Cinnabar · Cinnabar Lab",
 };
