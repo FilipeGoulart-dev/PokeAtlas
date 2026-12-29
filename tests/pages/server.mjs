@@ -17,6 +17,11 @@ const server = await preview({
             );
             return;
           }
+          if (request.url === `${previewPath}maps/hibrido/probe.webp`) {
+            response.writeHead(200, { 'Cache-Control': 'no-store' });
+            response.end('preview atlas probe');
+            return;
+          }
           if (request.url === `${previewPath}art/probe.svg`) {
             artworkVersion++;
             response.writeHead(200, {

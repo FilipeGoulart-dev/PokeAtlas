@@ -26,6 +26,7 @@ import ColetaAreasSection from './ColetaAreasSection.jsx';
 import { MATERIALS, PROFESSIONS, RECIPES } from '../data/pueProfessionsData.js';
 import {
   craftsNeeded,
+  externalById,
   flattenRequirements,
   stepStatus,
   supplierStatus,
@@ -195,7 +196,7 @@ function loadMine() {
   return { a: { id: '', level: 1 }, b: { id: '', level: 1 } };
 }
 
-export default function ProfessionsPage() {
+export default function ProfessionsPage({ section }) {
   const [lang] = useState(() => getStoredLang());
   const L = lang === 'en' ? 'en' : 'pt';
   const pick = (nome) => nome?.[L] ?? nome?.pt ?? '';
@@ -342,6 +343,14 @@ export default function ProfessionsPage() {
   const setMineSlot = (slot, patch) =>
     setMine((current) => ({ ...current, [slot]: { ...current[slot], ...patch } }));
 
+  useEffect(() => {
+    const heading = document.getElementById('profissoes/' + section);
+    if (heading) {
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'start' });
+    }
+  }, [section]);
+
   return (
     <section className="prof-page">
       <header className="prof-hero">
@@ -355,9 +364,15 @@ export default function ProfessionsPage() {
           a <strong>Mesa de Profissões</strong> para saber exatamente o que juntar antes de
           fabricar qualquer item.
         </p>
+        <nav className="prof-shortcuts" aria-label="Seções de Profissões">
+          <a href="#profissoes/mesa"><Hammer size={16} /> Mesa de Profissões</a>
+          <a href="#profissoes/minhas"><Users size={16} /> Minhas profissões</a>
+          <a href="#profissoes/coleta"><Globe size={16} /> Coleta por área</a>
+          <a href="#profissoes/guia"><ClipboardList size={16} /> Como funciona</a>
+        </nav>
       </header>
 
-      <h2 className="prof-h2">
+      <h2 className="prof-h2 prof-section-target" id="profissoes/guia" tabIndex={-1}>
         <ClipboardList size={19} /> Guia rápido: como funciona
       </h2>
       <div className="prof-guide-grid">
@@ -411,7 +426,7 @@ export default function ProfessionsPage() {
         })}
       </div>
 
-      <h2 className="prof-h2">
+      <h2 className="prof-h2 prof-section-target" id="profissoes/mesa" tabIndex={-1}>
         <Hammer size={19} /> Mesa de Profissões
       </h2>
       <p className="prof-lead">
@@ -531,7 +546,7 @@ export default function ProfessionsPage() {
       </div>
 
       <div className="prof-mine">
-        <h3>
+        <h3 className="prof-section-target" id="profissoes/minhas" tabIndex={-1}>
           <Users size={16} /> Minhas profissões
         </h3>
         <p className="prof-mine-note">
@@ -594,9 +609,10 @@ export default function ProfessionsPage() {
                         style={{ background: profession?.cor }}
                         aria-hidden="true"
                       />{' '}
-                      {pick(profession?.nome)} · Nível {selectedRecipe.nivel} · Rende{' '}
-                      {selectedRecipe.n} por fabricação · {fmt(crafts)} fabricações para {fmt(qty)}{' '}
-                      {qty === 1 ? 'item' : 'itens'}
+                      {pick(profession?.nome)} ·{' '}
+                      {L === 'en'
+                        ? `Level ${selectedRecipe.nivel} · Yields ${selectedRecipe.n} per craft · ${fmt(crafts)} ${crafts === 1 ? 'craft' : 'crafts'} for ${fmt(qty)} ${qty === 1 ? 'item' : 'items'}`
+                        : `Nível ${selectedRecipe.nivel} · Rende ${selectedRecipe.n} por fabricação · ${fmt(crafts)} ${crafts === 1 ? 'fabricação' : 'fabricações'} para ${fmt(qty)} ${qty === 1 ? 'item' : 'itens'}`}
                     </>
                   );
                 })()}
@@ -605,7 +621,7 @@ export default function ProfessionsPage() {
           </div>
           <ul className="prof-flat-list">
             {flat.map((row) => {
-              const material = MATERIALS[row.materialId];
+              const material = MATERIALS[row.materialId] ?? externalById[row.materialId];
               const profession = professionById.get(row.prof);
               const isChance = row.chance === true || CHANCE_MATERIAL_IDS.has(row.materialId);
               const supplier = supplierStatus(row.materialId, myIds);
@@ -628,7 +644,8 @@ export default function ProfessionsPage() {
                     <p className="prof-flat-badges">
                       {row.kind === 'collect' && (
                         <span className="prof-badge is-collect">
-                          Coletar · {pick(profession?.nome)} · Nível {row.nivel}
+                          {L === 'en' ? 'Gather' : 'Coletar'} · {pick(profession?.nome)} ·{' '}
+                          {L === 'en' ? 'Level' : 'Nível'} {row.nivel}
                         </span>
                       )}
                       {row.kind === 'craft' && (

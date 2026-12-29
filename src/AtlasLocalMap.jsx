@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, MapPin, Minus, Package, Plus } from 'lucide-react';
 import { BASE } from './assetPath.js';
 import sizes from './data/atlas-map-sizes.json';
@@ -87,6 +87,12 @@ export default function AtlasLocalMap({
 }) {
   const [zoom, setZoom] = useState(1);
   const [imageState, setImageState] = useState('loading');
+  useEffect(() => {
+    if (imageState !== 'failed') return undefined;
+    const retry = () => setImageState('loading');
+    window.addEventListener('online', retry);
+    return () => window.removeEventListener('online', retry);
+  }, [imageState]);
   const viewport = useRef(null);
   const scene = useRef(null);
   const anchor = useRef(null);

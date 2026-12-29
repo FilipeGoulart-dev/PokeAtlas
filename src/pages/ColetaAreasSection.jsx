@@ -142,7 +142,7 @@ export default function ColetaAreasSection() {
 
   return (
     <>
-      <h2 className="prof-h2">
+      <h2 className="prof-h2 prof-section-target" id="profissoes/coleta" tabIndex={-1}>
         <MapPin size={19} /> {t.titulo}
       </h2>
       <p className="prof-lead">{t.intro}</p>
