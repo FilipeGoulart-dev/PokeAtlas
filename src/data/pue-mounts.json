@@ -1,6 +1,6 @@
 {
- "versao": "1.0.11",
- "fonte": "data/mounts.json e scripts/player.gd (função mount_up) e scripts/mount_rig.gd (can_ride) do Pokémon Ultimate Evolved 1.0.11",
+ "versao": "1.3.0",
+ "fonte": "data/mounts.json e data/montarias_lote2.json do Pokémon Ultimate Evolved 1.3.0 (base 1.0.11 de scripts/player.gd, função mount_up, e scripts/mount_rig.gd, can_ride)",
  "montarias": [
   {
    "name": "Aerodactyl",
@@ -66,11 +66,25 @@
    "desbloqueio": "vulcao"
   },
   {
+   "name": "Talonflame",
+   "id": 663,
+   "terreno": "ar",
+   "speed": 9.0,
+   "desbloqueio": "vulcao"
+  },
+  {
    "name": "Arcanine",
    "id": 59,
    "terreno": "terra",
    "speed": 8.5,
    "desbloqueio": "livre"
+  },
+  {
+   "name": "Corviknight",
+   "id": 823,
+   "terreno": "ar",
+   "speed": 8.5,
+   "desbloqueio": "vulcao"
   },
   {
    "name": "Fearow",
@@ -122,6 +136,13 @@
    "desbloqueio": "alma"
   },
   {
+   "name": "Staraptor",
+   "id": 398,
+   "terreno": "ar",
+   "speed": 8.5,
+   "desbloqueio": "vulcao"
+  },
+  {
    "name": "Wyrdeer",
    "id": 899,
    "terreno": "terra",
@@ -148,6 +169,13 @@
    "terreno": "agua",
    "speed": 8.0,
    "desbloqueio": "alma"
+  },
+  {
+   "name": "Skarmory",
+   "id": 227,
+   "terreno": "ar",
+   "speed": 8.0,
+   "desbloqueio": "vulcao"
   },
   {
    "name": "Stantler",
@@ -197,6 +225,20 @@
    "terreno": "agua",
    "speed": 7.5,
    "desbloqueio": "alma"
+  },
+  {
+   "name": "Noctowl",
+   "id": 164,
+   "terreno": "ar",
+   "speed": 7.5,
+   "desbloqueio": "vulcao"
+  },
+  {
+   "name": "Pelipper",
+   "id": 279,
+   "terreno": "ar",
+   "speed": 7.5,
+   "desbloqueio": "vulcao"
   },
   {
    "name": "Pidgeotto",

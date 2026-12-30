@@ -913,6 +913,36 @@
       "speed": 7.5
     },
     {
+      "name": "Talonflame",
+      "type": "aérea",
+      "speed": 9.0
+    },
+    {
+      "name": "Staraptor",
+      "type": "aérea",
+      "speed": 8.5
+    },
+    {
+      "name": "Corviknight",
+      "type": "aérea",
+      "speed": 8.5
+    },
+    {
+      "name": "Skarmory",
+      "type": "aérea",
+      "speed": 8.0
+    },
+    {
+      "name": "Noctowl",
+      "type": "aérea",
+      "speed": 7.5
+    },
+    {
+      "name": "Pelipper",
+      "type": "aérea",
+      "speed": 7.5
+    },
+    {
       "name": "Venomoth",
       "type": "aérea",
       "speed": 7.0

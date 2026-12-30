@@ -388,6 +388,46 @@
   }
 }
 
+/* Seção da plaquinha de nome (journey-plaquinha): ícone de potencial na
+   tabela de faixas e grade dos sinais de comportamento. */
+.potential-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.potential-cell svg {
+  flex: none;
+}
+
+.nameplate-behaviors {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px 18px;
+  list-style: none;
+  padding: 0;
+}
+
+.nameplate-behaviors li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.nameplate-behaviors li svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.nameplate-glyph {
+  flex: none;
+  width: 19px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .journey-tabs button {
     transition: none;

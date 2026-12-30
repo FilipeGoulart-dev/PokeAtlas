@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { CircleHelp, Feather, Heart, Moon, Star, Sun, Swords, Wheat, Wind } from 'lucide-react';
 import JourneySection from '../components/JourneySection.jsx';
 import PicnicPot from '../components/PicnicPot.jsx';
 import {
@@ -415,6 +416,156 @@ export function ExplorationTopics({ mealsPerDay }) {
   );
 }
 
+// Ícone de potencial da plaquinha de nome: forma simples desenhada no próprio
+// site (sem arte de terceiros), na cor de cada faixa descrita pelo jogo.
+function PotentialIcon({ shape, color }) {
+  const common = {
+    width: 22,
+    height: 22,
+    viewBox: '0 0 24 24',
+    'aria-hidden': true,
+    focusable: false,
+  };
+  if (shape === 'circle')
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="8" fill={color} />
+      </svg>
+    );
+  if (shape === 'diamond')
+    return (
+      <svg {...common}>
+        <polygon points="12,3 21,12 12,21 3,12" fill={color} />
+      </svg>
+    );
+  if (shape === 'hexagon')
+    return (
+      <svg {...common}>
+        <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill={color} />
+      </svg>
+    );
+  return (
+    <svg {...common}>
+      <polygon
+        points="12,2 14.9,8.6 22,9.3 16.7,14.1 18.2,21 12,17.5 5.8,21 7.3,14.1 2,9.3 9.1,8.6"
+        fill={color}
+      />
+    </svg>
+  );
+}
+
+// Faixas de potencial pela soma dos seis IVs (0 a 186): cortes conferidos em
+// data/breeder_level.json (overall_bands) da extração 1.3.0 do jogo. A coluna
+// "quando aparece" segue data/pue_talentos.json e talentos.gd: o Olho de
+// Criador mostra Comum e Bom; cada nível de Faixas de Potencial libera a
+// faixa seguinte.
+const potentialBands = [
+  { shape: 'circle', color: '#9aa0a6', name: 'Comum', range: '0 a 89', unlock: 'Talento Olho de Criador' },
+  { shape: 'diamond', color: '#34a853', name: 'Bom', range: '90 a 111', unlock: 'Talento Olho de Criador' },
+  { shape: 'hexagon', color: '#3b82f6', name: 'Ótimo', range: '112 a 131', unlock: 'Faixas de Potencial, nível 1' },
+  { shape: 'star', color: '#8e44ad', name: 'Excelente', range: '132 a 155', unlock: 'Faixas de Potencial, nível 2' },
+  { shape: 'star', color: '#e6a817', name: 'Perfeito', range: '156 a 186', unlock: 'Faixas de Potencial, nível 3' },
+];
+
+const behaviorSigns = [
+  { icon: Moon, color: '#5b7fa6', name: 'Lua com zzz', text: 'dormindo. Acorda se você chegar perto.' },
+  { glyph: 'Z', color: '#8e44ad', name: 'Z roxo', text: 'descansando.' },
+  { icon: CircleHelp, color: '#b08900', name: 'Interrogação', text: 'curioso com você.' },
+  { icon: Star, color: '#e6a817', name: 'Estrela amarela girando', text: 'brincando.' },
+  { icon: Heart, color: '#d64570', name: 'Corações', text: 'dois da mesma espécie se cuidando.' },
+  { icon: Swords, color: '#c0392b', name: 'Garras vermelha e azul', text: 'dois se encarando.' },
+  { icon: Feather, color: '#7a6a53', name: 'Pena', text: 'pousado.' },
+  { icon: Wheat, color: '#8a6d3b', name: 'Sementes marrons', text: 'procurando comida.' },
+  { icon: Sun, color: '#e67e22', name: 'Sol', text: 'tomando sol.' },
+  { icon: Wind, color: '#7fb3c8', name: 'Risquinhos claros', text: 'levou um susto porque você chegou correndo.' },
+];
+
+function NameplateSection() {
+  return (
+    <JourneySection
+      id="journey-plaquinha"
+      title="A plaquinha de nome dos Pokémon selvagens"
+      image="sprites/43.png"
+    >
+      <p>
+        Ao se aproximar de um Pokémon selvagem, a plaquinha sobre ele mostra o nome da espécie e
+        uma série de sinais. Parte deles só aparece para quem tem talentos da árvore Criador, no
+        verso do Cartão de Treinador.
+      </p>
+      <p>
+        <strong>O ícone de potencial</strong>
+      </p>
+      <p>
+        O ícone colorido ao lado do nome é o potencial do Pokémon: a soma dos seis IVs, de 0 a
+        186, dividida em cinco faixas. Os cortes abaixo foram conferidos nos arquivos do jogo.
+      </p>
+      <ReferenceTable
+        caption="Faixas de potencial pela soma dos IVs"
+        columns={['Potencial', 'Soma dos IVs', 'Quando aparece']}
+        rows={potentialBands.map((band) => [
+          <span className="potential-cell">
+            <PotentialIcon shape={band.shape} color={band.color} />
+            {band.name}
+          </span>,
+          band.range,
+          band.unlock,
+        ])}
+      />
+      <p>
+        Sem o talento Olho de Criador, o ícone nem aparece. Com ele, o ícone distingue só Comum e
+        Bom: um Pokémon de potencial maior aparece como Bom, com o losango verde. Cada nível do
+        talento Faixas de Potencial, na árvore Criador, libera a faixa seguinte: Ótimo, depois
+        Excelente, depois Perfeito.
+      </p>
+      <p>
+        <strong>Outros sinais da placa</strong>
+      </p>
+      <ul>
+        <li>
+          <strong>Pokébola</strong> ao lado do nome: você já capturou essa espécie.
+        </li>
+        <li>
+          <strong>♂ / ♀</strong>: o sexo do Pokémon. Também só aparece com o Olho de Criador.
+        </li>
+        <li>
+          <strong>Bolinhas sobre a placa</strong>: quantos Pokémon tem no bando. A bolinha vazia
+          é um integrante que já caiu.
+        </li>
+        <li>
+          <strong>Nome e borda dourados</strong>: é um Shiny.
+        </li>
+        <li>
+          <strong>Etiquetas ALFA, ULTRA RARO ou SPAWN LENDÁRIO</strong>: encontro especial.
+        </li>
+      </ul>
+      <p>
+        <strong>Animações sobre o Pokémon</strong>
+      </p>
+      <p>Os desenhos que aparecem sobre o Pokémon selvagem mostram o que ele está fazendo:</p>
+      <ul className="nameplate-behaviors">
+        {behaviorSigns.map((sign) => (
+          <li key={sign.name}>
+            {sign.icon ? (
+              <sign.icon size={19} color={sign.color} aria-hidden />
+            ) : (
+              <span className="nameplate-glyph" style={{ color: sign.color }} aria-hidden>
+                {sign.glyph}
+              </span>
+            )}
+            <span>
+              <strong>{sign.name}</strong>: {sign.text}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p>
+        Os talentos citados ficam no verso do Cartão de Treinador, na árvore Criador, na mesma
+        aba do Planejador de Talentos.
+      </p>
+    </JourneySection>
+  );
+}
+
 export function ProgressionTopics({ talentPlan, saveResumo }) {
   return (
     <>
@@ -483,6 +634,7 @@ export function ProgressionTopics({ talentPlan, saveResumo }) {
         </ul>
       </JourneySection>
       <TalentPlanner plan={talentPlan} saveResumo={saveResumo} />
+      <NameplateSection />
       <JourneySection
         id="journey-amizade"
         title="Amizade, Vontades e Aversões"

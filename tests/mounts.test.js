@@ -12,11 +12,11 @@ import {
   unlockText,
 } from '../src/mounts.js';
 
-test('dataset de montarias: 75 espécies da 1.0.11, IDs válidos na Pokédex', () => {
-  assert.equal(MOUNTS_DATA.versao, '1.0.11');
-  assert.equal(MOUNTS.length, 75);
+test('dataset de montarias: 81 espécies da 1.3.0, IDs válidos na Pokédex', () => {
+  assert.equal(MOUNTS_DATA.versao, '1.3.0');
+  assert.equal(MOUNTS.length, 81);
   const names = new Set(MOUNTS.map((mount) => mount.name));
-  assert.equal(names.size, 75);
+  assert.equal(names.size, 81);
   const terrainIds = new Set(TERRAINS.map((terrain) => terrain.id));
   for (const mount of MOUNTS) {
     assert.ok(pokemonById[mount.id], `${mount.name} sem ficha na Pokédex`);
@@ -41,7 +41,7 @@ test('dataset confere com o conjunto validado na PR #105 (pue-exploration)', () 
       },
     ]),
   );
-  assert.equal(validated.size, 75);
+  assert.equal(validated.size, 81);
   for (const mount of MOUNTS) {
     const expected = validated.get(mount.name);
     assert.ok(expected, `${mount.name} fora do conjunto validado`);
@@ -50,12 +50,12 @@ test('dataset confere com o conjunto validado na PR #105 (pue-exploration)', () 
   }
 });
 
-test('contagem por terreno: 33 terra, 15 água, 15 ambos, 12 voo', () => {
+test('contagem por terreno: 33 terra, 15 água, 15 ambos, 18 voo', () => {
   const count = (terreno) => MOUNTS.filter((mount) => mount.terreno === terreno).length;
   assert.equal(count('terra'), 33);
   assert.equal(count('agua'), 15);
   assert.equal(count('ambos'), 15);
-  assert.equal(count('ar'), 12);
+  assert.equal(count('ar'), 18);
 });
 
 test('desbloqueio é por terreno (regra de player.gd/mount_up), nunca por espécie', () => {
@@ -93,9 +93,9 @@ test('comparador: melhor de cada situação sai só dos dados validados', () => 
 });
 
 test('filtros por terreno, busca e ordenação', () => {
-  assert.equal(filterMounts().length, 75);
+  assert.equal(filterMounts().length, 81);
   assert.equal(filterMounts({ terreno: 'agua' }).length, 15);
-  assert.equal(filterMounts({ terreno: 'ar' }).length, 12);
+  assert.equal(filterMounts({ terreno: 'ar' }).length, 18);
   assert.deepEqual(
     filterMounts({ busca: 'arcanine' }).map((mount) => mount.name),
     ['Arcanine'],

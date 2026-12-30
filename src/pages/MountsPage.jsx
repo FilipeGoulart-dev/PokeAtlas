@@ -13,7 +13,7 @@ import {
 } from '../mounts.js';
 import './MountsPage.css';
 
-// Guia de Montarias (#montarias): as 75 espécies montáveis do PUE 1.0.11.
+// Guia de Montarias (#montarias): as 81 espécies montáveis do PUE 1.3.0.
 // Montar não pede item nem evento por espécie: basta ter o Pokémon na equipe
 // (player.gd/mount_up e mount_rig.gd/can_ride). O desbloqueio é por terreno:
 // água pede a Insígnia da Alma (Fuchsia) e voo a do Vulcão (Cinnabar).
