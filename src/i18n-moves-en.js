@@ -181,7 +181,7 @@ export const EN_MOVES_ITEMS = {
   'Gira o corpo com violência e causa dano em tudo que estiver por perto.': 'Violently spins its body and deals damage to everything nearby.',
   'Gira os dois braços e acerta o alvo. As mudanças de atributo do alvo não alteram o dano.': 'Swings both arms and hits the target. The target\'s stat changes do not alter the damage.',
   'Gira os punhos e lança uma onda de vácuo no alvo. Este golpe sempre sai primeiro.': 'Swings its fists and launches a vacuum wave at the target. This move always goes first.',
-  'Gira rápido para atacar e limpar Spikes, Leech Seed e agarrões.': 'Spins quickly to attack and clear Spikes, Leech Seed, and binding moves.',
+  'Gira rápido para atacar e aumenta a Velocidade ao acertar. Limpa Spikes, Leech Seed e agarrões.': 'Spins fast to strike foes and raises Speed on a hit. Clears Spikes, Leech Seed, and trapping holds.',
   'Golpe rápido de prioridade. Causa dano cheio se o alvo estiver preparando ou atacando, e menor se parado. Se acertar, o alvo perde a trava de mira.': 'A quick priority strike. It deals full damage if the target is preparing or attacking, and less if it is standing still. If it hits, the target loses its lock-on.',
   'Golpeia o alvo com a cauda, uma pata ou algo parecido.': 'Strikes the target with its tail, a paw, or the like.',
   'Golpeia o alvo com uma cauda dura como aço. Também pode reduzir sua Defesa.': 'Strikes the target with a tail as hard as steel. It may also lower its Defense.',

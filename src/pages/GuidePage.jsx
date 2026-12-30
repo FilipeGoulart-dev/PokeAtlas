@@ -494,6 +494,7 @@ const progressionLinks = [
   ['experiencia', 'Experiência'],
   ['nivel', 'Nível e obediência'],
   ['planejador-talentos', 'Planejador de talentos'],
+  ['plaquinha', 'Plaquinha de nome'],
   ['amizade', 'Amizade'],
   ['evolucao', 'Evolução'],
   ['naturezas', 'Naturezas'],

@@ -1,7 +1,7 @@
 import mountsData from './data/pue-mounts.json' with { type: 'json' };
 import { pokemonById } from './pokedex.js';
 
-// Guia de Montarias (#montarias): as 75 espécies montáveis do PUE 1.0.11.
+// Guia de Montarias (#montarias): as 81 espécies montáveis do PUE 1.3.0.
 // Velocidade e terreno vêm de data/mounts.json do jogo (conferidos contra o
 // dataset da wiki na PR #105 e de novo nesta página). A obtenção NÃO é por
 // espécie: nos scripts do jogo (player.gd, função mount_up; mount_rig.gd,
