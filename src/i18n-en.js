@@ -11367,6 +11367,7 @@ export const EN_DICTIONARY = {
   "Pena": "Feather",
   "Sementes marrons": "Brown seeds",
   "Sol": "Sun",
+  "Risquinhos claros": "Light streaks",
   "dormindo. Acorda se você chegar perto.": "sleeping. It wakes up if you get close.",
   "descansando.": "resting.",
   "curioso com você.": "curious about you.",
