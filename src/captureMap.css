@@ -226,3 +226,17 @@
     justify-content: flex-start;
   }
 }
+
+.pokemon-event-locations {
+  margin-block: 1rem;
+  padding: 0.9rem;
+  border: 1px solid var(--border, #64748b55);
+  border-radius: 0.75rem;
+}
+.pokemon-event-locations h4 { margin: 0 0 0.5rem; }
+.pokemon-event-group { border-top: 1px solid var(--border, #64748b55); padding-block: 0.5rem; }
+.pokemon-event-group summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+.pokemon-event-group summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.pokemon-event-group ul { margin: 0.6rem 0 0; padding-inline-start: 1.2rem; }
+.pokemon-event-group li { margin-block: 0.35rem; overflow-wrap: anywhere; }
+.pokemon-event-group li p { margin: 0.2rem 0 0.5rem; }

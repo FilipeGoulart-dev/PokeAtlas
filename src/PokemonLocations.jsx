@@ -3,6 +3,7 @@ import { MapPin, Info, Sun, Moon, Clock, ArrowUpRight } from 'lucide-react';
 import locations from './data/pba-locations.js';
 import { encounterMapHref, mapEncounterMethod } from './kantoMap.js';
 import './captureMap.css';
+import PokemonEventLocations from './components/PokemonEventLocations.jsx';
 import staticEncounters from './data/pue-static-encounters.json' with { type: 'json' };
 import guideReference from './data/pue-guide-reference.json' with { type: 'json' };
 import fishingLocations from './data/pue-fishing-encounters.json' with { type: 'json' };
@@ -166,6 +167,7 @@ export default function PokemonLocations({ p, onMapLink, onAddCaptureTarget, pla
         </div>
       )}
       {!fixed && guideEncounter && <p className="info-note">{guideEncounter}</p>}
+      <PokemonEventLocations pokemonId={p.id} />
       {isFeebas && (
         <Suspense fallback={<p className="subtle">Carregando dados de pesca…</p>}>
           <FeebasFishing onMapLink={onMapLink} />

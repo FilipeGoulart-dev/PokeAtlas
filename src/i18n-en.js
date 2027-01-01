@@ -801,7 +801,7 @@ export const EN_DICTIONARY = {
   'Água 2': 'Water 2',
   'Água 3': 'Water 3',
   'água a informar': 'water to be provided',
-  'ÁGUA DO PUE · PESCA 1.0.11 · NADADORES 1.0.11': 'PUE WATER · FISHING 1.0.11 · SWIMMERS 1.0.11',
+  'ÁGUA DO PUE · PESCA 1.4.0b · NADADORES 1.4.0b': 'PUE WATER · FISHING 1.4.0b · SWIMMERS 1.4.0b',
   'Água e Planta são boas opções. Gelo também ajuda contra os tipos Terra. Guarde seu progresso antes da última insígnia e prepare a equipe para a Victory Road.':
     'Water and Grass are good options. Ice also helps against Ground types. Save your progress before the last Badge and prepare your team for Victory Road.',
   'Água Fresca': 'Fresh Water',

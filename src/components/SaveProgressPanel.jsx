@@ -315,7 +315,7 @@ export function LocationTip({ saveResumo = null, navigate, onPokemon }) {
       <p className="water-warning" role="note">
         <AlertTriangle size={15} /> Cobertura parcial: encontros de terra só existem no dataset para{' '}
         {tip.coberturaTerra.areas.join(', ')} ({tip.coberturaTerra.registros.length} registros, PUE{' '}
-        {PROGRESS._meta.versao_jogo}). Pesca é do PUE 1.0.11 e nadadores do PUE 1.0.11. Sem casamento
+        {PROGRESS._meta.versao_jogo}). Pesca e nadadores conferidos no PUE 1.4.0b. Sem casamento
         de local, a dica diz isso em vez de inventar proximidade.
       </p>
       <label className="water-check">
