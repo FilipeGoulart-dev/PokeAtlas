@@ -80,9 +80,9 @@ import './atlasNavigation.css';
 import './polish.css';
 import './i18n.css';
 import './pwa.css';
+import { prepareSpaCallback } from './community/spa-bridge.mjs';
 
-// Preencher somente com a URL HTTPS canônica da comunidade após a validação do lançamento.
-const COMMUNITY_BUILDS_URL = 'https://pokeatlas-community.vercel.app/community/';
+const CommunityPage = lazy(() => import('./community/CommunityPage.jsx'));
 
 // Páginas pesadas carregam sob demanda (code splitting) para abrir a Pokédex mais rápido.
 const CaptureRoutePage = lazy(() => import('./pages/CaptureRoutePage.jsx'));
@@ -136,6 +136,7 @@ const PAGES = [
   'leaders',
   'team',
   'tools',
+  'community',
   'moves',
   'items',
   'breeding',
@@ -182,6 +183,10 @@ function App() {
           : PAGES.includes(routePage)
             ? routePage
             : 'pokedex';
+  const [communityVisited, setCommunityVisited] = useState(() => page === 'community');
+  useEffect(() => {
+    if (page === 'community') setCommunityVisited(true);
+  }, [page]);
   const captureRoute = routePage === 'map' && route !== 'map' ? route : '';
   const routeQuery = new URLSearchParams(route.split('?')[1] ?? '');
   const [menuOpen, setMenuOpen] = useState(false),
@@ -463,6 +468,7 @@ function App() {
         ['leaders', 'Líderes e adversários', Shield],
         ['team', 'Montador de equipe', Users],
         ['tools', 'Ferramentas de batalha', Calculator],
+        ['community', 'Comunidade de Builds', Users],
       ],
     ],
     [
@@ -492,6 +498,7 @@ function App() {
     leaders: 'Líderes e adversários',
     team: 'Montador de equipe',
     tools: 'Ferramentas de batalha',
+    community: 'Comunidade de Builds',
     favorites: 'Meus favoritos',
     moves: 'Golpes',
     items: 'Itens',
@@ -594,20 +601,6 @@ function App() {
                   ) : null}
                 </button>
               ))}
-              {group === 'BATALHA' && COMMUNITY_BUILDS_URL && (
-                <a
-                  className="nav-link nav-card"
-                  href={COMMUNITY_BUILDS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Comunidade de Builds (abre em nova aba)"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <Users size={19} aria-hidden="true" />
-                  <span className="nav-card-label">Comunidade de Builds</span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-              )}
             </div>
           ))}
         </nav>
@@ -817,6 +810,11 @@ function App() {
             />
           )}
           <Suspense fallback={<PageLoading />}>
+            {(communityVisited || page === 'community') && (
+              <div hidden={page !== 'community'} inert={page !== 'community'}>
+                <CommunityPage lang={lang} active={page === 'community'} initialDetail={page === 'community' ? routeQuery.get('build') : null} />
+              </div>
+            )}
             {page === 'moves' && (
               <MovesPage
                 key={route}
@@ -1166,6 +1164,13 @@ function App() {
     </div>
   );
 }
+// Fail closed if an obsolete SPA fallback serves the dedicated callback path.
+// Only the dedicated callback document may exchange the one-use code.
+if (location.pathname === '/PokeAtlas/community-callback.html') {
+  history.replaceState(null, '', '/PokeAtlas/#community');
+  try { void prepareSpaCallback(null); } catch {}
+}
+document.getElementById('root')?.removeAttribute('role');
 createRoot(document.getElementById('root')).render(<App />);
 
 // Service worker (apenas no build de produção): app instalável e offline.

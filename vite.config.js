@@ -99,8 +99,17 @@ export default defineConfig(({ command, isPreview }) => ({
         navigateFallback: 'index.html',
         // O SW da produção também controla URLs abaixo de /PokeAtlas/. Os
         // previews têm HTML próprio e não podem receber o index da produção.
-        navigateFallbackDenylist: [/^\/PokeAtlas\/preview(?:\/|$|\?)/],
+        navigateFallbackDenylist: [/^\/PokeAtlas\/preview(?:\/|$|\?)/, /^\/PokeAtlas\/community-callback\.html(?:$|\?)/],
+        globIgnores: ['**/community-callback.html'],
+        importScripts: ['community-sw-capability.js'],
+
         runtimeCaching: [
+          {
+            urlPattern: ({ url }) =>
+              (url.origin === self.location.origin && url.pathname === '/PokeAtlas/community-callback.html') ||
+              (url.origin === 'https://pokeatlas-community.vercel.app' && /^\/api\/community\/v1\//.test(url.pathname)),
+            handler: 'NetworkOnly',
+          },
           {
             // Mapas do atlas já visitados, sem baixar o lote completo na instalação.
             // A arte pode mudar na mesma URL; quando online, atualiza em segundo plano.
@@ -172,6 +181,7 @@ export default defineConfig(({ command, isPreview }) => ({
   preview: { host: '0.0.0.0', allowedHosts: ['.e2b.app'] },
   build: {
     rollupOptions: {
+      input: { main: 'index.html', communityCallback: 'community-callback.html' },
       output: {
         manualChunks(id) {
           if (id.includes('/node_modules/')) return 'vendor';
