@@ -5213,6 +5213,8 @@ export const EN_DICTIONARY = {
   'Só exclusivas da água (nadadores)': 'Only water-exclusive ones (swimmers)',
   'Só exclusivas da pesca': 'Fishing exclusives only',
   'Só formas finais': 'Final forms only',
+  'Só funciona com o save do modo offline: quem joga no Modo Online, novidade da 1.4.0, guarda os saves no servidor do jogo e não tem um arquivo save.json no computador para enviar.':
+    'It only works with an offline mode save: if you play in Online Mode, new in 1.4.0, your saves are kept on the game server and there is no save.json file on your computer to upload.',
   'só na água': 'water only',
   'só neste navegador': 'only in this browser',
   'Só o HP é próprio de Ditto, então todo o investimento vai para ele.':
