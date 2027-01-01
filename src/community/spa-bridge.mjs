@@ -10,6 +10,19 @@ export async function verifyCallbackSafeController(nav=navigator){
  const n=nonce(),ch=new MessageChannel();
  try{return await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(fail()),2000);ch.port1.onmessage=e=>{clearTimeout(timer);const x=e.data;if(!x||Object.keys(x).length!==3||x.kind!=='community-callback-capability'||x.nonce!==n||x.version!==capability||sw.controller!==ctr)reject(fail());else resolve(ctr)};try{ctr.postMessage({kind:'community-callback-capability-query',nonce:n},[ch.port2])}catch{clearTimeout(timer);reject(fail())}})}finally{ch.port1.close();ch.port2.close()}
 }
+// A readiness check never configures the API, touches PKCE or starts OAuth.
+const preflightError=code=>Object.assign(fail(),{code});
+async function requireLoginReady(){
+ try{
+  const sw=navigator.serviceWorker;
+  if(sw&&!sw.controller)throw fail();
+  return await verifyCallbackSafeController();
+ }catch{throw preflightError('login_update_required')}
+}
+export async function loginReadiness(){
+ if(standaloneLoginBlocked()||!exactProduction()||!/^#community(?:\?|$)/.test(location.hash))return 'unavailable';
+ try{await requireLoginReady();return 'ready'}catch{return 'update_required'}
+}
 function beforeExplicitLogin(storage,now=Date.now()){
  const start=STORAGE+'-flow-start',index=STORAGE+'-flows-code-verifier',stamp=storage.getItem(start),flows=storage.getItem(index);
  if(stamp!==null){if(!validPkceMessage('set',start,stamp)||now<JSON.parse(stamp)||now-JSON.parse(stamp)<=120000)throw fail();}
@@ -25,7 +38,13 @@ function makeBridge(){
   controller??=createProductSessionController({newClient:()=>makeWorkerClient({worker:new Worker('/PokeAtlas/community/worker-spa-455d63759f8b50f2.mjs',{type:'module'}),storage:sessionStorage,config,navigate:url=>{if(!navApproved||standaloneLoginBlocked()||!exactProduction()||!/^#community(?:\?|$)/.test(location.hash)||(navigator.serviceWorker?.controller??null)!==navController)throw fail();navApproved=false;location.assign(url)}})});return controller;}
  const auth=Object.freeze({
   async check(){if(callbackPromise)await callbackPromise;if(callbackFailed)throw fail();return controller?controller.auth.check():{authenticated:false}},
-  async login(){if(callbackPromise||callbackFailed||standaloneLoginBlocked()||!exactProduction()||!/^#community(?:\?|$)/.test(location.hash))throw fail();await verifyCallbackSafeController();beforeExplicitLogin(sessionStorage);const c=await ensure();navController=await verifyCallbackSafeController();navApproved=true;try{return await c.auth.login()}finally{navApproved=false}},
+  async login(){if(callbackPromise||callbackFailed||standaloneLoginBlocked()||!exactProduction()||!/^#community(?:\?|$)/.test(location.hash))throw fail();
+   await requireLoginReady();
+   try{beforeExplicitLogin(sessionStorage)}catch{throw preflightError('login_attempt_pending')}
+   let c;try{c=await ensure()}catch{throw preflightError('login_preflight_unavailable')}
+   navController=await requireLoginReady();navApproved=true;
+   try{return await c.auth.login()}finally{navApproved=false}
+  },
   async logout(){if(!controller||callbackPromise||callbackFailed)throw fail();return controller.auth.logout()}
  });
  return Object.freeze({auth,privateTransport:(action,args)=>{if(!controller||callbackPromise||callbackFailed)throw fail();return controller.privateTransport(action,args)},
