@@ -329,7 +329,7 @@ export function ShinyPersonal({ saveResumo = null, navigate, onPokemon }) {
           Alvos restantes são todas as espécies sem shiny na equipe/caixa do resumo. A caixa inclui
           todos os Pokémon do arquivo; resumos antigos podem ter só 30, então reimporte se
           necessário. Melhores pontos vêm da pesca do PUE {data.versoes.pesca} e dos nadadores do
-          PUE {data.versoes.nadadores} (254 registros/52 espécies). A chance do ponto é{' '}
+          PUE {data.versoes.nadadores} (256 registros/52 espécies). A chance do ponto é{' '}
           <strong>peso dentro da faixa</strong> (pesca) ou <strong>dentro da tabela</strong>{' '}
           (nadadores), não chance por minuto; a combinada com shiny multiplica esse peso por
           1/4.096, antes dos 7% de tesouro e do bônus de corrente da pesca (corrente ≥ 20 dá uma 2ª

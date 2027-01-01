@@ -244,7 +244,7 @@ function SwimmersTab({ sets, onPokemon }) {
         <AlertTriangle size={15} /> Dados dos nadadores do{' '}
         <strong>PUE {SWIMMERS._meta.versao_jogo}</strong> ({SWIMMERS._meta.contagens.registros}{' '}
         registros, {SWIMMERS._meta.contagens.especies} espécies, {SWIMMERS._meta.contagens.locais}{' '}
-        locais), sincronizados em 19 dez 2026. Os nadadores aparecem visíveis na água e são
+        locais), sincronizados em 1 jan 2027. Os nadadores aparecem visíveis na água e são
         desafiados da margem; surfando, há emboscada sorteada da mesma tabela (Magikarp excluído da
         emboscada). A chance é o <strong>peso dentro da tabela de nadadores</strong> do local,
         recalculada só com as linhas do período quando você filtra por horário — não é chance por
@@ -375,7 +375,7 @@ export default function WaterPage({ initialTab = 'pesca', saveResumo = null, onP
   const sets = useMemo(() => saveStatusSets(saveResumo), [saveResumo]);
   return (
     <section className="water-page water-visual">
-      <div className="eyebrow">ÁGUA DO PUE · PESCA 1.0.11 · NADADORES 1.0.11</div>
+      <div className="eyebrow">ÁGUA DO PUE · PESCA 1.4.0b · NADADORES 1.4.0b</div>
       <h1 className="water-title">Pesca e nadadores</h1>
       <p className="water-intro">
         Onde pescar cada Pokémon (faixa, vara e chance dentro da faixa) e onde encontrar os

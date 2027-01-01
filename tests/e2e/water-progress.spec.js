@@ -37,8 +37,13 @@ test('pesca e nadadores: guia, filtros, aviso de versão e status do save', asyn
   await expect(page.locator('.water-rows')).toContainText('dentro da faixa');
 
   await page.getByRole('tab', { name: 'Nadadores' }).click();
-  await expect(page.getByText(/Dados dos nadadores do/)).toContainText('PUE 1.0.11');
-  await expect(page.getByText(/254 registros, 52 espécies/)).toBeVisible();
+  await expect(page.getByText(/Dados dos nadadores do/)).toContainText('PUE 1.4.0b');
+  await expect(page.getByText(/256 registros, 52 espécies/)).toBeVisible();
+  await page.getByLabel('Buscar Pokémon ou local de nadadores').fill('Blastoise');
+  await page.getByLabel('Filtrar por tipo de água').selectOption('Safari');
+  await expect(page.locator('.water-rows li')).toHaveCount(2);
+  await expect(page.locator('.water-rows')).toContainText('Safari Zone Center');
+  await expect(page.locator('.water-rows')).toContainText('Safari Zone West');
   await page.getByLabel('Filtrar por horário').selectOption('night');
   await expect(page.locator('.water-rows')).toContainText('na tabela, de noite');
   expect(errors).toEqual([]);

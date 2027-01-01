@@ -23,13 +23,13 @@ const rawSave = readFileSync(new URL('./fixtures/save.json', import.meta.url), '
 const resumo = () => extractSaveSummary(validateGameSave(rawSave));
 
 test('datasets versionados batem com as contagens extraídas e rotulam a versão', () => {
-  assert.equal(FISHING._meta.versao_jogo, '1.0.11');
+  assert.equal(FISHING._meta.versao_jogo, '1.4.0b');
   assert.equal(FISHING.registros.length, 658);
   assert.equal(FISHING.zonas.length, 42);
   assert.equal(FISHING.exclusivas_da_pesca.length, 16);
   assert.equal(FISHING.varas.length, 3);
-  assert.equal(SWIMMERS._meta.versao_jogo, '1.0.11');
-  assert.equal(SWIMMERS.registros.length, 254);
+  assert.equal(SWIMMERS._meta.versao_jogo, '1.4.0b');
+  assert.equal(SWIMMERS.registros.length, 256);
   assert.equal(SWIMMERS.locais.length, 46);
   assert.equal(SWIMMERS._meta.contagens.especies, 52);
   assert.equal(PROGRESS.pedidos.length, 38);
@@ -141,4 +141,37 @@ test('dica por localização: Rota 3 cruza terra e pesca adiante, sem inventar',
   );
   assert.equal(locationTip(null), null);
   assert.equal(dexSyncSummary(null), null);
+});
+
+test('Safari Central e Oeste incluem Blastoise da extração 1.4.0b', () => {
+  const safari = filterSwimmers({ search: 'Blastoise', tipoAgua: 'Safari' });
+  assert.deepEqual(
+    safari.map(({ arquivo, nivel_min, nivel_max, peso }) => [arquivo, nivel_min, nivel_max, peso]),
+    [
+      ['safari_center.json', 38, 40, 0.17],
+      ['safari_west.json', 38, 40, 0.17],
+    ],
+  );
+  assert.equal(SWIMMERS.registros.find((r) => r.arquivo === 'safari_center.json' && r.dex_id === 118).peso, 29.61);
+  assert.equal(SWIMMERS.registros.find((r) => r.arquivo === 'safari_west.json' && r.dex_id === 118).peso, 44.41);
+});
+
+test('pesos de nadadores normalizam por tabela e por período elegível', () => {
+  for (const { arquivo } of SWIMMERS.locais) {
+    const rows = SWIMMERS.registros.filter((row) => row.arquivo === arquivo);
+    for (const [period, field] of [
+      ['all', 'chance_tabela_pct'],
+      ['day', 'chance_dia_pct'],
+      ['night', 'chance_noite_pct'],
+    ]) {
+      const eligible = rows.filter((row) =>
+        period === 'all' || row.horario === 'any' || row.horario === period,
+      );
+      const denom = eligible.reduce((sum, row) => sum + row.peso, 0);
+      for (const row of rows) {
+        const want = eligible.includes(row) ? Math.round((row.peso * 10000) / denom) / 100 : null;
+        assert.equal(row[field], want, `${arquivo}/${row.especie}/${period}`);
+      }
+    }
+  }
 });

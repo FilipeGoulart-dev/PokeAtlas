@@ -46,7 +46,7 @@ test('contagens fecham com as fontes, sem perder registro', () => {
     zonasPesca: 42,
     registrosPesca: 658,
     locaisNadadores: 46,
-    registrosNadadores: 254,
+    registrosNadadores: 256,
     obtencoesTm: 57,
     tmsSemObtencao: 1,
     segredos: 6,
@@ -133,4 +133,12 @@ test('painel do lugar junta as camadas do destino', () => {
   assert.ok(summary.some((item) => item.id === 'fishing' && item.label.includes('4 zonas')));
   assert.deepEqual(pinSummary(undefined), []);
   assert.deepEqual(pinTypesFor(undefined, 0), []);
+});
+
+test('os pinos do Safari refletem as duas novas linhas de nado de Blastoise', () => {
+  const zones = pins.destinations.safari.swimmers;
+  for (const id of ['safari_center', 'safari_west']) {
+    const zone = zones.find((row) => row.zone === id);
+    assert.deepEqual(zone.records.find((row) => row[0] === 9).slice(0, 5), [9, 38, 40, 0.17, 'any']);
+  }
 });
