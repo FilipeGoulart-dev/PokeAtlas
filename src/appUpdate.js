@@ -79,16 +79,24 @@ export function servedIndexUrl(baseUrl, now) {
 // conjuntos conferidos em src/data/pue-release.json (hoje 1.0.15).
 export function dataVersionOf(release) {
   const candidates = [release?.movesItemsVersion, release?.leadersVersion, release?.currentVersion]
-    .filter((value) => typeof value === 'string' && /^\d+\.\d+\.\d+$/.test(value));
+    .filter((value) => typeof value === 'string' && /^\d+\.\d+\.\d+[a-z]?$/.test(value));
   if (!candidates.length) return null;
-  const parts = (value) => value.split('.').map(Number);
+  // Hotfixes do jogo trazem sufixo de letra (1.4.0b): o sufixo desempata
+  // depois dos três números, e a versão sem sufixo vem antes da com sufixo.
+  const parts = (value) => {
+    const match = /^(\d+)\.(\d+)\.(\d+)([a-z]?)$/.exec(value);
+    return { nums: [Number(match[1]), Number(match[2]), Number(match[3])], suffix: match[4] };
+  };
   return candidates.sort((a, b) => {
     const pa = parts(a);
     const pb = parts(b);
     for (let i = 0; i < 3; i += 1) {
-      if (pa[i] !== pb[i]) return pa[i] - pb[i];
+      if (pa.nums[i] !== pb.nums[i]) return pa.nums[i] - pb.nums[i];
     }
-    return 0;
+    if (pa.suffix === pb.suffix) return 0;
+    if (!pa.suffix) return -1;
+    if (!pb.suffix) return 1;
+    return pa.suffix < pb.suffix ? -1 : 1;
   })[candidates.length - 1];
 }
 
