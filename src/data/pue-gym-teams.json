@@ -56,8 +56,8 @@
         "level": 18,
         "moves": [
           "horn_attack",
-          "stomp",
-          "fury_attack",
+          "tackle",
+          "smack_down",
           "mud_slap"
         ],
         "id": 111,
@@ -96,7 +96,7 @@
           "water_pulse",
           "rapid_spin",
           "swift",
-          "bubble_beam"
+          "psybeam"
         ],
         "id": 121,
         "sprite": "121.png"
@@ -124,7 +124,7 @@
           "water_pulse",
           "rapid_spin",
           "swift",
-          "bubble_beam"
+          "psybeam"
         ],
         "id": 121,
         "sprite": "121.png"
@@ -140,7 +140,7 @@
         "species": "Voltorb",
         "level": 26,
         "moves": [
-          "sonic_boom",
+          "swift",
           "tackle",
           "screech",
           "shock_wave"
@@ -267,14 +267,24 @@
       {
         "species": "Bellossom",
         "level": 33,
-        "moves": [],
+        "moves": [
+          "sleep_powder",
+          "stun_spore",
+          "giga_drain",
+          "moonlight"
+        ],
         "id": 182,
         "sprite": "182.png"
       },
       {
         "species": "Vileplume",
         "level": 35,
-        "moves": [],
+        "moves": [
+          "sleep_powder",
+          "toxic",
+          "acid",
+          "giga_drain"
+        ],
         "id": 45,
         "sprite": "45.png"
       }
@@ -302,7 +312,7 @@
         "level": 40,
         "moves": [
           "wing_attack",
-          "confuse_ray",
+          "poison_fang",
           "bite",
           "supersonic"
         ],
@@ -531,7 +541,7 @@
         "species": "Dugtrio",
         "level": 42,
         "moves": [
-          "fury_swipes",
+          "slash",
           "sand_attack",
           "dig",
           "earthquake"
@@ -567,7 +577,7 @@
         "species": "Rhydon",
         "level": 50,
         "moves": [
-          "fury_attack",
+          "horn_attack",
           "scary_face",
           "earthquake",
           "rock_slide"
@@ -582,9 +592,9 @@
         "level": 47,
         "moves": [
           "aerial_ace",
-          "dig",
+          "bulldoze",
           "quick_attack",
-          "poison_fang"
+          "poison_jab"
         ],
         "id": 207,
         "sprite": "207.png"
@@ -643,7 +653,7 @@
         "moves": [
           "earthquake",
           "rock_slide",
-          "megahorn",
+          "hammer_arm",
           "scary_face"
         ],
         "id": 112,

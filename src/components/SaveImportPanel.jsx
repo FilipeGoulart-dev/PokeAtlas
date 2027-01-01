@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   Download,
   FileJson,
+  Info,
   Lock,
   MapPin,
   RefreshCw,
@@ -108,6 +109,13 @@ export default function SaveImportPanel({ resumo, onImport, flash }) {
         <Lock size={13} aria-hidden="true" />O save é lido <strong>só neste navegador</strong> —
         nenhum byte vai para servidor, analytics ou log. Ele revela nome no jogo, equipe, IVs/EVs e
         hábitos de jogo, mas não contém credenciais, tokens ou conta.
+      </p>
+
+      <p className="save-import-privacy">
+        <Info size={13} aria-hidden="true" />
+        {
+          'Só funciona com o save do modo offline: quem joga no Modo Online, novidade da 1.4.0, guarda os saves no servidor do jogo e não tem um arquivo save.json no computador para enviar.'
+        }
       </p>
 
       {!pending && (

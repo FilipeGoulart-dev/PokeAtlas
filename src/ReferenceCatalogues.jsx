@@ -318,23 +318,23 @@ function LoadMore({ items = false, count, total, onClick }) {
   return <div className="catalogue-more"><p>Mostrando {Math.min(count, total)} de {total} {items ? 'itens' : 'golpes'}</p>
     {count < total && <button className="secondary-button" onClick={onClick}><Plus size={15} />Mostrar mais {items ? 'itens' : 'golpes'}</button>}</div>;
 }
-function formatMoveNumber(value, unit = '') {
-  return Number.isFinite(value) ? value.toLocaleString('pt-BR') + unit : '—';
+function formatMoveNumber(value, unit = '', en = false) {
+  return Number.isFinite(value) ? value.toLocaleString(en ? 'en-US' : 'pt-BR') + unit : '—';
 }
 
 function MoveCard({ move, onPokemon, en }) {
   const CategoryIcon = categories[move.category] || Swords;
   const translatedName = portugueseGuideText(move.portugueseName);
   const highlights = [
-    ['Poder', formatMoveNumber(move.power || null)],
-    ['Fôlego', formatMoveNumber(move.stamina)],
-    ['Recarga', formatMoveNumber(move.cooldown, ' s')],
+    ['Poder', formatMoveNumber(move.power || null, '', en)],
+    ['Fôlego', formatMoveNumber(move.stamina, '', en)],
+    ['Recarga', formatMoveNumber(move.cooldown, ' s', en)],
   ];
   const technical = [
-    ['Precisão', formatMoveNumber(move.accuracy === -1 ? null : move.accuracy, '%')],
-    ['PP base', formatMoveNumber(move.pp)],
-    ['Alcance', formatMoveNumber(move.range, ' m')],
-    ['Preparação', formatMoveNumber(move.windup, ' s')],
+    ['Precisão', formatMoveNumber(move.accuracy === -1 ? null : move.accuracy, '%', en)],
+    ['PP base', formatMoveNumber(move.pp, '', en)],
+    ['Alcance', formatMoveNumber(move.range, ' m', en)],
+    ['Preparação', formatMoveNumber(move.windup, ' s', en)],
     ['Execução', moveKindNames[move.kind] || '—'],
   ];
   return (
