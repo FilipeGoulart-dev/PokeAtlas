@@ -81,6 +81,9 @@ import './polish.css';
 import './i18n.css';
 import './pwa.css';
 
+// Preencher somente com a URL HTTPS canônica da comunidade após a validação do lançamento.
+const COMMUNITY_BUILDS_URL = 'https://pokeatlas-community.vercel.app/community/';
+
 // Páginas pesadas carregam sob demanda (code splitting) para abrir a Pokédex mais rápido.
 const CaptureRoutePage = lazy(() => import('./pages/CaptureRoutePage.jsx'));
 const WorldMap = lazy(() => import('./WorldMap.jsx'));
@@ -591,6 +594,20 @@ function App() {
                   ) : null}
                 </button>
               ))}
+              {group === 'BATALHA' && COMMUNITY_BUILDS_URL && (
+                <a
+                  className="nav-link nav-card"
+                  href={COMMUNITY_BUILDS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Comunidade de Builds (abre em nova aba)"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <Users size={19} aria-hidden="true" />
+                  <span className="nav-card-label">Comunidade de Builds</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
             </div>
           ))}
         </nav>
