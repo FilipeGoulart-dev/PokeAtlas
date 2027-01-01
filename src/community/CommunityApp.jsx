@@ -121,6 +121,9 @@ function errorText(code,t){
  return ({
   unauthorized:t('Sessão expirada ou indisponível. Verifique a sessão; seus rascunhos do servidor permanecem.','Session expired or unavailable. Check the session; server drafts remain.'),
   session_denied:t('Sessão indisponível. Verifique antes de continuar.','Session unavailable. Check before continuing.'),
+  login_update_required:t('A atualização segura da Wiki ainda não foi confirmada. Nenhum login foi iniciado. Verifique a atualização; não limpe seus dados.','The safe Wiki update has not been confirmed. No sign-in was started. Check the update; do not clear your data.'),
+  login_attempt_pending:t('Há uma tentativa recente ou armazenamento indisponível. Aguarde dois minutos e verifique antes de entrar novamente.','A recent attempt or unavailable storage was detected. Wait two minutes and check before signing in again.'),
+  login_preflight_unavailable:t('Não foi possível preparar o login. Nenhum login foi iniciado; verifique a conexão e tente explicitamente mais tarde.','Unable to prepare sign-in. No sign-in was started; check your connection and explicitly try again later.'),
   rate_limited:t('Limite temporário de consultas ou operações. Aguarde e tente explicitamente mais tarde.','Temporary read or action limit. Wait and try explicitly later.'),
   stale_build:t('Outra edição mudou esta build. Seu texto local foi preservado. Consulte o estado atual.','Another edit changed this build. Your local text was preserved. Check current state.'),
   profile_required:t('Prepare seu apelido público antes de criar ou denunciar.','Set your public nickname before creating or reporting.'),
@@ -135,7 +138,7 @@ function errorText(code,t){
   forbidden:t('Esta ação não está permitida.','This action is not permitted.'),
  })[code]??t('Não foi possível concluir a operação. Nenhum dado fictício será exibido.','Unable to complete the operation. No sample data will be shown.');
 }
-export function CommunityApp({api,meta={species:{},items:{},moves:{},spriteIds:[]},initialDetail=null,language='pt',loginBlocked=false}){
+export function CommunityApp({api,meta={species:{},items:{},moves:{},spriteIds:[]},initialDetail=null,language='pt',loginBlocked=false,loginReadiness='ready',onCheckLoginReadiness=()=>{}}){
  const [locale,setLocale]=useState(()=>({wiki:language,local:language==='en'?'en':'pt'}));
  const lang=locale.wiki===language?locale.local:language==='en'?'en':'pt',t=tFor(lang),n=labels(meta);
  useEffect(()=>{setLocale(prev=>prev.wiki===language?prev:{wiki:language,local:language==='en'?'en':'pt'})},[language]);
@@ -189,7 +192,7 @@ export function CommunityApp({api,meta={species:{},items:{},moves:{},spriteIds:[
  }
  useEffect(()=>{if(uuid(initialDetail))void openDetail(initialDetail);return ()=>{detailGen.current++;detailAbort.current?.abort()}},[api,initialDetail]);
  function closeDetail(restoreFocus=false){detailGen.current++;detailAbort.current?.abort();detailAbort.current=null;const trigger=detailTrigger.current;detailTrigger.current=null;setPublicDetail(null);setDetailStatus('idle');if(restoreFocus&&trigger?.isConnected)trigger.focus()}
- async function login(){if(actionLock.current||session!=='inactive')return;actionLock.current=true;setBusy('login');setError('');try{clearPrivate();await api.login()}catch(e){setErr(e);setSession('unknown')}finally{actionLock.current=false;setBusy('')}}
+ async function login(){if(actionLock.current||session!=='inactive'||loginReadiness!=='ready'||loginBlocked)return;actionLock.current=true;setBusy('login');setError('');try{clearPrivate();await api.login()}catch(e){setErr(e);if(['login_update_required','login_attempt_pending','login_preflight_unavailable'].includes(e?.code)){setSession('inactive');if(e.code==='login_update_required')onCheckLoginReadiness()}else setSession('unknown')}finally{actionLock.current=false;setBusy('')}}
  async function logout(){if(actionLock.current||!signed)return;actionLock.current=true;setBusy('logout');setError('');setSession('closing');sessionGen.current++;clearPrivate();setTab('explore');
   try{const r=await api.localLogout();if(r.accepted){setSession('inactive');setNotice('logoutAccepted')}else{setLogoutUnconfirmed(true);setSession('unknown');setNotice('')}}catch(e){setLogoutUnconfirmed(true);setSession('unknown');setNotice('')}finally{actionLock.current=false;setBusy('')}
  }
@@ -243,7 +246,7 @@ export function CommunityApp({api,meta={species:{},items:{},moves:{},spriteIds:[
   <section className="community-panel" aria-label={t('Sessão','Session')}><div className="community-controls">
    {session==='checking'&&<p role="status">{t('Verificando sessão…','Checking session…')}</p>}
    {session==='active'&&<><p>{profile?t('Treinador','Trainer')+': '+profile.nickname:t('Conectado. Prepare seu apelido.','Signed in. Set your nickname.')}</p><button type="button" disabled={!!busy} onClick={()=>{if(dirty||uncertain){setNavTarget('logout');return}void logout()}}>{t('Encerrar esta sessão','End this session')}</button></>}
-   {session==='inactive'&&(loginBlocked?<p role="status">{t('Abra o PokéAtlas no navegador para entrar com Discord','Open PokéAtlas in your browser to sign in with Discord')}</p>:<button className="primary" type="button" disabled={!!busy} onClick={()=>{if(dirty||uncertain){setNavTarget('reauth');return}void login()}}>{t('Entrar com Discord','Sign in with Discord')}</button>)}
+   {session==='inactive'&&(loginBlocked?<p role="status">{t('Abra o PokéAtlas no navegador para entrar com Discord','Open PokéAtlas in your browser to sign in with Discord')}</p>:loginReadiness==='ready'?<button className="primary" type="button" disabled={!!busy} onClick={()=>{if(dirty||uncertain){setNavTarget('reauth');return}void login()}}>{t('Entrar com Discord','Sign in with Discord')}</button>:<><p role="status">{loginReadiness==='checking'?t('Verificando atualização segura da Wiki…','Checking the safe Wiki update…'):t('A atualização segura da Wiki ainda não foi confirmada. Aguarde ou recarregue normalmente, sem limpar seus dados.','The safe Wiki update has not been confirmed. Wait or normally reload, without clearing your data.')}</p><button type="button" disabled={loginReadiness==='checking'||!!busy} onClick={onCheckLoginReadiness}>{t('Verificar atualização','Check update')}</button></>)}
    {session==='unknown'&&(logoutUnconfirmed?<p role="alert">{t('Não foi possível confirmar o encerramento desta sessão. Não repita o login nem o encerramento nesta aba. Seus rascunhos não foram excluídos.','This session termination could not be confirmed. Do not sign in or end the session again in this tab. Drafts were not deleted.')}</p>:<><p role="alert">{t('Sessão não confirmada.','Session not confirmed.')}</p><button type="button" disabled={!!busy} onClick={()=>void checkSession()}>{t('Verificar sessão','Check session')}</button></>)}
    {session==='closing'&&<p role="status">{t('Encerrando esta sessão… não feche a aba.','Ending this session… do not close the tab.')}</p>}
   </div><p className="community-small">{t('Apelido e builds compartilhadas ficam públicos. E-mail, Discord, denúncias e progresso pessoal não aparecem na comunidade.','Nickname and shared builds are public. Email, Discord identity, reports and personal game progress are not shown.')}</p></section>
