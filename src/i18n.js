@@ -82,6 +82,8 @@ const CORE_OVERRIDES = {
   'Líderes e adversários': 'Leaders & Opponents',
   'Montador de equipe': 'Team Builder',
   'Ferramentas de batalha': 'Battle Tools',
+  'Comunidade de Builds': 'Build Community',
+  'Comunidade de Builds (abre em nova aba)': 'Build Community (opens in a new tab)',
   Golpes: 'Moves',
   'Meus favoritos': 'My Favorites',
   'Quem é esse Pokémon?': "Who's that Pokémon?",
