@@ -149,3 +149,16 @@
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
+
+.tier-ability-evidence {
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.tier-ability-evidence li {
+  padding-block: 5px;
+  overflow-wrap: anywhere;
+}
+.tier-ability-evidence p {
+  margin-bottom: 4px;
+}

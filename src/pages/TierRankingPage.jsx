@@ -17,6 +17,94 @@ const label = {
   abilities: ['Habilidades', 'Abilities'],
   typing: ['Tipagem', 'Typing'],
 };
+const labelsEn = {
+  'Grande efeito confiável durante batalhas': 'Major reliable battle effect',
+  'Benefício substancial de condição/matchup ou reação':
+    'Substantial conditional, matchup or reactive benefit',
+  'Benefício moderado condicionado': 'Moderate conditional benefit',
+  'Benefício moderado de nicho/clima/equipe': 'Moderate niche, weather or team benefit',
+  'Grande impacto condicionado ao repertório, estado ou situação':
+    'Major impact conditioned on moves, state or situation',
+  'Benefício moderado e previsível': 'Moderate predictable benefit',
+  'Impacto substancial com ativação rara ou contrapartida':
+    'Substantial impact with rare activation or trade-off',
+  'Benefício pequeno ou informacional': 'Small or informational benefit',
+  'Efeito de combate confiável com impacto substancial':
+    'Reliable battle effect with substantial impact',
+  'Sem benefício de combate demonstrado ou desvantagem':
+    'No demonstrated battle benefit or a drawback',
+  'Sem evidência específica suficiente; não pontuar': 'Insufficient specific evidence; no score',
+  'Efeito excepcional, amplo e consistente': 'Exceptional, broad and consistent effect',
+  'Transformação poderosa com condição verificável':
+    'Powerful transformation with verifiable condition',
+  'Efeito em arena_advanced/habilidades.gd': 'Effect in arena_advanced/habilidades.gd',
+  'Descrição específica PUE, data/pue_habilidades.json':
+    'PUE-specific description, data/pue_habilidades.json',
+  'Efeito não confirmado no PUE': 'Effect not confirmed in PUE',
+};
+const abilityName = (id) =>
+  id
+    .split('_')
+    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .join(' ');
+function AbilityEvidence({ rank, table, en }) {
+  const t = (pt, eng) => (en ? eng : pt);
+  return (
+    <div className="tier-ability-evidence">
+      <strong>{t('Habilidades listadas', 'Listed abilities')}</strong>
+      <p>
+        {t(
+          'A melhor nota documentada é usada. Lista normal/oculta da ficha não prova obtenibilidade.',
+          'The best documented score is used. Listed normal/hidden abilities do not prove availability.',
+        )}
+      </p>
+      <ul>
+        {rank.abilityOptions.map((id) => {
+          const a = table[id],
+            chosen = id === rank.bestAbility;
+          return (
+            <li key={id}>
+              <strong>
+                {abilityName(id)}
+                {chosen ? ' · ' + t('selecionada', 'selected') : ''}
+              </strong>
+              {chosen && (
+                <span>
+                  {' '}
+                  ·{' '}
+                  {rank.bestIsHidden
+                    ? t('Oculta listada', 'Listed hidden')
+                    : t('Normal listada', 'Listed normal')}
+                </span>
+              )}
+              <p>
+                {a.points === null
+                  ? t('Sem evidência suficiente · não pontuada', 'Insufficient evidence · unscored')
+                  : t('Impacto', 'Impact') +
+                    ' ' +
+                    a.impact +
+                    '/5 × ' +
+                    t('Confiabilidade', 'Reliability') +
+                    ' ' +
+                    a.reliability +
+                    '/3 = ' +
+                    a.points +
+                    '/15'}
+              </p>
+              <p>{en ? (labelsEn[a.reason] ?? a.reason) : a.reason}</p>
+              <small>
+                {t('Fonte', 'Source')}: {en ? (labelsEn[a.source] ?? a.source) : a.source}
+                {a.advancedLines.length
+                  ? ' · ' + t('linhas', 'lines') + ' ' + a.advancedLines.join(', ')
+                  : ''}
+              </small>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
 export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
   const en = lang === 'en',
     t = (pt, enText) => (en ? enText : pt);
@@ -27,7 +115,7 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
     [status, setStatus] = useState('scored'),
     [limit, setLimit] = useState(60);
   const section = data[view],
-    isPartial = section.maxScore < 100,
+    isStrength = view === 'strength',
     rows = useMemo(
       () => selectRanking({ data, view, pokemon, search, type, tier, status }),
       [view, search, type, tier, status],
@@ -43,18 +131,13 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
-  const groups =
-    status === 'excluded'
-      ? [[null, rows.slice(0, limit)]]
-      : [
-          ...TIERS.map((x) => [
-            x,
-            rows
-              .slice(0, limit)
-              .filter((p) => (isPartial ? p.rank?.provisionalTier : p.rank?.tier) === x),
-          ]),
-          [null, rows.slice(0, limit).filter((p) => !p.rank)],
-        ];
+  const groups = ['excluded', 'partial'].includes(status)
+    ? [[status === 'partial' ? 'partial' : null, rows.slice(0, limit)]]
+    : [
+        ...TIERS.map((x) => [x, rows.slice(0, limit).filter((p) => p.rank?.tier === x)]),
+        ['partial', rows.slice(0, limit).filter((p) => p.rank?.status === 'partial')],
+        [null, rows.slice(0, limit).filter((p) => !p.rank)],
+      ];
   return (
     <section className="tier-ranking" translate="no" aria-label={t('Tier List', 'Tier List')}>
       <header className="tier-hero">
@@ -84,10 +167,10 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
       <div className="tier-panel">
         <h2>{t('Metodologia', 'Methodology')}</h2>
         <p>
-          {isPartial
+          {isStrength
             ? t(
-                'Apenas pontuação parcial /85. Os 15 pontos de habilidades não foram validados; os tiers são apenas provisórios, sem classificação final.',
-                'Partial score /85 only. The 15 ability points are unverified; tiers are provisional only, not a final classification.',
+                'Força: 296 notas completas /100 com a melhor habilidade documentada (impacto 0–5 × confiabilidade 0–3, até 15 pontos). Wimpod permanece parcial /85, fora dos tiers.',
+                'Strength: 296 complete scores /100 using the best documented ability (impact 0–5 × reliability 0–3, up to 15 points). Wimpod remains partial /85, outside tiers.',
               )
             : t(
                 'Cinco componentes somam até 100 pontos. A amostra usa os oito ginásios e os golpes por nível disponíveis no momento estimado.',
@@ -98,16 +181,14 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
           {Object.entries(section.weights).map(([key, max]) => (
             <li key={key}>
               <strong>{label[key][en ? 1 : 0]}</strong>
-              <span>
-                {max} pts{key === 'abilities' ? t(' · pendente', ' · pending') : ''}
-              </span>
+              <span>{max} pts</span>
             </li>
           ))}
         </ul>
         <details>
           <summary>{t('Limites e critérios de exclusão', 'Limits and exclusion criteria')}</summary>
           <p>
-            {isPartial
+            {isStrength
               ? t(
                   'Atributos por percentis; cobertura de golpes de nível, evolução, TM e tutor elegíveis, sem golpes de ovo confirmados; tipagem ofensiva e defensiva. Compatibilidade não prova obtenção.',
                   'Stats by percentiles; coverage from eligible level-up, evolution, TM and tutor moves, without confirmed egg moves; offensive and defensive typing. Compatibility does not prove acquisition.',
@@ -117,6 +198,14 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
                   'Estimated access stages; simple level evolution and offense by power, accuracy, STAB, effectiveness and attack/defense ratio. Defense uses type resistance and bulk, not opposing moves. Ability effects and conditional methods are excluded.',
                 )}
           </p>
+          {isStrength && (
+            <p>
+              {t(
+                '145 de 150 habilidades têm evidência específica em arquivos do PUE. A maior nota documentada entre habilidades normais e oculta listadas é usada; isso não prova obtenibilidade nem frequência real de ativação. Seis Pokémon classificados têm alternativa não comprovada, e a nota pode mudar quando houver evidência. A distribuição usa somente as 296 notas completas.',
+                '145 of 150 abilities have specific evidence in PUE files. The highest documented score among listed normal and hidden abilities is used; this does not prove availability or actual activation frequency. Six ranked Pokémon have an unconfirmed alternative and scores may change with evidence. The distribution uses only the 296 complete scores.',
+              )}
+            </p>
+          )}
           <p>
             {t(
               'Ausência da amostra não comprova indisponibilidade. Formas alternativas não têm nota própria. Os cortes são percentis relativos à coorte de cada visão; filtros não recalculam os tiers.',
@@ -165,7 +254,7 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
           Tier
           <select
             value={tier}
-            disabled={status === 'excluded'}
+            disabled={['excluded', 'partial'].includes(status)}
             onChange={(e) => {
               setTier(e.target.value);
               setLimit(60);
@@ -188,10 +277,21 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
             }}
           >
             <option value="scored">
-              {isPartial
-                ? t('Parciais · tiers provisórios', 'Partial · provisional tiers')
+              {isStrength
+                ? t(
+                    'Notas disponíveis (completas e parcial)',
+                    'Available scores (complete and partial)',
+                  )
                 : t('Classificados na amostra', 'Classified in sample')}
             </option>
+            {isStrength && (
+              <>
+                <option value="classified">{t('Classificados /100', 'Ranked /100')}</option>
+                <option value="partial">
+                  {t('Parcial /85 · sem tier', 'Partial /85 · no tier')}
+                </option>
+              </>
+            )}
             <option value="excluded">
               {t('Sem nota nesta amostra', 'Not scored in this sample')}
             </option>
@@ -200,20 +300,24 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
         </label>
       </div>
       <p role="status">
-        {section.rows.length} / {section.expectedCount}{' '}
-        {t('notas calculadas na coorte', 'calculated cohort scores')} · {rows.length}{' '}
-        {t('resultados', 'results')}
+        {isStrength ? (
+          t('296 completas · 1 parcial · 297 na coorte', '296 complete · 1 partial · 297 in cohort')
+        ) : (
+          <>
+            {section.rows.length} / {section.expectedCount}{' '}
+            {t('notas calculadas na coorte', 'calculated cohort scores')}
+          </>
+        )}{' '}
+        · {rows.length} {t('resultados', 'results')}
       </p>
       {groups
         .filter(([, items]) => items.length)
         .map(([group, items]) => (
           <section className="tier-row" key={group ?? 'no-tier'}>
             <h2>
-              {group
-                ? isPartial
-                  ? group + t(' · provisório', ' · provisional')
-                  : group
-                : t('Sem classificação', 'Unclassified')}
+              {group === 'partial'
+                ? t('Parcial · sem tier', 'Partial · no tier')
+                : group || t('Sem classificação', 'Unclassified')}
             </h2>
             <div className="tier-grid">
               {items.map((p) => (
@@ -228,9 +332,22 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
                     </small>
                     <strong>
                       {p.rank
-                        ? fmt(p.rank.score) + ' / ' + section.maxScore
+                        ? fmt(p.rank.score) + ' / ' + (p.rank.scoreMax ?? section.maxScore)
                         : t('Sem nota', 'No score')}
                     </strong>
+                    {isStrength && p.rank?.status === 'partial' && (
+                      <small>
+                        {t(
+                          'Habilidade sem evidência suficiente; sem tier.',
+                          'Ability evidence insufficient; no tier.',
+                        )}
+                      </small>
+                    )}
+                    {isStrength &&
+                      p.rank?.status === 'scored' &&
+                      p.rank.unconfirmedOptions.length > 0 && (
+                        <small>{t('Alternativa não comprovada', 'Unconfirmed alternative')}</small>
+                      )}
                     <details>
                       <summary>{t('Evidência da nota', 'Score evidence')}</summary>
                       {p.rank?.components ? (
@@ -253,6 +370,9 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
                                 'Unclassified: insufficient data or outside the cohort.',
                               )}
                         </p>
+                      )}
+                      {isStrength && p.rank && (
+                        <AbilityEvidence rank={p.rank} table={section.abilityTable} en={en} />
                       )}
                     </details>
                   </div>
