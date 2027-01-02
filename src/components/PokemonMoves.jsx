@@ -3,10 +3,8 @@ import { Info } from 'lucide-react';
 import TypeBadge from '../TypeBadge.jsx';
 import { learnsetFor, learnsetSource, referenceGame } from '../learnsets.js';
 import { moveCatalogue } from '../moveCatalogue.js';
-import pueBattle from '../data/pue-battle.json' with { type: 'json' };
+import { evidenceVersion, gameMoveForms, gameMoveRecord, moveMethodRows } from '../pueMoveMethods.js';
 import catalogues from '../data/pba-game-catalogues.json' with { type: 'json' };
-import guideReference from '../data/pue-guide-reference.json' with { type: 'json' };
-import release from '../data/pue-release.json' with { type: 'json' };
 
 const pueMoves = new Map(
   catalogues.moves.map((move) => [
@@ -41,15 +39,17 @@ function MoveRow({ move, prefix }) {
 /** Aba "Golpes" da ficha: golpes por nível e por máquina do jogo de referência. */
 export default function PokemonMoves({ p }) {
   const [view, setView] = useState('level');
-  const source = pueBattle.species[p.id];
-  const methods = guideReference.learnMethods[p.id];
-  const game = source ? 'PUE ' + pueBattle.version : referenceGame(p.id);
+  const [selection, setSelection] = useState({ id: p.id, form: '' });
+  const forms = gameMoveForms(p.id);
+  const form = selection.id === p.id ? selection.form : '';
+  const source = gameMoveRecord(p.id, form);
+  const game = source ? 'PUE ' + evidenceVersion : referenceGame(p.id);
   const learnset = source
     ? {
         levelUp: source.learnset.map(([level, id]) => ({ ...pueMoves.get(id), level })),
-        machines: source.extraMoves.map((id) => ({
+        machines: moveMethodRows(source).filter(({ id }) => pueMoves.has(id)).map(({ id, labels }) => ({
           ...pueMoves.get(id),
-          machine: methods?.[id] ?? '—',
+          machine: labels.join(' · '),
         })),
       }
     : learnsetFor(p.id, moveCatalogue);
@@ -63,6 +63,15 @@ export default function PokemonMoves({ p }) {
   const rows = view === 'level' ? learnset.levelUp : learnset.machines;
   return (
     <div className="pokemon-moves">
+      {forms.length > 0 && (
+        <label>
+          Forma dos golpes
+          <select aria-label="Forma dos golpes" value={form} onChange={(e) => setSelection({ id: p.id, form: e.target.value })}>
+            <option value="">Forma original</option>
+            {forms.map((entry) => <option key={entry.name} value={entry.name}>{entry.name}</option>)}
+          </select>
+        </label>
+      )}
       <div className="segmented learnset-switch" role="tablist" aria-label="Forma de aprender">
         <button
           role="tab"
@@ -84,8 +93,8 @@ export default function PokemonMoves({ p }) {
       </div>
       {source ? (
         <p className="fine-print">
-          Fonte: {game} · golpes cadastrados para {p.name}.{' '}
-          {methods && `Os métodos TM/tutor identificados seguem o Guia do Jogador · PUE ${release.guideVersion}.`}
+          Fonte: {game} · {source.name}.{' '}
+          Compatibilidade cadastrada não confirma obtenção, combinação ou legalidade no jogo. Métodos sem comprovação estão sinalizados.
         </p>
       ) : (
         game && (

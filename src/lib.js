@@ -48,7 +48,7 @@ export const descriptions = {
   ...pokemonDescriptionsPtBr,
   1: 'A semente em suas costas cresce junto com ele. Um parceiro equilibrado para os primeiros desafios de Kanto.',
   4: 'A chama na ponta de sua cauda indica sua vitalidade. Evolui em um dos Pokémon mais emblemáticos de Kanto.',
-  6: 'Sobrevoa o céu em busca de adversários fortes. Apesar da aparência, em FireRed/LeafGreen é do tipo Fogo e Voador.',
+  6: 'Sobrevoa o céu em busca de adversários fortes.',
   7: 'Protege-se dentro de seu casco e ataca com jatos de água. Uma boa escolha para atravessar cavernas e enfrentar Pokémon de Pedra.',
   25: 'Armazena eletricidade nas bochechas. Pode ser encontrado na Floresta de Viridian, mas é um encontro raro.',
   133: 'Sua evolução se adapta a diferentes condições. Em Kanto, Water Stone, Thunder Stone e Fire Stone oferecem três caminhos.',

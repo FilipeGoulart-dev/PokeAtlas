@@ -132,7 +132,7 @@
       "tier": 2,
       "max": 2,
       "cost": 1,
-      "effect": "O ovo da Creche fica pronto 25% mais cedo por nível"
+      "effect": "O ovo da creche fica pronto 25% mais cedo por nível (no máximo, metade do tempo)."
     },
     {
       "id": "natureza-herdada",
@@ -140,7 +140,7 @@
       "tier": 2,
       "max": 1,
       "cost": 2,
-      "effect": "O ovo nasce com a natureza do pai ou mãe deixado na Creche"
+      "effect": "O ovo nasce com a natureza da mãe (com Ditto, a do outro). A Everstone passa a natureza de quem a segura mesmo sem este talento."
     },
     {
       "id": "ovos-de-qualidade-iii",
@@ -234,7 +234,7 @@
       "tier": 3,
       "max": 3,
       "cost": 1,
-      "effect": "A chance de um Pokémon acima do limite de obediência ignorar você cai 20% por nível (até 60%)"
+      "effect": "A chance de um Pokémon acima do teto de obediência ignorar você cai 20% por nível (até 60%). O teto não muda."
     },
     {
       "id": "nunca-sozinho",

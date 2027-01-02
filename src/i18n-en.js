@@ -1,3 +1,4 @@
+import { SHOP_SOURCE_TRANSLATIONS } from './itemObtainSources.js';
 import { EN_MAPS } from './i18n-maps-en.js';
 import { EN_REQUESTS } from './i18n-requests-en.js';
 import { EN_DEX } from './i18n-dex-en.js';
@@ -10,6 +11,13 @@ import { EN_UI } from './i18n-ui-en.js';
 // Para traduzir textos novos, adicione a entrada PT→EN aqui; textos
 // dinâmicos são cobertos pelas regras de padrão em i18n.js.
 export const EN_DICTIONARY = {
+  ...SHOP_SOURCE_TRANSLATIONS,
+  "Escama de brilho rosado. Use-a, ou troque um Pokémon que a esteja segurando, para evoluir certos Pokémon.": "A scale that shines a faint pink. Use it, or trade a Pokémon holding it, to evolve certain kinds of Pokémon.",
+  "Presa de brilho prateado. Use-a, ou troque um Pokémon que a esteja segurando, para evoluir certos Pokémon.": "A fang that gleams a sharp silver. Use it, or trade a Pokémon holding it, to evolve certain kinds of Pokémon.",
+  "Pedra digna de um rei. Use-a, ou troque um Pokémon que a esteja segurando, para evoluir certos Pokémon.": "A rock fit for a king. Use it, or trade a Pokémon holding it, to evolve certain kinds of Pokémon.",
+  "Escama misteriosa que brilha nas cores do arco-íris. Use-a, ou troque um Pokémon que a esteja segurando, para evoluir certos Pokémon.": "A mysterious scale that shines in rainbow colours. Use it, or trade a Pokémon holding it, to evolve certain kinds of Pokémon.",
+  "Doce macio e saboroso. Use-o, ou troque um Pokémon que o esteja segurando, para evoluir certos Pokémon.": "A soft and sweet treat. Use it, or trade a Pokémon holding it, to evolve certain kinds of Pokémon.",
+  "Onde encontrar: compras nos arquivos do jogo e outras fontes do guia.": "Where to find: purchases from game files and other guide sources.",
   ...EN_MAPS,
   ...EN_REQUESTS,
   ...EN_DEX,

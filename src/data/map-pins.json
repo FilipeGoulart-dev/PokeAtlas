@@ -285,7 +285,7 @@
      "title": "Frágil, este lado para cima",
      "npc": "Balconista Davi",
      "area": "MERCADO DE VIRIDIAN",
-     "summary": "Leve a caixa acolchoada do mercado de VIRIDIAN até o porteiro, na porta do MUSEU DE PEWTER."
+     "summary": "Leve a caixa acolchoada do mercado de VIRIDIAN ao porteiro de capacete amarelo, na porta do MUSEU DE PEWTER. Depois volte ao DAVI para receber."
     }
    ],
    "trainers": [
@@ -2904,7 +2904,7 @@
      "title": "O correio atrasado",
      "npc": "Faroleiro Amadeu",
      "area": "FAROL DO CABO, ROTA 25",
-     "summary": "O FAROLEIRO AMADEU, no FAROL DO CABO ao norte da ROTA 25, está sem a gaivota do correio. Ela gosta das POÇAS DE MARÉ. Encontre e avise."
+     "summary": "O FAROLEIRO AMADEU, no FAROL DO CABO ao norte da ROTA 25, está sem a WINGULL que leva o correio. Ela gosta das POÇAS DE MARÉ. Encontre e avise."
     },
     {
      "id": "cabo_pocas_mare",
@@ -10779,7 +10779,7 @@
      "title": "O porto de Nico",
      "npc": "Nico",
      "area": "CASA DA FAROLEIRA, PALLET",
-     "summary": "O Nico desenhou a costa de PALLET para um trabalho e a folha voltou com três círculos vermelhos em terra firme. A mãe dele diz que ali tinha barco. Confira a régua de marés na varanda dos fundos e desça à casa das boias, embaixo do farol, com o KRABBY da casa."
+     "summary": "O NICO desenhou três portos na costa de PALLET para um trabalho, e eles foram marcados como erro, porque hoje ali só tem areia. A avó dele diz que antes o mar chegava mais alto.\n1) Na varanda dos fundos, puxe a régua de marés até a linha de algas.\n2) Desça pelo alçapão do farol até a CASA DAS BOIAS e prenda as três boias com a ajuda do KRABBY.\n3) Veja os barquinhos atrás da grade e refaça o trabalho no balcão da varanda."
     }
    ],
    "trainers": []

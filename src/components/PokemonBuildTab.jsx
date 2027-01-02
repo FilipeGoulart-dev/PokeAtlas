@@ -202,8 +202,8 @@ export default function PokemonBuildTab({ p, onOpenTeam }) {
           <SuggestedMovesTabs primary={primary} alternate={alternate} />
           <p className="fine-print">
             {moveData.source === 'pue'
-              ? 'As duas abas são geradas do learnset do PUE 1.0.11 e acompanham o perfil da natureza escolhida (físico ou especial).'
-              : `As duas abas usam o learnset de referência (${moveData.reference ?? 'FR/LG'}), porque ${p.name} não está no dataset de golpes do PUE 1.0.11. Elas acompanham o perfil da natureza escolhida (físico ou especial).`}
+              ? 'As sugestões mantêm o conjunto histórico de golpes da ferramenta (PUE 1.0.14; níveis revalidados em 1.4.0c). A nova compatibilidade informativa não foi incluída nas recomendações. A obtenção, combinação e legalidade não estão confirmadas.'
+              : `As duas abas usam o learnset de referência (${moveData.reference ?? 'FR/LG'}), porque ${p.name} não está no dataset de golpes do PUE auditado. Elas acompanham o perfil da natureza escolhida (físico ou especial).`}
           </p>
         </>
       ) : (

@@ -327,6 +327,7 @@ export default function PokemonDetail({
         <div className="detail-content">
           {tab === 'about' && (
             <>
+              <p className="fine-print">Descrição de referência externa (não é texto confirmado do PUE).</p>
               <p className="pokemon-description">
                 {descriptions[p.id] ||
                   (p.referenceOnly
@@ -335,7 +336,7 @@ export default function PokemonDetail({
               </p>
               <AbilityDetails pokemon={p} onOpenEggPlanner={onOpenEggPlanner} />
               <h3>
-                Atributos base <span>{game ? 'PUE ' + puePokedex.version : 'Referência'}</span>
+                Atributos base <span>{game ? 'PUE · atributos revalidados em 1.4.0c' : 'Referência'}</span>
               </h3>
               <div className="stat-list">
                 {stats.map(([name, value], i) => (
@@ -487,9 +488,7 @@ export default function PokemonDetail({
             <p className="source-note">
               <Info size={13} />
               {game
-                ? 'Tipos, atributos e evoluções do PUE ' +
-                  puePokedex.version +
-                  '. Consulte Onde encontrar para verificar os encontros.'
+                ? 'Tipos, atributos e evoluções revalidados na extração PUE 1.4.0c. Consulte Onde encontrar para verificar os encontros.'
                 : p.referenceOnly
                   ? 'Dados de referência: PokeAPI. A disponibilidade e as regras no Pokémon Ultimate Evolved não foram confirmadas. Sprites: Scarlet/Violet e Mega de Legends: Z-A no PokeStats, com reservas quando necessário.'
                   : p.special
