@@ -23,11 +23,13 @@ test('eventos usam espécies e áreas válidas, sem adulterar encontros selvagen
   assert.ok(staticEncounters[447] && staticEncounters[280], 'preserve eventos existentes');
 });
 
-test('Dratini tem prêmio e observação confirmados, não ferido do Túnel de Pedra', () => {
+test('Dratini tem prêmio, observação e o jackpot do ferido do Túnel de Pedra', () => {
   const rows = eventLocationsForPokemon(147);
   assert.deepEqual(rows.map(({ type, area }) => [type, area]), [
     ['observation', 'glass_lagoon'],
     ['reward', 'game_corner'],
+    ['wounded_jackpot', 'rock_tunnel_1f'],
+    ['wounded_jackpot', 'rock_tunnel_b1f'],
   ]);
   const prize = rows.find(({ type }) => type === 'reward');
   assert.equal(prize.level, 18);
@@ -42,7 +44,7 @@ test('resgates aleatórios e feridos exibem possibilidades, tutoriais ficam sepa
   assert.ok(caterpie.some((e) => e.type === 'rescue_tutorial' && e.area === 'viridian_forest'));
   for (const events of Object.values(PUE_EVENT_DATA.species)) {
     for (const event of events.filter((r) => r.type === 'rescue_possible' || r.type === 'wounded_possible')) {
-      assert.match(event.area, /^(route_|mt_moon_|rock_tunnel_)/);
+      assert.match(event.area, /^(route_|mt_moon_|rock_tunnel_|viridian_forest)/);
       if (event.type === 'wounded_possible') assert.ok(event.tables.length);
     }
   }

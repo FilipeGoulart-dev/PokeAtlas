@@ -12,6 +12,7 @@ export const EVENT_TYPES = {
   rescue_tutorial: ['Resgate (tutorial)', 'Rescue (tutorial)'],
   rescue_possible: ['Possível resgate aleatório', 'Possible random rescue'],
   wounded_possible: ['Pode aparecer ferido', 'May appear wounded'],
+  wounded_jackpot: ['Prêmio raro do Pokémon ferido', 'Rare wounded Pokémon prize'],
   rescue_opponent: ['Participante de resgate (adversário)', 'Rescue participant (opponent)'],
   quest_target: ['Objetivo de missão', 'Quest objective'],
 };
@@ -20,6 +21,10 @@ export const EVENT_NOTES = {
   wounded_possible: [
     'Sorteio entre os encontros visíveis da área, respeitando horário e clima. Ajude com um item adequado ao problema. Não há ponto fixo nem garantia de aparecer.',
     'Drawn from the area’s visible encounters, respecting time and weather. Help with an item suitable for the condition. No fixed spawn point or guaranteed appearance.',
+  ],
+  wounded_jackpot: [
+    'Prêmio raro do evento do Pokémon ferido, registrado nos arquivos do jogo para esta área. Não faz parte da tabela normal de encontros.',
+    'Rare prize of the wounded Pokémon event, recorded in the game files for this area. It is not part of the normal encounter table.',
   ],
   rescue_possible: [
     'Pode ser sorteado como vítima do resgate. Vença os adversários para ajudá-lo; não é um spawn fixo nem uma promessa de captura.',
