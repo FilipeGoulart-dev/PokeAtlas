@@ -6757,3 +6757,14 @@ input[type='checkbox'] {
 @media (max-width: 480px) {
   .lycanroc-form-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Verified proportional display for Pokédex sprites only; preserve the
+   card/list/mobile transform, original resource, aspect ratio and fallback. */
+:where(.pokemon-stage, .pokemon-variant, .evolution-line)
+  img[src^="https://assets.pokestats.gg/pokeapi/v1/pokemon/versions/generation-ix/scarlet-violet/"] {
+  scale: var(--pokedex-still-scale, 1);
+}
+:where(.pokemon-stage, .pokemon-variant, .evolution-line)
+  img[src^="https://assets.pokestats.gg/pokeapi/v1/anim/pokemon/versions/generation-ix/scarlet-violet/"] {
+  scale: var(--pokedex-animated-scale, 1);
+}

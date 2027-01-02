@@ -1,3 +1,4 @@
+import { pokedexSpriteScaleStyle } from '../pokedexSpriteScale.js';
 import { pokemonSprite, useSpriteFallback } from '../pokemonSprites.js';
 import TypeBadge from '../TypeBadge.jsx';
 import { typeColors, pad } from '../lib';
@@ -41,6 +42,7 @@ export default function PokemonCard({
           <div className="stage-orbit" />
           <img
             src={pokemonSprite(p.id, still)}
+            style={pokedexSpriteScaleStyle(p.id)}
             onError={(event) => useSpriteFallback(event, p.id, still)}
             alt={p.name}
             loading="lazy"

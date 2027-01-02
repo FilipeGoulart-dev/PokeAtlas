@@ -1,3 +1,4 @@
+import { pokedexSpriteScaleStyle } from '../pokedexSpriteScale.js';
 import PokemonSprite from './PokemonSprite.jsx';
 import React, { Suspense, lazy, useState } from 'react';
 import PokemonVariant from './PokemonVariant.jsx';
@@ -479,7 +480,7 @@ export default function PokemonDetail({
                 {prev && (
                   <>
                     <button onClick={() => onSelect(prev.id)}>
-                      <PokemonSprite id={prev.id} alt={prev.name} />
+                      <PokemonSprite id={prev.id} alt={prev.name} style={pokedexSpriteScaleStyle(prev.id)} />
                       <strong>{prev.name}</strong>
                       <small>{parent.method}</small>
                     </button>
@@ -487,7 +488,7 @@ export default function PokemonDetail({
                   </>
                 )}
                 <button className="current" onClick={() => {}}>
-                  <PokemonSprite id={p.id} alt={p.name} />
+                  <PokemonSprite id={p.id} alt={p.name} style={pokedexSpriteScaleStyle(p.id)} />
                   <strong>{p.name}</strong>
                   <small>Você está aqui</small>
                 </button>
@@ -495,7 +496,7 @@ export default function PokemonDetail({
                   <React.Fragment key={np.id + '-' + method}>
                     <ArrowRight size={19} />
                     <button onClick={() => onSelect(np.id)}>
-                      <PokemonSprite id={np.id} alt={np.name} />
+                      <PokemonSprite id={np.id} alt={np.name} style={pokedexSpriteScaleStyle(np.id)} />
                       <strong>{np.name}</strong>
                       <small>{method}</small>
                     </button>

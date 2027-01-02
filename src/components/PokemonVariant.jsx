@@ -1,3 +1,4 @@
+import { pokedexSpriteScaleStyle } from '../pokedexSpriteScale.js';
 import { useState } from 'react';
 import lycanrocForms from '../data/pue-lycanroc-forms.json' with { type: 'json' };
 import { advanceSprite } from '../pokemonSprites.js';
@@ -31,6 +32,7 @@ export default function PokemonVariant({ p, still, onFormChange }) {
         <img
           key={key}
           className="detail-pokemon"
+          style={pokedexSpriteScaleStyle(selectedForm?.id ?? p.id)}
           src={source}
           alt={`${p.name}${selectedForm ? ` · ${selectedForm.label}` : ''}${shiny ? ' Shiny' : ''} · ${options.find((o) => o.value === actualGender)?.label}`}
           onError={(event) => {
