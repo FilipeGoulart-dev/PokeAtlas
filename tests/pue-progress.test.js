@@ -23,12 +23,12 @@ const rawSave = readFileSync(new URL('./fixtures/save.json', import.meta.url), '
 const resumo = () => extractSaveSummary(validateGameSave(rawSave));
 
 test('datasets versionados batem com as contagens extraídas e rotulam a versão', () => {
-  assert.equal(FISHING._meta.versao_jogo, '1.4.0b');
+  assert.equal(FISHING._meta.versao_jogo, '1.4.0c');
   assert.equal(FISHING.registros.length, 658);
   assert.equal(FISHING.zonas.length, 42);
   assert.equal(FISHING.exclusivas_da_pesca.length, 16);
   assert.equal(FISHING.varas.length, 3);
-  assert.equal(SWIMMERS._meta.versao_jogo, '1.4.0b');
+  assert.equal(SWIMMERS._meta.versao_jogo, '1.4.0c');
   assert.equal(SWIMMERS.registros.length, 256);
   assert.equal(SWIMMERS.locais.length, 46);
   assert.equal(SWIMMERS._meta.contagens.especies, 52);

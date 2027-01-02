@@ -1162,3 +1162,22 @@
     transition: none;
   }
 }
+
+/* Narrow header: keep the menu, brand link, search, language, theme and
+   trainer controls visible without allowing the brand text to overlap them. */
+@media (max-width: 520px) {
+  .topbar-brand-name {
+    display: none;
+  }
+  .topbar {
+    padding-inline: 8px;
+    gap: 8px;
+  }
+  .topbar-leading,
+  .topbar-right {
+    gap: 4px;
+  }
+  .topbar-right > * {
+    flex-shrink: 0;
+  }
+}

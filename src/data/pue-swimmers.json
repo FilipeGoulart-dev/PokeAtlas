@@ -1,9 +1,9 @@
 {
   "_meta": {
     "descricao": "Nadadores visíveis (mode swim) do Project Ultimate Evolved.",
-    "versao_jogo": "1.4.0b",
+    "versao_jogo": "1.4.0c",
     "extraido_em": "2027-01-01",
-    "fonte": "Tabelas data/encounters/*.json do PUE 1.4.0b, extração de 1 jan 2027: 256 registros mode=swim, com pesos e horários conferidos. Tipo de água e nomes de local são classificações herdadas por arquivo.",
+    "fonte": "Tabelas data/encounters/*.json do PUE 1.4.0b, extração de 1 jan 2027: 256 registros mode=swim, com pesos e horários conferidos. Tipo de água e nomes de local são classificações herdadas por arquivo. Base original 1.4.0b revalidada em 1.4.0c por hashes de arquivos idênticos.",
     "contagens": {
       "registros": 256,
       "especies": 52,

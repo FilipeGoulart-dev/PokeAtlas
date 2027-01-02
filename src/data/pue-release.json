@@ -1,13 +1,15 @@
 {
   "title": "Project Ultimate Evolved",
-  "version": "1.4.0b",
+  "version": "1.4.0c",
   "isDemo": false,
   "extractedAt": "2027-01-01",
   "guideVersion": "1.0.2",
   "guideDate": "2026-12-16",
-  "movesItemsVersion": "1.4.0b",
+  "movesItemsVersion": "1.4.0c",
   "movesItemsExtractedAt": "2027-01-01",
-  "currentVersion": "1.4.0b",
-  "leadersVersion": "1.4.0b",
-  "auditedAt": "2027-01-01"
+  "currentVersion": "1.4.0c",
+  "leadersVersion": "1.4.0c",
+  "auditedAt": "2027-01-01",
+  "revalidatedFrom": "1.4.0b",
+  "revalidationMethod": "Original 1.4.0b; source data revalidated by identical file hashes in 1.4.0c."
 }

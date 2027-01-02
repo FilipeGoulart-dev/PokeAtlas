@@ -56,7 +56,7 @@ test('PUE registra Feebas na pesca rasa de duas zonas, sem inventar a posição 
     ],
   );
   assert.ok(records.every(({ exclusivo_da_pesca }) => exclusivo_da_pesca));
-  assert.equal(fishing._meta.versao_jogo, '1.4.0b');
+  assert.equal(fishing._meta.versao_jogo, '1.4.0c');
   assert.equal(destinationForZone('route_22_lake'), 'route-22');
   assert.equal(destinationForZone('pond_swim'), null);
 });

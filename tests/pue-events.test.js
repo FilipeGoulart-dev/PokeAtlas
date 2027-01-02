@@ -6,7 +6,7 @@ import worldMap from '../src/data/pue-world-map.json' with { type: 'json' };
 import staticEncounters from '../src/data/pue-static-encounters.json' with { type: 'json' };
 
 test('eventos usam espécies e áreas válidas, sem adulterar encontros selvagens', () => {
-  assert.equal(PUE_EVENT_DATA.source.version, '1.4.0b');
+  assert.equal(PUE_EVENT_DATA.source.version, '1.4.0c');
   const rows = Object.entries(PUE_EVENT_DATA.species).flatMap(([id, entries]) =>
     entries.map((entry) => ({ ...entry, id })),
   );
