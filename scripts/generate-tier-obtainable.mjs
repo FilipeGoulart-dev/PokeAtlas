@@ -12,6 +12,9 @@ const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const data=n=>read(new URL('../src/data/'+n+'.json',import.meta.url));
 const source=n=>read(path.join(sourceDir,n+'.json'));
 const original=data('tier-ranking'), release=data('pue-release');
+const gatesPath=new URL('./tier-obtainability-gates.json',import.meta.url),gates=read(gatesPath);
+// Gate aliases are independently audited against this version; never reuse stale gate evidence.
+assert.equal(gates.version,release.version,'Review gate evidence for the new PUE version before regenerating');
 const raw=source('species'),moves=source('moves').moves,chart=source('types').chart,league=read(leaguePath),tutors=source('move_tutors');
 const names=new Map(Object.entries(raw).filter(([n,s])=>s&&Number.isInteger(s.dex_no)&&!s.pue_forma_de));
 const S=new Map([...names].map(([name,s])=>[s.dex_no,{...s,name}]));
@@ -36,6 +39,7 @@ const firstFinal=Object.values(league.blue.parties).map(party=>party.map(([name,
 assert.ok([...leagueRounds.flat(),...firstFinal].every(team=>team.length&&team.every(m=>S.has(m.id)&&m.level)));
 function stageAt(place){
  const s=norm(place).replaceAll('_',' ');
+ if(s.includes(gates.diveFossa.match))return gates.diveFossa.stage;
  if(/clareira secreta|\bsecreta\b|hidden cove|\bcovil\b|\bhordas\b|profundezas|pond swimmers/.test(s))return null;
  if(/cerulean cave|caverna de cerulean|new bark|galeford|rota 26\b|route 26\b|ilha de mare|island/.test(s))return 10;
  if(/estrada da vitoria|victory road|rota 23\b|route 23\b|indigo/.test(s))return 9;
@@ -62,7 +66,8 @@ function direct(id,kind,place,stage,easiness,source,extra={}){add(id,{kind,place
 for(const [k,v] of Object.entries(L))for(const r of v.encounters??[]){
  if(!(r.weight>0)||r.disguised)continue;
  const water=/\(nado\)/i.test(r.location),st=stageAt(r.location),stage=st===null?null:water?Math.max(6,st):st;
- direct(+k,water?'swimmer':'wild',r.location,stage,Number.isFinite(r.chance)&&r.chance>0?ease(r.chance):6,'game-locations.json',{level:r.min??null,condition:r.period??null,tableWeight:Number.isFinite(r.chance)?r.chance:null});
+ const dive=norm(r.location).includes(gates.diveFossa.match);
+ direct(+k,water?'swimmer':'wild',r.location,stage,Number.isFinite(r.chance)&&r.chance>0?ease(r.chance):6,dive?'game-locations.json; arena_advanced/mergulho.json/.gd; data/encounters/pue_dive_fossa.json':'game-locations.json',{level:r.min??null,condition:r.period??null,tableWeight:Number.isFinite(r.chance)?r.chance:null,...(dive?{placePt:gates.diveFossa.pt,placeEn:gates.diveFossa.en,conditions:gates.diveFossa.requires}: {})});
 }
 for(const r of SW)if(r.peso>0){const st=stageAt(r.local),stage=st===null?null:Math.max(6,st);direct(r.dex_id,'swimmer',r.local,stage,ease(r.chance_tabela_pct??1),'pue-swimmers.json',{level:r.nivel_min??null,tableWeight:r.chance_tabela_pct??null});}
 for(const r of F)if(r.peso>0||r.chance_na_faixa_pct>0){
@@ -96,8 +101,8 @@ for(const [id,entries] of proofs){
 function itemProof(id){
  if(!items.has(id))return null;const list=[];
  for(const shop of SHOP[id]??[]){const st=stageAt(shop);if(st!==null)list.push({stage:st,source:'pue-shops.json',place:shop});else list.push({stage:null,source:'pue-shops.json',place:shop});}
- for(const [place,rows] of Object.entries(mining))if(Array.isArray(rows)&&rows.some(r=>r.id===id&&r.weight>0))list.push({stage:null,source:'pue-guide-mining.json',place});
- for(const p of pedidos)if(new RegExp('(?:^|[^a-z0-9_])'+id+'(?:$|[^a-z0-9_])','i').test(p.recompensa??''))list.push({stage:stageAt(p.local),source:'pue-progress.pedidos',place:p.titulo+' · '+p.local,condition:p.requisito});
+ for(const [place,rows] of Object.entries(mining))if(Array.isArray(rows)){const row=rows.find(r=>r.id===id&&r.weight>0);if(!row)continue;const cave=place==='caverna'&&gates.caveMining.items.includes(id)&&Number.isInteger(row.minLevel);list.push(cave?{stage:gates.caveMining.stage,source:'pue-guide-mining.json; veio.gd; data/maps/route_3.json',place:gates.caveMining.pt,placeEn:gates.caveMining.en,miningLevel:row.minLevel}:{stage:null,source:'pue-guide-mining.json',place});}
+ for(const p of pedidos)if(new RegExp('(?:^|[^a-z0-9_])'+id+'(?:$|[^a-z0-9_])','i').test(p.recompensa??'')){const alias=gates.missionAliases[p.id];const verified=alias?.item===id&&p.requisito?.includes(alias.requires);list.push({stage:verified?alias.stage:stageAt(p.local),source:verified?'pue-progress.pedidos; arena_advanced/pedidos.json':'pue-progress.pedidos',place:p.titulo+' · '+(verified?alias.pt:p.local),placeEn:verified?alias.en:undefined,condition:p.requisito});}
  for(const g of items.get(id).guideObtain??[])if(/^Recompensa da missão/.test(g)||/^Mineração/.test(g))list.push({stage:/Recompensa/.test(g)?stageAt(g):null,source:'pba-game-catalogues.items.guideObtain',place:g});
  return list.sort((a,b)=>(a.stage??99)-(b.stage??99))[0]??null;
 }
@@ -130,8 +135,12 @@ function evolutionProof(s,e){
  if(!target)return null;
  const lv=e.level??cond.nivel;const ls=Number.isInteger(lv)?levelStage(lv):null;
  const stage=!parent||item&&ip.stage===null||mp&&mp.stage===null||method==='trade'&&!item?null:Math.max(parent.stage,ip?.stage??0,mp?.stage??0,ls??0);
- return {kind:'evolution',place:s.name+' → '+target.name,stage,ease:Math.min(parent?.ease??6,6),source:'PUE species.json; '+(ip?.source??mp?.source??'documented evolution method'),fromId:s.dex_no,method,level:lv??null,item:item??null,itemSource:ip?.place??null,conditions:cond};
+ return {kind:'evolution',place:s.name+' → '+target.name,stage,ease:Math.min(parent?.ease??6,6),source:'PUE species.json; '+(ip?.source??mp?.source??'documented evolution method'),fromId:s.dex_no,method,level:lv??null,item:item??null,itemSource:ip?.place??null,itemSourceEn:ip?.placeEn??null,itemCondition:ip?.condition??null,miningLevel:ip?.miningLevel??null,conditions:cond};
 }
+// First exhaust direct/evolution phase evidence. Then infer phases only where
+// breeding is needed to fill a remaining gap; it must not replace a direct
+// or evolved acquisition route with a speculative timing advantage.
+for(const rankBreeding of [false,true]){
 let changed=true,passes=0;
 while(changed&&passes++<S.size){
  changed=false;
@@ -139,12 +148,15 @@ while(changed&&passes++<S.size){
   const s=S.get(id);for(const e of evs(s)){const target=names.get(e.into)?.dex_no;if(!target||target===id)continue;const ep=evolutionProof(s,e);if(ep){const had=proofs.has(target),old=access.get(target);add(target,ep);if(!had||access.get(target)!==old)changed=true;}}
   if(canBreed(id)&&!isDitto(id)&&proofs.has(132)&&gendersFor(id).some(g=>pairCompatibility(id,132,g,gendersFor(132)[0]).compatible===true)){
    for(const child of offspringIdsFor(id))if(child!==id&&S.has(child)){
-    const had=proofs.has(child);add(child,{kind:'breeding',place:s.name+' + Ditto',stage:null,ease:6,source:'puePair + pue-daycare.eggSpecies + pue-breeding + creche.gd (compatible Ditto)',fromId:id});if(!had)changed=true;
+    const had=proofs.has(child),old=access.get(child),parent=access.get(id),d=access.get(132);
+    const stage=rankBreeding&&!old&&parent&&d?Math.max(parent.stage,d.stage,gates.daycare.stage):null;
+    add(child,{kind:'breeding',place:s.name+' + Ditto',placePt:s.name+' + Ditto · '+gates.daycare.pt+(parent?.kind==='island_daily_traveler'?' · '+s.name+' capturável como viajante diário na Ilha de Maré, pós-jogo':''),placeEn:s.name+' + Ditto · '+gates.daycare.en+(parent?.kind==='island_daily_traveler'?' · '+s.name+' capturable as a daily island traveler, postgame':''),stage,ease:6,source:'puePair + pue-daycare.eggSpecies + pue-breeding + creche.gd; data/maps/route_5.json (compatible Ditto)',fromId:id});if(!had||access.get(child)!==old)changed=true;
    }
   }
  }
 }
 assert.ok(passes<=S.size);
+}
 const ids=[...proofs.keys()].sort((a,b)=>a-b),eligible=new Set(ids);
 console.log('OBTAINABLE',ids.length,'STAGE KNOWN',access.size,'named',JSON.stringify([149,468,176,177,212].map(id=>({id,proof:proofs.get(id)[0],stage:access.get(id)?.stage??null}))));
 
@@ -189,10 +201,11 @@ function evidenceText(e){
  const labels={wild:['Encontro selvagem','Wild encounter'],swimmer:['Encontro aquático','Water encounter'],fishing:['Pesca','Fishing'],starter:['Inicial escolhível','Selectable starter'],fixed_reward:['Evento fixo com obtenção','Fixed acquisition event'],reward:['Recompensa','Reward'],island_daily_traveler:['Viajante capturável','Capturable traveler'],island_boss:['Chefe capturável','Capturable boss'],wounded_jackpot:['Prêmio raro do ferido','Rare wounded event prize'],disguised_ditto:['Ditto disfarçado','Disguised Ditto'],evolution:['Evolução documentada','Documented evolution'],breeding:['Criação documentada','Documented breeding']};
  const [pt,en]=labels[e.kind]??['Método documentado','Documented method'];
  const extras=[e.item,e.rod,e.level!=null?'Lv. '+e.level:null].filter(Boolean).join(' · ');
- const detail=e.place+(extras?' · '+extras:'')+(e.itemSource?' · '+e.itemSource:'');
+ const detail=e.placePt??e.place,detailEn=e.placeEn??e.place;
+ const tail=(locale)=>(extras?' · '+extras:'')+(e.itemSource?' · '+(locale==='en'?e.itemSourceEn??e.itemSource:e.itemSource):'')+(Number.isInteger(e.miningLevel)?' · '+(locale==='en'?'Mining level ':'Nível de Mineração ')+e.miningLevel:'');
  const c=e.conditions??{};const condPt=[c.amizade!=null?'amizade ≥ '+c.amizade:null,c.hora?'horário '+c.hora:null,c.segura?'segurar '+c.segura:null,c.golpe?'conhecer '+c.golpe:null,c.golpe_tipo?'golpe tipo '+c.golpe_tipo:null,c.genero?'sexo '+c.genero:null].filter(Boolean).join(' · ');
  const condEn=[c.amizade!=null?'friendship ≥ '+c.amizade:null,c.hora?'time '+c.hora:null,c.segura?'hold '+c.segura:null,c.golpe?'know '+c.golpe:null,c.golpe_tipo?'move type '+c.golpe_tipo:null,c.genero?'gender '+c.genero:null].filter(Boolean).join(' · ');
- return {pt:pt+': '+detail+(condPt?' · '+condPt:''),en:en+': '+detail+(condEn?' · '+condEn:''),source:e.source,kind:e.kind,stage:e.stage,fromId:e.fromId??null,conditions:e.conditions??e.condition??null};
+ return {pt:pt+': '+detail+tail('pt')+(condPt?' · '+condPt:''),en:en+': '+detailEn+tail('en')+(condEn?' · '+condEn:''),source:e.source,kind:e.kind,stage:e.stage,fromId:e.fromId??null,conditions:e.conditions??e.condition??null,...(e.itemCondition?{itemCondition:e.itemCondition}:{}),...(Number.isInteger(e.miningLevel)?{miningLevel:e.miningLevel}: {})};
 }
 const obtainableEvidence=Object.fromEntries(ids.map(id=>{const e=access.get(id)??proofs.get(id)[0];return [id,evidenceText(e)]}));
 const strengthTable={...original.strength.abilityTable};
@@ -226,7 +239,7 @@ const st=tierize(ids.map(strengthRow)),jo=tierize(ids.filter(id=>access.has(id))
 const strength={...original.strength,...st,cohortIds:ids,expectedCount:ids.length,completeCount:st.rows.filter(x=>x.status==='scored').length,partialCount:st.rows.filter(x=>x.status==='partial').length,abilityTable:strengthTable,abilityCount:Object.keys(strengthTable).length,unscoredReasons:{}};
 const journey={...original.journey,...jo,expectedCount:jo.rows.length,cohortIds:ids,unscoredReasons:Object.fromEntries(ids.filter(id=>!access.has(id)).map(id=>[id,'stage-unknown']))};
 const digest=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
-const evidenceHashes=Object.fromEntries(['species','moves','types','move_tutors'].map(n=>[n+'.json',digest(path.join(sourceDir,n+'.json'))]));evidenceHashes['league.json']=digest(leaguePath);
+const evidenceHashes=Object.fromEntries(['species','moves','types','move_tutors'].map(n=>[n+'.json',digest(path.join(sourceDir,n+'.json'))]));evidenceHashes['league.json']=digest(leaguePath);evidenceHashes['tier-obtainability-gates.json']=digest(gatesPath);
 const result={...original,gameVersion:release.version,sourceVersion:release.version,obtainabilitySourceHashes:evidenceHashes,coverageMode:'obtainable',obtainableIds:ids,obtainabilityEvidence:obtainableEvidence,strength,journey,obtainabilityMethod:'direct capture/reward and evidenced evolution/breeding closure; unknown excluded; stats percentiles fixed on all PUE base catalogue, tier cuts recalculated on obtainable scored cohort'};
 assert.equal(missingIds.size,0);
 for(const r of [...st.rows,...jo.rows])assert.ok(eligible.has(r.id)&&Number.isFinite(r.score)&&r.score>=0&&r.score<=(r.scoreMax??100)+1e-9);

@@ -22,13 +22,14 @@ export function normalizeAssetPath(src) {
 }
 
 // Escolhe, entre os scripts module de uma página, o que é a entrada do
-// app: em produção o bundle (assets/index-*.js); em dev o main.jsx (o
-// index servido pelo Vite também traz o cliente HMR antes dele).
+// app: em produção o bundle (assets/main-*.js, ou assets/index-*.js nos
+// builds antigos); em dev o main.jsx (o Vite também traz o cliente HMR).
+// Um helper ou outro módulo desconhecido nunca identifica o build do app.
 export function pickEntryAsset(srcs) {
   return (
+    srcs.find((src) => /\/assets\/main-[^/]+\.js$/.test(normalizeAssetPath(src) ?? '')) ??
     srcs.find((src) => /\/assets\/index-[^/]+\.js$/.test(normalizeAssetPath(src) ?? '')) ??
     srcs.find((src) => (normalizeAssetPath(src) ?? '').endsWith('/src/main.jsx')) ??
-    srcs[0] ??
     null
   );
 }

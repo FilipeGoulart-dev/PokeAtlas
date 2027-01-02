@@ -16,6 +16,14 @@ const PROD_HTML = `<!doctype html><html><head>
 <link rel="stylesheet" crossorigin href="/PokeAtlas/assets/index-BBB222.css">
 </head><body><div id="root"></div></body></html>`;
 
+const HELPER = '/PokeAtlas/assets/preload-helper-gC8tmN40.js';
+const MAIN_OLD = '/PokeAtlas/assets/main-0NsE2Lux.js';
+const MAIN_NEW = '/PokeAtlas/assets/main-Cv_PsRD9.js';
+const multiModuleHtml = (main) => `<!doctype html><html><head>
+<script type="module" crossorigin src="${HELPER}"></script>
+<script type="module" crossorigin src="${main}"></script>
+</head><body><div id="root"></div></body></html>`;
+
 const DEV_HTML = `<!doctype html><html><body>
 <script type="module" src="/src/main.jsx"></script>
 </body></html>`;
@@ -148,4 +156,37 @@ test('o botão fica no menu lateral, abaixo de "Sobre o projeto"', () => {
   assert.match(component, /Você está na versão mais recente/);
   assert.match(component, /Atualização disponível/);
   assert.match(component, /Recarregar para atualizar/);
+});
+
+test('reconhece main atual mesmo com helper estável antes dele (regressão dos HTMLs emitidos)', async () => {
+  assert.equal(extractEntryAsset(multiModuleHtml(MAIN_NEW)), MAIN_NEW);
+  assert.equal(currentEntryAsset(fakeDoc([HELPER, MAIN_OLD])), MAIN_OLD);
+  for (const [servedMain, status] of [[MAIN_NEW, 'update'], [MAIN_OLD, 'current']]) {
+    const result = await checkForAppUpdate({
+      doc: fakeDoc([HELPER, MAIN_OLD]),
+      fetchFn: async () => ({ ok: true, text: async () => multiModuleHtml(servedMain) }),
+      baseUrl: '/PokeAtlas/',
+    });
+    assert.deepEqual(result, { status, current: MAIN_OLD, served: servedMain });
+  }
+  assert.equal(
+    currentEntryAsset(fakeDoc([HELPER, '/PokeAtlas/assets/index-LEGACY.js', MAIN_NEW])),
+    MAIN_NEW,
+  );
+  assert.equal(
+    currentEntryAsset(fakeDoc([HELPER, '/PokeAtlas/assets/index-LEGACY.js'])),
+    '/PokeAtlas/assets/index-LEGACY.js',
+  );
+});
+
+test('não identifica helper ou módulos desconhecidos como versão atual', async () => {
+  const unknown = '<script type="module" src="/PokeAtlas/assets/preload-helper-gC8tmN40.js"></script>';
+  assert.equal(extractEntryAsset(unknown), null);
+  assert.equal(currentEntryAsset(fakeDoc([HELPER, '/@vite/client'])), null);
+  const result = await checkForAppUpdate({
+    doc: fakeDoc([HELPER, MAIN_OLD]),
+    fetchFn: async () => ({ ok: true, text: async () => unknown }),
+    baseUrl: '/PokeAtlas/',
+  });
+  assert.deepEqual(result, { status: 'error', current: MAIN_OLD, served: null });
 });

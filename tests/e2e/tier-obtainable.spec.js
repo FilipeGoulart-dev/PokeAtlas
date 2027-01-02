@@ -12,11 +12,14 @@ for(const locale of ['pt-BR','en'])test('Tier List only obtainable, both views '
  for(const view of [en?'Journey usefulness':'Utilidade na jornada',en?'Raw strength':'Força bruta']){
   await panel.getByRole('button',{name:view,exact:true}).click();
   await status.selectOption('all');
-  for(const name of ['Dragonite','Togekiss','Togetic','Natu','Scizor']){
+  const journey=view===(en?'Journey usefulness':'Utilidade na jornada');
+  for(const name of ['Dragonite','Togekiss','Togetic','Natu','Scizor',...(journey?['Slowking','Politoed','Magmortar','Electivire','Porygon-Z','Whimsicott','Gible','Finneon','Mantyke','Bonsly']:[])]){
    await search.fill(name);const card=panel.locator('.tier-card').filter({has:page.getByRole('button',{name,exact:true})});
    await expect(card).toBeVisible();
    await card.locator('summary').click();
    await expect(card).toContainText(en?'Acquisition evidence':'Evidência de obtenção');
+   if(journey)await expect(card).toContainText(en?'Estimated stage':'Estágio estimado');
+   if(journey&&name==='Gible')await expect(card).toContainText(en?'daily island traveler, postgame':'viajante diário na Ilha de Maré, pós-jogo');
   }
   for(const name of ['Zacian','Lunala']){
    await search.fill(name);await expect(panel.locator('.tier-card')).toHaveCount(0);

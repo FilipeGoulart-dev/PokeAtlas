@@ -83,3 +83,37 @@ test('missão para mostrar Staryu não é spawn e leva à Rota 25', async ({ pag
   await expect(event).toContainText('não cria um ponto de encontro ou captura');
   await expect(event.getByRole('link')).toHaveAttribute('href', '#map/place/route-25');
 });
+
+test('Dratini event area link closes the detail and selects Rock Tunnel without a capture point', async ({ page }) => {
+  await openPokemon(page, 'Dratini');
+  const region = page.getByRole('region', { name: 'Encontros e eventos especiais' });
+  const link = region.locator('details').filter({ hasText: 'Prêmio raro do Pokémon ferido' })
+    .getByRole('link', { name: 'Ver região no mapa' }).first();
+  await expect(link).toHaveAttribute('href', '#map/place/rock');
+  // A modified click behaves like an ordinary anchor; the original tab stays open.
+  const popupPromise = page.context().waitForEvent('page');
+  await link.click({ modifiers: ['Control'] });
+  const popup = await popupPromise;
+  await popup.waitForURL('**/#map/place/rock');
+  await popup.close();
+  await expect(page).toHaveURL(/#pokedex$/);
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await link.click();
+  await expect(page).toHaveURL(/#map\/place\/rock$/);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.locator('.destination-summary h2')).toHaveText('Rock Tunnel');
+  await expect(page.locator('.map-capture-context')).toHaveCount(0);
+});
+
+test('Staryu show-quest link on mobile closes the detail and selects Route 25, no capture point', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openPokemon(page, 'Staryu', 'en');
+  const region = page.getByRole('region', { name: 'Encounters and special events' });
+  const link = region.locator('details').filter({ hasText: 'Show-Pokémon quest' }).getByRole('link');
+  await expect(link).toHaveAttribute('href', '#map/place/route-25');
+  await link.click();
+  await expect(page).toHaveURL(/#map\/place\/route-25$/);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.locator('.destination-summary h2')).toHaveText('Route 25');
+  await expect(page.locator('.map-capture-context')).toHaveCount(0);
+});

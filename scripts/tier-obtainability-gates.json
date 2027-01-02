@@ -1,0 +1,56 @@
+{
+  "version": "1.4.0c",
+  "missionAliases": {
+    "rota1_espantalho": {
+      "stage": 1,
+      "item": "sun_stone",
+      "requires": "starter_chosen",
+      "pt": "Rota 1, Sítio Sol Nascente",
+      "en": "Route 1, Sunrise Farm"
+    },
+    "cerulean_tempero_peixaria": {
+      "stage": 2,
+      "item": "kings_rock",
+      "requires": "has_pokedex",
+      "pt": "Cerulean, Margem Oeste",
+      "en": "Cerulean, West Bank"
+    }
+  },
+  "caveMining": {
+    "stage": 2,
+    "items": [
+      "electirizer",
+      "magmarizer",
+      "dubious_disc"
+    ],
+    "pt": "Veios de caverna (Rotas 3–4)",
+    "en": "Cave veins (Routes 3–4)"
+  },
+  "diveFossa": {
+    "stage": 8,
+    "match": "profundezas de cerulean (a fossa)",
+    "requires": [
+      "marsh_badge",
+      "gyarados_done",
+      "eligible_diver"
+    ],
+    "pt": "Profundezas de Cerulean (A Fossa); Insígnia do Pântano, missão do Gyarados e montaria apta",
+    "en": "Cerulean Depths (The Trench); Marsh Badge, Gyarados story and eligible mount"
+  },
+  "daycare": {
+    "stage": 2,
+    "pt": "Creche da Rota 5",
+    "en": "Route 5 Day Care"
+  },
+  "sourceHashes": {
+    "arena_advanced/pedidos.json": "654bf0d327d567a0759d10e2adea89b6bca01c35842d551e5324f31f7ca596be",
+    "data/maps/route_3.json": "20343c7565971f916e20209f07ce2f5a5f944012bfb70366623419df2d1bf2e9",
+    "data/maps/route_5.json": "4a6b103f56edec0e0df7208a0ce975c71e19d0c9b142a85cb7c5f6cbe80d3343",
+    "arena_advanced/veio.gd": "a6f12890382ee64d18c387461d062ff8b75c0a26a5ee75d8593640b4f0ce8f99",
+    "arena_advanced/mergulho.json": "aaa4b0a2cea5a3da365f7948f55ccd5b0d0b4e9ede781f9a452f5af7f2ec35ee",
+    "arena_advanced/mergulho.gd": "3543016f5ccc914d25e77a579de1f0505621393708cfb3e6347cb88e4e39d45d",
+    "data/encounters/pue_dive_fossa.json": "e2690af585072a03ecd165d3ecdf9268cca06540f0fc1c342f9f0892ca0221a9",
+    "arena_advanced/creche.gd": "e24dd12be1edd6e46ca1665bb7ec5b376eed3232e57ea9f4bdf461c055eaa6b0",
+    "data/pue_creche.json": "12a69247c63ddfd1fc4dee2e5a92568f5299bfb733db00eb20bca28e8b38b467"
+  }
+}

@@ -2,6 +2,18 @@
 // Generated for the complete-translation effort; keys are the exact PT-BR
 // source strings. Dynamic formats live as PATTERNS in src/i18n.js.
 export const EN_UI = {
+  "As demais abas e os dados gerais abaixo continuam sendo da forma diurna.": "The other tabs and general data below remain for the Midday form.",
+  "Arte de referência; formas e evolução confirmadas no PUE.": "Reference artwork; forms and evolution confirmed in PUE.",
+  "Habilidade oculta:": "Hidden ability:",
+  "Habilidades cadastradas:": "Listed abilities:",
+  "Evolução de Rockruff": "Rockruff evolution",
+  "Dados da forma selecionada": "Selected form data",
+  "Ao entardecer": "At dusk",
+  "Durante a noite": "At night",
+  "Durante o dia": "During the day",
+  "Forma crepuscular": "Dusk form",
+  "Forma noturna": "Midnight form",
+  "Forma diurna": "Midday form",
   "O catálogo usa as 25 naturezas oficiais. A ferramenta estima os atributos com +10% e −10% nos atributos correspondentes, sem alterar HP. A fórmula histórica é:": "The catalogue uses the 25 official natures. The tool estimates stats with +10% and −10% in corresponding stats, without changing HP. The historical formula is:",
   ", com +5 e ajuste de natureza nos demais atributos (no HP, +nível +10, sem natureza).": ", with +5 and the nature adjustment to other stats (HP: +level +10, no nature).",
   "A referência histórica de espécime ideal (resgate/NPC) privilegia Ataque ou Atq. Esp. (empate favorece o físico), ou Velocidade se superar ambos; reduz o ataque não usado. Isso não define uma melhor natureza universal. Na aba Melhor build, natureza e EVs seguem o perfil estratégico: ofensivo, defensivo, misto ou de apoio. Velocidade influencia mobilidade, preparo e esquiva no combate em tempo real, não a ordem de turnos.": "The historical ideal-specimen reference (rescue/NPC) favors Attack or Sp. Atk (ties favor physical), or Speed if it exceeds both; it reduces the unused attack. This does not define a universal best nature. In Best Build, nature and EVs follow the strategic profile: offensive, defensive, mixed or support. Speed affects mobility, windup and dodging in real-time combat, not turn order.",

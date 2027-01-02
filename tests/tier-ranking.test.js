@@ -95,7 +95,7 @@ test('validate obtainable metadata and reject an invented or missing evidence en
  let bad=structuredClone(candidate);bad.strength.abilityCount--;assert.throws(()=>validateRanking(bad,pokemon));
  bad=structuredClone(candidate);delete bad.obtainabilityEvidence[bad.obtainableIds[0]];assert.throws(()=>validateRanking(bad,pokemon));
  bad=structuredClone(candidate);bad.obtainableIds.push(888);assert.throws(()=>validateRanking(bad,pokemon));
- bad=structuredClone(candidate);delete bad.journey.unscoredReasons[Object.keys(bad.journey.unscoredReasons)[0]];assert.throws(()=>validateRanking(bad,pokemon));
+ bad=structuredClone(candidate);bad.journey.rows.pop();assert.throws(()=>validateRanking(bad,pokemon));
 });
 test('both rankings share documented obtainable universe; no reference or future IDs leak in any filter',()=>{
  for(const view of ['journey','strength']){
@@ -165,4 +165,16 @@ test('rank cards and filters use PUE types, preserve original Pokédex and natio
     assert.equal(selectRanking({ data, view, pokemon, search: '#1025', status: 'all' }).length,0);assert.ok(ref.types.length);
   }
   assert.deepEqual(pokemon.map((p) => ({ id: p.id, types: p.types })), before);
+});
+
+test('the 14 previously unestimated species have evidence-based journey scores; future species remain excluded',()=>{
+ const expected={182:2,186:3,199:3,333:10,438:5,443:10,456:8,457:8,458:8,466:5,467:6,474:5,547:4,549:4};
+ assert.equal(data.obtainableIds.length,451);assert.equal(data.journey.rows.length,451);assert.deepEqual(data.journey.unscoredReasons,{});
+ for(const [id,stage] of Object.entries(expected)){const row=selectRanking({data,view:'journey',pokemon,status:'classified',search:'#'+id})[0];assert.equal(row.id,+id);assert.equal(row.rank.estimatedStage,stage);assert.ok(Number.isFinite(row.rank.score));}
+ for(const id of [182,547,549])assert.match(data.obtainabilityEvidence[id].pt,/Serviço de espantalho/);
+ for(const id of [186,199])assert.match(data.obtainabilityEvidence[id].pt,/O segredo da sopa/);
+ for(const id of [466,467,474]){assert.equal(data.obtainabilityEvidence[id].miningLevel,30);assert.match(data.obtainabilityEvidence[id].en,/Mining level 30/);}
+ for(const id of [456,457,458])assert.deepEqual(data.obtainabilityEvidence[id].conditions,['marsh_badge','gyarados_done','eligible_diver']);
+ const g=data.obtainabilityEvidence[443];assert.equal(g.kind,'breeding');assert.equal(g.fromId,444);assert.match(g.en,/daily island traveler, postgame/);assert.equal(data.obtainabilityEvidence[444].kind,'island_daily_traveler');
+ for(const id of [888,792])assert.equal(selectRanking({data,view:'journey',pokemon,status:'all',search:'#'+id}).length,0);
 });

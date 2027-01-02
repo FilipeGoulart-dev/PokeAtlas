@@ -6737,3 +6737,23 @@ input[type='checkbox'] {
   height: 62px;
   object-fit: contain;
 }
+
+/* PUE form-specific information, independent of the national species record. */
+.lycanroc-form-details {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 10px 12px;
+  margin: 8px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.lycanroc-form-details h3 { margin: 0 0 4px; font-size: 14px; }
+.lycanroc-form-details p { margin: 4px 0; overflow-wrap: anywhere; }
+.lycanroc-form-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin: 6px 0; }
+.lycanroc-form-stats div { min-width: 0; background: var(--bg); border-radius: 5px; text-align: center; padding: 3px; }
+.lycanroc-form-stats dt { font-size: 10px; overflow-wrap: anywhere; }
+.lycanroc-form-stats dd { font-size: 14px; font-weight: 700; margin: 0; }
+@media (max-width: 480px) {
+  .lycanroc-form-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
