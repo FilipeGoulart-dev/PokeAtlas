@@ -39,7 +39,7 @@ test('cohorts, score maxima, unknown options and percentile distributions are va
     const rows = selectRanking({ data, view: v, pokemon });
     assert.equal(rows.length, data[v].expectedCount);
     const all = selectRanking({ data, view: v, pokemon, status: 'all' });
-    assert.equal(all.length, pokemon.length);
+    assert.equal(all.length, data.obtainableIds.length);
     for (const cut of data[v].cuts)
       assert.equal(rows.filter((p) => p.rank.tier === cut.tier).length, cut.n);
   }
@@ -49,7 +49,7 @@ test('filters keep classified, partial and unscored separate; known intermediate
     const section = data[v],
       counts = rankingCounts(section);
     const excluded = selectRanking({ data, view: v, pokemon, status: 'excluded' });
-    assert.equal(excluded.length, pokemon.length - counts.total);
+    assert.equal(excluded.length, data.obtainableIds.length - counts.total);
     assert(excluded.every((p) => p.rank === null));
     if (data.coverageMode === 'expanded') assert(excluded.every((p) => !!p.unscoredReason));
     assert.equal(
@@ -87,44 +87,27 @@ test('filters keep classified, partial and unscored separate; known intermediate
       );
   }
 });
-test('validate expanded synthetic metadata without hardcoded population or ability count', () => {
-  const expanded = structuredClone(data);
-  expanded.coverageMode = 'expanded';
-  for (const r of expanded.journey.rows) r.accessEvidence ??= { pt: 'fixture', en: 'fixture' };
-  expanded.strength.abilityTable.fixture_unknown = {
-    impact: null,
-    reliability: null,
-    points: null,
-    reason: 'fixture',
-    source: 'fixture',
-    advancedLines: [],
-  };
-  expanded.strength.abilityCount = Object.keys(expanded.strength.abilityTable).length;
-  for (const v of ['journey', 'strength']) {
-    const ids = new Set(expanded[v].rows.map((r) => r.id));
-    expanded[v].unscoredReasons = Object.fromEntries(
-      pokemon
-        .filter((p) => !ids.has(p.id))
-        .map((p) => [
-          p.id,
-          p.referenceOnly ? 'reference-only' : v === 'journey' ? 'stage-unknown' : 'reference-only',
-        ]),
-    );
+test('validate obtainable metadata and reject an invented or missing evidence entry', () => {
+ const candidate=structuredClone(data);
+ candidate.strength.abilityTable.fixture_unknown={impact:null,reliability:null,points:null,reason:'fixture',source:'fixture',advancedLines:[]};
+ candidate.strength.abilityCount=Object.keys(candidate.strength.abilityTable).length;
+ assert.equal(validateRanking(candidate,pokemon),candidate);
+ let bad=structuredClone(candidate);bad.strength.abilityCount--;assert.throws(()=>validateRanking(bad,pokemon));
+ bad=structuredClone(candidate);delete bad.obtainabilityEvidence[bad.obtainableIds[0]];assert.throws(()=>validateRanking(bad,pokemon));
+ bad=structuredClone(candidate);bad.obtainableIds.push(888);assert.throws(()=>validateRanking(bad,pokemon));
+ bad=structuredClone(candidate);delete bad.journey.unscoredReasons[Object.keys(bad.journey.unscoredReasons)[0]];assert.throws(()=>validateRanking(bad,pokemon));
+});
+test('both rankings share documented obtainable universe; no reference or future IDs leak in any filter',()=>{
+ for(const view of ['journey','strength']){
+  for(const status of ['all','excluded','scored','partial','classified'])for(const id of [888,792,1025])assert.equal(selectRanking({data,view,pokemon,status,search:'#'+id}).length,0);
+  for(const id of [149,468,176,177,212]){
+   const row=selectRanking({data,view,pokemon,status:'all',search:'#'+id})[0];assert.equal(row.id,id);assert.ok(row.rank);assert.ok(data.obtainabilityEvidence[id].source);
   }
-  assert.equal(validateRanking(expanded, pokemon), expanded);
-  let bad = structuredClone(expanded);
-  bad.strength.abilityCount--;
-  assert.throws(() => validateRanking(bad, pokemon));
-  bad = structuredClone(expanded);
-  const missing = Object.keys(bad.strength.unscoredReasons)[0];
-  delete bad.strength.unscoredReasons[missing];
-  assert.throws(() => validateRanking(bad, pokemon));
-  bad = structuredClone(expanded);
-  bad.journey.unscoredReasons[bad.journey.rows[0].id] = 'post-game';
-  assert.throws(() => validateRanking(bad, pokemon));
-  bad = structuredClone(expanded);
-  bad.journey.unscoredReasons[Object.keys(bad.journey.unscoredReasons)[0]] = 'invented';
-  assert.throws(() => validateRanking(bad, pokemon));
+  assert.equal(selectRanking({data,view,pokemon,status:'all'}).length,data.obtainableIds.length);
+ }
+ assert.ok(data.journey.rows.some(r=>r.estimatedStage===9&&r.assessment==='league-first'));
+ assert.ok(data.journey.rows.some(r=>r.estimatedStage===10&&r.assessment==='league-repeat'));
+ assert.equal(pokemon.length,1025);assert.ok(pokemon.some(p=>p.id===888));assert.ok(pokemon.some(p=>p.id===792));
 });
 test('reject invented ability, score, tier, missing components or false distribution', () => {
   let bad = structuredClone(data);
@@ -179,7 +162,7 @@ test('rank cards and filters use PUE types, preserve original Pokédex and natio
       assert.equal(selectRanking({ data, view, pokemon, search: '#' + id, status: 'all', type: 'Fire' }).length, 0);
     }
     const ref = pokemon.find((p) => p.id === 1025);
-    assert.deepEqual(selectRanking({ data, view, pokemon, search: '#1025', status: 'all' })[0].types, ref.types);
+    assert.equal(selectRanking({ data, view, pokemon, search: '#1025', status: 'all' }).length,0);assert.ok(ref.types.length);
   }
   assert.deepEqual(pokemon.map((p) => ({ id: p.id, types: p.types })), before);
 });
