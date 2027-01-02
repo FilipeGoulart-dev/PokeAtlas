@@ -15,9 +15,29 @@ export const EVENT_TYPES = {
   wounded_jackpot: ['Prêmio raro do Pokémon ferido', 'Rare wounded Pokémon prize'],
   rescue_opponent: ['Participante de resgate (adversário)', 'Rescue participant (opponent)'],
   quest_target: ['Objetivo de missão', 'Quest objective'],
+  show_quest_target: ['Missão de apresentação', 'Show-Pokémon quest'],
+  island_daily_traveler: ['Viajante diário da ilha', 'Daily island traveler'],
+  island_boss: ['Chefe da ilha (captura condicional)', 'Island boss (conditional capture)'],
+  island_calm: ['Evento para acalmar (sem captura)', 'Calming event (no capture)'],
 };
 
 export const EVENT_NOTES = {
+  show_quest_target: [
+    'Leve o Pokémon que já possui para apresentar ao personagem. A missão não cria um ponto de encontro ou captura.',
+    'Bring a Pokémon you already own to show the character. The quest does not create an encounter or capture point.',
+  ],
+  island_daily_traveler: [
+    'Depois da história da ilha, dos 12 segredos, de uma patrulha e da conversa com Mewtwo na nascente limpa, um viajante por dia jogado pode ser encontrado e capturado. A espécie varia; vencer ou capturar consome o encontro do dia.',
+    'After the island story, all 12 secrets, a patrol and the conversation with Mewtwo at the clean spring, one traveler per played day can be found and caught. The species varies; winning or catching consumes the daily encounter.',
+  ],
+  island_boss: [
+    'Encontro distinto da história principal. Após concluir a história da ilha, os 12 segredos, uma patrulha e a conversa com Mewtwo na nascente limpa, enfrente o chefe em três estágios. A captura abre no terceiro se ele aceitar: na primeira captura, aceita sempre; depois, tem 20% de chance de aceitar por aparição. Após resolver o encontro, volta em 6 horas jogadas.',
+    'Separate from the main story encounter. After completing the island story, all 12 secrets, a patrol and the conversation with Mewtwo at the clean spring, face the boss in three stages. Catching opens in stage three if it accepts: it always accepts before the first catch, then has a 20% chance of accepting per appearance. After the encounter is resolved, it returns after six hours played.',
+  ],
+  island_calm: [
+    'Desafio da antena da ilha. Acalme o Pokémon na batalha; não é possível capturá-lo neste evento.',
+    'The island antenna challenge. Calm the Pokémon in battle; it cannot be caught in this event.',
+  ],
   wounded_possible: [
     'Sorteio entre os encontros visíveis da área, respeitando horário e clima. Ajude com um item adequado ao problema. Não há ponto fixo nem garantia de aparecer.',
     'Drawn from the area’s visible encounters, respecting time and weather. Help with an item suitable for the condition. No fixed spawn point or guaranteed appearance.',
@@ -75,6 +95,7 @@ export function eventAreaMapHref(area) {
         riolu_grotto: 'route-3', cinnabar_lab: 'cinnabar', tower_ghost: 'tower',
         route2_creek: 'route-2', route1_farm: 'route-1', route4_valley: 'route-4',
         pewter_podium: 'pewter',
+        cerulean_moon_show: 'cerulean', route25_stargazers: 'route-25',
       }[area];
   return mapId ? '#map/place/' + mapId : null;
 }

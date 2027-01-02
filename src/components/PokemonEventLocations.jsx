@@ -23,10 +23,13 @@ export default function PokemonEventLocations({ pokemonId }) {
             {entries.map((event, i) => (
               <li key={`${event.area}-${i}`}>
                 <strong>{event.place[lang]}</strong>
-                {event.level != null && ['reward', 'fixed', 'wounded_tutorial', 'rescue_tutorial'].includes(type) && (
+                {event.level != null && ['reward', 'fixed', 'wounded_tutorial', 'rescue_tutorial', 'island_daily_traveler', 'island_boss'].includes(type) && (
                   <span> · {en ? 'Lv.' : 'Nv.'} {event.level}</span>
                 )}
                 {event.note && <p>{event.note[lang]}</p>}
+                {!eventAreaMapHref(event.area) && type.startsWith('island_') && (
+                  <p className="fine-print">{en ? 'Island map not available in PokéAtlas yet.' : 'Mapa da ilha ainda não disponível no PokéAtlas.'}</p>
+                )}
                 {eventAreaMapHref(event.area) && (
                   <a className="capture-map-link" href={eventAreaMapHref(event.area)}>
                     {en ? 'View area on map' : 'Ver região no mapa'}

@@ -1516,14 +1516,12 @@ export default function TeamBuilderPage({
         />
         <p className="source-note">
           <Info size={14} />
-          Fórmulas de FR/LG e tabela de tipos estendida com Fada. Os golpes sugeridos vêm do
-          learnset do PUE 1.0.11 (dataset do jogo); quando a espécie não está no dataset, o cartão
-          indica o learnset de referência (FR/LG ou PokeAPI). As sugestões para completar o time
-          consideram apenas os Pokémon com obtenção documentada no PUE 1.0.11 — encontro
-          selvagem, encontro especial, pesca ou evolução de uma forma obtível — e equilibram o
-          time por tipos (fraquezas compartilhadas e cobertura pelos golpes de verdade),
-          atributos e papéis. Os papéis citados nas sugestões são uma heurística de referência,
-          não uma regra do jogo.
+<span>Fórmulas de FR/LG e tabela de tipos estendida com Fada.</span>{' '}
+          <span>Os golpes sugeridos mantêm o conjunto histórico da ferramenta (PUE 1.0.14; níveis revalidados em 1.4.0c).</span>{' '}
+          <span>A nova compatibilidade informativa não foi incluída nas recomendações; obtenção e legalidade dos golpes não estão confirmadas.</span>{' '}
+          <span>Quando a espécie não está no dataset, o cartão indica o learnset de referência (FR/LG ou PokeAPI).</span>{' '}
+          <span>As sugestões para completar o time consideram apenas os Pokémon com obtenção documentada e equilibram tipos, atributos e papéis.</span>{' '}
+          <span>Os papéis citados nas sugestões são uma heurística de referência, não uma regra do jogo.</span>{' '}
         </p>
       </div>
     </section>

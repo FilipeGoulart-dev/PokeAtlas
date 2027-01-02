@@ -34,7 +34,7 @@ import { formatSourceDate } from './locations.js';
 import { learnersOf, levelLabel, referenceGame } from './learnsets.js';
 import { pokemonById } from './pokedex.js';
 import gameCatalogues from './data/pba-game-catalogues.json' with { type: 'json' };
-import pueShops from './data/pue-shops.json' with { type: 'json' };
+import { itemObtainSources } from './itemObtainSources.js';
 import release from './data/pue-release.json' with { type: 'json' };
 import guideReference from './data/pue-guide-reference.json' with { type: 'json' };
 import { pueMoveCost } from './pueBattle.js';
@@ -53,34 +53,6 @@ const categories = { Físico: Crosshair, Especial: Sparkles, Status: Shield };
 const gameMoveNames = new Map(movesGuide.entries.map((move) => [normalizeGuideText(move.name), move.portugueseName]));
 const gameItemNames = new Map(itemsGuide.entries.map((item) => [normalizeGuideText(item.name), item.portugueseName]));
 const moveByGameId = new Map(gameCatalogues.moves.map((move) => [move.id, move]));
-const townNames = {
-  cerulean: 'Cerulean', celadon: 'Celadon', cinnabar: 'Cinnabar', fuchsia: 'Fuchsia',
-  galeford: 'New Bark Town', indigo: 'Planalto Índigo', lavender: 'Lavender',
-  pewter: 'Pewter', saffron: 'Saffron', vermilion: 'Vermilion', viridian: 'Viridian',
-};
-const shopDepartments = {
-  items: 'itens', tms: 'TMs', gifts: 'presentes', x_items: 'itens de batalha',
-  vitamins: 'vitaminas', balls: 'Poké Bolas', mart: 'Poké Mart', battle: 'batalha',
-  stones: 'pedras', berries: 'frutas', ingredients: 'ingredientes',
-  trinkets: 'acessórios', cafe: 'café', leste_feira: 'feira leste', oeste_banca: 'banca oeste',
-};
-const namedShops = {
-  floresta_pousada: 'Pousada da floresta', rota4_parada: 'Parada da Rota 4',
-  rota5_laticinio: 'Laticínio da Rota 5', pue_caixeiro_1: 'Caixeiro itinerante 1',
-  pue_caixeiro_2: 'Caixeiro itinerante 2', bike_shop: 'Loja de bicicletas',
-};
-function shopLabel(id) {
-  if (namedShops[id]) return namedShops[id];
-  const caixeiro = id.match(/^pue_caixeiro_(agua|caverna|floresta|campo|cidade|fim)_(\d)$/);
-  if (caixeiro) {
-    const area = { agua: 'águas', caverna: 'cavernas', floresta: 'floresta', campo: 'campo', cidade: 'cidade', fim: 'fim da jornada' }[caixeiro[1]];
-    return `Caixeiro itinerante ${caixeiro[2]} (${area})`;
-  }
-  const [town, ...parts] = id.split('_');
-  const floor = parts[0]?.match(/^(\d+)f$/)?.[1];
-  const area = shopDepartments[parts.slice(floor ? 1 : 0).join('_')];
-  return [townNames[town] ?? town, floor && floor + 'º andar', area].filter(Boolean).join(' · ');
-}
 const manualMoveDescriptionsPt = {
   ...gameMoveDescriptionsPt1,
   ...gameMoveDescriptionsPt2,
@@ -128,7 +100,7 @@ const gameItems = gameCatalogues.items.map((item) => {
     // pelo observador de tradução e o visual segue idêntico ao de hoje.
     portugueseName:
       ballEnglishName(item.id) || item.guideNamePt || gameItemNames.get(normalizeGuideText(item.name)) || '',
-    obtain: item.guideObtain?.join(' · '),
+    obtain: itemObtainSources(item).join(' · '),
     description: item.description || '',
     descriptionPt: gameItemDescriptionPt(item, taught),
     move: taught ? {
@@ -530,16 +502,13 @@ function ItemCard({ item, gameSource = false }) {
         <p>{gameSource
           ? gameEffectText(item)
           : portugueseGuideText(item.obtain) || 'Obtenção não informada no guia.'}</p>
-        {gameSource && item.guideObtain?.length > 0 && (
+        {gameSource && itemObtainSources(item).length > 0 && (
           <>
-            <ul>{item.guideObtain.map((place) => <li key={place}>{place}</li>)}</ul>
-            <p className="fine-print">Onde encontrar: arquivos do jogo · PUE {release.movesItemsVersion} e Guia do Jogador · PUE {release.guideVersion}</p>
+            <ul>{itemObtainSources(item).map((place) => <li key={place}>{place}</li>)}</ul>
+            <p className="fine-print">Onde encontrar: compras nos arquivos do jogo e outras fontes do guia.</p>
           </>
         )}
-        {gameSource && !item.guideObtain?.length && pueShops[item.id]?.length > 0 && (
-          <ul>{pueShops[item.id].map((place) => <li key={place}>Compra: {shopLabel(place)}</li>)}</ul>
-        )}
-        {gameSource && item.category === 'tm' && !item.guideObtain?.length && !pueShops[item.id]?.length && (
+        {gameSource && item.category === 'tm' && !itemObtainSources(item).length && (
           <p>Onde encontrar: a informar — sem fonte conhecida nos arquivos do PUE {release.movesItemsVersion} (lojas, ginásios, NPCs, pickups, pedidos e eventos conferidos).</p>
         )}
       </section>
