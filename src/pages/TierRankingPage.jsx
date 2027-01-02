@@ -187,12 +187,12 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
         <p>
           {isStrength
             ? t(
-                'Força teórica das fichas do PUE: atributos, cobertura, tipagem e melhor habilidade documentada (impacto 0–5 × confiabilidade 0–3, até 15 pontos). Não indica disponibilidade no jogo. Notas parciais /85 ficam fora dos tiers.',
-                'Theoretical strength of PUE species: stats, coverage, typing and best documented ability (impact 0–5 × reliability 0–3, up to 15 points). Does not indicate in-game availability. Partial /85 scores are outside tiers.',
+                'Força teórica apenas de Pokémon com obtenção documentada no PUE: atributos, cobertura, tipagem e melhor habilidade documentada (impacto 0–5 × confiabilidade 0–3, até 15 pontos). A pontuação não comprova combinação legal nem vitória. Notas parciais /85 ficam fora dos tiers.',
+                'Theoretical strength of Pokémon with documented acquisition in PUE: stats, coverage, typing and best documented ability (impact 0–5 × reliability 0–3, up to 15 points). The score does not prove a legal combination or victory. Partial /85 scores are outside tiers.',
               )
             : t(
-                'Cinco componentes somam até 100 pontos. A jornada considera a campanha dos oito ginásios e os golpes por nível disponíveis no estágio estimado, com acesso documentado.',
-                'Five components total up to 100 points. Journey covers the eight-gym campaign and level-up moves available at the estimated stage, with documented access.',
+                'Cinco componentes somam até 100 pontos. A jornada considera os oito ginásios, Liga e Liga repetível após a campanha, com golpes por nível e acesso documentado. Sem estágio estimado, a espécie permanece sem nota.',
+                'Five components total up to 100 points. Journey covers the eight gyms, League and repeat League after the campaign, using level-up moves and documented access. Species without an estimated stage remain unscored.',
               )}
         </p>
         <ul className="tier-weights">
@@ -226,8 +226,8 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
           )}
           <p>
             {t(
-              'Ausência de nota não comprova indisponibilidade. Formas alternativas não têm nota própria. Os cortes são percentis relativos à coorte de cada visão; filtros não recalculam os tiers.',
-              'Absence of a score does not prove unavailability. Alternate forms have no separate rating. Thresholds are percentiles relative to the cohort of each view; filters do not recalculate tiers.',
+              'Somente espécies com obtenção documentada entram em ambos os rankings. As demais continuam na Pokédex. Os atributos usam o catálogo PUE como referência fixa; os cortes são relativos à coorte obtível com notas. Formas alternativas não têm nota própria.',
+              'Both rankings include only species with documented acquisition. Others remain in the Pokédex. Stats use the PUE catalogue as a fixed reference; thresholds are relative to the obtainable scored cohort. Alternate forms have no separate rating.',
             )}
           </p>
           <p>
@@ -311,7 +311,7 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
               </>
             )}
             <option value="excluded">{t('Sem nota', 'Not scored')}</option>
-            <option value="all">{t('Todos da Pokédex', 'All in Pokédex')}</option>
+            <option value="all">{t('Todos os obtíveis', 'All obtainable')}</option>
           </select>
         </label>
       </div>
@@ -327,7 +327,7 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
             {t('notas calculadas na coorte', 'calculated cohort scores')}
           </>
         )}{' '}
-        · {pokemon.length - counts.total} {t('sem nota', 'not scored')} · {rows.length}{' '}
+        · {data.obtainableIds.length - counts.total} {t('sem nota', 'not scored')} · {rows.length}{' '}
         {t('resultados', 'results')}
       </p>
       {groups
@@ -397,13 +397,15 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
                               )}
                         </p>
                       )}
-                      {!isStrength && p.rank?.accessEvidence && (
+                      {data.obtainabilityEvidence?.[p.id] && (
                         <p>
-                          {t('Evidência de acesso', 'Access evidence')}:{' '}
-                          {typeof p.rank.accessEvidence === 'string'
-                            ? p.rank.accessEvidence
-                            : p.rank.accessEvidence[en ? 'en' : 'pt']}
+                          {t('Evidência de obtenção', 'Acquisition evidence')}:{' '}
+                          {data.obtainabilityEvidence[p.id][en?'en':'pt']}
+                          {' · '}{data.obtainabilityEvidence[p.id].source}
                         </p>
+                      )}
+                      {!isStrength && p.rank?.assessment && p.rank.assessment!=='gyms' && (
+                        <p>{p.rank.assessment==='league-first'?t('Comparação com a Liga inicial documentada.','Comparison with the documented first League.'):t('Comparação com a Liga repetível documentada.','Comparison with the documented repeat League.')}</p>
                       )}
                       {isStrength && p.rank && (
                         <AbilityEvidence rank={p.rank} table={section.abilityTable} en={en} />

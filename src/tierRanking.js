@@ -29,7 +29,10 @@ export function validateRanking(data, pokemon = null) {
   if (data?.schemaVersion !== 2 || typeof data.gameVersion !== 'string')
     throw Error('Invalid ranking version');
   const abilityTable = data.strength?.abilityTable;
-  const expanded = data.coverageMode === 'expanded';
+  const obtained = data.coverageMode === 'obtainable';
+  const expanded = data.coverageMode === 'expanded' || obtained;
+  const universe = obtained ? new Set(data.obtainableIds) : null;
+  if (obtained && (!Array.isArray(data.obtainableIds) || !universe.size || universe.size !== data.obtainableIds.length || data.obtainableIds.some(id=>!Number.isInteger(id)||id<1) || !data.obtainabilityEvidence || Object.keys(data.obtainabilityEvidence).length!==universe.size || [...universe].some(id=>!data.obtainabilityEvidence[id]?.pt || !data.obtainabilityEvidence[id]?.en || !data.obtainabilityEvidence[id]?.source) || (pokemon && [...universe].some(id=>!pokemon.some(p=>p.id===id))))) throw Error('Invalid obtainable universe');
   const declared = data.strength?.abilityCount;
   if (
     !abilityTable ||
@@ -69,7 +72,7 @@ export function validateRanking(data, pokemon = null) {
     )
       throw Error('Invalid ranking cohort');
     const rowIds = new Set(v.rows.map((r) => r.id));
-    const eligibleIds = pokemon ? new Set(pokemon.map((p) => p.id)) : null;
+    const eligibleIds = obtained ? universe : pokemon ? new Set(pokemon.map((p) => p.id)) : null;
     const reasons = v.unscoredReasons;
     if (reasons !== undefined) {
       if (
@@ -82,11 +85,13 @@ export function validateRanking(data, pokemon = null) {
             rowIds.has(Number(id)) ||
             (eligibleIds && !eligibleIds.has(Number(id))) ||
             !UNSCORED_REASONS.includes(reason) ||
-            (expanded && key === 'strength' && reason !== 'reference-only'),
+            (obtained && reason !== 'stage-unknown') ||
+            (!obtained && expanded && key === 'strength' && reason !== 'reference-only'),
         )
       )
         throw Error('Invalid unscored reason');
     }
+    if (obtained && key==='strength' && v.rows.length!==universe.size) throw Error('Strength must cover obtainable universe');
     if (eligibleIds && v.rows.some((r) => !eligibleIds.has(r.id)))
       throw Error('Invalid ranking identity');
     if (
@@ -125,7 +130,7 @@ export function validateRanking(data, pokemon = null) {
         expanded &&
         (!Number.isInteger(r.estimatedStage) ||
           r.estimatedStage < 0 ||
-          r.estimatedStage > 8 ||
+          r.estimatedStage > (obtained ? 10 : 8) ||
           !r.accessEvidence ||
           typeof r.accessEvidence.pt !== 'string' ||
           !r.accessEvidence.pt.trim() ||
@@ -236,10 +241,12 @@ export function selectRanking({
   status = 'scored',
 }) {
   const v = data[view],
+    eligible = data.coverageMode==='obtainable' ? new Set(data.obtainableIds) : null,
     byId = new Map(v.rows.map((r) => [r.id, r])),
     q = normalize(search);
   const category = (p) => (!p.rank ? 2 : isPartial(p.rank) ? 1 : 0);
   return pokemon
+    .filter(p=>!eligible || eligible.has(p.id))
     .map((p) => ({ ...p, types: rankingPokemonTypes(p) }))
     .filter(
       (p) =>
