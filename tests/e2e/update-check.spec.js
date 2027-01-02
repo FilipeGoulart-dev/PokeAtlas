@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { mockSprites } from './sprites.js';
+import release from '../../src/data/pue-release.json' with { type: 'json' };
+import { dataVersionOf } from '../../src/appUpdate.js';
 
 test.beforeEach(async ({ page }) => {
   await mockSprites(page);
@@ -29,7 +31,7 @@ test('botão Buscar atualizações fica abaixo de Sobre o projeto e confirma a v
   await expect(page.locator('.update-check-status')).toContainText(
     'Você está na versão mais recente',
   );
-  await expect(page.locator('.update-check-status')).toContainText('Dados do jogo · PUE 1.2.0');
+  await expect(page.locator('.update-check-status')).toContainText('Dados do jogo · PUE ' + dataVersionOf(release));
 });
 
 test('build servido diferente mostra Atualização disponível e a ação de recarregar', async ({
@@ -40,7 +42,7 @@ test('build servido diferente mostra Atualização disponível e a ação de rec
   await page.route('**/index.html*', (route) =>
     route.fulfill({
       contentType: 'text/html',
-      body: '<!doctype html><script type="module" src="/assets/index-OUTRO99.js"></script>',
+      body: '<!doctype html><script type="module" src="/assets/preload-helper-ESTAVEL.js"></script><script type="module" src="/assets/main-OUTRO99.js"></script>',
     }),
   );
   await page.getByRole('button', { name: 'Buscar atualizações' }).click();

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import lycanrocForms from '../data/pue-lycanroc-forms.json' with { type: 'json' };
 import { advanceSprite } from '../pokemonSprites.js';
 import {
   genderOptions,
@@ -7,13 +8,14 @@ import {
   variantSprite,
 } from '../pokemonVariants.js';
 
-export default function PokemonVariant({ p, still }) {
+export default function PokemonVariant({ p, still, onFormChange }) {
   const options = genderOptions(p.id);
   const forms = pokemonForms(p.id);
   const [gender, setGender] = useState(options[0].value);
   const [shiny, setShiny] = useState(false);
   const [formId, setFormId] = useState('base');
   const [failedKey, setFailedKey] = useState('');
+  const lycanroc = p.id === 745;
   const selectedForm = forms.find((form) => String(form.id) === formId);
   const actualGender = selectedForm?.gender || gender;
   const key = `${p.id}-${actualGender}-${shiny}-${still}-${formId}`;
@@ -46,9 +48,10 @@ export default function PokemonVariant({ p, still }) {
               onChange={(e) => {
                 setFailedKey('');
                 setFormId(e.target.value);
+                onFormChange?.(e.target.value);
               }}
             >
-              <option value="base">Forma original</option>
+              <option value="base">{lycanroc ? lycanrocForms.base.label : 'Forma original'}</option>
               {forms.map((form) => (
                 <option key={form.id} value={form.id}>
                   {form.label}
@@ -91,7 +94,9 @@ export default function PokemonVariant({ p, still }) {
         </label>
       </div>
       <small>
-        {selectedForm
+        {lycanroc
+          ? 'Arte de referência; formas e evolução confirmadas no PUE.'
+          : selectedForm
           ? 'Visualização da forma; os dados abaixo pertencem à espécie original. Disponibilidade no jogo não confirmada.'
           : 'Imagem de referência; a disponibilidade no jogo pode variar.'}
       </small>

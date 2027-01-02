@@ -167,7 +167,7 @@ export default function PokemonLocations({ p, onMapLink, onAddCaptureTarget, pla
         </div>
       )}
       {!fixed && guideEncounter && <p className="info-note">{guideEncounter}</p>}
-      <PokemonEventLocations pokemonId={p.id} />
+      <PokemonEventLocations pokemonId={p.id} onMapLink={onMapLink} />
       {isFeebas && (
         <Suspense fallback={<p className="subtle">Carregando dados de pesca…</p>}>
           <FeebasFishing onMapLink={onMapLink} />

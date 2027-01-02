@@ -1,0 +1,61 @@
+{
+  "base": {
+    "label": "Forma diurna",
+    "period": "Durante o dia",
+    "level": 25,
+    "height": 0.8,
+    "weight": 25.0,
+    "stats": {
+      "hp": 75,
+      "atk": 115,
+      "def": 65,
+      "spa": 55,
+      "spd": 65,
+      "spe": 112
+    },
+    "abilities": [
+      "keen_eye",
+      "sand_rush"
+    ],
+    "hiddenAbility": "steadfast"
+  },
+  "10126": {
+    "label": "Forma noturna",
+    "period": "Durante a noite",
+    "level": 25,
+    "height": 1.1,
+    "weight": 25.0,
+    "stats": {
+      "hp": 85,
+      "atk": 115,
+      "def": 75,
+      "spa": 55,
+      "spd": 75,
+      "spe": 82
+    },
+    "abilities": [
+      "keen_eye",
+      "vital_spirit"
+    ],
+    "hiddenAbility": "no_guard"
+  },
+  "10152": {
+    "label": "Forma crepuscular",
+    "period": "Ao entardecer",
+    "level": 25,
+    "height": 0.8,
+    "weight": 25.0,
+    "stats": {
+      "hp": 75,
+      "atk": 117,
+      "def": 65,
+      "spa": 55,
+      "spd": 65,
+      "spe": 110
+    },
+    "abilities": [
+      "tough_claws"
+    ],
+    "hiddenAbility": null
+  }
+}

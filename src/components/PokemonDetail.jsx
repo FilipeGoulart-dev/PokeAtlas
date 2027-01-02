@@ -1,6 +1,7 @@
 import PokemonSprite from './PokemonSprite.jsx';
 import React, { Suspense, lazy, useState } from 'react';
 import PokemonVariant from './PokemonVariant.jsx';
+import lycanrocForms from '../data/pue-lycanroc-forms.json' with { type: 'json' };
 import { pokemon, pokemonById } from '../pokedex.js';
 import { typeColors, typeNames, pad, descriptions } from '../lib';
 import { defenseMatchups } from '../typeChart';
@@ -195,6 +196,27 @@ for (const [id, entry] of Object.entries(puePokedex.species)) {
   }
 }
 
+// Informação específica da forma extraída de species.json (PUE 1.4.0c).
+// O ID nacional permanece 745, sem interferir em progresso, equipe ou builds.
+function LycanrocFormDetails({ form }) {
+  const name = (id) => id.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+  const labels = { hp: 'HP', atk: 'Ataque', def: 'Defesa', spa: 'Atq. Esp.', spd: 'Def. Esp.', spe: 'Velocidade' };
+  return (
+    <section className="lycanroc-form-details" aria-label="Dados da forma selecionada">
+      <h3>{form.label} <small>· PUE 1.4.0c</small></h3>
+      <p><strong>Evolução de Rockruff</strong> · Nv. {form.level} · <span>{form.period}</span></p>
+      <dl className="lycanroc-form-stats">
+        {Object.entries(form.stats).map(([key, value]) => (
+          <div key={key}><dt>{labels[key]}</dt><dd>{value}</dd></div>
+        ))}
+      </dl>
+      <p><strong>Habilidades cadastradas:</strong> {form.abilities.map(name).join(', ')}</p>
+      {form.hiddenAbility && <p><strong>Habilidade oculta:</strong> {name(form.hiddenAbility)}</p>}
+      <p className="fine-print">As demais abas e os dados gerais abaixo continuam sendo da forma diurna.</p>
+    </section>
+  );
+}
+
 export default function PokemonDetail({
   p,
   onClose,
@@ -217,6 +239,8 @@ export default function PokemonDetail({
   onOpenEggPlanner,
 }) {
   const [tab, setTab] = useState(initialTab);
+  const [formKey, setFormKey] = useState('base');
+  const displayedForm = p.id === 745 ? lycanrocForms[formKey] : null;
   const position = pokemon.findIndex((entry) => entry.id === p.id);
   const game = puePokedex.species[p.id];
   const types = game ? game.types.map(displayId) : p.types;
@@ -263,17 +287,18 @@ export default function PokemonDetail({
             </div>
             <div className="detail-measure">
               <span>
-                {p.height}
+                {displayedForm ? `${displayedForm.height.toFixed(1)} m` : p.height}
                 <small>Altura</small>
               </span>
               <span>
-                {p.weight}
+                {displayedForm ? `${displayedForm.weight.toFixed(1)} kg` : p.weight}
                 <small>Peso</small>
               </span>
             </div>
           </div>
-          <PokemonVariant p={p} still={still} />
+          <PokemonVariant p={p} still={still} onFormChange={p.id === 745 ? setFormKey : undefined} />
         </div>
+        {displayedForm && <LycanrocFormDetails form={displayedForm} />}
       </div>
       <div className="detail-actions">
         <button

@@ -122,3 +122,35 @@ test('todas as Megas priorizam Legends: Z-A normal, Shiny e estático', () => {
   }
   assert.match(variantSprite(6, false, 'M', false, 10196), /scarlet-violet\/10196.webp$/);
 });
+
+test('Lycanroc has distinct confirmed Midday/Midnight/Dusk artwork and form data', async () => {
+  const { default: formsData } = await import('../src/data/pue-lycanroc-forms.json', { with: { type: 'json' } });
+  assert.deepEqual(pokemonForms(745).map(f => [f.id, f.label]), [
+    [10126, 'Forma noturna'], [10152, 'Forma crepuscular']
+  ]);
+  for (const [key, id, attack, speed, period] of [
+    ['base', 745, 115, 112, 'Durante o dia'],
+    ['10126', 10126, 115, 82, 'Durante a noite'],
+    ['10152', 10152, 117, 110, 'Ao entardecer'],
+  ]) {
+    assert.equal(formsData[key].level, 25);
+    assert.equal(formsData[key].period, period);
+    assert.equal(formsData[key].stats.atk, attack);
+    assert.equal(formsData[key].stats.spe, speed);
+    for (const still of [true, false]) {
+      for (const shiny of [true, false]) {
+        const variants = variantCandidates(745, shiny, 'M', still, key === 'base' ? null : id);
+        const path = 'https://assets.pokestats.gg/pokeapi/v1/' +
+          (still ? '' : 'anim/') + 'pokemon/versions/generation-ix/scarlet-violet/' +
+          (shiny ? 'shiny/' : '') + id + '.webp';
+        assert.equal(variants[0], path);
+        assert.ok(variants.every(url => url.includes('/' + id + '.')));
+        if (shiny) assert.ok(variants.every(url => url.includes('/shiny/')));
+      }
+    }
+  }
+  assert.deepEqual(formsData['10126'].abilities, ['keen_eye', 'vital_spirit']);
+  assert.equal(formsData['10126'].hiddenAbility, 'no_guard');
+  assert.deepEqual(formsData['10152'].abilities, ['tough_claws']);
+  assert.equal(formsData['10152'].hiddenAbility, null);
+});

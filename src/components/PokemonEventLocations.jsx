@@ -1,7 +1,7 @@
 import { getStoredLang } from '../i18n.js';
 import { EVENT_NOTES, EVENT_TYPES, eventAreaMapHref, groupEventLocations, PUE_EVENT_DATA } from '../pueEventEncounters.js';
 
-export default function PokemonEventLocations({ pokemonId }) {
+export default function PokemonEventLocations({ pokemonId, onMapLink }) {
   const groups = groupEventLocations(pokemonId);
   if (!groups.length) return null;
   const en = getStoredLang() === 'en';
@@ -31,7 +31,7 @@ export default function PokemonEventLocations({ pokemonId }) {
                   <p className="fine-print">{en ? 'Island map not available in PokéAtlas yet.' : 'Mapa da ilha ainda não disponível no PokéAtlas.'}</p>
                 )}
                 {eventAreaMapHref(event.area) && (
-                  <a className="capture-map-link" href={eventAreaMapHref(event.area)}>
+                  <a className="capture-map-link" href={eventAreaMapHref(event.area)} onClick={onMapLink}>
                     {en ? 'View area on map' : 'Ver região no mapa'}
                   </a>
                 )}
