@@ -4,30 +4,30 @@ import { pokemon, pokemonById } from './pokedex.js';
 import PokemonSprite from './components/PokemonSprite.jsx';
 import SectionTabs from './components/SectionTabs.jsx';
 import { BASE } from './assetPath.js';
-import release from './data/pue-release.json' with { type: 'json' };
 import { normalizeSearch, pad } from './lib.js';
 import {
-  breederMaxLevel,
   daycareSpecies,
   daycareStats,
   daycareVersion,
   simulateDaycare,
 } from './pueDaycare.js';
+import { canBreed, defaultGender, gendersFor, pairCompatibility, QUALITY_PLANS } from './puePair.js';
 import './daycare.css';
 
 const EggPlannerPage = lazy(() => import('./pages/EggPlannerPage.jsx'));
 
-const catalogue = pokemon.filter(({ id }) => daycareSpecies[id]);
+const catalogue = pokemon.filter(({ id }) => daycareSpecies[id] && canBreed(id));
+const genderLabels={female:'Fêmea',male:'Macho',genderless:'Sem sexo'};
 const defaultIVs = () => Object.fromEntries(daycareStats.map(([key]) => [key, '20']));
 const percent = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 2 });
 const oddsLabel = (chance) => percent.format(chance);
-const invalidIVs = 'Preencha os seis IVs com números inteiros de 0 a 31 para calcular as chances.';
+const invalidIVs = 'Preencha os doze IVs dos dois Pokémon com números inteiros de 0 a 31.';
 
 const daycareTabs = [
   {
     id: 'simulator',
     label: 'Simulador',
-    description: 'Pokémon depositado e espécie do ovo',
+    description: 'Casal e espécie do ovo',
     art: 'ditto.png',
     icon: Egg,
   },
@@ -74,7 +74,7 @@ function DaycareTabCard({ id, label, description, art, icon: Icon }) {
 function DaycareGuide() {
   return (
     <>
-      <h2 className="daycare-guide-title">Como funciona a Creche no PUE {release.guideVersion}</h2>
+      <h2 className="daycare-guide-title">Como funciona a Creche no PUE {daycareVersion}</h2>
       <div className="daycare-guide-grid">
         <section className="daycare-panel">
           <h3>
@@ -83,7 +83,8 @@ function DaycareGuide() {
           </h3>
           <p>
             Deposite um macho e uma fêmea com grupo de ovo em comum ou use Ditto com um Pokémon
-            compatível. O filhote pertence à família da mãe ou à do outro Pokémon com Ditto.
+            compatível. O filhote pertence à família da fêmea ou à do outro Pokémon com Ditto.
+            Lendários, míticos, bebês e espécies do grupo Sem ovos não geram ovos, nem com Ditto; dois Ditto também não.
           </p>
         </section>
         <section className="daycare-panel">
@@ -102,10 +103,10 @@ function DaycareGuide() {
             </div>
             <div>
               <dt>Para chocar na equipe</dt>
-              <dd>1.280 passos</dd>
+              <dd>1.280 passos (referência histórica)</dd>
             </div>
           </dl>
-          <p>O filhote nasce no nível 5.</p>
+          <p>Na referência anterior, o filhote nasce no nível 5. A fila guarda até cinco ovos e para de contar quando cheia; após recolher um, o casal volta a produzir. Um dia do jogo equivale a 72 minutos jogados.</p>
         </section>
         <section className="daycare-panel">
           <h3>
@@ -113,20 +114,24 @@ function DaycareGuide() {
             Herança e nível de Criador
           </h3>
           <p>
-            Cada IV é sorteado entre os dois pais e recebe uma pequena variação. O simulador estima
-            as chances com os IVs de um dos pais e os bônus do nível de Criador escolhido.
+            Cada IV é sorteado independentemente entre os dois pais e recebe a variação do jogo. A simulação usa os doze IVs e os planos de talento. Com bônus, a distribuição por prioridade é uma hipótese histórica, não uma confirmação do código interno atual.
           </p>
+        </section>
+        <section className="daycare-panel">
+          <h3>Natureza, habilidade e Pokébola</h3>
+          <p>Natureza Herdada usa a natureza da fêmea (com Ditto, do outro Pokémon). Everstone prevalece; duas pedras sorteiam entre os portadores. Golpe de Herança escolhe o primeiro golpe conhecido elegível da mãe, depois do pai.</p>
+          <p>A Habilidade Oculta da fêmea ou do parceiro de Ditto tem 60% de chance de passar, quando o filhote possui oculta. A bola vem da fêmea ou do parceiro de Ditto; com a mesma espécie, sorteia entre as duas. Master Ball vira Pokébola. A versão 1.4 registra a genealogia do casal.</p>
         </section>
       </div>
     </>
   );
 }
 
-function DaycareRule({ result, detailed = false }) {
+function DaycareRule({ result, compatible = true, detailed = false }) {
   return (
     <p className="daycare-rule" role="status">
       {!result ? (
-        invalidIVs
+        compatible ? invalidIVs : 'Este casal não gera ovo. Confira espécies e sexos.'
       ) : (
         <>
           {result.plan.perfect > 0
@@ -135,10 +140,11 @@ function DaycareRule({ result, detailed = false }) {
               (result.plan.above
                 ? ' · Outros IVs com mínimo ' + result.minimumBoost + ': ' + result.plan.above
                 : '')
-            : 'Este nível de Criador não garante IVs mínimos.'}
+            : 'Sem talento de qualidade, não há IVs mínimos garantidos.'}
+          {result.conditionalRank && !detailed && ' Distribuição por atributo estimada.'}
           {detailed &&
             (result.plan.perfect > 0 || result.plan.above > 0) &&
-            ' Os melhores IVs têm prioridade. Em caso de empate, o jogo sorteia quais recebem o bônus.'}
+            ' Estimativa condicional: o modelo histórico prioriza os IVs herdados mais altos e divide empates igualmente. A implementação interna atual não foi reconfirmada.'}
         </>
       )}
     </p>
@@ -150,7 +156,7 @@ function StatChances({ stat }) {
     <article className="daycare-stat">
       <div className="daycare-stat-title">
         <h3>{stat.label}</h3>
-        <span>IV atual {stat.parentIV}</span>
+        <span>IV A {stat.parentIV} · IV B {stat.partnerIV}</span>
       </div>
       <dl className="daycare-odds">
         <div>
@@ -158,15 +164,15 @@ function StatChances({ stat }) {
           <dd>{oddsLabel(stat.perfectChance)}</dd>
         </div>
         <div>
-          <dt>Mesmo IV</dt>
+          <dt>Igual ao IV A</dt>
           <dd>{oddsLabel(stat.sameChance)}</dd>
         </div>
         <div>
-          <dt>Maior</dt>
+          <dt>Maior que IV A</dt>
           <dd>{oddsLabel(stat.higherChance)}</dd>
         </div>
         <div>
-          <dt>Menor</dt>
+          <dt>Menor que IV A</dt>
           <dd>{oddsLabel(stat.lowerChance)}</dd>
         </div>
       </dl>
@@ -224,32 +230,48 @@ export function BreedingSimulatorPage({
     };
   }, [initialSection, tab]);
   const [selected, setSelected] = useState(() =>
-    daycareSpecies[initialPokemon] && pokemonById[initialPokemon] ? initialPokemon : 6,
+    canBreed(initialPokemon) && daycareSpecies[initialPokemon] && pokemonById[initialPokemon] ? initialPokemon : 6,
   );
+  const [partner, setPartner] = useState(132);
+  const [genderA, setGenderA] = useState(()=>defaultGender(selected,'female'));
+  const [genderB, setGenderB] = useState('genderless');
   const [ivs, setIvs] = useState(defaultIVs);
-  const [level, setLevel] = useState(1);
+  const [partnerIVs,setPartnerIVs] = useState(defaultIVs);
+  const [quality,setQuality]=useState('none');
   const [query, setQuery] = useState('');
-  const term = normalizeSearch(query);
-  const choices = term
-    ? catalogue.filter(
-        ({ id, name }) =>
-          id === selected ||
-          normalizeSearch(name).includes(term) ||
-          String(id) === term.replace(/^#?0*/, ''),
-      )
-    : catalogue;
-  const numericIVs = Object.fromEntries(
-    Object.entries(ivs).map(([key, value]) => [key, value === '' ? NaN : Number(value)]),
-  );
-  const result = simulateDaycare(selected, numericIVs, level);
-  const deposited = pokemonById[selected];
-  const egg = daycareSpecies[selected];
-  const reset = () => {
-    setSelected(6);
-    setIvs(defaultIVs());
-    setLevel(1);
-    setQuery('');
+  const [partnerQuery,setPartnerQuery]=useState('');
+  const filter=(q,id)=>{const term=normalizeSearch(q);return term?catalogue.filter(p=>p.id===id||normalizeSearch(p.name).includes(term)||String(p.id)===term.replace(/^#?0*/,'')):catalogue;};
+  const choices=filter(query,selected),partnerChoices=filter(partnerQuery,partner);
+  const numeric=(values)=>Object.fromEntries(Object.entries(values).map(([key,value])=>[key,value===''?NaN:Number(value)]));
+  const numericIVs=numeric(ivs), numericPartnerIVs=numeric(partnerIVs);
+  const pair=pairCompatibility(selected,partner,genderA,genderB);
+  const result=simulateDaycare({parentAId:selected,parentBId:partner,parentAGender:genderA,parentBGender:genderB,parentAIVs:numericIVs,parentBIVs:numericPartnerIVs,quality});
+  const deposited=pokemonById[selected], other=pokemonById[partner];
+  const reset=()=>{
+    setSelected(6);setPartner(132);setGenderA('female');setGenderB('genderless');
+    setIvs(defaultIVs());setPartnerIVs(defaultIVs());setQuality('none');setQuery('');setPartnerQuery('');
   };
+  const parentPanel=(label,id,gender,setGender,options,q,setQ,onChange,values,setValues,numbers)=>(
+    <>
+      <div className="daycare-parent">
+        <PokemonSprite id={id} alt={pokemonById[id].name}/>
+        <div>
+          <label className="daycare-search"><Search size={16} aria-hidden="true"/><input aria-label={'Buscar Pokémon '+label} placeholder="Nome ou número" value={q} onChange={e=>setQ(e.target.value)}/></label>
+          <select aria-label={'Pokémon '+label} value={id} onChange={e=>onChange(Number(e.target.value))}>
+            {options.map(({id,name})=><option key={id} value={id}>#{pad(id)} {name}</option>)}
+          </select>
+          <label>Sexo <select aria-label={'Sexo '+label} value={gender} onChange={e=>setGender(e.target.value)}>
+            {gendersFor(id).map(g=><option key={g} value={g}>{genderLabels[g]}</option>)}
+          </select></label>
+        </div>
+      </div>
+      <fieldset className="daycare-iv-inputs">
+        <legend>{'IVs do Pokémon '+label+' · 0 a 31'}</legend>
+        {daycareStats.map(([key,stat])=><label key={key}>{stat}<input type="number" min={0} max={31} step={1} value={values[key]} required aria-label={'IV '+label+' de '+stat}
+          aria-invalid={!Number.isInteger(numbers[key])||numbers[key]<0||numbers[key]>31} onChange={e=>setValues({...values,[key]:e.target.value})}/></label>)}
+      </fieldset>
+    </>
+  );
 
   function openTab(next) {
     setTab(next);
@@ -281,114 +303,30 @@ export function BreedingSimulatorPage({
           <div className="daycare-layout">
             <section className="daycare-panel" aria-labelledby="daycare-input-title">
               <div className="daycare-panel-heading">
-                <h2 id="daycare-input-title">Pokémon depositado</h2>
-                <button type="button" className="text-button" onClick={reset}>
-                  <RotateCcw size={14} /> Restaurar exemplo
-                </button>
+                <h2 id="daycare-input-title">Pokémon do casal</h2>
+                <button type="button" className="text-button" onClick={reset}><RotateCcw size={14} /> Restaurar exemplo</button>
               </div>
-              <div className="daycare-parent">
-                <PokemonSprite id={selected} alt={deposited.name} />
-                <div>
-                  <label className="daycare-search">
-                    <Search size={16} aria-hidden="true" />
-                    <input
-                      aria-label="Buscar Pokémon"
-                      placeholder="Nome ou número"
-                      value={query}
-                      onChange={(event) => setQuery(event.target.value)}
-                    />
-                  </label>
-                  <select
-                    aria-label="Pokémon depositado"
-                    value={selected}
-                    onChange={(event) => {
-                      setSelected(Number(event.target.value));
-                      setQuery('');
-                    }}
-                  >
-                    {choices.map(({ id, name }) => (
-                      <option key={id} value={id}>
-                        #{pad(id)} {name}
-                      </option>
-                    ))}
-                  </select>
-                  {term && !choices.some(({ id }) => id !== selected) && (
-                    <small role="status">Nenhuma outra espécie encontrada.</small>
-                  )}
-                </div>
-              </div>
-
-              <label className="daycare-level">
-                Nível de Criador
-                <select value={level} onChange={(event) => setLevel(Number(event.target.value))}>
-                  {Array.from({ length: breederMaxLevel }, (_, i) => (
-                    <option key={i + 1} value={i + 1}>
-                      {i + 1}
-                    </option>
-                  ))}
-                </select>
+              {parentPanel('A',selected,genderA,setGenderA,choices,query,setQuery,id=>{setSelected(id);setGenderA(defaultGender(id,'female'));setQuery('');},ivs,setIvs,numericIVs)}
+              {parentPanel('B',partner,genderB,setGenderB,partnerChoices,partnerQuery,setPartnerQuery,id=>{setPartner(id);setGenderB(defaultGender(id,'male'));setPartnerQuery('');},partnerIVs,setPartnerIVs,numericPartnerIVs)}
+              <label className="daycare-level">Talento de qualidade
+                <select value={quality} onChange={e=>setQuality(e.target.value)}>{Object.entries(QUALITY_PLANS).map(([id,plan])=><option key={id} value={id}>{plan.label}</option>)}</select>
               </label>
-
-              <fieldset className="daycare-iv-inputs">
-                <legend>IVs do Pokémon · 0 a 31</legend>
-                {daycareStats.map(([key, label]) => (
-                  <label key={key}>
-                    {label}
-                    <input
-                      type="number"
-                      min={0}
-                      max={31}
-                      step={1}
-                      value={ivs[key]}
-                      required
-                      aria-label={'IV de ' + label}
-                      aria-invalid={
-                        ivs[key] === '' ||
-                        !Number.isInteger(numericIVs[key]) ||
-                        numericIVs[key] < 0 ||
-                        numericIVs[key] > 31
-                      }
-                      onChange={(event) => setIvs({ ...ivs, [key]: event.target.value })}
-                    />
-                  </label>
-                ))}
-              </fieldset>
             </section>
 
             <section className="daycare-panel" aria-labelledby="daycare-egg-title">
               <h2 id="daycare-egg-title">Espécie do ovo</h2>
-              <button
-                className="daycare-egg"
-                type="button"
-                disabled={!egg.id}
-                onClick={() => onPokemon(egg.id)}
-              >
-                {egg.id && <PokemonSprite id={egg.id} alt="" />}
-                <span>
-                  <strong>{egg.name}</strong>
-                  <small>Nasce no nível 5</small>
-                </span>
-                <ChevronRight size={18} aria-hidden="true" />
-              </button>
-              <p>
-                O catálogo inclui espécies com cadastro nos arquivos do jogo. A disponibilidade de
-                cada uma varia conforme a versão e o progresso.
-              </p>
-              {egg.id && onRecordHatch && (
-                <button
-                  type="button"
-                  className="daycare-action"
-                  onClick={() => onRecordHatch(egg.id)}
-                >
-                  <Egg size={16} /> Registrar eclosão no diário
+              {result?.eggs.map(egg=>(
+                <button key={egg.id} className="daycare-egg" type="button" onClick={()=>onPokemon?.(egg.id)}>
+                  <PokemonSprite id={egg.id} alt=""/><span><strong>{egg.name}</strong><small>{result.eggs.length>1?'50% dos ovos · ':''}Nível 5 (referência histórica)</small></span><ChevronRight size={18} aria-hidden="true"/>
                 </button>
-              )}
-              <DaycareRule result={result} />
+              ))}
+              {result?.eggs.length===1&&onRecordHatch&&<button type="button" className="daycare-action" onClick={()=>onRecordHatch(result.eggs[0].id)}><Egg size={16}/> Registrar eclosão no diário</button>}
+              <DaycareRule result={result} compatible={pair.compatible===true}/>
               <button
                 type="button"
                 className="daycare-action"
                 onClick={() => {
-                  setPlannerTarget(selected);
+                  setPlannerTarget(pair.determinerId || selected);
                   openTab('planner');
                 }}
               >
@@ -410,9 +348,9 @@ export function BreedingSimulatorPage({
               <div>
                 <h2 id="daycare-chances-title">Chances de herança</h2>
                 <p>
-                  {deposited.name} · Ovo de {egg.name} · Nível de Criador {level}
+                  {deposited.name} + {other.name} · {result?.eggs.map(egg=>egg.name).join(' / ')??'—'} · {QUALITY_PLANS[quality].label}
                 </p>
-                <DaycareRule result={result} detailed />
+                <DaycareRule result={result} compatible={pair.compatible===true} detailed />
               </div>
               <button type="button" className="daycare-action" onClick={() => openTab('simulator')}>
                 Editar simulação
@@ -427,7 +365,7 @@ export function BreedingSimulatorPage({
                 </div>
                 <p className="daycare-source">
                   Cada cartão mostra as chances daquele atributo. Os bônus garantidos são
-                  distribuídos entre os seis atributos do ovo.
+                  distribuídos entre os seis atributos do ovo. Comparações de maior, menor e igual usam o IV do Pokémon A.
                 </p>
               </>
             )}

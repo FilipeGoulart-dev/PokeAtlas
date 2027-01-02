@@ -1343,7 +1343,10 @@ export default function TeamBuilderPage({
                                     <small key={reason.kind}>{roleReasonText(reason)}</small>
                                   ))}
                                   <small>
-                                    {`Natureza ideal no PUE: ${suggestion.nature.name} (${suggestion.nature.effect})`}
+                                    <span>Natureza sugerida pelo perfil:</span>{' '}{suggestion.build.nature.name} ({suggestion.build.nature.effect})
+                                  </small>
+                                  <small>
+                                    <span>Natureza histórica de espécime ideal (resgate/NPC):</span>{' '}{suggestion.nature.name} ({suggestion.nature.effect})
                                   </small>
                                   {suggestion.keyMoves.length > 0 && (
                                     <small>

@@ -76,7 +76,8 @@ test('relative Speed accelerates standard preparation without changing the coold
   assert.equal(equal.prepare, 0.3);
   assert.equal(fast.speedBonus, 0.15);
   assert.equal(roundSeconds(fast.prepare), 0.261);
-  assert.equal(slower.prepare, equal.prepare);
+  assert.equal(roundSeconds(slower.prepare), 0.353);
+  assert.equal(slower.speedBonus, -0.15);
   assert.equal(fast.cooldown, equal.cooldown);
   assert.equal(equal.cooldown, 4);
   assert.equal(equal.globalCooldown, 0.5);
@@ -266,4 +267,10 @@ test('models STAB abilities, low HP, held items and multi-hit power without mult
   assert.equal(multi.power, 18);
   assert.equal(multi.perHit, true);
   assert.deepEqual([...new Set(multi.hitCounts)], [2, 3, 4, 5]);
+});
+
+test('level-normalized bilateral movement curve and Cloud Nine cancel weather speed effects', () => {
+  const noWeather = timing('flamethrower', side(3, { ability: 'chlorophyll' }), side(6, { ability: 'cloud_nine' }));
+  const cloudNine = timing('flamethrower', side(3, { ability: 'chlorophyll' }), side(6, { ability: 'cloud_nine' }), {sun: true});
+  assert.deepEqual(cloudNine, noWeather);
 });

@@ -49,12 +49,12 @@ test('ficha de golpe mostra os atributos e abre quem aprende no PUE em tela móv
   await expect(highlights).toContainText('Fôlego');
   await expect(highlights).toContainText('Recarga');
   await card.getByText('Detalhes do golpe', { exact: true }).click();
-  await expect(card.getByText('Precisão', { exact: true })).toBeVisible();
+  await expect(card.getByText('Precisão de acerto (base)', { exact: true })).toBeVisible();
   await card.getByText('Quem aprende', { exact: true }).click();
   await card.getByRole('searchbox', { name: 'Buscar Pokémon que aprende Thunderbolt' }).fill('#25');
   const learner = card.getByRole('button', { name: /Pikachu/ });
   await expect(learner).toContainText('TM24');
-  await expect(learner).toContainText('PUE 1.0.14');
+  await expect(learner).toContainText('PUE 1.4.0c');
   await learner.click();
   await expect(page.getByRole('dialog', { name: 'Detalhes de Pikachu' })).toBeVisible();
   expect(
@@ -83,7 +83,7 @@ test('items use English headings, Portuguese subtitles, local artwork, price and
     .toBeGreaterThan(30);
   await expect(page.locator('.item-price')).toContainText('100');
   await expect(page.getByText('Efeito e como obter', { exact: true })).toBeVisible();
-  await expect(page.locator('.item-obtain')).toContainText('Loja de Celadon, 2º andar (itens)');
+  await expect(page.locator('.item-obtain')).toContainText('Celadon · 2º andar · itens');
   await page.getByLabel('Buscar itens').fill('master ball');
   await expect(page.locator('.item-card h2')).toHaveText('Master Ball');
   await expect(page.locator('.item-price')).toContainText('0');
@@ -180,4 +180,19 @@ test('embedded item artwork does not depend on the old local sprite files', asyn
   );
   await expect(page.locator('.item-art-missing')).toHaveCount(0);
   await expect(page.locator('.reference-description')).toContainText('envenenamento');
+});
+
+test('move details expose estimated cooldown, distinct accuracy values and current descriptions', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#moves');
+  await page.getByLabel('Buscar golpes').fill('Flamethrower');
+  const card = page.locator('.move-card').filter({ has: page.getByRole('heading', {name:'Flamethrower',exact:true}) });
+  await expect(card.locator('.move-attributes').getByText('4 s', {exact:true})).toBeVisible();
+  await card.getByText('Detalhes do golpe', {exact:true}).click();
+  await expect(card.getByText('Precisão de preparo (base)', {exact:true})).toBeVisible();
+  await expect(card.getByText('PP est. por uso', {exact:true})).toBeVisible();
+  await page.getByLabel('Buscar golpes').fill('Fake Out');
+  const fake = page.locator('.move-card').filter({has:page.getByRole('heading',{name:'Fake Out',exact:true})});
+  await expect(fake.locator('.reference-description')).toContainText('5 segundos');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });

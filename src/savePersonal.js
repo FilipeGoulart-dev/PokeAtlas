@@ -14,6 +14,7 @@ import { describeResumo, formatDinheiro, formatTempo, mapSpeciesNames } from './
 import { attemptsForChance } from './shinyHunts.js';
 import { statuses } from './savedBattleScenarios.js';
 import hiddenAbilities from './data/pue-hidden-abilities.json' with { type: 'json' };
+import { pairCompatibility, offspringIdsFor, gendersFor } from './puePair.js';
 export { TALENT_SAVE_ID_TO_DATASET, currentTalentRanks } from './talentSave.js';
 
 // Áreas pessoais do save (equipe no simulador, Caça Shiny personalizada,
@@ -472,44 +473,24 @@ export function daycareView(resumo) {
  * criação da wiki. Retorna null quando não dá para afirmar (espécie fora do
  * catálogo ou sexo ausente no resumo) — a tela mostra "a informar".
  */
-export function daycareCompatibility(mons, catalogueById) {
-  if (!Array.isArray(mons) || mons.length !== 2) return null;
-  const [a, b] = mons;
-  const entryA = a.id ? catalogueById.get(a.id) : null;
-  const entryB = b.id ? catalogueById.get(b.id) : null;
-  if (!entryA || !entryB) return null;
-  const ditto = a.id === 132 || b.id === 132;
-  const sharedGroups = entryA.eggGroups.filter((group) => entryB.eggGroups.includes(group));
-  const undiscovered =
-    entryA.eggGroups.includes('undiscovered') || entryB.eggGroups.includes('undiscovered');
-  const gendersKnown = Boolean(a.gender && b.gender);
-  const oppositeGenders =
-    gendersKnown &&
-    ((a.gender === 'male' && b.gender === 'female') ||
-      (a.gender === 'female' && b.gender === 'male'));
-  const compativel =
-    !undiscovered &&
-    (ditto ? !(a.id === 132 && b.id === 132) : sharedGroups.length > 0 && oppositeGenders);
-  return {
-    compativel,
-    ditto,
-    sharedGroups,
-    gendersKnown,
-    sameSpecies: a.id === b.id,
-    motivo: undiscovered
-      ? 'Uma das espécies está no grupo "Sem Ovos Descobertos".'
-      : ditto
-        ? a.id === 132 && b.id === 132
-          ? 'Dois Ditto não geram ovo.'
-          : 'Casal com Ditto.'
-        : !sharedGroups.length
-          ? 'Sem grupo de ovo em comum.'
-          : !gendersKnown
-            ? 'Sexo ausente no resumo: compatibilidade a informar.'
-            : !oppositeGenders
-              ? 'Mesmo sexo: não gera ovo sem Ditto.'
-              : 'Grupos de ovo em comum e sexos opostos.',
+export function daycareCompatibility(mons) {
+  if (!Array.isArray(mons)||mons.length!==2||!mons.every(mon=>mon?.id)) return null;
+  const [a,b]=mons;
+  const gender=mon=>mon.gender||(gendersFor(mon.id).length===1?gendersFor(mon.id)[0]:null);
+  const pair=pairCompatibility(a.id,b.id,gender(a),gender(b));
+  if(pair.compatible===null||pair.reason==='unknown')return null;
+  const messages={
+    blocked:'Uma das espécies não gera ovos na Creche (lendário, bebê ou grupo Sem ovos).',
+    'double-ditto':'Dois Ditto não geram ovo.',
+    'invalid-gender':'Sexo incompatível com a espécie no resumo.',
+    'opposite-gender':'É necessária uma fêmea e um macho sem Ditto.',
+    'no-group':'Sem grupo de ovo em comum.',
+    ditto:'Casal com Ditto.',
+    compatible:'Grupos de ovo em comum e sexos opostos.',
   };
+  return {compativel:pair.compatible,ditto:Boolean(pair.ditto),sharedGroups:pair.sharedGroups,
+    gendersKnown:Boolean(gender(a)&&gender(b)),sameSpecies:a.id===b.id,motivo:messages[pair.reason],
+    offspringIds:pair.compatible?offspringIdsFor(pair.determinerId):[]};
 }
 
 /** Dados do cartão do treinador (compartilhável: sem IVs/EVs nem vontade). */

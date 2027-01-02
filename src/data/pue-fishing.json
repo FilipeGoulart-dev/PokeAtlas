@@ -21,6 +21,7 @@
    "Sem campo de horário/clima na pesca: pescar não muda de dia/noite nos dados.",
    "nome da zona reaproveitado do dataset de nadadores (mesmo id de tabela); tipo_agua é classificação derivada do nome da área, não campo do jogo.",
    "exclusivo_da_pesca vem da lista _exclusivos do próprio pue_pesca.json.",
+   "Mecânicas de pesca revalidadas em arena_advanced/pesca.gd da extração PUE 1.4.0c (01/01/2027): requisitos das varas, seleção automática da melhor vara, captura direta condicional, corrente, tesouro e garrafa.",
    "4 zonas sem nome de exibição nos dados (route_24_water, route_25_cove, route_25_water, route_6_water): nome derivado mecanicamente do id e marcado com nome_derivado_do_id nas zonas."
   ]
  },
@@ -39,7 +40,7 @@
    "id": "pue_vara_boa",
    "alcanca": "até o médio",
    "onde": "Irmão mais velho do Guru, em Fuchsia",
-   "requisito": "ter pescado 3 Pokémon e ter a Vara Velha"
+   "requisito": "vencer o minijogo com 3 Pokémon (tesouros não contam; não exige capturá-los) e ter a Vara Velha"
   },
   {
    "nome": "Super Rod",

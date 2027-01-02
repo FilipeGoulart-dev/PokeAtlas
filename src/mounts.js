@@ -15,6 +15,7 @@ import { pokemonById } from './pokedex.js';
 
 export const MOUNTS_DATA = mountsData;
 export const MOUNTS_VERSION = mountsData.versao;
+export const MOUNTS_DATA_VERSION = mountsData.dadosRevalidadosEm ?? MOUNTS_VERSION;
 export const MOUNTS = mountsData.montarias;
 
 /** Terrenos na ordem de exibição, com rótulo PT-BR. */

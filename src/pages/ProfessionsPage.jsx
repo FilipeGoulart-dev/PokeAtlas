@@ -26,6 +26,7 @@ import ColetaAreasSection from './ColetaAreasSection.jsx';
 import { MATERIALS, PROFESSIONS, RECIPES } from '../data/pueProfessionsData.js';
 import {
   craftsNeeded,
+  xpToNext,
   externalById,
   flattenRequirements,
   stepStatus,
@@ -107,7 +108,7 @@ const GUIDE_CARDS = [
     Icone: Repeat,
     titulo: 'Trocar de profissão',
     texto:
-      'A primeira troca é grátis. Depois, trocar uma profissão principal custa ₽10.000 e pede 6 horas de espera. O XP da profissão antiga fica guardado e volta se você retornar a ela.',
+      'A primeira troca é grátis; as posteriores custam ₽10.000. Cada abandono inicia 6 horas jogadas de espera, inclusive o primeiro. O XP fica guardado e volta se você retomar a profissão.',
   },
 ];
 
@@ -157,14 +158,7 @@ function ItemIcon({ id, size = 40 }) {
   const src = PUE_ITEM_ART[id] ?? PUE_ITEM_ART_CATALOGUE[id] ?? PROFESSION_ITEM_ART[id];
   if (src) {
     return (
-      <img
-        className="prof-item-icon"
-        src={src}
-        alt=""
-        loading="lazy"
-        width={size}
-        height={size}
-      />
+      <img className="prof-item-icon" src={src} alt="" loading="lazy" width={size} height={size} />
     );
   }
   // Sem arte ainda: slot provisório no mesmo tamanho/padrão visual.
@@ -211,10 +205,7 @@ export default function ProfessionsPage({ section }) {
     () => new Map(PROFESSIONS.map((profession) => [profession.id, profession])),
     [],
   );
-  const recipeByOutput = useMemo(
-    () => new Map(RECIPES.map((recipe) => [recipe.sai, recipe])),
-    [],
-  );
+  const recipeByOutput = useMemo(() => new Map(RECIPES.map((recipe) => [recipe.sai, recipe])), []);
   const mainProfessions = useMemo(
     () => PROFESSIONS.filter((profession) => profession.tipo !== 'livre'),
     [],
@@ -252,7 +243,8 @@ export default function ProfessionsPage({ section }) {
   const [browseFilter, setBrowseFilter] = useState('');
   const resultRef = useRef(null);
   const browseProfessions = useMemo(
-    () => PROFESSIONS.filter((profession) => RECIPES.some((recipe) => recipe.prof === profession.id)),
+    () =>
+      PROFESSIONS.filter((profession) => RECIPES.some((recipe) => recipe.prof === profession.id)),
     [],
   );
   const sortedRecipes = useMemo(() => {
@@ -264,9 +256,7 @@ export default function ProfessionsPage({ section }) {
   }, []);
   const browseRecipes = useMemo(
     () =>
-      browseFilter
-        ? sortedRecipes.filter((recipe) => recipe.prof === browseFilter)
-        : sortedRecipes,
+      browseFilter ? sortedRecipes.filter((recipe) => recipe.prof === browseFilter) : sortedRecipes,
     [browseFilter, sortedRecipes],
   );
   const flat = useMemo(
@@ -315,15 +305,16 @@ export default function ProfessionsPage({ section }) {
   const [xpRecipeId, setXpRecipeId] = useState(() => RECIPES[0]?.id ?? null);
   const xpRecipe = xpRecipes.find((recipe) => recipe.id === xpRecipeId) ?? xpRecipes[0] ?? null;
   const [fromLevel, setFromLevel] = useState(1);
+  const [xpResidual, setXpResidual] = useState(0);
   const [targetLevel, setTargetLevel] = useState(10);
   const xpResult = useMemo(() => {
     if (!xpRecipe || targetLevel <= fromLevel) return null;
     try {
-      return craftsNeeded(xpRecipe.id, fromLevel, targetLevel);
+      return craftsNeeded(xpRecipe.id, fromLevel, targetLevel, xpResidual);
     } catch {
       return null;
     }
-  }, [xpRecipe, fromLevel, targetLevel]);
+  }, [xpRecipe, fromLevel, targetLevel, xpResidual]);
 
   const selectRecipe = (recipe) => {
     setSelectedRecipeId(recipe.id);
@@ -360,15 +351,23 @@ export default function ProfessionsPage({ section }) {
         <h1>Profissões</h1>
         <p>
           Oito profissões para coletar e fabricar tudo o que a jornada pede: minérios, plantas,
-          Pokébolas, remédios, pratos e até itens de DNA. Nesta página você conhece cada uma e usa
-          a <strong>Mesa de Profissões</strong> para saber exatamente o que juntar antes de
-          fabricar qualquer item.
+          Pokébolas, remédios, pratos e até itens de DNA. Nesta página você conhece cada uma e usa a{' '}
+          <strong>Mesa de Profissões</strong> para saber exatamente o que juntar antes de fabricar
+          qualquer item.
         </p>
         <nav className="prof-shortcuts" aria-label="Seções de Profissões">
-          <a href="#profissoes/mesa"><Hammer size={16} /> Mesa de Profissões</a>
-          <a href="#profissoes/minhas"><Users size={16} /> Minhas profissões</a>
-          <a href="#profissoes/coleta"><Globe size={16} /> Coleta por área</a>
-          <a href="#profissoes/guia"><ClipboardList size={16} /> Como funciona</a>
+          <a href="#profissoes/mesa">
+            <Hammer size={16} /> Mesa de Profissões
+          </a>
+          <a href="#profissoes/minhas">
+            <Users size={16} /> Minhas profissões
+          </a>
+          <a href="#profissoes/coleta">
+            <Globe size={16} /> Coleta por área
+          </a>
+          <a href="#profissoes/guia">
+            <ClipboardList size={16} /> Como funciona
+          </a>
         </nav>
       </header>
 
@@ -498,9 +497,7 @@ export default function ProfessionsPage({ section }) {
 
       <div className="prof-browse">
         <h3>Navegar pelos itens</h3>
-        <p className="prof-browse-note">
-          Não sabe o nome? Toque em um item para ver os materiais.
-        </p>
+        <p className="prof-browse-note">Não sabe o nome? Toque em um item para ver os materiais.</p>
         <div className="prof-browse-chips">
           <button
             type="button"
@@ -551,8 +548,8 @@ export default function ProfessionsPage({ section }) {
         </h3>
         <p className="prof-mine-note">
           Informe suas duas profissões principais e o nível de cada uma: a Mesa marca cada etapa
-          como sua, pendente de nível ou fora das suas profissões, e o Fornecedor passa a vender
-          só o que não é da sua profissão. Fica salvo neste aparelho.
+          como sua, pendente de nível ou fora das suas profissões, e o Fornecedor passa a vender só
+          o que não é da sua profissão. Fica salvo neste aparelho.
         </p>
         <div className="prof-mine-grid">
           {['a', 'b'].map((slot, index) => (
@@ -683,8 +680,8 @@ export default function ProfessionsPage({ section }) {
                     {isChance && (
                       <p className="prof-flat-note">
                         {row.materialId === 'rare_dna'
-                          ? 'Vem da captura de Pokémon Alfa: é chance, não quantidade garantida.'
-                          : 'Vem como bônus de coleta: é chance, não quantidade garantida.'}
+                          ? 'Com Geneticista ativo, capturar um Alfa garante 1 DNA raro. Outro Pokémon de nível 25 ou mais tem 6% de chance se seu Geneticista também estiver no nível 25 ou mais.'
+                          : 'Nos nodos de Mineração a partir do nível 10, 45% de chance de Poeira de gema: se sair, 1 unidade e 35% de chance de uma segunda.'}
                       </p>
                     )}
                   </div>
@@ -703,8 +700,10 @@ export default function ProfessionsPage({ section }) {
         <Calculator size={19} /> Calculadora de XP
       </h2>
       <p className="prof-lead">
-        Quantas fabricações faltam para subir de nível? Escolha a profissão e a receita: a conta
-        simula nível a nível, porque receita muito abaixo do seu nível rende cada vez menos XP.
+        Quantas fabricações faltam para subir de nível? Informe o XP já acumulado no nível atual. A
+        conta simula cada fabricação com a penalidade vigente, conta fabricações e XP bruto ganho
+        (não unidades de produto); o jogo limita cada lote a 99 e impede fabricar durante uma
+        batalha.
       </p>
       <div className="prof-xp-controls">
         <label>
@@ -749,9 +748,22 @@ export default function ProfessionsPage({ section }) {
             max="49"
             aria-label="Nível atual na calculadora de XP"
             value={fromLevel}
-            onChange={(event) =>
-              setFromLevel(Math.min(49, Math.max(1, Number(event.target.value) || 1)))
-            }
+            onChange={(event) => {
+              setFromLevel(Math.min(49, Math.max(1, Number(event.target.value) || 1)));
+              setXpResidual(0);
+            }}
+          />
+        </label>
+        <label>
+          XP já ganho neste nível
+          <input
+            type="number"
+            min="0"
+            max={xpToNext(fromLevel) - 1}
+            step="1"
+            aria-label="XP já ganho neste nível"
+            value={xpResidual}
+            onChange={(e) => setXpResidual(Number(e.target.value))}
           />
         </label>
         <label>
@@ -769,36 +781,75 @@ export default function ProfessionsPage({ section }) {
         </label>
       </div>
       {xpResult ? (
-        <p className="prof-xp-result" role="status">
-          ≈ {fmt(xpResult.crafts)} fabricações · {fmt(xpResult.totalXp)} XP no total
+        <p className="prof-xp-result" role="status" translate="no">
+          ≈ {fmt(xpResult.crafts)} {L === 'en' ? 'crafts' : 'fabricações'} · {fmt(xpResult.totalXp)}{' '}
+          {L === 'en' ? 'XP gained before level cap' : 'XP ganho antes do limite de nível'}
+          <br />
+          <small>
+            {L === 'en' ? 'Final level' : 'Nível final'}: {xpResult.finalLevel} ·{' '}
+            {L === 'en' ? 'XP within final level' : 'XP dentro do nível final'}:{' '}
+            {fmt(xpResult.finalXpInLevel)}
+          </small>
         </p>
       ) : (
-        <p className="prof-empty">Informe um nível alvo maior que o nível atual.</p>
+        <p className="prof-empty">
+          {xpRecipe && fromLevel < xpRecipe.nivel
+            ? 'Esta receita exige nível maior que o atual. Selecione outra receita ou informe um nível válido.'
+            : 'Informe um XP dentro do nível atual e um nível alvo maior que o atual.'}
+        </p>
       )}
       <p className="prof-note">
-        As faixas de penalidade: receita até 9 níveis abaixo do seu rende o XP cheio (×1,0); de
-        10 a 19 níveis abaixo, metade (×0,5); de 20 a 29, um quinto (×0,2); 30 ou mais abaixo,
-        quase nada (×0,05). Por isso, subir de nível pede receitas cada vez mais novas.
+        As faixas de penalidade: receita até 9 níveis abaixo do seu rende o XP cheio (×1,0); de 10 a
+        19 níveis abaixo, metade (×0,5); de 20 a 29, um quinto (×0,2); 30 ou mais abaixo, quase nada
+        (×0,05). Por isso, subir de nível pede receitas cada vez mais novas.
+      </p>
+
+      <h2 className="prof-h2">A profissão também contribui para o treinador</h2>
+      <p className="prof-text">
+        10% do XP de profissão após penalidade vira XP de Treinador, acumulando frações, até 100 XP
+        por dia jogado. Mesmo no nível 50 da profissão essa contribuição continua.
+      </p>
+      <p className="prof-text">
+        Geneticista: DNA comum, 1 por captura e 2 a partir do nível 20; soltar Pokémon não-ovo dá 1.
+        O XP bruto é 30 por captura e 10 por soltura.
+      </p>
+      <p className="prof-text">
+        Pesca: após sucesso, Kelp garantido (1, mais 40% e nível × 1,2% de bônus independentes),
+        Pearl com 2% + nível × 0,12%. Culinária: XP bruto 60 + 12 por tipo de ingrediente da
+        receita.
+      </p>
+      <p className="prof-text">
+        Ferramentas reforçadas dão 50% de chance de 1 material extra no nodo; as de prata dão 100%.
+        Cada ferramenta dura 40 coletas, e um veio antigo pode consumir um uso sem dar o bônus de
+        quantidade do nodo.
+      </p>
+      <p className="prof-text">
+        Nodos: 1 material, mais 50% de chance de outro e +2% por nível excedente (máximo 50%) de uma
+        terceira unidade. Os bônus da ferramenta e Poeira de gema são separados.
+      </p>
+      <p className="prof-text">
+        Soro e cápsula alteram a natureza ou o IV efetivo, não o valor de nascença nem a herança.
+        Cápsula exige Pokémon no nível 50 ou mais; incubadora reduz os passos restantes do ovo pela
+        metade uma única vez.
       </p>
 
       <h2 className="prof-h2">
         <ClipboardList size={19} /> Encomendas diárias
       </h2>
       <p className="prof-text">
-        A cada dia de jogo (72 minutos), cada profissão pode receber 1 encomenda. Encomendas pagam
-        1,5× o preço normal do item e rendem 2× o XP da receita. Vale o aviso: encomenda de tarefa
-        muito abaixo do seu nível rende menos, igual à penalidade da calculadora acima.
+        A cada dia de jogo (72 minutos jogados), cada profissão exercida pode receber 1 encomenda
+        estável, de tarefa até 20 níveis abaixo. Quantidade de 1 a 12; paga 1,5× o preço de venda
+        (mínimo ₽20 por unidade antes do multiplicador) e rende 2× o XP base por unidade, sujeito à
+        penalidade de nível. Para material de coleta a base é 60% do XP do material por unidade.
       </p>
 
       <h2 className="prof-h2">
         <Store size={19} /> O Fornecedor
       </h2>
       <p className="prof-text">
-        O Fornecedor vende os materiais das profissões que <strong>não são as suas</strong>, para
-        ninguém travar uma receita por falta de uma profissão. As regras: só materiais de grau 3
-        ou menor; ele nunca vende itens de Geneticista; e alguns materiais raros ele simplesmente
-        não tem, como minério de ouro, fragmento de meteoro, Apricorn preta, flor-da-lua e as
-        amostras de DNA. O limite é de 20 compras por dia.
+        O Fornecedor vende materiais das profissões que você não exerce, até grau 3 e nunca de
+        Geneticista. O preço é 4× o preço de venda. O limite compartilhado é 20 unidades por dia de
+        jogo, não 20 transações. Itens de grau maior e amostras de DNA não são vendidos.
       </p>
 
       <h2 className="prof-h2">
@@ -812,9 +863,7 @@ export default function ProfessionsPage({ section }) {
           <article key={duo.ids.join('+')} className="prof-duo-card">
             <h3>
               {duo.ids
-                .map(
-                  (id, index) => pick(professionById.get(id)?.nome ?? duo.nomes[index]),
-                )
+                .map((id, index) => pick(professionById.get(id)?.nome ?? duo.nomes[index]))
                 .join(' + ')}
             </h3>
             <p>{pick(duo.beneficio)}</p>
@@ -823,8 +872,8 @@ export default function ProfessionsPage({ section }) {
       </div>
 
       <p className="prof-note">
-        <Clock size={14} aria-hidden="true" /> Resumo da troca: primeira troca grátis; depois,
-        ₽10.000 e 6 horas de espera, com o XP da profissão antiga guardado.
+        <Clock size={14} aria-hidden="true" /> Resumo da troca: primeira grátis; depois, ₽10.000.
+        Toda saída inicia 6 horas jogadas de espera; o XP fica guardado.
       </p>
     </section>
   );

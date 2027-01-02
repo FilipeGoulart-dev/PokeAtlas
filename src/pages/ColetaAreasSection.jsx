@@ -23,16 +23,17 @@ const TEXT = {
   pt: {
     titulo: 'Coleta por área',
     intro:
-      'Toque em uma área para ver os materiais que podem aparecer nela. Os pontos de coleta são sorteados ao redor do jogador, então a lista mostra possibilidades, e não uma garantia de que um material específico esteja lá naquele momento.',
-    vagas: (n) => `${n} ${n === 1 ? 'ponto ativo' : 'pontos ativos'} ao mesmo tempo`,
+      'Toque em uma área para ver os materiais possíveis segundo o vínculo histórico das tabelas. Pontos são sorteados ao redor do jogador; em interiores vale a tabela que cobre a maior parte da sala. A recarga da vaga é compartilhada entre tabelas da mesma sala; não são vagas extras por tabela.',
+    vagas: (n) => `${n} ${n === 1 ? 'vaga' : 'vagas'} por bioma (limite, não garantia)`,
     recarga: `Depois de colher, o ponto volta após ${COLETA_RECARGA_MINUTOS} minutos jogados.`,
-    versao: (v) => `Dados da versão ${v} do jogo.`,
+    versao: (v) =>
+      `Associação de áreas ${v}; pesos e materiais conferidos em 1.4.0c, salas exatas não revalidadas.`,
     buscarLabel: 'Buscar área ou material',
     buscarPlaceholder: 'Buscar área ou material…',
     todas: 'Todas',
     semColetaTitulo: 'Áreas sem coleta',
     semColetaNota:
-      'As áreas abaixo não têm pontos de coleta. Elas aparecem marcadas para você não perder tempo procurando nelas.',
+      'As áreas abaixo estão marcadas sem coleta na associação histórica; não inferimos ausência para tabelas não mapeadas.',
     semColetaSelo: 'Sem coleta',
     omitidasNota:
       'Áreas sem pontos de coleta, como as cidades, não entram nesta lista. Só aparecem aqui as áreas onde a coleta acontece.',
@@ -46,16 +47,17 @@ const TEXT = {
   en: {
     titulo: 'Gathering by area',
     intro:
-      'Tap an area to see the materials that can appear in it. Gathering points are drawn at random around the player, so this list shows possibilities, not a guarantee that a specific material is there right now.',
-    vagas: (n) => `${n} active ${n === 1 ? 'point' : 'points'} at the same time`,
+      'Tap an area to see possible materials based on the historical table mapping. Points are drawn around the player; indoors the table covering the largest part of the room applies. Slots share cooldown across tables in the same room; these are not extra slots per table.',
+    vagas: (n) => `${n} ${n === 1 ? 'slot' : 'slots'} per biome (limit, not guarantee)`,
     recarga: `After you gather, the point comes back after ${COLETA_RECARGA_MINUTOS} minutes of play.`,
-    versao: (v) => `Data from game version ${v}.`,
+    versao: (v) =>
+      `Area mapping ${v}; weights and materials checked in 1.4.0c, exact rooms not revalidated.`,
     buscarLabel: 'Search area or material',
     buscarPlaceholder: 'Search area or material…',
     todas: 'All',
     semColetaTitulo: 'Areas with no gathering',
     semColetaNota:
-      'The areas below have no gathering points. They are listed and marked so you do not waste time looking in them.',
+      'The areas below are marked as having no gathering in the historical mapping; we do not infer absence for unmapped tables.',
     semColetaSelo: 'No gathering',
     omitidasNota:
       'Areas with no gathering points, such as towns and cities, are not part of this list. Only areas where gathering happens appear here.',
@@ -78,14 +80,7 @@ function MaterialIcon({ id, size = 40 }) {
   const src = PUE_ITEM_ART[id] ?? PUE_ITEM_ART_CATALOGUE[id] ?? PROFESSION_ITEM_ART[id];
   if (src) {
     return (
-      <img
-        className="prof-item-icon"
-        src={src}
-        alt=""
-        loading="lazy"
-        width={size}
-        height={size}
-      />
+      <img className="prof-item-icon" src={src} alt="" loading="lazy" width={size} height={size} />
     );
   }
   return (

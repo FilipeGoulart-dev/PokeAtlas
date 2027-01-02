@@ -5,6 +5,7 @@ import { pokemonById } from '../src/pokedex.js';
 import {
   MOUNTS,
   MOUNTS_DATA,
+  MOUNTS_DATA_VERSION,
   TERRAINS,
   bestMounts,
   filterMounts,
@@ -14,6 +15,8 @@ import {
 
 test('dataset de montarias: 81 espécies da 1.3.0, IDs válidos na Pokédex', () => {
   assert.equal(MOUNTS_DATA.versao, '1.3.0');
+  assert.equal(MOUNTS_DATA_VERSION, '1.4.0c');
+  assert.equal(exploration.diving.length, 14);
   assert.equal(MOUNTS.length, 81);
   const names = new Set(MOUNTS.map((mount) => mount.name));
   assert.equal(names.size, 81);

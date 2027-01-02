@@ -146,3 +146,23 @@ test('busca inversa explica mãe com oculta, Ditto e alvo sem oculta', () => {
   const gastly = hiddenRoute(92);
   assert.equal(gastly.hasHidden, false);
 });
+
+test('sexo real e não-Ditto determinam espécie, HA, natureza e ordem de golpe',()=>{
+  const swapped=planPair({motherId:25,fatherId:39,motherGender:'male',fatherGender:'female',motherHidden:true,fatherHidden:false,natureTalent:true});
+  assert.equal(swapped.offspring[0].entry.id,174);assert.equal(swapped.hiddenChance,0);assert.match(swapped.nature.text,/100% Jolly/);
+  assert.equal(planPair({motherId:128,fatherId:25,motherGender:'female',fatherGender:'male'}).compatible,false);
+  const reversed=planPair({motherId:132,fatherId:25,motherGender:'genderless',fatherGender:'male',motherNature:'jolly',fatherNature:'adamant',natureTalent:true});
+  assert.match(reversed.nature.text,/100% Adamant/);
+  assert.match(planPair({motherId:132,fatherId:25,motherGender:'genderless',fatherGender:'male',motherNature:'jolly',fatherNature:'adamant',natureTalent:true,everstone:'mother'}).nature.text,/100% Jolly/);
+  const moves=planPair({motherId:133,fatherId:133,motherGender:'male',fatherGender:'female',moveTalent:true,motherKnownMove:'quick_attack',fatherKnownMove:'bite'});
+  assert.equal(moves.offspring[0].inheritedMove.id,'bite');
+  const tm=planPair({motherId:5,fatherId:132,moveTalent:true,motherKnownMove:'fire_spin'});
+  assert.equal(tm.offspring[0].inheritedMove.id,'fire_spin');
+  assert.equal(planPair({motherId:5,fatherId:132,moveTalent:true,motherKnownMove:'not_a_move'}).offspring[0].inheritedMove,null);
+});
+test('Pokébola vem do determinante; mesma espécie sorteia, Master Ball vira Pokébola',()=>{
+  const result=planPair({motherId:132,fatherId:25,motherGender:'genderless',fatherGender:'male',motherBall:'great_ball',fatherBall:'ultra_ball'});
+  assert.deepEqual(result.ball,[{id:'ultra_ball',chance:1}]);
+  const same=planPair({motherId:25,fatherId:25,motherBall:'master_ball',fatherBall:'ultra_ball'});
+  assert.deepEqual(same.ball,[{id:'poke_ball',chance:.5},{id:'ultra_ball',chance:.5}]);
+});

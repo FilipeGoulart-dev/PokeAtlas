@@ -114,7 +114,7 @@ test('batalha compara qualquer espécie da Pokédex e considera Fada', async ({ 
 
 test('creche mostra a forma base cadastrada no PUE e permite abrir a ficha', async ({ page }) => {
   await page.goto('/#breeding');
-  const parent = page.getByRole('combobox', { name: 'Pokémon depositado', exact: true });
+  const parent = page.getByRole('combobox', { name: 'Pokémon A', exact: true });
   await parent.selectOption('700');
   const egg = page.locator('.daycare-egg');
   await expect(egg).toContainText('Eevee');

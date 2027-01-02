@@ -15,6 +15,7 @@ import {
   Vibrate,
 } from 'lucide-react';
 import { useSaved } from '../hooks/useSaved.js';
+import { getStoredLang } from '../i18n.js';
 import SectionTabs from '../components/SectionTabs.jsx';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import { pokemon, pokemonById } from '../pokedex.js';
@@ -214,6 +215,7 @@ const VARA_DA_FAIXA = {
 };
 
 function FishingTab() {
+  const en = getStoredLang() === 'en';
   const feebas = FISHING.registros.find((entry) => entry.especie === 'Feebas');
   const [zoneId, setZoneId] = useState(feebas?.zona_id ?? FISHING.zonas[0].id);
   const [faixa, setFaixa] = useState(feebas?.faixa ?? 'raso');
@@ -263,12 +265,9 @@ function FishingTab() {
   return (
     <div className="odds-panel">
       <p className="odds-explain">
-        Cada fisgada que chega ao sorteio tem{' '}
-        <strong>{pct(TREASURE_CHANCE)} de virar tesouro</strong> em vez de Pokémon. Nos outros{' '}
-        {pct(1 - TREASURE_CHANCE)}, o jogo sorteia um Pokémon da <strong>faixa</strong> (água rasa,
-        média ou funda) daquela zona pelo peso de cada espécie. Pescas seguidas na mesma zona formam
-        a <strong>corrente</strong>: ela aumenta o peso dos raros (até 2×) e, a partir de{' '}
-        {SECOND_ROLL_CHAIN}, dá uma segunda rolagem shiny por peixe.
+        {en
+          ? 'Each eligible draw has a 7% treasure chance instead of a Pokémon. The game otherwise draws a Pokémon from the available shallow/mid/deep band, weighted by species. Consecutive minigame wins in the same zone increase the chain; rare, ultra-rare and legendary weights rise by 15% per five wins up to 2×. At chain 20+, an unsuccessful shiny roll gets a second local roll.'
+          : 'Cada sorteio elegível tem 7% de virar tesouro em vez de Pokémon. Nos demais, o jogo sorteia um Pokémon da faixa rasa/média/funda disponível, pelo peso da espécie. Vitórias seguidas no minijogo na mesma zona aumentam a corrente; o peso de raros, ultra-raros e lendários sobe 15% a cada cinco vitórias, até 2×. Com corrente 20+, se a primeira rolagem shiny falhar, há uma segunda rolagem local.'}
       </p>
       <div className="odds-controls odds-controls-grid">
         <label className="odds-field" htmlFor="odds-fishing-zone">
@@ -352,14 +351,16 @@ function FishingTab() {
         <ResultCard
           label={`Pelo menos 1 ${activeSpecies} em ${int(fisgadas)} fisgadas`}
           value={pct(accumulated)}
-          detail="Supondo que nenhum peixe escape: a corrente sobe a cada fisgada vencida."
+          detail={en ? 'Assumes no fish escape: the chain rises after every winning minigame, including treasures and bottles.' : 'Supõe que nenhum peixe escape: a corrente sobe a cada minijogo vencido, inclusive tesouros e garrafas.'}
         />
         <ResultCard
           label="Chance dentro da faixa"
           value={pct(target?.chanceNaFaixa)}
           detail={
             mult > 1
-              ? `Com corrente ${int(corrente)}, raros têm chance ${mult.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}×. Sem corrente seria ${pct(bandChances(entries, 0).find((entry) => entry.especie === activeSpecies)?.chanceNaFaixa)}.`
+              ? en
+                ? `At chain ${int(corrente)}, rare weights are multiplied by ${mult.toLocaleString('en-US', { maximumFractionDigits: 2 })}×, not their final probabilities. The selected species without chain: ${pct(bandChances(entries, 0).find((entry) => entry.especie === activeSpecies)?.chanceNaFaixa)}.`
+                : `Com corrente ${int(corrente)}, o peso dos raros é multiplicado por ${mult.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}×, não a probabilidade final. Espécie selecionada sem corrente: ${pct(bandChances(entries, 0).find((entry) => entry.especie === activeSpecies)?.chanceNaFaixa)}.`
               : 'É a chance da espécie entre os Pokémon da faixa, antes de descontar o tesouro.'
           }
         />
@@ -380,7 +381,9 @@ function FishingTab() {
         <ResultCard
           label="Tesouro por fisgada"
           value={pct(TREASURE_CHANCE)}
-          detail={`Pearl, Stardust e afins. A garrafa com mensagem é ${pct(TREASURE_CHANCE * BOTTLE_CHANCE)} das fisgadas (${pct(BOTTLE_CHANCE)} dentro do tesouro), quando ela pode aparecer.`}
+          detail={en
+            ? 'Pearl, Stardust and others. A message bottle is 12% of treasure draws (0.84% overall) only if dive spots exist and no bottle is pending.'
+            : 'Pearl, Stardust e afins. A garrafa com mensagem é 12% dos sorteios de tesouro (0,84% no total) somente se houver manchas de mergulho e nenhuma garrafa pendente.'}
         />
       </div>
 
@@ -431,14 +434,9 @@ function FishingTab() {
       </table>
 
       <p className="odds-note">
-        <Info size={15} aria-hidden="true" /> Premissas, para o número não enganar: “fisgada” aqui é
-        o lançamento que chega ao sorteio (a sombra mordeu). Errar o tempo da fisgada ou perder o
-        cabo de guerra não entra na conta — e, se o peixe fugir, a corrente zera. A corrente também
-        zera ao trocar de zona e só existe na sessão. Se a faixa escolhida estiver vazia numa zona,
-        o jogo sorteia na faixa mais rasa seguinte. Chances e zonas são os dados de pesca já
-        sincronizados na wiki (PUE {FISHING._meta.versao_jogo}, conferidos idênticos aos da{' '}
-        {PUE_VERSION}: {FISHING._meta.contagens.registros} registros em{' '}
-        {FISHING._meta.contagens.zonas} zonas).
+        <Info size={15} aria-hidden="true" /> {en
+          ? `Assumptions: a cast means a draw, not a successful hook or catch. The calculation assumes every minigame is won, including treasures and bottles; a fish escaping, changing zone or ending the session resets the chain. An empty depth band falls back to a shallower one. Fishing rules were checked against pesca.gd in PUE ${FISHING._meta.versao_jogo}; ${FISHING._meta.contagens.registros} records, ${FISHING._meta.contagens.zonas} zones. The shiny base of 1/4096 is historical; the ranking server may decide the first roll. Other odds calculations retain their historical version.`
+          : `Premissas: fisgada significa sorteio, não sucesso ao fisgar ou capturar. O cálculo supõe vencer cada minijogo, inclusive tesouros e garrafas; fuga do peixe, troca de zona ou fim da sessão zeram a corrente. Se a faixa estiver vazia, o sorteio tenta outra mais rasa. Regras da pesca conferidas em pesca.gd no PUE ${FISHING._meta.versao_jogo}; ${FISHING._meta.contagens.registros} registros, ${FISHING._meta.contagens.zonas} zonas. A base shiny de 1/4096 é histórica; o servidor do ranking pode decidir a primeira rolagem. As demais fórmulas da calculadora conservam sua versão histórica.`}
       </p>
     </div>
   );

@@ -450,7 +450,7 @@ function MoveTiming({ timing }) {
           <dd>{area ? area.map(number).join('–') + ' s' : seconds(timing.prepare)}</dd>
         </div>
         <div>
-          <dt>Recarga do golpe</dt>
+          <dt>Recarga estimada do golpe</dt>
           <dd>{seconds(timing.cooldown)}</dd>
         </div>
         <div>
@@ -462,8 +462,8 @@ function MoveTiming({ timing }) {
         Velocidade efetiva {number(timing.attackerSpeed)} × {number(timing.defenderSpeed)}
         {!area &&
           timing.prepare > 0 &&
-          timing.speedBonus > 0 &&
-          ' · Velocidade de preparo +' + number(timing.speedBonus * 100) + '%'}
+          timing.speedBonus !== 0 &&
+          ' · Velocidade de preparo ' + (timing.speedBonus > 0 ? '+' : '') + number(timing.speedBonus * 100) + '%'}
         {timing.precisionDelay > 1 &&
           ' · Tempo ' + multiplier(timing.precisionDelay) + ' pela precisão'}
       </span>
@@ -497,11 +497,11 @@ function MoveResources({ resources, blocked }) {
     <div className="pue-move-resources" aria-live="polite">
       <dl>
         <div>
-          <dt>PP por uso</dt>
+          <dt>PP estimado por uso</dt>
           <dd>{number(pp)}</dd>
         </div>
         <div>
-          <dt>Fôlego por uso</dt>
+          <dt>Fôlego estimado por uso</dt>
           <dd>{number(stamina)}</dd>
         </div>
         <div>
@@ -509,6 +509,7 @@ function MoveResources({ resources, blocked }) {
           <dd>{number(maxPp)}</dd>
         </div>
       </dl>
+      <span>Estimativa do primeiro uso. Golpes de dano seguidos podem aumentar o gasto de fôlego em 25% por golpe, até 2×, dentro de 1 s após a trava global.</span>
       {hasPressure && <span>Pressure do adversário aumenta o custo em PP em 50%.</span>}
       {!blocked &&
         (canPay ? (
@@ -613,6 +614,7 @@ function DamageBlock({
               ))}
             </select>
           </label>
+          {move?.first_turn === 5 && <p className="fine-print">Só pode ser usado nos primeiros 5 s após entrar em batalha; o simulador não mede esse intervalo.</p>}
           {timing && !timing.rainBlocked && <HitChance chance={chances.get(move.id)} />}
           <MoveResources resources={resources} blocked={rain && move.no_rain} />
           {timing && (
@@ -1021,7 +1023,7 @@ export default function PueBattleSimulator({
         ativa e interrupções dependem da luta em tempo real.
       </p>
       <p className="fine-print">
-        A Velocidade relativa acelera o preparo comum em até 15%. O aviso de área indica o tempo
+        A Velocidade relativa ao nível acelera ou desacelera o preparo comum em até 15%. Recargas e custos são estimativas; a fórmula completa da engine não está disponível. O aviso de área indica o tempo
         programado antes do impacto, que pode incluir outras animações. A recarga do golpe corre
         após a execução e a recarga global limita o uso de outro golpe. Paralisia e Quick Claw
         alteram a recarga.

@@ -1,11 +1,44 @@
+import puePokedex from './data/pue-pokedex.json' with { type: 'json' };
+
 export const TIERS = ['SSS', 'SS', 'S', 'A', 'B', 'C', 'D', 'E', 'F'];
 const bounded = (x, max) => Number.isInteger(x) && x >= 0 && x <= max;
 const isPartial = (r) => r?.status === 'partial';
-export function validateRanking(data) {
+export const UNSCORED_REASONS = [
+  'reference-only',
+  'no-obtainment-evidence',
+  'stage-unknown',
+  'post-game',
+];
+export function rankingCounts(section) {
+  const partial = section.rows.filter(isPartial).length;
+  return {
+    total: section.rows.length,
+    partial,
+    complete: section.rows.length - partial,
+    abilities: Object.keys(section.abilityTable ?? {}).length,
+    documentedAbilities: Object.values(section.abilityTable ?? {}).filter((a) => a.points !== null)
+      .length,
+    alternativesUnknown: section.rows.filter((r) => !isPartial(r) && r.unconfirmedOptions?.length)
+      .length,
+  };
+}
+export function unscoredReason(section, pokemon) {
+  return section.unscoredReasons?.[pokemon.id] ?? (pokemon.referenceOnly ? 'reference-only' : null);
+}
+export function validateRanking(data, pokemon = null) {
   if (data?.schemaVersion !== 2 || typeof data.gameVersion !== 'string')
     throw Error('Invalid ranking version');
   const abilityTable = data.strength?.abilityTable;
-  if (!abilityTable || Object.keys(abilityTable).length !== 150)
+  const expanded = data.coverageMode === 'expanded';
+  const declared = data.strength?.abilityCount;
+  if (
+    !abilityTable ||
+    typeof abilityTable !== 'object' ||
+    Array.isArray(abilityTable) ||
+    !Object.keys(abilityTable).length ||
+    (expanded && !Number.isInteger(declared)) ||
+    (declared !== undefined && declared !== Object.keys(abilityTable).length)
+  )
     throw Error('Invalid ability table');
   for (const [id, a] of Object.entries(abilityTable)) {
     if (
@@ -35,6 +68,44 @@ export function validateRanking(data) {
       new Set(v.rows.map((r) => r.id)).size !== v.rows.length
     )
       throw Error('Invalid ranking cohort');
+    const rowIds = new Set(v.rows.map((r) => r.id));
+    const eligibleIds = pokemon ? new Set(pokemon.map((p) => p.id)) : null;
+    const reasons = v.unscoredReasons;
+    if (reasons !== undefined) {
+      if (
+        !reasons ||
+        typeof reasons !== 'object' ||
+        Array.isArray(reasons) ||
+        Object.entries(reasons).some(
+          ([id, reason]) =>
+            !/^[1-9]\d*$/.test(id) ||
+            rowIds.has(Number(id)) ||
+            (eligibleIds && !eligibleIds.has(Number(id))) ||
+            !UNSCORED_REASONS.includes(reason) ||
+            (expanded && key === 'strength' && reason !== 'reference-only'),
+        )
+      )
+        throw Error('Invalid unscored reason');
+    }
+    if (eligibleIds && v.rows.some((r) => !eligibleIds.has(r.id)))
+      throw Error('Invalid ranking identity');
+    if (
+      expanded &&
+      eligibleIds &&
+      (!reasons || [...eligibleIds].some((id) => !rowIds.has(id) && !Object.hasOwn(reasons, id)))
+    )
+      throw Error('Incomplete ranking coverage');
+    const expectedWeights =
+      key === 'strength'
+        ? { stats: 40, coverage: 25, abilities: 15, typing: 20 }
+        : { availability: 25, easiness: 15, evolution: 15, offense: 30, defense: 15 };
+    if (
+      v.maxScore !== 100 ||
+      !v.weights ||
+      Object.keys(v.weights).length !== Object.keys(expectedWeights).length ||
+      Object.entries(expectedWeights).some(([k, w]) => v.weights[k] !== w)
+    )
+      throw Error('Invalid ranking weights');
     for (const r of v.rows) {
       const partial = key === 'strength' && isPartial(r),
         max = partial ? 85 : v.maxScore;
@@ -42,18 +113,33 @@ export function validateRanking(data) {
         !Number.isInteger(r.id) ||
         r.id < 1 ||
         typeof r.name !== 'string' ||
+        !r.name.trim() ||
         !Number.isFinite(r.score) ||
         r.score < 0 ||
         r.score > max
       )
         throw Error('Invalid ranking score');
       if (partial ? r.tier !== null : !TIERS.includes(r.tier)) throw Error('Invalid tier');
+      if (
+        key === 'journey' &&
+        expanded &&
+        (!Number.isInteger(r.estimatedStage) ||
+          r.estimatedStage < 0 ||
+          r.estimatedStage > 8 ||
+          !r.accessEvidence ||
+          typeof r.accessEvidence.pt !== 'string' ||
+          !r.accessEvidence.pt.trim() ||
+          typeof r.accessEvidence.en !== 'string' ||
+          !r.accessEvidence.en.trim())
+      )
+        throw Error('Invalid journey access evidence');
       if (key === 'strength') {
         if (
           r.scoreMax !== max ||
           !['scored', 'partial'].includes(r.status) ||
           !Array.isArray(r.abilityOptions) ||
           r.abilityOptions.length === 0 ||
+          new Set(r.abilityOptions).size !== r.abilityOptions.length ||
           r.abilityOptions.some((id) => !Object.hasOwn(abilityTable, id)) ||
           !Array.isArray(r.unconfirmedOptions)
         )
@@ -87,6 +173,10 @@ export function validateRanking(data) {
       }
       if (
         !r.components ||
+        Object.keys(r.components).length !== Object.keys(v.weights).length - Number(partial) ||
+        Object.keys(v.weights).some(
+          (k) => !(partial && k === 'abilities') && !Object.hasOwn(r.components, k),
+        ) ||
         Object.keys(r.components).some(
           (k) =>
             !Object.hasOwn(v.weights, k) ||
@@ -106,14 +196,20 @@ export function validateRanking(data) {
     )
       throw Error('Invalid partial count');
     if (
+      !Array.isArray(v.cuts) ||
       v.cuts.length !== TIERS.length ||
       v.cuts.some(
         (c, i) =>
           c.tier !== TIERS[i] ||
           c.n !== complete.filter((r) => r.tier === c.tier).length ||
-          !Number.isFinite(c.cut),
+          (c.n === 0
+            ? c.cut !== null && !Number.isFinite(c.cut)
+            : !Number.isFinite(c.cut) ||
+              Math.abs(
+                c.cut - Math.min(...complete.filter((r) => r.tier === c.tier).map((r) => r.score)),
+              ) > 1e-9),
       ) ||
-      complete.some((r) => v.cuts.find((c) => r.score >= c.cut)?.tier !== r.tier)
+      complete.some((r) => v.cuts.find((c) => c.n > 0 && r.score >= c.cut)?.tier !== r.tier)
     )
       throw Error('Invalid tier distribution');
   }
@@ -125,6 +221,11 @@ const normalize = (s) =>
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase()
     .trim();
+// The rank is computed from PUE types, not the older FR/LG display dataset.
+export function rankingPokemonTypes(pokemon) {
+  const types = puePokedex.species[pokemon.id]?.types;
+  return types?.map((type) => type[0].toUpperCase() + type.slice(1)) ?? pokemon.types;
+}
 export function selectRanking({
   data,
   view,
@@ -139,12 +240,17 @@ export function selectRanking({
     q = normalize(search);
   const category = (p) => (!p.rank ? 2 : isPartial(p.rank) ? 1 : 0);
   return pokemon
+    .map((p) => ({ ...p, types: rankingPokemonTypes(p) }))
     .filter(
       (p) =>
         (!type || p.types.includes(type)) &&
         (!q || normalize(p.name).includes(q) || String(p.id) === q.replace(/^#/, '')),
     )
-    .map((p) => ({ ...p, rank: byId.get(p.id) ?? null }))
+    .map((p) => ({
+      ...p,
+      rank: byId.get(p.id) ?? null,
+      unscoredReason: byId.has(p.id) ? null : unscoredReason(v, p),
+    }))
     .filter(
       (p) =>
         (status === 'all' ||

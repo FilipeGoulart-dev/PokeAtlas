@@ -51,7 +51,7 @@ async function expectReadable(page, selectors) {
   }
 }
 
-test('PokeCriação usa um Pokémon e calcula a herança da Creche', async ({ page }) => {
+test('PokeCriação usa dois Pokémon e calcula a herança da Creche', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page
@@ -60,8 +60,10 @@ test('PokeCriação usa um Pokémon e calcula a herança da Creche', async ({ pa
     .click();
   await expect(page).toHaveURL(/#breeding$/);
   await expect(page.getByRole('heading', { name: 'PokeCriação.' })).toBeVisible();
-  const parent = page.getByRole('combobox', { name: 'Pokémon depositado', exact: true });
+  const parent = page.getByRole('combobox', { name: 'Pokémon A', exact: true });
   await expect(parent).toHaveCount(1);
+  await expect(page.getByLabel('Pokémon B',{exact:true})).toHaveValue('132');
+  await expect(parent.locator('option[value="144"]')).toHaveCount(0);
   const tabs = page.getByRole('tablist', { name: 'Funções do PokeCriação' });
   await expect(tabs.getByRole('tab')).toHaveCount(4);
   await expect
@@ -72,20 +74,20 @@ test('PokeCriação usa um Pokémon e calcula a herança da Creche', async ({ pa
     )
     .toBe(2);
   await expect(page.locator('.daycare-egg')).toContainText('Charmander');
-  await page.getByLabel('Buscar Pokémon').fill('Pikachu');
+  await page.getByLabel('Buscar Pokémon A').fill('Pikachu');
   await parent.selectOption('25');
   await expect(page.locator('.daycare-egg')).toContainText('Pichu');
 
-  await page.getByLabel('IV de HP', { exact: true }).fill('30');
-  await page.getByLabel('Nível de Criador').selectOption('5');
+  await page.getByLabel('IV A de HP', { exact: true }).fill('30');
+  await page.getByLabel('Talento de qualidade').selectOption('quality1');
   await expect(page.getByRole('status')).toContainText('IVs garantidos em 31: 1');
   await page.getByRole('button', { name: 'Ver chances de herança' }).click();
   const inheritance = tabs.getByRole('tab', { name: 'Herança de IVs' });
   await expect(inheritance).toBeFocused();
   await expect(page.getByRole('tabpanel', { name: 'Herança de IVs' })).toContainText(
-    'Pikachu · Ovo de Pichu · Nível de Criador 5',
+    'Pikachu + Ditto · Pichu · Ovos de Qualidade I',
   );
-  await expect(page.locator('.daycare-stat').first()).toContainText('100%');
+  await expect(page.locator('.daycare-stat').first()).toContainText('IV B 20');
   await page.locator('.daycare-stat').first().getByText('Distribuição dos IVs').click();
   await expect(page.getByRole('meter', { name: 'Chance de IV 31' })).toBeVisible();
   await inheritance.press('ArrowRight');
@@ -97,19 +99,19 @@ test('PokeCriação usa um Pokémon e calcula a herança da Creche', async ({ pa
   await tabs.getByRole('tab', { name: 'Planejador de ovos' }).press('ArrowRight');
   await expect(tabs.getByRole('tab', { name: 'Guia da Creche' })).toBeFocused();
   await expect(
-    page.getByRole('heading', { name: 'Como funciona a Creche no PUE 1.0.2' }),
+    page.getByRole('heading', { name: 'Como funciona a Creche no PUE 1.4.0c' }),
   ).toBeVisible();
   await expect(page.getByRole('tabpanel', { name: 'Guia da Creche' })).toContainText(
     '1.280 passos',
   );
   await tabs.getByRole('tab', { name: 'Simulador' }).click();
   await expect(parent).toHaveValue('25');
-  await expect(page.getByLabel('IV de HP', { exact: true })).toHaveValue('30');
-  await page.getByLabel('IV de HP', { exact: true }).fill('32');
-  await expect(page.getByRole('status')).toContainText('Preencha os seis IVs');
+  await expect(page.getByLabel('IV A de HP', { exact: true })).toHaveValue('30');
+  await page.getByLabel('IV A de HP', { exact: true }).fill('32');
+  await expect(page.getByRole('status')).toContainText('Preencha os doze IVs');
   await page.getByRole('button', { name: 'Restaurar exemplo' }).click();
   await expect(parent).toHaveValue('6');
-  await expect(page.getByLabel('Nível de Criador')).toHaveValue('1');
+  await expect(page.getByLabel('Talento de qualidade')).toHaveValue('none');
   await tabs.getByRole('tab', { name: 'Herança de IVs' }).click();
   await expect(page.locator('.daycare-stat').first()).toContainText('40%');
 });
@@ -162,4 +164,17 @@ test('PokeCriação mantém contraste WCAG >= 4.5 no tema claro/escuro e layout 
     );
     expect(overflow).toBeLessThanOrEqual(0);
   }
+});
+
+test('mistura dos dois IVs e inglês mostram 30% e ressalvas', async ({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('pokeatlas-lang','en'));
+  await page.goto('/#breeding');
+  await expect(page.locator('html')).toHaveAttribute('lang','en');
+  await expect(page.getByLabel('Pokémon B',{exact:true})).toHaveValue('132');
+  await page.getByLabel('IV A HP',{exact:true}).fill('0');
+  await page.getByLabel('IV B HP',{exact:true}).fill('31');
+  await page.getByRole('tab',{name:'IV inheritance',exact:true}).click();
+  await expect(page.locator('.daycare-stat').first()).toContainText('30%');
+  await page.getByRole('tab',{name:/Daycare Guide/i}).click();
+  await expect(page.getByText(/Up to five eggs wait in the queue/)).toBeVisible();
 });

@@ -28,6 +28,9 @@ test('pesca e nadadores: guia, filtros, aviso de versão e status do save', asyn
   await expect(page.getByRole('heading', { name: 'Pesca e nadadores' })).toBeVisible();
   await expect(page.getByRole('heading', { name: /Old Rod/ })).toBeVisible();
   await expect(page.getByText('7% das fisgadas trazem tesouro')).toBeVisible();
+  await expect(page.locator('.water-guide')).toContainText('não exige capturá-los');
+  await expect(page.locator('.water-guide')).toContainText('nenhuma garrafa pendente');
+  await expect(page.locator('.water-guide')).toContainText('não multiplica a probabilidade final');
   await expect(page.getByText(/658 registros de pesca/)).toBeVisible();
 
   await page.getByLabel('Buscar Pokémon ou zona de pesca').fill('Feebas');

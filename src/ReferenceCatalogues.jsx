@@ -37,8 +37,8 @@ import gameCatalogues from './data/pba-game-catalogues.json' with { type: 'json'
 import { itemObtainSources } from './itemObtainSources.js';
 import release from './data/pue-release.json' with { type: 'json' };
 import guideReference from './data/pue-guide-reference.json' with { type: 'json' };
-import { pueMoveCost } from './pueBattle.js';
-import pueBattle from './data/pue-battle.json' with { type: 'json' };
+import { estimatePueMoveReference } from './pueBattle.js';
+import { pueLearnersOf } from './pueMoveMethods.js';
 import pueMoveDescriptionsPt from './data/pue-move-descriptions-ptbr.json' with { type: 'json' };
 import gameMoveDescriptionsPt1 from './data/pba-game-move-descriptions-ptbr-1.json' with { type: 'json' };
 import gameMoveDescriptionsPt2 from './data/pba-game-move-descriptions-ptbr-2.json' with { type: 'json' };
@@ -87,7 +87,7 @@ const gameMoves = gameCatalogues.moves.map((move) => ({
   portugueseName: gameMoveNames.get(normalizeGuideText(move.name)) || '',
   category: { physical: 'Físico', special: 'Especial', status: 'Status' }[move.category] || 'Status',
   accuracy: move.accuracy ?? -1,
-  ...pueMoveCost(move),
+  ...estimatePueMoveReference(move),
   tm: guideReference.machines[move.id] ?? null,
   gameSource: true,
 }));
@@ -116,7 +116,7 @@ const moveKindNames = {
   dash: 'Investida', arc: 'Arco', multi_arc: 'Arco múltiplo', projectile: 'Projétil',
   homing: 'Perseguidor', stream: 'Jato', beam: 'Raio', aoe_self: 'Área ao redor do usuário',
   aoe_target: 'Área no alvo', zone: 'Zona', self_buff: 'Efeito no usuário',
-  debuff_aoe: 'Redução em área', clones: 'Cópias',
+  debuff_aoe: 'Redução em área', clones: 'Cópias', orbs: 'Orbes', whip: 'Chicote', transform: 'Transformação',
 };
 function gameEffectText(item) {
   if (item.category === 'balls') {
@@ -155,44 +155,27 @@ function GameSourceNote({ items = false }) {
     {items && <small>As imagens disponíveis usam sprites do projeto PokeAPI/sprites; itens sem arte confirmada exibem um ícone genérico.</small>}
   </div></footer>;
 }
-function pueLearnersOf(moveId) {
-  return Object.entries(pueBattle.species).flatMap(([id, { learnset, extraMoves }]) => {
-    const levels = learnset
-      .filter(([, knownMove]) => knownMove === moveId)
-      .map(([level]) => level === 1 ? 'Início' : levelLabel(level));
-    const extra = extraMoves.includes(moveId);
-    if (!levels.length && !extra) return [];
-    const method = extra ? guideReference.learnMethods[id]?.[moveId] : null;
-    return [{
-      id: Number(id),
-      methods: [...new Set(levels), ...(extra ? [method || 'Método adicional não informado'] : [])],
-      source: method
-        ? `PUE ${pueBattle.version} · método no Guia ${release.guideVersion}`
-        : `PUE ${pueBattle.version}`,
-    }];
-  });
-}
-
-function MoveLearners({ move, onPokemon }) {
+function MoveLearners({ move, onPokemon, en }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [source, setSource] = useState('pue');
   const learners = useMemo(() => {
     if (!open) return [];
-    if (source === 'pue') return pueLearnersOf(move.id);
+    if (source === 'pue') return pueLearnersOf(move.id, en);
     return learnersOf(move.name).map(({ id, level, machine }) => ({
       id,
       methods: [level != null && levelLabel(level), machine].filter(Boolean),
       source: referenceGame(id) || 'FR/LG',
     }));
-  }, [open, source, move.id, move.name]);
+  }, [open, source, move.id, move.name, en]);
   const search = normalizeSearch(query);
-  const filtered = learners.filter(({ id }) => pokemonById[id] && matchesPokemon(pokemonById[id], search));
+  const filtered = learners.filter(({ id, formName }) => pokemonById[id] && (matchesPokemon(pokemonById[id], search) || (formName && normalizeSearch(formName).includes(search))));
   return (
     <details className="move-learners" onToggle={(event) => setOpen(event.currentTarget.open)}>
       <summary>Quem aprende</summary>
       {open && (
         <>
+          {source === 'pue' && <p className="fine-print">{en ? 'Informational compatibility; no guarantee of acquisition or legal combinations.' : 'Compatibilidade informativa, não garante obtenção nem combinação legal de golpes.'}</p>}
           <div className="catalogue-source-switch" role="group" aria-label="Fonte de aprendizado">
             {[['pue', 'PUE'], ['official', 'Jogos oficiais']].map(([id, label]) => (
               <button
@@ -218,11 +201,11 @@ function MoveLearners({ move, onPokemon }) {
           </label>
           {filtered.length ? (
             <ul>
-              {filtered.map(({ id, methods, source: game }) => (
-                <li key={id}>
+              {filtered.map(({ id, methods, source: game, formName }) => (
+                <li key={id + ':' + (formName || '')}>
                   <button type="button" onClick={() => onPokemon(id)}>
                     <PokemonSprite id={id} loading="lazy" />
-                    <span>{pokemonById[id].name}</span>
+                    <span>{formName || pokemonById[id].name}</span>
                     <small>{methods.join(' · ')}<br />{game}</small>
                   </button>
                 </li>
@@ -299,14 +282,18 @@ function MoveCard({ move, onPokemon, en }) {
   const translatedName = portugueseGuideText(move.portugueseName);
   const highlights = [
     ['Poder', formatMoveNumber(move.power || null, '', en)],
-    ['Fôlego', formatMoveNumber(move.stamina, '', en)],
-    ['Recarga', formatMoveNumber(move.cooldown, ' s', en)],
+    [en ? 'Est. stamina' : 'Fôlego est.', formatMoveNumber(move.stamina, '', en)],
+    [en ? 'Est. cooldown' : 'Recarga est.', formatMoveNumber(move.estimatedCooldown, ' s', en)],
   ];
   const technical = [
-    ['Precisão', formatMoveNumber(move.accuracy === -1 ? null : move.accuracy, '%', en)],
-    ['PP base', formatMoveNumber(move.pp, '', en)],
+    [en ? 'Hit accuracy (base)' : 'Precisão de acerto (base)', formatMoveNumber(move.accuracy === -1 ? null : move.accuracy, '%', en)],
+    [en ? 'Preparation accuracy (base)' : 'Precisão de preparo (base)', formatMoveNumber(move.precisionBase === -1 ? null : move.precisionBase, '%', en)],
+    [en ? 'Est. PP per use' : 'PP est. por uso', formatMoveNumber(move.pp, '', en)],
+    [en ? 'Reference uses' : 'Usos de referência', formatMoveNumber(move.uses, '', en)],
     ['Alcance', formatMoveNumber(move.range, ' m', en)],
-    ['Preparação', formatMoveNumber(move.windup, ' s', en)],
+    [en ? 'Est. preparation' : 'Preparo est.', formatMoveNumber(move.prepEstimate, ' s', en)],
+    ...(move.power_per_hit ? [[en ? 'Power per hit' : 'Poder por impacto', String(move.power)], [en ? 'Possible hits' : 'Impactos possíveis', (move.hit_counts ?? [move.hits ?? 1]).join(' / ')]] : []),
+    ...((move.count ?? 1) > 1 ? [[move.kind === 'clones' ? (en ? 'Copies' : 'Cópias') : (en ? 'Projectiles' : 'Projéteis'), String(move.count)]] : []),
     ['Execução', moveKindNames[move.kind] || '—'],
   ];
   return (
@@ -333,13 +320,14 @@ function MoveCard({ move, onPokemon, en }) {
       {move.tm && <p className="move-tm-value">{move.tm}</p>}
       <details className="move-technical">
         <summary>Detalhes do golpe</summary>
+        <p className="fine-print">{en ? 'Costs and timing are estimates, not exact engine values. Accuracy and multiple impacts depend on the battle.' : 'Custos e tempos estimados, não valores exatos da engine. Acerto e múltiplos impactos dependem da batalha.'}</p>
         <dl>
           {technical.map(([label, value]) => (
             <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
           ))}
         </dl>
       </details>
-      <MoveLearners move={move} onPokemon={onPokemon} />
+      <MoveLearners move={move} onPokemon={onPokemon} en={en} />
     </article>
   );
 }
@@ -416,7 +404,7 @@ export function MovesPage({ onPokemon, initialQuery = '', view = 'moves', en = f
           <LoadMore count={limit} total={results.length} onClick={() => setLimit((count) => count + 24)} />
         </>
       ) : <Empty onClear={reset} />}
-      <p className="fine-print">{en ? `Game moves and learnsets · PUE ${release.movesItemsVersion}. TM and tutor methods from the Player Guide · PUE ${release.guideVersion}.` : `Golpes e learnsets do jogo · PUE ${release.movesItemsVersion}. Descrições em PT-BR e métodos TM/tutor do Guia do Jogador · PUE ${release.guideVersion}.`}</p>
+      <p className="fine-print">{en ? `Move data and compatibility checked against PUE 1.4.0c. Costs and cooldowns are estimates.` : `Dados de golpes e compatibilidade conferidos no PUE 1.4.0c. Custos e recargas são estimativas.`}</p>
       <GameSourceNote />
       </>}
     </section>

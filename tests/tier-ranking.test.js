@@ -2,97 +2,184 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import data from '../src/data/tier-ranking.json' with { type: 'json' };
 import { pokemon } from '../src/pokedex.js';
-import { validateRanking, selectRanking, TIERS } from '../src/tierRanking.js';
-test('validated 1.4.0c data, 296 complete /100 plus Wimpod partial /85', () => {
-  assert.equal(validateRanking(data), data);
+import { validateRanking, selectRanking, rankingCounts, TIERS } from '../src/tierRanking.js';
+
+test('cohorts, score maxima, unknown options and percentile distributions are validated dynamically', () => {
+  assert.equal(validateRanking(data, pokemon), data);
   assert.equal(data.gameVersion, '1.4.0c');
-  assert.equal(data.sourceVersion, '1.4.0b');
-  assert.equal(data.journey.rows.length, 212);
-  assert.equal(data.strength.rows.length, 297);
-  const complete = data.strength.rows.filter((r) => r.status === 'scored'),
-    partial = data.strength.rows.filter((r) => r.status === 'partial');
-  assert.equal(complete.length, 296);
-  assert.equal(partial.length, 1);
-  assert.equal(partial[0].id, 767);
-  assert.equal(partial[0].scoreMax, 85);
-  assert.equal(partial[0].tier, null);
-  assert.equal(partial[0].bestAbility, null);
-  assert(!Object.hasOwn(partial[0].components, 'abilities'));
+  const strength = data.strength,
+    counts = rankingCounts(strength);
+  assert.equal(counts.total, strength.expectedCount);
+  assert.equal(counts.complete, strength.completeCount);
+  assert.equal(counts.partial, strength.partialCount);
+  assert.equal(counts.abilities, Object.keys(strength.abilityTable).length);
+  if (data.coverageMode === 'expanded') assert.equal(counts.abilities, strength.abilityCount);
   assert(
-    complete.every(
-      (r) =>
-        r.scoreMax === 100 &&
-        TIERS.includes(r.tier) &&
-        r.components.abilities === data.strength.abilityTable[r.bestAbility].points,
-    ),
+    strength.rows
+      .filter((r) => r.status === 'partial')
+      .every(
+        (r) =>
+          r.scoreMax === 85 &&
+          r.tier === null &&
+          r.bestAbility === null &&
+          !Object.hasOwn(r.components, 'abilities'),
+      ),
   );
-  assert.equal(complete.filter((r) => r.unconfirmedOptions.length > 0).length, 6);
-  assert.equal(
-    Object.values(data.strength.abilityTable).filter((r) => r.points === null).length,
-    5,
+  assert(
+    strength.rows
+      .filter((r) => r.status === 'scored')
+      .every(
+        (r) =>
+          r.scoreMax === 100 &&
+          TIERS.includes(r.tier) &&
+          r.components.abilities === strength.abilityTable[r.bestAbility].points,
+      ),
   );
-  assert.equal(data.journey.rows[0].id, 258);
-  assert.equal(data.strength.rows[0].id, 130);
   for (const v of ['journey', 'strength']) {
     const rows = selectRanking({ data, view: v, pokemon });
-    assert.equal(rows.length, data[v].rows.length);
+    assert.equal(rows.length, data[v].expectedCount);
+    const all = selectRanking({ data, view: v, pokemon, status: 'all' });
+    assert.equal(all.length, pokemon.length);
     for (const cut of data[v].cuts)
       assert.equal(rows.filter((p) => p.rank.tier === cut.tier).length, cut.n);
   }
 });
-test('filters separate complete, partial and unscored and never fabricate points', () => {
-  const byName = selectRanking({
-    data,
-    view: 'journey',
-    pokemon,
-    search: 'mudkip',
-    type: 'Water',
-    tier: 'SSS',
-  });
-  assert.equal(byName.length, 1);
-  assert.equal(byName[0].id, 258);
-  const excluded = selectRanking({ data, view: 'journey', pokemon, status: 'excluded' });
-  assert.equal(excluded.length, pokemon.length - 212);
-  assert(excluded.every((p) => p.rank === null));
-  const partial = selectRanking({ data, view: 'strength', pokemon, status: 'partial' });
-  assert.equal(partial.length, 1);
-  assert.equal(partial[0].id, 767);
-  assert.equal(
-    selectRanking({ data, view: 'strength', pokemon, status: 'classified' }).length,
-    296,
-  );
-  assert.equal(
-    selectRanking({ data, view: 'strength', pokemon, status: 'excluded' }).length,
-    pokemon.length - 297,
-  );
-  assert.equal(
-    selectRanking({ data, view: 'strength', pokemon, search: 'Wimpod', tier: 'E' }).length,
-    0,
-  );
-  assert.equal(
-    selectRanking({ data, view: 'strength', pokemon, search: '#150', tier: 'SSS' })[0].rank.score,
-    79.84834281030685,
-  );
+test('filters keep classified, partial and unscored separate; known intermediates are not unscored', () => {
+  for (const v of ['journey', 'strength']) {
+    const section = data[v],
+      counts = rankingCounts(section);
+    const excluded = selectRanking({ data, view: v, pokemon, status: 'excluded' });
+    assert.equal(excluded.length, pokemon.length - counts.total);
+    assert(excluded.every((p) => p.rank === null));
+    if (data.coverageMode === 'expanded') assert(excluded.every((p) => !!p.unscoredReason));
+    assert.equal(
+      selectRanking({ data, view: v, pokemon, status: 'classified' }).length,
+      counts.complete,
+    );
+    assert.equal(
+      selectRanking({ data, view: v, pokemon, status: 'partial' }).length,
+      counts.partial,
+    );
+    for (const [id, name] of [
+      [161, 'Sentret'],
+      [66, 'Machop'],
+    ]) {
+      assert(
+        section.rows.some((r) => r.id === id),
+        name,
+      );
+      assert.equal(
+        selectRanking({ data, view: v, pokemon, status: 'excluded', search: name }).length,
+        0,
+      );
+      assert.equal(selectRanking({ data, view: v, pokemon, search: '#' + id })[0].id, id);
+    }
+    const row = section.rows.find((r) => r.tier);
+    const type = pokemon.find((p) => p.id === row.id).types[0];
+    assert.equal(
+      selectRanking({ data, view: v, pokemon, search: row.name, type, tier: row.tier })[0].id,
+      row.id,
+    );
+    for (const p of selectRanking({ data, view: v, pokemon, status: 'partial' }))
+      assert.equal(
+        selectRanking({ data, view: v, pokemon, search: '#' + p.id, tier: 'F' }).length,
+        0,
+      );
+  }
 });
-test('reject invalid ability score, tier, missing unknown alternatives or fabricated partial ability', () => {
+test('validate expanded synthetic metadata without hardcoded population or ability count', () => {
+  const expanded = structuredClone(data);
+  expanded.coverageMode = 'expanded';
+  for (const r of expanded.journey.rows) r.accessEvidence ??= { pt: 'fixture', en: 'fixture' };
+  expanded.strength.abilityTable.fixture_unknown = {
+    impact: null,
+    reliability: null,
+    points: null,
+    reason: 'fixture',
+    source: 'fixture',
+    advancedLines: [],
+  };
+  expanded.strength.abilityCount = Object.keys(expanded.strength.abilityTable).length;
+  for (const v of ['journey', 'strength']) {
+    const ids = new Set(expanded[v].rows.map((r) => r.id));
+    expanded[v].unscoredReasons = Object.fromEntries(
+      pokemon
+        .filter((p) => !ids.has(p.id))
+        .map((p) => [
+          p.id,
+          p.referenceOnly ? 'reference-only' : v === 'journey' ? 'stage-unknown' : 'reference-only',
+        ]),
+    );
+  }
+  assert.equal(validateRanking(expanded, pokemon), expanded);
+  let bad = structuredClone(expanded);
+  bad.strength.abilityCount--;
+  assert.throws(() => validateRanking(bad, pokemon));
+  bad = structuredClone(expanded);
+  const missing = Object.keys(bad.strength.unscoredReasons)[0];
+  delete bad.strength.unscoredReasons[missing];
+  assert.throws(() => validateRanking(bad, pokemon));
+  bad = structuredClone(expanded);
+  bad.journey.unscoredReasons[bad.journey.rows[0].id] = 'post-game';
+  assert.throws(() => validateRanking(bad, pokemon));
+  bad = structuredClone(expanded);
+  bad.journey.unscoredReasons[Object.keys(bad.journey.unscoredReasons)[0]] = 'invented';
+  assert.throws(() => validateRanking(bad, pokemon));
+});
+test('reject invented ability, score, tier, missing components or false distribution', () => {
   let bad = structuredClone(data);
-  bad.strength.abilityTable.intimidate.points = 15;
-  assert.throws(() => validateRanking(bad));
-  bad = structuredClone(data);
-  bad.strength.rows.find((r) => r.id === 767).tier = 'E';
-  assert.throws(() => validateRanking(bad));
-  bad = structuredClone(data);
-  bad.strength.rows.find((r) => r.id === 767).components.abilities = 0;
-  assert.throws(() => validateRanking(bad));
-  bad = structuredClone(data);
-  bad.strength.rows.find(
-    (r) => r.unconfirmedOptions.length && r.status === 'scored',
-  ).unconfirmedOptions = [];
-  assert.throws(() => validateRanking(bad));
+  const documented = Object.keys(bad.strength.abilityTable).find(
+    (k) => bad.strength.abilityTable[k].points !== null,
+  );
+  bad.strength.abilityTable[documented].points = bad.strength.abilityTable[documented].points + 1;
+  assert.throws(() => validateRanking(bad, pokemon));
+  if (data.strength.rows.some((r) => r.status === 'partial')) {
+    bad = structuredClone(data);
+    bad.strength.rows.find((r) => r.status === 'partial').tier = 'F';
+    assert.throws(() => validateRanking(bad, pokemon));
+    bad = structuredClone(data);
+    bad.strength.rows.find((r) => r.status === 'partial').components.abilities = 0;
+    assert.throws(() => validateRanking(bad, pokemon));
+  }
+  if (data.strength.rows.some((r) => r.unconfirmedOptions.length && r.status === 'scored')) {
+    bad = structuredClone(data);
+    bad.strength.rows.find(
+      (r) => r.unconfirmedOptions.length && r.status === 'scored',
+    ).unconfirmedOptions = [];
+    assert.throws(() => validateRanking(bad, pokemon));
+  }
   bad = structuredClone(data);
   bad.strength.rows[0].components.stats = 99;
-  assert.throws(() => validateRanking(bad));
+  assert.throws(() => validateRanking(bad, pokemon));
+  bad = structuredClone(data);
+  delete bad.journey.rows[0].components.defense;
+  assert.throws(() => validateRanking(bad, pokemon));
   bad = structuredClone(data);
   bad.strength.cuts[0].n++;
-  assert.throws(() => validateRanking(bad));
+  assert.throws(() => validateRanking(bad, pokemon));
+  bad = structuredClone(data);
+  bad.strength.cuts[0].cut -= 1;
+  assert.throws(() => validateRanking(bad, pokemon));
+});
+
+test('rank cards and filters use PUE types, preserve original Pokédex and national fallback', () => {
+  const cases = [
+    [35, ['Fairy']],
+    [36, ['Fairy']],
+    [39, ['Normal', 'Fairy']],
+    [40, ['Normal', 'Fairy']],
+    [122, ['Psychic', 'Fairy']],
+  ];
+  const before = pokemon.map((p) => ({ id: p.id, types: [...p.types] }));
+  for (const view of ['journey', 'strength']) {
+    for (const [id, types] of cases) {
+      const row = selectRanking({ data, view, pokemon, search: '#' + id, status: 'all', type: 'Fairy' })[0];
+      assert.equal(row.id, id);
+      assert.deepEqual(row.types, types);
+      assert.equal(selectRanking({ data, view, pokemon, search: '#' + id, status: 'all', type: 'Fire' }).length, 0);
+    }
+    const ref = pokemon.find((p) => p.id === 1025);
+    assert.deepEqual(selectRanking({ data, view, pokemon, search: '#1025', status: 'all' })[0].types, ref.types);
+  }
+  assert.deepEqual(pokemon.map((p) => ({ id: p.id, types: p.types })), before);
 });

@@ -5,8 +5,12 @@ import abilityData from './data/pue-abilities.json' with { type: 'json' };
 import catalogue from './data/pba-game-catalogues.json' with { type: 'json' };
 import { pueBattle } from './pueBattle.js';
 import { daycareSpecies } from './pueDaycare.js';
+import { pairCompatibility, defaultGender, QUALITY_PLANS, offspringIdsFor } from './puePair.js';
+import { gameMoveRecord, moveMethodRows } from './pueMoveMethods.js';
+export { offspringIdsFor };
 
-// Planejador de ovos do PUE 1.0.11 (datasets pue-breeding/pue-daycare sincronizados da 1.0.11; regras conferidas na 1.0.9 e constantes da creche reconferidas na 1.0.11). As regras vêm dos arquivos do jogo:
+// Planejador PUE 1.4.0c: regras de casal/talentos revalidadas; eclosão, nível e
+// slots comuns são referências históricas da 1.0.11, não reconfirmadas nos scripts-base atuais.
 // - arena_advanced/creche.gd: casal, filhote, prazos e Everstone;
 // - arena_advanced/habilidade_oculta.gd: 60% de herança da oculta;
 // - arena_advanced/talentos.gd: natureza, golpe herdado e bônus de Criador;
@@ -15,7 +19,7 @@ import { daycareSpecies } from './pueDaycare.js';
 // Nada aqui usa regras de breeding dos jogos oficiais que o PUE não tenha
 // (sem Destiny Knot, incenso, Masuda ou egg moves clássicos).
 
-export const EGG_PLANNER_VERSION = breedingData._meta.versao_jogo;
+export const EGG_PLANNER_VERSION = '1.4.0c';
 export const HIDDEN_INHERITANCE_CHANCE = 0.6;
 export const HIDDEN_WILD_CHANCE = 0.01;
 export const EGG_HATCH_STEPS = 1280;
@@ -94,19 +98,6 @@ export const eggCatalogue = Object.entries(breedingData.species)
 
 export const eggById = new Map(eggCatalogue.map((entry) => [entry.id, entry]));
 
-const TWINS = [
-  [29, 32],
-  [314, 313],
-];
-
-export function offspringIdsFor(determinerId) {
-  const determiner = eggById.get(Number(determinerId));
-  if (!determiner) return [];
-  const baseId = determiner.baseId;
-  const twin = TWINS.find((pair) => pair.includes(baseId));
-  return twin ? [...twin] : [baseId];
-}
-
 export function initialMoves(entry) {
   const learned = [];
   for (const [level, move] of entry?.learnset ?? []) {
@@ -140,37 +131,26 @@ export function abilityOutcomes(offspring, { hiddenInherited = false } = {}) {
   return outcomes;
 }
 
-const QUALITY_PLANS = {
-  none: { perfect: 0, above: 0, label: 'Sem Ovos de Qualidade' },
-  quality1: { perfect: 1, above: 0, label: 'Ovos de Qualidade I' },
-  quality2: { perfect: 2, above: 1, label: 'Ovos de Qualidade II' },
-  quality3: { perfect: 3, above: 2, label: 'Ovos de Qualidade III' },
-  lineage: { perfect: 4, above: 2, label: 'Linhagem Perfeita' },
-};
-
-export function inheritedMoveCandidates(mother, father, offspring) {
+// O jogo testa o golpe realmente conhecido contra o learnset do filhote.
+ // Métodos provados são sugestões, não confirmação de que o pai conhece o golpe.
+function suggestedMoves(entry) {
+  return new Set([...entry.learnset.map(([,move])=>move), ...moveMethodRows(gameMoveRecord(entry.id)).filter(row=>row.confirmed).map(row=>row.id)]);
+}
+export function inheritedMoveCandidates(mother,father,offspring) {
   if (!mother || !father || !offspring) return [];
-  const childMoves = new Set(offspring.learnset.map(([, move]) => move));
-  const motherMoves = new Set(mother.learnset.map(([, move]) => move));
-  const fatherMoves = new Set(father.learnset.map(([, move]) => move));
-  return [...childMoves]
-    .filter((move) => motherMoves.has(move) || fatherMoves.has(move))
-    .map((id) => ({
-      id,
-      name: moveLabel(id),
-      fromMother: motherMoves.has(id),
-      fromFather: fatherMoves.has(id),
-      alreadyInitial: initialMoves(offspring).includes(id),
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+  const motherMoves=suggestedMoves(mother),fatherMoves=suggestedMoves(father);
+  return [...new Set(offspring.learnset.map(([,move])=>move))].map(id=>({
+    id,name:moveLabel(id),fromMother:motherMoves.has(id),fromFather:fatherMoves.has(id),
+    alreadyInitial:initialMoves(offspring).includes(id),
+  })).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
 }
 
-function natureOutcome({ motherNature, fatherNature, everstone, natureTalent }) {
+function natureOutcome({ motherNature, fatherNature, everstone, natureTalent, determinerSide }) {
   const label = (nature) => titleCaseId(nature);
   if (everstone === 'both') {
     return {
       kind: 'everstone-both',
-      text: `50% ${label(motherNature)} (mãe) · 50% ${label(fatherNature)} (pai) — os dois seguram Everstone.`,
+      text: `50% ${label(motherNature)} (Pokémon A) · 50% ${label(fatherNature)} (Pokémon B) — os dois seguram Everstone.`,
     };
   }
   if (everstone === 'mother' || everstone === 'father') {
@@ -183,7 +163,7 @@ function natureOutcome({ motherNature, fatherNature, everstone, natureTalent }) 
   if (natureTalent) {
     return {
       kind: 'talent',
-      text: `100% ${label(motherNature)} — talento Natureza Herdada usa a natureza da mãe (com Ditto, a do outro Pokémon).`,
+      text: `100% ${label(determinerSide === 'father' ? fatherNature : motherNature)} — talento Natureza Herdada usa a natureza da mãe (com Ditto, a do outro Pokémon).`,
     };
   }
   return {
@@ -195,8 +175,8 @@ function natureOutcome({ motherNature, fatherNature, everstone, natureTalent }) 
 export function planPair({
   motherId,
   fatherId,
-  motherGender = 'female',
-  fatherGender = 'male',
+  motherGender,
+  fatherGender,
   motherHidden = false,
   fatherHidden = false,
   motherNature = 'adamant',
@@ -209,49 +189,34 @@ export function planPair({
   hatchTalent = 0,
   motherKnownMove = '',
   fatherKnownMove = '',
+  motherBall = 'poke_ball',
+  fatherBall = 'poke_ball',
 } = {}) {
   const mother = eggById.get(Number(motherId));
   const father = eggById.get(Number(fatherId));
   if (!mother || !father) return null;
 
-  const reasons = [];
-  for (const [role, entry] of [
-    ['Mãe', mother],
-    ['Pai', father],
-  ]) {
+  motherGender ??= defaultGender(motherId,'female');
+  fatherGender ??= defaultGender(fatherId,'male');
+  const pair=pairCompatibility(motherId,fatherId,motherGender,fatherGender);
+  const reasons=[];
+  for (const [role,entry] of [['Pokémon A',mother],['Pokémon B',father]]) {
     for (const reason of entry.blockReasons) reasons.push(`${role} (${entry.name}): ${reason}.`);
   }
-  if (mother.isDitto && father.isDitto) reasons.push('Ditto com Ditto não gera ovo.');
-
-  const hasDitto = mother.isDitto || father.isDitto;
-  const determinerSide =
-    father.isDitto && !mother.isDitto ? 'mother' : mother.isDitto ? 'father' : 'mother';
-  const determiner = determinerSide === 'mother' ? mother : father;
-  const determinerHidden = determinerSide === 'mother' ? motherHidden : fatherHidden;
-  const sharedGroups = mother.groups.filter(
-    (group) => group !== 'no-eggs' && father.groups.includes(group),
-  );
-  const sameSpecies = mother.id === father.id;
-  let kind = null;
-
-  if (!hasDitto) {
-    const validGenders =
-      (motherGender === 'female' && fatherGender === 'male') ||
-      (motherGender === 'male' && fatherGender === 'female');
-    if (!validGenders) {
-      reasons.push('Sem Ditto, o casal precisa ter uma fêmea e um macho.');
-    } else if (sameSpecies) {
-      kind = 'same';
-    } else if (sharedGroups.length) {
-      kind = 'other';
-    } else {
-      reasons.push('Eles não têm grupo de ovo em comum.');
-    }
-  } else if (!(mother.isDitto && father.isDitto)) {
-    kind = 'other';
-  }
-
-  const compatible = reasons.length === 0 && kind !== null;
+  const reasonText={
+    'double-ditto':'Ditto com Ditto não gera ovo.',
+    'invalid-gender':'O sexo selecionado não corresponde à espécie.',
+    'missing-gender':'Informe o sexo dos dois Pokémon.',
+    'opposite-gender':'Sem Ditto, o casal precisa ter uma fêmea e um macho.',
+    'no-group':'Eles não têm grupo de ovo em comum.',
+  };
+  if(reasonText[pair.reason])reasons.push(reasonText[pair.reason]);
+  const hasDitto=mother.isDitto||father.isDitto;
+  const determinerSide=pair.determinerSide==='B'?'father':'mother';
+  const determiner=determinerSide==='mother'?mother:father;
+  const determinerHidden=determinerSide==='mother'?motherHidden:fatherHidden;
+  const sharedGroups=pair.sharedGroups, kind=pair.kind;
+  const compatible=pair.compatible===true;
   const daycareLevel = Math.max(0, Math.min(2, Math.floor(Number(daycareTalent)) || 0));
   const hatchLevel = Math.max(0, Math.min(2, Math.floor(Number(hatchTalent)) || 0));
   const daycareMultiplier = Math.max(1 - 0.25 * daycareLevel, 0.25);
@@ -280,19 +245,9 @@ export function planPair({
         );
         const startMoves = initialMoves(child);
         const candidates = inheritedMoveCandidates(mother, father, child);
-        const candidateIds = new Set(candidates.map((candidate) => candidate.id));
-        const inheritedMove =
-          moveTalent &&
-          motherKnownMove &&
-          candidateIds.has(motherKnownMove) &&
-          !startMoves.includes(motherKnownMove)
-            ? motherKnownMove
-            : moveTalent &&
-                fatherKnownMove &&
-                candidateIds.has(fatherKnownMove) &&
-                !startMoves.includes(fatherKnownMove)
-              ? fatherKnownMove
-              : null;
+        const eligible = new Set(candidates.filter(candidate=>!candidate.alreadyInitial).map(candidate=>candidate.id));
+        const orderedKnown = determinerSide==='mother'?[motherKnownMove,fatherKnownMove]:[fatherKnownMove,motherKnownMove];
+        const inheritedMove = moveTalent ? orderedKnown.find(move=>move&&eligible.has(move))??null : null;
         const finalMoves = inheritedMove
           ? [...(startMoves.length >= 4 ? startMoves.slice(1) : startMoves), inheritedMove]
           : startMoves;
@@ -323,15 +278,15 @@ export function planPair({
         `${determiner.name} não tem Habilidade Oculta cadastrada no PUE ${EGG_PLANNER_VERSION}; este ovo não nasce com oculta.`,
       );
     }
-    if (fatherHidden && determinerSide === 'mother' && !mother.isDitto) {
-      tips.push('O pai sozinho com a oculta não passa a habilidade: quem manda é a mãe.');
+    if ((determinerSide === 'mother' ? fatherHidden : motherHidden) && !hasDitto) {
+      tips.push('O progenitor que não determina o filhote não passa sozinho a Habilidade Oculta.');
     }
     if (everstone === 'none' && !natureTalent) {
       tips.push('Everstone em um dos pais garante a natureza dele; nos dois, sorteia 50/50.');
     }
     if (!moveTalent) {
       tips.push(
-        'Sem o talento Golpe de Herança, o filhote nasce só com os golpes de nível até o 5; não há egg moves clássicos neste sistema.',
+        'Sem Golpe de Herança, considere apenas os golpes iniciais de nível 5 (referência histórica); não há egg moves clássicos neste sistema.',
       );
     }
   }
@@ -351,8 +306,9 @@ export function planPair({
     determinerSide,
     determinerHidden: Boolean(determinerHidden && determiner.hiddenAbility),
     offspring,
-    hiddenChance: offspring.some((child) => child.hiddenInherited) ? HIDDEN_INHERITANCE_CHANCE : 0,
-    nature: natureOutcome({ motherNature, fatherNature, everstone, natureTalent }),
+    hiddenChance: offspring.reduce((sum,child)=>sum+(child.hiddenInherited?child.chance*HIDDEN_INHERITANCE_CHANCE:0),0),
+    nature: natureOutcome({ motherNature, fatherNature, everstone, natureTalent, determinerSide }),
+    ball: compatible ? ballOutcomes(mother, father, determinerSide, motherBall, fatherBall) : [],
     quality: QUALITY_PLANS[quality] ?? QUALITY_PLANS.none,
     timing,
     hatch,
@@ -360,6 +316,13 @@ export function planPair({
   };
 }
 
+// Pokébola vem da mãe/non-Ditto; mesma espécie, 50/50; Master Ball não passa.
+export function ballOutcomes(a,b,determinerSide,aBall,bBall) {
+  const normalize = ball => !ball || ball==='master_ball'?'poke_ball':ball;
+  const first=normalize(determinerSide==='mother'?aBall:bBall);
+  const second=normalize(determinerSide==='mother'?bBall:aBall);
+  return a.id===b.id&&first!==second?[{id:first,chance:.5},{id:second,chance:.5}]:[{id:first,chance:1}];
+}
 export function hiddenRoute(targetId) {
   const target = eggById.get(Number(targetId));
   if (!target) return null;

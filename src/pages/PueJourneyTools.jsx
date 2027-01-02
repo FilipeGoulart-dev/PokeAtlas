@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { getStoredLang } from '../i18n.js';
 import JourneySection from '../components/JourneySection.jsx';
 import {
   captureContests,
@@ -304,18 +305,30 @@ export function CaptureContestCalculator() {
 }
 
 export function MiningPlanner() {
+  const en = getStoredLang() === 'en';
+  const tr = (pt, english) => (en ? english : pt);
+  const chanceFormat = new Intl.NumberFormat(en ? 'en-US' : 'pt-BR', {
+    style: 'percent',
+    maximumFractionDigits: 2,
+  });
+  const planChance = (v) =>
+    v >= 0.99995 ? tr('mais de 99,99%', 'over 99.99%') : chanceFormat.format(v);
   const [item, setItem] = useState('Fire Stone');
   const [quarry, setQuarry] = useState('5');
   const [cave, setCave] = useState('8');
+  const [level, setLevel] = useState('0');
+  const [ambush, setAmbush] = useState(true);
   const result =
-    quarry !== '' && cave !== '' ? miningResult(item, Number(quarry), Number(cave)) : null;
+    quarry !== '' && cave !== '' && level !== ''
+      ? miningResult(item, Number(quarry), Number(cave), Number(level), ambush)
+      : null;
 
   return (
     <JourneySection id="journey-planejador-mineracao" title="Planejador de mineração">
       <p>
-        Compare a Pedreira Velha de Pewter com os veios de caverna das Rotas 3 e 4. As estimativas
-        tratam cada veio como uma tentativa independente e usam as chances efetivas por veio, já com
-        a emboscada de 15% descontada.
+        Compare os veios da Pedreira Velha e os de caverna. A chance por veio depende do nível de
+        Mineração e dos itens elegíveis; a emboscada padrão reduz a chance de achado em 15% quando
+        uma batalha é possível. O plano é uma estimativa de tentativas independentes.
       </p>
       <div className="guide-tool-inputs">
         <label className="tool-select">
@@ -327,6 +340,17 @@ export function MiningPlanner() {
           </select>
         </label>
         <NumberField
+          label="Nível de Mineração (0 = sem profissão)"
+          value={level}
+          setValue={setLevel}
+          min={0}
+          max={50}
+        />
+        <label className="tool-select">
+          <span>Emboscada padrão possível (equipe saudável)</span>
+          <input type="checkbox" checked={ambush} onChange={(e) => setAmbush(e.target.checked)} />
+        </label>
+        <NumberField
           label="Veios da Pedreira Velha"
           value={quarry}
           setValue={setQuarry}
@@ -335,42 +359,51 @@ export function MiningPlanner() {
         />
         <NumberField label="Veios de caverna" value={cave} setValue={setCave} min={0} max={999} />
       </div>
-      <div className="guide-tool-result" aria-live="polite">
+      <div className="guide-tool-result" aria-live="polite" translate="no">
         {result ? (
           <>
             <p>
-              <strong>{estimatedChance(result.total)}</strong> de chance de encontrar pelo menos um{' '}
-              {item} no plano.
+              <strong>{planChance(result.total)}</strong>{' '}
+              {tr('de chance de encontrar pelo menos um', 'chance of finding at least one')} {item}{' '}
+              {tr('no plano.', 'in this plan.')}
             </p>
             <p>
               {result.quarry === result.cave
-                ? 'As duas áreas têm a mesma chance por veio.'
-                : 'Maior chance por veio: ' +
-                  (result.quarry > result.cave ? 'Pedreira Velha.' : 'veios de caverna.')}
+                ? tr(
+                    'As duas áreas têm a mesma chance por veio.',
+                    'Both areas have the same chance per vein.',
+                  )
+                : tr('Maior chance por veio: ', 'Higher chance per vein: ') +
+                  (result.quarry > result.cave
+                    ? tr('Pedreira Velha.', 'Old Quarry.')
+                    : tr('veios de caverna.', 'cave veins.'))}
             </p>
             <ul>
-              <li>
-                Pedreira Velha ·{' '}
-                {result.quarry
-                  ? percent.format(result.quarry / 100) +
-                    ' por veio, ' +
-                    estimatedChance(result.quarryChance) +
-                    ' no plano'
-                  : 'item fora da tabela'}
-              </li>
-              <li>
-                Caverna ·{' '}
-                {result.cave
-                  ? percent.format(result.cave / 100) +
-                    ' por veio, ' +
-                    estimatedChance(result.caveChance) +
-                    ' no plano'
-                  : 'item fora da tabela'}
-              </li>
+              {[
+                ['quarry', tr('Pedreira Velha', 'Old Quarry')],
+                ['cave', tr('Caverna', 'Cave')],
+              ].map(([k, name]) => (
+                <li key={k}>
+                  {name} ·{' '}
+                  {result[k]
+                    ? chanceFormat.format(result[k] / 100) +
+                      tr(' por veio, ', ' per vein, ') +
+                      planChance(result[k + 'Chance']) +
+                      tr(' no plano', ' in this plan')
+                    : result[k + 'MinLevel'] === null
+                      ? tr('Item fora da tabela', 'Item not in this table')
+                      : tr('Nível insuficiente para este item', 'Level too low for this item')}
+                </li>
+              ))}
             </ul>
           </>
         ) : (
-          <p>Informe uma quantidade inteira de 0 a 999 para cada local.</p>
+          <p>
+            {tr(
+              'Informe o nível de Mineração de 0 a 50 e a quantidade inteira de 0 a 999 de cada local.',
+              'Enter a Mining level from 0 to 50 and a whole number from 0 to 999 for each area.',
+            )}
+          </p>
         )}
       </div>
     </JourneySection>

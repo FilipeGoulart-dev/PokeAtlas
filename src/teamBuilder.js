@@ -2,7 +2,7 @@ import { sanitizePokemonId, sanitizePokemonIds } from './pokedex.js';
 import { TYPES, attackMultiplier, defenseMatchups } from './typeChart.js';
 
 // ---------------------------------------------------------------------------
-// Atributos (Geração III: IVs 0–31, EVs até 255 por atributo e 510 no total)
+// Atributos (Geração III: IVs 0–31, EVs até 252 por atributo e 510 no total)
 // ---------------------------------------------------------------------------
 export const STAT_KEYS = ['HP', 'Attack', 'Defense', 'Sp. Attack', 'Sp. Defense', 'Speed'];
 export const STAT_LABELS = {
@@ -142,11 +142,11 @@ const spread = (entries) => {
 const ROLES = {
   'fast-physical': {
     label: 'Atacante físico veloz',
-    summary: 'Ataca primeiro e derruba com golpes físicos antes de levar dano.',
+    summary: 'Combina mobilidade e dano físico em combate em tempo real.',
   },
   'fast-special': {
     label: 'Atacante especial veloz',
-    summary: 'Usa a Velocidade para disparar golpes especiais antes do adversário.',
+    summary: 'Velocidade favorece mobilidade e preparo de golpes especiais.',
   },
   'fast-mixed': {
     label: 'Atacante misto veloz',
@@ -158,11 +158,11 @@ const ROLES = {
   },
   'bulky-special': {
     label: 'Força bruta especial',
-    summary: 'Resiste bem e devolve golpes especiais poderosos, mesmo agindo depois.',
+    summary: 'Combina resistência e golpes especiais poderosos.',
   },
   'bulky-mixed': {
     label: 'Atacante misto resistente',
-    summary: 'Dano dos dois lados com HP extra para sobreviver mais um turno.',
+    summary: 'Dano dos dois lados com HP extra para aumentar resistência.',
   },
   'wall-physical': {
     label: 'Muralha física',
@@ -178,7 +178,7 @@ const ROLES = {
   },
   transform: {
     label: 'Imitador',
-    summary: 'Transform copia golpes e atributos do adversário, exceto o HP.',
+    summary: 'Transform copia o adversário; detalhes dos atributos não revalidados nesta versão.',
   },
 };
 
@@ -205,8 +205,8 @@ export function recommendBuild(p) {
     role = 'transform';
     nature = 'hardy';
     evs = spread([['HP', 252]]);
-    reasons.push('Transform copia Ataque, Defesas, Atq./Def. especial e Velocidade do alvo.');
-    reasons.push('Só o HP é próprio de Ditto, então todo o investimento vai para ele.');
+    reasons.push('Transform está no catálogo; a implementação atual de atributos copiados não foi revalidada.');
+    reasons.push('HP é a prioridade da sugestão histórica de Ditto, não uma regra de investimento universal.');
   } else if (hp === 1) {
     role = 'fast-physical';
     nature = 'jolly';
@@ -230,12 +230,12 @@ export function recommendBuild(p) {
           ['HP', 4],
         ]);
     reasons.push(
-      `Velocidade base ${spe} é alta: vale maximizá-la para agir antes da maioria dos adversários.`,
+      `Velocidade base ${spe} é alta: investir nela favorece mobilidade e preparo em tempo real.`,
     );
     reasons.push(
       mixed
         ? `Ataque ${atk} e Atq. especial ${spa} são parecidos: ele pega de surpresa muralhas físicas e especiais.`
-        : `${physical ? 'Ataque' : 'Atq. especial'} ${offense} é o atributo ofensivo principal; o outro (${physical ? spa : atk}) é o sacrificado pela natureza ideal do PUE.`,
+        : `${physical ? 'Ataque' : 'Atq. especial'} ${offense} é o atributo ofensivo principal; o outro (${physical ? spa : atk}) é o atributo reduzido pela natureza sugerida deste perfil.`,
     );
   } else if (offense >= 90 && offense >= bestDefense) {
     role = mixed ? 'bulky-mixed' : physical ? 'bulky-physical' : 'bulky-special';
@@ -252,10 +252,10 @@ export function recommendBuild(p) {
           [physical ? 'Sp. Defense' : 'Defense', 4],
         ]);
     reasons.push(
-      `Velocidade base ${spe} não é das melhores: em vez dela, HP extra ajuda a aguentar o primeiro golpe.`,
+      `Velocidade base ${spe} não é das melhores: HP extra ajuda a aumentar resistência.`,
     );
     reasons.push(
-      `${physical ? 'Ataque' : 'Atq. especial'} ${offense} é alto o bastante para causar estrago mesmo agindo depois.`,
+      `${physical ? 'Ataque' : 'Atq. especial'} ${offense} é alto o bastante para priorizar dano.`,
     );
   } else {
     const physicalWall = def >= spd;

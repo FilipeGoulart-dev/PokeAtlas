@@ -7,6 +7,7 @@ import { defenseMatchups } from '../typeChart';
 import PokemonLocations from '../PokemonLocations';
 import SectionTabs from './SectionTabs.jsx';
 import { daycareSpecies } from '../pueDaycare.js';
+import { canBreed } from '../puePair.js';
 import pueAbilities from '../data/pue-abilities.json' with { type: 'json' };
 import pueHiddenAbilities from '../data/pue-hidden-abilities.json' with { type: 'json' };
 import puePokedex from '../data/pue-pokedex.json' with { type: 'json' };
@@ -425,7 +426,7 @@ export default function PokemonDetail({
                   </a>
                 </div>
               )}
-              {daycareSpecies[p.id] && onOpenBreeding && (
+              {daycareSpecies[p.id] && canBreed(p.id) && onOpenBreeding && (
                 <button
                   type="button"
                   className="secondary-button capture-breeding"

@@ -170,28 +170,39 @@ export function craftXp(recipeId, playerLevel) {
  * finalLevel}. Parte do começo do nível `fromLevel` (0 XP dentro dele) e não
  * passa do nível máximo. Receita desconhecida ou alvo já alcançado: zeros.
  */
-export function craftsNeeded(recipeId, fromLevel, targetLevel) {
-  const recipe = recipeById[recipeId];
-  const max = PROFESSION_META.nivelMax;
-  const start = Math.min(Math.max(1, fromLevel), max);
-  const target = Math.min(Math.max(1, targetLevel), max);
-  if (!recipe || target <= start) return { crafts: 0, totalXp: 0, finalLevel: start };
-  let level = start;
-  let intoLevel = 0;
-  let crafts = 0;
-  let total = 0;
-  while (level < target) {
+export function craftsNeeded(recipeId, fromLevel, targetLevel, xpResidual = 0) {
+  const recipe = recipeById[recipeId],
+    max = PROFESSION_META.nivelMax;
+  if (
+    ![fromLevel, targetLevel, xpResidual].every(Number.isInteger) ||
+    fromLevel < 1 ||
+    fromLevel > max ||
+    targetLevel < 1 ||
+    targetLevel > max ||
+    xpResidual < 0 ||
+    (fromLevel === max ? xpResidual !== 0 : xpResidual >= xpToNext(fromLevel))
+  )
+    return null;
+  if (!recipe || targetLevel <= fromLevel)
+    return { crafts: 0, totalXp: 0, finalLevel: fromLevel, finalXpInLevel: xpResidual };
+  if (fromLevel < recipe.nivel) return null;
+  let level = fromLevel,
+    intoLevel = xpResidual,
+    crafts = 0,
+    total = 0;
+  while (level < targetLevel) {
     const gain = Math.max(1, Math.round(recipe.xp * xpFactor(level, recipe.nivel)));
     crafts += 1;
     total += gain;
     intoLevel += gain;
-    while (level < target && intoLevel >= xpToNext(level)) {
+    while (level < max && intoLevel >= xpToNext(level)) {
       intoLevel -= xpToNext(level);
       level += 1;
     }
+    if (level === max) intoLevel = 0;
     if (crafts > 10_000_000) throw new Error(`Simulação longa demais: ${recipeId}`);
   }
-  return { crafts, totalXp: total, finalLevel: level };
+  return { crafts, totalXp: total, finalLevel: level, finalXpInLevel: intoLevel };
 }
 
 const normalizeLevels = (myLevels) => {

@@ -94,7 +94,7 @@ test('PUE 1.0 maps New Bark encounters and shows the new release in the simulato
   await page.goto('/#tools');
   await expect(page.getByText('Dano do PUE 1.0.14')).toBeVisible();
   await page.getByRole('tab', { name: /Comparar/ }).click();
-  await expect(page.locator('.pue-move-resources').first()).toContainText('PP por uso');
+  await expect(page.locator('.pue-move-resources').first()).toContainText('PP estimado por uso');
 });
 
 test('PUE 1.0 keeps the right portraits for each gym roster and the lighthouse scene', async ({
@@ -293,7 +293,7 @@ test('PUE 1.0.11 mostra os pesos e marcos do Safári e os adversários do ginás
   await expect(bento).toContainText('Dugtrio');
   await expect(bento).toContainText('Golem');
   await expect(
-    page.getByText(/Equipes conferidas com Project Ultimate Evolved 1.2.0/),
+    page.getByText(/Equipes conferidas com Project Ultimate Evolved 1.4.0c/),
   ).toBeVisible();
 });
 
@@ -401,7 +401,7 @@ test('the three PUE 1.0.2 planning tools use guide data and preserve talent poin
   await page.getByLabel('Item desejado').selectOption('Hard Stone');
   await page.getByLabel('Veios de caverna', { exact: true }).fill('0');
   await expect(page.locator('.guide-tool-result').filter({ hasText: 'Hard Stone' })).toContainText(
-    '70,51%',
+    '87,97%',
   );
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 

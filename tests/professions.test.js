@@ -159,34 +159,36 @@ test('rendimento: faixas da diferença de nível do profissoes.gd', () => {
   assert.equal(craftXp('artesao_cut_gem', 40), 12); // 61 * 0,2 = 12,2 -> 12
 });
 
-test('craftsNeeded: simulação fabricação a fabricação', () => {
-  // Alloy Plate (xp 32, nível 10) do 1 ao 10: rendimento sempre x1,
-  // precisa de 1.872 XP -> 59 fabricações, 1.888 XP somados.
-  assert.deepEqual(craftsNeeded('tecnico_alloy_plate', 1, 10), {
-    crafts: 59,
-    totalXp: 1888,
-    finalLevel: 10,
-  });
-  // Cut Gem (xp 61, nível 16) do 40 ao 41: diferença 24 -> x0,2 -> 12 XP por
-  // fabricação; o nível 40 pede 3.096 XP -> 258 fabricações exatas.
+test('craftsNeeded: nível real, XP residual, ganho por fabricação e cap', () => {
+  assert.equal(craftsNeeded('tecnico_alloy_plate', 1, 10), null);
   assert.deepEqual(craftsNeeded('artesao_cut_gem', 40, 41), {
     crafts: 258,
     totalXp: 3096,
     finalLevel: 41,
+    finalXpInLevel: 0,
   });
-  // Potion (xp 41, nível 1) do 20 ao 21: diferença 19 -> x0,5 -> 21 XP por
-  // fabricação; o nível 20 pede 1.133 XP -> 54 fabricações, 1.134 XP.
   assert.deepEqual(craftsNeeded('boticario_potion', 20, 21), {
     crafts: 54,
     totalXp: 1134,
     finalLevel: 21,
+    finalXpInLevel: 1,
   });
-  // Alvo já alcançado ou receita desconhecida: nada a fabricar.
-  assert.deepEqual(craftsNeeded('boticario_potion', 10, 10), {
-    crafts: 0,
-    totalXp: 0,
-    finalLevel: 10,
+  assert.deepEqual(craftsNeeded('boticario_potion', 20, 21, 1000), {
+    crafts: 7,
+    totalXp: 147,
+    finalLevel: 21,
+    finalXpInLevel: 14,
   });
+  assert.deepEqual(craftsNeeded('boticario_potion', 49, 50, 4000), {
+    crafts: 88,
+    totalXp: 176,
+    finalLevel: 50,
+    finalXpInLevel: 0,
+  });
+  assert.equal(craftsNeeded('boticario_potion', 20, 21, xpToNext(20)), null);
+  assert.equal(craftsNeeded('boticario_potion', 20, 21, -1), null);
+  assert.equal(craftsNeeded('boticario_potion', 20.5, 21), null);
+  assert.equal(craftsNeeded('boticario_potion', 10, 10).crafts, 0);
   assert.equal(craftsNeeded('receita_que_nao_existe', 1, 10).crafts, 0);
 });
 

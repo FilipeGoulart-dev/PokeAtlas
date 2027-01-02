@@ -17,6 +17,7 @@ import { mapNodes } from '../data/kanto-map.js';
 import { encounterMapHref } from '../kantoMap.js';
 import staticEncounters from '../data/pue-static-encounters.json' with { type: 'json' };
 import JourneySection from '../components/JourneySection.jsx';
+import { getStoredLang } from '../i18n.js';
 import './GuidePage.css';
 import {
   ExplorationTopics,
@@ -203,17 +204,20 @@ function RequestsGuide({ saveResumo }) {
 }
 
 function ExplorationGuide({ saveResumo }) {
+  const en = getStoredLang() === 'en';
   return (
     <>
       <RequestsGuide saveResumo={saveResumo} />
       <JourneySection id="journey-montarias" title="Montarias e mergulho" image="sprites/121.png">
         <p>
-          Desbloqueie o mergulho com a Insígnia do Pântano e após o evento do Gyarados do cabo. Use
-          uma montaria compatível em um ponto de mergulho de Cerulean.
+          {en
+            ? 'Diving requires the Marsh Badge and the Gyarados cape event. There are three dive spots near Cerulean, on Routes 24 and 25. Use a compatible mount while surfing, not flying. Underwater speed is 75% of surface speed.'
+            : 'Desbloqueie o mergulho com a Insígnia do Pântano e após o evento do Gyarados do cabo. São três pontos de mergulho perto de Cerulean, nas Rotas 24 e 25. Use uma montaria compatível surfando, não voando. A velocidade subaquática é 75% da velocidade de superfície.'}
         </p>
         <p>
-          Starmie é uma montaria aquática de 7 m/s liberada pela Insígnia de Fuchsia. O voo exige a
-          Insígnia de Cinnabar e funciona no mapa aberto.
+          {en
+            ? 'Starmie is a 7 m/s surface-water mount. Water and flight unlocks (Fuchsia and Cinnabar badges) are historically documented; speeds and modes were revalidated in 1.4.0c, but core unlock scripts were unavailable.'
+            : 'Starmie é uma montaria aquática de 7 m/s na superfície. Os desbloqueios de água e voo (insígnias de Fuchsia e Cinnabar) foram documentados anteriormente; velocidades e modos foram revalidados em 1.4.0c, mas os scripts centrais de desbloqueio não estavam disponíveis.'}
         </p>
         <p>Pokémon que mergulham: {exploration.diving.join(', ')}.</p>
         <div

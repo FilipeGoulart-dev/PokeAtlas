@@ -143,7 +143,27 @@ export const miningItems = [
   ...new Set(Object.values(mining).flatMap((drops) => drops.map(({ name }) => name))),
 ].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
-export function miningResult(item, quarryVeins, caveVeins) {
+// veio.gd 125–138: filter catalog IDs and level before normalizing the weights.
+// A 15% default ambush precedes the item draw only when an eligible battle can occur.
+export function miningOdds(area, level = 0, ambushPossible = true) {
+  if (
+    !Number.isInteger(level) ||
+    level < 0 ||
+    level > 50 ||
+    typeof ambushPossible !== 'boolean' ||
+    !Object.hasOwn(mining, area)
+  )
+    return null;
+  const eligible = mining[area].filter((row) => row.minLevel <= level);
+  const weight = eligible.reduce((sum, row) => sum + row.weight, 0);
+  return mining[area].map((row) => ({
+    ...row,
+    chance:
+      weight && row.minLevel <= level ? ((ambushPossible ? 85 : 100) * row.weight) / weight : 0,
+  }));
+}
+
+export function miningResult(item, quarryVeins, caveVeins, level = 0, ambushPossible = true) {
   if (
     !miningItems.includes(item) ||
     ![quarryVeins, caveVeins].every(
@@ -151,9 +171,13 @@ export function miningResult(item, quarryVeins, caveVeins) {
     )
   )
     return null;
-
-  const quarry = mining.pedreira.find(({ name }) => name === item)?.chance ?? 0;
-  const cave = mining.caverna.find(({ name }) => name === item)?.chance ?? 0;
+  const quarryRows = miningOdds('pedreira', level, ambushPossible);
+  const caveRows = miningOdds('caverna', level, ambushPossible);
+  if (!quarryRows || !caveRows) return null;
+  const quarryRow = quarryRows.find(({ name }) => name === item);
+  const caveRow = caveRows.find(({ name }) => name === item);
+  const quarry = quarryRow?.chance ?? 0;
+  const cave = caveRow?.chance ?? 0;
   const quarryChance = quarry > 0 ? shinyChance(quarryVeins, 100 / quarry) : 0;
   const caveChance = cave > 0 ? shinyChance(caveVeins, 100 / cave) : 0;
   return {
@@ -161,6 +185,8 @@ export function miningResult(item, quarryVeins, caveVeins) {
     cave,
     quarryChance,
     caveChance,
+    quarryMinLevel: quarryRow?.minLevel ?? null,
+    caveMinLevel: caveRow?.minLevel ?? null,
     total: quarryChance + caveChance - quarryChance * caveChance,
   };
 }
