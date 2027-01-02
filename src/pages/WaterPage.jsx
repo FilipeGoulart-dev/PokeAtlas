@@ -375,7 +375,7 @@ export default function WaterPage({ initialTab = 'pesca', saveResumo = null, onP
   const sets = useMemo(() => saveStatusSets(saveResumo), [saveResumo]);
   return (
     <section className="water-page water-visual">
-      <div className="eyebrow">ÁGUA DO PUE · PESCA 1.4.0b · NADADORES 1.4.0b</div>
+      <div className="eyebrow">ÁGUA DO PUE · PESCA 1.4.0c · NADADORES 1.4.0c</div>
       <h1 className="water-title">Pesca e nadadores</h1>
       <p className="water-intro">
         Onde pescar cada Pokémon (faixa, vara e chance dentro da faixa) e onde encontrar os

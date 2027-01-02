@@ -7,7 +7,7 @@ import release from '../src/data/pue-release.json' with { type: 'json' };
 
 describe('sincronização de golpes e TMs (PUE 1.0.14, selo revalidado na 1.4.0b)', () => {
   it('rotula a versão dos dados de golpes/itens', () => {
-    assert.equal(release.movesItemsVersion, '1.4.0b');
+    assert.equal(release.movesItemsVersion, '1.4.0c');
     assert.equal(release.movesItemsExtractedAt, '2027-01-01');
     assert.equal(pueBattle.version, '1.0.14');
     assert.equal(catalogues.moveCount, catalogues.moves.length);

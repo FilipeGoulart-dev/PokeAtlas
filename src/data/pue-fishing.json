@@ -1,9 +1,9 @@
 {
  "_meta": {
   "descricao": "Pesca com vara do Project Ultimate Evolved.",
-  "versao_jogo": "1.4.0b",
+  "versao_jogo": "1.4.0c",
   "tabelas": "Pesca 1.0.5 (rótulo no arquivo do jogo)",
-  "fonte": "data/pue_pesca.json do jogo, revalidado registro a registro na extração 1.4.0b de 1 jan 2027 (somente leitura): 658/658 registros e os 16 exclusivos conferem (espécie, zona, faixa, níveis, peso, raridade e comportamento).",
+  "fonte": "data/pue_pesca.json do jogo, revalidado registro a registro na extração 1.4.0b de 1 jan 2027 (somente leitura): 658/658 registros e os 16 exclusivos conferem (espécie, zona, faixa, níveis, peso, raridade e comportamento). Base original 1.4.0b revalidada em 1.4.0c por hashes de arquivos idênticos.",
   "contagens": {
    "registros": 658,
    "especies": 40,

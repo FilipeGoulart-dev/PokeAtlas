@@ -82,6 +82,7 @@ import './i18n.css';
 import './pwa.css';
 import { prepareSpaCallback } from './community/spa-bridge.mjs';
 
+const TierRankingPage = lazy(() => import('./pages/TierRankingPage.jsx'));
 const CommunityPage = lazy(() => import('./community/CommunityPage.jsx'));
 
 // Páginas pesadas carregam sob demanda (code splitting) para abrir a Pokédex mais rápido.
@@ -137,6 +138,7 @@ const PAGES = [
   'team',
   'tools',
   'community',
+  'tiers',
   'moves',
   'items',
   'breeding',
@@ -469,6 +471,7 @@ function App() {
         ['team', 'Montador de equipe', Users],
         ['tools', 'Ferramentas de batalha', Calculator],
         ['community', 'Comunidade de Builds', Users],
+        ['tiers', 'Tier List', Trophy],
       ],
     ],
     [
@@ -498,6 +501,7 @@ function App() {
     leaders: 'Líderes e adversários',
     team: 'Montador de equipe',
     tools: 'Ferramentas de batalha',
+    tiers: 'Tier List',
     community: 'Comunidade de Builds',
     favorites: 'Meus favoritos',
     moves: 'Golpes',
@@ -810,6 +814,7 @@ function App() {
             />
           )}
           <Suspense fallback={<PageLoading />}>
+            {page === 'tiers' && <TierRankingPage lang={lang} onPokemon={setSelected} />}
             {(communityVisited || page === 'community') && (
               <div hidden={page !== 'community'} inert={page !== 'community'}>
                 <CommunityPage lang={lang} active={page === 'community'} initialDetail={page === 'community' ? routeQuery.get('build') : null} />
