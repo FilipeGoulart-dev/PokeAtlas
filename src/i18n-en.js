@@ -1,3 +1,4 @@
+import { EN_PROF_AUDIT } from './i18n-prof-audit-en.js';
 import { SHOP_SOURCE_TRANSLATIONS } from './itemObtainSources.js';
 import { EN_MAPS } from './i18n-maps-en.js';
 import { EN_REQUESTS } from './i18n-requests-en.js';
@@ -5,12 +6,14 @@ import { EN_DEX } from './i18n-dex-en.js';
 import { EN_LOC } from './i18n-loc-en.js';
 import { EN_MOVES_ITEMS } from './i18n-moves-en.js';
 import { EN_UI } from './i18n-ui-en.js';
+import { BREEDING_140C_EN } from './i18n-breeding-140c-en.js';
 // Dicionário PT-BR → EN da interface do PokéAtlas.
 // Gerado a partir das strings exibidas pela wiki (interface, ferramentas e
 // guia), incluindo nomes/descrições EN de golpes e itens dos datasets.
 // Para traduzir textos novos, adicione a entrada PT→EN aqui; textos
 // dinâmicos são cobertos pelas regras de padrão em i18n.js.
 export const EN_DICTIONARY = {
+  ...EN_PROF_AUDIT,
   ...SHOP_SOURCE_TRANSLATIONS,
   "Escama de brilho rosado. Use-a, ou troque um Pokémon que a esteja segurando, para evoluir certos Pokémon.": "A scale that shines a faint pink. Use it, or trade a Pokémon holding it, to evolve certain kinds of Pokémon.",
   "Presa de brilho prateado. Use-a, ou troque um Pokémon que a esteja segurando, para evoluir certos Pokémon.": "A fang that gleams a sharp silver. Use it, or trade a Pokémon holding it, to evolve certain kinds of Pokémon.",
@@ -24,6 +27,7 @@ export const EN_DICTIONARY = {
   ...EN_LOC,
   ...EN_MOVES_ITEMS,
   ...EN_UI,
+  ...BREEDING_140C_EN,
   // Correções da frente de tradução (formas-fonte que só aparecem compostas
   // ou fragmentadas na renderização):
   'ESTRADA DA': 'ROAD',
@@ -11390,4 +11394,14 @@ export const EN_DICTIONARY = {
   "tomando sol.": "basking in the sun.",
   "levou um susto porque você chegou correndo.": "startled because you came running.",
   "Os talentos citados ficam no verso do Cartão de Treinador, na árvore Criador, na mesma aba do Planejador de Talentos.": "The talents mentioned here are on the back of the Trainer Card, in the Breeder tree, in the same tab as the Talent Planner.",
+  // PUE 1.4.0c move reference and simulator audit.
+  'Recarga estimada do golpe': 'Estimated move cooldown',
+  'PP estimado por uso': 'Estimated PP per use',
+  'Fôlego estimado por uso': 'Estimated stamina per use',
+  'Orbes': 'Orbs',
+  'Chicote': 'Whip',
+  'Transformação': 'Transformation',
+  'Estimativa do primeiro uso. Golpes de dano seguidos podem aumentar o gasto de fôlego em 25% por golpe, até 2×, dentro de 1 s após a trava global.': 'First-use estimate. Consecutive damaging moves can increase stamina cost by 25% per move, up to 2×, within 1 s after the global cooldown ends.',
+  'Só pode ser usado nos primeiros 5 s após entrar em batalha; o simulador não mede esse intervalo.': 'Only works in the first 5 s after entering battle; the simulator does not track this interval.',
+  'A Velocidade relativa ao nível acelera ou desacelera o preparo comum em até 15%. Recargas e custos são estimativas; a fórmula completa da engine não está disponível. O aviso de área indica o tempo programado antes do impacto, que pode incluir outras animações. A recarga do golpe corre após a execução e a recarga global limita o uso de outro golpe. Paralisia e Quick Claw alteram a recarga.': 'Level-normalized relative Speed accelerates or slows normal preparation by up to 15%. Cooldowns and costs are estimates; the complete engine formula is unavailable. Area warnings indicate the programmed time before impact, which may include other animations. Move cooldown starts after execution and global cooldown limits other moves. Paralysis and Quick Claw affect cooldown.',
 };

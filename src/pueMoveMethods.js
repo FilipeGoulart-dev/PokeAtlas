@@ -20,3 +20,27 @@ export function moveMethodRows(record) {
     return { id, labels, confirmed: Boolean(proven(evidence)), evidence };
   });
 }
+
+// Reverse index for reference only; never promotes compatibility into legal builds.
+export function pueLearnersOf(moveId, en = false) {
+  return Object.entries(battle.species).flatMap(([id, base]) =>
+    [base, ...gameMoveForms(id)].flatMap((record) => {
+      const levels = record.learnset.filter(([, knownMove]) => knownMove === moveId)
+        .map(([level]) => level === 1 ? (en ? 'Start' : 'Início') : (en ? 'Lv. ' : 'Nv. ') + level);
+      const row = moveMethodRows(record).find((entry) => entry.id === moveId);
+      const evidence = row?.evidence ?? {};
+      const labels = [];
+      if (evidence.tm?.length) labels.push((en ? 'TM compatibility: ' : 'Compatibilidade com TM: ') + evidence.tm.map(id => id.toUpperCase().replace('_ROAR', '')).join(', '));
+      if (evidence.tutor) labels.push(en ? 'Tutor compatibility' : 'Compatibilidade com tutor');
+      if (evidence.evolution) labels.push(en ? 'Evolution move' : 'Golpe de evolução');
+      if (evidence.tmUnconfirmed) labels.push(en ? 'TM method unconfirmed' : 'Método por TM não confirmado');
+      if (row && !labels.length) labels.push(en ? 'Method unconfirmed' : 'Método não confirmado');
+      if (!levels.length && !row) return [];
+      return [{
+        id: Number(id),
+        formName: record === base ? null : record.name,
+        methods: [...new Set([...levels, ...labels])],
+        source: 'PUE ' + evidenceVersion,
+      }];
+    }));
+}

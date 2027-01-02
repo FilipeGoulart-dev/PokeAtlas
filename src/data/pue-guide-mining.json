@@ -1,370 +1,484 @@
 {
   "pedreira": [
     {
+      "id": "hard_stone",
       "name": "Hard Stone",
-      "chance": 21.67,
+      "weight": 26,
+      "minLevel": 0,
       "min": 1,
       "max": 1
     },
     {
+      "id": "soft_sand",
       "name": "Soft Sand",
-      "chance": 18.33,
+      "weight": 22,
+      "minLevel": 0,
       "min": 1,
       "max": 1
     },
     {
+      "id": "stardust",
       "name": "Stardust",
-      "chance": 13.33,
+      "weight": 16,
+      "minLevel": 0,
       "min": 1,
       "max": 2
     },
     {
+      "id": "everstone",
       "name": "Everstone",
-      "chance": 1.67,
+      "weight": 2,
+      "minLevel": 5,
       "min": 1,
       "max": 1
     },
     {
+      "id": "pearl",
       "name": "Pearl",
-      "chance": 6.67,
+      "weight": 8,
+      "minLevel": 5,
       "min": 1,
       "max": 1
     },
     {
+      "id": "star_piece",
       "name": "Star Piece",
-      "chance": 4.17,
+      "weight": 5,
+      "minLevel": 10,
       "min": 1,
       "max": 1
     },
     {
+      "id": "nugget",
       "name": "Nugget",
-      "chance": 3.33,
+      "weight": 4,
+      "minLevel": 15,
       "min": 1,
       "max": 1
     },
     {
+      "id": "fire_stone",
       "name": "Fire Stone",
-      "chance": 1.67,
+      "weight": 2,
+      "minLevel": 20,
       "min": 1,
       "max": 1
     },
     {
+      "id": "thunder_stone",
       "name": "Thunder Stone",
-      "chance": 1.67,
+      "weight": 2,
+      "minLevel": 20,
       "min": 1,
       "max": 1
     },
     {
+      "id": "water_stone",
       "name": "Water Stone",
-      "chance": 1.67,
+      "weight": 2,
+      "minLevel": 20,
       "min": 1,
       "max": 1
     },
     {
+      "id": "leaf_stone",
       "name": "Leaf Stone",
-      "chance": 1.67,
+      "weight": 2,
+      "minLevel": 20,
       "min": 1,
       "max": 1
     },
     {
+      "id": "helix_fossil",
       "name": "Helix Fossil",
-      "chance": 0.83,
+      "weight": 1,
+      "minLevel": 25,
       "min": 1,
       "max": 1
     },
     {
+      "id": "dome_fossil",
       "name": "Dome Fossil",
-      "chance": 0.83,
+      "weight": 1,
+      "minLevel": 25,
       "min": 1,
       "max": 1
     },
     {
+      "id": "old_amber",
       "name": "Old Amber",
-      "chance": 0.83,
+      "weight": 1,
+      "minLevel": 25,
       "min": 1,
       "max": 1
     },
     {
+      "id": "moon_stone",
       "name": "Moon Stone",
-      "chance": 1.67,
+      "weight": 2,
+      "minLevel": 22,
       "min": 1,
       "max": 1
     },
     {
+      "id": "sun_stone",
       "name": "Sun Stone",
-      "chance": 0.83,
+      "weight": 1,
+      "minLevel": 22,
       "min": 1,
       "max": 1
     },
     {
+      "id": "shiny_stone",
       "name": "Shiny Stone",
-      "chance": 0.83,
+      "weight": 1,
+      "minLevel": 25,
       "min": 1,
       "max": 1
     },
     {
+      "id": "dusk_stone",
       "name": "Dusk Stone",
-      "chance": 0.83,
+      "weight": 1,
+      "minLevel": 25,
       "min": 1,
       "max": 1
     },
     {
+      "id": "dawn_stone",
       "name": "Dawn Stone",
-      "chance": 0.83,
+      "weight": 1,
+      "minLevel": 25,
       "min": 1,
       "max": 1
     },
     {
+      "id": "ice_stone",
       "name": "Ice Stone",
-      "chance": 0.83,
+      "weight": 1,
+      "minLevel": 22,
       "min": 1,
       "max": 1
     },
     {
+      "id": "oval_stone",
       "name": "Oval Stone",
-      "chance": 0.83,
+      "weight": 1,
+      "minLevel": 15,
       "min": 1,
       "max": 1
     }
   ],
   "caverna": [
     {
+      "id": "hard_stone",
       "name": "Hard Stone",
-      "chance": 16.85,
+      "weight": 22,
+      "minLevel": 0,
       "min": 1,
       "max": 1
     },
     {
+      "id": "stardust",
       "name": "Stardust",
-      "chance": 15.32,
+      "weight": 20,
+      "minLevel": 0,
       "min": 1,
       "max": 2
     },
     {
+      "id": "star_piece",
       "name": "Star Piece",
-      "chance": 6.13,
+      "weight": 8,
+      "minLevel": 10,
       "min": 1,
       "max": 1
     },
     {
+      "id": "everstone",
       "name": "Everstone",
-      "chance": 1.53,
+      "weight": 2,
+      "minLevel": 5,
       "min": 1,
       "max": 1
     },
     {
+      "id": "nugget",
       "name": "Nugget",
-      "chance": 4.59,
+      "weight": 6,
+      "minLevel": 15,
       "min": 1,
       "max": 1
     },
     {
+      "id": "soft_sand",
       "name": "Soft Sand",
-      "chance": 10.72,
+      "weight": 14,
+      "minLevel": 0,
       "min": 1,
       "max": 1
     },
     {
+      "id": "pearl",
       "name": "Pearl",
-      "chance": 4.59,
+      "weight": 6,
+      "minLevel": 5,
       "min": 1,
       "max": 1
     },
     {
+      "id": "rare_candy",
       "name": "Rare Candy",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 35,
       "min": 1,
       "max": 1
     },
     {
+      "id": "moon_stone",
       "name": "Moon Stone",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 22,
       "min": 1,
       "max": 1
     },
     {
+      "id": "dusk_stone",
       "name": "Dusk Stone",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 25,
       "min": 1,
       "max": 1
     },
     {
+      "id": "ice_stone",
       "name": "Ice Stone",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 22,
       "min": 1,
       "max": 1
     },
     {
+      "id": "linking_cord",
       "name": "Linking Cord",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "metal_coat",
       "name": "Metal Coat",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "kings_rock",
       "name": "King's Rock",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "protector",
       "name": "Protector",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "electirizer",
       "name": "Electirizer",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "magmarizer",
       "name": "Magmarizer",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "up_grade",
       "name": "Up-Grade",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "dubious_disc",
       "name": "Dubious Disc",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "reaper_cloth",
       "name": "Reaper Cloth",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "razor_claw",
       "name": "Razor Claw",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "razor_fang",
       "name": "Razor Fang",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "deep_sea_tooth",
       "name": "Deep Sea Tooth",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "deep_sea_scale",
       "name": "Deep Sea Scale",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "prism_scale",
       "name": "Prism Scale",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
-      "name": "Sachet",
-      "chance": 0.77,
-      "min": 1,
-      "max": 1
-    },
-    {
+      "id": "whipped_dream",
       "name": "Whipped Dream",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "dragon_scale",
       "name": "Dragon Scale",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "black_augurite",
       "name": "Black Augurite",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "peat_block",
       "name": "Peat Block",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "metal_alloy",
       "name": "Metal Alloy",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "sweet_apple",
       "name": "Sweet Apple",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "tart_apple",
       "name": "Tart Apple",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "syrupy_apple",
       "name": "Syrupy Apple",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "cracked_pot",
       "name": "Cracked Pot",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "unremarkable_teacup",
       "name": "Unremarkable Teacup",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "auspicious_armor",
       "name": "Auspicious Armor",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "malicious_armor",
       "name": "Malicious Armor",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "scroll_of_darkness",
       "name": "Scroll of Darkness",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     },
     {
+      "id": "scroll_of_waters",
       "name": "Scroll of Waters",
-      "chance": 0.77,
+      "weight": 1,
+      "minLevel": 30,
       "min": 1,
       "max": 1
     }

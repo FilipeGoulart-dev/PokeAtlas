@@ -141,7 +141,7 @@ test('creche: vazia no fixture, casal reconhecido e compatibilidade por grupo de
   assert.deepEqual(couple.campos, [{ key: 'dias', value: 1 }]);
   const compatibility = daycareCompatibility(couple.mons, catalogueById);
   assert.equal(compatibility.compativel, true);
-  assert.ok(compatibility.sharedGroups.includes('grass'));
+  assert.ok(compatibility.sharedGroups.includes('plant'));
 
   const sameGender = daycareCompatibility(
     couple.mons.map((mon) => ({ ...mon, gender: 'male' })),
@@ -181,4 +181,11 @@ test('avisos de golpes separam status (esperado) de learnset divergente', () => 
   assert.match(pidgeotto.warnings.join(' '), /Air Slash/);
   assert.match(pidgeotto.warnings.join(' '), /base de batalha do PUE 1\.0\.14/);
   assert.match(pidgeotto.warnings.join(' '), /atualizar a base de batalha da wiki/);
+});
+
+test('Creche pessoal usa flags do PUE e o determinante real do casal',()=>{
+  for(const id of [489,490]) {const d=daycareCompatibility([{id,gender:'genderless'},{id:132,gender:'genderless'}]);assert.equal(d.compativel,false);assert.deepEqual(d.offspringIds,[]);}
+  assert.deepEqual(daycareCompatibility([{id:25,gender:'male'},{id:39,gender:'female'}]).offspringIds,[174]);
+  assert.deepEqual(daycareCompatibility([{id:132,gender:'genderless'},{id:25,gender:'male'}]).offspringIds,[172]);
+  assert.equal(daycareCompatibility([{id:25,gender:null},{id:39,gender:'female'}]),null);
 });

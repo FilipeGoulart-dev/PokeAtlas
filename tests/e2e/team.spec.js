@@ -140,10 +140,10 @@ test('monta a equipe pela ficha e pelo seletor, com análise e melhor build', as
   await page.getByRole('button', { name: 'Ver detalhes de Charizard', exact: true }).click();
   await page.getByRole('tab', { name: 'Melhor build', exact: true }).click();
   await expect(page.locator('.build-summary')).toContainText('Atacante especial veloz');
-  // Simulador de naturezas: abre na ideal do PUE para o Charizard (Modest, regra do jogo).
-  await expect(page.getByLabel('Natureza do simulador')).toHaveValue('modest');
-  await expect(page.locator('.build-summary')).toContainText('Natureza ideal no PUE');
-  await expect(page.locator('.build-stats')).toContainText('177');
+  // Simulador abre na natureza coerente com o perfil veloz do Charizard.
+  await expect(page.getByLabel('Natureza do simulador')).toHaveValue('timid');
+  await expect(page.locator('.build-summary')).toContainText('Natureza e EVs alinhados');
+  await expect(page.locator('.build-stats')).toContainText('161');
   await expect(page.locator('.suggested-moves li')).toHaveCount(4);
   // Segunda aba de golpes sugeridos (curadoria alternativa).
   await expect(page.locator('.suggested-moves-switch')).toBeAttached();
@@ -253,15 +253,16 @@ test('sugestões para completar 2.0: pool obtenível e cartão compacto que expa
   for (const card of await cards.all()) {
     await expect(card).toHaveAttribute('aria-expanded', 'false');
     await expect(card.locator('.suggestion-details')).toHaveCount(0);
-    await expect(card).not.toContainText('Natureza ideal no PUE:');
+    await expect(card).not.toContainText('Natureza sugerida pelo perfil:');
   }
-  await expect(page.locator('.source-note')).toContainText('obtenção documentada no PUE');
+  await expect(page.locator('.source-note')).toContainText('obtenção documentada');
   // Clicar no cartão EXPANDE: aparecem todas as razões, golpes, natureza
   // ideal e a rota de obtenção (sempre documentada, com o portão ativo).
   await first.click();
   await expect(first).toHaveAttribute('aria-expanded', 'true');
   const details = first.locator('.suggestion-details');
-  await expect(details).toContainText('Natureza ideal no PUE:');
+  await expect(details).toContainText('Natureza sugerida pelo perfil:');
+  await expect(details).toContainText('Natureza histórica de espécime ideal (resgate/NPC):');
   await expect(details).toContainText('Golpes:');
   await expect(details.locator('.suggestion-obtain')).toContainText(
     /Onde pegar:|Encontro especial:|Pesca:|Como obter:/,
@@ -349,7 +350,7 @@ test('simulador PUE distingue preparo, aviso de área e recarga', async ({ page 
   const attacker = page.getByRole('article', { name: 'Configuração do Pokémon A' });
   const move = page.getByLabel('Golpe de Charizard');
   const times = page.locator('.pue-move-timing').first();
-  await expect(times.locator('dd')).toHaveText(['0,29 s', '4 s', '0,5 s']);
+  await expect(times.locator('dd')).toHaveText(['0,28 s', '4 s', '0,5 s']);
   await attacker.getByText('Ajustes de Charizard').click();
   await attacker.getByLabel('Estágio de Velocidade').selectOption('2');
   await expect(times.locator('dd')).toHaveText(['0,26 s', '4 s', '0,5 s']);

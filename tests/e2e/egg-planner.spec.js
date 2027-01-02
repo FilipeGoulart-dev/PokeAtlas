@@ -11,8 +11,8 @@ test('planejador mostra Pichu e 60% de oculta com mãe Pikachu + Ditto', async (
     'aria-selected',
     'true',
   );
-  await expect(page.getByLabel('Mãe', { exact: true })).toHaveValue('25');
-  await expect(page.getByLabel('Pai', { exact: true })).toHaveValue('132');
+  await expect(page.getByLabel('Pokémon A', { exact: true })).toHaveValue('25');
+  await expect(page.getByLabel('Pokémon B', { exact: true })).toHaveValue('132');
   await expect(page.locator('.egg-result')).toContainText('Casal compatível');
   await expect(page.locator('.egg-result')).toContainText('Pichu');
   await expect(page.locator('.egg-result')).toContainText('Lightning Rod (oculta)');
@@ -30,7 +30,16 @@ test('busca inversa abre pelo alvo e explica a rota da oculta', async ({ page })
 
 test('casal incompatível explica o motivo', async ({ page }) => {
   await page.goto('/#ovos');
-  await page.getByLabel('Pai', { exact: true }).selectOption('4');
+  await page.getByLabel('Pokémon B', { exact: true }).selectOption('4');
   await expect(page.locator('.egg-result')).toContainText('Este casal não gera ovo.');
   await expect(page.locator('.egg-result')).toContainText('não têm grupo de ovo em comum');
+});
+
+test('sexo real invertido usa fêmea B e gera Igglybuff',async({page})=>{
+  await page.goto('/#ovos');
+  await page.getByLabel('Pokémon B',{exact:true}).selectOption('39');
+  await page.getByLabel('Sexo — Pokémon A',{exact:true}).selectOption('male');
+  await page.getByLabel('Sexo — Pokémon B',{exact:true}).selectOption('female');
+  await expect(page.locator('.egg-result')).toContainText('Igglybuff');
+  await expect(page.locator('.egg-result')).not.toContainText('Pichu');
 });

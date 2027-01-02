@@ -23,10 +23,10 @@ test('miniaturas de Kanto e das outras gerações usam a mesma fonte estática n
 }) => {
   await mockSprites(page);
   await page.goto('/#breeding');
-  const parent = page.getByRole('combobox', { name: 'Pokémon depositado', exact: true });
-  for (const id of [1, 151, 152, 208, 443]) {
+  const parent = page.getByRole('combobox', { name: 'Pokémon A', exact: true });
+  for (const id of [1, 25, 152, 208, 443]) {
     await parent.selectOption(String(id));
-    const img = page.locator('.daycare-parent img');
+    const img = page.locator('.daycare-parent img').first();
     await expect(img).toHaveAttribute('src', new RegExp('/' + id + '\\.((webp)|(png))$'));
   }
   await page.goto('/#map-pba');
@@ -76,8 +76,8 @@ test('sem reservas locais, miniaturas modernas mostram o ícone de reserva após
 }) => {
   await page.route('https://assets.pokestats.gg/**', (route) => route.abort());
   await page.goto('/#breeding');
-  await page.getByRole('combobox', { name: 'Pokémon depositado', exact: true }).selectOption('152');
-  const sprite = page.locator('.daycare-parent img');
+  await page.getByRole('combobox', { name: 'Pokémon A', exact: true }).selectOption('152');
+  const sprite = page.locator('.daycare-parent img').first();
   await expect(sprite).toHaveAttribute('src', '/favicon.svg');
   await expect
     .poll(() => sprite.evaluate((img) => img.complete && img.naturalWidth > 0))

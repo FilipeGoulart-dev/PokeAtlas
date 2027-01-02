@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import PokemonSprite from './PokemonSprite.jsx';
 import SaveStatusChip from './SaveStatusChip.jsx';
-import { breedingCatalogue, EGG_GROUP_NAMES } from '../breeding.js';
+import { EGG_GROUP_LABELS } from '../eggPlanner.js';
 import { daycareSpecies, daycareVersion } from '../pueDaycare.js';
 import { FAIXA_LABELS, normalizeSearchText } from '../pueProgress.js';
 import {
@@ -484,24 +484,15 @@ export function DaycareTalents({ saveResumo = null, navigate, talentPlan }) {
   const level = talentPlan?.level ?? localLevel;
   const setLevel = talentPlan?.setLevel ?? setLocalLevel;
   const planned = ranks ?? current.ranks;
-  const catalogueById = useMemo(
-    () => new Map(breedingCatalogue.map((entry) => [entry.id, entry])),
-    [],
-  );
-  const compatibility = useMemo(
-    () => daycareCompatibility(daycare.mons, catalogueById),
-    [daycare.mons, catalogueById],
-  );
+  const compatibility=useMemo(()=>daycareCompatibility(daycare.mons),[daycare.mons]);
   if (!saveResumo) return <NoSave navigate={navigate} />;
   const tree = talentTrees[treeName];
   const spent = talentPoints(planned);
   const trainerLevel = Number(level);
   const validLevel = Number.isInteger(trainerLevel) && trainerLevel >= 1 && trainerLevel <= 50;
   const remaining = validLevel ? trainerLevel - spent : Number.POSITIVE_INFINITY;
-  const eggSpecies =
-    daycare.mons.length === 2
-      ? daycare.mons.map((mon) => (mon.id ? daycareSpecies[mon.id] : null)).find(Boolean)
-      : null;
+  const eggSpecies=compatibility?.compativel ? compatibility.offspringIds.map(id=>daycareSpecies[id]?.name).filter(Boolean) : [];
+
   return (
     <div className="save-personal daycare-talents">
       <section className="daycare-talents-intro" aria-labelledby="daycare-talents-guide-title">
@@ -535,7 +526,7 @@ export function DaycareTalents({ saveResumo = null, navigate, talentPlan }) {
         </h3>
         <p className="save-progress-note daycare-section-intro">
           A Creche guarda até dois Pokémon. Um casal compatível (ou um Pokémon com Ditto) pode gerar
-          um ovo; a espécie do filhote segue a família da mãe. Esta página lê apenas o resumo
+          um ovo; a espécie do filhote segue a família da fêmea ou do parceiro de Ditto. Esta página lê apenas o resumo
           importado, então qualquer mudança feita no jogo aparece depois de reimportar o save.
         </p>
         {daycare.vazia ? (
@@ -603,10 +594,10 @@ export function DaycareTalents({ saveResumo = null, navigate, talentPlan }) {
                 <strong>{compatibility.compativel ? 'compatível' : 'não gera ovo'}</strong> —{' '}
                 {compatibility.motivo}
                 {compatibility.sharedGroups.length
-                  ? ` Grupos em comum: ${compatibility.sharedGroups.map((group) => EGG_GROUP_NAMES[group] ?? group).join(', ')}.`
+                  ? ` Grupos em comum: ${compatibility.sharedGroups.map((group) => EGG_GROUP_LABELS[group] ?? group).join(', ')}.`
                   : ''}
-                {eggSpecies
-                  ? ` Espécie do ovo pela mãe no modelo da Creche (PUE ${daycareVersion}): ${eggSpecies.name}.`
+                {eggSpecies.length
+                  ? ` Espécie possível do ovo (PUE ${daycareVersion}): ${eggSpecies.join(' / ')}.`
                   : ''}
               </p>
             ) : (
@@ -620,9 +611,7 @@ export function DaycareTalents({ saveResumo = null, navigate, talentPlan }) {
           </>
         )}
         <p className="save-progress-note">
-          Regras conferidas no jogo (PUE 1.0.11): ovo só de casal compatível ou Ditto; filhote da
-          família da mãe; 0,5–1 dia do jogo (mesma espécie) ou 0,75–1,25 (espécies
-          diferentes/Ditto); ovo choca em 1.280 passos. O simulador de herança de IVs fica em{' '}
+          Regras da Creche revalidadas no PUE 1.4.0c: ovo só de casal compatível ou Ditto; filhote da família da fêmea ou parceiro de Ditto; 0,5–1 dia do jogo (mesma espécie) ou 0,75–1,25 (espécies diferentes/Ditto). Fila de até cinco ovos; com a fila cheia, a produção para. 1.280 passos para chocar é referência histórica. O simulador de herança de IVs fica em{' '}
           <strong>PokeCriação</strong> e o casal/Habilidade Oculta no{' '}
           <strong>Planejador de ovos</strong>. Tempo até o ovo do casal atual: a informar — o resumo
           não guarda esse relógio de forma documentada.

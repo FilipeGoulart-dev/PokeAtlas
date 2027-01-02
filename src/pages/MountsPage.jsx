@@ -4,6 +4,7 @@ import { pokemonSprite, useSpriteFallback } from '../pokemonSprites.js';
 import {
   MOUNTS,
   MOUNTS_VERSION,
+  MOUNTS_DATA_VERSION,
   TERRAINS,
   TERRAIN_LABEL,
   bestMounts,
@@ -11,6 +12,8 @@ import {
   formatSpeed,
   unlockText,
 } from '../mounts.js';
+import exploration from '../data/pue-exploration.json' with { type: 'json' };
+import { getStoredLang } from '../i18n.js';
 import './MountsPage.css';
 
 // Guia de Montarias (#montarias): as 81 espécies montáveis do PUE 1.3.0.
@@ -26,6 +29,7 @@ const SITUATIONS = [
 ];
 
 export default function MountsPage({ onPokemon }) {
+  const en = getStoredLang() === 'en';
   const [terreno, setTerreno] = useState('todas');
   const [busca, setBusca] = useState('');
   const [ordem, setOrdem] = useState('rapidas');
@@ -36,15 +40,13 @@ export default function MountsPage({ onPokemon }) {
     <section className="mounts-page">
       <header className="mounts-hero">
         <span className="mounts-kicker">
-          <Compass size={15} /> EXPLORAÇÃO · PUE {MOUNTS_VERSION}
+          <Compass size={15} /> {en ? "EXPLORATION" : "EXPLORAÇÃO"} · PUE {MOUNTS_DATA_VERSION}
         </span>
         <h1>Guia de Montarias</h1>
         <p>
-          {MOUNTS.length} Pokémon podem ser montados no Pokémon Ultimate Evolved — e montar não
-          pede item nem evento especial: basta ter o Pokémon na sua equipe. O que destrava é o{' '}
-          <strong>terreno</strong>: em terra é livre, entrar na água pede a{' '}
-          <strong>Insígnia da Alma (Fuchsia)</strong> e voar pede a{' '}
-          <strong>Insígnia do Vulcão (Cinnabar)</strong>.
+          {en
+            ? `${MOUNTS.length} rideable Pokémon are documented. Historically documented unlocks: land needs no badge, water requires the Soul Badge (Fuchsia), and flight requires the Volcano Badge (Cinnabar). Riding requires the Pokémon on the team. The core unlock scripts were not available for revalidation in 1.4.0c.`
+            : `${MOUNTS.length} Pokémon montáveis documentados. Desbloqueios documentados anteriormente: terra sem insígnia, água com a Insígnia da Alma (Fuchsia), voo com a Insígnia do Vulcão (Cinnabar). Para montar é necessário ter o Pokémon na equipe. Os scripts centrais de desbloqueio não estavam disponíveis para revalidação em 1.4.0c.`}
         </p>
         <p className="mounts-note">
           Para saber onde capturar ou como evoluir cada espécie, abra a ficha dela na Pokédex —
@@ -52,6 +54,12 @@ export default function MountsPage({ onPokemon }) {
         </p>
       </header>
 
+      <p className="mounts-note">
+        {en
+          ? `Diving: ${exploration.diving.length} compatible Pokémon; requires surfing (not flying), the Marsh Badge and the Gyarados event at the cape. Three dive spots lie near Cerulean (Routes 24/25). Underwater speed is 75% of surface speed.`
+          : `Mergulho: ${exploration.diving.length} Pokémon compatíveis; exige estar surfando (não voando), a Insígnia do Pântano e o evento do Gyarados do cabo. São três pontos de mergulho perto de Cerulean (Rotas 24/25). A velocidade subaquática é 75% da velocidade de superfície.`}
+        {' '}<a href="#guide">{en ? 'Journey guide' : 'Guia da Jornada'}</a>
+      </p>
       <h2 className="mounts-h2">
         <Trophy size={19} /> Melhor montaria para cada situação
       </h2>
@@ -117,7 +125,7 @@ export default function MountsPage({ onPokemon }) {
         </label>
       </div>
       <p className="mounts-count" role="status">
-        Mostrando {list.length} de {MOUNTS.length} montarias
+        {en ? `Showing ${list.length} of ${MOUNTS.length} mounts` : `Mostrando ${list.length} de ${MOUNTS.length} montarias`}
       </p>
       {list.length === 0 ? (
         <p className="mounts-empty">Nenhuma montaria encontrada com esses filtros.</p>
@@ -151,15 +159,16 @@ export default function MountsPage({ onPokemon }) {
                 <strong>{formatSpeed(mount.speed)}</strong>
               </p>
               <p className="mounts-card-obtain">
-                <strong>Como montar:</strong> tenha um {mount.name} na equipe. {unlockText(mount)}
+                <strong>{en ? 'How to ride:' : 'Como montar:'}</strong> {en ? `Have ${mount.name} on the team.` : `Tenha um ${mount.name} na equipe.`} {unlockText(mount)}
               </p>
             </article>
           ))}
         </div>
       )}
       <p className="mounts-note">
-        Velocidades e terrenos conferidos nos arquivos do jogo (PUE {MOUNTS_VERSION}). Para
-        comparar: andar a pé faz 3,0 m/s e correr, 5,0 m/s.
+        {en
+          ? `Mount names, surface speeds and modes from PUE ${MOUNTS_VERSION}, revalidated in ${MOUNTS_DATA_VERSION}. Walking: 3.0 m/s; running: 5.0 m/s. Flying is defined by a separate game flag; it is not a land-only mount.`
+          : `Nomes, velocidades de superfície e modos da base PUE ${MOUNTS_VERSION}, revalidados em ${MOUNTS_DATA_VERSION}. A pé: 3,0 m/s; correndo: 5,0 m/s. Voo é definido por um campo separado do jogo; não é montaria somente terrestre.`}
       </p>
     </section>
   );

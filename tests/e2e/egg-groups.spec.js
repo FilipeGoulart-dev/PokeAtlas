@@ -23,7 +23,7 @@ test('rota #grupos cai no Planejador, com a referência de grupos na mesma pági
   await expect(reference.getByRole('heading', { name: 'Grupos de ovo' })).toBeVisible();
   // Selo honesto da fonte: pue_creche.json do PUE 1.0.11, igual ao oficial.
   await expect(reference.getByText(/pue_creche\.json/).first()).toBeVisible();
-  await expect(reference.getByText(/idênticos aos oficiais \(PokeAPI\)/)).toBeVisible();
+  await expect(reference.getByText(/revalidados em 1.4.0c/)).toBeVisible();
   // Regras reais da Creche (creche.gd): Ditto curinga e 1.280 passos.
   await expect(reference.getByText('Ditto, o curinga')).toBeVisible();
   await expect(reference.getByText(/1\.280 passos/)).toBeVisible();
@@ -61,18 +61,18 @@ test('seletores do Planejador mostram os grupos e destacam o grupo em comum', as
   await expect(panel.locator('.egg-result')).toContainText('Casal compatível');
 
   // Pai Pikachu: os dois grupos são compartilhados e ganham destaque.
-  await page.getByLabel('Pai', { exact: true }).selectOption('25');
+  await page.getByLabel('Pokémon B', { exact: true }).selectOption('25');
   await expect(pickers.nth(1).locator('.egg-group-chip.is-shared')).toHaveCount(2);
 
   // Pai Charmander (Monstro + Dragão): nenhum grupo em comum, sem destaque,
   // e o veredito explica o motivo.
-  await page.getByLabel('Pai', { exact: true }).selectOption('4');
+  await page.getByLabel('Pokémon B', { exact: true }).selectOption('4');
   await expect(pickers.nth(0).locator('.egg-group-chip.is-shared')).toHaveCount(0);
   await expect(panel.locator('.egg-result')).toContainText('Este casal não gera ovo.');
   await expect(panel.locator('.egg-result')).toContainText('não têm grupo de ovo em comum');
 
   // Mãe Mewtwo: o bloqueio de lendário aparece no veredito.
-  await page.getByLabel('Mãe', { exact: true }).selectOption('150');
+  await page.getByLabel('Pokémon A', { exact: true }).selectOption('150');
   await expect(panel.locator('.egg-result')).toContainText('lendário ou mítico não gera ovo');
 });
 

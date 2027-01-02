@@ -20,7 +20,7 @@ test('os atalhos do guia e da ficha preservam os destinos e a espécie', async (
   await page.getByRole('button', { name: 'Ver detalhes de Pikachu' }).click();
   await page.getByRole('tab', { name: 'Onde encontrar' }).click();
   await page.getByRole('button', { name: 'Simular Pikachu no PokeCriação' }).click();
-  await expect(page.getByRole('combobox', { name: 'Pokémon depositado' })).toHaveValue('25');
+  await expect(page.getByRole('combobox', { name: 'Pokémon A' })).toHaveValue('25');
   await expect(page.locator('.daycare-egg')).toContainText('Pichu');
 });
 

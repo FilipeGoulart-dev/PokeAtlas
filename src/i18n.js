@@ -191,7 +191,7 @@ const PATTERNS = [
     /^São ([\d.,]+) s de regeneração até o limite\.$/,
     (_, seconds) => `That is ${seconds} s of regeneration up to the limit.`,
   ],
-  [/^· Velocidade de preparo \+([\d.,]+)%$/, (_, pct) => `· Cast speed +${pct}%`],
+  [/^· Velocidade de preparo ([+-][\d.,]+)%$/, (_, pct) => `· Cast speed ${pct}%`],
   [/^· Chance de crítico ([\d.,]+)%$/, (_, pct) => `· Critical hit chance ${pct}%`],
   [/^\/s até$/, () => '/s until'],
   [/^Evolução: (true|false)$/, (_, value) => `Evolution: ${value}`],

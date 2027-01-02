@@ -173,11 +173,6 @@ function ReferenceTable({ caption, columns, rows }) {
   );
 }
 
-const percent = new Intl.NumberFormat('pt-BR', {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
 export function ExplorationTopics({ mealsPerDay }) {
   return (
     <>
@@ -187,26 +182,25 @@ export function ExplorationTopics({ mealsPerDay }) {
         image="items/old-amber.png"
       >
         <p>
-          Mineração, colheita e culinária são atividades abertas a qualquer treinador. A culinária
-          usa os talentos de Cuidador para desbloquear pratos.
+          Os veios e arbustos antigos têm achados comuns acessíveis a todo treinador. Materiais
+          raros exigem o nível de Mineração ou Botânica indicado. A culinária é livre, e os talentos
+          de Cuidador desbloqueiam pratos.
         </p>
         <p>
-          Interaja com os veios usando <kbd>E</kbd>. Em 15% das tentativas, em vez do achado, um
-          Pokémon que dormia na pedra acorda e luta: Geodude (10% por tentativa) ou Sandshrew (5%),
-          nos níveis 8 a 11. A emboscada só acontece com um Pokémon saudável no time, e o veio é
-          consumido nos dois desfechos — achado ou luta. A reposição ocorre após 30 minutos de
-          tempo jogado (o relógio do PC não conta).
+          Interaja com o veio. Na configuração padrão, há 15% de chance de emboscada se houver
+          Pokémon saudável e uma batalha for possível: Geodude (10%) ou Sandshrew (5%), níveis 8 a
+          11. O veio é consumido em ambos os desfechos e se repõe após 30 minutos jogados. O achado
+          rende 26 XP bruto ao Minerador ativo; a emboscada não rende esse XP.
         </p>
         <p>
-          As chances das tabelas abaixo já são as efetivas por veio: já descontam a emboscada de
-          15%. Sem um Pokémon saudável no time, não há emboscada e as chances de cada item são um
-          pouco maiores.
+          Os pesos abaixo não são porcentagens. A chance efetiva é o peso do item dividido pela soma
+          dos pesos elegíveis, vezes 85% se a emboscada padrão puder ocorrer, ou 100% se não puder
+          ocorrer.
         </p>
         <p>
-          Os achados raros dos veios são filtrados pelo nível da profissão Mineração. Sem a
-          profissão ou sem o nível necessário, o veio entrega apenas os achados comuns — o jogo
-          avisa que há algo mais fundo que só quem é Minerador consegue tirar. As chances
-          exibidas nas tabelas abaixo não mudam.
+          O jogo exclui achados que não têm ficha de item ou exigem nível maior que o seu, então as
+          chances mudam. Sem Mineração, apenas Hard Stone, Soft Sand e Stardust são elegíveis. Use o
+          planejador para a chance no seu nível.
         </p>
         <ul>
           <li>Pedreira Velha, ao norte de Pewter · 5 veios.</li>
@@ -219,18 +213,19 @@ export function ExplorationTopics({ mealsPerDay }) {
             caption={
               area === 'pedreira' ? 'Achados da Pedreira Velha' : 'Achados dos veios de caverna'
             }
-            columns={['Item', 'Chance por veio', 'Quantidade']}
-            rows={drops.map(({ name, chance, min, max }) => [
+            columns={['Item', 'Peso', 'Nível mínimo de Mineração', 'Quantidade']}
+            rows={drops.map(({ name, weight, minLevel, min, max }) => [
               name,
-              percent.format(chance) + '%',
+              weight,
+              minLevel,
               min === max ? min : min + '–' + max,
             ])}
           />
         ))}
         <p>
-          Use <kbd>E</kbd> para colher de 1 a 3 frutas. A maioria dos arbustos repõe em 20 minutos
-          reais. Os de frutas mais raras podem demorar até 90 minutos. Cogumelos reaparecem no
-          próximo dia do jogo.
+          Arbustos: 1 a 3 frutas por padrão, mais 1 para quem exerce Botânica. Sitrus e Leppa exigem
+          nível 5, Lum nível 15. O tempo padrão é 20 minutos jogados, mas pode variar por arbusto.
+          Botânico ativo recebe 16 XP bruto por colheita.
         </p>
         <p>
           <a href="#items">Consultar itens de evolução e materiais</a>
@@ -679,11 +674,8 @@ export function ProgressionTopics({ talentPlan, saveResumo }) {
         image="sprites/133.png"
       >
         <p>
-          O PUE usa as <strong>25 naturezas oficiais</strong>, com os nomes em inglês e o efeito
-          clássico: uma aumenta um atributo em <strong>10%</strong> e reduz outro em{' '}
-          <strong>10%</strong>; o HP nunca muda. A fórmula é a oficial:{' '}
-          <code data-i18n-text>⌊(2 × base + IV + ⌊EV ÷ 4⌋) × nível ÷ 100⌋</code>, com +5 e o ajuste da natureza nos
-          demais atributos (no HP, +nível +10, sem natureza).
+          O catálogo usa as 25 naturezas oficiais. A ferramenta estima os atributos com +10% e −10% nos atributos correspondentes, sem alterar HP. A fórmula histórica é:
+          {' '}<code data-i18n-text>⌊(2 × base + IV + ⌊EV ÷ 4⌋) × nível ÷ 100⌋</code>, com +5 e ajuste de natureza nos demais atributos (no HP, +nível +10, sem natureza).
         </p>
         <ReferenceTable
           caption="As 25 naturezas do PUE"
@@ -717,27 +709,17 @@ export function ProgressionTopics({ talentPlan, saveResumo }) {
           ]}
         />
         <p>
-          <strong>Natureza ideal (regra do jogo).</strong> O PUE tem uma noção própria de natureza
-          perfeita, a mesma que ele aplica aos espécimes de resgate (o "bom espécime"): sobe o maior
-          entre Ataque e Atq. Esp. (empate vai para o físico); a Velocidade só sobe se for{' '}
-          <em>maior</em> que os dois ataques; e quem desce é sempre o ataque não usado — nunca uma
-          defesa. Por isso a natureza ideal de qualquer espécie é sempre Adamant, Modest, Jolly ou
-          Timid. A aba <strong>Melhor build</strong> da ficha de cada Pokémon abre justamente nela,
-          num simulador para testar as 25.
+          A referência histórica de espécime ideal (resgate/NPC) privilegia Ataque ou Atq. Esp. (empate favorece o físico), ou Velocidade se superar ambos; reduz o ataque não usado. Isso não define uma melhor natureza universal. Na aba Melhor build, natureza e EVs seguem o perfil estratégico: ofensivo, defensivo, misto ou de apoio. Velocidade influencia mobilidade, preparo e esquiva no combate em tempo real, não a ordem de turnos.
         </p>
         <ul>
           <li>
-            <strong>Natureza é permanente:</strong> no PUE {release.version} não existem Nature
-            Mints nem NPC que troque a natureza depois da captura.
+            Referência histórica: Nature Mints e NPC de troca de natureza não documentados. A ausência na implementação atual não foi revalidada.
           </li>
           <li>
-            <strong>Sorteio uniforme:</strong> selvagens, inicial e presentes comuns sorteiam entre
-            as 25 com a mesma chance. Synchronize não afeta a natureza de Pokémon selvagens no PUE. A habilidade só devolve condições de status em batalha.
+            Sorteio uniforme das 25 naturezas e ausência de efeito de Synchronize na natureza de selvagens são referências históricas; as rotinas atuais de sorteio não foram revalidadas.
           </li>
           <li>
-            <strong>Na criação:</strong> quem segura a Everstone passa a própria natureza ao ovo (se
-            os dois pais seguram, sorteia entre as duas); com o talento Natureza Herdada do Criador,
-            o ovo herda a natureza da mãe mesmo sem a pedra.
+            Natureza Herdada usa a natureza da fêmea (com Ditto, do outro Pokémon). Everstone prevalece; duas pedras sorteiam entre os portadores.
           </li>
           <li>
             <strong>Natureza e personalidade:</strong> a natureza também pesa no sorteio da{' '}
@@ -751,8 +733,7 @@ export function ProgressionTopics({ talentPlan, saveResumo }) {
           </li>
         </ul>
         <p className="fine-print">
-          Tabela e regras conferidas nos arquivos do PUE {release.version} (stat_calc.gd e
-          pue_vontades.json).
+          PUE {release.version} · Referências de natureza, criação e velocidade revisadas; a fórmula completa de atributos e as rotinas-base de sorteio não estão disponíveis para revalidação.
         </p>
       </JourneySection>
       <JourneySection

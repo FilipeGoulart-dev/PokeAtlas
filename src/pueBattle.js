@@ -164,7 +164,7 @@ export function estimatePueHitChance({
     noGuard || locked || identified || ['vital_throw', 'future_sight'].includes(move.id);
   const minimize = !bypassEvasion && defender.minimized ? 0.3 : 0;
   const sandVeil =
-    !bypassEvasion && sandstorm && defender.ability === 'sand_veil' && baseAccuracy > 0 ? 0.2 : 0;
+    !bypassEvasion && sandstorm && !hasCloudNine(attacker, defender) && defender.ability === 'sand_veil' && baseAccuracy > 0 ? 0.2 : 0;
 
   return {
     chance: (cast / (decoys + 1)) * (1 - minimize) * (1 - sandVeil),
@@ -419,12 +419,30 @@ function baseMoveCooldown(move) {
   return Math.max(snapHalfSecond(seconds), min);
 }
 
+// PUE velocidade.gd: ritmo() and curva(), normalized to level on both sides.
+export function relativeSpeedCurve(mine, mineLevel, theirs, theirLevel) {
+  const a = Math.max(0.001, mine / (Math.max(1, mineLevel) + 3));
+  const b = Math.max(0.001, theirs / (Math.max(1, theirLevel) + 3));
+  const x = Math.max(-1, Math.min(1, Math.log2(a / b)));
+  return x * (1.5 - 0.5 * x * x);
+}
+
+// Catalog estimates, not a reproduction of the unavailable Dex implementation.
+export function estimatePueMoveReference(move) {
+  return {
+    ...pueMoveCost(move),
+    estimatedCooldown: baseMoveCooldown(move),
+    precisionBase: move.acc_base ?? move.accuracy,
+    prepEstimate: move.windup ?? prepareByKind[move.kind] ?? 0.15,
+  };
+}
+
 // Combatant.speed_factor, recovery_factor and begin_move_cooldown.
 export function estimatePueMoveTiming({ attacker, defender, move, sun = false, rain = false }) {
   const mv = resolveMoveForUse(move, attacker);
   const effectiveSpeed = (side) => {
-    const climateBoost =
-      (sun && side.ability === 'chlorophyll') || (rain && side.ability === 'swift_swim');
+    const climateBoost = !hasCloudNine(attacker, defender) &&
+      ((sun && side.ability === 'chlorophyll') || (rain && side.ability === 'swift_swim'));
     return (
       pueStats(side.species, side).spe *
       stageMultiplier(side.stages?.spe ?? 0) *
@@ -434,8 +452,7 @@ export function estimatePueMoveTiming({ attacker, defender, move, sun = false, r
   };
   const attackerSpeed = effectiveSpeed(attacker);
   const defenderSpeed = effectiveSpeed(defender);
-  const advantage = Math.max(0, Math.min(1, attackerSpeed / Math.max(defenderSpeed, 1) - 1));
-  const speedBonus = 0.15 * advantage ** 2 * (3 - 2 * advantage);
+  const speedBonus = 0.15 * relativeSpeedCurve(attackerSpeed, attacker.level ?? 50, defenderSpeed, defender.level ?? 50);
   const paralyzed = attacker.status === 'paralysis';
   const prepareSpeed = (1 + speedBonus) * (paralyzed ? 0.6 : 1);
   const cooldownFactor = (attacker.item === 'quick_claw' ? 0.8 : 1) / recoveryFactor(attacker);
@@ -646,7 +663,7 @@ export function estimatePueDamage({
   const applyDuration = (damage) => {
     if (damage <= 0 || mv.ohko || id === 'endeavor') return damage;
     let out = damage;
-    if (id === 'super_fang' || mv.half_hp || mv.leave_one) {
+    if (id === 'super_fang' || mv.half_hp) {
       out = damage;
     } else if (['dragon_rage', 'sonic_boom', 'seismic_toss', 'night_shade'].includes(id)) {
       out = Math.max(1, Math.round(damage * 0.65));

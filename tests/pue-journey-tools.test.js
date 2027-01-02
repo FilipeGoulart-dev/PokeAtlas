@@ -4,6 +4,8 @@ import {
   contestResult,
   eligibleContestSpecies,
   miningResult,
+  miningOdds,
+  miningItems,
   removeTalentRank,
   sanitizeTalentRanks,
   talentBlock,
@@ -59,20 +61,32 @@ test('capture contests use the PUE rate, eligibility, Shiny bonus and prize thre
   assert.equal(contestResult('water', 'psyduck', 1, false).points, 24.25);
 });
 
-test('mining combines independent attempts with separate odds per area', () => {
+test('mining uses exact eligible weights, profession level and possible ambush', () => {
   assert.equal(miningResult('Fire Stone', 0, 0).total, 0);
   assert.equal(miningResult('Fire Stone', 0, 8).total, 0);
   assert.equal(miningResult('Fire Stone', -1, 8), null);
   assert.equal(miningResult('missing', 1, 8), null);
-  const plan = miningResult('Hard Stone', 5, 8);
-  assert.equal(plan.quarry, 21.67);
-  assert.equal(plan.cave, 16.85);
-  // Chances efetivas (1.0.15b): peso ÷ total × 0,85 — a emboscada de 15% é
-  // sorteada antes do item (Everstone pesa 2 desde a 1.0.6, não 8).
-  assert.equal(miningResult('Everstone', 1, 1).quarry, 1.67);
-  assert.equal(miningResult('Everstone', 1, 1).cave, 1.53);
-  assert.equal(miningResult('Helix Fossil', 1, 0).quarry, 0.83);
-  assert.equal(miningResult('Rare Candy', 0, 1).cave, 0.77);
+  assert.equal(miningResult('Hard Stone', 1, 1, 51), null);
+  assert(!miningItems.includes('Sachet'));
+  let plan = miningResult('Hard Stone', 5, 8, 0, true);
+  assert.equal(plan.quarry, (85 * 26) / 64);
+  assert.equal(plan.cave, (85 * 22) / 56);
   const expected = 1 - (1 - plan.quarry / 100) ** 5 * (1 - plan.cave / 100) ** 8;
   assert.ok(Math.abs(plan.total - expected) < 1e-12);
+  assert.equal(miningResult('Everstone', 1, 1, 4).quarry, 0);
+  assert.equal(miningResult('Everstone', 1, 1, 5).quarry, (85 * 2) / 74);
+  assert.equal(miningResult('Everstone', 1, 1, 50).cave, (85 * 2) / 110);
+  assert.equal(miningResult('Helix Fossil', 1, 0, 24).quarry, 0);
+  assert.equal(miningResult('Helix Fossil', 1, 0, 25).quarry, 85 / 102);
+  assert.equal(miningResult('Rare Candy', 0, 1, 34).cave, 0);
+  assert.equal(miningResult('Rare Candy', 0, 1, 35).cave, 85 / 110);
+  assert.equal(miningResult('Deep Sea Scale', 0, 1, 30).cave, 85 / 109);
+  assert.equal(miningResult('Hard Stone', 1, 1, 0, false).quarry, (100 * 26) / 64);
+  for (const a of ['pedreira', 'caverna'])
+    for (const level of [0, 5, 20, 30, 35, 50])
+      for (const ambush of [true, false]) {
+        const rows = miningOdds(a, level, ambush);
+        assert.ok(Math.abs(rows.reduce((s, r) => s + r.chance, 0) - (ambush ? 85 : 100)) < 1e-9);
+        assert(rows.every((r) => r.minLevel <= level || r.chance === 0));
+      }
 });

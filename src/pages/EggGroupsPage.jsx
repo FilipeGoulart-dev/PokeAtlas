@@ -44,13 +44,13 @@ const RULES = [
     Icon: Egg,
     titulo: 'Filhote, prazos e eclosão',
     texto:
-      'O filhote é a forma base da mãe (exceção: Nidoran♀/♂ e Volbeat/Illumise podem gerar qualquer um dos dois). Casal da mesma espécie: ovo em 0,5 a 1 dia de jogo; espécies diferentes ou Ditto: 0,75 a 1,25 dia. Todo ovo choca com 1.280 passos e o filhote nasce no nível 5.',
+      'O filhote é a forma base da mãe (exceção: Nidoran♀/♂ e Volbeat/Illumise podem gerar qualquer um dos dois). Casal da mesma espécie: ovo em 0,5 a 1 dia de jogo; espécies diferentes ou Ditto: 0,75 a 1,25 dia. A fila guarda até cinco ovos; para quando cheia. Eclosão em 1.280 passos e nível 5 são referências históricas.',
   },
   {
     Icon: Dna,
     titulo: 'Herança do casal',
     texto:
-      'Cada IV do filhote é sorteado entre os dois pais. A natureza vem da mãe — e quem segura Everstone passa a própria natureza. A Habilidade Oculta da mãe tem 60% de chance de passar, e um golpe dos pais pode ser herdado pelo filhote.',
+      'Cada IV do filhote é sorteado entre os dois pais. Com o talento Natureza Herdada, vale a natureza da fêmea ou do parceiro de Ditto; Everstone tem prioridade. A Habilidade Oculta dessa origem tem 60% de chance de passar quando existe no filhote; o talento Golpe de Herança passa o primeiro golpe conhecido elegível.',
   },
 ];
 
@@ -74,8 +74,7 @@ export function EggGroupsReference({ onPokemon }) {
         os grupos de uma espécie e testar um casal, use o Planejador de ovos logo acima.
       </p>
       <p className="egg-groups-note">
-        Egg Groups — dados do PUE {EGG_GROUPS_VERSION} (pue_creche.json), idênticos aos oficiais
-        (PokeAPI).
+        Egg Groups — dados originais PUE {EGG_GROUPS_VERSION}, revalidados em 1.4.0c (pue_creche.json).
       </p>
 
       <h3 className="egg-groups-h3">Como a Creche decide quem cruza</h3>

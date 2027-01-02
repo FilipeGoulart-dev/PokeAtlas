@@ -28,6 +28,7 @@ test('datasets versionados batem com as contagens extraídas e rotulam a versão
   assert.equal(FISHING.zonas.length, 42);
   assert.equal(FISHING.exclusivas_da_pesca.length, 16);
   assert.equal(FISHING.varas.length, 3);
+  assert.match(FISHING.varas.find((r) => r.id === 'pue_vara_boa').requisito, /minijogo.*3 Pokémon.*tesouros não contam.*não exige capturá-los/);
   assert.equal(SWIMMERS._meta.versao_jogo, '1.4.0c');
   assert.equal(SWIMMERS.registros.length, 256);
   assert.equal(SWIMMERS.locais.length, 46);

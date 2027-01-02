@@ -3,9 +3,9 @@ import { pokemon } from '../pokedex.js';
 import { typeNames } from '../lib.js';
 import PokemonSprite from '../components/PokemonSprite.jsx';
 import raw from '../data/tier-ranking.json';
-import { selectRanking, TIERS, validateRanking } from '../tierRanking.js';
+import { selectRanking, TIERS, validateRanking, rankingCounts } from '../tierRanking.js';
 import './TierRankingPage.css';
-const data = validateRanking(raw);
+const data = validateRanking(raw, pokemon);
 const label = {
   availability: ['Disponibilidade', 'Availability'],
   easiness: ['Facilidade de obtenção', 'Ease of acquisition'],
@@ -91,7 +91,7 @@ function AbilityEvidence({ rank, table, en }) {
                     a.points +
                     '/15'}
               </p>
-              <p>{en ? (labelsEn[a.reason] ?? a.reason) : a.reason}</p>
+              <p>{en ? (a.reasonEn ?? labelsEn[a.reason] ?? a.reason) : a.reason}</p>
               <small>
                 {t('Fonte', 'Source')}: {en ? (labelsEn[a.source] ?? a.source) : a.source}
                 {a.advancedLines.length
@@ -116,6 +116,7 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
     [limit, setLimit] = useState(60);
   const section = data[view],
     isStrength = view === 'strength',
+    counts = rankingCounts(section),
     rows = useMemo(
       () => selectRanking({ data, view, pokemon, search, type, tier, status }),
       [view, search, type, tier, status],
@@ -131,6 +132,26 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
+  const noScoreText = (reason) =>
+    ({
+      'reference-only': t(
+        'Ficha nacional de referência; sem nota PUE.',
+        'National reference entry; no PUE rating.',
+      ),
+      'no-obtainment-evidence': t(
+        'Sem obtenção documentada para a jornada.',
+        'No documented acquisition for the journey.',
+      ),
+      'stage-unknown': t(
+        'Acesso documentado, estágio da campanha não definido.',
+        'Documented access; campaign stage not established.',
+      ),
+      'post-game': t(
+        'Após os oito ginásios / pós-campanha.',
+        'After the eight gyms / post-campaign.',
+      ),
+    })[reason] ??
+    t('Dados insuficientes ou fora da coorte.', 'Insufficient data or outside cohort.');
   const groups = ['excluded', 'partial'].includes(status)
     ? [[status === 'partial' ? 'partial' : null, rows.slice(0, limit)]]
     : [
@@ -150,10 +171,7 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
           )}
         </p>
         <span className="tier-note">
-          {t(
-            'Prévia · amostra ' + data.sourceVersion + ' recalculada em ' + data.gameVersion,
-            'Preview · ' + data.sourceVersion + ' sample recalculated in ' + data.gameVersion,
-          )}
+          {t('Dados do jogo · PUE ' + data.gameVersion, 'Game data · PUE ' + data.gameVersion)}
         </span>
       </header>
       <div className="tier-tabs" role="group" aria-label={t('Visão do ranking', 'Ranking view')}>
@@ -169,12 +187,12 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
         <p>
           {isStrength
             ? t(
-                'Força: 296 notas completas /100 com a melhor habilidade documentada (impacto 0–5 × confiabilidade 0–3, até 15 pontos). Wimpod permanece parcial /85, fora dos tiers.',
-                'Strength: 296 complete scores /100 using the best documented ability (impact 0–5 × reliability 0–3, up to 15 points). Wimpod remains partial /85, outside tiers.',
+                'Força teórica das fichas do PUE: atributos, cobertura, tipagem e melhor habilidade documentada (impacto 0–5 × confiabilidade 0–3, até 15 pontos). Não indica disponibilidade no jogo. Notas parciais /85 ficam fora dos tiers.',
+                'Theoretical strength of PUE species: stats, coverage, typing and best documented ability (impact 0–5 × reliability 0–3, up to 15 points). Does not indicate in-game availability. Partial /85 scores are outside tiers.',
               )
             : t(
-                'Cinco componentes somam até 100 pontos. A amostra usa os oito ginásios e os golpes por nível disponíveis no momento estimado.',
-                'Five components total up to 100 points. The sample uses the eight gyms and level-up moves available at the estimated stage.',
+                'Cinco componentes somam até 100 pontos. A jornada considera a campanha dos oito ginásios e os golpes por nível disponíveis no estágio estimado, com acesso documentado.',
+                'Five components total up to 100 points. Journey covers the eight-gym campaign and level-up moves available at the estimated stage, with documented access.',
               )}
         </p>
         <ul className="tier-weights">
@@ -194,28 +212,28 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
                   'Stats by percentiles; coverage from eligible level-up, evolution, TM and tutor moves, without confirmed egg moves; offensive and defensive typing. Compatibility does not prove acquisition.',
                 )
               : t(
-                  'Estágios de acesso estimados; evolução simples por nível e ofensiva por potência, precisão, STAB, efetividade e razão ataque/defesa. Defesa usa resistência de tipo e bulk, não os golpes dos adversários. Exclui efeitos de habilidade e métodos condicionais.',
-                  'Estimated access stages; simple level evolution and offense by power, accuracy, STAB, effectiveness and attack/defense ratio. Defense uses type resistance and bulk, not opposing moves. Ability effects and conditional methods are excluded.',
+                  'Estágios de acesso estimados a partir de rotas documentadas; ofensiva por potência, precisão, STAB, efetividade e razão ataque/defesa. Defesa usa resistência de tipo e bulk, não os golpes dos adversários. Efeitos de habilidade e etapas não confirmadas ficam fora do cálculo.',
+                  'Estimated access stages from documented routes; offense by power, accuracy, STAB, effectiveness and attack/defense ratio. Defense uses type resistance and bulk, not opposing moves. Ability effects and unconfirmed access stages are excluded from scoring.',
                 )}
           </p>
           {isStrength && (
             <p>
               {t(
-                '145 de 150 habilidades têm evidência específica em arquivos do PUE. A maior nota documentada entre habilidades normais e oculta listadas é usada; isso não prova obtenibilidade nem frequência real de ativação. Seis Pokémon classificados têm alternativa não comprovada, e a nota pode mudar quando houver evidência. A distribuição usa somente as 296 notas completas.',
-                '145 of 150 abilities have specific evidence in PUE files. The highest documented score among listed normal and hidden abilities is used; this does not prove availability or actual activation frequency. Six ranked Pokémon have an unconfirmed alternative and scores may change with evidence. The distribution uses only the 296 complete scores.',
+                `${counts.documentedAbilities} de ${counts.abilities} habilidades têm evidência específica em arquivos do PUE. A maior nota documentada entre habilidades normais e oculta listadas é usada; isso não prova obtenibilidade nem frequência real de ativação. ${counts.alternativesUnknown} Pokémon classificados têm alternativa não comprovada; a distribuição usa apenas as ${counts.complete} notas completas.`,
+                `${counts.documentedAbilities} of ${counts.abilities} abilities have specific evidence in PUE files. The highest documented score among listed normal and hidden abilities is used; this does not prove availability or actual activation frequency. ${counts.alternativesUnknown} ranked Pokémon have an unconfirmed alternative; distribution uses only the ${counts.complete} complete scores.`,
               )}
             </p>
           )}
           <p>
             {t(
-              'Ausência da amostra não comprova indisponibilidade. Formas alternativas não têm nota própria. Os cortes são percentis relativos à coorte de cada visão; filtros não recalculam os tiers.',
-              'Absence from the sample does not prove unavailability. Alternate forms have no separate rating. Thresholds are percentiles relative to the cohort of each view; filters do not recalculate tiers.',
+              'Ausência de nota não comprova indisponibilidade. Formas alternativas não têm nota própria. Os cortes são percentis relativos à coorte de cada visão; filtros não recalculam os tiers.',
+              'Absence of a score does not prove unavailability. Alternate forms have no separate rating. Thresholds are percentiles relative to the cohort of each view; filters do not recalculate tiers.',
             )}
           </p>
           <p>
             {t(
-              'Arquivos de pontuação das extrações 1.4.0b e 1.4.0c conferidos, sem mudança nos dados utilizados.',
-              'Scoring input files from 1.4.0b and 1.4.0c were checked and are unchanged.',
+              'Os níveis e estágios de acesso são critérios do modelo, não garantias de viagem ou batalha.',
+              'Access stages and levels are model criteria, not guarantees of travel or battle.',
             )}
           </p>
         </details>
@@ -282,7 +300,7 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
                     'Notas disponíveis (completas e parcial)',
                     'Available scores (complete and partial)',
                   )
-                : t('Classificados na amostra', 'Classified in sample')}
+                : t('Classificados na jornada', 'Ranked in journey')}
             </option>
             {isStrength && (
               <>
@@ -292,23 +310,25 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
                 </option>
               </>
             )}
-            <option value="excluded">
-              {t('Sem nota nesta amostra', 'Not scored in this sample')}
-            </option>
+            <option value="excluded">{t('Sem nota', 'Not scored')}</option>
             <option value="all">{t('Todos da Pokédex', 'All in Pokédex')}</option>
           </select>
         </label>
       </div>
       <p role="status">
         {isStrength ? (
-          t('296 completas · 1 parcial · 297 na coorte', '296 complete · 1 partial · 297 in cohort')
+          t(
+            `${counts.complete} completas · ${counts.partial} parciais · ${counts.total} na coorte`,
+            `${counts.complete} complete · ${counts.partial} partial · ${counts.total} in cohort`,
+          )
         ) : (
           <>
             {section.rows.length} / {section.expectedCount}{' '}
             {t('notas calculadas na coorte', 'calculated cohort scores')}
           </>
         )}{' '}
-        · {rows.length} {t('resultados', 'results')}
+        · {pokemon.length - counts.total} {t('sem nota', 'not scored')} · {rows.length}{' '}
+        {t('resultados', 'results')}
       </p>
       {groups
         .filter(([, items]) => items.length)
@@ -335,6 +355,12 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
                         ? fmt(p.rank.score) + ' / ' + (p.rank.scoreMax ?? section.maxScore)
                         : t('Sem nota', 'No score')}
                     </strong>
+                    {!p.rank && <small>{noScoreText(p.unscoredReason)}</small>}
+                    {!isStrength && p.rank && Number.isInteger(p.rank.estimatedStage) && (
+                      <small>
+                        {t('Estágio estimado', 'Estimated stage')}: {p.rank.estimatedStage}
+                      </small>
+                    )}
                     {isStrength && p.rank?.status === 'partial' && (
                       <small>
                         {t(
@@ -369,6 +395,14 @@ export default function TierRankingPage({ lang = 'pt-BR', onPokemon }) {
                                 'Não classificado: dados insuficientes ou fora da coorte.',
                                 'Unclassified: insufficient data or outside the cohort.',
                               )}
+                        </p>
+                      )}
+                      {!isStrength && p.rank?.accessEvidence && (
+                        <p>
+                          {t('Evidência de acesso', 'Access evidence')}:{' '}
+                          {typeof p.rank.accessEvidence === 'string'
+                            ? p.rank.accessEvidence
+                            : p.rank.accessEvidence[en ? 'en' : 'pt']}
                         </p>
                       )}
                       {isStrength && p.rank && (

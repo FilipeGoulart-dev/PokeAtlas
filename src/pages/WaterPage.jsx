@@ -16,6 +16,7 @@ import {
   FAIXA_LABELS,
 } from '../pueProgress.js';
 import { bestSaveRod } from '../saveTools.js';
+import { getStoredLang } from '../i18n.js';
 import './WaterPage.css';
 
 const PAGE_SIZE = 60;
@@ -25,13 +26,15 @@ const formatPct = (value) =>
     : `${Number(value).toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%`;
 
 function FishingGuide({ vara, onVara }) {
+  const en = getStoredLang() === 'en';
+  const counts = FISHING._meta.contagens;
   return (
     <div className="water-guide">
       <div className="water-rods" role="group" aria-label="Filtrar pela vara que você tem">
         {FISHING.varas.map((rod) => (
           <article key={rod.id} className={vara === rod.nome ? 'is-selected' : ''}>
             <h3>
-              {rod.nome} <small>· {rod.nome_pt}</small>
+              {rod.nome} {!en && <small>· {rod.nome_pt}</small>}
             </h3>
             <p>
               <strong>Alcança:</strong> {rod.alcanca}
@@ -40,7 +43,7 @@ function FishingGuide({ vara, onVara }) {
               <strong>Onde conseguir:</strong> {rod.onde}
             </p>
             <p>
-              <strong>Requisito:</strong> {rod.requisito}
+              <strong>Requisito:</strong> {en && rod.id === 'pue_vara_boa' ? 'Win the minigame with 3 Pokémon (treasures do not count; catching them is not required) and have the Old Rod' : rod.requisito}
             </p>
             <button
               type="button"
@@ -54,24 +57,33 @@ function FishingGuide({ vara, onVara }) {
         ))}
       </div>
       <p className="water-mechanics">
-        <Info size={15} /> Como funciona: de frente para a água, segure e solte para lançar — mais
-        força, água mais funda (a vara limita o alcance: raso com Old Rod, médio com Good Rod ou
-        melhor, fundo só com Super Rod). Espere a sombra, fisgue quando a boia afundar (a tremida é
-        falsa) e vença o cabo de guerra. A nota decide como o Pokémon entra na luta: perfeita = PS
-        50% e Exausto (comum/incomum pode ir direto para a Poké Ball), boa = PS 75%, suada = PS
-        cheio e Irritado. <strong>7% das fisgadas trazem tesouro</strong> (Pearl, Stardust, Big
-        Pearl, Star Piece, Mystic Water, Nugget) e raramente uma garrafa com mensagem que marca um
-        mergulho. Pescas seguidas na mesma zona (corrente) aumentam o peso dos raros até 2× e, com
-        corrente ≥ 20, dão uma segunda rolagem de shiny (regra base 1/4096). Há pesca assistida em
-        Opções e não há diferença de dia/noite na pesca.
+        <Info size={15} /> {en
+          ? 'Fish from the shore facing water or while surfing, not while flying. The game automatically uses your best rod; the filter above is informational. Hold and release to cast: Old Rod reaches shallow water, Good Rod reaches medium depth, Super Rod reaches deep water. If a band has no entries, the game tries a shallower band. Hook when the bobber sinks (a tremble is fake), then win the tug-of-war.'
+          : 'Pesque da margem, de frente para a água, ou surfando, mas não voando. O jogo usa automaticamente a melhor vara em sua posse; o filtro acima é informativo. Segure e solte para lançar: Old Rod alcança o raso, Good Rod até o médio, Super Rod até o fundo. Se a faixa estiver vazia, o jogo tenta uma faixa mais rasa. Fisque quando a boia afundar (a tremida é falsa) e vença o cabo de guerra.'}
+      </p>
+      <p className="water-mechanics">
+        {en
+          ? 'A perfect grade gives 50% HP and Exhausted in battle, good gives 75% HP, hard-fought gives full HP and Irritated. With a perfect grade, common/uncommon Pokémon may be caught directly if you have a Poké Ball, are fishing manually and accept the offer; it consumes one ball. Assisted fishing is in Options (larger green zone, no jumps). Fishing does not filter encounters by time of day.'
+          : 'Nota perfeita: PS 50% e Exausto na batalha; boa: PS 75%; suada: PS cheio e Irritado. Com nota perfeita, Pokémon comum/incomum pode ser capturado diretamente se você tiver uma Poké Ball, estiver pescando manualmente e aceitar a oferta; gasta uma bola. A pesca assistida fica em Opções (zona verde maior, sem saltos). A pesca não filtra encontros por horário.'}
+      </p>
+      <p className="water-mechanics">
+        <strong>{en ? '7% of eligible draws yield treasure' : '7% das fisgadas trazem tesouro'}</strong>{' '}
+        {en
+          ? '(Pearl, Stardust, Big Pearl, Star Piece, Mystic Water, Nugget). A message bottle is 12% of treasure draws (0.84% overall) only when diving spots exist and no bottle is pending. It marks a dive spot.'
+          : 'nos sorteios elegíveis (Pearl, Stardust, Big Pearl, Star Piece, Mystic Water, Nugget). A garrafa com mensagem é 12% dos sorteios de tesouro (0,84% no total), somente se houver manchas de mergulho e nenhuma garrafa pendente. Ela marca um ponto de mergulho.'}
+      </p>
+      <p className="water-mechanics">
+        {en
+          ? 'Winning the minigame increases the chain, including treasures and bottles; losing a fish, changing zone or ending the session resets it. Every five chain wins, the relative weight of rare, ultra-rare and legendary fish increases by 15%, up to 2× (at chain 35). This does not multiply their final probability by 2. At chain ≥ 20, an unsuccessful shiny roll gets a second local roll. The historical base is 1/4096; the ranking server may decide the first roll.'
+          : 'Vencer o minijogo aumenta a corrente, inclusive com tesouros e garrafas; perder um peixe, trocar de zona ou encerrar a sessão zera a corrente. A cada cinco vitórias, o peso relativo de raros, ultra-raros e lendários aumenta 15%, até 2× (corrente 35). Isso não multiplica a probabilidade final por 2. Com corrente ≥ 20, se a primeira rolagem shiny falhar, há uma segunda rolagem local. A base histórica é 1/4096; o servidor do ranking pode decidir a primeira rolagem.'}
       </p>
       <p className="water-note">
-        A chance exibida é o <strong>peso dentro da faixa</strong> (raso/médio/fundo) daquela zona —
-        não é chance por minuto nem por fisgada: 7% viram tesouro e a corrente bonifica os raros.
-        Dados do PUE {FISHING._meta.versao_jogo}: {FISHING._meta.contagens.registros} registros,{' '}
-        {FISHING._meta.contagens.especies} espécies, {FISHING._meta.contagens.zonas} zonas,{' '}
-        {FISHING._meta.contagens.exclusivas_da_pesca} exclusivas da pesca. Nomes de zona como nos
-        dados do jogo; tipo de água é classificação derivada do nome da área.
+        {en
+          ? 'Displayed chance is the weight within the depth band (shallow/mid/deep), not probability per minute or per hook. The treasure draw and rare-weight bonus affect the final draw.'
+          : 'A chance exibida é o peso dentro da faixa (raso/médio/fundo), não probabilidade por minuto ou por fisgada. O sorteio de tesouro e o bônus de peso dos raros afetam o sorteio final.'}{' '}
+        {en
+          ? `PUE ${FISHING._meta.versao_jogo}: ${counts.registros} records, ${counts.especies} species, ${counts.zonas} zones, ${counts.exclusivas_da_pesca} fishing exclusives. Zone names are based on the game data; water type is classified from the area name.`
+          : `PUE ${FISHING._meta.versao_jogo}: ${counts.registros} registros, ${counts.especies} espécies, ${counts.zonas} zonas, ${counts.exclusivas_da_pesca} exclusivas da pesca. Nomes de zona como nos dados do jogo; tipo de água é classificação derivada do nome da área.`}
       </p>
     </div>
   );
@@ -229,6 +241,8 @@ function FishingTab({ sets, onPokemon, saveResumo }) {
 }
 
 function SwimmersTab({ sets, onPokemon }) {
+  const en = getStoredLang() === 'en';
+  const counts = SWIMMERS._meta.contagens;
   const [search, setSearch] = useState('');
   const [tipoAgua, setTipoAgua] = useState('all');
   const [horario, setHorario] = useState('all');
@@ -241,14 +255,9 @@ function SwimmersTab({ sets, onPokemon }) {
   return (
     <>
       <p className="water-warning" role="note">
-        <AlertTriangle size={15} /> Dados dos nadadores do{' '}
-        <strong>PUE {SWIMMERS._meta.versao_jogo}</strong> ({SWIMMERS._meta.contagens.registros}{' '}
-        registros, {SWIMMERS._meta.contagens.especies} espécies, {SWIMMERS._meta.contagens.locais}{' '}
-        locais), sincronizados em 1 jan 2027. Os nadadores aparecem visíveis na água e são
-        desafiados da margem; surfando, há emboscada sorteada da mesma tabela (Magikarp excluído da
-        emboscada). A chance é o <strong>peso dentro da tabela de nadadores</strong> do local,
-        recalculada só com as linhas do período quando você filtra por horário — não é chance por
-        minuto. Tipo de água é classificação derivada do nome da área, não um campo do jogo.
+        <AlertTriangle size={15} /> {en
+          ? `Swimmer data from PUE ${SWIMMERS._meta.versao_jogo} (${counts.registros} records, ${counts.especies} species, ${counts.locais} locations), revalidated Jan 1, 2027. Historically documented behavior: visible swimmers can be challenged from shore; surfing may trigger an encounter from the same table (Magikarp excluded). The displayed chance is weight within the swimmers table, recalculated for the selected time period, not probability per minute. Water type is classified from the area name, not a game field.`
+          : `Dados dos nadadores do PUE ${SWIMMERS._meta.versao_jogo} (${counts.registros} registros, ${counts.especies} espécies, ${counts.locais} locais), revalidados em 1 jan 2027. Regra documentada anteriormente: nadadores visíveis podem ser desafiados da margem; surfando, pode haver encontro sorteado da mesma tabela (Magikarp excluído). A chance exibida é peso dentro da tabela de nadadores, recalculado no horário selecionado, não probabilidade por minuto. Tipo de água é classificação derivada do nome da área, não campo do jogo.`}
       </p>
       <div className="water-toolbar">
         <label className="search-box">

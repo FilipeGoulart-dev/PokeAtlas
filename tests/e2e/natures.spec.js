@@ -6,36 +6,42 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('pokeatlas-onboarded', 'true'));
 });
 
-test('simulador de naturezas da ficha: ideal do PUE, troca de natureza e nível ao vivo', async ({
-  page,
-}) => {
+test('simulador de naturezas: perfil coerente, referência histórica, EVs e nível', async ({page}) => {
   await page.goto('/#pokedex');
   await page.getByLabel('Buscar Pokémon').fill('#823');
   await page.getByRole('button', { name: 'Ver detalhes de Corviknight', exact: true }).click();
   await page.getByRole('tab', { name: 'Melhor build', exact: true }).click();
-
-  // Corviknight abre na natureza ideal do jogo: Adamant (não Impish, da heurística antiga).
   const natureSelect = page.getByLabel('Natureza do simulador');
-  await expect(natureSelect).toHaveValue('adamant');
-  await expect(page.locator('.build-summary')).toContainText('Natureza ideal no PUE');
-
-  // Ataque no Nv. 50 (IV 31, EV 0): base 87 → 117 com Adamant (+10%).
+  await expect(natureSelect).toHaveValue('impish');
+  await expect(page.locator('.build-summary')).toContainText('Natureza e EVs alinhados');
   const attackRow = page.locator('.nature-sim-stats tbody tr', { hasText: 'Ataque' }).first();
-  await expect(attackRow).toContainText('117');
-
-  // Trocar para uma natureza neutra derruba o bônus: 107, e o aviso muda.
-  await natureSelect.selectOption('hardy');
   await expect(attackRow).toContainText('107');
-  await expect(page.locator('.build-summary')).toContainText('Natureza personalizada');
-
-  // Botão de voltar restaura a ideal.
-  await page.getByRole('button', { name: /Voltar à natureza ideal/ }).click();
+  await page.getByRole('button', { name: 'Experimentar natureza histórica' }).click();
   await expect(natureSelect).toHaveValue('adamant');
   await expect(attackRow).toContainText('117');
-
-  // Nível 100 recalcula ao vivo: Ataque 231 com Adamant.
+  await expect(page.locator('.build-summary')).toContainText('Ajuste personalizado');
+  await page.getByRole('button', { name: 'Restaurar perfil sugerido' }).click();
+  await expect(natureSelect).toHaveValue('impish');
+  await page.getByLabel('EV de Ataque', {exact:true}).fill('252');
+  await expect(page.getByLabel('EV de Ataque', {exact:true})).toHaveValue('2');
+  await page.getByLabel('Perfil estratégico').selectOption('special');
+  await expect(natureSelect).toHaveValue('modest');
   await page.getByLabel('Nível do simulador').fill('100');
-  await expect(attackRow).toContainText('231');
+  await expect(page.locator('.nature-sim-stats')).toContainText('Nv. 100');
+});
+
+test('English form-specific profile and disclaimer', async ({page}) => {
+  await page.addInitScript(()=>localStorage.setItem('pokeatlas-lang','en'));
+  await page.goto('/#pokedex');
+  await page.getByLabel(/Search Pokémon|Buscar Pokémon/i).fill('#902');
+  await page.getByRole('button', {name:/details.*Basculegion|Ver detalhes de Basculegion/i}).click();
+  await page.getByRole('tab', {name:/Best build|Melhor build/i}).click();
+  await page.getByLabel(/Build form|Forma da build/).selectOption('Basculegion Female');
+  await expect(page.getByLabel(/Nature.*simulator|Simulator nature|Natureza do simulador/i)).toHaveValue('mild');
+  await expect(page.locator('.build-summary')).toContainText('This form’s suggestions use only revalidated level-up moves');
+  await expect(page.getByRole('button', { name: 'Try historical nature' })).toBeVisible();
+  await page.getByLabel(/Strategic profile|Perfil estratégico/).selectOption('defensive');
+  await expect(page.locator('.build-summary')).toContainText('Defense and support');
 });
 
 test('página de Naturezas no Guia: tabela das 25 e regras do PUE', async ({ page }) => {
@@ -49,5 +55,20 @@ test('página de Naturezas no Guia: tabela das 25 e regras do PUE', async ({ pag
   await expect(section.getByRole('table')).toContainText('Quirky');
   await expect(section).toContainText('Nature Mints');
   await expect(section).toContainText('Synchronize');
-  await expect(section).toContainText('1.2.0');
+  await expect(section).toContainText('1.4.0c');
+  await expect(section).toContainText('Isso não define uma melhor natureza universal.');
+  await expect(section).toContainText('com Ditto, do outro Pokémon');
+});
+
+test('guide nature advice is consistent and localized on mobile', async ({page}) => {
+  await page.addInitScript(()=>localStorage.setItem('pokeatlas-lang','en'));
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/#guide');
+  await page.getByRole('tab', {name: 'Progression', exact: true}).click();
+  const section=page.locator('#journey-naturezas');
+  await expect(section).toContainText('This does not define a universal best nature.');
+  await expect(section).toContainText('with Ditto, the other Pokémon’s');
+  await expect(section).toContainText('The historical formula is');
+  await expect(section).toContainText('unavailable for revalidation');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

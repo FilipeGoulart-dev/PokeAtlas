@@ -224,7 +224,10 @@ function PairPlanner({ navigate, onPokemon, preset, setPreset }) {
   const moveCandidates = useMemo(() => {
     const byId = new Map();
     for (const child of result?.offspring ?? []) {
-      for (const candidate of child.moveCandidates) byId.set(candidate.id, candidate);
+      for (const candidate of child.moveCandidates) {
+        const previous=byId.get(candidate.id);
+        byId.set(candidate.id,previous?{...candidate,fromMother:previous.fromMother||candidate.fromMother,fromFather:previous.fromFather||candidate.fromFather,alreadyInitial:previous.alreadyInitial&&candidate.alreadyInitial}:candidate);
+      }
     }
     return [...byId.values()].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
   }, [result]);
@@ -251,17 +254,17 @@ function PairPlanner({ navigate, onPokemon, preset, setPreset }) {
       <section className="egg-panel" aria-labelledby="egg-pair-title">
         <h2 id="egg-pair-title">Monte o casal</h2>
         <p className="egg-explain">
-          A mãe decide a espécie do filhote. Com Ditto, quem decide é o outro Pokémon — inclusive
+          A fêmea real decide a espécie, independente do campo selecionado. Com Ditto, quem decide é o outro Pokémon — inclusive
           para passar a Habilidade Oculta.
         </p>
         <SpeciesPicker
-          label="Mãe"
+          label="Pokémon A"
           value={motherId}
           onChange={changeMother}
           highlightGroups={motherHighlight}
         />
         <ParentControls
-          title="Mãe"
+          title="Pokémon A"
           entry={mother}
           gender={motherGender}
           setGender={setMotherGender}
@@ -274,13 +277,13 @@ function PairPlanner({ navigate, onPokemon, preset, setPreset }) {
           <Heart size={20} />
         </div>
         <SpeciesPicker
-          label="Pai"
+          label="Pokémon B"
           value={fatherId}
           onChange={changeFather}
           highlightGroups={fatherHighlight}
         />
         <ParentControls
-          title="Pai"
+          title="Pokémon B"
           entry={father}
           gender={fatherGender}
           setGender={setFatherGender}
@@ -300,8 +303,8 @@ function PairPlanner({ navigate, onPokemon, preset, setPreset }) {
               onChange={(event) => setEverstone(event.target.value)}
             >
               <option value="none">Ninguém segura</option>
-              <option value="mother">Mãe segura</option>
-              <option value="father">Pai segura</option>
+              <option value="mother">Pokémon A segura</option>
+              <option value="father">Pokémon B segura</option>
               <option value="both">Os dois seguram</option>
             </select>
           </label>
@@ -361,36 +364,37 @@ function PairPlanner({ navigate, onPokemon, preset, setPreset }) {
           </label>
           {moveTalent && result?.compatible && (
             <>
+              <p className="egg-note">Selecione somente um golpe realmente conhecido pelo Pokémon; a lista verifica o learnset do filhote, não garante que o pai tenha aprendido o golpe.</p>
               <label className="egg-field">
-                <span>Primeiro golpe elegível que a mãe conhece</span>
+                <span>Primeiro golpe elegível que o Pokémon A conhece</span>
                 <select
-                  aria-label="Golpe conhecido da mãe"
+                  aria-label="Golpe conhecido do Pokémon A"
                   value={motherKnownMove}
                   onChange={(event) => setMotherKnownMove(event.target.value)}
                 >
                   <option value="">Nenhum / não sei</option>
                   {moveCandidates
-                    .filter((candidate) => candidate.fromMother && !candidate.alreadyInitial)
+                    .filter((candidate) => !candidate.alreadyInitial)
                     .map((candidate) => (
                       <option key={candidate.id} value={candidate.id}>
-                        {candidate.name}
+                        {candidate.name}{candidate.fromMother ? '' : ' · confirme no jogo'}
                       </option>
                     ))}
                 </select>
               </label>
               <label className="egg-field">
-                <span>Primeiro golpe elegível que o pai conhece</span>
+                <span>Primeiro golpe elegível que o Pokémon B conhece</span>
                 <select
-                  aria-label="Golpe conhecido do pai"
+                  aria-label="Golpe conhecido do Pokémon B"
                   value={fatherKnownMove}
                   onChange={(event) => setFatherKnownMove(event.target.value)}
                 >
                   <option value="">Nenhum / não sei</option>
                   {moveCandidates
-                    .filter((candidate) => candidate.fromFather && !candidate.alreadyInitial)
+                    .filter((candidate) => !candidate.alreadyInitial)
                     .map((candidate) => (
                       <option key={candidate.id} value={candidate.id}>
-                        {candidate.name}
+                        {candidate.name}{candidate.fromFather ? '' : ' · confirme no jogo'}
                       </option>
                     ))}
                 </select>
@@ -415,7 +419,7 @@ function PairPlanner({ navigate, onPokemon, preset, setPreset }) {
               ))}
             </ul>
             <p>
-              Grupos da mãe: {mother.groupLabels.join(' + ')} · Grupos do pai:{' '}
+              Grupos do Pokémon A: {mother.groupLabels.join(' + ')} · Grupos do Pokémon B:{' '}
               {father.groupLabels.join(' + ')}.
             </p>
           </div>
@@ -438,7 +442,7 @@ function PairPlanner({ navigate, onPokemon, preset, setPreset }) {
                       <strong>{child.entry.name}</strong>
                       <small>
                         {result.offspring.length > 1 ? `${pct(child.chance)} dos ovos · ` : ''}
-                        nasce no nível 5
+                        nível 5 (referência histórica)
                       </small>
                     </span>
                   </button>
@@ -493,8 +497,8 @@ function PairPlanner({ navigate, onPokemon, preset, setPreset }) {
               <div>
                 <dt>Para chocar</dt>
                 <dd>
-                  {result.hatch.steps.toLocaleString('pt-BR')} passos
-                  <small>≈ {result.hatch.metres.toLocaleString('pt-BR')} m andando</small>
+                  {result.hatch.steps.toLocaleString('pt-BR')} passos (referência histórica)
+                  <small>≈ {result.hatch.metres.toLocaleString('pt-BR')} m andando (referência histórica)</small>
                 </dd>
               </div>
               <div>
@@ -715,8 +719,8 @@ export default function EggPlannerPage({ navigate, onPokemon, initialTarget, emb
       </SectionTabs>
       <EggGroupsReference onPokemon={onPokemon} />
       <p className="egg-source">
-        Dados e regras conferidos nos arquivos do PUE {EGG_PLANNER_VERSION} (Creche, Habilidade
-        Oculta, talentos e espécies). O planejador só consulta: nada é alterado no seu save. Sem
+        Dados e regras da Creche revalidados no PUE {EGG_PLANNER_VERSION} (Creche, Habilidade
+        Oculta, talentos e espécies). A implementação interna de eclosão, golpes iniciais e habilidade comum permanece como referência histórica. O planejador só consulta: nada é alterado no seu save. Sem
         Destiny Knot, incenso, Método Masuda ou egg moves clássicos — esses itens e regras não fazem
         parte deste sistema no jogo.
       </p>
